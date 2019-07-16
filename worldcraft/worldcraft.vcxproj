@@ -94,11 +94,11 @@
       <SubSystem>Windows</SubSystem>
       <OutputFile>.\Worldcraft___Win32_Debug\wc.exe</OutputFile>
       <AdditionalLibraryDirectories>..\lib\common;..\lib\public;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>winmm.lib;rpcrt4.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>winmm.lib;rpcrt4.lib;windowscodecs.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <IgnoreSpecificDefaultLibraries>
       </IgnoreSpecificDefaultLibraries>
-      <ForceFileOutput>MultiplyDefinedSymbolOnly</ForceFileOutput>
       <GenerateMapFile>true</GenerateMapFile>
+      <ForceFileOutput>MultiplyDefinedSymbolOnly</ForceFileOutput>
     </Link>
     <CustomBuildStep>
       <Command>
