@@ -57,28 +57,39 @@ ifeq "$(HOSTNAME)" "alfred_linux"
 #	CPP_LIB = /usr/lib/gcc-lib/i486-linux/egcs-2.91.66/libstdc++.a 
 #	CPP_LIB = /usr/local/lib/gcc-lib/i686-pc-linux-gnu/2.95.2/libstdc++.a
 #	CPP_LIB = -lstdc++
+else
+	CC=gcc
+	CPLUS=g++
+	CPP_LIB=/usr/lib/gcc/x86_64-linux-gnu/9/libstdc++.a
 endif
 
-ARCH_CFLAGS_I486="-mcpu=i586 -mmmx -msse"
+#ARCH_CFLAGS_I486="-mcpu=i586 -mmmx -msse"
 # -msse2"
 #-malign-loops=4 -malign-jumps=4 -malign-functions=4"
+
+ARCH_CFLAGS_I486="-march=x86-64 -mmmx -msse"
+# -msse2 -O3 -pipe -fomit-frame-pointer -ffast-math -fforce-addr -funroll-loops -falign-loops=4 -falign-jumps=4 -falign-functions=4"
+
 ARCH_CFLAGS_I686="-march=i686 -mmmx -msse -msse2 -O3 -pipe -fomit-frame-pointer -ffast-math -fforce-addr -funroll-loops -malign-loops=4 -malign-jumps=4 -malign-functions=4" 
 ARCH_CFLAGS_AMD="-march=k6 -mmmx -msse -msse2 -O3 -pipe -fomit-frame-pointer -ffast-math -fforce-addr -funroll-loops -malign-loops=4 -malign-jumps=4 -malign-functions=4"
 
 ARCH_CFLAGS=$(ARCH_CFLAGS_I486)
 
-BASE_CFLAGS="-D_LINUX -DNDEBUG -Dstricmp=strcasecmp -D_strnicmp=strncasecmp -Dstrnicmp=strncasecmp -D_snprintf=snprintf -D_vsnprintf=vsnprintf"
+BASE_CFLAGS="-fpermissive -D_LINUX -DNDEBUG -Dstricmp=strcasecmp -D_strnicmp=strncasecmp -Dstrnicmp=strncasecmp -D_snprintf=snprintf -D_vsnprintf=vsnprintf"
 #-pipe  -fno-exceptions -fno-rtti
 SHLIBEXT=so
 SHLIBCFLAGS=-fPIC
-SHLIBLDFLAGS="-shared -Wl,-Map,$@_map.txt -Wl"
+SHLIBLDFLAGS="-shared -Wl,-Map,$@_map.txt"
+# -Wl"
+
 #,-Bsymbolic"
 #,--version-script=$(MAP)"
 ARCMD="ar rvs"
 LIBEXT=a
-CHECK_DSP="make_check/check_differences"
+#CHECK_DSP="make_check/check_differences"
+CHECK_DSP=echo
 
-BASE_DEFINES_I486=CC=$(CC) CPLUS=$(CPLUS) CPP_LIB=$(CPP_LIB) BUILD_DIR=$(BUILD_DIR) BUILD_OBJ_DIR=$(BUILD_OBJ_DIR) SOURCE_DIR=$(SOURCE_DIR) ENGINE_SRC_DIR=$(ENGINE_SRC_DIR) COMMON_SRC_DIR=$(COMMON_SRC_DIR) BASE_CFLAGS=$(BASE_CFLAGS) PUBLIC_SRC_DIR=$(PUBLIC_SRC_DIR) DBG_SRC_DIR=$(DBG_SRC_DIR) ARCH_CFLAGS=$(ARCH_CFLAGS_I486) SHLIBLDFLAGS=$(SHLIBLDFLAGS) SHLIBEXT=$(SHLIBEXT) LIBEXT=$(LIBEXT) SHLIBLDFLAGS=$(SHLIBLDFLAGS) SHLIBEXT=$(SHLIBEXT) CHECK_DSP=$(CHECK_DSP) ARCMD=$(ARCMD)
+BASE_DEFINES_I486=CC=$(CC) CPLUS=$(CPLUS) CPP_LIB=$(CPP_LIB) BUILD_DIR=$(BUILD_DIR) BUILD_OBJ_DIR=$(BUILD_OBJ_DIR) SOURCE_DIR=$(SOURCE_DIR) ENGINE_SRC_DIR=$(ENGINE_SRC_DIR) COMMON_SRC_DIR=$(COMMON_SRC_DIR) BASE_CFLAGS=$(BASE_CFLAGS) PUBLIC_SRC_DIR=$(PUBLIC_SRC_DIR) DBG_SRC_DIR=$(DBG_SRC_DIR) ARCH_CFLAGS=$(ARCH_CFLAGS_I486) SHLIBLDFLAGS=$(SHLIBLDFLAGS) SHLIBEXT=$(SHLIBEXT) SHLIBCFLAGS=$(SHLIBCFLAGS) LIBEXT=$(LIBEXT) SHLIBLDFLAGS=$(SHLIBLDFLAGS) SHLIBEXT=$(SHLIBEXT) CHECK_DSP=$(CHECK_DSP) ARCMD=$(ARCMD)
 
 
 #############################################################################

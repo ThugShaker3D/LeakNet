@@ -1692,7 +1692,12 @@ void GenerateMipmapLevels( unsigned char* pSrc, unsigned char* pDst, int width,
 	}
 }
 
-void ImageLoader::ConvertIA88ImageToNormalMapRGBA8888( unsigned char *src, int width, 
+#ifdef _WIN32
+void ImageLoader::
+#elif _LINUX
+void 
+#endif
+	ConvertIA88ImageToNormalMapRGBA8888( unsigned char *src, int width, 
 														int height, unsigned char *dst,
 														float bumpScale )
 {
@@ -1747,7 +1752,12 @@ void ImageLoader::ConvertIA88ImageToNormalMapRGBA8888( unsigned char *src, int w
 	}
 }
 
-void ImageLoader::ConvertNormalMapRGBA8888ToDUDVMapUVWQ8888( unsigned char *src, int width, int height,
+#ifdef _WIN32
+void ImageLoader::
+#elif _LINUX
+void 
+#endif
+	ConvertNormalMapRGBA8888ToDUDVMapUVWQ8888( unsigned char *src, int width, int height,
 										                     unsigned char *dst_ )
 {
 	unsigned char *lastPixel = src + width * height * 4;
@@ -1762,7 +1772,12 @@ void ImageLoader::ConvertNormalMapRGBA8888ToDUDVMapUVWQ8888( unsigned char *src,
 	}
 }
 
-void ImageLoader::ConvertNormalMapRGBA8888ToDUDVMapUV88( unsigned char *src, int width, int height,
+#ifdef _WIN32
+void ImageLoader::
+#elif _LINUX
+void 
+#endif
+	ConvertNormalMapRGBA8888ToDUDVMapUV88( unsigned char *src, int width, int height,
 										                     unsigned char *dst_ )
 {
 	unsigned char *lastPixel = src + width * height * 4;
@@ -1775,7 +1790,12 @@ void ImageLoader::ConvertNormalMapRGBA8888ToDUDVMapUV88( unsigned char *src, int
 	}
 }
 
-void ImageLoader::NormalizeNormalMapRGBA8888( unsigned char *src, int numTexels )
+#ifdef _WIN32
+void ImageLoader::
+#elif _LINUX
+void 
+#endif
+	NormalizeNormalMapRGBA8888( unsigned char *src, int numTexels )
 {
 	unsigned char *pixel;
 	unsigned char *lastPixel = src + numTexels * 4;

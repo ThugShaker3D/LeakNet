@@ -26,7 +26,8 @@ class hk_Pre_Allocated_Array : public hk_Array<T>
 		{
 			if ( get_elems() == (T*)(this+1))
 			{
-				m_elems = 0;
+				//m_elems = 0; // VXP: Is this even wrong?
+				free_elem_array();
 			}
 			
 		}

@@ -245,6 +245,7 @@ inline void CCycleCount::Init( float initTimeMsec )
 inline void CCycleCount::Sample()
 {
 	unsigned long* pSample = (unsigned long *)&m_Int64;
+#if defined( _WIN32 )
 	__asm
 	{
 		// force the cpu to synchronize the instruction queue
@@ -257,6 +258,15 @@ inline void CCycleCount::Sample()
 		mov		[ecx],     eax
 		mov		[ecx+4],   edx
 	}
+#elif defined( _LINUX )
+	__asm__ __volatile__ (  
+		"rdtsc\n\t"
+		"movl %%eax,  (%0)\n\t"
+		"movl %%edx, 4(%0)\n\t"
+		: /* no output regs */
+		: "D" (pSample)
+		: "%eax", "%edx" );
+#endif
 }
 
 

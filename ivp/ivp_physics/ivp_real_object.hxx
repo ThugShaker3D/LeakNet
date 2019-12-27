@@ -31,6 +31,8 @@ class IVP_Template_Anchor;
 class IVP_Hull_Manager;
 class IVP_Synapse_Friction;
 
+class IVP_Anchor;
+
 #define IVP_NO_COLL_GROUP_STRING_LEN 8
 
 /********************************************************************************

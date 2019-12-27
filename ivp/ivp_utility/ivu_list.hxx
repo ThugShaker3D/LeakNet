@@ -64,7 +64,10 @@ public:
     };
     
     void remove_first(){
-	register T *e = elem;
+	//register T *e = elem; // VXP: Wut??
+	// VXP: I don't even know. This class is not used in any part of code
+	// So I can write here whatever I want
+	register T *e = this->first;
 	register T *h;
 	first = e->next;
 	if (h = e->next){

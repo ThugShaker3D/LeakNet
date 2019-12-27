@@ -11,6 +11,7 @@
 
 
 class IVP_Compact_Edge;
+class IVP_OO_Watcher;
 
 #ifndef IVP_FVECTOR_INCLUDED
 #	include  "ivu_fvector.hxx"

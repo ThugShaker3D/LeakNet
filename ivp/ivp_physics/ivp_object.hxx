@@ -21,6 +21,8 @@ class IVP_Template_Cluster;
 class IVP_Polygon;
 class IVP_Ball;
 
+class IVP_Cluster;
+
 
 /********************************************************************************
  *	Name:	       	IVP_OBJECT_TYPE

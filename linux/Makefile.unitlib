@@ -34,7 +34,7 @@ unitlib_$(ARCH).$(SHLIBEXT): $(UNITLIB_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@ $(UNITLIB_OBJS) $(LDFLAGS) $(CPP_LIB)
 
 $(UNITLIB_OBJ_DIR)/%.o: $(UNITLIB_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 clean:
 	-rm -rf $(UNITLIB_OBJ_DIR)

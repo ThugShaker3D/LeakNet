@@ -58,6 +58,11 @@ class IVP_PerformanceCounter;
 class IVP_Anomaly_Manager;
 class IVP_Anomaly_Limits;
 
+class IVP_Time_Manager;
+class IVP_Cluster_Manager;
+class IVP_Mindist_Manager;
+class IVP_Cache_Object_Manager;
+
 /********************************************************************************
  *	Name:	     	IVP_ENV_STATE	
  *	Description:	State of the IVP_Environment	

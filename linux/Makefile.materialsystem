@@ -51,7 +51,7 @@ PUBLIC_OBJS = \
 	$(PUBLIC_OBJ_DIR)/interface.o \
 	$(PUBLIC_OBJ_DIR)/mathlib.o \
 	$(PUBLIC_OBJ_DIR)/mempool.o \
-	$(PUBLIC_OBJ_DIR)/resource_file.o \
+	#$(PUBLIC_OBJ_DIR)/resource_file.o \
 	$(PUBLIC_OBJ_DIR)/tgaloader.o \
 	$(PUBLIC_OBJ_DIR)/tgawriter.o \
 	$(PUBLIC_OBJ_DIR)/utlbuffer.o \
@@ -79,16 +79,16 @@ materialsystem_$(ARCH).$(SHLIBEXT): $(MAT_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(S
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(MAT_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(SHADER_OBJS) $(LDFLAGS) $(CPP_LIB) 
 
 $(MAT_OBJ_DIR)/%.o: $(MAT_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 $(TIER0_OBJ_DIR)/%.o: $(TIER0_PUBLIC_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 $(SHADER_OBJ_DIR)/%.o: $(SHADER_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 
 clean:

@@ -38,10 +38,10 @@ vtf_$(ARCH).$(LIBEXT): $(VTF_OBJS)
 	$(ARCMD) $@ $(VTF_OBJS) $(ARLDFLAGS)	
 
 $(VTF_OBJ_DIR)/%.o: $(VTF_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 clean:
 	-rm -rf $(VTF_OBJ_DIR)

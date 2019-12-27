@@ -24,6 +24,10 @@
 // need this for _alloca
 #include <malloc.h>
 
+#ifdef _LINUX
+#include <new>
+#endif
+
 // need this for memset
 #include <string.h>
 
@@ -38,6 +42,7 @@ typedef signed __int64   int64;
 #endif
 #elif defined _LINUX
 typedef long long	int64;
+typedef int64 __int64; // VXP
 #endif
 
 typedef unsigned char      uint8;
@@ -49,6 +54,7 @@ typedef unsigned __int64   uint64;
 #endif
 #elif defined _LINUX
 typedef unsigned long long uint64;
+typedef uint64 __uint64; // VXP
 #endif
 
 

@@ -217,10 +217,11 @@ enum IVP_RETURN_TYPE {
 #define IVP_CDECL       /* set this to whatever you need to satisfy your linker */
 
 #if defined(LINUX)
-	extern "C" {
-	    void free(void *) __THROW;
-	    void *memset( void *, int, unsigned int) __THROW;
-	};
+	// VXP: Wut? 
+	//extern "C" { 
+	//    void free(void *) __THROW; 
+	//    void *memset( void *, int, unsigned int) __THROW; 
+	//}; 
 #else
 #if !defined(__MWERKS__) || !defined(__POWERPC__)
 #	include <malloc.h>

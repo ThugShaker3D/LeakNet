@@ -80,22 +80,22 @@ hk_math_$(ARCH).$(LIBEXT): $(HK_MATH) $(HK_GAUSS) $(HK_VECTOR3) $(HK_LCP) $(HK_I
 	$(ARCMD) $@ $(HK_MATH) $(HK_GAUSS) $(HK_VECTOR3) $(HK_LCP) $(HK_INCR) $(HK_QUATERNION)
 
 $(HK_MATH_OBJ_DIR)/%.o: $(HK_MATH_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 $(HK_GAUSS_OBJ_DIR)/%.o: $(HK_GAUSS_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 $(HK_VECTOR3_OBJ_DIR)/%.o: $(HK_VECTOR3_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 $(HK_LCP_OBJ_DIR)/%.o: $(HK_LCP_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 $(HK_INCR_OBJ_DIR)/%.o: $(HK_INCR_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 $(HK_QUATERNION_OBJ_DIR)/%.o: $(HK_QUATERNION_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 clean:
 	-rm -rf $(HK_BASE_OBJ_DIR)

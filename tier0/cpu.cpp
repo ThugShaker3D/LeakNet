@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2002, Valve LLC, All rights reserved. ============
+//========= Copyright ï¿½ 1996-2002, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -220,7 +220,11 @@ static int64 CalculateClockSpeed()
 	int64 freq =(int64)CalculateCPUFreq();
 	if ( freq == 0 ) // couldn't calculate clock speed
 	{
+#ifdef _WIN32
 		Error( "Unable to determine CPU Frequency\n" );
+#elif _LINUX
+		perror( "Unable to determine CPU Frequency\n" );
+#endif
 	}
 	return freq;
 #endif
