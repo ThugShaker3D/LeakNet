@@ -22,7 +22,7 @@
 
 
 #define BLINK_INTERVAL 2.0
-#define PLANTED_C4_MODEL "models/battery.mdl"
+#define PLANTED_C4_MODEL "models/Items/battery.mdl"
 
 int g_sModelIndexC4Glow = -1;
 
