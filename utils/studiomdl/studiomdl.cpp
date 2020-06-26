@@ -4568,6 +4568,23 @@ void Cmd_LimitRotation( )
 	g_numlimitrotation++;
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: specify bones to store, even if nothing references them
+//-----------------------------------------------------------------------------
+
+void Cmd_DefineBone( )
+{
+	// bone name
+	GetToken (false);
+	strcpyn( g_importbone[g_numimportbones].name, token );
+
+	// parent name
+	GetToken (false);
+	strcpyn( g_importbone[g_numimportbones].parent, token );
+
+	g_numimportbones++;
+}
+
 /*
 =================
 =================
@@ -5257,6 +5274,10 @@ void ParseScript (void)
 		else if (!_stricmp( token, "$limitrotation" ))
 		{
 			Cmd_LimitRotation( );
+		}
+		else if (!_stricmp( token, "$definebone" ))
+		{
+			Cmd_DefineBone( );
 		}
 		else if (!_stricmp( token, "$opaque" ))
 		{
