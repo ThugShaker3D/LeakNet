@@ -1,0 +1,1 @@
+fxc.exe /Dmain=main /Emain /Tps_2_0 /nologo /Fhtmpshader.h ..\..\materialsystem\stdshaders\hsv_ps20.fxc

@@ -265,7 +265,22 @@ sub RenameMain
 sub GetShaderType
 {
 	local( $shadername ) = shift;
-	if( $shadername =~ m/ps20/i )
+	if( $shadername =~ m/ps30/i )
+	{
+		if( $debug )
+		{
+			return "ps_3_sw";
+		}
+		else
+		{
+			return "ps_3_0";
+		}
+	}
+	elsif( $shadername =~ m/ps20b/i )
+	{
+		return "ps_2_b";
+	}
+	elsif( $shadername =~ m/ps20/i )
 	{
 		if( $debug )
 		{
@@ -286,6 +301,17 @@ sub GetShaderType
 	elsif( $shadername =~ m/ps14/i )
 	{
 		return "ps_1_4";
+	}
+	elsif( $shadername =~ m/vs30/i )
+	{
+		if( $debug )
+		{
+			return "vs_3_sw";
+		}
+		else
+		{
+			return "vs_3_0";
+		}
 	}
 	elsif( $shadername =~ m/vs20/i )
 	{
@@ -492,7 +518,6 @@ for( $i = 0; $i < $numCombos; $i++ )
 		}
 		$cmd .= "/nologo ";
 	#	$cmd .= "/Gp ";  # predication
-		$cmd .= "/LD "; # VXP: Load dx dll
 		if( $fxc_filename =~ /ps20/i && $forcehalf )
 		{
 			$cmd .= "/Gpp "; # use half everywhere
