@@ -7190,6 +7190,7 @@ static const char *BlendModeToString( int blendMode )
 void CShaderAPIDX8::SpewBoardState()
 {
 #ifdef DEBUG_BOARD_STATE
+#if 0
 	if (0)
 	{
 		static ID3DXFont* pFont = 0;
@@ -7274,6 +7275,7 @@ void CShaderAPIDX8::SpewBoardState()
 
 		return;
 	}
+#endif // 0
 
 #if 0
 	Vector4D *pVec1 = &m_DynamicState.m_pVertexShaderConstant[VERTEX_SHADER_MODELVIEW];

@@ -492,6 +492,7 @@ for( $i = 0; $i < $numCombos; $i++ )
 		}
 		$cmd .= "/nologo ";
 	#	$cmd .= "/Gp ";  # predication
+		$cmd .= "/LD "; # VXP: Load dx dll
 		if( $fxc_filename =~ /ps20/i && $forcehalf )
 		{
 			$cmd .= "/Gpp "; # use half everywhere
