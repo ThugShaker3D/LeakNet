@@ -58,6 +58,7 @@ struct MaterialSystem_Config_t
  								// 80 for dx8
  								// 81 for dx8 with ps1.4
  								// 90 for dx9 with ps2.0
+								// 95 for dx9 with ps3.0 and vs3.0
 								// 0 means use max possible
 	// render budgets
 	int m_MaxWorldMegabytes;
