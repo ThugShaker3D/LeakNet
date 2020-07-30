@@ -520,7 +520,9 @@ public:
 	bool SupportsVertexAndPixelShaders() const;
 	bool SupportsPixelShaders_1_4() const;
 	bool SupportsPixelShaders_2_0() const;
+	bool SupportsPixelShaders_3_0() const;
 	bool SupportsVertexShaders_2_0() const;
+	bool SupportsVertexShaders_3_0() const;
 	bool SupportsPartialTextureDownload() const;
 	bool SupportsStateSnapshotting() const;
 	int  MaximumAnisotropicLevel() const;
@@ -803,9 +805,11 @@ private:
 		bool m_HasSetDeviceGammaRamp;
 		bool m_SupportsVertexShaders;
 		bool m_SupportsVertexShaders_2_0;
+		bool m_SupportsVertexShaders_3_0;
 		bool m_SupportsPixelShaders;
 		bool m_SupportsPixelShaders_1_4;
 		bool m_SupportsPixelShaders_2_0;
+		bool m_SupportsPixelShaders_3_0;
 		CompressedTextureState_t m_SupportsCompressedTextures;
 		bool m_bSupportsAnisotropicFiltering;
 		int	 m_nMaxAnisotropy;
@@ -2540,6 +2544,13 @@ void CShaderAPIDX8::ComputeDXSupportLevel()
 	// NOTE: Support level is actually DX level * 10 + subversion
 	// So, 70 = DX7, 80 = DX8, 81 = DX8 w/ 1.4 pixel shaders, etc.
 	// NOTE: 82 = NVidia nv3x cards, which can't run dx9 fast	
+
+	if ( m_Caps.m_SupportsVertexShaders_3_0 && m_Caps.m_SupportsPixelShaders_3_0 )
+	{
+		m_Caps.m_DXSupportLevel = 95;
+		return;
+	}
+
 	const CPUInformation& pi = GetCPUInformation();
 	double CPUSpeedMhz = pi.m_Speed / 1000000.0;
 
@@ -2658,13 +2669,17 @@ bool CShaderAPIDX8::DetermineHardwareCaps( )
 #ifdef DX8_COMPATABILITY_MODE
 	m_Caps.m_SupportsPixelShaders_1_4 = false;
 	m_Caps.m_SupportsPixelShaders_2_0 = false;
+	m_Caps.m_SupportsPixelShaders_3_0 = false;
 	m_Caps.m_SupportsVertexShaders_2_0 = false;
+	m_Caps.m_SupportsVertexShaders_3_0 = false;
 	m_Caps.m_SupportsMipmappedCubemaps = false;
 #else
 	m_Caps.m_SupportsPixelShaders_1_4 = (D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 1) &&
 		(D3DSHADER_VERSION_MINOR( caps.PixelShaderVersion ) >= 4);
 	m_Caps.m_SupportsPixelShaders_2_0 = D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 2;
+	m_Caps.m_SupportsPixelShaders_3_0 = D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 3;
 	m_Caps.m_SupportsVertexShaders_2_0 = D3DSHADER_VERSION_MAJOR( caps.VertexShaderVersion ) >= 2;
+	m_Caps.m_SupportsVertexShaders_3_0 = D3DSHADER_VERSION_MAJOR( caps.VertexShaderVersion ) >= 3;
 	m_Caps.m_SupportsMipmappedCubemaps = ( caps.TextureCaps & D3DPTEXTURECAPS_MIPCUBEMAP ) ? true : false;
 #endif
 	if ( D3DSupportsCompressedTextures() )
@@ -2880,8 +2895,8 @@ void CShaderAPIDX8::SpewDriverInfo() const
 	hr = m_pD3DDevice->GetDeviceCaps( &caps );
 	hr = m_pD3D->GetAdapterIdentifier( m_DisplayAdapter, D3DENUM_WHQL_LEVEL, &ident );
 
-	Warning("Shader API DX8 Driver Info:\n\nDriver : %s Version : %d\n", 
-		ident.Driver, ident.DriverVersion );
+	Warning("Shader API DX%d Driver Info:\n\nDriver : %s Version : %d\n", 
+		GetDXSupportLevel(), ident.Driver, ident.DriverVersion );
 	Warning("Driver Description :  %s\n", ident.Description );
 	Warning("Chipset version %d %d %d %d\n\n", 
 		ident.VendorId, ident.DeviceId, ident.SubSysId, ident.Revision );
@@ -2949,6 +2964,65 @@ void CShaderAPIDX8::SpewDriverInfo() const
 
 	Warning( "vendor id: 0x%x\n", m_nVendorId );
 	Warning( "device id: 0x%x\n", m_nDeviceId );
+
+	Warning( "\nHardware Caps :\n" );
+	Warning( "m_NumTextureUnits: %d\n", m_Caps.m_NumTextureUnits );
+	Warning( "m_NumTextureStages: %d\n", m_Caps.m_NumTextureStages );
+	Warning( "m_HasSetDeviceGammaRamp: %s\n", m_Caps.m_HasSetDeviceGammaRamp ? "Y" : "N" );
+	Warning( "m_SupportsVertexShaders: %s\n", m_Caps.m_SupportsVertexShaders ? "Y" : "N" );
+	Warning( "m_SupportsVertexShaders_2_0: %s\n", m_Caps.m_SupportsVertexShaders_2_0 ? "Y" : "N" );
+	Warning( "m_SupportsVertexShaders_3_0: %s\n", m_Caps.m_SupportsVertexShaders_3_0 ? "Y" : "N" );
+	Warning( "m_SupportsPixelShaders: %s\n", m_Caps.m_SupportsPixelShaders ? "Y" : "N" );
+	Warning( "m_SupportsPixelShaders_1_4: %s\n", m_Caps.m_SupportsPixelShaders_1_4 ? "Y" : "N" );
+	Warning( "m_SupportsPixelShaders_2_0: %s\n", m_Caps.m_SupportsPixelShaders_2_0 ? "Y" : "N" );
+	Warning( "m_SupportsPixelShaders_3_0: %s\n", m_Caps.m_SupportsPixelShaders_3_0 ? "Y" : "N" );
+
+	switch ( m_Caps.m_SupportsCompressedTextures )
+	{
+	case COMPRESSED_TEXTURES_ON:
+		Warning( "m_SupportsCompressedTextures: COMPRESSED_TEXTURES_ON\n" );
+		break;
+	case COMPRESSED_TEXTURES_OFF:
+		Warning( "m_SupportsCompressedTextures: COMPRESSED_TEXTURES_OFF\n" );
+		break;
+	case COMPRESSED_TEXTURES_NOT_INITIALIZED:
+		Warning( "m_SupportsCompressedTextures: COMPRESSED_TEXTURES_NOT_INITIALIZED\n" );
+		break;
+	}
+
+	Warning( "m_bSupportsAnisotropicFiltering: %s\n", m_Caps.m_bSupportsAnisotropicFiltering ? "Y" : "N" );
+	Warning( "m_nMaxAnisotropy: %d\n", m_Caps.m_nMaxAnisotropy );
+	Warning( "m_MaxTextureWidth: %d\n", m_Caps.m_MaxTextureWidth );
+	Warning( "m_MaxTextureHeight: %d\n", m_Caps.m_MaxTextureHeight );
+	Warning( "m_MaxTextureAspectRatio: %d\n", m_Caps.m_MaxTextureAspectRatio );
+	Warning( "m_MaxPrimitiveCount: %d\n", m_Caps.m_MaxPrimitiveCount );
+	Warning( "m_ZBiasSupported: %s\n", m_Caps.m_ZBiasSupported ? "Y" : "N" );
+	Warning( "m_SlopeScaledDepthBiasSupported: %s\n", m_Caps.m_SlopeScaledDepthBiasSupported ? "Y" : "N" );
+	Warning( "m_SupportsMipmapping: %s\n", m_Caps.m_SupportsMipmapping ? "Y" : "N" );
+	Warning( "m_SupportsOverbright: %s\n", m_Caps.m_SupportsOverbright ? "Y" : "N" );
+	Warning( "m_SupportsCubeMaps: %s\n", m_Caps.m_SupportsCubeMaps ? "Y" : "N" );
+	Warning( "m_NumPixelShaderConstants: %d\n", m_Caps.m_NumPixelShaderConstants );
+	Warning( "m_NumVertexShaderConstants: %d\n", m_Caps.m_NumVertexShaderConstants );
+	Warning( "m_TextureMemorySize: %d\n", m_Caps.m_TextureMemorySize );
+	Warning( "m_MaxNumLights: %d\n", m_Caps.m_MaxNumLights );
+	Warning( "m_SupportsHardwareLighting: %s\n", m_Caps.m_SupportsHardwareLighting ? "Y" : "N" );
+	Warning( "m_MaxBlendMatrices: %d\n", m_Caps.m_MaxBlendMatrices );
+	Warning( "m_MaxBlendMatrixIndices: %d\n", m_Caps.m_MaxBlendMatrixIndices );
+	Warning( "m_MaxVertexShaderBlendMatrices: %d\n", m_Caps.m_MaxVertexShaderBlendMatrices );
+	Warning( "m_SupportsMipmappedCubemaps: %s\n", m_Caps.m_SupportsMipmappedCubemaps ? "Y" : "N" );
+	Warning( "m_SupportsNonPow2Textures: %s\n", m_Caps.m_SupportsNonPow2Textures ? "Y" : "N" );
+	Warning( "m_MaxBlendMatrices: %d\n", m_Caps.m_DXSupportLevel );
+	Warning( "m_PreferDynamicTextures: %s\n", m_Caps.m_PreferDynamicTextures ? "Y" : "N" );
+	Warning( "m_HasProjectedBumpEnv: %s\n", m_Caps.m_HasProjectedBumpEnv ? "Y" : "N" );
+	Warning( "m_MaxUserClipPlanes: %d\n", m_Caps.m_MaxUserClipPlanes );
+	Warning( "m_SupportsSRGB: %s\n", m_Caps.m_SupportsSRGB ? "Y" : "N" );
+	Warning( "m_SupportsFatTextures: %s\n", m_Caps.m_SupportsFatTextures ? "Y" : "N" );
+	Warning( "m_SupportsHDR: %s\n", m_Caps.m_SupportsHDR ? "Y" : "N" );
+	Warning( "m_bSupportsSpheremapping: %s\n", m_Caps.m_bSupportsSpheremapping ? "Y" : "N" );
+	Warning( "m_UseFastClipping: %s\n", m_Caps.m_UseFastClipping ? "Y" : "N" );
+	Warning( "m_pShaderDLL: %s\n", m_Caps.m_pShaderDLL );
+	Warning( "m_bFastZReject: %s\n", m_Caps.m_bFastZReject ? "Y" : "N" );
+	Warning( "m_bNeedsATICentroidHack: %s\n", m_Caps.m_bNeedsATICentroidHack ? "Y" : "N" );
 }
 
 
@@ -3059,6 +3133,15 @@ bool CShaderAPIDX8::SupportsPixelShaders_2_0() const
 	return m_Caps.m_SupportsPixelShaders_2_0;
 }
 
+bool CShaderAPIDX8::SupportsPixelShaders_3_0() const
+{
+	if ( (ShaderUtil()->GetConfig().dxSupportLevel != 0) &&
+		 (GetDXSupportLevel() < 95) )
+		return false;
+
+	return m_Caps.m_SupportsPixelShaders_3_0;
+}
+
 bool CShaderAPIDX8::SupportsVertexShaders_2_0() const 
 {
 	if ((ShaderUtil()->GetConfig().dxSupportLevel != 0) &&
@@ -3066,6 +3149,15 @@ bool CShaderAPIDX8::SupportsVertexShaders_2_0() const
 		return false;
 
 	return m_Caps.m_SupportsVertexShaders_2_0;
+}
+
+bool CShaderAPIDX8::SupportsVertexShaders_3_0() const
+{
+	if ( (ShaderUtil()->GetConfig().dxSupportLevel != 0) &&
+		 (GetDXSupportLevel() < 95) )
+		return false;
+
+	return m_Caps.m_SupportsVertexShaders_3_0;
 }
 
 bool CShaderAPIDX8::SupportsPartialTextureDownload() const
