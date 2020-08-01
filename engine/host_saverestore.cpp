@@ -669,7 +669,8 @@ bool CSaveRestore::LoadGame( const char *pName )
 
 	if ( !validload )
 	{
-		Host_Disconnect();
+	//	Host_Disconnect(); // VXP: Not needed, because disconnect routine needs HS_RUN state, not HS_LOADGAME
+		Con_Printf( "Save file %s is not valid\n", name );
 		return false;
 	}
 
