@@ -2652,8 +2652,8 @@ bool CShaderAPIDX8::DetermineHardwareCaps( )
 	m_Caps.m_HasProjectedBumpEnv = ( caps.TextureCaps & D3DPTEXTURECAPS_NOPROJECTEDBUMPENV ) == 0;
 
 	m_Caps.m_HasSetDeviceGammaRamp = (caps.Caps2 & D3DCAPS2_CANCALIBRATEGAMMA) != 0;
-	m_Caps.m_SupportsVertexShaders = ((caps.VertexShaderVersion >> 8) & 0xFF) >= 1;
-	m_Caps.m_SupportsPixelShaders = ((caps.PixelShaderVersion >> 8) & 0xFF) >= 1;
+	m_Caps.m_SupportsVertexShaders = D3DSHADER_VERSION_MAJOR( caps.VertexShaderVersion ) >= 1;
+	m_Caps.m_SupportsPixelShaders = D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 1;
 
 #ifdef DX8_COMPATABILITY_MODE
 	m_Caps.m_SupportsPixelShaders_1_4 = false;
@@ -2661,9 +2661,10 @@ bool CShaderAPIDX8::DetermineHardwareCaps( )
 	m_Caps.m_SupportsVertexShaders_2_0 = false;
 	m_Caps.m_SupportsMipmappedCubemaps = false;
 #else
-	m_Caps.m_SupportsPixelShaders_1_4 = (caps.PixelShaderVersion & 0xffff) >= 0x0104;
-	m_Caps.m_SupportsPixelShaders_2_0 = (caps.PixelShaderVersion & 0xffff) >= 0x0200;
-	m_Caps.m_SupportsVertexShaders_2_0 = ( caps.VertexShaderVersion & 0xffff ) >= 0x0200;
+	m_Caps.m_SupportsPixelShaders_1_4 = (D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 1) &&
+		(D3DSHADER_VERSION_MINOR( caps.PixelShaderVersion ) >= 4);
+	m_Caps.m_SupportsPixelShaders_2_0 = D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 2;
+	m_Caps.m_SupportsVertexShaders_2_0 = D3DSHADER_VERSION_MAJOR( caps.VertexShaderVersion ) >= 2;
 	m_Caps.m_SupportsMipmappedCubemaps = ( caps.TextureCaps & D3DPTEXTURECAPS_MIPCUBEMAP ) ? true : false;
 #endif
 	if ( D3DSupportsCompressedTextures() )
@@ -2888,8 +2889,8 @@ void CShaderAPIDX8::SpewDriverInfo() const
 	Warning("Display mode : %d x %d (%s)\n", 
 		m_Mode.m_Width, m_Mode.m_Height, ShaderUtil()->ImageFormatInfo(m_Mode.m_Format).m_pName );
 	Warning("Vertex Shader Version : %d.%d Pixel Shader Version : %d.%d\n",
-		(caps.VertexShaderVersion >> 8) && 0xFF, caps.VertexShaderVersion & 0xFF,
-		(caps.PixelShaderVersion >> 8) & 0xFF, caps.PixelShaderVersion & 0xFF);
+		D3DSHADER_VERSION_MAJOR( caps.VertexShaderVersion ), D3DSHADER_VERSION_MINOR( caps.VertexShaderVersion ),
+		D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ), D3DSHADER_VERSION_MINOR( caps.PixelShaderVersion ) );
 	Warning("\nDevice Caps :\n");
 	Warning("CANBLTSYSTONONLOCAL %s CANRENDERAFTERFLIP %s HWRASTERIZATION %s\n",
 		(caps.DevCaps & D3DDEVCAPS_CANBLTSYSTONONLOCAL) ? " Y " : " N ",

@@ -3009,8 +3009,36 @@ int BuildGobalBonetable( )
 	int m, n;
 	int	iError = 0;
 
-	// union of all used bones
 	g_numbones = 0;
+
+	// insert predefined bones first
+	for (i = 0; i < g_numimportbones; i++)
+	{
+		k = findGlobalBone( g_importbone[i].name );
+		if (k == -1)
+		{
+			k = g_numbones;
+			strcpyn( g_bonetable[k].name, g_importbone[i].name );
+			if ( strlen( g_importbone[i].parent ) == 0 )
+			{
+				g_bonetable[k].parent = -1;
+			}
+			else
+			{
+				// FIXME: This won't work if the imported bone refers to
+				// another imported bone which is further along in the list
+				g_bonetable[k].parent = findGlobalBone( g_importbone[i].parent );
+				if ( g_bonetable[k].parent == -1 )
+				{
+					Warning("Imported bone %s tried to access parent bone %s and failed!\n",
+						g_importbone[i].name, g_importbone[i].parent );
+				}
+			}
+			g_numbones++;
+		}
+	}
+
+	// union of all used bones
 	for (i = 0; i < g_numsources; i++)
 	{
 		s_source_t *psource = g_source[i];

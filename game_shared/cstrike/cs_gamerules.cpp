@@ -1365,7 +1365,8 @@ ConVar ammo_flashbang_max( "ammo_flashbang_max", "1", FCVAR_REPLICATED );
 		// See if the map has func_buyzone entities
 		// Used by CBasePlayer::HandleSignals() to support maps without these entities
 		
-		if ( gEntList.FindEntityByClassname( NULL, "func_buyzone" ) )
+		if ( gEntList.FindEntityByClassname( NULL, "func_buy_zone" ) ||
+			 gEntList.FindEntityByClassname( NULL, "func_buyzone" ) )
 			m_bMapHasBuyZone = true;
 		else
 			m_bMapHasBuyZone = false;
@@ -2228,7 +2229,8 @@ ConVar ammo_flashbang_max( "ammo_flashbang_max", "1", FCVAR_REPLICATED );
 
 		// See if the map has func_buyzone entities
 		// Used by CBasePlayer::HandleSignals() to support maps without these entities
-		if ( gEntList.FindEntityByClassname( NULL, "func_buyzone" ) )
+		if ( gEntList.FindEntityByClassname( NULL, "func_buy_zone" ) ||
+			 gEntList.FindEntityByClassname( NULL, "func_buyzone" ) )
 		{
 			m_bMapHasBuyZone = true;
 		}

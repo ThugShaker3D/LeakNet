@@ -69,6 +69,9 @@ void IVP_Core::get_surface_speed_on_test(const IVP_U_Float_Point *point_cs,
     speed_cs.inline_calc_cross_product(rot_speed_cs,point_cs);
     this->m_world_f_core_last_psi.inline_vmult3(&speed_cs,speed_out_ws); // transform to world coords
     speed_out_ws->add(center_speed_ws);
+
+    IVP_U_Float_Point test_point = speed_out_ws;
+    IVP_ASSERT( !isnan( test_point.k[0] ) && !isnan( test_point.k[1] ) && !isnan( test_point.k[2] ) );
 }
 
 void IVP_Core::get_surface_speed_ws( const IVP_U_Point *position_ws_in, IVP_U_Float_Point *speed_ws_out) {
@@ -590,10 +593,20 @@ void IVP_Core::rot_push_core_cs(const IVP_U_Float_Point *rot_impulse_cs)
 // #+# too many calls to this function
 void IVP_Core::commit_all_async_pushes(){   
 
-    this->rot_speed.add(&this->rot_speed_change);
-    this->speed.add(&this->speed_change);
-    this->speed_change.set_to_zero(); 
+    // VXP: Suggestion from DmitRex
+    // Clamping the change speeds in (-MAX_PLAUSIBLE_LEN, MAX_PLAUSIBLE_LEN)
+    IVP_DOUBLE tmpRotSpeedChangeLen = this->rot_speed_change.real_length();
+    IVP_DOUBLE tmpSpeedChangeLen = this->speed_change.real_length();
+
+    if ( !isnan( tmpRotSpeedChangeLen ) && tmpRotSpeedChangeLen < MAX_PLAUSIBLE_LEN && tmpRotSpeedChangeLen > -MAX_PLAUSIBLE_LEN )
+        this->rot_speed.add( &this->rot_speed_change );
+
+    if ( !isnan( tmpSpeedChangeLen ) && tmpSpeedChangeLen < MAX_PLAUSIBLE_LEN && tmpSpeedChangeLen > -MAX_PLAUSIBLE_LEN )
+        this->speed.add( &this->speed_change );
+
     this->rot_speed_change.set_to_zero();
+    this->speed_change.set_to_zero();
+
     IVP_IF(1){
     	core_plausible_check();
     }
@@ -774,10 +787,13 @@ IVP_Vec_PCore::IVP_Vec_PCore(const IVP_Core *pc,const IVP_U_Float_Point *p){
 }
 
 void IVP_Core::calc_calc(){
-    IVP_ASSERT(get_rot_inertia()->real_length() > P_DOUBLE_EPS);
     IVP_U_Float_Hesse *iri = (IVP_U_Float_Hesse *)get_inv_rot_inertia();
-
     const IVP_U_Float_Point *ri = get_rot_inertia();
+
+    IVP_DOUBLE ri_rl = ri->real_length();
+    IVP_ASSERT( !isnan( ri_rl ) );
+    IVP_ASSERT( !isinf( ri_rl ) );
+    IVP_ASSERT( ri_rl > P_DOUBLE_EPS );
 
     iri->set( 1.0f/ri->k[0],1.0f/ri->k[1], 1.0f/ri->k[2]);
     iri->hesse_val = 1.0f/get_mass();
@@ -1113,11 +1129,15 @@ void IVP_Core::update_exact_mindist_events_of_core(){
 }
 
 void IVP_Core::set_mass(IVP_FLOAT new_mass){
-  IVP_DOUBLE factor = new_mass/ this->get_mass();
-  IVP_U_Float_Hesse *ri = (IVP_U_Float_Hesse *)get_rot_inertia();
-  ri->mult( factor );
-  ri->hesse_val = new_mass;
-  this->calc_calc();
+    IVP_FLOAT old_mass = this->get_mass();
+    IVP_DOUBLE factor = 1.0f;
+    if ( old_mass != 0.0f )
+        factor = new_mass / old_mass;
+
+    IVP_U_Float_Hesse *ri = (IVP_U_Float_Hesse *)this->get_rot_inertia();
+    ri->mult( factor );
+    ri->hesse_val = new_mass;
+    this->calc_calc();
 }
 
 void IVP_Core::core_plausible_check() {

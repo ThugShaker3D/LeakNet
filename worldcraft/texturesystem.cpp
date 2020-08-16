@@ -22,6 +22,8 @@
 #include "WADTypes.h"
 #include "Worldcraft.h"
 
+#include "FileSystem.h"
+#include "FileSystem_WC.h"
 
 #pragma warning(disable:4244)
 
@@ -410,6 +412,27 @@ void CTextureSystem::SetActiveGroup(const char *pcszName)
 //-----------------------------------------------------------------------------
 void CTextureSystem::LoadAllGraphicsFiles(void)
 { 
+	// VXP: Only once please
+	static bool s_bOnce = false;
+
+	if ( !s_bOnce )
+	{
+		s_bOnce = true;
+		for ( int i = 0; i < Options.configs.nConfigs; i++ )
+		{
+			CGameConfig* pConfig = Options.configs.Configs[i];
+			char buf[MAX_PATH];
+
+			Q_snprintf( buf, MAX_PATH, "%s\\hl2", pConfig->m_szGameExeDir );
+			g_pFileSystem->AddSearchPath( buf, "GAME", PATH_ADD_TO_HEAD );
+
+			if ( pConfig->m_szModDir && *pConfig->m_szModDir != '\0' )
+			{
+				g_pFileSystem->AddSearchPath( pConfig->m_szModDir, "GAME", PATH_ADD_TO_HEAD );
+			}
+		}
+	}
+
 	for (int i = 0; i < Options.textures.nTextureFiles; i++)
 	{
 		LoadGraphicsFile(Options.textures.TextureFiles[i]);

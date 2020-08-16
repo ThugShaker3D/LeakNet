@@ -185,6 +185,14 @@ struct s_renamebone_t
 EXTERN s_renamebone_t g_renamedbone[MAXSTUDIOSRCBONES];
 const char *RenameBone( const char *pName ); // returns new name if available, else return pName.
 
+EXTERN int g_numimportbones;
+struct s_importbone_t
+{
+	char			name[MAXSTUDIONAME];
+	char			parent[MAXSTUDIONAME];
+};
+EXTERN s_importbone_t g_importbone[MAXSTUDIOSRCBONES];
+
 struct s_bbox_t
 {
 	char			name[MAXSTUDIONAME];		// bone name

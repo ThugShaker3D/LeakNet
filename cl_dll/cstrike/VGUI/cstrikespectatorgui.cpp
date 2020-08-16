@@ -118,7 +118,7 @@ void CCSSpectatorGUI::Update()
 		(C_BasePlayer::GetLocalPlayer()->GetTeamNumber() == TEAM_CT) )
 	{
 		_snwprintf ( szText, sizeof( szText ), L"$%i", C_CSPlayer::GetLocalCSPlayer()->GetAccount() );
-		szText[63] = 0;
+		szText[62] = 0; // VXP: Not 63 you dummy dum
 
 		SetLabelText( "extrainfo", szText );
 	}
