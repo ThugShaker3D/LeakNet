@@ -31,7 +31,7 @@
 //#include "VGui_int.h"
 #include "gl_matsysiface.h"
 #include "materialsystem/imaterialsystemhardwareconfig.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

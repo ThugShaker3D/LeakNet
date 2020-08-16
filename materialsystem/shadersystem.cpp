@@ -25,7 +25,7 @@
 #include "vmatrix.h"
 #include "imaterialinternal.h"
 #include "vstdlib/strtools.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 // NOTE: This must be the last file included!
 #include "tier0/memdbgon.h"

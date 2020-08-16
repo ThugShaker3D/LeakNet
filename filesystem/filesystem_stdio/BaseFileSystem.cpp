@@ -9,7 +9,7 @@
 #include "characterset.h"
 #include "tier0/dbg.h"
 #include "tier0/vprof.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

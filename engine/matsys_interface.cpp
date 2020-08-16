@@ -22,7 +22,7 @@
 #include "lightcache.h"
 #include "vstdlib/random.h"
 #include "gl_texture.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 // Start the frame count at one so stuff gets updated the first frame
 int                     r_framecount = 1;               // used for dlight + lightstyle push checking

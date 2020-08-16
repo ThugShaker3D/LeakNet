@@ -43,7 +43,7 @@
 #include "vstdlib/strtools.h"
 #include "icvar.h"
 #include "stdshaders/common_hlsl_cpp_consts.h" // hack hack hack!
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 // NOTE: This must be the last file included!!!
 #include "tier0/memdbgon.h"

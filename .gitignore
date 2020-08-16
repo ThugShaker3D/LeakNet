@@ -31,6 +31,12 @@ UpgradeLog*.htm
 #*.filters # VXP: .filters actually needed for folder structure of projects
 enc_temp_folder/
 
+# Linux
+linux/obj/
+linux/*.so
+linux/*.txt
+linux/*.a
+
 
 *.bak
 *.exp

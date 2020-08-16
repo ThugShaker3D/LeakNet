@@ -27,7 +27,7 @@
 #include "utlsymbol.h"
 #include <malloc.h>
 #include "filesystem.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "mempool.h"
 #include "ishaderutil.h"
 #include "vtf/vtf.h"

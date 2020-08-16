@@ -350,7 +350,7 @@ template<int SIZE>
 class bf_write_static : public bf_write
 {
 public:
-	inline bf_write_static() : bf_write(m_Data, SIZE) {}
+	inline bf_write_static() : bf_write(m_pData, SIZE) {}
 
 	char	m_StaticData[SIZE];
 };

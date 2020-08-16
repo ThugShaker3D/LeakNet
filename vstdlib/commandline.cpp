@@ -11,7 +11,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 #include <stdio.h>
 #include <stdlib.h>

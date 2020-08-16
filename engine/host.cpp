@@ -72,7 +72,7 @@
 #include "tmessage.h"
 #include "cl_ents.h"
 #include "tier0/vprof.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 #include "materialsystem/imaterialsystemhardwareconfig.h"
 #include "glquake.h"
 #include "staticpropmgr.h"

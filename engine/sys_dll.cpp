@@ -35,7 +35,7 @@
 #include "gl_matsysiface.h"
 #include "tier0/vcrmode.h"
 #include <Color.h>
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 #include "cmd.h"
 #include "glquake.h"
 

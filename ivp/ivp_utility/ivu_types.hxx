@@ -45,7 +45,12 @@
        Exactly DEBUG or NDEBUG has to be defined, check Makefile
 #endif
 
-#define CORE __asm { int 3 }  // VXP: Step into the debugger
+// VXP: Step into the debugger
+#if defined( _WIN32 )
+#	define CORE __asm { int 3 }
+#elif defined( _LINUX )
+#	define CORE __asm__ __volatile__ ( "int3" );
+#endif // _WIN32
 
 #if defined (PSXII)
 #	if defined (__MWERKS__)

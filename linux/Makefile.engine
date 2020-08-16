@@ -153,7 +153,7 @@ PUBLIC_OBJS = \
 	$(PUBLIC_OBJ_DIR)/mem_fgets.o \
 	$(PUBLIC_OBJ_DIR)/mempool.o \
 	$(PUBLIC_OBJ_DIR)/networkvar.o \
-	$(PUBLIC_OBJ_DIR)/resource_file.o \
+#	$(PUBLIC_OBJ_DIR)/resource_file.o \
 	$(PUBLIC_OBJ_DIR)/tgawriter.o \
 	$(PUBLIC_OBJ_DIR)/utlbuffer.o \
 	$(PUBLIC_OBJ_DIR)/utlsymbol.o \
@@ -186,19 +186,19 @@ engine_$(ARCH).$(SHLIBEXT): $(ENGINE_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(COMMON
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(ENGINE_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(COMMON_OBJS) $(SND_OBJS) $(LDFLAGS) $(CPP_LIB)
 
 $(ENGINE_OBJ_DIR)/%.o: $(ENGINE_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(TIER0_OBJ_DIR)/%.o: $(TIER0_PUBLIC_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(COMMON_OBJ_DIR)/%.o: $(COMMON_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(SND_OBJ_DIR)/%.o: $(SND_SRC_DIR)/%.cpp
-	$(DO_CC) -I$(SND_SRC_DIR)
+	$(DO_CC) -I$(SND_SRC_DIR) $(SHLIBCFLAGS) 
 
 clean:
 	-rm -rf $(ENGINE_OBJ_DIR)

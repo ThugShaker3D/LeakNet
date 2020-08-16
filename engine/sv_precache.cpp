@@ -10,7 +10,7 @@
 #include "sv_precache.h"
 #include "networkstringtablecontainerserver.h"
 #include "host.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 
 void SV_PrecacheInfo_f();

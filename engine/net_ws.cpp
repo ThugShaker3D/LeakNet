@@ -8,7 +8,7 @@
 #include "vstdlib/random.h"
 #include "host.h"
 #include "convar.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 #if defined( _WIN32 )
 

@@ -37,7 +37,7 @@
 #include "dt_send_eng.h"
 #include "PlayerState.h"
 #include "irecipientfilter.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "tier0/vprof.h"
 
 // memdbgon must be the last include file in a .cpp file!!!

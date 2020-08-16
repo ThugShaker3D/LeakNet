@@ -22,7 +22,7 @@
 #include "server.h"
 #include "sys.h"
 #include "baseautocompletefilelist.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 #include "utlbuffer.h"
 #include "tier0/memalloc.h"
 

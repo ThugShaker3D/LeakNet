@@ -13,7 +13,7 @@
 #include "tier0/vcrmode.h"
 #include "engine_hlds_api.h"
 #include "filesystem_engine.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 #ifndef SWDS
 #include "sys_mainwind.h"
 #include "vgui/isystem.h"

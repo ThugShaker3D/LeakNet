@@ -35,7 +35,7 @@
 #include "demo.h"
 #include "tier0/vprof.h"
 #include "proto_version.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
