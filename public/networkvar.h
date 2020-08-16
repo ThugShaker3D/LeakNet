@@ -427,42 +427,42 @@ private:
 
 		bool operator !() const 
 		{ 
-			return !m_Value.Get(); 
+			return !CNetworkHandleBase<Type, Changer>::m_Value.Get(); 
 		}
 		
 		operator Type*() const 
 		{ 
-			return static_cast< Type* >( m_Value.Get() );
+			return static_cast< Type* >( CNetworkHandleBase<Type, Changer>::m_Value.Get() );
 		}
 
 		const Type* Set( const Type *val )
 		{
-			if ( m_Value != val )
+			if ( CNetworkHandleBase<Type, Changer>::m_Value != val )
 			{
 				NetworkStateChanged();
-				m_Value = val;
+				CNetworkHandleBase<Type, Changer>::m_Value = val;
 			}
 			return val;
 		}
 		
 		Type* Get() const 
 		{ 
-			return static_cast< Type* >( m_Value.Get() );
+			return static_cast< Type* >( CNetworkHandleBase<Type, Changer>::m_Value.Get() );
 		}
 
 		Type* operator->() const 
 		{ 
-			return static_cast< Type* >( m_Value.Get() );
+			return static_cast< Type* >( CNetworkHandleBase<Type, Changer>::m_Value.Get() );
 		}
 
 		bool operator==( const Type *val ) const 
 		{
-			return m_Value == val; 
+			return CNetworkHandleBase<Type, Changer>::m_Value == val; 
 		}
 
 		bool operator!=( const Type *val ) const 
 		{
-			return m_Value != val;
+			return CNetworkHandleBase<Type, Changer>::m_Value != val;
 		}
 	};
 
