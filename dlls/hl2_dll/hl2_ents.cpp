@@ -1,6 +1,6 @@
 //====== Copyright © 1996-2003, Valve Corporation, All rights reserved. =======
 //
-// HL1 Speaker entity. 
+// VXP: Old HL2 entities that has been used in WC mappack
 //
 //=============================================================================
 
@@ -18,6 +18,7 @@
 #include "engine/IEngineSound.h"
 #include "ndebugoverlay.h"
 #include "soundscape.h"
+#include "globalstate.h"
 
 #define SPEAKER_START_SILENT			1	// wait for trigger 'on' to start announcements
 
@@ -224,3 +225,78 @@ bool CSpeakerOld::KeyValue( const char* szKeyName, const char* szValue )
 	else
 		return BaseClass::KeyValue( szKeyName, szValue );
 }
+
+//
+// ===================================================================================
+
+
+// ===================================================================================
+//
+// Render parameters trigger
+//
+// This entity will copy its render parameters (renderfx, rendermode, rendercolor, renderamt)
+// to its targets when triggered.
+//
+
+
+// Flags to indicate masking off various render parameters that are normally copied to the targets
+#define SF_RENDER_MASKFX	(1<<0)
+#define SF_RENDER_MASKAMT	(1<<1)
+#define SF_RENDER_MASKMODE	(1<<2)
+#define SF_RENDER_MASKCOLOR	(1<<3)
+
+class CRenderFxManager : public CBaseEntity
+{
+	DECLARE_CLASS( CRenderFxManager, CBaseEntity );
+public:
+	void	Spawn( void );
+	void	Use( CBaseEntity* pActivator, CBaseEntity* pCaller, USE_TYPE useType, float value );
+
+	// Input handlers.
+	void	InputActivate( inputdata_t& inputdata );
+
+	DECLARE_DATADESC();
+};
+
+BEGIN_DATADESC( CRenderFxManager )
+DEFINE_INPUTFUNC( CRenderFxManager, FIELD_VOID, "Activate", InputActivate ),
+END_DATADESC()
+
+LINK_ENTITY_TO_CLASS( env_render, CRenderFxManager );
+
+
+void CRenderFxManager::Spawn( void )
+{
+	AddSolidFlags( FSOLID_NOT_SOLID );
+	SetMoveType( MOVETYPE_NONE );
+	m_fEffects |= EF_NODRAW;
+}
+
+
+void CRenderFxManager::Use( CBaseEntity* pActivator, CBaseEntity* pCaller, USE_TYPE useType, float value )
+{
+	if ( m_target != NULL_STRING )
+	{
+		CBaseEntity* pEntity = NULL;
+		while ( (pEntity = gEntList.FindEntityByName( pEntity, STRING( m_target ), NULL )) != NULL )
+		{
+			if ( !HasSpawnFlags( SF_RENDER_MASKFX ) )
+				pEntity->m_nRenderFX = m_nRenderFX;
+			if ( !HasSpawnFlags( SF_RENDER_MASKAMT ) )
+				pEntity->SetRenderColorA( GetRenderColor().a );
+			if ( !HasSpawnFlags( SF_RENDER_MASKMODE ) )
+				pEntity->m_nRenderMode = m_nRenderMode;
+			if ( !HasSpawnFlags( SF_RENDER_MASKCOLOR ) )
+				pEntity->m_clrRender = m_clrRender;
+		}
+	}
+}
+
+
+void CRenderFxManager::InputActivate( inputdata_t& inputdata )
+{
+	Use( inputdata.pActivator, inputdata.pCaller, USE_ON, 0 );
+}
+
+//
+// ===================================================================================
