@@ -318,7 +318,7 @@ PUBLIC_OBJS = \
        $(PUBLIC_OBJ_DIR)/mem_fgets.o \
        $(PUBLIC_OBJ_DIR)/mempool.o \
        $(PUBLIC_OBJ_DIR)/networkvar.o \
-       $(PUBLIC_OBJ_DIR)/resource_file.o \
+       #$(PUBLIC_OBJ_DIR)/resource_file.o \
        $(PUBLIC_OBJ_DIR)/rope_physics.o \
        $(PUBLIC_OBJ_DIR)/server_class.o \
        $(PUBLIC_OBJ_DIR)/simple_physics.o \

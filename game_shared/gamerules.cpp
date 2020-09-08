@@ -345,7 +345,7 @@ bool CGameRules::SwitchToNextBestWeapon( CBaseCombatCharacter *pPlayer, CBaseCom
 
 CBaseCombatWeapon *CGameRules::GetNextBestWeapon( CBaseCombatCharacter *pPlayer, CBaseCombatWeapon *pCurrentWeapon )
 {
-	return false;
+	return NULL;
 }
 
 bool CGameRules::ShouldCollide( int collisionGroup0, int collisionGroup1 )

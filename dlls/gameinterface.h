@@ -12,6 +12,10 @@
 #pragma once
 #endif
 
+#ifdef _LINUX
+#define random random_valve // stdlib.h defined random(), and so does vstdlib/random.h
+#endif
+
 class IFileSystem;				// include FileSystem.h
 class IUniformRandomStream;		// include vstdlib/random.h
 class IEngineSound;				// include engine/IEngineSound.h

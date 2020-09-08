@@ -8,7 +8,7 @@
 #include "cbase.h"
 #include "multiplay_gamerules.h"
 #include "gameeventdefs.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #ifdef CLIENT_DLL
 
@@ -217,7 +217,7 @@ END_NETWORK_TABLE()
 			if ( !pCurrentWeapon->CanHolster() )
 			{
 				// can't put this gun away right now, so can't switch.
-				return false;
+				return NULL;
 			}
 
 			iCurrentWeight = pCurrentWeapon->GetWeight();

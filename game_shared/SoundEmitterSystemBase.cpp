@@ -5,7 +5,7 @@
 //=============================================================================
 
 #include "cbase.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "filesystem.h"
 #include "utldict.h"
 #include "interval.h"

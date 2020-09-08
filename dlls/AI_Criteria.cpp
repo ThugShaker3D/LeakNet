@@ -1,7 +1,7 @@
 #include "cbase.h"
 #include "AI_Criteria.h"
 #include "ai_speech.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "engine/IEngineSound.h"
 
 //-----------------------------------------------------------------------------

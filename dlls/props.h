@@ -59,7 +59,7 @@ public:
 //-----------------------------------------------------------------------------
 class CBreakableProp : public CBaseProp
 {
-	typedef CBaseProp BaseClass;
+//	typedef CBaseProp BaseClass; // VXP: DECLARE_CLASS already has it
 public:
 	DECLARE_CLASS( CBreakableProp, CBaseProp );
 	DECLARE_SERVERCLASS();

@@ -5,7 +5,7 @@
 //=============================================================================
 
 #include "cbase.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "engine/IEngineSound.h"
 #include "SoundEmitterSystemBase.h"
 #include "igamesystem.h"
