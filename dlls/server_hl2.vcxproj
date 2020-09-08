@@ -2275,7 +2275,7 @@ if exist $(TargetDir)server.dll copy $(TargetDir)server.dll ..\..\cstrike\bin\se
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug TF2|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug CounterStrike|Win32'">true</ExcludedFromBuild>
     </ClCompile>
-    <ClCompile Include="hl2_dll\speaker.cpp" />
+    <ClCompile Include="hl2_dll\hl2_ents.cpp" />
     <ClCompile Include="hl2_dll\SpotlightEnd.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release CounterStrike|Win32'">true</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release TF2|Win32'">true</ExcludedFromBuild>
