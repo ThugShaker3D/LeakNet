@@ -28,7 +28,7 @@
 #include "physics_prop_ragdoll.h"
 #include "physics_impact_damage.h"
 #include "saverestore_utlvector.h"
-#include "EventQueue.h"
+#include "eventqueue.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

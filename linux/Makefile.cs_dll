@@ -162,7 +162,7 @@ GAME_OBJS = \
         $(GAME_OBJ_DIR)/grenadethrown.o \
         $(GAME_OBJ_DIR)/guntarget.o \
         $(GAME_OBJ_DIR)/h_ai.o \
-        $(GAME_OBJ_DIR)/h_battery.o \
+        #$(GAME_OBJ_DIR)/h_battery.o \
         $(GAME_OBJ_DIR)/h_cycler.o \
         $(GAME_OBJ_DIR)/h_export.o \
         $(GAME_OBJ_DIR)/hierarchy.o \
@@ -444,28 +444,28 @@ cs_$(ARCH).$(SHLIBEXT): $(GAME_SHARED_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(KEYFR
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@ $(GAME_SHARED_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(KEYFRAME_OBJS) $(GAME_OBJS) $(GAME_SHARED_CSTRIKE_OBJS) $(CSTRIKE_OBJS) $(LDFLAGS) $(CPP_LIB)
 
 $(GAME_OBJ_DIR)/%.o: $(GAME_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(CSTRIKE_OBJ_DIR)/%.o: $(CSTRIKE_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(TIER0_OBJ_DIR)/%.o: $(TIER0_PUBLIC_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(KEYFRAME_OBJ_DIR)/%.o: $(KEYFRAME_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(GAME_SHARED_OBJ_DIR)/%.o: $(GAME_SHARED_SRC_DIR)/%.cpp
-	$(DO_CC) 
+	$(DO_CC)  $(SHLIBCFLAGS) 
 
 $(GAME_SHARED_CSTRIKE_OBJ_DIR)/%.o: $(GAME_SHARED_CSTRIKE_SRC_DIR)/%.cpp
-	$(DO_CC) 
+	$(DO_CC)  $(SHLIBCFLAGS) 
 
 $(GAME_SHARED_HL2_OBJ_DIR)/%.o: $(GAME_SHARED_HL2_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 clean:
 	-rm -rf $(GAME_OBJ_DIR)

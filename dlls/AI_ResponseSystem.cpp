@@ -8,7 +8,7 @@
 #include "AI_ResponseSystem.h"
 #include "igamesystem.h"
 #include "AI_Criteria.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "filesystem.h"
 #include "utldict.h"
 #include "ai_speech.h"

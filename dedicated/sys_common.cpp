@@ -17,7 +17,7 @@
 #include "filesystem.h"
 #include "ifilesystem.h"
 #include "vstdlib/strtools.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 
 static long		hDLLThirdParty	= 0L;

@@ -36,6 +36,7 @@ linux/obj/
 linux/*.so
 linux/*.txt
 linux/*.a
+linux/hlds_*
 
 
 *.bak

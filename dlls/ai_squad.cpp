@@ -265,7 +265,7 @@ CAI_BaseNPC *CAI_Squad::SquadMemberInRange( const Vector &vecLocation, float flD
 		if (m_hSquadMember[i] != NULL && (vecLocation - m_hSquadMember[i]->GetLocalOrigin() ).Length2D() <= flDist)
 			return m_hSquadMember[i];
 	}
-	return false;
+	return NULL;
 }
 
 //-------------------------------------
