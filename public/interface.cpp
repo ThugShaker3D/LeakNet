@@ -145,6 +145,13 @@ CSysModule	*Sys_LoadModule( const char *pModuleName )
 
 	if( !hDLL )
 	{
+		const char *pError = dlerror();
+		if ( pError )
+		{
+			printf( "dlerror(): %s\n", pError );
+		}
+
+
 		char str[512];
 #ifdef _WIN32
 		Q_snprintf( str, sizeof(str), "%s.dll", pModuleName );

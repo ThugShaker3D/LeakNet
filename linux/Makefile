@@ -60,7 +60,8 @@ ifeq "$(HOSTNAME)" "alfred_linux"
 else
 	CC=gcc
 	CPLUS=g++
-	CPP_LIB=/usr/lib/gcc/x86_64-linux-gnu/9/libstdc++.a
+	#CPP_LIB=/usr/lib/gcc/x86_64-linux-gnu/9/libstdc++.a
+	CPP_LIB=-lstdc++
 endif
 
 #ARCH_CFLAGS_I486="-mcpu=i586 -mmmx -msse"
