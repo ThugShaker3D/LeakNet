@@ -8,16 +8,25 @@
 // Purpose: 
 //=============================================================================
 
+#if defined( _WIN32 )
 #include <windows.h>		// for WideCharToMultiByte and MultiByteToWideChar
+#elif defined( _LINUX )
+#include <wchar.h>
+#endif // _LINUX
 
-#include <KeyValues.h>
-#include "FileSystem.h"
+#include <keyvalues.h>
+#include "filesystem.h"
 #include <vstdlib/IKeyValuesSystem.h>
 
 #include <Color.h>
 #include <assert.h>
 #include <stdlib.h>
+#if defined( _WIN32 )
 #include <direct.h>			// for _mkdir
+#elif defined( _LINUX )
+#include <sys/stat.h>
+#define _mkdir mkdir
+#endif // _LINUX
 #include "tier0/mem.h"
 #include "utlvector.h"
 #include "utlbuffer.h"
@@ -436,7 +445,11 @@ bool KeyValues::SaveToFile( IBaseFileSystem *filesystem, const char *resourceNam
 			Q_strncat(szBuf, currentFileName, pathSize);
 
 			// make sure the first path is created
+#if defined( _WIN32 )
 			_mkdir(szBuf);
+#elif defined( _LINUX )
+			_mkdir(szBuf, 0755);
+#endif
 
 			// increment the parse point to create the next directory (if any)
 			currentFileName += (pathSize + 1);
@@ -547,6 +560,7 @@ void KeyValues::RecursiveSaveToFile( IBaseFileSystem *filesystem, FileHandle_t f
 				}
 			case TYPE_WSTRING:
 				{
+#ifdef _WIN32
 					if ( dat->m_wsValue )
 					{
 						static char buf[KEYVALUES_TOKEN_SIZE];
@@ -565,6 +579,7 @@ void KeyValues::RecursiveSaveToFile( IBaseFileSystem *filesystem, FileHandle_t f
 							filesystem->Write("\"\n", 2, f);
 						}
 					}
+#endif // _WIN32
 					break;
 				}
 
@@ -734,7 +749,11 @@ KeyValues *KeyValues::CreateNewKey()
 	}
 
 	char buf[12];
+#ifdef _WIN32
 	itoa(newID, buf, 10);
+#elif _LINUX
+	Q_snprintf( buf, sizeof( buf ), "%d", newID ); // VXP: TODO: Probably make this the main option
+#endif // _LINUX
 
 	return CreateKey( buf );
 }
@@ -841,7 +860,12 @@ int KeyValues::GetInt( const char *keyName, int defaultValue )
 		case TYPE_STRING:
 			return atoi(dat->m_sValue);
 		case TYPE_WSTRING:
+#ifdef _WIN32
 			return _wtoi(dat->m_wsValue);
+#elif _LINUX
+			DevMsg( "KeyValues::GetInt(): Implement _wtoi" ); // VXP: TODO: Implement _wtoi
+			return 0;
+#endif // _LINUX
 		case TYPE_FLOAT:
 			return (int)dat->m_flValue;
 		case TYPE_INT:
@@ -929,6 +953,7 @@ const char *KeyValues::GetString( const char *keyName, const char *defaultValue 
 			break;
 		case TYPE_WSTRING:
 		{
+#ifdef _WIN32
 			// convert the string to char *, set it for future use, and return it
 			static char buf[512];
 			int result = ::WideCharToMultiByte(CP_UTF8, 0, dat->m_wsValue, -1, buf, 512, NULL, NULL);
@@ -940,6 +965,7 @@ const char *KeyValues::GetString( const char *keyName, const char *defaultValue 
 			{
 				return defaultValue;
 			}
+#endif // _WIN32
 			break;
 		}
 		case TYPE_STRING:
@@ -955,6 +981,7 @@ const char *KeyValues::GetString( const char *keyName, const char *defaultValue 
 
 const wchar_t *KeyValues::GetWString( const char *keyName, const wchar_t *defaultValue)
 {
+#ifdef _WIN32
 	KeyValues *dat = FindKey( keyName, false );
 	if ( dat )
 	{
@@ -992,6 +1019,9 @@ const wchar_t *KeyValues::GetWString( const char *keyName, const wchar_t *defaul
 		
 		return (const wchar_t* )dat->m_wsValue;
 	}
+#elif _LINUX
+	DevMsg( "KeyValues::GetWString(): Implement me!\n" ); // VXP: TODO: Implement wide char functions
+#endif // _LINUX
 	return defaultValue;
 }
 

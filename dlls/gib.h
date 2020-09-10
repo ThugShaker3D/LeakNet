@@ -17,7 +17,7 @@
 //=============================================================================
 
 #include "baseanimating.h"
-#include "Sprite.h"
+#include "sprite.h"
 
 extern CBaseEntity *CreateRagGib( const char *szModel, const Vector &vecOrigin, const QAngle &vecAngles, const Vector &vecForce );
 

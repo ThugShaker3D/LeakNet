@@ -11,9 +11,9 @@
 //=============================================================================
 
 #include <vstdlib/IKeyValuesSystem.h>
-#include <KeyValues.h>
-#include "MemPool.h"
-#include "UtlSymbol.h"
+#include <keyvalues.h>
+#include "mempool.h"
+#include "utlsymbol.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>

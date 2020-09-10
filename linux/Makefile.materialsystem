@@ -9,10 +9,12 @@ SOURCE_SHADER_DSP=../shaderlib/shaderlib.dsp
 
 MAT_SRC_DIR=$(SOURCE_DIR)/materialsystem
 TIER0_PUBLIC_SRC_DIR=$(SOURCE_DIR)/public/tier0
+VSTDLIB_PUBLIC_SRC_DIR=$(SOURCE_DIR)/vstdlib
 SHADER_SRC_DIR=$(SOURCE_DIR)/shaderlib
 
 MAT_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem
 TIER0_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem/tier0
+VSTDLIB_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem/vstdlib
 PUBLIC_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem/public
 SHADER_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem/shader
 
@@ -43,15 +45,18 @@ MAT_OBJS = \
 TIER0_OBJS = \
 	$(TIER0_OBJ_DIR)/memoverride.o 
 
+VSTDLIB_OBJS = \
+	$(VSTDLIB_OBJ_DIR)/KeyValuesSystem.o 
+
 PUBLIC_OBJS = \
 	$(PUBLIC_OBJ_DIR)/characterset.o \
 	$(PUBLIC_OBJ_DIR)/convar.o \
 	$(PUBLIC_OBJ_DIR)/filesystem_helpers.o \
 	$(PUBLIC_OBJ_DIR)/imageloader.o \
 	$(PUBLIC_OBJ_DIR)/interface.o \
+	$(PUBLIC_OBJ_DIR)/keyvalues.o \
 	$(PUBLIC_OBJ_DIR)/mathlib.o \
 	$(PUBLIC_OBJ_DIR)/mempool.o \
-	#$(PUBLIC_OBJ_DIR)/resource_file.o \
 	$(PUBLIC_OBJ_DIR)/tgaloader.o \
 	$(PUBLIC_OBJ_DIR)/tgawriter.o \
 	$(PUBLIC_OBJ_DIR)/utlbuffer.o \
@@ -71,17 +76,21 @@ dirs:
 	-mkdir $(MAT_OBJ_DIR)
 	-mkdir $(PUBLIC_OBJ_DIR)
 	-mkdir $(TIER0_OBJ_DIR)
+	-mkdir $(VSTDLIB_OBJ_DIR)
 	-mkdir $(SHADER_OBJ_DIR)
 	$(CHECK_DSP) $(SOURCE_DSP)
 	$(CHECK_DSP) $(SOURCE_SHADER_DSP)
 
-materialsystem_$(ARCH).$(SHLIBEXT): $(MAT_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(SHADER_OBJS)
-	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(MAT_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(SHADER_OBJS) $(LDFLAGS) $(CPP_LIB) 
+materialsystem_$(ARCH).$(SHLIBEXT): $(MAT_OBJS) $(TIER0_OBJS) $(VSTDLIB_OBJS) $(PUBLIC_OBJS) $(SHADER_OBJS)
+	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(MAT_OBJS) $(TIER0_OBJS) $(VSTDLIB_OBJS) $(PUBLIC_OBJS) $(SHADER_OBJS) $(LDFLAGS) $(CPP_LIB) 
 
 $(MAT_OBJ_DIR)/%.o: $(MAT_SRC_DIR)/%.cpp
 	$(DO_CC) $(SHLIBCFLAGS)
 
 $(TIER0_OBJ_DIR)/%.o: $(TIER0_PUBLIC_SRC_DIR)/%.cpp
+	$(DO_CC) $(SHLIBCFLAGS)
+
+$(VSTDLIB_OBJ_DIR)/%.o: $(VSTDLIB_PUBLIC_SRC_DIR)/%.cpp
 	$(DO_CC) $(SHLIBCFLAGS)
 
 $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp

@@ -907,7 +907,7 @@ bool CAmbientGeneric::KeyValue( const char *szKeyName, const char *szValue )
 
 // =================== ROOM SOUND FX ==========================================
 #include "igamesystem.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "filesystem.h"
 
 #define SOUNDSCAPE_MANIFEST_FILE				"scripts/soundscapes_manifest.txt"

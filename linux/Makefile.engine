@@ -153,7 +153,6 @@ PUBLIC_OBJS = \
 	$(PUBLIC_OBJ_DIR)/mem_fgets.o \
 	$(PUBLIC_OBJ_DIR)/mempool.o \
 	$(PUBLIC_OBJ_DIR)/networkvar.o \
-#	$(PUBLIC_OBJ_DIR)/resource_file.o \
 	$(PUBLIC_OBJ_DIR)/tgawriter.o \
 	$(PUBLIC_OBJ_DIR)/utlbuffer.o \
 	$(PUBLIC_OBJ_DIR)/utlsymbol.o \

@@ -8,7 +8,7 @@
 
 #include "cbase.h"
 #include "EnvLaser.h"
-#include "Sprite.h"
+#include "sprite.h"
 
 LINK_ENTITY_TO_CLASS( env_laser, CEnvLaser );
 
