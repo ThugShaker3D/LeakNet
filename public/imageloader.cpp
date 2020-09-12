@@ -1692,11 +1692,11 @@ void GenerateMipmapLevels( unsigned char* pSrc, unsigned char* pDst, int width,
 	}
 }
 
-#ifdef _WIN32
+#if defined( _WIN32 )
 void ImageLoader::
-#elif _LINUX
+#elif defined( _LINUX )
 void 
-#endif
+#endif // _LINUX
 	ConvertIA88ImageToNormalMapRGBA8888( unsigned char *src, int width, 
 														int height, unsigned char *dst,
 														float bumpScale )

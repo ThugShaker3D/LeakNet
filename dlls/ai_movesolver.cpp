@@ -13,7 +13,7 @@
 
 //-----------------------------------------------------------------------------
 
-#ifdef _WIN32
+#if defined( _WIN32 )
 inline float round( float f )
 {
 	return (float)( (int)( f + 0.5 ) );

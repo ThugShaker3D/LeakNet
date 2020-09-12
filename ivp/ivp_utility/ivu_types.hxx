@@ -50,7 +50,7 @@
 #	define CORE __asm { int 3 }
 #elif defined( _LINUX )
 #	define CORE __asm__ __volatile__ ( "int3" );
-#endif // _WIN32
+#endif // _LINUX
 
 #if defined (PSXII)
 #	if defined (__MWERKS__)

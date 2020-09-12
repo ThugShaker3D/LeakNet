@@ -20,11 +20,11 @@
 #include <time.h>
 #endif
 
-#ifdef _WIN32
+#if defined( _WIN32 )
 #pragma warning(push)
 #include <set>
 #pragma warning(pop)
-#endif
+#endif // _WIN32
 
 #ifdef _WIN32
 #pragma once

@@ -23,9 +23,9 @@
 
 #include "tier0/dbg.h"
 #include <string.h>
-#ifdef _WIN32
+#if defined( _WIN32 )
 #include <new.h>
-#elif _LINUX
+#elif defined( _LINUX )
 #include <new>
 #endif // _LINUX
 #include "tier0/platform.h"

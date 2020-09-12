@@ -24,9 +24,9 @@
 // need this for _alloca
 #include <malloc.h>
 
-#ifdef _LINUX
+#if defined( _LINUX )
 #include <new>
-#endif
+#endif // _LINUX
 
 // need this for memset
 #include <string.h>

@@ -120,20 +120,20 @@ FORCEINLINE void VectorClear(vec_t *a)
 
 FORCEINLINE float VectorMaximum(const vec_t *v)
 {
-#ifdef _WIN32 
+#if defined( _WIN32 )
 	return max( v[0], max( v[1], v[2] ) ); 
-#elif _LINUX 
+#elif defined( _LINUX )
 	return fmax( v[0], fmax( v[1], v[2] ) ); // VXP: Ugly 
-#endif 
+#endif // _LINUX
 }
 
 FORCEINLINE float VectorMaximum(const Vector& v)
 {
-#ifdef _WIN32 
+#if defined( _WIN32 )
 	return max( v.x, max( v.y, v.z ) );
-#elif _LINUX 
+#elif defined( _LINUX )
 	return fmax( v.x, fmax( v.y, v.z ) ); // VXP: But anyway
-#endif 
+#endif // _LINUX
 }
 
 FORCEINLINE void VectorScale (const float* in, vec_t scale, float* out)
