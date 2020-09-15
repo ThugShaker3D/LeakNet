@@ -302,6 +302,10 @@ sub GetShaderType
 	{
 		return "ps_1_4";
 	}
+	elsif( $shadername =~ m/ps11/i )
+	{
+		return "ps_1_1";
+	}
 	elsif( $shadername =~ m/vs30/i )
 	{
 		if( $debug )
@@ -334,7 +338,7 @@ sub GetShaderType
 	}
 	else
 	{
-		die;
+		die "\n\nSHADERNAME = $shadername\n\n";
 	}
 }
 
