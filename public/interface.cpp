@@ -145,27 +145,19 @@ CSysModule	*Sys_LoadModule( const char *pModuleName )
 
 	if( !hDLL )
 	{
-#if defined( _LINUX )
-		const char *pError = dlerror();
-		if ( pError )
-		{
-			printf( "dlerror(): %s\n", pError );
-		}
-#endif // _LINUX
-
-
 		char str[512];
 #if defined( _WIN32 )
 		Q_snprintf( str, sizeof(str), "%s.dll", pModuleName );
 		hDLL = LoadLibrary( str );
 #elif defined( _LINUX )
-		_snprintf( str, sizeof(str), "%s_486.so", szAbsoluteModuleName );
+		_snprintf( str, sizeof(str), "%s_i486.so", szAbsoluteModuleName );
                 hDLL = dlopen(str, RTLD_NOW);
 #endif // _LINUX
 // So you can see what the error is in the debugger...
 #ifdef _DEBUG
 		if ( !hDLL )
 		{
+#if defined( _WIN32 )
 			char *lpMsgBuf;
 			
 			FormatMessage( 
@@ -181,6 +173,13 @@ CSysModule	*Sys_LoadModule( const char *pModuleName )
 			);
 
 			LocalFree( (HLOCAL)lpMsgBuf );
+#elif defined( _LINUX )
+			const char *pError = dlerror();
+			if ( pError )
+			{
+				printf( "dlerror(): %s\n", pError );
+			}
+#endif // _LINUX
 		}
 #endif
 	}
