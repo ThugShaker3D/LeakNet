@@ -290,6 +290,7 @@ void Sys_Error (const char *error, ...)
 
 	bReentry = true;
 
+#ifndef SWDS
 	if (isDedicated)
 	{
 		printf( "%s\n", text );
@@ -298,6 +299,9 @@ void Sys_Error (const char *error, ...)
 	{
 		Sys_Printf( "%s\n", text );
 	}
+#else
+	printf( "%s\n", text );
+#endif // SWDS
 
 	g_bInErrorExit = true;
 	
