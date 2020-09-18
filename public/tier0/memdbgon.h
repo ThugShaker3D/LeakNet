@@ -14,30 +14,15 @@
 // SPECIAL NOTE #2: This must be the final include in a .cpp or .h file!!!
 #ifdef _DEBUG
 
-#if defined( _WIN32 )
 #include <tchar.h>
-#elif defined( _LINUX )
-#include <wchar.h>
-#endif // _LINUX
 #include <string.h>
 #include <malloc.h>
-#if defined( _WIN32 )
 #include <crtdbg.h>
-#elif defined( _LINUX )
-#include "memalloc.h"
-#define _NORMAL_BLOCK 1 // VXP: Whatever number it uses
-#define _malloc_dbg( size, blockType, filename, linenumber ) malloc( size )
-#define _realloc_dbg( userData, newSize, blockType, filename, linenumber ) realloc( userData, newSize )
-#define _free_dbg( userData, blockType ) free( userData )
-#define _expand_dbg( userData, newSize, blockType, filename, linenumber ) realloc( userData, newSize ) // VXP: TODO: Is it?
-#define _msize_dbg( userData, blockType ) malloc_usable_size( userData )
-#endif // _LINUX
 
 #include "tier0/memdbgoff.h"
 
 #define MEM_DEBUG_ON 1
 
-#if defined( _WIN32 )
 #undef malloc
 #undef realloc
 #undef calloc
@@ -51,16 +36,6 @@
 #define free(p)			_free_dbg(p, _NORMAL_BLOCK)
 #define _msize(p)		_msize_dbg(p, _NORMAL_BLOCK)
 #define _expand(p, s)	_expand_dbg(p, s, _NORMAL_BLOCK, __FILE__, __LINE__)
-#elif defined( _LINUX )
-inline void* operator new( size_t nSize, int blah, const char *pFileName, int nLine )
-{
-	return g_pMemAlloc->Alloc( nSize, pFileName, nLine );
-}
-inline void* operator new[]( size_t nSize, int blah, const char *pFileName, int nLine )
-{
-	return g_pMemAlloc->Alloc( nSize, pFileName, nLine );
-}
-#endif // _LINUX
 
 
 #if defined(__AFX_H__) && defined(DEBUG_NEW)
