@@ -10,9 +10,17 @@
 
 #include <malloc.h>
 #include <string.h>
-#include "tier0/Dbg.h"
+#include "tier0/dbg.h"
 #include "tier0/memalloc.h"
+#if defined( _WIN32 )
 #include "crtdbg.h"
+#elif defined( _LINUX )
+#define _malloc_dbg( size, blockType, filename, linenumber ) malloc( size )
+#define _realloc_dbg( userData, newSize, blockType, filename, linenumber ) realloc( userData, newSize )
+#define _free_dbg( userData, blockType ) free( userData )
+#define _expand_dbg( userData, newSize, blockType, filename, linenumber ) realloc( userData, newSize ) // VXP: TODO: Is it?
+#define _msize_dbg( userData, blockType ) malloc_usable_size( userData )
+#endif // _LINUX
 #include <map>
 #include <limits.h>
 
@@ -549,17 +557,29 @@ size_t CDbgMemAlloc::GetSize( void *pMem )
 //-----------------------------------------------------------------------------
 long CDbgMemAlloc::CrtSetBreakAlloc( long lNewBreakAlloc )
 {
+#if defined( _WIN32 )
 	return _CrtSetBreakAlloc( lNewBreakAlloc );
+#elif defined( _LINUX )
+	return 0;
+#endif // _LINUX
 }
 
 int CDbgMemAlloc::CrtSetReportMode( int nReportType, int nReportMode )
 {
+#if defined( _WIN32 )
 	return _CrtSetReportMode( nReportType, nReportMode );
+#elif defined( _LINUX )
+	return 0;
+#endif // _LINUX
 }
 
 int CDbgMemAlloc::CrtIsValidHeapPointer( const void *pMem )
 {
+#if defined( _WIN32 )
 	return _CrtIsValidHeapPointer( pMem );
+#elif defined( _LINUX )
+	return 0;
+#endif // _LINUX
 }
 
 int CDbgMemAlloc::CrtCheckMemory( void )
@@ -569,34 +589,56 @@ int CDbgMemAlloc::CrtCheckMemory( void )
 
 int CDbgMemAlloc::CrtSetDbgFlag( int nNewFlag )
 {
+#if defined( _WIN32 )
 	return _CrtSetDbgFlag( nNewFlag );
+#elif defined( _LINUX )
+	return 0;
+#endif // _LINUX
 }
 
 void CDbgMemAlloc::CrtMemCheckpoint( _CrtMemState *pState )
 {
+#if defined( _WIN32 )
 	_CrtMemCheckpoint( pState );
+#endif // _WIN32
 }
 
 // FIXME: Remove when we have our own allocator
 void* CDbgMemAlloc::CrtSetReportFile( int nRptType, void* hFile )
 {
+#if defined( _WIN32 )
 	return (void*)_CrtSetReportFile( nRptType, (_HFILE)hFile );
+#elif defined( _LINUX )
+	return NULL;
+#endif // _LINUX
 }
 
 void* CDbgMemAlloc::CrtSetReportHook( void* pfnNewHook )
 {
+#if defined( _WIN32 )
 	return (void*)_CrtSetReportHook( (_CRT_REPORT_HOOK)pfnNewHook );
+#elif defined( _LINUX )
+	return NULL;
+#endif // _LINUX
 }
 
 int CDbgMemAlloc::CrtDbgReport( int nRptType, const char * szFile,
 		int nLine, const char * szModule, const char * pMsg )
 {
+#if defined( _WIN32 )
 	return _CrtDbgReport( nRptType, szFile, nLine, szModule, pMsg );
+#elif defined( _LINUX )
+	return 0;
+#endif // _LINUX
 }
 
 int CDbgMemAlloc::heapchk()
 {
+#if defined( _WIN32 )
 	return _heapchk();
+#elif defined( _LINUX )
+	return heapchk();
+#endif // _LINUX
 }
 
 //-----------------------------------------------------------------------------

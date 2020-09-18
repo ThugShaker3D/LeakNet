@@ -76,7 +76,13 @@ ARCH_CFLAGS_AMD="-march=k6 -mmmx -msse -msse2 -O3 -pipe -fomit-frame-pointer -ff
 
 ARCH_CFLAGS=$(ARCH_CFLAGS_I486)
 
-BASE_CFLAGS="-fpermissive -D_LINUX -DNDEBUG -Dstricmp=strcasecmp -D_strnicmp=strncasecmp -Dstrnicmp=strncasecmp -D_snprintf=snprintf -D_vsnprintf=vsnprintf -D_stricmp=stricmp -D_strcmpi=strcmpi -D_malloca=_alloca"
+# VXP: Debug
+BASE_CFLAGS="-fpermissive -D_LINUX -DDEBUG -D_DEBUG -Dstricmp=strcasecmp -D_strnicmp=strncasecmp -Dstrnicmp=strncasecmp -D_snprintf=snprintf -D_vsnprintf=vsnprintf -D_stricmp=stricmp -D_strcmpi=strcmpi -D_malloca=_alloca"
+
+# VXP: Release
+#BASE_CFLAGS="-fpermissive -D_LINUX -DNDEBUG -Dstricmp=strcasecmp -D_strnicmp=strncasecmp -Dstrnicmp=strncasecmp -D_snprintf=snprintf -D_vsnprintf=vsnprintf -D_stricmp=stricmp -D_strcmpi=strcmpi -D_malloca=_alloca"
+
+# VXP: Test stuff
 #BASE_CFLAGS="-rdynamic -fpermissive -D_LINUX -DNDEBUG -Dstricmp=strcasecmp -D_strnicmp=strncasecmp -Dstrnicmp=strncasecmp -D_snprintf=snprintf -D_vsnprintf=vsnprintf -D_stricmp=stricmp -D_strcmpi=strcmpi -D_malloca=_alloca"
 #-pipe  -fno-exceptions -fno-rtti
 SHLIBEXT=so

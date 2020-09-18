@@ -47,6 +47,8 @@
 // In case this ever changes
 #define M_PI			3.14159265358979323846
 
+// VXP: Do not do this in Linux. G++ doesn't like that
+#if defined( _WIN32 )
 #ifndef min
 	#define min(a,b)  (((a) < (b)) ? (a) : (b))
 #endif
@@ -54,6 +56,7 @@
 #ifndef max
 	#define max(a,b)  (((a) > (b)) ? (a) : (b))
 #endif
+#endif // _WIN32
 
 #ifdef __cplusplus
 	template< class T >
