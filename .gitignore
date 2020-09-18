@@ -37,6 +37,7 @@ linux/*.so
 linux/*.txt
 linux/*.a
 linux/hlds_*
+*.kdev*
 
 
 *.bak
