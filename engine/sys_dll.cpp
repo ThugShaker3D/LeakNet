@@ -485,11 +485,11 @@ void Sys_InitMemory( void )
 void Sys_LoadPhysicsDLL( void )
 {
 	// Load the dependent components
-	g_PhysicsDLL = FileSystem_LoadModule( "VPHYSICS.DLL" );
+	g_PhysicsDLL = FileSystem_LoadModule( "vphysics" );
 	physicsFactory = Sys_GetFactory( g_PhysicsDLL );
 	if ( !physicsFactory )
 	{
-		Sys_Error( "Sys_LoadPhysicsDLL:  Failed to load VPHYSICS.DLL\n" );
+		Sys_Error( "Sys_LoadPhysicsDLL:  Failed to load VPHYSICS dynamic library\n" );
 	}
 }
 

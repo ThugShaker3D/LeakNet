@@ -264,6 +264,7 @@ void CShaderSystem::LoadAllShaderDLLs( )
 	// Add the shaders to the dictionary of shaders...
 	SetupShaderDictionary( i );
 
+#if defined( _WIN32 ) // VXP: Always load the shaders only on Windows
 	// Always load the debug shader DLL
 	LoadShaderDLL( "stdshader_dbg.dll" );
 
@@ -296,7 +297,9 @@ void CShaderSystem::LoadAllShaderDLLs( )
 	{
 		LoadShaderDLL( "shader_test.dll" );
 	}
-#endif
+#endif // _DEBUG
+
+#endif // _WIN32
 }
 
 

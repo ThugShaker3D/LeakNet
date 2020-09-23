@@ -853,7 +853,9 @@ InitReturnVal_t CMaterialSystem::Init()
 	m_pLocalCubemapTexture = TextureManager()->ErrorTexture();
 
 	// Set up debug materials...
+#if defined( _WIN32 ) // VXP: Do this only for Windows
 	CreateDebugMaterials();
+#endif // _WIN32
 
 	// Set up a default material system config
 	MaterialSystem_Config_t config;
