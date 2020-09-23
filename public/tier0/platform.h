@@ -134,7 +134,11 @@ typedef void * HINSTANCE;
 #endif
 
 // Used to step into the debugger
+#if defined( _WIN32 )
 #define  DebuggerBreak()  __asm { int 3 }
+#elif defined( _LINUX )
+#define  DebuggerBreak()  __asm__ __volatile__( "int $3;" );
+#endif // _LINUX
 
 // C functions for external declarations that call the appropriate C++ methods
 #ifndef EXPORT

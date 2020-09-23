@@ -27,6 +27,7 @@
 #include <sys/stat.h>
 #define _mkdir mkdir
 #endif // _LINUX
+#include "tier0/dbg.h"
 #include "tier0/mem.h"
 #include "utlvector.h"
 #include "utlbuffer.h"
@@ -385,7 +386,9 @@ void KeyValues::UsesEscapeSequences(bool state)
 bool KeyValues::LoadFromFile( IBaseFileSystem *filesystem, const char *resourceName, const char *pathID )
 {
 	assert(filesystem);
+#if defined( _WIN32 )
 	assert(_heapchk() == _HEAPOK);
+#endif // _WIN32
 
 	FileHandle_t f = filesystem->Open(resourceName, "rb", pathID);
 	if (!f)
@@ -1683,4 +1686,4 @@ void KeyValues::operator delete( void *pMem )
 	KeyValuesSystem()->FreeKeyValuesMemory(pMem);
 }
 
-#include "tier0/memdbgon.h"
+//#include "tier0/memdbgon.h" // VXP: Why is this here?

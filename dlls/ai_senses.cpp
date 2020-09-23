@@ -214,7 +214,9 @@ bool CAI_Senses::SeeEntity( CBaseEntity *pSightEnt )
 
 CBaseEntity *CAI_Senses::GetFirstSeenEntity( AISightIter_t *pIter ) const
 { 
+#if defined( _WIN32 )
 	COMPILE_TIME_ASSERT( sizeof( AISightIter_t ) == sizeof( AISightIterVal_t ) );
+#endif // _WIN32
 	
 	AISightIterVal_t *pIterVal = (AISightIterVal_t *)pIter;
 	

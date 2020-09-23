@@ -40,23 +40,6 @@ VSTDLIB_INTERFACE char*	_Q_strstr( const char* file, int line, const char *s1, c
 VSTDLIB_INTERFACE char*	_Q__strupr (const char* file, int line, char *start);
 VSTDLIB_INTERFACE char*	_Q_strlower (const char* file, int line, char *start);
 
-#ifdef _DEBUG
-
-	#define Q_memset(dest, fill, count)		_Q_memset   (__FILE__, __LINE__, (dest), (fill), (count))	
-	#define Q_memcpy(dest, src, count)		_Q_memcpy	(__FILE__, __LINE__, (dest), (src), (count))	
-	#define Q_memmove(dest, src, count)		_Q_memmove	(__FILE__, __LINE__, (dest), (src), (count))	
-	#define Q_memcmp(m1, m2, count)			_Q_memcmp	(__FILE__, __LINE__, (m1), (m2), (count))		
-	#define Q_strlen(str)					_Q_strlen	(__FILE__, __LINE__, (str))				
-	#define Q_strcpy(dest, src)				_Q_strcpy	(__FILE__, __LINE__, (dest), (src))			
-	#define Q_strrchr(s, c)					_Q_strrchr	(__FILE__, __LINE__, (s), (c))				
-	#define Q_strcmp(s1, s2)				_Q_strcmp	(__FILE__, __LINE__, (s1), (s2))			
-	#define Q_stricmp(s1, s2 )				_Q_stricmp	(__FILE__, __LINE__, (s1), (s2) )			
-	#define Q_strstr(s1, search )			_Q_strstr	(__FILE__, __LINE__, (s1), (search) )		
-	#define Q__strupr(start)					_Q__strupr	(__FILE__, __LINE__, (start))				
-	#define Q_strlower(start)				_Q_strlower (__FILE__, __LINE__, (start))				
-
-#else
-
 #ifdef _LINUX
 inline char *_strupr( char *start )
 {
@@ -79,8 +62,24 @@ inline char *_strlwr( char *start )
       }
       return start;
 }
+#endif // _LINUX
 
-#endif
+#ifdef _DEBUG
+
+	#define Q_memset(dest, fill, count)		_Q_memset   (__FILE__, __LINE__, (dest), (fill), (count))	
+	#define Q_memcpy(dest, src, count)		_Q_memcpy	(__FILE__, __LINE__, (dest), (src), (count))	
+	#define Q_memmove(dest, src, count)		_Q_memmove	(__FILE__, __LINE__, (dest), (src), (count))	
+	#define Q_memcmp(m1, m2, count)			_Q_memcmp	(__FILE__, __LINE__, (m1), (m2), (count))		
+	#define Q_strlen(str)					_Q_strlen	(__FILE__, __LINE__, (str))				
+	#define Q_strcpy(dest, src)				_Q_strcpy	(__FILE__, __LINE__, (dest), (src))			
+	#define Q_strrchr(s, c)					_Q_strrchr	(__FILE__, __LINE__, (s), (c))				
+	#define Q_strcmp(s1, s2)				_Q_strcmp	(__FILE__, __LINE__, (s1), (s2))			
+	#define Q_stricmp(s1, s2 )				_Q_stricmp	(__FILE__, __LINE__, (s1), (s2) )			
+	#define Q_strstr(s1, search )			_Q_strstr	(__FILE__, __LINE__, (s1), (search) )		
+	#define Q__strupr(start)					_Q__strupr	(__FILE__, __LINE__, (start))				
+	#define Q_strlower(start)				_Q_strlower (__FILE__, __LINE__, (start))				
+
+#else
 
 inline void		Q_memset (void *dest, int fill, int count)			{ memset( dest, fill, count ); }
 inline void		Q_memcpy (void *dest, const void *src, int count)	{ memcpy( dest, src, count ); }
@@ -95,7 +94,7 @@ inline char*	Q_strstr( const char *s1, const char *search )		{ return (char*)str
 inline char*	Q__strupr (char *start)								{ return _strupr( start ); }
 inline char*	Q_strlower (char *start)							{ return _strlwr( start ); }
 
-#endif
+#endif // _DEBUG
 
 VSTDLIB_INTERFACE int	Q_strncmp (const char *s1, const char *s2, int count);
 VSTDLIB_INTERFACE void	Q_strcat (char *dest, const char *src);

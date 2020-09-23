@@ -5,7 +5,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#ifndef _DEBUG
+#if !defined( _DEBUG ) || defined( _LINUX )
 
 #include <malloc.h>
 #include "tier0/dbg.h"
@@ -207,4 +207,4 @@ int CStdMemAlloc::heapchk()
 }
 
 
-#endif
+#endif // !_DEBUG || _LINUX
