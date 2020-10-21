@@ -166,11 +166,14 @@ if exist "$(TargetDir)$(TargetName).pdb" copy "$(TargetDir)$(TargetName).pdb" ".
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\public\interface.cpp" />
     <ClCompile Include="..\..\public\utlbuffer.cpp" />
+    <ClCompile Include="LeakNetUpdates.cpp" />
     <ClCompile Include="LeakNetUpdatesDialog.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\public\utlbuffer.h" />
+    <ClInclude Include="LeakNetUpdates.h" />
     <ClInclude Include="LeakNetUpdatesDialog.h" />
   </ItemGroup>
   <ItemGroup>

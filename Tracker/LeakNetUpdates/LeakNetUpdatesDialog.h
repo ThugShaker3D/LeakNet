@@ -5,8 +5,8 @@
 // $NoKeywords: $
 //==================================================================
 
-#ifndef LEAKNETUPDATESRDIALOG_H
-#define LEAKNETUPDATESRDIALOG_H
+#ifndef LEAKNETUPDATESDIALOG_H
+#define LEAKNETUPDATESDIALOG_H
 #ifdef _WIN32
 #pragma once
 #endif
@@ -25,8 +25,11 @@ class CLeakNetUpdatesDialog : public vgui::Frame
 
 public:
 	// Construction/destruction
-				CLeakNetUpdatesDialog( vgui::Panel* parent );
-	virtual		~CLeakNetUpdatesDialog( void );
+						CLeakNetUpdatesDialog( vgui::Panel* parent );
+	virtual				~CLeakNetUpdatesDialog( void );
+
+	// displays the dialog, moves it into focus, updates if it has to
+	virtual void		Open( void );
 };
 
-#endif // LEAKNETUPDATESRDIALOG_H
+#endif // LEAKNETUPDATESDIALOG_H
