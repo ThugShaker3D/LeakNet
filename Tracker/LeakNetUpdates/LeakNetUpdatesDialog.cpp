@@ -27,7 +27,9 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 CLeakNetUpdatesDialog::CLeakNetUpdatesDialog( vgui::Panel* parent ) : Frame( parent, "CLeakNetUpdatesDialog" )
 {
-	SetMinimumSize( 564, 384 );
+//	SetPos( 0, 0 );
+//	SetMinimumSize( 564, 384 );
+	LoadControlSettings( "LeakNet/LeakNetUpdatesDialog.res", "PLATFORM" );
 }
 
 CLeakNetUpdatesDialog::~CLeakNetUpdatesDialog( void )
