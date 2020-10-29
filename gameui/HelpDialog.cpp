@@ -56,7 +56,7 @@ void CHelpDialog::OnClose()
 	if (m_pNeverShowAgain->IsSelected())
 	{
 		// write out that we should never show this again
-		system()->SetRegistryInteger("HKEY_CURRENT_USER\\Software\\Valve\\Tracker\\NeverShowHelp", 1);
+		system()->SetRegistryInteger("HKEY_CURRENT_USER\\Software\\LeakNet\\Tracker\\NeverShowHelp", 1);
 	}
 
 	MarkForDeletion();

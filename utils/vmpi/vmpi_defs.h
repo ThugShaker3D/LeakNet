@@ -26,7 +26,7 @@
 #define VMPI_SERVICE_NAME			"Valve MPI Service"
 
 // Stuff in the registry goes under here (in HKEY_LOCAL_MACHINE).
-#define VMPI_SERVICE_KEY			"Software\\Valve\\VMPI"
+#define VMPI_SERVICE_KEY			"Software\\LeakNet\\VMPI"
 
 
 // The VMPI service listens on one of these ports to talk to the UI.
