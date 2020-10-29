@@ -601,7 +601,7 @@ void CStudioRender::R_StudioEyeballGlint( const eyeballstate_t *pstate, IMateria
 
 	// This is necessary to make sure we don't reconstitute the bits
 	// after coming back from a task switch
-	s_GlintTextureRegen.m_pStudioRender = false;
+	s_GlintTextureRegen.m_pStudioRender = NULL;
 
 	// NOTE: Have to bind *after* the redownload, because this ensures
 	// we get the correct copy of the glint texture

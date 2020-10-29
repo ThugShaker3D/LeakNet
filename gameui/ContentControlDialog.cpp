@@ -94,7 +94,7 @@ void CContentControlDialog::ResetPassword()
 {
 	// Set initial value
 	HKEY key;
-	if ( ERROR_SUCCESS == g_pVCR->Hook_RegOpenKeyEx(HKEY_CURRENT_USER, "Software\\Valve\\Half-Life\\Settings", 0, KEY_READ, &key))
+	if ( ERROR_SUCCESS == g_pVCR->Hook_RegOpenKeyEx(HKEY_CURRENT_USER, "Software\\LeakNet\\Half-Life\\Settings", 0, KEY_READ, &key))
 	{
 		DWORD type;
 		DWORD bufSize = sizeof(m_szGorePW);
@@ -223,7 +223,7 @@ void CContentControlDialog::WriteToken( const char *str )
 {
 	// Set initial value
 	HKEY key;
-	if ( ERROR_SUCCESS == g_pVCR->Hook_RegOpenKeyEx(HKEY_CURRENT_USER, "Software\\Valve\\Half-Life\\Settings", 0, KEY_WRITE, &key))
+	if ( ERROR_SUCCESS == g_pVCR->Hook_RegOpenKeyEx(HKEY_CURRENT_USER, "Software\\LeakNet\\Half-Life\\Settings", 0, KEY_WRITE, &key))
 	{
 		DWORD type = REG_SZ;
 		DWORD bufSize = strlen( str ) + 1;

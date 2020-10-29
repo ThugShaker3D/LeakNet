@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2002, Valve LLC, All rights reserved. ============
+//========= Copyright ï¿½ 1996-2002, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -197,7 +197,7 @@ static unsigned char LogicalProcessorsPerPackage(void)
 // for some fraction of a second, then measuring the elapsed number of cycles.
 static int64 CalculateClockSpeed()
 {
-#ifdef _WIN32
+#if defined( _WIN32 )
 	LARGE_INTEGER waitTime, startCount, curCount;
 	QueryPerformanceCounter(&startCount);
 	QueryPerformanceFrequency(&waitTime);
@@ -215,15 +215,15 @@ static int64 CalculateClockSpeed()
 
 	return (end.m_Int64 - start.m_Int64) << scale;
 
-#elif _LINUX
+#elif defined( _LINUX )
 	uint64 CalculateCPUFreq(); // from cpu_linux.cpp
 	int64 freq =(int64)CalculateCPUFreq();
 	if ( freq == 0 ) // couldn't calculate clock speed
 	{
-		Error( "Unable to determine CPU Frequency\n" );
+		perror( "Unable to determine CPU Frequency\n" );
 	}
 	return freq;
-#endif
+#endif // _LINUX
 }
 
 const CPUInformation& GetCPUInformation()

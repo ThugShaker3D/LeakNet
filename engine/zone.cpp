@@ -27,7 +27,7 @@
 #include "filesystem_engine.h"
 #include "sound.h" // just to get at MAX_SFX
 #include "vstdlib/strtools.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 
 void Cache_FreeLow (int new_low_hunk);

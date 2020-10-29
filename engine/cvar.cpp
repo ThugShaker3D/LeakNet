@@ -17,7 +17,7 @@
 #include "filesystem.h"
 #include "filesystem_engine.h"
 #include "demo.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 #include "gameeventmanager.h"
 
 extern ConVar	sv_cheats;

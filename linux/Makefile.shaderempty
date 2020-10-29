@@ -40,10 +40,10 @@ shaderapiempty_$(ARCH).$(SHLIBEXT): $(SHADER_OBJS) $(PUBLIC_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@ $(SHADER_OBJS) $(PUBLIC_OBJS) $(LDFLAGS) $(CPP_LIB)
 
 $(SHADER_OBJ_DIR)/%.o: $(SHADER_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 clean:
 	-rm -rf $(SHADER_OBJ_DIR)

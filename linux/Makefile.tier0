@@ -44,7 +44,7 @@ tier0_$(ARCH).$(SHLIBEXT): $(TIER0_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(TIER0_OBJS)
 
 $(TIER0_OBJ_DIR)/%.o: $(TIER0_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS)
 
 clean:
 	-rm -rf $(TIER0_OBJ_DIR)

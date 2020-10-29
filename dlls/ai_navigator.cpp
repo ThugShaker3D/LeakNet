@@ -711,7 +711,9 @@ bool CAI_Navigator::GetPointAlongPath( Vector *pResult, float distance )
 
 AI_PathNode_t CAI_Navigator::GetNearestNode()
 {
+#if defined( _WIN32 )
 	COMPILE_TIME_ASSERT( (int)AIN_NO_NODE == NO_NODE );
+#endif // _WIN32
 	return (AI_PathNode_t)( GetNetwork()->NearestNodeToNPCAtPoint( GetOuter(), GetLocalOrigin() ) );
 }
 

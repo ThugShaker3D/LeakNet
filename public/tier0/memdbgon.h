@@ -12,7 +12,12 @@
 // by including memdbgoff.h)
 
 // SPECIAL NOTE #2: This must be the final include in a .cpp or .h file!!!
-#ifdef _DEBUG
+
+#if defined( _DEBUG ) && defined( _LINUX )
+#define _msize(p)		malloc_usable_size( p )
+#endif // _DEBUG && _LINUX
+
+#if defined( _DEBUG ) && defined( _WIN32 )
 
 #include <tchar.h>
 #include <string.h>
@@ -88,4 +93,4 @@ inline wchar_t *wcsdup_dbg(const wchar_t *pString, const char *pFileName, unsign
 
 #endif // DBMEM_DEFINED_STRDUP
 
-#endif // _DEBUG
+#endif // _DEBUG && _WIN32

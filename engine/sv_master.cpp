@@ -15,7 +15,7 @@
 #include "server.h"
 #include "master.h"
 #include "proto_oob.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 
 

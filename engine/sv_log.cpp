@@ -19,7 +19,7 @@
 #include "filesystem_engine.h"
 #include "tier0/vcrmode.h"
 #include "sv_main.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 #include <proto_oob.h>
 #include "gameeventmanager.h"
 

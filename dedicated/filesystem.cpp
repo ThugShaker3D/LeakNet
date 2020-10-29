@@ -20,7 +20,7 @@
 #include <string.h>
 #include <malloc.h>
 #include "vstdlib/strtools.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 #include "tier0/dbg.h"
 
 

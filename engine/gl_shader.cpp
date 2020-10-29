@@ -31,7 +31,7 @@
 #include "traceinit.h"
 #include "vid.h"
 #include "sys_dll.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 
 static CMaterialProxyFactory s_MaterialProxyFactory;

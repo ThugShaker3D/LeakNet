@@ -559,7 +559,7 @@ CBaseEntity *CAI_PlayerAlly::FindNearestFriend(bool fPlayer)
 			if( pNPC && pNPC->IsSelected() )
 			{
 				// Don't bother people that are awaiting orders.
-				return false;
+				return NULL;
 			}
 
 			vecCheck = pFriend->GetLocalOrigin();

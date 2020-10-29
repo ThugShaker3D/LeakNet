@@ -23,7 +23,11 @@
 
 #include "tier0/dbg.h"
 #include <string.h>
+#if defined( _WIN32 )
 #include <new.h>
+#elif defined( _LINUX )
+#include <new>
+#endif // _LINUX
 #include "tier0/platform.h"
 
 #pragma warning (disable:4100)

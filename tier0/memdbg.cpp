@@ -6,7 +6,7 @@
 //=============================================================================
 
 
-#ifdef _DEBUG
+#if defined( _DEBUG ) && defined( _WIN32 )
 
 #include <malloc.h>
 #include <string.h>
@@ -678,4 +678,4 @@ void CDbgMemAlloc::DumpStats()
 
 
 
-#endif // _DEBUG
+#endif // _DEBUG && _WIN32

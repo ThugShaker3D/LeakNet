@@ -22,6 +22,119 @@
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
+
+//
+// Node Functions (friend functions)
+//
+
+//-----------------------------------------------------------------------------
+// should make this more programatic and extensible!
+//-----------------------------------------------------------------------------
+int GetNodeLevel( int index )
+{
+    // root
+    if( index == 0 )
+        return 1;
+
+    // [1...4]
+    if( index < 5 )
+        return 2;
+
+    // [5....20]
+    if( index < 21 )
+        return 3;
+
+    // [21....84]
+    if( index < 85 )
+        return 4;
+
+    // error!!!
+    return -1;
+}
+
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+int GetNodeCount( int power )
+{
+    return ( ( 1 << ( power << 1 ) ) / 3 );
+}
+
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+int GetNodeParent( int index )
+{
+	// ( index - 1 ) / 4
+	return ( ( index - 1 ) >> 2 );
+}
+
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+int GetNodeChild( int power, int index, int direction )
+{
+    // ( index * 4 ) + direction
+    return ( ( index << 2 ) + ( direction - 3 ) );
+}
+
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+int GetNodeMinNodeAtLevel( int level )
+{
+    switch( level )
+    {
+    case 1: return 0;
+    case 2: return 1;
+    case 3: return 5;
+    case 4: return 21;
+    default: return -99999;
+    }
+}
+
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+void GetComponentsFromNodeIndex( int index, int *x, int *y )
+{
+	*x = 0;
+	*y = 0;
+
+	for( int shift = 0; index != 0; shift++ )
+	{
+		*x |= ( index & 1 ) << shift;
+		index >>= 1;
+
+		*y |= ( index & 1 ) << shift;
+		index >>= 1;
+	}
+}
+
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+int GetNodeIndexFromComponents( int x, int y )
+{
+	int index = 0;
+
+	// Interleave bits from the x and y values to create the index:
+	
+	int shift;
+	for( shift = 0; x != 0; shift += 2, x >>= 1 )
+	{
+		index |= ( x & 1 ) << shift;
+	}
+
+	for( shift = 1; y != 0; shift += 2, y >>= 1 )
+	{
+		index |= ( y & 1 ) << shift;
+	}
+
+	return index;
+}
+
+
 // For some reason, the global optimizer screws up the recursion here.  disable the global optimizations to fix this.
 // IN VC++ 6.0
 #pragma optimize( "g", off )
@@ -1791,62 +1904,6 @@ bool CCoreDispInfo::CreateWithoutLOD( void )
 }
 
 
-//
-// Node Functions (friend functions)
-//
-
-//-----------------------------------------------------------------------------
-// should make this more programatic and extensible!
-//-----------------------------------------------------------------------------
-int GetNodeLevel( int index )
-{
-    // root
-    if( index == 0 )
-        return 1;
-
-    // [1...4]
-    if( index < 5 )
-        return 2;
-
-    // [5....20]
-    if( index < 21 )
-        return 3;
-
-    // [21....84]
-    if( index < 85 )
-        return 4;
-
-    // error!!!
-    return -1;
-}
-
-
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-int GetNodeCount( int power )
-{
-    return ( ( 1 << ( power << 1 ) ) / 3 );
-}
-
-
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-int GetNodeParent( int index )
-{
-	// ( index - 1 ) / 4
-	return ( ( index - 1 ) >> 2 );
-}
-
-
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-int GetNodeChild( int power, int index, int direction )
-{
-    // ( index * 4 ) + direction
-    return ( ( index << 2 ) + ( direction - 3 ) );
-}
-
-
 //-----------------------------------------------------------------------------
 // Purpose: This function calculates the neighbor node index given the base
 //          node and direction of the neighbor node in the tree.
@@ -1993,62 +2050,6 @@ int GetNodeNeighborNodeFromNeighborSurf( int power, int index, int direction, in
             return -99999;
         }
     }
-}
-
-
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-int GetNodeMinNodeAtLevel( int level )
-{
-    switch( level )
-    {
-    case 1: return 0;
-    case 2: return 1;
-    case 3: return 5;
-    case 4: return 21;
-    default: return -99999;
-    }
-}
-
-
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-void GetComponentsFromNodeIndex( int index, int *x, int *y )
-{
-	*x = 0;
-	*y = 0;
-
-	for( int shift = 0; index != 0; shift++ )
-	{
-		*x |= ( index & 1 ) << shift;
-		index >>= 1;
-
-		*y |= ( index & 1 ) << shift;
-		index >>= 1;
-	}
-}
-
-
-//-----------------------------------------------------------------------------
-//-----------------------------------------------------------------------------
-int GetNodeIndexFromComponents( int x, int y )
-{
-	int index = 0;
-
-	// Interleave bits from the x and y values to create the index:
-	
-	int shift;
-	for( shift = 0; x != 0; shift += 2, x >>= 1 )
-	{
-		index |= ( x & 1 ) << shift;
-	}
-
-	for( shift = 1; y != 0; shift += 2, y >>= 1 )
-	{
-		index |= ( y & 1 ) << shift;
-	}
-
-	return index;
 }
 
 

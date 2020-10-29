@@ -10,7 +10,7 @@
 #include "basecombatweapon.h"
 #include "player.h"			// For gEvilImpulse101 / CBasePlayer
 #include "gamerules.h"		// For g_pGameRules
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "ammodef.h"
 #include "baseviewmodel.h"
 #include "in_buttons.h"

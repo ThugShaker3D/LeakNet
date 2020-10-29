@@ -399,7 +399,9 @@ BASEPTR	CBaseEntity::ThinkSet( BASEPTR func, float thinkTime, const char *szCont
 {
 #if !defined( CLIENT_DLL )
 #ifdef _DEBUG
+#if defined( _WIN32 )
 	COMPILE_TIME_ASSERT( sizeof(func) == 4 );
+#endif // _WIN32
 #endif
 #endif
 

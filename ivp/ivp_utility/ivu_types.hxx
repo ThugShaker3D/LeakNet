@@ -45,7 +45,12 @@
        Exactly DEBUG or NDEBUG has to be defined, check Makefile
 #endif
 
-#define CORE __asm { int 3 }  // VXP: Step into the debugger
+// VXP: Step into the debugger
+#if defined( _WIN32 )
+#	define CORE __asm { int 3 }
+#elif defined( _LINUX )
+#	define CORE __asm__ __volatile__ ( "int3" );
+#endif // _LINUX
 
 #if defined (PSXII)
 #	if defined (__MWERKS__)
@@ -217,10 +222,11 @@ enum IVP_RETURN_TYPE {
 #define IVP_CDECL       /* set this to whatever you need to satisfy your linker */
 
 #if defined(LINUX)
-	extern "C" {
-	    void free(void *) __THROW;
-	    void *memset( void *, int, unsigned int) __THROW;
-	};
+	// VXP: Wut? 
+	//extern "C" { 
+	//    void free(void *) __THROW; 
+	//    void *memset( void *, int, unsigned int) __THROW; 
+	//}; 
 #else
 #if !defined(__MWERKS__) || !defined(__POWERPC__)
 #	include <malloc.h>

@@ -314,7 +314,7 @@ LONG RegViewerSettingsKey( const char *filename, PHKEY phKey, LPDWORD lpdwDispos
 
 	char szModelKey[1024];
 
-	sprintf( szModelKey, "Software\\Valve\\%s\\%s", g_viewerSettings.registrysubkey, szFileName );
+	sprintf( szModelKey, "Software\\LeakNet\\%s\\%s", g_viewerSettings.registrysubkey, szFileName );
 
 	return RegCreateKeyEx(
 		HKEY_CURRENT_USER,	// handle of open key 

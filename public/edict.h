@@ -16,7 +16,7 @@
 #include "const.h"
 #include "iserverentity.h"
 #include "globalvars_base.h"
-#include "engine/ICollideable.h"
+#include "engine/icollideable.h"
 #include "engine/ivmodelinfo.h"
 
 struct edict_t;

@@ -6531,7 +6531,7 @@ CBaseEntity *CAI_BaseNPC::DropItem ( char *pszItemName, Vector vecPos, QAngle ve
 	else
 	{
 		Msg( "DropItem() - Didn't create!\n" );
-		return false;
+		return NULL;
 	}
 
 }

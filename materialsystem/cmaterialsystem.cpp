@@ -43,7 +43,7 @@
 #include "vstdlib/strtools.h"
 #include "icvar.h"
 #include "stdshaders/common_hlsl_cpp_consts.h" // hack hack hack!
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 // NOTE: This must be the last file included!!!
 #include "tier0/memdbgon.h"
@@ -853,7 +853,9 @@ InitReturnVal_t CMaterialSystem::Init()
 	m_pLocalCubemapTexture = TextureManager()->ErrorTexture();
 
 	// Set up debug materials...
+#if defined( _WIN32 ) // VXP: Do this only for Windows
 	CreateDebugMaterials();
+#endif // _WIN32
 
 	// Set up a default material system config
 	MaterialSystem_Config_t config;

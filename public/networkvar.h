@@ -302,14 +302,14 @@ public:
 		return CNetworkVarBase<Type,Changer>::Set( val.m_Value );
 	}
 	
-	inline byte GetR() const { return m_Value.r; }
-	inline byte GetG() const { return m_Value.g; }
-	inline byte GetB() const { return m_Value.b; }
-	inline byte GetA() const { return m_Value.a; }
-	inline void SetR( byte val ) { SetVal( m_Value.r, val ); }
-	inline void SetG( byte val ) { SetVal( m_Value.g, val ); }
-	inline void SetB( byte val ) { SetVal( m_Value.b, val ); }
-	inline void SetA( byte val ) { SetVal( m_Value.a, val ); }
+	inline byte GetR() const { return CNetworkColor32Base<Type, Changer>::m_Value.r; }
+	inline byte GetG() const { return CNetworkColor32Base<Type, Changer>::m_Value.g; }
+	inline byte GetB() const { return CNetworkColor32Base<Type, Changer>::m_Value.b; }
+	inline byte GetA() const { return CNetworkColor32Base<Type, Changer>::m_Value.a; }
+	inline void SetR( byte val ) { SetVal( CNetworkColor32Base<Type, Changer>::m_Value.r, val ); }
+	inline void SetG( byte val ) { SetVal( CNetworkColor32Base<Type, Changer>::m_Value.g, val ); }
+	inline void SetB( byte val ) { SetVal( CNetworkColor32Base<Type, Changer>::m_Value.b, val ); }
+	inline void SetA( byte val ) { SetVal( CNetworkColor32Base<Type, Changer>::m_Value.a, val ); }
 
 protected:
 	inline void SetVal( byte &out, const byte &in )
@@ -345,54 +345,54 @@ public:
 		return CNetworkVarBase<Type,Changer>::Set( val.m_Value );
 	}
 
-	inline float GetX() const { return m_Value.x; }
-	inline float GetY() const { return m_Value.y; }
-	inline float GetZ() const { return m_Value.z; }
-	inline float operator[]( int i ) const { return m_Value[i]; }
+	inline float GetX() const { return CNetworkVectorBase<Type, Changer>::m_Value.x; }
+	inline float GetY() const { return CNetworkVectorBase<Type, Changer>::m_Value.y; }
+	inline float GetZ() const { return CNetworkVectorBase<Type, Changer>::m_Value.z; }
+	inline float operator[]( int i ) const { return CNetworkVectorBase<Type, Changer>::m_Value[i]; }
 
-	inline void SetX( float val ) { DetectChange( m_Value.x, val ); }
-	inline void SetY( float val ) { DetectChange( m_Value.y, val ); }
-	inline void SetZ( float val ) { DetectChange( m_Value.z, val ); }
-	inline void Set( int i, float val ) { DetectChange( m_Value[i], val ); }
+	inline void SetX( float val ) { DetectChange( CNetworkVectorBase<Type, Changer>::m_Value.x, val ); }
+	inline void SetY( float val ) { DetectChange( CNetworkVectorBase<Type, Changer>::m_Value.y, val ); }
+	inline void SetZ( float val ) { DetectChange( CNetworkVectorBase<Type, Changer>::m_Value.z, val ); }
+	inline void Set( int i, float val ) { DetectChange( CNetworkVectorBase<Type, Changer>::m_Value[i], val ); }
 
 	bool operator==( const Type &val ) const 
 	{ 
-		return m_Value == (Type)val; 
+		return CNetworkVectorBase<Type, Changer>::m_Value == (Type)val; 
 	}
 
 	bool operator!=( const Type &val ) const 
 	{
-		return m_Value != (Type)val; 
+		return CNetworkVectorBase<Type, Changer>::m_Value != (Type)val; 
 	}
 
 	const Type operator+( const Type &val ) const 
 	{
-		return m_Value + val; 
+		return CNetworkVectorBase<Type, Changer>::m_Value + val; 
 	}
 
 	const Type operator-( const Type &val ) const
 	{ 
-		return m_Value - val; 
+		return CNetworkVectorBase<Type, Changer>::m_Value - val; 
 	}
 
 	const Type operator*( const Type &val ) const
 	{
-		return m_Value * val; 
+		return CNetworkVectorBase<Type, Changer>::m_Value * val; 
 	}
 
 	const Type& operator*=( float val )
 	{
-		return CNetworkVarBase< Type, Changer >::Set( m_Value * val );
+		return CNetworkVarBase< Type, Changer >::Set( CNetworkVectorBase<Type, Changer>::m_Value * val );
 	}
 
 	const Type operator*( float val ) const
 	{
-		return m_Value * val; 
+		return CNetworkVectorBase<Type, Changer>::m_Value * val; 
 	}
 
 	const Type operator/( const Type &val ) const
 	{
-		return m_Value / val; 
+		return CNetworkVectorBase<Type, Changer>::m_Value / val; 
 	}
 
 private:
@@ -427,42 +427,42 @@ private:
 
 		bool operator !() const 
 		{ 
-			return !m_Value.Get(); 
+			return !CNetworkHandleBase<Type, Changer>::m_Value.Get(); 
 		}
 		
 		operator Type*() const 
 		{ 
-			return static_cast< Type* >( m_Value.Get() );
+			return static_cast< Type* >( CNetworkHandleBase<Type, Changer>::m_Value.Get() );
 		}
 
 		const Type* Set( const Type *val )
 		{
-			if ( m_Value != val )
+			if ( CNetworkHandleBase<Type, Changer>::m_Value != val )
 			{
 				NetworkStateChanged();
-				m_Value = val;
+				CNetworkHandleBase<Type, Changer>::m_Value = val;
 			}
 			return val;
 		}
 		
 		Type* Get() const 
 		{ 
-			return static_cast< Type* >( m_Value.Get() );
+			return static_cast< Type* >( CNetworkHandleBase<Type, Changer>::m_Value.Get() );
 		}
 
 		Type* operator->() const 
 		{ 
-			return static_cast< Type* >( m_Value.Get() );
+			return static_cast< Type* >( CNetworkHandleBase<Type, Changer>::m_Value.Get() );
 		}
 
 		bool operator==( const Type *val ) const 
 		{
-			return m_Value == val; 
+			return CNetworkHandleBase<Type, Changer>::m_Value == val; 
 		}
 
 		bool operator!=( const Type *val ) const 
 		{
-			return m_Value != val;
+			return CNetworkHandleBase<Type, Changer>::m_Value != val;
 		}
 	};
 

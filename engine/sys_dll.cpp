@@ -35,7 +35,7 @@
 #include "gl_matsysiface.h"
 #include "tier0/vcrmode.h"
 #include <Color.h>
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 #include "cmd.h"
 #include "glquake.h"
 
@@ -290,6 +290,7 @@ void Sys_Error (const char *error, ...)
 
 	bReentry = true;
 
+#ifndef SWDS
 	if (isDedicated)
 	{
 		printf( "%s\n", text );
@@ -298,6 +299,9 @@ void Sys_Error (const char *error, ...)
 	{
 		Sys_Printf( "%s\n", text );
 	}
+#else
+	printf( "%s\n", text );
+#endif // SWDS
 
 	g_bInErrorExit = true;
 	
@@ -481,11 +485,11 @@ void Sys_InitMemory( void )
 void Sys_LoadPhysicsDLL( void )
 {
 	// Load the dependent components
-	g_PhysicsDLL = FileSystem_LoadModule( "VPHYSICS.DLL" );
+	g_PhysicsDLL = FileSystem_LoadModule( "vphysics" );
 	physicsFactory = Sys_GetFactory( g_PhysicsDLL );
 	if ( !physicsFactory )
 	{
-		Sys_Error( "Sys_LoadPhysicsDLL:  Failed to load VPHYSICS.DLL\n" );
+		Sys_Error( "Sys_LoadPhysicsDLL:  Failed to load VPHYSICS dynamic library\n" );
 	}
 }
 

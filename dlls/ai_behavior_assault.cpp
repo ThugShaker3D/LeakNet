@@ -433,7 +433,7 @@ void CAI_AssaultBehavior::InitializeBehavior()
 	m_bHitRallyPoint = false;
 	m_bHitAssaultPoint = false;
 
-	m_hAssaultPoint = false;
+	m_hAssaultPoint = NULL;
 
 	// Also reset the status of externally received assault cues
 	m_ReceivedAssaultCue = CUE_NO_ASSAULT;

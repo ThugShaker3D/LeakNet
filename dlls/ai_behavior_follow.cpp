@@ -7,6 +7,8 @@
 #include "cbase.h"
 #include "utlfixedlinkedlist.h"
 
+/*	// VXP: FIXME: Need to restore some of the includes for _WIN32 I suppose
+	// Will check for the _WIN32 compile on the Linux branch later
 #ifdef _WIN32
 // using C++ standard list because CUtlLinkedList is not a suitable structure (memory moves)
 #pragma warning(push)
@@ -31,6 +33,7 @@ using namespace std;
 #include <list> 	
 using namespace std;
 #endif
+*/
 
 #include "bitstring.h"
 #include "utlvector.h"
@@ -75,7 +78,7 @@ struct AI_FollowGroup_t
 	CBitString				slotUsage;
 };
 
-typedef list<AI_Follower_t>::iterator FollowerListIter_t;
+//typedef list<AI_Follower_t>::iterator FollowerListIter_t;
 
 //-------------------------------------
 

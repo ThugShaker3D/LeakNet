@@ -1219,7 +1219,9 @@ bool variant_t::Convert( fieldtype_t newType )
 //-----------------------------------------------------------------------------
 const char *variant_t::ToString( void ) const
 {
+#if defined( _WIN32 )
 	COMPILE_TIME_ASSERT( sizeof(string_t) == sizeof(int) );
+#endif // _WIN32
 
 	static char szBuf[512];
 

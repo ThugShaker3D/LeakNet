@@ -2,9 +2,9 @@
 #define LOGICRELAY_H
 
 #include "cbase.h"
-#include "EntityInput.h"
-#include "EntityOutput.h"
-#include "EventQueue.h"
+#include "entityinput.h"
+#include "entityoutput.h"
+#include "eventqueue.h"
 
 class CLogicRelay : public CLogicalEntity
 {

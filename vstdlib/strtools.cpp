@@ -38,6 +38,10 @@
 //#ifdef _LINUX
 #include <ctype.h>
 //#endif
+#if defined( _LINUX )
+#include <unistd.h> 
+#include <stdlib.h> 
+#endif // _LINUX
 #include "tier0/dbg.h"
 #include "vstdlib/strtools.h"
 #include <string.h>

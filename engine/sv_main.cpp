@@ -47,7 +47,7 @@
 #include "staticpropmgr.h"
 #include "checksum_crc.h"
 #include "console.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 #include "gameeventmanager.h"
 #include "enginebugreporter.h"
 

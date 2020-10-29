@@ -104,7 +104,7 @@ I CTimedEventQueue<T,I>::GetEventIndex( float flTime ) const
 	Assert( (flTime >= m_flQueueHeadTime - m_flMaxTime) && (flTime <= m_flQueueHeadTime) );
 	
 	// Then retire stale events...
-	i = m_Queue.Head();
+	I i = m_Queue.Head();
 	while( m_Queue[i].m_flTime > flTime )
 	{
 		i = m_Queue.Next(i);

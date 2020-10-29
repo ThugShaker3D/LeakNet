@@ -24,6 +24,10 @@
 // need this for _alloca
 #include <malloc.h>
 
+#if defined( _LINUX )
+#include <new>
+#endif // _LINUX
+
 // need this for memset
 #include <string.h>
 
@@ -38,6 +42,7 @@ typedef signed __int64   int64;
 #endif
 #elif defined _LINUX
 typedef long long	int64;
+typedef int64 __int64; // VXP
 #endif
 
 typedef unsigned char      uint8;
@@ -49,6 +54,7 @@ typedef unsigned __int64   uint64;
 #endif
 #elif defined _LINUX
 typedef unsigned long long uint64;
+typedef uint64 __uint64; // VXP
 #endif
 
 
@@ -128,7 +134,11 @@ typedef void * HINSTANCE;
 #endif
 
 // Used to step into the debugger
+#if defined( _WIN32 )
 #define  DebuggerBreak()  __asm { int 3 }
+#elif defined( _LINUX )
+#define  DebuggerBreak()  __asm__ __volatile__( "int $3;" );
+#endif // _LINUX
 
 // C functions for external declarations that call the appropriate C++ methods
 #ifndef EXPORT

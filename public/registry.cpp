@@ -199,7 +199,7 @@ void CRegistry::Init( void )
 	DWORD dwDisposition;    // Type of key opening event
 
 	char szModelKey[ 1024 ];
-	wsprintf( szModelKey, "Software\\Valve\\%s\\Settings\\", GetPlatformName() );
+	wsprintf( szModelKey, "Software\\LeakNet\\%s\\Settings\\", GetPlatformName() );
 
 	lResult = RegCreateKeyEx(
 		HKEY_CURRENT_USER,	// handle of open key 

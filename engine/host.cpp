@@ -72,7 +72,7 @@
 #include "tmessage.h"
 #include "cl_ents.h"
 #include "tier0/vprof.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 #include "materialsystem/imaterialsystemhardwareconfig.h"
 #include "glquake.h"
 #include "staticpropmgr.h"
@@ -1696,7 +1696,7 @@ void Host_CheckGore( void )
 	memset( szBuffer, 0, 128 );
 
 #if defined(_WIN32)
-	Q_snprintf(szSubKey, sizeof( szSubKey ), "Software\\Valve\\%s\\Settings", gpszAppName );
+	Q_snprintf(szSubKey, sizeof( szSubKey ), "Software\\LeakNet\\%s\\Settings", gpszAppName );
 
 	nBufferLen = 127;
 	strcpy( szBuffer, "" );

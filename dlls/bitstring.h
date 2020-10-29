@@ -457,7 +457,7 @@ inline bool CBitStringT<BASE_OPS>::IsAllClear(void) const
 	// Number of available bits may be more than the number
 	// actually used, so make sure to mask out unused bits
 	// before testing for zero
-	(const_cast<CBitStringT *>(this))->GetInts()[GetNumInts()-1] &= ~GetEndMask(); // external semantics of const retained
+	(const_cast<CBitStringT *>(this))->GetInts()[GetNumInts()-1] &= ~CBitStringT<BASE_OPS>::GetEndMask(); // external semantics of const retained
 
 	for (int i = GetNumInts() - 1; i >= 0; --i) 
 	{
@@ -480,7 +480,7 @@ inline bool CBitStringT<BASE_OPS>::IsAllSet(void) const
 	// Number of available bits may be more than the number
 	// actually used, so make sure to mask out unused bits
 	// before testing for set bits
-	(const_cast<CBitStringT *>(this))->GetInts()[GetNumInts()-1] |= GetEndMask();  // external semantics of const retained
+	(const_cast<CBitStringT *>(this))->GetInts()[GetNumInts()-1] |= CBitStringT<BASE_OPS>::GetEndMask();  // external semantics of const retained
 
 	for (int i = GetNumInts() - 1; i >= 0; --i) 
 	{
@@ -521,7 +521,7 @@ inline void CBitStringT<BASE_OPS>::ClearAllBits(void)
 template <class BASE_OPS>
 inline void CBitStringT<BASE_OPS>::DebugPrintBits(void) const
 {
-	(const_cast<CBitStringT *>(this))->GetInts()[GetNumInts()-1] &= ~GetEndMask(); // external semantics of const retained
+	(const_cast<CBitStringT *>(this))->GetInts()[GetNumInts()-1] &= ~CBitStringT<BASE_OPS>::GetEndMask(); // external semantics of const retained
 	DebugPrintBitStringBits( GetInts(), GetNumInts() );
 }
 
@@ -530,7 +530,7 @@ inline void CBitStringT<BASE_OPS>::DebugPrintBits(void) const
 template <class BASE_OPS>
 inline void CBitStringT<BASE_OPS>::SaveBitString(CUtlBuffer& buf) const
 {
-	(const_cast<CBitStringT *>(this))->GetInts()[GetNumInts()-1] &= ~GetEndMask(); // external semantics of const retained
+	(const_cast<CBitStringT *>(this))->GetInts()[GetNumInts()-1] &= ~CBitStringT<BASE_OPS>::GetEndMask(); // external semantics of const retained
 	::SaveBitString( GetInts(), GetNumInts(), buf );
 }
 
@@ -539,7 +539,7 @@ inline void CBitStringT<BASE_OPS>::SaveBitString(CUtlBuffer& buf) const
 template <class BASE_OPS>
 inline void CBitStringT<BASE_OPS>::LoadBitString(CUtlBuffer& buf) 
 {
-	(const_cast<CBitStringT *>(this))->GetInts()[GetNumInts()-1] &= ~GetEndMask(); 
+	(const_cast<CBitStringT *>(this))->GetInts()[GetNumInts()-1] &= ~CBitStringT<BASE_OPS>::GetEndMask(); 
 	::LoadBitString( GetInts(), GetNumInts(), buf );
 }
 

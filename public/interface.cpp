@@ -71,7 +71,10 @@ void* CreateInterface( const char *pName, int *pReturnCode )
 }
 
 
-#ifdef _LINUX
+#if defined( _WIN32 )
+#define WIN32_LEAN_AND_MEAN
+#include "windows.h"
+#elif defined( _LINUX )
 // Linux doesn't have this function so this emulates its functionality
 //
 //
@@ -86,12 +89,33 @@ void *GetModuleHandle(const char *name)
                 // is it even needed?
                 return NULL;
         }
+        
+        char szCwd[1024];
+        char szAbsoluteModuleName[1024];
 
-        if( (handle=dlopen(name, RTLD_NOW))==NULL)
+        getcwd( szCwd, sizeof( szCwd ) );
+        if ( szCwd[ strlen( szCwd ) - 1 ] == '/' )
+			szCwd[ strlen( szCwd ) - 1 ] = 0;
+
+        _snprintf( szAbsoluteModuleName, sizeof(szAbsoluteModuleName),"%s/%s", szCwd, name );
+		
+		handle = dlopen( szAbsoluteModuleName, RTLD_NOW ); // VXP: Try to load library with unedited name
+
+        if( !handle )
         {
-                //printf("Error:%s\n",dlerror());
-                // couldn't open this file
-                return NULL;
+			char str[512];
+			_snprintf( str, sizeof(str), "%s_i486.so", szAbsoluteModuleName );
+
+			handle = dlopen(str, RTLD_NOW); // VXP: Add "_i486.so" ending
+			
+			if ( !handle )
+			{
+				const char *pError = dlerror();
+				if ( pError )
+				{
+					printf( "dlerror(): %s\n", pError );
+				}
+			}
         }
 
         // read "man dlopen" for details
@@ -101,12 +125,7 @@ void *GetModuleHandle(const char *name)
        return handle;
 }
 
-#endif
-
-#ifdef _WIN32
-#define WIN32_LEAN_AND_MEAN
-#include "windows.h"
-#endif
+#endif // _LINUX
 
 //-----------------------------------------------------------------------------
 // Purpose: returns a pointer to a function, given a module
@@ -128,9 +147,9 @@ CSysModule	*Sys_LoadModule( const char *pModuleName )
 	// If using the Steam filesystem, either the DLL must be a minimum footprint
 	// file in the depot (MFP) or a filesystem GetLocalCopy() call must be made
 	// prior to the call to this routine.
-#ifdef _WIN32
+#if defined( _WIN32 )
 	HMODULE hDLL = LoadLibrary( pModuleName );
-#elif _LINUX
+#elif defined( _LINUX )
 	char szCwd[1024];
         char szAbsoluteModuleName[1024];
 
@@ -141,22 +160,23 @@ CSysModule	*Sys_LoadModule( const char *pModuleName )
         _snprintf( szAbsoluteModuleName, sizeof(szAbsoluteModuleName),"%s/%s", szCwd, pModuleName );
 
         HMODULE hDLL = dlopen( szAbsoluteModuleName, RTLD_NOW );
-#endif
+#endif // _LINUX
 
 	if( !hDLL )
 	{
 		char str[512];
-#ifdef _WIN32
+#if defined( _WIN32 )
 		Q_snprintf( str, sizeof(str), "%s.dll", pModuleName );
 		hDLL = LoadLibrary( str );
-#elif _LINUX
-		_snprintf( str, sizeof(str), "%s_486.so", szAbsoluteModuleName );
+#elif defined( _LINUX )
+		_snprintf( str, sizeof(str), "%s_i486.so", szAbsoluteModuleName );
                 hDLL = dlopen(str, RTLD_NOW);
-#endif
+#endif // _LINUX
 // So you can see what the error is in the debugger...
 #ifdef _DEBUG
 		if ( !hDLL )
 		{
+#if defined( _WIN32 )
 			char *lpMsgBuf;
 			
 			FormatMessage( 
@@ -172,6 +192,13 @@ CSysModule	*Sys_LoadModule( const char *pModuleName )
 			);
 
 			LocalFree( (HLOCAL)lpMsgBuf );
+#elif defined( _LINUX )
+			const char *pError = dlerror();
+			if ( pError )
+			{
+				printf( "dlerror(): %s\n", pError );
+			}
+#endif // _LINUX
 		}
 #endif
 	}
@@ -191,11 +218,11 @@ void Sys_UnloadModule( CSysModule *pModule )
 
 	HMODULE	hDLL = reinterpret_cast<HMODULE>(pModule);
 
-#ifdef _WIN32
+#if defined( _WIN32 )
 	FreeLibrary( hDLL );
-#elif _LINUX
+#elif defined( _LINUX )
 	dlclose((void *)hDLL);
-#endif
+#endif // _LINUX
 }
 
 //-----------------------------------------------------------------------------
@@ -210,9 +237,9 @@ CreateInterfaceFn Sys_GetFactory( CSysModule *pModule )
 		return NULL;
 
 	HMODULE	hDLL = reinterpret_cast<HMODULE>(pModule);
-#ifdef _WIN32
+#if defined( _WIN32 )
 	return reinterpret_cast<CreateInterfaceFn>(GetProcAddress( hDLL, CREATEINTERFACE_PROCNAME ));
-#elif _LINUX
+#elif defined( _LINUX )
 // Linux gives this error:
 //../public/interface.cpp: In function `IBaseInterface *(*Sys_GetFactory
 //(CSysModule *)) (const char *, int *)':
@@ -221,7 +248,7 @@ CreateInterfaceFn Sys_GetFactory( CSysModule *pModule )
 //
 // so lets get around it :)
         return (CreateInterfaceFn)(GetProcAddress( hDLL, CREATEINTERFACE_PROCNAME ));
-#endif
+#endif // _LINUX
 
 }
 
@@ -241,12 +268,12 @@ CreateInterfaceFn Sys_GetFactoryThis( void )
 //-----------------------------------------------------------------------------
 CreateInterfaceFn Sys_GetFactory( const char *pModuleName )
 {
-#ifdef _WIN32
+#if defined( _WIN32 )
 	return static_cast<CreateInterfaceFn>( Sys_GetProcAddress( pModuleName, CREATEINTERFACE_PROCNAME ) );
-#elif _LINUX
+#elif defined( _LINUX )
 	// see Sys_GetFactory( CSysModule *pModule ) for an explanation
 	return (CreateInterfaceFn)( Sys_GetProcAddress( pModuleName, CREATEINTERFACE_PROCNAME ) );
-#endif
+#endif // _LINUX
 }
 
 

@@ -417,7 +417,7 @@ void CGameUI::Start(struct cl_enginefuncs_s *engineFuncs, int interfaceVersion, 
 		// add the tracker directory to the search path
 		// add localized version first if we're not in english
 		char language[128];
-		if (vgui::system()->GetRegistryString("HKEY_LOCAL_MACHINE\\Software\\Valve\\Steam\\Language", language, sizeof(language)))
+		if (vgui::system()->GetRegistryString("HKEY_LOCAL_MACHINE\\Software\\LeakNet\\Steam\\Language", language, sizeof(language)))
 		{
 			if (strlen(language) > 0 && _stricmp(language, "english"))
 			{
@@ -479,7 +479,7 @@ void CGameUI::Start(struct cl_enginefuncs_s *engineFuncs, int interfaceVersion, 
 			DWORD bufSize = sizeof(m_szPlatformDir);
 			unsigned int lastUserID = 0;
 			bufSize = sizeof(lastUserID);
-			if (ERROR_SUCCESS == g_pVCR->Hook_RegOpenKeyEx(HKEY_CURRENT_USER, "Software\\Valve\\Tracker", 0, KEY_READ, &key))
+			if (ERROR_SUCCESS == g_pVCR->Hook_RegOpenKeyEx(HKEY_CURRENT_USER, "Software\\LeakNet\\Tracker", 0, KEY_READ, &key))
 			{
 				g_pVCR->Hook_RegQueryValueEx(key, "LastUserID", NULL, NULL, (unsigned char *)&lastUserID, &bufSize);
 
@@ -662,7 +662,7 @@ void CGameUI::ValidateCDKey(bool force, bool inConnect)
 
 
 	char cdkey[255];
-	if (!force && (!engine->CheckParm("-forcevalve", NULL) && vgui::system()->GetRegistryString("HKEY_CURRENT_USER\\Software\\Valve\\Half-Life\\Settings\\Key", cdkey, sizeof(cdkey)) 
+	if (!force && (!engine->CheckParm("-forcevalve", NULL) && vgui::system()->GetRegistryString("HKEY_CURRENT_USER\\Software\\LeakNet\\Half-Life\\Settings\\Key", cdkey, sizeof(cdkey)) 
 			&& strlen(cdkey) > 0) )
 	{
 		if ( SimpleCDCheck(cdkey) == 1 )
@@ -672,7 +672,7 @@ void CGameUI::ValidateCDKey(bool force, bool inConnect)
 			return;
 		}
 	}
-	else if (!force && vgui::system()->GetRegistryString("HKEY_CURRENT_USER\\Software\\Valve\\Half-Life\\Settings\\ValveKey", cdkey, sizeof(cdkey)) 
+	else if (!force && vgui::system()->GetRegistryString("HKEY_CURRENT_USER\\Software\\LeakNet\\Half-Life\\Settings\\ValveKey", cdkey, sizeof(cdkey)) 
 			&& strlen(cdkey) > 0)
 	{
 		if ( SteamWeakVerifyNewValveCDKey(cdkey) == eSteamErrorNone )
@@ -683,12 +683,12 @@ void CGameUI::ValidateCDKey(bool force, bool inConnect)
 		}
 	}
 
-	else if (!force && vgui::system()->GetRegistryString("HKEY_CURRENT_USER\\Software\\Valve\\Half-Life\\Settings\\yeK1", cdkey, sizeof(cdkey)))
+	else if (!force && vgui::system()->GetRegistryString("HKEY_CURRENT_USER\\Software\\LeakNet\\Half-Life\\Settings\\yeK1", cdkey, sizeof(cdkey)))
 	{
 		// TODO: Add weak encrypted key validation check here!
 		if (strlen(cdkey) == 254)
 		{
-			if(vgui::system()->GetRegistryString("HKEY_CURRENT_USER\\Software\\Valve\\Half-Life\\Settings\\yeK2", cdkey, sizeof(cdkey)))
+			if(vgui::system()->GetRegistryString("HKEY_CURRENT_USER\\Software\\LeakNet\\Half-Life\\Settings\\yeK2", cdkey, sizeof(cdkey)))
 			{
 				if(strlen(cdkey) == 108)
 				{

@@ -26,7 +26,7 @@
 #include "engine/IEngineSound.h"
 #include "fire.h"
 #include "te_effect_dispatch.h"
-#include "Sprite.h"
+#include "sprite.h"
 
 #define	SF_GIBSHOOTER_REPEATABLE	1 // allows a gibshooter to be refired
 

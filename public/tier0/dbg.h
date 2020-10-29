@@ -356,7 +356,12 @@ DBG_OVERLOAD void DevLog( char const *pMsg, ... );
 
 
 #ifdef _DEBUG
-#define COMPILE_TIME_ASSERT( pred )	switch(0){case 0:case pred:;}
+//#	if defined( _WIN32 )
+#		define COMPILE_TIME_ASSERT( pred )	switch(0){case 0:case pred:;}
+//#	elif defined( _LINUX )
+////#		define COMPILE_TIME_ASSERT( pred )	typedef char compile_time_assert_type[(pred) ? 1 : -1];
+//#		define COMPILE_TIME_ASSERT( pred )	typedef int UNIQUE_ID[ (pred) ? 1 : -1 ]
+//#	endif // _LINUX
 #define ASSERT_INVARIANT( pred )	static void UNIQUE_ID() { COMPILE_TIME_ASSERT( pred ) }
 #else
 #define COMPILE_TIME_ASSERT( pred )

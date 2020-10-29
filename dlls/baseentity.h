@@ -867,21 +867,27 @@ public:
 
 	ENTITYFUNCPTR TouchSet( ENTITYFUNCPTR func, char *name ) 
 	{ 
+#if defined( _WIN32 )
 		COMPILE_TIME_ASSERT( sizeof(func) == 4 );
+#endif // _WIN32
 		m_pfnTouch = func; 
 		FunctionCheck( (void *)*((int *)((char *)this + ( offsetof(CBaseEntity,m_pfnTouch)))), name ); 
 		return func;
 	}
 	USEPTR	UseSet( USEPTR func, char *name ) 
 	{ 
+#if defined( _WIN32 )
 		COMPILE_TIME_ASSERT( sizeof(func) == 4 );
+#endif // _WIN32
 		m_pfnUse = func; 
 		FunctionCheck( (void *)*((int *)((char *)this + ( offsetof(CBaseEntity,m_pfnUse)))), name ); 
 		return func;
 	}
 	ENTITYFUNCPTR	BlockedSet( ENTITYFUNCPTR func, char *name ) 
 	{ 
+#if defined( _WIN32 )
 		COMPILE_TIME_ASSERT( sizeof(func) == 4 );
+#endif // _WIN32
 		m_pfnBlocked = func; 
 		FunctionCheck( (void *)*((int *)((char *)this + ( offsetof(CBaseEntity,m_pfnBlocked)))), name ); 
 		return func;

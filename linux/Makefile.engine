@@ -8,11 +8,13 @@ SOURCE_DSP=../engine/engine.dsp
 
 ENGINE_SRC_DIR=$(SOURCE_DIR)/engine
 TIER0_PUBLIC_SRC_DIR=$(SOURCE_DIR)/public/tier0
+VSTDLIB_PUBLIC_SRC_DIR=$(SOURCE_DIR)/vstdlib
 SOUND_SRC_DIR=$(SOURCE_DIR)/engine/audio/public
 SND_SRC_DIR=$(SOURCE_DIR)/engine/audio/private
 
 ENGINE_OBJ_DIR=$(BUILD_OBJ_DIR)/engine
 TIER0_OBJ_DIR=$(BUILD_OBJ_DIR)/engine/tier0
+VSTDLIB_OBJ_DIR=$(BUILD_OBJ_DIR)/engine/vstdlib
 PUBLIC_OBJ_DIR=$(BUILD_OBJ_DIR)/engine/public
 COMMON_OBJ_DIR=$(BUILD_OBJ_DIR)/engine/common
 SND_OBJ_DIR=$(BUILD_OBJ_DIR)/engine/audio
@@ -73,6 +75,7 @@ ENGINE_OBJS = \
 	$(ENGINE_OBJ_DIR)/enginestats.o \
 	$(ENGINE_OBJ_DIR)/enginetrace.o \
 	$(ENGINE_OBJ_DIR)/filesystem_engine.o \
+	$(ENGINE_OBJ_DIR)/GameEventManager.o \
 	$(ENGINE_OBJ_DIR)/gametrace_engine.o \
 	$(ENGINE_OBJ_DIR)/gl_draw.o \
 	$(ENGINE_OBJ_DIR)/gl_rsurf.o \
@@ -133,6 +136,9 @@ ENGINE_OBJS = \
 TIER0_OBJS = \
 	$(TIER0_OBJ_DIR)/memoverride.o \
 
+VSTDLIB_OBJS = \
+	$(VSTDLIB_OBJ_DIR)/KeyValuesSystem.o \
+
 PUBLIC_OBJS = \
 	$(PUBLIC_OBJ_DIR)/bitbuf.o \
 	$(PUBLIC_OBJ_DIR)/bsptreedata.o \
@@ -148,12 +154,12 @@ PUBLIC_OBJS = \
 	$(PUBLIC_OBJ_DIR)/filesystem_helpers.o \
 	$(PUBLIC_OBJ_DIR)/imageloader.o \
 	$(PUBLIC_OBJ_DIR)/interface.o \
+	$(PUBLIC_OBJ_DIR)/keyvalues.o \
 	$(PUBLIC_OBJ_DIR)/mathlib.o \
 	$(PUBLIC_OBJ_DIR)/measure_section.o \
 	$(PUBLIC_OBJ_DIR)/mem_fgets.o \
 	$(PUBLIC_OBJ_DIR)/mempool.o \
 	$(PUBLIC_OBJ_DIR)/networkvar.o \
-	$(PUBLIC_OBJ_DIR)/resource_file.o \
 	$(PUBLIC_OBJ_DIR)/tgawriter.o \
 	$(PUBLIC_OBJ_DIR)/utlbuffer.o \
 	$(PUBLIC_OBJ_DIR)/utlsymbol.o \
@@ -177,28 +183,32 @@ dirs:
 	-mkdir $(BUILD_OBJ_DIR)
 	-mkdir $(ENGINE_OBJ_DIR)
 	-mkdir $(TIER0_OBJ_DIR)
+	-mkdir $(VSTDLIB_OBJ_DIR)
 	-mkdir $(PUBLIC_OBJ_DIR)
 	-mkdir $(COMMON_OBJ_DIR)
 	-mkdir $(SND_OBJ_DIR)
 	$(CHECK_DSP) $(SOURCE_DSP)
 
-engine_$(ARCH).$(SHLIBEXT): $(ENGINE_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(COMMON_OBJS) $(SND_OBJS)
-	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(ENGINE_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(COMMON_OBJS) $(SND_OBJS) $(LDFLAGS) $(CPP_LIB)
+engine_$(ARCH).$(SHLIBEXT): $(ENGINE_OBJS) $(TIER0_OBJS) $(VSTDLIB_OBJS) $(PUBLIC_OBJS) $(COMMON_OBJS) $(SND_OBJS)
+	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(ENGINE_OBJS) $(TIER0_OBJS) $(VSTDLIB_OBJS) $(PUBLIC_OBJS) $(COMMON_OBJS) $(SND_OBJS) $(LDFLAGS) $(CPP_LIB)
 
 $(ENGINE_OBJ_DIR)/%.o: $(ENGINE_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(TIER0_OBJ_DIR)/%.o: $(TIER0_PUBLIC_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
+
+$(VSTDLIB_OBJ_DIR)/%.o: $(VSTDLIB_PUBLIC_SRC_DIR)/%.cpp
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(COMMON_OBJ_DIR)/%.o: $(COMMON_SRC_DIR)/%.cpp
-	$(DO_CC)
+	$(DO_CC) $(SHLIBCFLAGS) 
 
 $(SND_OBJ_DIR)/%.o: $(SND_SRC_DIR)/%.cpp
-	$(DO_CC) -I$(SND_SRC_DIR)
+	$(DO_CC) -I$(SND_SRC_DIR) $(SHLIBCFLAGS) 
 
 clean:
 	-rm -rf $(ENGINE_OBJ_DIR)

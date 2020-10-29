@@ -8,7 +8,7 @@
 #include "vstdlib/random.h"
 #include "host.h"
 #include "convar.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 #if defined( _WIN32 )
 
@@ -1327,8 +1327,8 @@ int NET_SendTo( bool verbose, SOCKET s, const char FAR * buf, int len, int flags
 
 #if defined( _DEBUG )
 
-#include "FileSystem.h"
-#include "FileSystem_Engine.h"
+#include "filesystem.h"
+#include "filesystem_engine.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: 

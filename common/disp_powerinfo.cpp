@@ -264,23 +264,23 @@ CTesselateWinding g_TWinding =
 
 // Precalculated info about each particular displacement size.
 #define DECLARE_TABLES( size ) \
-	static CVertInfo	g_VertInfo_##size##x##size##[ size*size ];				\
-	static CFourVerts	g_SideVerts_##size##x##size##[ size*size ];				\
-	static CFourVerts	g_ChildVerts_##size##x##size##[ size*size ];			\
-	static CFourVerts	g_SideVertCorners_##size##x##size##[ size*size ];	\
-	static CTwoUShorts	g_ErrorEdges_##size##x##size##[ size*size ];			\
-	static CTriInfo		g_TriInfos_##size##x##size##[ (size-1)*(size-1)*2 ];	\
-	static CPowerInfo	g_PowerInfo_##size##x##size##(							\
-		g_VertInfo_##size##x##size##,		\
-		g_SideVerts_##size##x##size##,		\
-		g_ChildVerts_##size##x##size##,		\
-		g_SideVertCorners_##size##x##size##,\
-		g_ErrorEdges_##size##x##size##,		\
-		g_TriInfos_##size##x##size##		\
+	static CVertInfo	g_VertInfo_##size##x##size[ size*size ];				\
+	static CFourVerts	g_SideVerts_##size##x##size[ size*size ];				\
+	static CFourVerts	g_ChildVerts_##size##x##size[ size*size ];			\
+	static CFourVerts	g_SideVertCorners_##size##x##size[ size*size ];	\
+	static CTwoUShorts	g_ErrorEdges_##size##x##size[ size*size ];			\
+	static CTriInfo		g_TriInfos_##size##x##size[ (size-1)*(size-1)*2 ];	\
+	static CPowerInfo	g_PowerInfo_##size##x##size(							\
+		g_VertInfo_##size##x##size,		\
+		g_SideVerts_##size##x##size,		\
+		g_ChildVerts_##size##x##size,		\
+		g_SideVertCorners_##size##x##size,\
+		g_ErrorEdges_##size##x##size,		\
+		g_TriInfos_##size##x##size		\
 	)
 
 #define POWERINFO_ENTRY( size )	\
-	(&g_PowerInfo_##size##x##size##)
+	(&g_PowerInfo_##size##x##size)
 
 DECLARE_TABLES( 5 );	
 DECLARE_TABLES( 9 );	

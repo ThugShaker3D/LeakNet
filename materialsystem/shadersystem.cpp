@@ -25,7 +25,7 @@
 #include "vmatrix.h"
 #include "imaterialinternal.h"
 #include "vstdlib/strtools.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 // NOTE: This must be the last file included!
 #include "tier0/memdbgon.h"
@@ -264,6 +264,7 @@ void CShaderSystem::LoadAllShaderDLLs( )
 	// Add the shaders to the dictionary of shaders...
 	SetupShaderDictionary( i );
 
+#if defined( _WIN32 ) // VXP: Always load the shaders only on Windows
 	// Always load the debug shader DLL
 	LoadShaderDLL( "stdshader_dbg.dll" );
 
@@ -296,7 +297,9 @@ void CShaderSystem::LoadAllShaderDLLs( )
 	{
 		LoadShaderDLL( "shader_test.dll" );
 	}
-#endif
+#endif // _DEBUG
+
+#endif // _WIN32
 }
 
 

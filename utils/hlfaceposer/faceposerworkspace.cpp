@@ -132,7 +132,7 @@ LONG CWorkspaceFiles::CreateWorkspaceKey( PHKEY phKey )
 
 	return RegCreateKeyEx(
 		HKEY_CURRENT_USER,	// handle of open key 
-		"Software\\Valve\\faceposer\\workspace", // address of name of subkey to open 
+		"Software\\LeakNet\\faceposer\\workspace", // address of name of subkey to open 
 		0,					// DWORD ulOptions,	  // reserved 
 		NULL,			// Type of value
 		REG_OPTION_NON_VOLATILE, // Store permanently in reg.

@@ -31,7 +31,7 @@
 #include "mathlib.h"
 #include "interface.h"
 #include "vstdlib/strtools.h"
-#include "vstdlib/ICommandLine.h"
+#include "vstdlib/icommandline.h"
 
 
 bool InitInstance( );
