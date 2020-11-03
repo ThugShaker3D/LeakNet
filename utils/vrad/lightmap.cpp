@@ -1432,7 +1432,7 @@ void CreateDirectLights (void)
 			dl->light.normal[1] *= (float)cos(angle/180*M_PI);
 		}
 
-		if (!strcmp (name, "light_spot"))
+		if (!strcmp (name, "light_spot") || !strcmp( name, "light_glspot" ) ) // VXP: light_spot and light_glspot are the same CLight entity
 		{
 			ParseLightSpot( e, dl );
 		}
