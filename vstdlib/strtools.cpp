@@ -510,20 +510,36 @@ int Q_vsnprintf( char *pDest, int maxLen, char const *pFormat, va_list params )
 
 
 
-char *Q_strncat(char *pDest, const char *pSrc, size_t maxLen)
+char *Q_strncat(char *pDest, const char *pSrc, size_t maxLen, int max_chars_to_copy)
 {
+	int charstocopy = 0;
+
 	Assert( maxLen >= 0 );
 	AssertValidStringPtr( pDest);
 	AssertValidStringPtr( pSrc );
 	
-	int len = strlen(pDest);
-	maxLen = (maxLen - 1) - len;
+	int destlen = strlen( pDest );
+	int srclen = strlen( pSrc );
+
+	if ( max_chars_to_copy <= -1 )
+	{
+		charstocopy = srclen;
+	}
+	else
+	{
+		charstocopy = (size_t)min( max_chars_to_copy, (int)srclen );
+	}
+
+	if ( destlen + charstocopy >= maxLen )
+	{
+		charstocopy = (maxLen - 1) - destlen;
+	}
 	
-	if ( maxLen <= 0 )
+	if ( !charstocopy )
 		return pDest;
 
-	char *pOut = strncat( pDest, pSrc, maxLen );
-	pOut[len + maxLen] = 0;
+	char *pOut = strncat( pDest, pSrc, charstocopy );
+	pOut[maxLen - 1] = 0;
 	return pOut;
 }
 

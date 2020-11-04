@@ -115,7 +115,7 @@ VSTDLIB_OVERLOAD  char const*	Q_stristr( char const* pStr, char const* pSearch )
 // This means the last parameter can usually be a sizeof() of a string.
 VSTDLIB_INTERFACE void Q_strncpy( char *pDest, char const *pSrc, int maxLen );
 VSTDLIB_INTERFACE int Q_snprintf( char *pDest, int destLen, char const *pFormat, ... );
-VSTDLIB_INTERFACE char *Q_strncat(char *, const char *, size_t);
+VSTDLIB_INTERFACE char *Q_strncat( char *, const char *, size_t, int max_chars_to_copy = -1);
 VSTDLIB_INTERFACE char *Q_strnlwr(char *, size_t);
 
 
