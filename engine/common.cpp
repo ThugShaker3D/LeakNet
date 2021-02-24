@@ -16,6 +16,7 @@
 #include <ctype.h>
 #include "draw.h"
 #include "zone.h"
+#include "server.h" // VXP
 #include "sys.h"
 #include "edict.h"
 #include "coordsize.h"
@@ -50,10 +51,14 @@ char *gpszAppName = "Half-Life 2";
 
 char gpszVersionString[32] = "1.0"; 
 
-qboolean com_ignorecolons = false;  // YWB:  Ignore colons as token separators in COM_Parse
+com_breaksets com_breakset = COM_BREAKSET_INCLUDING_COLONS;  // YWB:  Ignore colons as token separators in COM_Parse
 
 // wordbreak parsing set
-static characterset_t	g_BreakSet, g_BreakSetIncludingColons;
+static characterset_t	g_BreakSet,
+						g_BreakSetIncludingColons,
+						g_BreakSetIncludingColonsAndPunctuation,
+						g_BreakSetWindowsDisallowed,
+						g_BreakSetWindowsDisallowedIncludingPunctuation;
 
 #define COM_TOKEN_MAX_LENGTH 1024
 char	com_token[COM_TOKEN_MAX_LENGTH];
@@ -804,13 +809,36 @@ Parse a token out of a string
 */
 char *COM_Parse (char *data)
 {
-	int             c;
-	int             len;
+	unsigned char	c;
+	int				len;
 	characterset_t	*breaks;
 	
-	breaks = &g_BreakSetIncludingColons;
-	if ( com_ignorecolons )
+//	breaks = &g_BreakSetIncludingColons;
+//	if ( com_ignorecolons )
+//		breaks = &g_BreakSet;
+
+	switch ( com_breakset )
+	{
+	case COM_BREAKSET_DEFAULT:
 		breaks = &g_BreakSet;
+		break;
+	case COM_BREAKSET_INCLUDING_COLONS:
+		breaks = &g_BreakSetIncludingColons;
+		break;
+	case COM_BREAKSET_INCLUDING_PUNCTUATION:
+		breaks = &g_BreakSetIncludingColonsAndPunctuation;
+		break;
+	case COM_BREAKSET_WINDOWS_DISALLOWED:
+		breaks = &g_BreakSetWindowsDisallowed;
+		break;
+	case COM_BREAKSET_WINDOWS_DISALLOWED_INCLUDING_PUNCTUATION:
+		breaks = &g_BreakSetWindowsDisallowedIncludingPunctuation;
+		break;
+	default:
+		breaks = &g_BreakSetIncludingColons; // VXP: Shut
+		break;
+	}
+
 	
 	len = 0;
 	com_token[0] = 0;
@@ -1580,7 +1608,7 @@ void COM_InitFilesystem (void)
 
 	// start up with the default game directory
 	COM_AddGameDirectory ( host_parms.basedir, com_defaultgamedir );
-	
+
 	// -game <gamedir>
 	// Adds basedir/gamedir as an override game, only if it's different from the default, of course
 	const char *pModDir;
@@ -1900,5 +1928,8 @@ void COM_Init ( void )
 {
 	CharacterSetBuild( &g_BreakSet, "{}()'" );
 	CharacterSetBuild( &g_BreakSetIncludingColons, "{}()':" );
+	CharacterSetBuild( &g_BreakSetIncludingColonsAndPunctuation, "{}()':,;.?!" );
+	CharacterSetBuild( &g_BreakSetWindowsDisallowed, "\\/:*?\"<>|" );
+	CharacterSetBuild( &g_BreakSetWindowsDisallowedIncludingPunctuation, "\\/:*?\"<>|,;.?!" );
 }
 

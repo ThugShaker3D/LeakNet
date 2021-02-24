@@ -901,7 +901,8 @@ void LoadEntityDLLs( char *szBaseDir )
 		pStreamPos = pszInputStream;			// File loaded ok.
 		
 		// Skip the first two tokens:  game "Half-Life" which are used by the front end to determine the game type for this liblist.gam
-		com_ignorecolons = true;
+	//	com_ignorecolons = true;
+		com_breakset = COM_BREAKSET_DEFAULT;
 
 		while ( 1 )
 		{
@@ -919,7 +920,8 @@ void LoadEntityDLLs( char *szBaseDir )
 			DLL_SetModKey( &gmodinfo, szKey, szValue );
 		}	
 			
-		com_ignorecolons = false;
+	//	com_ignorecolons = false;
+		com_breakset = COM_BREAKSET_INCLUDING_COLONS;
 
 		free(pszInputStream);		            // Clean up
 		g_pFileSystem->Close(hLibListFile);
