@@ -85,6 +85,7 @@ void CWeaponScout::SecondaryAttack()
 	#ifndef CLIENT_DLL
 		CCSPlayer *pPlayer = GetPlayerOwner();
 
+		// VXP: TODO: Redo this abomination
 		if (pPlayer->GetFOV() == 90)
 		{
 			pPlayer->SetFOV( 40 );
