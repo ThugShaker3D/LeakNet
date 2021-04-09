@@ -348,7 +348,7 @@ void CNPC_Conscript::TalkInit()
 
 		// vortigaunt will try to talk to friends in this order:
 	m_szFriends[0] = "npc_conscript";
-//	m_szFriends[1] = "npc_vortigaunt"; disable for now
+	m_szFriends[1] = "npc_vortigaunt";
 
 	// get voice for head - just one barney voice for now
 	GetExpresser()->SetVoicePitch( 100 );
