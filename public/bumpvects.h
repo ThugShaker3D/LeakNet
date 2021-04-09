@@ -22,14 +22,18 @@
 
 #include "mathlib.h"
 
-#define OO_SQRT_3 0.57735025882720947f
+// VXP: Taken from Source SDK Depot 2
+#define OO_SQRT_2			0.70710676908493042f
+#define OO_SQRT_3			0.57735025882720947f
+#define OO_SQRT_6			0.40824821591377258f
+#define OO_SQRT_2_OVER_3	0.81649661064147949f // sqrt( 2 / 3 )
 
 #define NUM_BUMP_VECTS 3
 
 const Vector g_localBumpBasis[NUM_BUMP_VECTS] = {
-	Vector( 0.81649661064147949f, 0.0f, OO_SQRT_3 ),
-	Vector(  -0.40824833512306213f, 0.70710676908493042f, OO_SQRT_3 ),
-	Vector(  -0.40824821591377258f, -0.7071068286895752f, OO_SQRT_3 )
+	Vector(	 OO_SQRT_2_OVER_3,	 0.0f,			OO_SQRT_3 ),
+	Vector(	-OO_SQRT_6,			 OO_SQRT_2,		OO_SQRT_3 ),
+	Vector(	-OO_SQRT_6,			-OO_SQRT_2,		OO_SQRT_3 )
 };
 
 void GetBumpNormals( const Vector& sVect, const Vector& tVect, const Vector& flatNormal, 

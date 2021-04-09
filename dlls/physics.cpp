@@ -1589,7 +1589,7 @@ bool CPhysicsGameTrace::VehiclePointInWater( const Vector &vecPoint )
 //	DumpCollideToGlView( info.m_pCollide->solids[0], info.m_Origin, info.m_Angles, "jaycollide.txt" );
 //
 //-----------------------------------------------------------------------------
-void DumpCollideToGlView( CPhysCollide *pCollide, const Vector &origin, const QAngle &angles, const char *pFilename )
+void DumpCollideToGlView( CPhysCollide *pCollide, const Vector &origin, const QAngle &angles, const char *pFilename ) // VXP: FIXME: Uncomment maybe
 {
 	if ( !pCollide )
 		return;
