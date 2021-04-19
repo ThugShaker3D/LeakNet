@@ -1101,7 +1101,7 @@ AI_BEGIN_CUSTOM_NPC( npc_poisonzombie, CNPC_PoisonZombie )
 		"		TASK_RANGE_ATTACK2						0"
 
 		"	Interrupts"
-		"		COND_ENEMY_OCCLUDED"
+		"		COND_ENEMY_OCCLUDED" // VXP: TODO: That should be related to GL#316
 		"		COND_NO_PRIMARY_AMMO"
 	)
 

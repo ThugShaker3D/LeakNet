@@ -420,6 +420,10 @@ void UTIL_ImpactTrace( trace_t *pTrace, int iDamageType, char *pCustomImpactName
 	if (pTrace->fraction == 1.0)
 		return;
 
+	// VXP: Don't decal nodraw surfaces
+	if ( pTrace->surface.flags & SURF_NODRAW )
+		return;
+
 	pEntity->ImpactTrace( pTrace, iDamageType, pCustomImpactName );
 }
 
