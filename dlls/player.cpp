@@ -84,7 +84,7 @@ bool gInitHUD = true;
 
 extern void respawn(CBaseEntity *pEdict, bool fCopyCorpse);
 int MapTextureTypeStepType(char chTextureType);
-extern void	SpawnBlood(Vector vecSpot, int bloodColor, float flDamage);
+extern void	SpawnBlood(Vector vecSpot, const Vector &vecDir, int bloodColor, float flDamage);
 extern void AddMultiDamage( const CTakeDamageInfo &info, CBaseEntity *pEntity );
 
 
@@ -652,7 +652,7 @@ void CBasePlayer::TraceAttack( const CTakeDamageInfo &inputInfo, const Vector &v
 			break;
 		}
 
-		SpawnBlood(ptr->endpos, BloodColor(), info.GetDamage());// a little surface blood.
+		SpawnBlood(ptr->endpos, vecDir, BloodColor(), info.GetDamage());// a little surface blood.
 		TraceBleed( info.GetDamage(), vecDir, ptr, info.GetDamageType() );
 		AddMultiDamage( info, this );
 	}
@@ -668,7 +668,7 @@ void CBasePlayer::DamageEffect(float flDamage, int fDamageType)
 	if (fDamageType & DMG_SLASH)
 	{
 		// If slash damage shoot some blood
-		SpawnBlood(EyePosition(), BloodColor(), flDamage);
+		SpawnBlood(EyePosition(), g_vecAttackDir, BloodColor(), flDamage);
 	}
 	else if (fDamageType & DMG_PLASMA)
 	{

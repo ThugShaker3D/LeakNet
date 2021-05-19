@@ -695,7 +695,7 @@ void CCSPlayer::TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, 
 	if ( bShouldBleed == true )
 	{
 		UTIL_BloodDecalTrace( ptr, BLOOD_COLOR_RED );
-		SpawnBlood( ptr->endpos, BloodColor(), info.GetDamage() ); // a little surface blood.
+		SpawnBlood( ptr->endpos, vecDir, BloodColor(), info.GetDamage() ); // a little surface blood.
 		TraceBleed( info.GetDamage(), vecDir, ptr, info.GetDamageType() );
 	}
 	else

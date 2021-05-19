@@ -69,7 +69,7 @@
 ConVar	sk_manhack_health( "sk_manhack_health","0");
 ConVar	sk_manhack_melee_dmg( "sk_manhack_melee_dmg","0");
 
-extern void		SpawnBlood(Vector vecSpot, int bloodColor, float flDamage);
+extern void		SpawnBlood(Vector vecSpot, const Vector &vecDir, int bloodColor, float flDamage);
 extern float	GetFloorZ(const Vector &origin);
 
 //-----------------------------------------------------------------------------
@@ -1000,7 +1000,7 @@ void CNPC_Manhack::Slice( CBaseEntity *pHitEntity, float flInterval, trace_t &tr
 		pHitEntity->TakeDamage( info );
 
 		// Spawn some extra blood where we hit
-		SpawnBlood(tr.endpos, pHitEntity->BloodColor(), sk_manhack_melee_dmg.GetFloat()*flInterval);
+		SpawnBlood(tr.endpos, g_vecAttackDir, pHitEntity->BloodColor(), sk_manhack_melee_dmg.GetFloat()*flInterval);
 
 		EmitSound( "NPC_Manhack.Slice" );
 

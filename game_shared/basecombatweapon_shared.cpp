@@ -521,6 +521,34 @@ void CBaseCombatWeapon::OnPickedUp( CBaseCombatCharacter *pNewOwner )
 #endif
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: 
+// Input  : &vecTracerSrc - 
+//			&tr - 
+//			iTracerType - 
+//-----------------------------------------------------------------------------
+//void CBaseCombatWeapon::MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int iTracerType )
+//{
+//	CBaseEntity *pOwner = GetOwner();
+//
+//	if ( pOwner == NULL )
+//	{
+//		BaseClass::MakeTracer( vecTracerSrc, tr, iTracerType );
+//		return;
+//	}
+//
+//	Vector vNewSrc = vecTracerSrc;
+//	int iEntIndex = pOwner->entindex();
+//
+//	int iFlags = TRACER_DONT_USE_ATTACHMENT;
+////	if ( g_pGameRules->IsMultiplayer() )
+//	{
+//		iFlags = 0;
+//		iEntIndex = entindex();
+//	}
+//
+//	UTIL_Tracer( vNewSrc, tr.endpos, iEntIndex, iFlags, 0.0f, true );
+//}
 
 //-----------------------------------------------------------------------------
 // Purpose: Default Touch function for player picking up a weapon (not AI)
@@ -1397,7 +1425,7 @@ void CBaseCombatWeapon::PrimaryAttack( void )
 	pPlayer->SetAnimation( PLAYER_ATTACK1 );
 
 	Vector vecSrc	 = pPlayer->Weapon_ShootPosition( );
-	Vector vecAiming = pPlayer->GetAutoaimVector( AUTOAIM_5DEGREES );	
+	Vector vecAiming = pPlayer->GetAutoaimVector( AUTOAIM_5DEGREES );	 // VXP: TODO: Check this
 
 	// To make the firing framerate independent, we may have to fire more than one bullet here on low-framerate systems, 
 	// especially if the weapon we're firing has a really fast rate of fire.

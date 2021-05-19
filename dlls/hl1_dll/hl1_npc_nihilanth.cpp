@@ -453,7 +453,7 @@ void CNPC_Nihilanth::TraceAttack( const CTakeDamageInfo &info, const Vector &vec
 		UTIL_BloodStream( ptr->endpos, vecBlood, BloodColor(), info.GetDamage() + (100 - 100 * (m_iHealth / sk_nihilanth_health.GetFloat() )));
 	}
 
-	// SpawnBlood(ptr->vecEndPos, BloodColor(), flDamage * 5.0);// a little surface blood.
+	// SpawnBlood(ptr->vecEndPos, g_vecAttackDir, BloodColor(), flDamage * 5.0);// a little surface blood.
 	AddMultiDamage( info, this );
 }
 

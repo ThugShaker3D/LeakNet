@@ -33,7 +33,7 @@
 
 struct animevent_t;
 
-extern void	SpawnBlood(Vector vecSpot, int bloodColor, float flDamage);
+extern void	SpawnBlood(Vector vecSpot, const Vector &vecDir, int bloodColor, float flDamage);
 
 
 // Put this in your derived class definition to declare it's activity table

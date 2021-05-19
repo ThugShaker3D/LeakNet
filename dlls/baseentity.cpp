@@ -2206,36 +2206,6 @@ bool CBaseEntity::PassesDamageFilter( CBaseEntity *pAttacker )
 	return true;
 }
 
-void CBaseEntity::DispatchTraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr )
-{
-	// Make sure our damage filter allows the damage.
-	if ( !PassesDamageFilter( info.GetAttacker() ))
-	{
-		return;
-	}
-
-	TraceAttack( info, vecDir, ptr );
-}
-
-void CBaseEntity::TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr )
-{
-	Vector vecOrigin = ptr->endpos - vecDir * 4;
-
-	if ( m_takedamage )
-	{
-		AddMultiDamage( info, this );
-
-		int blood = BloodColor();
-		
-		if ( blood != DONT_BLEED )
-		{
-			SpawnBlood( vecOrigin, blood, info.GetDamage() );// a little surface blood.
-			TraceBleed( info.GetDamage(), vecDir, ptr, info.GetDamageType() );
-		}
-	}
-}
-
-
 void CBaseEntity::MakeDormant( void )
 {
 	m_iEFlags |= EFL_DORMANT;

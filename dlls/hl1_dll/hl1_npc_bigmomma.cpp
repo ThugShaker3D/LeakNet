@@ -630,7 +630,7 @@ void CNPC_BigMomma::TraceAttack( const CTakeDamageInfo &info, const Vector &vecD
 	}
 	else 
 	{
-		SpawnBlood( ptr->endpos + ptr->plane.normal * 15, m_bloodColor, 100 );
+		SpawnBlood( ptr->endpos + ptr->plane.normal * 15, g_vecAttackDir, m_bloodColor, 100 );
 
 		if ( gpGlobals->curtime > m_painSoundTime )
 		{

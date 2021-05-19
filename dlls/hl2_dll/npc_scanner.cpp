@@ -669,7 +669,7 @@ void CNPC_CScanner::AttackDivebombCollide(float flInterval)
 		if (pBCC)
 		{
 			// Spawn some extra blood where we hit
-			SpawnBlood(tr.endpos, pBCC->BloodColor(), sk_scanner_dmg_dive.GetFloat());
+			SpawnBlood(tr.endpos, g_vecAttackDir, pBCC->BloodColor(), sk_scanner_dmg_dive.GetFloat());
 		}
 		else
 		{

@@ -10,12 +10,25 @@
 #include "decals.h"
 #include "effect_dispatch_data.h"
 #include "model_types.h"
+#include "ammodef.h"
+#include "takedamageinfo.h"
+#include "shot_manipulator.h"
+#include "ai_debug_shared.h"
 
 #ifdef CLIENT_DLL
 #include "c_te_effect_dispatch.h"
 #else
 #include "te_effect_dispatch.h"
+#include "soundent.h"
 #endif
+
+//-----------------------------------------------------------------------------
+// Purpose: Spawn some blood particles
+//-----------------------------------------------------------------------------
+void SpawnBlood( Vector vecSpot, const Vector &vecDir, int bloodColor, float flDamage )
+{
+	UTIL_BloodDrips( vecSpot, vecDir, bloodColor, ( int )flDamage );
+}
 
 // The player drives simulation of this entity
 void CBaseEntity::SetPlayerSimulated( CBasePlayer *pOwner )
@@ -896,3 +909,350 @@ void CBaseEntity::SetSimulationTime( float st )
 {
 	m_flSimulationTime = st;
 }
+
+/*
+================
+FireBullets
+
+Go to the trouble of combining multiple pellets into a single damage call.
+================
+*/
+
+void CBaseEntity::FireBullets( int cShots, const Vector &vecSrc,
+	const Vector &vecDirShooting, const Vector &vecSpread, float flDistance,
+	int iAmmoType, int iTracerFreq, int firingEntID, int attachmentID,
+	int iDamage, CBaseEntity *pAttacker, bool bFirstShotAccurate )
+{
+	static int	tracerCount;
+	bool		tracer;
+	trace_t		tr;
+	CAmmoDef *pAmmoDef = GetAmmoDef();
+	int			nDamageType = pAmmoDef->DamageType( iAmmoType );
+	bool		bHitWater = false;
+
+	if ( pAttacker == NULL )
+	{
+		pAttacker = this;  // the default attacker is ourselves
+	}
+
+	ClearMultiDamage();
+	g_MultiDamage.SetDamageType( nDamageType | DMG_NEVERGIB );
+
+	//-----------------------------------------------------
+	// Set up our shot manipulator.
+	//-----------------------------------------------------
+	CShotManipulator Manipulator( vecDirShooting );
+
+	for ( int iShot = 0; iShot < cShots; iShot++ )
+	{
+		Vector vecDir;
+		Vector vecEnd;
+
+		// If we're firing multiple shots, and the first shot has to be bang on target, ignore spread
+		if ( iShot == 0 && cShots > 1 && bFirstShotAccurate )
+		{
+			vecDir = Manipulator.GetShotDirection();
+		}
+		else
+		{
+			vecDir = Manipulator.ApplySpread( vecSpread );
+		}
+
+		vecEnd = vecSrc + vecDir * flDistance;
+
+		AI_TraceLine( vecSrc, vecEnd, MASK_SHOT, this, COLLISION_GROUP_NONE, &tr );
+
+#if 0
+		if ( Classify() == CLASS_COMBINE || Classify() == CLASS_MILITARY || Classify() == CLASS_METROPOLICE )
+		{
+			NDebugOverlay::Line( vecSrc, tr.endpos, 255, 0, 0, false, 0.5 );
+		}
+		else if ( IsPlayer() )
+		{
+			NDebugOverlay::Line( vecSrc, tr.endpos, 0, 0, 255, false, 0.5 );
+		}
+		else
+		{
+			NDebugOverlay::Line( vecSrc, tr.endpos, 0, 255, 0, false, 0.5 );
+		}
+#endif
+
+		// Now hit all triggers along the ray that respond to shots...
+		// Clip the ray to the first collided solid returned from traceline
+		CTakeDamageInfo triggerInfo( pAttacker, pAttacker, iDamage, nDamageType );
+		CalculateBulletDamageForce( &triggerInfo, iAmmoType, vecDir, tr.endpos );
+#ifdef GAME_DLL
+		TraceAttackToTriggers( triggerInfo, tr.startpos, tr.endpos, vecDir );
+#endif // GAME_DLL
+
+		tracer = false;
+		if ( iTracerFreq != 0 && ( tracerCount++ % iTracerFreq ) == 0 )
+		{
+			Vector vecTracerSrc = vec3_origin;
+
+			if ( IsPlayer() )
+			{// adjust tracer position for player
+				Vector forward, right;
+				CBasePlayer *pPlayer = ToBasePlayer( this );
+				pPlayer->EyeVectors( &forward, &right, NULL );
+				vecTracerSrc = vecSrc + Vector( 0, 0, -4 ) + right * 2 + forward * 16;
+			}
+			else
+			{
+				vecTracerSrc = vecSrc;
+			}
+
+			if ( iTracerFreq != 1 )		// guns that always trace also always decal
+			{
+				tracer = true;
+			}
+
+			MakeTracer( vecTracerSrc, tr, pAmmoDef->TracerType( iAmmoType ) );
+		}
+
+		// Make sure given a valid bullet type
+		if ( iAmmoType == -1 )
+		{
+			Msg( "ERROR: Undefined ammo type!\n" );
+			return;
+		}
+
+		// do damage, paint decals
+		if ( tr.fraction != 1.0 )
+		{
+			CBaseEntity *pEntity = tr.m_pEnt;
+
+#ifdef GAME_DLL
+			CSoundEnt::InsertSound( SOUND_BULLET_IMPACT, tr.endpos, 200, 0.2, this );
+#endif // GAME_DLL
+
+			//See if the bullet ended up underwater
+			if ( enginetrace->GetPointContents( tr.endpos ) & CONTENTS_WATER )
+			{
+				trace_t	waterTrace;
+
+				//Trace again with water enabled
+				AI_TraceLine( vecSrc, vecEnd, ( MASK_SHOT | CONTENTS_WATER ), this, COLLISION_GROUP_NONE, &waterTrace );
+
+				//See if this is the point we entered
+				if ( enginetrace->GetPointContents( waterTrace.endpos - Vector( 0, 0, 0.1f ) ) & CONTENTS_WATER )
+				{
+					CEffectData	data;
+
+					data.m_vOrigin = waterTrace.endpos;
+					data.m_vNormal = waterTrace.plane.normal;
+					data.m_flScale = random->RandomFloat( 4.0f, 8.0f );
+
+					DispatchEffect( "gunshotsplash", data );
+					bHitWater = true;
+				}
+			}
+
+			if ( iDamage )
+			{
+				// Damage specified by function parameter
+				CTakeDamageInfo dmgInfo( this, pAttacker, iDamage, nDamageType | ( ( iDamage > 16 ) ? DMG_ALWAYSGIB : DMG_NEVERGIB ) );
+				CalculateBulletDamageForce( &dmgInfo, iAmmoType, vecDir, tr.endpos );
+				pEntity->DispatchTraceAttack( dmgInfo, vecDir, &tr );
+
+				if ( bHitWater == false )
+				{
+					UTIL_ImpactTrace( &tr, pAmmoDef->DamageType( iAmmoType ) );
+				}
+			}
+			else
+			{
+				// Damage is taken from the ammo type.
+				float flDamage;
+
+				if ( pAmmoDef->DamageType( iAmmoType ) & DMG_SNIPER )
+				{
+					// If this damage is from a SNIPER, we do damage based on what the bullet
+					// HITS, not who fired it. All other bullets have their damage values
+					// arranged according to the owner of the bullet, not the recipient.
+					if ( pEntity->IsPlayer() )
+					{
+						// Player
+						flDamage = pAmmoDef->PlrDamage( iAmmoType );
+					}
+					else
+					{
+						// NPC or breakable
+						flDamage = pAmmoDef->NPCDamage( iAmmoType );
+					}
+				}
+				else
+				{
+					if ( IsPlayer() )
+					{
+						flDamage = pAmmoDef->PlrDamage( iAmmoType );
+					}
+					else
+					{
+						flDamage = pAmmoDef->NPCDamage( iAmmoType );
+					}
+				}
+
+				CTakeDamageInfo dmgInfo( pAttacker, pAttacker, flDamage, nDamageType );
+				CalculateBulletDamageForce( &dmgInfo, iAmmoType, vecDir, tr.endpos );
+				pEntity->DispatchTraceAttack( dmgInfo, vecDir, &tr );
+
+//#ifdef GAME_DLL
+				if ( bHitWater == false )
+				{
+					//!!!HACKHACK E3 2002 (sjb)
+					// The gunship wants a large impact effect.
+					/*if ( Classify() == CLASS_COMBINE_GUNSHIP )
+					{
+						UTIL_ImpactTrace( &tr, pAmmoDef->DamageType( iAmmoType ), "ImpactGunship" );
+					}
+					else
+					{*/
+						UTIL_ImpactTrace( &tr, pAmmoDef->DamageType( iAmmoType ) );
+					//}
+
+					DoCustomImpactEffect( tr );
+				}
+//#endif // GAME_DLL
+			}
+		}
+		// make bullet trails
+		//FIXME: Removed for E3 - jdw
+		//UTIL_BubbleTrail( vecSrc, tr.endpos, (flDistance * tr.fraction) / 64.0 );
+	}
+
+	ApplyMultiDamage();
+}
+
+void CBaseEntity::DispatchTraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr )
+{
+#ifdef GAME_DLL
+	// Make sure our damage filter allows the damage.
+	if ( !PassesDamageFilter( info.GetAttacker() ) )
+	{
+		return;
+	}
+#endif // GAME_DLL
+
+	TraceAttack( info, vecDir, ptr );
+
+}
+
+void CBaseEntity::TraceAttack( const CTakeDamageInfo &info, const Vector &vecDir, trace_t *ptr )
+{
+	Vector vecOrigin = ptr->endpos - vecDir * 4;
+
+	if ( m_takedamage )
+	{
+		AddMultiDamage( info, this );
+
+		int blood = BloodColor();
+
+		if ( blood != DONT_BLEED )
+		{
+			SpawnBlood( vecOrigin, vecDir, blood, info.GetDamage() );// a little surface blood.
+			TraceBleed( info.GetDamage(), vecDir, ptr, info.GetDamageType() );
+		}
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Virtual function allows entities to handle tracer presentation
+//			as they see fit.
+//
+// Input  : vecTracerSrc - the point at which to start the tracer (not always the
+//			same spot as the traceline!
+//
+//			tr - the entire trace result for the shot.
+//
+// Output :
+//-----------------------------------------------------------------------------
+void CBaseEntity::MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int iTracerType )
+{
+	CPASFilter filter( vecTracerSrc );
+
+	switch ( iTracerType )
+	{
+	case TRACER_LINE:
+	{
+		UTIL_Tracer( vecTracerSrc, tr.endpos, entindex() );
+	}
+	break;
+	}
+}
+
+int CBaseEntity::BloodColor()
+{
+	return DONT_BLEED; 
+}
+
+void CBaseEntity::TraceBleed( float flDamage, const Vector &vecDir, trace_t *ptr, int bitsDamageType )
+{
+	if ((BloodColor() == DONT_BLEED) || (BloodColor() == BLOOD_COLOR_MECH))
+	{
+		return;
+	}
+
+	if (flDamage == 0)
+		return;
+
+	if (! (bitsDamageType & (DMG_CRUSH | DMG_BULLET | DMG_SLASH | DMG_BLAST | DMG_CLUB)))
+		return;
+
+	// make blood decal on the wall!
+	trace_t Bloodtr;
+	Vector vecTraceDir;
+	float flNoise;
+	int cCount;
+	int i;
+
+#ifdef GAME_DLL
+	if ( !IsAlive() )
+	{
+		// dealing with a dead npc.
+		if ( m_iMaxHealth <= 0 )
+		{
+			// no blood decal for a npc that has already decalled its limit.
+			return;
+		}
+		else
+		{
+			m_iMaxHealth -= 1;
+		}
+	}
+#endif
+
+	if (flDamage < 10)
+	{
+		flNoise = 0.1;
+		cCount = 1;
+	}
+	else if (flDamage < 25)
+	{
+		flNoise = 0.2;
+		cCount = 2;
+	}
+	else
+	{
+		flNoise = 0.3;
+		cCount = 4;
+	}
+
+	for ( i = 0 ; i < cCount ; i++ )
+	{
+		vecTraceDir = vecDir * -1;// trace in the opposite direction the shot came from (the direction the shot is going)
+
+		vecTraceDir.x += random->RandomFloat( -flNoise, flNoise );
+		vecTraceDir.y += random->RandomFloat( -flNoise, flNoise );
+		vecTraceDir.z += random->RandomFloat( -flNoise, flNoise );
+
+		AI_TraceLine( ptr->endpos, ptr->endpos + vecTraceDir * -172, MASK_SOLID_BRUSHONLY, this, COLLISION_GROUP_NONE, &Bloodtr);
+
+		if ( Bloodtr.fraction != 1.0 )
+		{
+			UTIL_BloodDecalTrace( &Bloodtr, BloodColor() );
+		}
+	}
+}
+
+

@@ -1725,7 +1725,7 @@ void C_BaseEntity::CheckInitPredictable( const char *context )
 	if ( IsIntermediateDataAllocated() )
 		return;
 
-	// Msg( "Predicting init %s at %s\n", GetClassname(), context );
+	DevMsg( "Predicting init %s at %s\n", GetClassname(), context );
 
 	InitPredictable();
 }

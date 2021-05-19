@@ -1687,7 +1687,7 @@ void CBaseTFPlayer::TraceAttack( const CTakeDamageInfo &info, const Vector &vecD
 
 		// Hit groups aren't evaluated here, like base TraceAttack.
 		// Weapons factor hit location into flDamage before it gets here
-/*		//SpawnBlood( ptr->endpos - (vecDir * 5), BloodColor(), subInfo.GetDamage() );
+/*		//SpawnBlood( ptr->endpos - (vecDir * 5), vecDir, BloodColor(), subInfo.GetDamage() );
 		//TraceBleed( subInfo.GetDamage(), vecDir, ptr, subInfo.GetDamageType() );
 
 		// Show the personal shield effect.

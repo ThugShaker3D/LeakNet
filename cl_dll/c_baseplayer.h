@@ -88,7 +88,7 @@ public:
 	virtual void			Weapon_DropPrimary( void ) {}
 
 	Vector					GetAutoaimVector( float flDelta  );
-	virtual void			FireBullets( int cShots, const Vector &vecSrc, const Vector &vecDirShooting, const Vector &vecSpread, float flDistance, int iBulletType, int iTracerFreq = 4, int firingEntID = -1, int attachmentID = -1,int iDamage = 0, C_BaseEntity *pAttacker = NULL );
+//	virtual void			FireBullets( int cShots, const Vector &vecSrc, const Vector &vecDirShooting, const Vector &vecSpread, float flDistance, int iBulletType, int iTracerFreq = 4, int firingEntID = -1, int attachmentID = -1,int iDamage = 0, C_BaseEntity *pAttacker = NULL );
 	void					SetSuitUpdate(char *name, int fgroup, int iNoRepeat);
 
 	// Input handling

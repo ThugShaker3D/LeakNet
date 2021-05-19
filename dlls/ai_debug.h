@@ -8,15 +8,14 @@
 #ifndef AI_DEBUG_H
 #define AI_DEBUG_H
 
+#include "ai_debug_shared.h"
+
 #if defined( _WIN32 )
 #pragma once
 #endif
 
 // This gives an in game report with game_speeds
 //#define MEASURE_AI 1
-
-// This uses VPROF to profile
-#define VPROF_AI 1
 
 // This dumps a summary result on exit
 //#define PROFILE_AI 1
@@ -46,38 +45,6 @@ enum AIMsgFlags
 
 void Msg( CAI_BaseNPC *pAI, unsigned flags, const char *pszFormat, ... );
 void Msg( CAI_BaseNPC *pAI, const char *pszFormat, ... );
-
-//-----------------------------------------------------------------------------
-
-#ifdef VPROF_AI
-inline void AI_TraceLine( const Vector& vecAbsStart, const Vector& vecAbsEnd, unsigned int mask, 
-					 const IHandleEntity *ignore, int collisionGroup, trace_t *ptr )
-{
-	VPROF( "AI_TraceLine" );
-	UTIL_TraceLine( vecAbsStart, vecAbsEnd, mask, ignore, collisionGroup, ptr );
-}
-
-inline void AI_TraceHull( const Vector &vecAbsStart, const Vector &vecAbsEnd, const Vector &hullMin, 
-					 const Vector &hullMax,	unsigned int mask, const IHandleEntity *ignore, 
-					 int collisionGroup, trace_t *ptr )
-{
-	VPROF( "AI_TraceHull" );
-	UTIL_TraceHull( vecAbsStart, vecAbsEnd, hullMin, hullMax, mask, ignore, collisionGroup, ptr );
-}
-
-inline void AI_TraceEntity( CBaseEntity *pEntity, const Vector &vecAbsStart, const Vector &vecAbsEnd, unsigned int mask, trace_t *ptr )
-{
-	VPROF( "AI_TraceEntity" );
-	UTIL_TraceEntity( pEntity, vecAbsStart, vecAbsEnd, mask, ptr );
-}
-
-#else
-#define AI_TraceLine UTIL_TraceLine
-#define AI_TraceHull UTIL_TraceHull
-#define AI_TraceHull UTIL_TraceEntity
-#endif
-
-
 
 //-----------------------------------------------------------------------------
 

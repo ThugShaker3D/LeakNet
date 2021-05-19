@@ -31,4 +31,4 @@ ULONG			g_ulModelIndexPlayer;
 Vector			g_vecAttackDir;
 int				g_iSkillLevel;
 bool			g_fGameOver;
-int				g_Language;
+//int				g_Language;

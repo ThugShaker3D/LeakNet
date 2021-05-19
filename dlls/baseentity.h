@@ -734,7 +734,7 @@ public:
 	// Entity killed (only fired once)
 	virtual void	Event_Killed( const CTakeDamageInfo &info );
 
-	virtual int				BloodColor( void ) { return DONT_BLEED; }
+	virtual int				BloodColor( void );
 	virtual void			TraceBleed( float flDamage, const Vector &vecDir, trace_t *ptr, int bitsDamageType );
 	virtual bool			IsTriggered( CBaseEntity *pActivator ) {return true;}
 	virtual CAI_BaseNPC*	MyNPCPointer( void ) { return NULL;}

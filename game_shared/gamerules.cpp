@@ -34,6 +34,8 @@
 
 #endif
 
+int g_Language = 0;
+
 
 
 IMPLEMENT_NETWORKCLASS_ALIASED( GameRules, DT_GameRules )

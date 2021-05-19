@@ -1720,7 +1720,7 @@ void CBaseObject::TraceAttack( const CTakeDamageInfo &inputInfo, const Vector &v
 	CTakeDamageInfo info = inputInfo;
 	info.ScaleDamage( fVulnerableMultiplier );
 
-	SpawnBlood( ptr->endpos, BloodColor(), info.GetDamage() );
+	SpawnBlood( ptr->endpos, vecDir, BloodColor(), info.GetDamage() );
 	AddMultiDamage( info, this );
 }
 

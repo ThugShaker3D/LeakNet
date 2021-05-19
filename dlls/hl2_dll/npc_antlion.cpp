@@ -499,7 +499,7 @@ void CNPC_Antlion::Event_Killed( const CTakeDamageInfo &info )
 		CBaseEntity *pVehicleEnt = pPlayer->GetVehicle()->GetVehicleEnt();
 		if ( pVehicleEnt == pAttacker )
 		{
-			SpawnBlood( GetAbsOrigin(), BloodColor(), info.GetDamage() );
+			SpawnBlood( GetAbsOrigin(), g_vecAttackDir, BloodColor(), info.GetDamage() );
 			CGib::SpawnSpecificGibs( this, 12, 300, 400, m_AntlionGibsSmall[random->RandomInt(0,NUM_ANTLION_GIBS_SMALL)], 3 );
 
 			CPASAttenuationFilter filter( this );

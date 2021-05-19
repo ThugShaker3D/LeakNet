@@ -227,7 +227,7 @@ public:
 	void RegisterUserMessages( void );
 #endif
 
-
+extern int g_Language;
 
 //-----------------------------------------------------------------------------
 // Gets us at the game rules

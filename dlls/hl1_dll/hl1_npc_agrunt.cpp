@@ -479,7 +479,7 @@ void CNPC_AlienGrunt::HandleAnimEvent( animevent_t *pEvent )
 				Vector vecArmPos;
 				QAngle angArmAng;
 				GetAttachment( 0, vecArmPos, angArmAng );
-				SpawnBlood(vecArmPos, pHurt->BloodColor(), 25);// a little surface blood.
+				SpawnBlood(vecArmPos, g_vecAttackDir, pHurt->BloodColor(), 25);// a little surface blood.
 			}
 			else
 			{
@@ -518,7 +518,7 @@ void CNPC_AlienGrunt::HandleAnimEvent( animevent_t *pEvent )
 				Vector vecArmPos;
 				QAngle angArmAng;
 				GetAttachment( 0, vecArmPos, angArmAng );
-				SpawnBlood(vecArmPos, pHurt->BloodColor(), 25);// a little surface blood.
+				SpawnBlood(vecArmPos, g_vecAttackDir, pHurt->BloodColor(), 25);// a little surface blood.
 			}
 			else
 			{
@@ -998,7 +998,7 @@ void CNPC_AlienGrunt::TraceAttack( const CTakeDamageInfo &info, const Vector &ve
 	}
 	else
 	{
-		SpawnBlood( ptr->endpos, BloodColor(), flDamage);// a little surface blood.
+		SpawnBlood( ptr->endpos, g_vecAttackDir, BloodColor(), flDamage);// a little surface blood.
 		TraceBleed( flDamage, vecDir, ptr, ainfo.GetDamageType() );
 	}
 

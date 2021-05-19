@@ -40,6 +40,11 @@ BEGIN_PREDICTION_DATA( CBaseHLCombatWeapon )
 END_PREDICTION_DATA()
 
 
+bool CBaseHLCombatWeapon::IsPredicted() const
+{
+	return true;
+}
+
 //-----------------------------------------------------------------------------
 // Purpose: Drops the weapon into a lowered pose
 // Output : Returns true on success, false on failure.

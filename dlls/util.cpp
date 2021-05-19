@@ -971,30 +971,6 @@ bool UTIL_IsMasterTriggered(string_t sMaster, CBaseEntity *pActivator)
 	return true;
 }
 
-bool UTIL_ShouldShowBlood( int color )
-{
-	if ( color != DONT_BLEED )
-	{
-		if ( color == BLOOD_COLOR_RED )
-		{
-			ConVar const *hblood = cvar->FindVar( "violence_hblood" );
-			if ( hblood && hblood->GetInt() != 0 )
-			{	
-				return true;
-			}
-		}
-		else
-		{
-			ConVar const *ablood = cvar->FindVar( "violence_ablood" );
-			if ( ablood && ablood->GetInt() != 0 )
-			{
-				return true;
-			}
-		}
-	}
-	return false;
-}
-
 void UTIL_BloodStream( const Vector &origin, const Vector &direction, int color, int amount )
 {
 	if ( !UTIL_ShouldShowBlood( color ) )
@@ -1007,71 +983,6 @@ void UTIL_BloodStream( const Vector &origin, const Vector &direction, int color,
 	te->BloodStream( filter, 0.0, &origin, &direction, 247, 63, 14, 255, min( amount, 255 ) );
 }				
 
-
-void UTIL_BloodDrips( const Vector &origin, const Vector &direction, int color, int amount )
-{
-	if ( !UTIL_ShouldShowBlood( color ) )
-		return;
-
-	if ( color == DONT_BLEED || amount == 0 )
-		return;
-
-	if ( g_Language == LANGUAGE_GERMAN && color == BLOOD_COLOR_RED )
-		color = 0;
-
-	if ( g_pGameRules->IsMultiplayer() )
-	{
-		// scale up blood effect in multiplayer for better visibility
-		amount *= 5;
-	}
-
-	if ( amount > 255 )
-		amount = 255;
-
-	if (color == BLOOD_COLOR_MECH)
-	{
-		g_pEffects->Sparks(origin);
-		if (random->RandomFloat(0, 2) >= 1)
-		{
-			UTIL_Smoke(origin, random->RandomInt(10, 15), 10);
-		}
-	}
-	else
-	{
-		int	r, g, b;
-
-		switch ( color )
-		{
-		default:
-		case BLOOD_COLOR_RED:
-			if ( g_pGameRules->IsMultiplayer() )
-			{
-				r = 255;
-				g = 32;
-				b = 32;
-			}
-			else
-			{
-				r = 64;
-				g = 0;
-				b = 0;
-			}
-			break;
-
-		case BLOOD_COLOR_YELLOW:
-			r = 128;
-			g = 128;
-			b = 0;
-			break;
-		}
-
-		CPVSFilter filter( origin );
-		te->BloodSprite( filter, 0.0, &origin, &direction, r, g, b, 255, min( max( 3, amount / 10 ), 16 ) );
-	}
-}				
-
-
-
 Vector UTIL_RandomBloodVector( void )
 {
 	Vector direction;
@@ -1081,36 +992,6 @@ Vector UTIL_RandomBloodVector( void )
 	direction.z = random->RandomFloat ( 0, 1 );
 
 	return direction;
-}
-
-
-void UTIL_BloodDecalTrace( trace_t *pTrace, int bloodColor )
-{
-	if ( UTIL_ShouldShowBlood( bloodColor ) )
-	{
-		if ( bloodColor == BLOOD_COLOR_RED )
-		{
-			UTIL_DecalTrace( pTrace, "Blood" );
-		}
-		else
-		{
-			UTIL_DecalTrace( pTrace, "YellowBlood" );
-		}
-	}
-}
-
-//------------------------------------------------------------------------------
-// Purpose : Use trace to pass a specific decal type to the entity being decaled
-// Input   :
-// Output  :
-//------------------------------------------------------------------------------
-void UTIL_DecalTrace( trace_t *pTrace, char const *decalName )
-{
-	if (pTrace->fraction == 1.0)
-		return;
-
-	CBaseEntity *pEntity = pTrace->m_pEnt;
-	pEntity->DecalTrace( pTrace, decalName );
 }
 
 //-----------------------------------------------------------------------------

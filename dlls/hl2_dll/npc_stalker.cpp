@@ -58,7 +58,7 @@ enum StalkerBeamPower_e
 ConVar	sk_stalker_health( "sk_stalker_health","0");
 ConVar	sk_stalker_melee_dmg( "sk_stalker_melee_dmg","0");
 
-extern void		SpawnBlood(Vector vecSpot, int bloodColor, float flDamage);
+extern void		SpawnBlood(Vector vecSpot, const Vector &vecDir, int bloodColor, float flDamage);
 
 LINK_ENTITY_TO_CLASS( npc_stalker, CNPC_Stalker );
 
@@ -1356,7 +1356,7 @@ void CNPC_Stalker::HandleAnimEvent( animevent_t *pEvent )
 				CBaseCombatCharacter* pBCC = ToBaseCombatCharacter( pHurt );
 				if (pBCC)
 				{
-					SpawnBlood(pBCC->EyePosition(), pBCC->BloodColor(), sk_stalker_melee_dmg.GetFloat());
+					SpawnBlood(pBCC->EyePosition(), g_vecAttackDir, pBCC->BloodColor(), sk_stalker_melee_dmg.GetFloat());
 				}
 
 				// Play a attack hit sound

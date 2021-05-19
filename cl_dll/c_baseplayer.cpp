@@ -1117,13 +1117,13 @@ Vector C_BasePlayer::GetAutoaimVector( float flDelta )
 	return	forward;
 }
 
-void C_BasePlayer::FireBullets( int cShots, const Vector &vecSrc, const Vector &vecDirShooting, 
-	const Vector &vecSpread, float flDistance, int iBulletType, int iTracerFreq /*= 4*/, 
-	int firingEntID /*= -1*/, int attachmentID /*= -1*/,int iDamage /*= 0*/, C_BaseEntity *pAttacker /*= NULL*/ )
-{
-	// FIXME
-	//	Msg( "predicted C_BasePlayer::FireBullets\n" );
-}
+//void C_BasePlayer::FireBullets( int cShots, const Vector &vecSrc, const Vector &vecDirShooting, 
+//	const Vector &vecSpread, float flDistance, int iBulletType, int iTracerFreq /*= 4*/, 
+//	int firingEntID /*= -1*/, int attachmentID /*= -1*/,int iDamage /*= 0*/, C_BaseEntity *pAttacker /*= NULL*/ )
+//{
+//	// FIXME
+//	DevMsg( "predicted C_BasePlayer::FireBullets\n" );
+//}
 
 
 // Stuff for prediction

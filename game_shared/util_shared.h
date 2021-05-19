@@ -29,6 +29,10 @@
 class CGameTrace;
 typedef CGameTrace trace_t;
 
+#define LANGUAGE_ENGLISH				0
+#define LANGUAGE_GERMAN					1
+#define LANGUAGE_FRENCH					2
+#define LANGUAGE_BRITISH				3
 
 //-----------------------------------------------------------------------------
 // Pitch + yaw
@@ -168,6 +172,11 @@ inline int UTIL_PointContents( const Vector &vec )
 void UTIL_TraceModel( const Vector &vecStart, const Vector &vecEnd, const Vector &hullMin, 
 					  const Vector &hullMax, CBaseEntity *pentModel, int collisionGroup, trace_t *ptr );
 
+void		UTIL_BloodDrips( const Vector &origin, const Vector &direction, int color, int amount );
+
+bool		UTIL_ShouldShowBlood( int bloodColor );
+void		UTIL_DecalTrace( trace_t *pTrace, char const *decalName );
+void		UTIL_BloodDecalTrace( trace_t *pTrace, int bloodColor );
 
 
 #endif // UTIL_SHARED_H

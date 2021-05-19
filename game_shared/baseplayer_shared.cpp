@@ -999,3 +999,22 @@ void CBasePlayer::CalcViewRoll( QAngle& eyeAngles )
 	float side = CalcRoll( GetAbsAngles(), GetAbsVelocity(), sv_rollangle.GetFloat(), sv_rollspeed.GetFloat() );
 	eyeAngles[ROLL] += side;
 }
+
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+// Input  : &vecTracerSrc - 
+//			&tr - 
+//			iTracerType - 
+//-----------------------------------------------------------------------------
+//void CBasePlayer::MakeTracer( const Vector &vecTracerSrc, const trace_t &tr, int iTracerType )
+//{
+//	if ( GetActiveWeapon() )
+//	{
+//		GetActiveWeapon()->MakeTracer( vecTracerSrc, tr, iTracerType );
+//		return;
+//	}
+//
+//	BaseClass::MakeTracer( vecTracerSrc, tr, iTracerType );
+//}
+

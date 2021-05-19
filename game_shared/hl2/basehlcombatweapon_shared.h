@@ -28,6 +28,8 @@ public:
 	DECLARE_NETWORKCLASS();
 	DECLARE_PREDICTABLE();
 
+	virtual bool	IsPredicted() const;
+
 	virtual bool	Ready( void );
 	virtual bool	Lower( void );
 

@@ -12,12 +12,6 @@
 #endif
 
 // Simple shared header file for common base entities
-#if defined( CLIENT_DLL )
-#include "c_baseentity.h"
-#include "c_baseanimating.h"
-#else
-//#include "cbase.h"
-#endif
 
 // entity capabilities
 // These are caps bits to indicate what an object's capabilities (currently used for +USE, save/restore and level transitions)
@@ -38,5 +32,13 @@
 #define		FCAP_NO_EDICT_AT_SPAWN		0x40000000		// Doesn't grab an engine edict when spawned
 #define		FCAP_DONT_SAVE				0x80000000		// Don't save this
 
+
+#if defined( CLIENT_DLL )
+#include "c_baseentity.h"
+#include "c_baseanimating.h"
+#else
+//#include "cbase.h"
+#include "baseentity.h"
+#endif
 
 #endif // BASEENTITY_SHARED_H

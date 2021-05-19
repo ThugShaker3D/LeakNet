@@ -269,7 +269,7 @@ void CPlayer_Manhack::CheckBladeTrace(trace_t &tr)
 			Vector vPlayerFacing;
 			pPlayer->EyeVectors( &vPlayerFacing );
 			Vector vBloodPos = pPlayer->Center() + vPlayerFacing*30;
-			SpawnBlood(vBloodPos, pBCC->BloodColor(), 1.0);
+			SpawnBlood(vBloodPos, g_vecAttackDir, pBCC->BloodColor(), 1.0);
 
 			CPASAttenuationFilter filter( pPlayer, "Player_Manhack.GrindFlesh" );
 			EmitSound( filter, pPlayer->entindex(), "Player_Manhack.GrindFlesh" );
