@@ -1449,9 +1449,11 @@ void CBaseCombatWeapon::PrimaryAttack( void )
 #if !defined( CLIENT_DLL )
 	// Fire the bullets
 	pPlayer->FireBullets( iBulletsToFire, vecSrc, vecAiming, pPlayer->GetAttackAccuracy( this ), MAX_TRACE_LENGTH, m_iPrimaryAmmoType, 2 );
+	NDebugOverlay::Line( vecSrc, vecAiming * MAX_TRACE_LENGTH, 255, 0, 0, true, 2.0f );
 #else
 	//!!!HACKHACK - what does the client want this function for? 
 	pPlayer->FireBullets( iBulletsToFire, vecSrc, vecAiming, GetActiveWeapon()->GetBulletSpread(), MAX_TRACE_LENGTH, m_iPrimaryAmmoType, 2 );
+//	NDebugOverlay::Line( vecSrc, vecAiming * MAX_TRACE_LENGTH, 255, 0, 0, true, 2.0f );
 #endif // CLIENT_DLL
 
 #if !defined( CLIENT_DLL )

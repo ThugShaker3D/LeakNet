@@ -4610,6 +4610,10 @@ const QAngle& C_BaseEntity::GetPrevLocalAngles() const
 
 BEGIN_DATADESC_NO_BASE( C_BaseEntity )
 
+	// VXP: FIXME: Added them for tests
+//	DEFINE_FIELD( C_BaseEntity, m_vecAbsOrigin, FIELD_POSITION_VECTOR ),
+//	DEFINE_FIELD( C_BaseEntity, m_angAbsRotation, FIELD_VECTOR ),
+
 END_DATADESC()
 
 //-----------------------------------------------------------------------------
