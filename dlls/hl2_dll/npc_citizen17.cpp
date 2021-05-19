@@ -582,7 +582,7 @@ int CNPC_Citizen::SelectSchedule ( void )
 			if ( HasCondition ( COND_NO_PRIMARY_AMMO ) )
 			{
 				// VXP: e3-03 hack. prevent SW citizens from running inside during closing scene.
-				if ( !Q_strnicmp( gpGlobals->mapname.ToCStr(), "e3_ñ17_", 7 ) )
+				if ( !Q_strnicmp( gpGlobals->mapname.ToCStr(), "e3_c17_", 7 ) )
 				{
 					return SCHED_RELOAD;
 				}
