@@ -24,17 +24,16 @@
 #include "vstdlib/icommandline.h"
 
 // version check includes
-/*/#include "Socket.h"
-//#include "proto_oob.h"
-//#include "MasterVersionCheck.h"
+#include "Socket.h"
+#include "proto_oob.h"
+#include "MasterVersionCheck.h"
 #include "msgbuffer.h"
 #include "version.h"
 #include "utlvector.h"
 #include "utlsymbol.h"
-#include "Random.h"
+#include "GameUI/Random.h"
 #include "INetApi.h"
 #include "Steam.h"
-*/
 
 
 // interface to engine
@@ -229,7 +228,7 @@ void CGameUI::Initialize( CreateInterfaceFn *factories, int count )
 		g_pGameClientExports = (IGameClientExports *)clientFactory(GAMECLIENTEXPORTS_INTERFACE_VERSION, NULL);
 	}
 }
-/*
+
 //-----------------------------------------------------------------------------
 // Purpose: sends a query to the master server to check if this client is up to date
 //-----------------------------------------------------------------------------
@@ -246,7 +245,7 @@ void CGameUI::MasterVersionCheckQuery()
 	CUtlVector<CUtlSymbol> m_MasterServerNames;	// full names of master servers
 
 	KeyValues *kv = new KeyValues("MasterServers");
-	if (kv->LoadFromFile(vgui::filesystem(), "Servers/MasterServers.vdf", true))
+	if (kv->LoadFromFile(vgui::filesystem(), "Servers/MasterServers.vdf", "PLATFORM"))
 	{
 		// iterate the list loading all the servers
 		for (KeyValues *srv = kv->GetFirstSubKey(); srv != NULL; srv = srv->GetNextKey())
@@ -318,7 +317,7 @@ void CGameUI::GetUpdateVersion( char *pszProd, char *pszVer)
 
 	if ( vgui::filesystem()->FileExists("valve.inf") )
 	{
-		vgui::filesystem()->GetLocalPath("valve.inf", szFileName, MAX_PATH); // GetPrivateProfileSection() is an OS call...needs the whole file at hand.
+		vgui::filesystem()->GetLocalPath("valve.inf", szFileName); // GetPrivateProfileSection() is an OS call...needs the whole file at hand.
 		dwResult = GetPrivateProfileSection( "Ident", buffer, bufsize, szFileName ); 
 	}
 	else
@@ -379,7 +378,7 @@ void CGameUI::GetUpdateVersion( char *pszProd, char *pszVer)
 	}
 }
 
-*/
+
 
 //-----------------------------------------------------------------------------
 // Purpose: Callback function; sends platform Shutdown message to specified window
@@ -396,7 +395,7 @@ int __stdcall SendShutdownMsgFunc(WHANDLE hwnd, int lparam)
 void CGameUI::Start(struct cl_enginefuncs_s *engineFuncs, int interfaceVersion, IBaseSystem *system)
 {
 //	TRACE_FUNCTION("CGameUI::Start");
-//	m_pMaster = NULL;
+	m_pMaster = NULL;
 
 	// copy the engine interface
 //	memcpy(&gEngfuncs, engineFuncs, sizeof(gEngfuncs));
@@ -889,11 +888,10 @@ void CGameUI::RunFrame()
 		}
 	}
 
-/*	if( m_pMaster )
+	if( m_pMaster )
 	{
 		m_pMaster->Frame();
 	}
-	*/
 
 	if( vgui::surface()->GetModalPanel() )
 	{
@@ -914,11 +912,11 @@ void CGameUI::ConnectToServer(const char *game, int IP, int port)
 	baseuifuncs->HideGameUI();
 
 	// start running our version query if we are not running steam
-/*	if( !engine->CheckParm("-steam", NULL) )
+	if( !CommandLine()->CheckParm("-steam", NULL) )
 	{
 		MasterVersionCheckQuery();
 	}
-*/
+
 	m_iGameIP = IP;
 	m_iGamePort = port;
 

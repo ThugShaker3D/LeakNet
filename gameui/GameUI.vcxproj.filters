@@ -185,6 +185,9 @@
     <ClCompile Include="OptionsSubVoice.cpp">
       <Filter>Options Dialog</Filter>
     </ClCompile>
+    <ClCompile Include="MasterVersionCheck.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="TaskButton.h">

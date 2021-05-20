@@ -93,8 +93,6 @@ CMaster::~CMaster( void )
 //-----------------------------------------------------------------------------
 void CMaster::SendHeartbeat ( adrlist_t *p )
 {
-// TODO REENABLE BEFORE SHIPPING
-#if 0
 	static char	string[2048];    // Buffer for sending heartbeat
 	int			active;          // Number of active client connections
 	char        szGD[ MAX_OSPATH ];
@@ -130,7 +128,6 @@ void CMaster::SendHeartbeat ( adrlist_t *p )
 		1, active, PROTOCOL_VERSION, szGD );
 
 	NET_SendPacket (NS_SERVER, strlen(string), string,  p->adr );
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -138,8 +135,6 @@ void CMaster::SendHeartbeat ( adrlist_t *p )
 //-----------------------------------------------------------------------------
 void CMaster::CheckHeartbeat (void)
 {
-// TODO REENABLE BEFORE SHIPPING
-#if 0
 	unsigned char c;    // Buffer for sending heartbeat
 	adrlist_t *p;
 
@@ -180,7 +175,6 @@ void CMaster::CheckHeartbeat (void)
 		// Send to master asking for a challenge #
 		NET_SendPacket (NS_SERVER, 1, &c, p->adr);
 	}
-#endif
 }
 
 //-----------------------------------------------------------------------------

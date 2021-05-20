@@ -154,7 +154,7 @@ if exist "$(TargetDir)$(TargetName).pdb" copy "$(TargetDir)$(TargetName).pdb" ".
       <MinimalRebuild>true</MinimalRebuild>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
-      <AdditionalIncludeDirectories>..\vgui2\include;..\vgui2\controls;..\public;..\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\vgui2\include;..\vgui2\controls;..\public;..\common;..\tracker\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;GAMEUI_EXPORTS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>.\Debug\</AssemblerListingLocation>
       <BrowseInformation>true</BrowseInformation>
@@ -251,6 +251,7 @@ if exist "$(TargetDir)$(TargetName).pdb" copy "$(TargetDir)$(TargetName).pdb" ".
     <ClCompile Include="LoadGameDialog.cpp" />
     <ClCompile Include="LoadingDialog.cpp" />
     <ClCompile Include="LogoFile.cpp" />
+    <ClCompile Include="MasterVersionCheck.cpp" />
     <ClCompile Include="ModInfo.cpp" />
     <ClCompile Include="MultiplayerAdvancedDialog.cpp" />
     <ClCompile Include="NewGameDialog.cpp" />
