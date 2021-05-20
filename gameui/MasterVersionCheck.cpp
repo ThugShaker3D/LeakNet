@@ -22,69 +22,82 @@ CMasterVersionChkMsgHandler::CMasterVersionChkMsgHandler( HANDLERTYPE type, void
 //-----------------------------------------------------------------------------
 bool CMasterVersionChkMsgHandler::Process( netadr_t *from, CMsgBuffer *msg )
 {
-#if 0
 	// Skip the control character
 	msg->ReadByte();
 	// Skip the return character
 	msg->ReadByte();
 
-	// Get the batch ID
-	int unique = msg->ReadLong();
-
-	// Remainder of message length is 6 byte IP addresses
-	int nNumAddresses =  msg->GetCurSize() - msg->GetReadCount();
-	Assert( !( nNumAddresses % 6 ) );
-	// Each address is 6 bytes long
-	nNumAddresses /= 6;
-
-	while (nNumAddresses-- > 0)
-	{
-		serveritem_t server;
-		memset(&server, 0, sizeof(server));
-		for (int i = 0; i < 4; i++)
-		{
-			server.ip[i] = msg->ReadByte();
-		}
-		server.port = msg->ReadShort();
-		server.port = (server.port & 0xff) << 8 | (server.port & 0xff00) >> 8;
-		server.received = 0;
-		server.listEntryID = m_pGameList->GetInvalidServerListID();
-		server.doNotRefresh = false;
-		server.hadSuccessfulResponse = false;
-		server.map[0] = 0;
-		server.gameDir[0] = 0;
-
-		m_pGameList->AddNewServer(server);
-	}
-
-	if (!unique)
-	{
-		m_pGameList->ListReceived(false, 0);
-	}
-	else
-	{
-		// wait until we've refreshed the list before getting next batch of servers
-		m_pGameList->ListReceived(true, unique);
-	}
-#endif
-
-	// VXP: We don't need to get Auth, Titan Dir and Masters servers yet... But maybe later
-
-	// Skip the control character
-	msg->ReadByte();
-	// Skip the return character
-	msg->ReadByte();
-
-	// get response name
+	// Maybe masterserver is trying to tell us that we're having an old version of a client
+	msg->Push();
 	const char *str = msg->ReadString();
-	if ( !str || !str[0] )
+	msg->Pop();
+	if ( !str && !str[0] ) // If server doesn't respond with at least OK string - fail anyways
+	{
 		return false;
+	}
 
 	if ( Q_strncmp( str, "outofdate", 9 ) == 0 )
 	{
 		Warning( "Your client is out-of-date!\r\n" );
 		return false;
 	}
+
+	// Remainder of message length is 6 byte IP addresses + 3 dividers
+	int nNumEntries = msg->GetCurSize() - msg->GetReadCount();
+	Assert( !( nNumEntries % 6 ) );
+	// Each address is 6 bytes long
+	nNumEntries /= 6;
+
+	int servertype = M2A_MASTERSERVERTYPE_AUTH; // Server list to write to
+
+	while ( nNumEntries-- > 0 )
+	{
+	/*
+		msg->PushSilent();
+		if ( msg->ReadLong() == 0xffffffff ) // It's a divider
+		{
+			servertype++; // Pick the next type of servers
+			continue;
+		}
+		msg->PopSilent();
+	*/
+		msg->Push();
+		int divider = msg->ReadLong();
+		msg->Pop();
+		if ( divider == 0xffffffff ) // It's really a divider
+		{
+			servertype++; // Pick the next type of servers
+			msg->ReadLong(); // Skip that bunch of bytes
+			continue;
+		}
+
+		serveritem_t server;
+		memset( &server, 0, sizeof( server ) );
+		for ( int i = 0; i < 4; i++ )
+		{
+			server.ip[i] = msg->ReadByte();
+		}
+		server.port = msg->ReadShort();
+		server.port = ( server.port & 0xff ) << 8 | ( server.port & 0xff00 ) >> 8;
+
+		unsigned int serverID = 0;
+		switch ( servertype )
+		{
+		case M2A_MASTERSERVERTYPE_AUTH:
+			serverID = m_AuthServers.AddToTail( server );
+			break;
+		case M2A_MASTERSERVERTYPE_TITAN:
+			serverID = m_TitanServers.AddToTail( server );
+			break;
+		case M2A_MASTERSERVERTYPE_MASTER:
+			serverID = m_MasterServers.AddToTail( server );
+			break;
+		default:
+			break;
+		}
+	}
+
+	// VXP: TODO: Now do something with those servers, lol)
 
 	return true;
 }
