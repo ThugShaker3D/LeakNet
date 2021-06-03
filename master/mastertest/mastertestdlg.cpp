@@ -246,18 +246,26 @@ BOOL CMasterTestDlg::SendHeartbeat( int challenge, CHLMasterAsyncSocket *pHLMast
 
 	info[0]='\0';
 
-	Info_SetValueForKey( info, "protocol", va( "%i", 43 ), MAX_SINFO );
+	Info_SetValueForKey( info, "protocol", va( "%i", 2 ), MAX_SINFO );
 	Info_SetValueForKey( info, "challenge", va( "%i", challenge ), MAX_SINFO );
 
 	int max = rand() % 25 + 5;
 
-	Info_SetValueForKey( info, "max", va( "%i", max ), MAX_SINFO );
 	Info_SetValueForKey( info, "players", va( "%i", rand() % max ), MAX_SINFO );
+	Info_SetValueForKey( info, "max", va( "%i", max ), MAX_SINFO );
+	Info_SetValueForKey( info, "bots", va( "%i", rand() % 3 ), MAX_SINFO );
+	Info_SetValueForKey( info, "dedicated", va( "%i", rand() % 2 ), MAX_SINFO );
+	Info_SetValueForKey( info, "password", va( "%i", iHasPW ), MAX_SINFO );
+	Info_SetValueForKey( info, "secure", va( "%i", rand() % 2 ), MAX_SINFO );
 	Info_SetValueForKey( info, "gamedir", va( "mod%03i", rand() % 20 ), MAX_SINFO );
 	Info_SetValueForKey( info, "map", va( "map%03i", rand() % 20 ), MAX_SINFO );
-	Info_SetValueForKey( info, "dedicated", va( "%i", rand() % 2 ) , MAX_SINFO );
-	Info_SetValueForKey( info, "password", va( "%i", iHasPW ) , MAX_SINFO );
 	Info_SetValueForKey( info, "os", szOS , MAX_SINFO );
+	Info_SetValueForKey( info, "lan", va( "%i", rand() % 2 ), MAX_SINFO );
+	Info_SetValueForKey( info, "proxy", va( "%i", 0 ), MAX_SINFO );
+	Info_SetValueForKey( info, "proxytarget", va( "" ), MAX_SINFO );
+	Info_SetValueForKey( info, "proxyaddress", va( "" ), MAX_SINFO );
+	Info_SetValueForKey( info, "version", va( "noversion" ), MAX_SINFO );
+
 
 	pHLMasterSocket->pSendBuffer->MSG_WriteString( info );
 	pHLMasterSocket->pSendBuffer->MSG_WriteByte( '\n' );
