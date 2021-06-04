@@ -26,6 +26,9 @@
 #include "weapon_physcannon.h"
 #include "globals.h"
 
+#include "effect_dispatch_data.h"
+#include "te_effect_dispatch.h"
+
 extern ConVar weapon_showproficiency;
 extern proficiencyinfo_t g_WeaponProficiencyTable[];
 
@@ -666,6 +669,15 @@ void CHL2_Player::CommanderExecute()
 		// target location for a bounding box.
 		vecTarget -= forward * 48;
 
+		CEffectData data;
+
+		data.m_vOrigin = vecTarget;
+		data.m_vNormal = vec3_origin;
+		data.m_vAngles = vec3_angle;
+	//	data.m_nColor = COMMAND_POINT_BLUE;
+
+		DispatchEffect( "CommandPointer", data );
+
 		// Now trace down. 
 		UTIL_TraceLine( vecTarget, vecTarget - Vector( 0, 0, 512 ), MASK_SOLID, this, COLLISION_GROUP_NONE, &tr );
 
@@ -716,6 +728,19 @@ void CHL2_Player::ItemPostFrame( void )
 {
 	if( IsInCommanderMode() )
 	{
+		CEffectData data;
+		trace_t tr;
+		Vector forward;
+		EyeVectors( &forward );
+		UTIL_TraceLine( EyePosition(), EyePosition() + forward * MAX_COORD_RANGE, MASK_SOLID, this, COLLISION_GROUP_NONE, &tr );
+
+		data.m_vOrigin = tr.endpos;
+		data.m_vNormal = vec3_origin;
+		data.m_vAngles = vec3_angle;
+		//	data.m_nColor = COMMAND_POINT_BLUE;
+
+		DispatchEffect( "CommandPointer", data );
+
 		if( m_nButtons & IN_ATTACK )
 		{
 			// Debounce the button

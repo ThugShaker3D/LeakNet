@@ -28,6 +28,9 @@
 #include "engine/IEngineSound.h"
 #include "BasePropDoor.h"
 
+#include "effect_dispatch_data.h"
+#include "te_effect_dispatch.h"
+
 #define		CIT_INSPECTED_DELAY_TIME 120  //How often I'm allowed to be inspected
 
 static AI_StandoffParams_t AI_DEFAULT_CITIZEN_STANDOFF_PARAMS = { AIHCR_MOVE_ON_COVER, true, 1.5, 2.5, 1, 3, 25 };
@@ -711,6 +714,23 @@ void CNPC_Citizen::PrescheduleThink( void )
 		// For now, just draw this box. Done this way so that
 		// it works irrespective of how DEVELOPER is set.
 		NDebugOverlay::EntityBounds(this, 255, 100, 0, 0 ,0.1);
+
+		/*
+		CEffectData data;
+		trace_t tr;
+		CBasePlayer *pPlayer = UTIL_PlayerByIndex( 1 );
+		Vector pForward;
+		pPlayer->EyeVectors( &pForward );
+		UTIL_TraceHull( pPlayer->EyePosition(), pForward * 2048, VEC_HULL_MIN, VEC_HULL_MAX, MASK_SHOT, this, COLLISION_GROUP_NONE, &tr );
+
+	//	data.m_vOrigin = tr.endpos;
+		data.m_vOrigin = GetCommandGoal();
+		data.m_vNormal = vec3_origin;
+		data.m_vAngles = vec3_angle;
+	//	data.m_nColor = COMMAND_POINT_BLUE;
+
+		DispatchEffect( "CommandPointer", data );
+		*/
 	}
 
 	if( GetCommandGoal() != vec3_invalid )

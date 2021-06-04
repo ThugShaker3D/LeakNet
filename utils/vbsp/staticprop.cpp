@@ -136,11 +136,12 @@ static int AddStaticPropDictLump( char const* pModelName )
 
 //-----------------------------------------------------------------------------
 // Constructs the file name from the model name
+// VXP: FIXME: Make the usage of this a bit more simple
 //-----------------------------------------------------------------------------
-static char const* ConstructFileName( char const* pModelName )
+static char const* ConstructFileName( char const* pModelName, char* directory )
 {
 	static char buf[1024];
-	sprintf( buf, "%s%s", gamedir, pModelName );
+	sprintf( buf, "%s%s", directory, pModelName );
 	return buf;
 }
 
@@ -152,13 +153,20 @@ bool LoadStudioModel( char const* pModelName, char const* pEntityType, CUtlBuffe
 {
 	// No luck, gotta build it	
 	// Construct the file name...
-	char const* pFileName = ConstructFileName( pModelName );
+	char const* pFileNameModDir = ConstructFileName( pModelName, gamedir );
+	char const *pFileNameBaseGameDir = ConstructFileName( pModelName, basegamedir );
+	char pFilenameFound[256]; // VXP: Store the correct filename for the next warning messages
 
 	FILE* fp;
 
 	// load the model
-	if( (fp = fopen( pFileName, "rb" )) == NULL)
-		return false;
+	if ( ( fp = fopen( pFileNameModDir, "rb" ) ) == NULL )
+		if ( ( fp = fopen( pFileNameBaseGameDir, "rb" ) ) == NULL ) // VXP: If we cannot get the model from the mod directory - try the base game directory (hl2)
+			return false;
+		else
+			Q_strncpy( pFilenameFound, pFileNameBaseGameDir, 256 );
+	else
+		Q_strncpy( pFilenameFound, pFileNameModDir, 256 );
 
 	// Get the file size
 	fseek( fp, 0, SEEK_END );
@@ -200,7 +208,7 @@ bool LoadStudioModel( char const* pModelName, char const* pEntityType, CUtlBuffe
 	if (!IsStaticProp(pHdr))
 	{
 		Warning("Error! To use model \"%s\"\n"
-			"      with %s, it must be compiled with $staticprop!\n", pFileName, pEntityType );
+			"      with %s, it must be compiled with $staticprop!\n", pFilenameFound, pEntityType );
 		return false;
 	}
 
