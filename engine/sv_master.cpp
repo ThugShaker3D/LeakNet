@@ -93,13 +93,16 @@ CMaster::~CMaster( void )
 //-----------------------------------------------------------------------------
 void CMaster::SendHeartbeat ( adrlist_t *p )
 {
-	static char	string[2048];    // Buffer for sending heartbeat
-	int			active;          // Number of active client connections
+	char		string[ 2048 ];  // Buffer for sending heartbeat
+	char		info[ 2048 ];    // Infostring
+	int			activeplayers;   // Number of active client connections
+	int			activebots;      // Number of active bots
 	char        szGD[ MAX_OSPATH ];
+	char		szOS[2];
 
 
-	if ( gfUseLANAuthentication )  // No HB on lan games
-		return;
+//	if ( gfUseLANAuthentication )  // VXP: TODO: No HB on lan games
+//		return;
 
 	if ( !p )
 		return;
@@ -117,17 +120,43 @@ void CMaster::SendHeartbeat ( adrlist_t *p )
 	//
 	// count active users
 	//
-	SV_CountPlayers( &active );
+	SV_CountPlayers( &activeplayers );
+	SV_CountBots( &activebots );
 
-	memset(string, 0, 2048);
+#if _WIN32
+	strcpy( szOS, "w" );
+#else
+	strcpy( szOS, "l" );
+#endif
+
+	info[0] = '\0';
 	
 	COM_FileBase( com_gamedir, szGD );
 
-	// Send to master
-	Q_snprintf (string, sizeof( string ), "%c\n%i\n%i\n%i\n%i\n%s\n", S2M_HEARTBEAT, p->heartbeatchallenge,
-		1, active, PROTOCOL_VERSION, szGD );
+//	Q_snprintf (string, sizeof( string ), "%c\n%i\n%i\n%i\n%i\n%s\n", S2M_HEARTBEAT, p->heartbeatchallenge,
+//		1, active, PROTOCOL_VERSION, szGD );
 
-	NET_SendPacket (NS_SERVER, strlen(string), string,  p->adr );
+	// Send to master
+	Info_SetValueForKey( info, "protocol", va( "%i", PROTOCOL_VERSION ), 2048 );
+	Info_SetValueForKey( info, "challenge", va( "%i", p->heartbeatchallenge ), 2048 );
+	Info_SetValueForKey( info, "players", va( "%i", activeplayers ), 2048 );
+	Info_SetValueForKey( info, "max", va( "%i", svs.maxclients ), 2048 );
+	Info_SetValueForKey( info, "bots", va( "%i", activebots ), 2048 );
+	Info_SetValueForKey( info, "dedicated", va( "%i", ( cls.state == ca_dedicated ? 1 : 0 ) ), 2048 );
+	Info_SetValueForKey( info, "password", va( "%i", ( ServerHasPassword() ? 1 : 0 ) ), 2048 );
+	Info_SetValueForKey( info, "secure", va( "%i", 1 ), 2048 ); // VXP: TODO: Determine what is a "secureness" of a server
+	Info_SetValueForKey( info, "gamedir", va( "%s", szGD ), 2048 );
+	Info_SetValueForKey( info, "map", va( "%s", sv.name ), 2048 );
+	Info_SetValueForKey( info, "os", va( "%s", szOS ), 2048 );
+	Info_SetValueForKey( info, "lan", va( "%i", sv_lan.GetInt() ), 2048 );
+	Info_SetValueForKey( info, "proxy", va( "%i", 0 ), 2048 ); // VXP: TODO
+	Info_SetValueForKey( info, "proxytarget", va( "%i", 0 ), 2048 );
+	Info_SetValueForKey( info, "proxyaddress", va( "" ), 2048 );
+	Info_SetValueForKey( info, "version", va( "%s", VERSION_STRING ), 2048 );
+
+	Q_snprintf( string, sizeof( string ), "%c\n%s\n", S2M_HEARTBEAT2, info );
+	DevMsg( "[S2M_HEARTBEAT2] Sending %s", string );
+	NET_SendPacket( NS_SERVER, strlen( string ), string,  p->adr );
 }
 
 //-----------------------------------------------------------------------------
@@ -139,7 +168,7 @@ void CMaster::CheckHeartbeat (void)
 	adrlist_t *p;
 
 	if ( m_bNoMasters ||      // We are ignoring heartbeats
-	    gfUseLANAuthentication || // No HB on lan games
+	//  gfUseLANAuthentication || // VXP: TODO: No HB on lan games
 		sv_lan.GetInt() ||           // Lan servers don't heartbeat
 		(svs.maxclients <= 1) ||  // not a multiplayer server.
 		!sv.active )			  // only heartbeat if a server is running.
@@ -189,7 +218,7 @@ void CMaster::ShutdownConnection( void )
 		return;
 
 	if ( m_bNoMasters ||      // We are ignoring heartbeats
-	    gfUseLANAuthentication || // No HB on lan games
+	//  gfUseLANAuthentication || // VXP: TODO: No HB on lan games
 		sv_lan.GetInt() ||           // Lan servers don't heartbeat
 		(svs.maxclients <= 1) )   // not a multiplayer server.
 		return;
@@ -282,7 +311,7 @@ void CMaster::InitConnection( void )
 	static qboolean bInitialized = false;
 
 	if ( m_bNoMasters ||      // We are ignoring heartbeats
-	     gfUseLANAuthentication || // No HB on lan games
+	//   gfUseLANAuthentication || // VXP: TODO: No HB on lan games
 		 sv_lan.GetInt() ||           // Lan servers don't heartbeat
 		 (svs.maxclients <= 1) )
 	{
@@ -298,7 +327,7 @@ void CMaster::InitConnection( void )
 
 	// Assume default master
 	Q_snprintf( szValveMasterAddress, sizeof( szValveMasterAddress ), VALVE_MASTER_ADDRESS);    // IP:PORT string
-	Q_snprintf( szWONCommFile, sizeof( szWONCommFile ), "%s", MASTER_PARSE_FILE );
+	Q_snprintf( szWONCommFile, sizeof( szWONCommFile ), "scripts/%s", MASTER_PARSE_FILE );
 
 	const char *pComFile = CommandLine()->ParmValue( "-comm" );
 	if ( pComFile )

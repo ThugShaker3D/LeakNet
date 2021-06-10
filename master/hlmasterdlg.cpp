@@ -1368,7 +1368,7 @@ Rejects connection request and sends back a message
 void CHLMasterDlg::RejectConnection(netadr_t *adr, char *pszMessage)
 {
 	sprintf (reply, "%c%c%c%c%c\n%s\n", 255,255,255,255, A2C_PRINT, pszMessage);
-	Sys_SendPacket( adr, (unsigned char *)reply, strlen(pszMessage)+7);
+	Sys_SendPacket( adr, (unsigned char *)reply, strlen(reply)+1);
 }
 
 /*

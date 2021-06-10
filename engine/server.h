@@ -403,6 +403,8 @@ extern modinfo_t gmodinfo;
 
 // sv_main.c
 
+bool ServerHasPassword( void );
+
 void SV_Frame( bool send_client_updates );
 void SV_Init (void);
 void SV_Shutdown( void );
@@ -432,6 +434,7 @@ float SV_CalcPing( client_t *cl, int numsamples = 1 );
 int SV_CalcPacketLoss (client_t *cl);
 
 void SV_CountPlayers( int * );
+void SV_CountBots( int * );
 void SV_New_f (void);
 
 int SV_ModelIndex (const char *name);

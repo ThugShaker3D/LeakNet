@@ -753,6 +753,29 @@ void SV_CountPlayers( int *clients )
 }
 
 /*
+==================
+void SV_CountBots
+
+Counts number of bots.
+==================
+*/
+void SV_CountBots( int *bots )
+{
+	int i;
+	client_t *cl;
+
+	*bots = 0;
+
+	for ( i = 0, cl = svs.clients; i < svs.maxclients; i++, cl++ )
+	{
+		if ( (cl->active || cl->spawned || cl->connected) && cl->fakeclient )
+		{
+			( *bots )++;
+		}
+	}
+}
+
+/*
 =============================================================================
 
 EVENT MESSAGES
