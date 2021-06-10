@@ -242,12 +242,13 @@ static bool LoadFile( char const* pFileName, CUtlBuffer& buf )
 
 //-----------------------------------------------------------------------------
 // Constructs the file name from the model name
+// VXP: FIXME: Make the usage of this a bit more simple
 //-----------------------------------------------------------------------------
 
-static char const* ConstructFileName( char const* pModelName )
+static char const* ConstructFileName( char const* pModelName, char *directory )
 {
 	static char buf[1024];
-	sprintf( buf, "%s%s", gamedir, pModelName );
+	sprintf( buf, "%s%s", directory, pModelName );
 	return buf;
 }
 
@@ -306,17 +307,27 @@ bool CVradStaticPropMgr::LoadStudioModelVtx( char const* pModelName, CUtlBuffer&
 {
 	char tempFileName[256];
 
-	char const* pFileName = ConstructFileName( pModelName );
+	char const* pFileNameModDir = ConstructFileName( pModelName, basedir );
+	char const *pFileNameBaseGameDir = ConstructFileName( pModelName, basegamedir );
 
-	strcpy( tempFileName, pFileName );
+	strcpy( tempFileName, pFileNameModDir );
 	char* pTex = strrchr( tempFileName, '.' );
 	assert( pTex );
 	strcpy( pTex, ".dx80.vtx" );
 	
-	if (!LoadFile( tempFileName, buf ))
-		return false;
+	if (LoadFile( tempFileName, buf ))
+		return true;
 
-	return true;
+	// VXP: Continue trying to get the model, but now from the basegamedir (hl2)
+	strcpy( tempFileName, pFileNameBaseGameDir );
+	pTex = strrchr( tempFileName, '.' );
+	assert( pTex );
+	strcpy( pTex, ".dx80.vtx" );
+
+	if ( LoadFile( tempFileName, buf ) )
+		return true;
+
+	return false;
 }
 
 //-----------------------------------------------------------------------------
@@ -327,19 +338,33 @@ bool LoadStudioModel( char const* pModelName, CUtlBuffer& buf )
 {
 	// No luck, gotta build it	
 	// Construct the file name...
-	char const* pFileName = ConstructFileName( pModelName );
+	char const* pFileNameModDir = ConstructFileName( pModelName, basedir );
+	char const *pFileNameBaseGameDir = ConstructFileName( pModelName, basegamedir );
+	char pFilenameFound[256]; // VXP: Store the correct filename for the next warning messages
 
-	if (!LoadFile( pFileName, buf ))
+	if (!LoadFile( pFileNameModDir, buf ))
 	{
-		Warning("Error! Unable to load model \"%s\"\n", pFileName );
-		return false;
+		Warning( "Warning! Unable to load model \"%s\"\n", pFileNameModDir );
+		if ( !LoadFile( pFileNameBaseGameDir, buf ) )
+		{
+			Warning( "Error! Unable to load model \"%s\"\n", pFileNameBaseGameDir );
+			return false;
+		}
+		else
+		{
+			Q_strncpy( pFilenameFound, pFileNameBaseGameDir, 256 );
+		}
+	}
+	else
+	{
+		Q_strncpy( pFilenameFound, pFileNameModDir, 256 );
 	}
 
 	// Check that it's valid
 	if (strncmp ((const char *) buf.PeekGet(), "IDST", 4) &&
 		strncmp ((const char *) buf.PeekGet(), "IDSQ", 4))
 	{
-		Warning("Error! Invalid model file \"%s\"\n", pFileName );
+		Warning("Error! Invalid model file \"%s\"\n", pFilenameFound );
 		return false;
 	}
 
@@ -347,14 +372,14 @@ bool LoadStudioModel( char const* pModelName, CUtlBuffer& buf )
 	Studio_ConvertStudioHdrToNewVersion( pHdr );
 	if (pHdr->version != STUDIO_VERSION)
 	{
-		Warning("Error! Invalid model version \"%s\"\n", pFileName );
+		Warning("Error! Invalid model version \"%s\"\n", pFilenameFound );
 		return false;
 	}
 
 	if (!IsStaticProp(pHdr))
 	{
 		Warning("Error! To use model \"%s\"\n"
-			"      as a static prop, it must be compiled with $staticprop!\n", pFileName );
+			"      as a static prop, it must be compiled with $staticprop!\n", pFilenameFound );
 		return false;
 	}
 
@@ -367,11 +392,15 @@ bool LoadStudioCollisionModel( char const* pModelName, CUtlBuffer& buf )
 	SetExtension( tmp, pModelName, ".phy" );
 	// No luck, gotta build it	
 	// Construct the file name...
-	char const* pFileName = ConstructFileName( tmp );
-	if (!LoadFile( pFileName, buf ))
+	char const* pFileNameModDir = ConstructFileName( tmp, basedir );
+	char const *pFileNameBaseGameDir = ConstructFileName( tmp, basegamedir );
+	if (!LoadFile( pFileNameModDir, buf ))
 	{
-		// this is not an error, the model simply has no PHY file
-		return false;
+		if ( !LoadFile( pFileNameBaseGameDir, buf ) )
+		{
+			// this is not an error, the model simply has no PHY file
+			return false;
+		}
 	}
 
 	phyheader_t *header = (phyheader_t *)buf.PeekGet();

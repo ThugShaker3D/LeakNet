@@ -334,7 +334,7 @@ void FX_Smoke( const Vector &origin, const QAngle &angles, float scale, int numP
 //
 // NOTES:	-Don't draw this effect when the viewer is very far away.
 //-----------------------------------------------------------------------------
-void FX_GunshipImpact( const Vector &pos )
+void FX_GunshipImpact( const Vector &pos, float r, float g, float b )
 {
 	VPROF_BUDGET( "FX_GunshipImpact", VPROF_BUDGETGROUP_PARTICLE_RENDERING );
 	if ( CImpactOverlay *pOverlay = new CImpactOverlay )
@@ -343,7 +343,7 @@ void FX_GunshipImpact( const Vector &pos )
 		pOverlay->m_vPos		= pos + Vector( 0, 0, 1 ); // Doesn't show up on terrain if you don't do this(sjb)
 		pOverlay->m_nSprites	= 1;
 		
-		pOverlay->m_vBaseColors[0].Init( 0.25f, 0.25f, 0.5f );
+		pOverlay->m_vBaseColors[0].Init( r, g, b );
 
 		pOverlay->m_Sprites[0].m_flHorzSize = 0.01f;
 		pOverlay->m_Sprites[0].m_flVertSize = 0.01f;
@@ -362,9 +362,18 @@ void GunshipImpactCallback( const CEffectData & data )
 
 	vecPosition = data.m_vOrigin;
 
-	FX_GunshipImpact( vecPosition );
+	FX_GunshipImpact( vecPosition, 0.25f, 0.25f, 0.5f );
 }
 DECLARE_CLIENT_EFFECT( "GunshipImpact", GunshipImpactCallback );
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+void CommandPointerCallback( const CEffectData &data )
+{
+	FX_GunshipImpact( data.m_vOrigin, 1.0f, 0.0f, 0.0f );
+}
+
+DECLARE_CLIENT_EFFECT( "CommandPointer", CommandPointerCallback );
 
 
 //-----------------------------------------------------------------------------
