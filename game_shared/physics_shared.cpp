@@ -392,7 +392,7 @@ void PhysGetDefaultAABBSolid( solid_t &solid )
 {
 	solid.params = g_PhysDefaultObjectParams;
 	solid.params.mass = 85.0f;
-	solid.params.inertia = 1e16f; // VXP: FIXME: Was 1e24f - watch GH#211
+	solid.params.inertia = 1e16f; // VXP: FIXME: Was 1e24f - watch GL#211
 	strcpy( solid.surfaceprop, "default" );
 }
 

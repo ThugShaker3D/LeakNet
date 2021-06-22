@@ -253,7 +253,16 @@ typedef struct	qpic_s qpic_t;
 char *COM_Parse (char *data);
 int COM_TokenWaiting( char *buffer );
 
-extern qboolean com_ignorecolons;
+enum com_breaksets
+{
+    COM_BREAKSET_DEFAULT = 0,               // VXP: No colons
+    COM_BREAKSET_INCLUDING_COLONS = 1,
+    COM_BREAKSET_INCLUDING_PUNCTUATION = 2,
+    COM_BREAKSET_WINDOWS_DISALLOWED = 3,
+    COM_BREAKSET_WINDOWS_DISALLOWED_INCLUDING_PUNCTUATION = 4
+};
+
+extern com_breaksets com_breakset;
 
 void COM_Init (void);
 void COM_Shutdown( void );

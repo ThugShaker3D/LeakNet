@@ -322,6 +322,9 @@ cmodel_t *CM_LoadMap( const char *name, qboolean clientload, unsigned *checksum 
 vcollide_t* CM_VCollideForModel( int modelindex, model_t* pModel )
 {
 	extern vcollide_t *Mod_VCollide( model_t* pModel );
+
+	Assert( pModel );
+
 	switch( pModel->type )
 	{
 	case mod_brush:

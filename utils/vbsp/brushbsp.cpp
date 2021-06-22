@@ -856,8 +856,8 @@ side_t *SelectSplitSide (bspbrush_t *brushes, node_t *node)
 				if (hintsplit && !(side->surf & SURF_HINT) )
 					value = -9999999;
 
-				// water should split first
-				if (side->contents & CONTENTS_WATER)
+				// water and slime should split first
+				if (side->contents & (CONTENTS_WATER | CONTENTS_SLIME))
 					value = 9999999;
 
 				// save off the side test so we don't need

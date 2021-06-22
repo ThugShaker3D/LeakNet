@@ -170,14 +170,14 @@ public:
     inline IVP_DOUBLE dot_product(const IVP_U_Point *v2) const
 	{
 		IVP_DOUBLE result = k[0]*v2->k[0] + k[1]*v2->k[1] + k[2]*v2->k[2];
-		if ( result == 0.0 ) // VXP: Watch GH#219
+		if ( result == 0.0 ) // VXP: Watch GL#219
 			result = 0;
 		return( result );
 	};
     inline IVP_DOUBLE dot_product(const IVP_U_Float_Point *v2) const
 	{
 		IVP_DOUBLE result = k[0]*v2->k[0] + k[1]*v2->k[1] + k[2]*v2->k[2];
-		if ( result == 0.0 ) // VXP: Watch GH#219
+		if ( result == 0.0 ) // VXP: Watch GL#219
 			result = 0;
 		return( result );
 	};

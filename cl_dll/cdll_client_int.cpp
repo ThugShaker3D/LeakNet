@@ -472,7 +472,9 @@ void CHLClient::HudUpdate( bool bActive )
 
 	gHUD.UpdateHud( bActive );
 
+	// C_BaseAnimating::AllowBoneAccess( true, false ); // VXP: TODO: Test this
 	IGameSystem::UpdateAllSystems( frametime );
+	// C_BaseAnimating::AllowBoneAccess( false, false ); // VXP: TODO: Test this
 
 	// I don't think this is necessary any longer, but I will leave it until
 	// I can check into this further.

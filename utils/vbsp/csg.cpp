@@ -606,10 +606,10 @@ Returns true if b1 is allowed to bite b2
 */
 qboolean BrushGE (bspbrush_t *b1, bspbrush_t *b2)
 {
-	// Areaportals are allowed to bite water
+	// Areaportals are allowed to bite water + slime
 	// NOTE: This brush combo should have been fixed up
 	// in a first pass (FixupAreaportalWaterBrushes)
-	if( (b2->original->contents & CONTENTS_WATER) && 
+	if( (b2->original->contents & (CONTENTS_WATER | CONTENTS_SLIME)) && 
 		(b1->original->contents & CONTENTS_AREAPORTAL) )
 	{
 		return true;

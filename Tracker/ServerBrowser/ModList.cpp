@@ -93,7 +93,7 @@ void CModList::ParseInstalledMods()
 			{
 				// Check for dlls\*.dll
 				char	szDllDirectory[MAX_PATH + 16];
-				sprintf(szDllDirectory, "%s\\%s\\liblist.gam", szGameDirectory, wfd.cFileName);
+				sprintf(szDllDirectory, "%s\\%s\\scripts\\liblist.gam", szGameDirectory, wfd.cFileName);
 
 				WIN32_FIND_DATA wfd2;
 				HANDLE hResult2;

@@ -1021,10 +1021,19 @@ FileHandle_t CBaseFileSystem::Open( const char *pFileName, const char *pOptions,
 	ParsePathID( pFileName, pathID, tempPathID );
 	
 	// Try each of the search paths in succession
-	// FIXME: call createdirhierarchy upon opening for write.
 	if( strstr( pOptions, "r" ) && !strstr( pOptions, "+" ) )
 	{
 		return OpenForRead( pFileName, pOptions, pathID );
+	}
+
+	// VXP: Call createdirhierarchy upon opening for write.
+	char tempPathName[MAX_PATH];
+	Q_snprintf( tempPathName, MAX_PATH, "%s", pFileName );
+	StripFilename( tempPathName );
+
+	if ( Q_strncmp( tempPathName, "", MAX_PATH ) != 0 )
+	{
+		CreateDirHierarchy( tempPathName, pathID );
 	}
 
 	return OpenForWrite( pFileName, pOptions, pathID );

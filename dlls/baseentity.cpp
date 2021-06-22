@@ -3832,7 +3832,159 @@ void CC_Ent_Fire( void )
 		g_EventQueue.AddEvent( target, action, value, delay, pPlayer, pPlayer );
 	}
 }
-static ConCommand ent_fire("ent_fire", CC_Ent_Fire, "Usage:\n   ent_fire <target> [action] [value] [delay]\n", FCVAR_CHEAT );
+
+static int CC_EntFireAutoCompleteInputFunc( char const* partial, char commands[COMMAND_COMPLETION_MAXITEMS][COMMAND_COMPLETION_ITEM_LENGTH] )
+{
+	char const* cmdname = "ent_fire";
+
+	char* substring = (char*)partial;
+	if ( Q_strstr( partial, cmdname ) )
+	{
+		substring = (char*)partial + strlen( cmdname ) + 1;
+	}
+
+	int checklen = 0;
+	char* space = Q_strstr( substring, " " );
+	if ( !space )
+	{
+		Assert( !"CC_EntFireAutoCompleteInputFunc is broken\n" );
+		return 0;
+	}
+
+	checklen = Q_strlen( substring );
+
+	char targetEntity[256];
+	targetEntity[0] = 0;
+	Q_strncat( targetEntity, substring, sizeof( targetEntity ), space - substring );
+
+	CBaseEntity* target = gEntList.FindEntityByName( NULL, targetEntity, NULL );
+	if ( !target )
+	{
+		return 0;
+	}
+
+	CUtlSymbolTable entries( 0, 0, true );
+	CUtlVector< CUtlSymbol > symbols;
+
+	for ( datamap_t* dmap = target->GetDataDescMap(); dmap != NULL; dmap = dmap->baseMap )
+	{
+		int c = dmap->dataNumFields;
+		for ( int i = 0; i < c; i++ )
+		{
+			typedescription_t* field = &dmap->dataDesc[i];
+
+			if ( !(field->flags & FTYPEDESC_INPUT) )
+			{
+				// Only want inputs
+				continue;
+			}
+
+			if ( field->flags & FTYPEDESC_SAVE )
+			{
+				// Only want input functions
+				continue;
+			}
+
+			CUtlSymbol sym = entries.AddString( field->externalName );
+
+			int idx = symbols.Find( sym );
+			if ( idx == symbols.InvalidIndex() )
+			{
+				symbols.AddToTail( sym );
+			}
+
+			// Too many
+			if ( symbols.Count() >= COMMAND_COMPLETION_MAXITEMS )
+				break;
+		}
+	}
+
+	// Now fill in the results
+	for ( int i = 0; i < symbols.Count(); i++ )
+	{
+		char const* name = entries.String( symbols[i] );
+
+		char buf[512];
+		Q_strncpy( buf, name, sizeof( buf ) );
+		Q_strlower( buf );
+
+		Q_snprintf( commands[i], COMMAND_COMPLETION_ITEM_LENGTH, "%s %s %s",
+					cmdname, targetEntity, buf );
+	}
+
+	return symbols.Count();
+
+}
+
+static int CC_EntFireAutoCompletionFunc( char const* partial, char commands[COMMAND_COMPLETION_MAXITEMS][COMMAND_COMPLETION_ITEM_LENGTH] )
+{
+	if ( !g_pGameRules )
+	{
+		return 0;
+	}
+
+	char const* cmdname = "ent_fire";
+
+	char* substring = (char*)partial;
+	if ( Q_strstr( partial, cmdname ) )
+	{
+		substring = (char*)partial + strlen( cmdname ) + 1;
+	}
+
+	int checklen = 0;
+	char* space = Q_strstr( substring, " " );
+	if ( space )
+	{
+		return CC_EntFireAutoCompleteInputFunc( partial, commands );;
+	}
+	else
+	{
+		checklen = Q_strlen( substring );
+	}
+
+	CUtlSymbolTable entries( 0, 0, true );
+	CUtlVector< CUtlSymbol > symbols;
+
+	CBaseEntity* pos = NULL;
+	while ( (pos = gEntList.NextEnt( pos )) != NULL )
+	{
+		// Check target name against partial string
+		if ( pos->GetEntityName() == NULL_STRING )
+			continue;
+
+		if ( Q_strnicmp( STRING( pos->GetEntityName() ), substring, checklen ) )
+			continue;
+
+		CUtlSymbol sym = entries.AddString( STRING( pos->GetEntityName() ) );
+
+		int idx = symbols.Find( sym );
+		if ( idx == symbols.InvalidIndex() )
+		{
+			symbols.AddToTail( sym );
+		}
+
+		// Too many
+		if ( symbols.Count() >= COMMAND_COMPLETION_MAXITEMS )
+			break;
+	}
+
+	// Now fill in the results
+	for ( int i = 0; i < symbols.Count(); i++ )
+	{
+		char const* name = entries.String( symbols[i] );
+
+		char buf[512];
+		Q_strncpy( buf, name, sizeof( buf ) );
+		Q_strlower( buf );
+
+		Q_snprintf( commands[i], COMMAND_COMPLETION_ITEM_LENGTH, "%s %s",
+					cmdname, buf );
+	}
+
+	return symbols.Count();
+}
+
+static ConCommand ent_fire("ent_fire", CC_Ent_Fire, "Usage:\n   ent_fire <target> [action] [value] [delay]\n", FCVAR_CHEAT, CC_EntFireAutoCompletionFunc );
 
 //------------------------------------------------------------------------------
 // Purpose : 
