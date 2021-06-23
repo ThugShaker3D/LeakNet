@@ -1877,6 +1877,7 @@ copy $(TargetDir)client.dll .\..\..\cstrike\bin </Command>
     <ClCompile Include="TimeMaterialProxy.cpp" />
     <ClCompile Include="toggletextureproxy.cpp" />
     <ClCompile Include="train.cpp" />
+    <ClCompile Include="hl2_hud\VGuiScreenTest.cpp" />
     <ClCompile Include="vgui_BasePanel.cpp" />
     <ClCompile Include="vgui_bitmapbutton.cpp" />
     <ClCompile Include="vgui_bitmapimage.cpp" />

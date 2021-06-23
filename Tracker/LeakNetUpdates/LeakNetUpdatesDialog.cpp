@@ -29,7 +29,14 @@ CLeakNetUpdatesDialog::CLeakNetUpdatesDialog( vgui::Panel* parent ) : Frame( par
 {
 //	SetPos( 0, 0 );
 //	SetMinimumSize( 564, 384 );
-	LoadControlSettings( "LeakNet/LeakNetUpdatesDialog.res", "PLATFORM" );
+//	LoadControlSettings( "LeakNet/LeakNetUpdatesDialog.res", "PLATFORM" );
+	LoadControlSettings( "scripts/screens/vgui_test_screen.res", "GAME" );
+
+	m_pTestLabel = new vgui::Label( this, "HealthReadout", "" );
+	m_pTestHTML = new vgui::HTML( this, "HTMLTest" );
+
+	m_pTestHTML->SetBounds( 40, 80, 300, 150 );
+	m_pTestHTML->SetScrollbarsEnabled( true );
 }
 
 CLeakNetUpdatesDialog::~CLeakNetUpdatesDialog( void )
@@ -45,4 +52,7 @@ void CLeakNetUpdatesDialog::Open( void )
 	SetVisible( true );
 	RequestFocus();
 	MoveToFront();
+
+	m_pTestHTML->StartAnimate( 200 );
+	m_pTestHTML->OpenURL( "file:///C:\\htmltest.html" );
 }
