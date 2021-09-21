@@ -49,12 +49,10 @@
 #include "tier0/memdbgon.h"
 
 
-#define FIFTEEN_MB				(15 * 1024 * 1024)
-
-#define MINIMUM_WIN_MEMORY		0x0e00000 
-#define WARNING_MEMORY          0x0200000
-#define MAXIMUM_WIN_MEMORY		0x2800000 // Ask for 40 MB max
-#define MAXIMUM_DEDICATED_MEMORY	0x2800000 // Ask for 40 MB max
+#define MINIMUM_WIN_MEMORY			(48  * 1024 * 1024)
+#define WARNING_MEMORY				(128 * 1024 * 1024)
+#define MAXIMUM_WIN_MEMORY			(256 * 1024 * 1024) // Ask for 256 MB max
+#define MAXIMUM_DEDICATED_MEMORY	(64  * 1024 * 1024) // Ask for 64 MB max
 
 char				*CheckParm(const char *psz, char **ppszValue = NULL);
 void				SeedRandomNumberGenerator( bool random_invariant );
@@ -73,6 +71,7 @@ void COM_InitFilesystem( void );
 
 modinfo_t			gmodinfo;
 qboolean			Win32AtLeastV4; 
+qboolean			gfCanUseExtendedMemoryCheck;
 
 #ifdef _WIN32
 extern HWND			*pmainwindow;
@@ -227,24 +226,17 @@ void Sys_FindClose (void)
 void Sys_CheckOSVersion( void )
 {
 #ifdef _WIN32
-	OSVERSIONINFO	vinfo;
-	memset( &vinfo, 0, sizeof( vinfo ) );
+	OSVERSIONINFOEX	vinfo;
+	ZeroMemory( &vinfo, sizeof( OSVERSIONINFOEX ) );
+	vinfo.dwOSVersionInfoSize = sizeof( OSVERSIONINFOEX );
 
-	vinfo.dwOSVersionInfoSize = sizeof(vinfo);
-
-	if ( !GetVersionEx (&vinfo) )
+	if ( !GetVersionEx( ( OSVERSIONINFO * )&vinfo ) )
 	{
 		Sys_Error ("Couldn't get OS info");
 	}
 
-	if (vinfo.dwMajorVersion < 4)
-	{
-		Win32AtLeastV4 = FALSE;
-	}
-	else
-	{
-		Win32AtLeastV4 = TRUE;
-	}
+	Win32AtLeastV4 = vinfo.dwMajorVersion >= 4;
+	gfCanUseExtendedMemoryCheck = ( vinfo.dwPlatformId >= VER_PLATFORM_WIN32_NT && vinfo.dwMajorVersion >= 5 );
 #endif
 }
 
@@ -413,30 +405,97 @@ void GameSetState(int iState )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void Sys_InitMembase( void )
+{
+	host_parms.membase = ( unsigned char * )new unsigned char[host_parms.memsize];
+	if ( !host_parms.membase )
+	{
+		Sys_Error( "Unable to allocate %.2f MB\n", ( float )( host_parms.memsize ) / ( 1024.0 * 1024.0 ) );
+	}
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Allocate memory for engine hunk
 // Input  : *parms - 
 //-----------------------------------------------------------------------------
 void Sys_InitMemory( void )
 {
 #ifdef _WIN32
-	MEMORYSTATUS	lpBuffer;
-
-	// Get OS Memory status
-	lpBuffer.dwLength = sizeof(MEMORYSTATUS);
-	GlobalMemoryStatus (&lpBuffer);
-
-	// take the greater of all the available memory or half the total memory,
-	// but at least 10 Mb and no more than 32 Mb, unless they explicitly
-	// request otherwise
-	host_parms.memsize = lpBuffer.dwTotalPhys;
-
-	if ( host_parms.memsize < FIFTEEN_MB )
+	// Allow overrides
+	int nHeapSize = CommandLine()->ParmValue( "-heapsize", 0 );
+	if ( nHeapSize )
 	{
-		Sys_Error( "Available memory less than 15MB!!! %i\n", host_parms.memsize );
+		host_parms.memsize = nHeapSize * 1024;
+		Sys_InitMembase();
+		return;
 	}
 
-	// take half the physical memory
-	host_parms.memsize = (int)( lpBuffer.dwTotalPhys >> 1 );
+	if ( CommandLine()->FindParm( "-minmemory" ) )
+	{
+		host_parms.memsize = MINIMUM_WIN_MEMORY;
+		Sys_InitMembase();
+		return;
+	}
+
+	host_parms.memsize = 0;
+
+	if ( gfCanUseExtendedMemoryCheck )
+	{
+		MEMORYSTATUSEX	lpBuffer;
+		ZeroMemory( &lpBuffer, sizeof( MEMORYSTATUSEX ) );
+		lpBuffer.dwLength = sizeof( MEMORYSTATUSEX );
+
+		if ( GlobalMemoryStatusEx( &lpBuffer ) )
+		{
+			if ( lpBuffer.ullTotalPhys > 0xFFFFFFFFUL )
+			{
+				host_parms.memsize = 0xFFFFFFFFUL;
+			}
+			else
+			{
+				host_parms.memsize = lpBuffer.ullTotalPhys;
+			}
+		}
+	}
+	else
+	{
+		// Get OS Memory status
+		MEMORYSTATUS	lpBuffer;
+		ZeroMemory( &lpBuffer, sizeof( MEMORYSTATUS ) );
+		lpBuffer.dwLength = sizeof( MEMORYSTATUS );
+
+		GlobalMemoryStatus( &lpBuffer );
+
+		if ( lpBuffer.dwTotalPhys <= 0 )
+		{
+			host_parms.memsize = MAXIMUM_WIN_MEMORY;
+		}
+		else
+		{
+			host_parms.memsize = lpBuffer.dwTotalPhys;
+		}
+	}
+
+	if ( host_parms.memsize < WARNING_MEMORY )
+	{
+		Sys_Error( "Available memory less than %iMB!!! %i\n", ( WARNING_MEMORY / 1024 / 1024 ), host_parms.memsize );
+	}
+
+	// take one quarter the physical memory
+	host_parms.memsize >>= 2;
+
+	// Apply cap for 512MB systems
+	// this allows us to use more memory on 1GB+ systems
+	if ( host_parms.memsize <= ( MAXIMUM_WIN_MEMORY * 2 ) ) // If host memory is less than the maximum x2 (512)
+	{
+		if ( host_parms.memsize > ( MAXIMUM_WIN_MEMORY / 2 ) )
+		{
+			host_parms.memsize = ( MAXIMUM_WIN_MEMORY / 2 );
+		}
+	}
+	
 
 	// At least MINIMUM_WIN_MEMORY mb, even if we have to swap a lot.
 	if (host_parms.memsize < MINIMUM_WIN_MEMORY)
@@ -451,32 +510,14 @@ void Sys_InitMemory( void )
 	}
 
 #else
+	//FILE *meminfo=fopen("/proc/meminfo","r"); // read in meminfo file?
+	// sysinfo() system call??
 
-        //FILE *meminfo=fopen("/proc/meminfo","r"); // read in meminfo file?
-        // sysinfo() system call??
-
-        // hard code 32 mb for dedicated servers
-        host_parms.memsize = MAXIMUM_DEDICATED_MEMORY;
+	// hard code 32 mb for dedicated servers
+	host_parms.memsize = MAXIMUM_DEDICATED_MEMORY;
 #endif
 
-
-	// Allow overrides
-	int nHeapSize = CommandLine()->ParmValue( "-heapsize", 0 ); 
-	if ( nHeapSize )
-	{
-		host_parms.memsize = nHeapSize * 1024;
-	}
-
-	if ( CommandLine()->FindParm( "-minmemory" ) )
-	{
-		host_parms.memsize = MINIMUM_WIN_MEMORY;
-	}
-	
-	host_parms.membase = (unsigned char *)new unsigned char[ host_parms.memsize ];
-	if ( !host_parms.membase )
-	{
-		Sys_Error( "Unable to allocate %.2f MB\n", (float)(host_parms.memsize)/( 1024.0 * 1024.0 ) );
-	}
+	Sys_InitMembase();	
 }
 
 //-----------------------------------------------------------------------------

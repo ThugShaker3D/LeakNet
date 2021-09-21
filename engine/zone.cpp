@@ -1039,7 +1039,7 @@ static ConCommand memprintall( "memprintall", MEM_PrintAll, "Print all memory co
 static ConCommand memall( "memall", MEM_All );
 static ConCommand memsound( "memsound", MEM_PrintCacheSound, "Print sound cache memory." );
 static ConCommand memmodels( "memmodels", MEM_PrintCacheModels, "Print model cache memory." );
-#endif	_DEBUG
+#endif // _DEBUG
 
 //-----------------------------------------------------------------------------
 // Purpose: 

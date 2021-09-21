@@ -51,11 +51,11 @@
 // available for the program to use
 typedef struct engineparms_s
 {
-	char	*basedir;		// Base / Mod game directory
-	int		argc;
-	char	**argv;
-	void	*membase;
-	int		memsize;
+	char			*basedir;		// Base / Mod game directory
+	int				argc;
+	char			**argv;
+	void			*membase;
+	unsigned int	memsize;
 } engineparms_t;
 extern	engineparms_t host_parms;
 
