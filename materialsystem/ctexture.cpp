@@ -355,7 +355,7 @@ void ITextureInternal::Destroy( ITextureInternal *pTex )
 //-----------------------------------------------------------------------------
 // Constructor, destructor
 //-----------------------------------------------------------------------------
-CTexture::CTexture() : m_ImageFormat((ImageFormat)-1)
+CTexture::CTexture() : m_ImageFormat(IMAGE_FORMAT_UNKNOWN)
 {
 	m_nActualMipCount = 0;
 	m_nMappingWidth = 0;

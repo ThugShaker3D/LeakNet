@@ -95,7 +95,7 @@ static ImageFormat GetImageFormat( IDirect3DBaseTexture* pTexture )
 	}
 
 	// Bogus baby!
-	return (ImageFormat)-1;
+	return IMAGE_FORMAT_UNKNOWN;
 }
 
 
@@ -115,14 +115,14 @@ IDirect3DBaseTexture* CreateD3DTexture( int width, int height,
 	// NOTE: This function shouldn't be used for creating depth buffers!
 	Assert( !isDepthBuffer );
 
-	D3DFORMAT d3dFormat;
+	D3DFORMAT d3dFormat = D3DFMT_UNKNOWN;
 
 	// move this up a level?
 	if (!isRenderTarget)
 		d3dFormat = ImageFormatToD3DFormat( FindNearestSupportedFormat( dstFormat ) );
 	else
 		d3dFormat = ImageFormatToD3DFormat( FindNearestRenderTargetFormat( dstFormat) );
-	if ( d3dFormat == -1 )
+	if ( d3dFormat == D3DFMT_UNKNOWN )
 	{
 		Warning("ShaderAPIDX8::CreateD3DTexture: Invalid color format!\n");
 		return 0;
@@ -131,7 +131,7 @@ IDirect3DBaseTexture* CreateD3DTexture( int width, int height,
 	IDirect3DBaseTexture* pBaseTexture = NULL;
 	IDirect3DTexture* pD3DTexture = NULL;
 	IDirect3DCubeTexture* pD3DCubeTexture = NULL;
-	HRESULT hr;
+	HRESULT hr = S_OK;
 	DWORD usage = 0;
 	if( isRenderTarget )
 	{
@@ -549,7 +549,7 @@ void LoadSubTexture( int bindId, int copy, IDirect3DBaseTexture* pTexture,
 
 	// Determine the image format of the texture....
 	ImageFormat dstFormat = GetImageFormat( pTexture );
-	if (dstFormat == -1)
+	if (dstFormat == IMAGE_FORMAT_UNKNOWN)
 		return;
 
 	// Copy in the bits...

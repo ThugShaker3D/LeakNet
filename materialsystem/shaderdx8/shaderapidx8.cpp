@@ -1301,7 +1301,7 @@ CShaderAPIDX8::CShaderAPIDX8() :
 	memset( &m_Mode, 0, sizeof(m_Mode) );
 	memset( &m_Caps, 0, sizeof(m_Caps) );
 	m_FirstLightmapId = m_LastLightmapId = -1;
-	m_Mode.m_Format = (ImageFormat)-1;
+	m_Mode.m_Format = IMAGE_FORMAT_UNKNOWN;
 	m_DynamicState.m_HeightClipMode = MATERIAL_HEIGHTCLIPMODE_DISABLE;
 	m_nWindowHeight = m_nWindowWidth = 0;
 
@@ -1938,7 +1938,13 @@ void CShaderAPIDX8::FreeFrameSyncObjects( void )
 	{
 		return;
 	}
-	m_pFrameSyncQueryObject->Release();
+
+#ifdef _DEBUG
+	int nRetVal = 
+#endif // _DEBUG
+		m_pFrameSyncQueryObject->Release();
+	Assert( nRetVal == 0 );
+
 	m_pFrameSyncQueryObject = NULL;
 }
 
@@ -2661,8 +2667,9 @@ bool CShaderAPIDX8::DetermineHardwareCaps( )
 	m_Caps.m_SupportsVertexShaders_2_0 = false;
 	m_Caps.m_SupportsMipmappedCubemaps = false;
 #else
-	m_Caps.m_SupportsPixelShaders_1_4 = (D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 1) &&
-		(D3DSHADER_VERSION_MINOR( caps.PixelShaderVersion ) >= 4);
+//	m_Caps.m_SupportsPixelShaders_1_4 = ( D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 1 ) &&
+//		(D3DSHADER_VERSION_MINOR( caps.PixelShaderVersion ) >= 4); // VXP: Previously faulty check - modern MINOR does never exceeds 4
+	m_Caps.m_SupportsPixelShaders_1_4 = D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 2;
 	m_Caps.m_SupportsPixelShaders_2_0 = D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 2;
 	m_Caps.m_SupportsVertexShaders_2_0 = D3DSHADER_VERSION_MAJOR( caps.VertexShaderVersion ) >= 2;
 	m_Caps.m_SupportsMipmappedCubemaps = ( caps.TextureCaps & D3DPTEXTURECAPS_MIPCUBEMAP ) ? true : false;
@@ -3229,8 +3236,8 @@ bool CShaderAPIDX8::ReadPixelsFromFrontBuffer() const
 bool CShaderAPIDX8::PreferDynamicTextures() const
 {
 	// For now, disable this feature.
-	return false;
-//	return m_Caps.m_PreferDynamicTextures;
+//	return false;
+	return m_Caps.m_PreferDynamicTextures;
 }
 
 bool CShaderAPIDX8::HasProjectedBumpEnv() const
@@ -4039,18 +4046,20 @@ void CShaderAPIDX8::ReleaseResources()
 	{
 		for (int i = 0; i < GetTextureCount(); ++i)
 		{
-			if (GetTexture( i ).m_NumCopies == 1)
+			Texture_t *pTexture = &GetTexture( i );
+
+			if ( pTexture->m_NumCopies == 1 )
 			{
-				if (GetTexture( i ).GetTexture() )
-					Warning( "Didn't correctly clean up texture %d\n", GetTexture( i ).m_BindId ); 
+				if ( pTexture->GetTexture() )
+					Warning( "Didn't correctly clean up texture %d\n", pTexture->m_BindId );
 			}
 			else
 			{
-				for (int k = GetTexture( i ).m_NumCopies; --k >= 0; )
+				for (int k = pTexture->m_NumCopies; --k >= 0; )
 				{
-					if ( GetTexture( i ).GetTexture( k ) != 0 )
+					if ( pTexture->GetTexture( k ) != 0 )
 					{
-						Warning( "Didn't correctly clean up texture %d\n", GetTexture( i ).m_BindId ); 
+						Warning( "Didn't correctly clean up texture %d\n", pTexture->m_BindId );
 						break;
 					}
 				}
@@ -5330,59 +5339,61 @@ void CShaderAPIDX8::SetTextureState( int stage, int textureIdx, bool force )
 	if (!tsState.m_TextureEnable)
 		return;
 
+	Texture_t *pTexture = &GetTexture( textureIdx );
+
 	RECORD_COMMAND( DX8_SET_TEXTURE, 3 );
 	RECORD_INT( stage );
-	RECORD_INT( GetTexture( textureIdx ).m_BindId );
-	RECORD_INT( GetTexture( textureIdx) .m_CurrentCopy );
+	RECORD_INT( pTexture->m_BindId );
+	RECORD_INT( pTexture->m_CurrentCopy );
 
 	HRESULT hr = m_pD3DDevice->SetTexture( stage, GetD3DTexture(textureIdx) );
 	Assert( !FAILED(hr) );
 
 	g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_TEXTURE_STATE, 1 );
 	g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_NUM_TEXELS, 
-		GetTexture( textureIdx ).m_SizeTexels );
+		pTexture->m_SizeTexels );
 	g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_NUM_BYTES, 
-		GetTexture( textureIdx ).m_SizeBytes );
+		pTexture->m_SizeBytes );
 
-	if (GetTexture( textureIdx ).m_LastBoundFrame != m_CurrentFrame)
+	if ( pTexture->m_LastBoundFrame != m_CurrentFrame )
 	{
-		if (GetTexture( textureIdx ).m_LastBoundFrame != m_CurrentFrame - 1)
+		if ( pTexture->m_LastBoundFrame != m_CurrentFrame - 1 )
 		{
 			g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_TEXTURE_BYTES_NEW_THIS_FRAME, 
-				GetTexture( textureIdx ).m_SizeBytes );
+				pTexture->m_SizeBytes );
 		}
 
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_NUM_UNIQUE_TEXELS, 
-			GetTexture( textureIdx ).m_SizeTexels );
+			pTexture->m_SizeTexels );
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_NUM_UNIQUE_BYTES, 
-			GetTexture( textureIdx ).m_SizeBytes );
+			pTexture->m_SizeBytes );
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_NUM_UNIQUE_TEXTURES, 1 );
-		GetTexture( textureIdx ).m_LastBoundFrame = m_CurrentFrame;
+		pTexture->m_LastBoundFrame = m_CurrentFrame;
 	}
 
-	if (tsState.m_UTexWrap != GetTexture( textureIdx ).m_UTexWrap)
+	if (tsState.m_UTexWrap != pTexture->m_UTexWrap)
 	{
-		tsState.m_UTexWrap = GetTexture( textureIdx ).m_UTexWrap;
+		tsState.m_UTexWrap = pTexture->m_UTexWrap;
 		SetSamplerState( stage, D3DSAMP_ADDRESSU, tsState.m_UTexWrap );
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_DYNAMIC_STATE, 1 );
 	}
-	if (tsState.m_VTexWrap != GetTexture( textureIdx ).m_VTexWrap)
+	if (tsState.m_VTexWrap != pTexture->m_VTexWrap)
 	{
-		tsState.m_VTexWrap = GetTexture( textureIdx ).m_VTexWrap;
+		tsState.m_VTexWrap = pTexture->m_VTexWrap;
 		SetSamplerState( stage, D3DSAMP_ADDRESSV, tsState.m_VTexWrap );
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_DYNAMIC_STATE, 1 );
 	}
 
 	bool noFilter = ShaderUtil()->GetConfig().bFilterTextures == 0;
 
-	D3DTEXTUREFILTERTYPE minFilter = noFilter ? D3DTEXF_NONE : GetTexture( textureIdx ).m_MinFilter;
+	D3DTEXTUREFILTERTYPE minFilter = noFilter ? D3DTEXF_NONE : pTexture->m_MinFilter;
 	if (tsState.m_MinFilter != minFilter)
 	{
 		tsState.m_MinFilter = minFilter;
 		SetSamplerState( stage, D3DSAMP_MINFILTER, tsState.m_MinFilter );
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_DYNAMIC_STATE, 1 );
 	}
-	D3DTEXTUREFILTERTYPE magFilter = noFilter ? D3DTEXF_NONE : GetTexture( textureIdx ).m_MagFilter;
+	D3DTEXTUREFILTERTYPE magFilter = noFilter ? D3DTEXF_NONE : pTexture->m_MagFilter;
 	if (tsState.m_MagFilter != magFilter)
 	{
 		tsState.m_MagFilter = magFilter;
@@ -5392,7 +5403,7 @@ void CShaderAPIDX8::SetTextureState( int stage, int textureIdx, bool force )
 
 	bool noMipFilter = ShaderUtil()->GetConfig().bMipMapTextures == 0;
 
-	D3DTEXTUREFILTERTYPE mipFilter = noMipFilter ? D3DTEXF_NONE : GetTexture( textureIdx ).m_MipFilter;
+	D3DTEXTUREFILTERTYPE mipFilter = noMipFilter ? D3DTEXF_NONE : pTexture->m_MipFilter;
 	if (tsState.m_MipFilter != mipFilter)
 	{
 		tsState.m_MipFilter = mipFilter;
@@ -5434,13 +5445,15 @@ bool CShaderAPIDX8::FindTexture( int id, int& idx )
 	while (start <= end)
 	{
 		mid = (start + end) >> 1;
-		if (GetTexture( mid ).m_BindId == id)
+		Texture_t *pTexture = &GetTexture( mid );
+
+		if ( pTexture->m_BindId == id )
 		{
 			idx = mid;
 			return true;
 		}
 
-		if (GetTexture( mid ).m_BindId < id )
+		if ( pTexture->m_BindId < id )
 			start = mid + 1;
 		else
 			end = mid - 1;
@@ -5458,9 +5471,11 @@ bool CShaderAPIDX8::FindTexture( int id, int& idx )
 
 void CShaderAPIDX8::ComputeStatsInfo( unsigned int textureIdx, bool isCubeMap )
 {
-	GetTexture( textureIdx ).m_SizeBytes = 0;
-	GetTexture( textureIdx ).m_SizeTexels = 0;
-	GetTexture( textureIdx ).m_LastBoundFrame = -1;
+	Texture_t *pTexture = &GetTexture( textureIdx );
+
+	pTexture->m_SizeBytes = 0;
+	pTexture->m_SizeTexels = 0;
+	pTexture->m_LastBoundFrame = -1;
 
 	IDirect3DBaseTexture* pD3DTex = GetD3DTexture( textureIdx );
 	if (isCubeMap)
@@ -5479,8 +5494,8 @@ void CShaderAPIDX8::ComputeStatsInfo( unsigned int textureIdx, bool isCubeMap )
 			Assert( !FAILED(hr) );
 // Why does D3DSURFACE_DESC no longer have a "Size" member?  Is there a helper for getting this value?
 //			Assert( 0 ); // fixme
-			GetTexture( textureIdx ).m_SizeBytes = 0;
-			GetTexture( textureIdx ).m_SizeTexels += 6 * desc.Width * desc.Height;
+			pTexture->m_SizeBytes = 0;
+			pTexture->m_SizeTexels += 6 * desc.Width * desc.Height;
 		}
 	}
 	else
@@ -5499,8 +5514,8 @@ void CShaderAPIDX8::ComputeStatsInfo( unsigned int textureIdx, bool isCubeMap )
 			Assert( !FAILED(hr) );
 // Why does D3DSURFACE_DESC no longer have a "Size" member?  Is there a helper for getting this value?
 //			Assert( 0 ); // fixme
-			GetTexture( textureIdx ).m_SizeBytes = 0;
-			GetTexture( textureIdx ).m_SizeTexels += desc.Width * desc.Height;
+			pTexture->m_SizeBytes = 0;
+			pTexture->m_SizeTexels += desc.Width * desc.Height;
 		}
 	}
 }
@@ -5554,13 +5569,11 @@ void CShaderAPIDX8::CreateDepthTexture( unsigned int textureNum, ImageFormat ren
 		i = m_Textures.InsertBefore( i );
 	}
 	
-#ifdef _DEBUG
 	Texture_t *pTexture = &GetTexture( i );
-#endif
 
-	GetTexture( i ).m_Flags = 0;
-	GetTexture( i ).m_Flags |= Texture_t::IS_DEPTH_STENCIL;
-	GetTexture( i ).m_NumCopies = 1;
+	pTexture->m_Flags = 0;
+	pTexture->m_Flags |= Texture_t::IS_DEPTH_STENCIL;
+	pTexture->m_NumCopies = 1;
 
 	D3DFORMAT renderFormat = ImageFormatToD3DFormat(FindNearestRenderTargetFormat(renderTargetFormat));
 	D3DFORMAT format = FindNearestSupportedDepthFormat( D3DFMT_D24S8, renderFormat );
@@ -5574,7 +5587,7 @@ void CShaderAPIDX8::CreateDepthTexture( unsigned int textureNum, ImageFormat ren
 	RECORD_INT( multisampleType );
 	
 	HRESULT hr = D3DDevice()->CreateDepthStencilSurface(
-		width, height, format, multisampleType, 0, TRUE, &GetTexture( i ).GetDepthStencilSurface(), NULL );
+		width, height, format, multisampleType, 0, TRUE, &pTexture->GetDepthStencilSurface(), NULL );
 
     if ( FAILED(hr) )
 	{
@@ -5592,7 +5605,7 @@ void CShaderAPIDX8::CreateDepthTexture( unsigned int textureNum, ImageFormat ren
 		Assert( 0 );
 	}
 
-	GetTexture( i ).m_BindId = textureNum;
+	pTexture->m_BindId = textureNum;
 
 	// Restore the bind indices
 	RestoreBindIndices( temp );
@@ -5635,11 +5648,8 @@ void CShaderAPIDX8::CreateTexture( unsigned int textureNum, int width, int heigh
 		i = m_Textures.InsertBefore( i );
 	}
 
-#ifdef _DEBUG
-	Texture_t *pTexture = &GetTexture( i );
-#endif
-	
-	GetTexture( i ).m_Flags = 0;
+	Texture_t *pTexture = &GetTexture( i );	
+	pTexture->m_Flags = 0;
 
 	RECORD_COMMAND( DX8_CREATE_TEXTURE, 11 );
 	RECORD_INT( textureNum );
@@ -5657,58 +5667,58 @@ void CShaderAPIDX8::CreateTexture( unsigned int textureNum, int width, int heigh
 	// Set the initial texture state
 	if (numCopies <= 1)
 	{
-		GetTexture( i ).m_NumCopies = 1;
-		GetTexture( i ).GetTexture() = 
+		pTexture->m_NumCopies = 1;
+		pTexture->GetTexture() =
 			CreateD3DTexture( width, height, dstImageFormat, numMipLevels, creationFlags );
 	}
 	else
 	{
-		GetTexture( i ).m_NumCopies = numCopies;
-		GetTexture( i ).GetTextureArray() = new IDirect3DBaseTexture* [numCopies];
+		pTexture->m_NumCopies = numCopies;
+		pTexture->GetTextureArray() = new IDirect3DBaseTexture* [numCopies];
 		for (int k = 0; k < numCopies; ++k)
 		{
-			GetTexture( i ).GetTexture( k ) = 
+			pTexture->GetTexture( k ) =
 				CreateD3DTexture( width, height, dstImageFormat, numMipLevels, creationFlags );
 		}
 	}
-	GetTexture( i ).m_CurrentCopy = 0;
+	pTexture->m_CurrentCopy = 0;
 
 	IDirect3DBaseTexture* pD3DTex = GetD3DTexture( i );
 
-	GetTexture( i ).m_BindId = textureNum;
-	GetTexture( i ).m_UTexWrap = D3DTADDRESS_CLAMP;
-	GetTexture( i ).m_VTexWrap = D3DTADDRESS_CLAMP;
-	GetTexture( i ).m_MagFilter = D3DTEXF_LINEAR;
+	pTexture->m_BindId = textureNum;
+	pTexture->m_UTexWrap = D3DTADDRESS_CLAMP;
+	pTexture->m_VTexWrap = D3DTADDRESS_CLAMP;
+	pTexture->m_MagFilter = D3DTEXF_LINEAR;
 	if( isRenderTarget )
 	{
-		GetTexture( i ).m_NumLevels = 1;
-		GetTexture( i ).m_MipFilter = D3DTEXF_NONE;
-		GetTexture( i ).m_MinFilter = D3DTEXF_LINEAR;
+		pTexture->m_NumLevels = 1;
+		pTexture->m_MipFilter = D3DTEXF_NONE;
+		pTexture->m_MinFilter = D3DTEXF_LINEAR;
 	}
 	else
 	{
-		GetTexture( i ).m_NumLevels = pD3DTex ? pD3DTex->GetLevelCount() : 1;
-		GetTexture( i ).m_MipFilter = (GetTexture( i ).m_NumLevels != 1) ? 
+		pTexture->m_NumLevels = pD3DTex ? pD3DTex->GetLevelCount() : 1;
+		pTexture->m_MipFilter = ( pTexture->m_NumLevels != 1) ?
 			D3DTEXF_LINEAR : D3DTEXF_NONE;
-		GetTexture( i ).m_MinFilter = D3DTEXF_LINEAR;
+		pTexture->m_MinFilter = D3DTEXF_LINEAR;
 	}
-	GetTexture( i ).m_SwitchNeeded = false;
-	GetTexture( i ).m_MipFilter = (GetTexture( i ).m_NumLevels != 1) ? 
+	pTexture->m_SwitchNeeded = false;
+	pTexture->m_MipFilter = ( pTexture->m_NumLevels != 1) ?
 		D3DTEXF_LINEAR : D3DTEXF_NONE;
 	ComputeStatsInfo( i, isCubeMap );
 
 
 	// Keep track of total allocation size
-	if ((GetTexture( i ).m_BindId < m_FirstLightmapId) ||
-		(GetTexture( i ).m_BindId > m_LastLightmapId))
+	if (( pTexture->m_BindId < m_FirstLightmapId) ||
+		( pTexture->m_BindId > m_LastLightmapId))
 	{
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_TEXTURE_BYTES_ALLOCATED, 
-			GetTexture( i ).m_SizeBytes * GetTexture( i ).m_NumCopies, true );
+			pTexture->m_SizeBytes * pTexture->m_NumCopies, true );
 	}
 	else
 	{
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_LIGHTMAP_BYTES_ALLOCATED, 
-			GetTexture( i ).m_SizeBytes * GetTexture( i ).m_NumCopies, true );
+			pTexture->m_SizeBytes * pTexture->m_NumCopies, true );
 	}
 
 	// Restore the bind indices
@@ -5723,66 +5733,67 @@ void CShaderAPIDX8::CreateTexture( unsigned int textureNum, int width, int heigh
 void CShaderAPIDX8::DeleteD3DTexture( int idx )
 {
 	int numDeallocated = 0;
+	Texture_t *pTexture = &GetTexture( idx );
 
-	if( GetTexture( idx ).m_Flags & Texture_t::IS_DEPTH_STENCIL  )
+	if( pTexture->m_Flags & Texture_t::IS_DEPTH_STENCIL  )
 	{
 		// garymcthack - need to make sure that playback knows how to deal with these.
 		RECORD_COMMAND( DX8_DESTROY_DEPTH_TEXTURE, 1 );
-		RECORD_INT( GetTexture( idx ).m_BindId );
+		RECORD_INT( pTexture->m_BindId );
 
-		GetTexture( idx ).GetDepthStencilSurface()->Release();
-		GetTexture( idx ).GetDepthStencilSurface() = 0;
+		pTexture->GetDepthStencilSurface()->Release();
+		pTexture->GetDepthStencilSurface() = 0;
 		numDeallocated = 1;
 	}
-	else if (GetTexture( idx ).m_NumCopies == 1)
+	else if ( pTexture->m_NumCopies == 1)
 	{
-		if (GetTexture( idx ).GetTexture())
+		if ( pTexture->GetTexture())
 		{
 			RECORD_COMMAND( DX8_DESTROY_TEXTURE, 1 );
-			RECORD_INT( GetTexture( idx ).m_BindId );
+			RECORD_INT( pTexture->m_BindId );
 
-			DestroyD3DTexture( GetTexture( idx ).GetTexture() );
-			GetTexture( idx ).GetTexture() = 0;
+			DestroyD3DTexture( pTexture->GetTexture() );
+			pTexture->GetTexture() = 0;
 			numDeallocated = 1;
 		}
 	}
 	else
 	{
-		if (GetTexture( idx ).GetTextureArray())
+		if ( pTexture->GetTextureArray())
 		{
 			RECORD_COMMAND( DX8_DESTROY_TEXTURE, 1 );
-			RECORD_INT( GetTexture( idx ).m_BindId );
+			RECORD_INT( pTexture->m_BindId );
 
 			// Multiple copy texture
-			for (int j = 0; j < GetTexture( idx ).m_NumCopies; ++j)
+			for (int j = 0; j < pTexture->m_NumCopies; ++j)
 			{
-				if (GetTexture( idx ).GetTexture( j ))
+				if ( pTexture->GetTexture( j ))
 				{
-					DestroyD3DTexture( GetTexture( idx ).GetTexture( j ) );
-					GetTexture( idx ).GetTexture( j ) = 0;
+					DestroyD3DTexture( pTexture->GetTexture( j ) );
+					pTexture->GetTexture( j ) = 0;
 					++numDeallocated;
 				}
 			}
 
-			delete[] GetTexture( idx ).GetTextureArray();
-			GetTexture( idx ).GetTextureArray() = 0;
+			delete[] pTexture->GetTextureArray();
+			pTexture->GetTextureArray() = 0;
 		}
 	}
 
 	// Keep track of total allocation size
-	if ((GetTexture( idx ).m_BindId < m_FirstLightmapId) ||
-		(GetTexture( idx ).m_BindId > m_LastLightmapId))
+	if (( pTexture->m_BindId < m_FirstLightmapId) ||
+		( pTexture->m_BindId > m_LastLightmapId))
 	{
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_TEXTURE_BYTES_ALLOCATED, 
-			-GetTexture( idx ).m_SizeBytes * numDeallocated, true );
+			-pTexture->m_SizeBytes * numDeallocated, true );
 	}
 	else
 	{
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_LIGHTMAP_BYTES_ALLOCATED, 
-			-GetTexture( idx ).m_SizeBytes * numDeallocated, true );
+			-pTexture->m_SizeBytes * numDeallocated, true );
 	}
 
-	GetTexture( idx ).m_NumCopies = 0;
+	pTexture->m_NumCopies = 0;
 }
 
 
@@ -5848,7 +5859,7 @@ void CShaderAPIDX8::DeleteTexture( unsigned int textureNum )
 
 		// Unbind it!
 		UnbindTexture( i );
-		
+
 		// Now remove the texture from the list
 		// This will change all the bind indices; we need to save this info off
 		int temp[NUM_TEXTURE_STAGES];
@@ -5891,18 +5902,19 @@ bool CShaderAPIDX8::IsTexture( unsigned int textureNum )
 {
 	int i;
 	bool found = FindTexture( textureNum, i );
+	Texture_t *pTexture = &GetTexture( i );
 
 	if( !found )
 	{
 		return false;
 	}
 
-	if( GetTexture( i ).m_Flags & Texture_t::IS_DEPTH_STENCIL )
+	if( pTexture->m_Flags & Texture_t::IS_DEPTH_STENCIL )
 	{
-		return GetTexture( i ).GetDepthStencilSurface() != 0;
+		return pTexture->GetDepthStencilSurface() != 0;
 	}
-	else if( (GetTexture( i ).m_NumCopies == 1 && GetTexture( i ).GetTexture() != 0) ||
-		(GetTexture( i ).m_NumCopies > 1 && GetTexture( i ).GetTexture( 0 ) != 0) )
+	else if( ( pTexture->m_NumCopies == 1 && pTexture->GetTexture() != 0) ||
+		( pTexture->m_NumCopies > 1 && pTexture->GetTexture( 0 ) != 0) )
 	{
 		return true;
 	}
@@ -5953,7 +5965,8 @@ IDirect3DSurface* CShaderAPIDX8::GetDepthTextureSurface( unsigned int tex )
 	if( !found )
 		return NULL;
 
-	return GetTexture( renderTargetID ).GetDepthStencilSurface();
+	Texture_t *pTexture = &GetTexture( renderTargetID );
+	return pTexture->GetDepthStencilSurface();
 }
 
 
@@ -6204,12 +6217,14 @@ void CShaderAPIDX8::TexSubImage2D( int level, int cubeFaceID, int xOffset, int y
 	if (!SupportsMipmapping() && (level > 0))
 		return;
 
+	Texture_t &tex = GetTexture( GetModifyTextureIndex() );
+
 	// NOTE: This can only be done with procedural textures if this method is
 	// being used to download the entire texture, cause last frame's partial update
 	// may be in a completely different texture! Sadly, I don't have all of the
 	// information I need, but I can at least check a couple things....
 #ifdef _DEBUG
-	if (GetTexture( GetModifyTextureIndex() ).m_NumCopies > 1)
+	if ( tex.m_NumCopies > 1 )
 	{
 		Assert( (xOffset == 0) && (yOffset == 0) );
 	}
@@ -6219,7 +6234,6 @@ void CShaderAPIDX8::TexSubImage2D( int level, int cubeFaceID, int xOffset, int y
 	// This test here just makes sure we don't try to download mipmap levels
 	// if we weren't able to create them in the first place (happens for cubemaps
 	// on Radeon, for example).
-	Texture_t& tex = GetTexture( GetModifyTextureIndex() );
 	if (tex.m_NumLevels > level)
 	{
 		// May need to switch textures....
@@ -6320,13 +6334,14 @@ void CShaderAPIDX8::TexWrap( ShaderTexCoordComponent_t coord, ShaderTexWrapMode_
 		break;
 	}
 
+	Texture_t *pTexture = &GetTexture( modifyTextureIndex );
 	switch( coord )
 	{
 	case SHADER_TEXCOORD_S:
-		GetTexture( modifyTextureIndex ).m_UTexWrap = address;
+		pTexture->m_UTexWrap = address;
 		break;
 	case SHADER_TEXCOORD_T:
-		GetTexture( modifyTextureIndex ).m_VTexWrap = address;
+		pTexture->m_VTexWrap = address;
 		break;
 	default:
 		Warning( "CShaderAPIDX8::TexWrap: unknown coord\n" );
@@ -6340,40 +6355,41 @@ void CShaderAPIDX8::TexMinFilter( ShaderTexFilterMode_t texFilterMode )
 	if (modifyTextureIndex == -1)
 		return;
 
+	Texture_t *pTexture = &GetTexture( modifyTextureIndex );
 	switch( texFilterMode )
 	{
 	case SHADER_TEXFILTERMODE_NEAREST:
-		GetTexture( modifyTextureIndex ).m_MinFilter = D3DTEXF_POINT;
-		GetTexture( modifyTextureIndex ).m_MipFilter = D3DTEXF_NONE;
+		pTexture->m_MinFilter = D3DTEXF_POINT;
+		pTexture->m_MipFilter = D3DTEXF_NONE;
 		break;
 	case SHADER_TEXFILTERMODE_LINEAR:
-		GetTexture( modifyTextureIndex ).m_MinFilter = D3DTEXF_LINEAR;
-		GetTexture( modifyTextureIndex ).m_MipFilter = D3DTEXF_NONE;
+		pTexture->m_MinFilter = D3DTEXF_LINEAR;
+		pTexture->m_MipFilter = D3DTEXF_NONE;
 		break;
 	case SHADER_TEXFILTERMODE_NEAREST_MIPMAP_NEAREST:
-		GetTexture( modifyTextureIndex ).m_MinFilter = D3DTEXF_POINT;
-		GetTexture( modifyTextureIndex ).m_MipFilter = 
-			GetTexture( modifyTextureIndex ).m_NumLevels != 1 ? D3DTEXF_POINT : D3DTEXF_NONE;
+		pTexture->m_MinFilter = D3DTEXF_POINT;
+		pTexture->m_MipFilter =
+			pTexture->m_NumLevels != 1 ? D3DTEXF_POINT : D3DTEXF_NONE;
 		break;
 	case SHADER_TEXFILTERMODE_LINEAR_MIPMAP_NEAREST:
-		GetTexture( modifyTextureIndex ).m_MinFilter = D3DTEXF_LINEAR;
-		GetTexture( modifyTextureIndex ).m_MipFilter = 
-			GetTexture( modifyTextureIndex ).m_NumLevels != 1 ? D3DTEXF_POINT : D3DTEXF_NONE;
+		pTexture->m_MinFilter = D3DTEXF_LINEAR;
+		pTexture->m_MipFilter =
+			pTexture->m_NumLevels != 1 ? D3DTEXF_POINT : D3DTEXF_NONE;
 		break;
 	case SHADER_TEXFILTERMODE_NEAREST_MIPMAP_LINEAR:
-		GetTexture( modifyTextureIndex ).m_MinFilter = D3DTEXF_POINT;
-		GetTexture( modifyTextureIndex ).m_MipFilter = 
-			GetTexture( modifyTextureIndex ).m_NumLevels != 1 ? D3DTEXF_LINEAR : D3DTEXF_NONE;
+		pTexture->m_MinFilter = D3DTEXF_POINT;
+		pTexture->m_MipFilter =
+			pTexture->m_NumLevels != 1 ? D3DTEXF_LINEAR : D3DTEXF_NONE;
 		break;
 	case SHADER_TEXFILTERMODE_LINEAR_MIPMAP_LINEAR:
-		GetTexture( modifyTextureIndex ).m_MinFilter = D3DTEXF_LINEAR;
-		GetTexture( modifyTextureIndex ).m_MipFilter = 
-			GetTexture( modifyTextureIndex ).m_NumLevels != 1 ? D3DTEXF_LINEAR : D3DTEXF_NONE;
+		pTexture->m_MinFilter = D3DTEXF_LINEAR;
+		pTexture->m_MipFilter =
+			pTexture->m_NumLevels != 1 ? D3DTEXF_LINEAR : D3DTEXF_NONE;
 		break;
 	case SHADER_TEXFILTERMODE_ANISOTROPIC:
-		GetTexture( modifyTextureIndex ).m_MinFilter = D3DTEXF_ANISOTROPIC;
-		GetTexture( modifyTextureIndex ).m_MipFilter = 
-			GetTexture( modifyTextureIndex ).m_NumLevels != 1 ? D3DTEXF_LINEAR : D3DTEXF_NONE;
+		pTexture->m_MinFilter = D3DTEXF_ANISOTROPIC;
+		pTexture->m_MipFilter =
+			pTexture->m_NumLevels != 1 ? D3DTEXF_LINEAR : D3DTEXF_NONE;
 		break;
 	default:
 		Warning( "CShaderAPIDX8::TexMinFilter: Unknown texFilterMode\n" );
@@ -6387,13 +6403,14 @@ void CShaderAPIDX8::TexMagFilter( ShaderTexFilterMode_t texFilterMode )
 	if (modifyTextureIndex == -1)
 		return;
 
+	Texture_t *pTexture = &GetTexture( modifyTextureIndex );
 	switch( texFilterMode )
 	{
 	case SHADER_TEXFILTERMODE_NEAREST:
-		GetTexture( modifyTextureIndex ).m_MagFilter = D3DTEXF_POINT;
+		pTexture->m_MagFilter = D3DTEXF_POINT;
 		break;
 	case SHADER_TEXFILTERMODE_LINEAR:
-		GetTexture( modifyTextureIndex ).m_MagFilter = D3DTEXF_LINEAR;
+		pTexture->m_MagFilter = D3DTEXF_LINEAR;
 		break;
 	case SHADER_TEXFILTERMODE_NEAREST_MIPMAP_NEAREST:
 		Warning( "CShaderAPIDX8::TexMagFilter: SHADER_TEXFILTERMODE_NEAREST_MIPMAP_NEAREST is invalid\n" );
@@ -6408,7 +6425,7 @@ void CShaderAPIDX8::TexMagFilter( ShaderTexFilterMode_t texFilterMode )
 		Warning( "CShaderAPIDX8::TexMagFilter: SHADER_TEXFILTERMODE_LINEAR_MIPMAP_LINEAR is invalid\n" );
 		break;
 	case SHADER_TEXFILTERMODE_ANISOTROPIC:
-		GetTexture( modifyTextureIndex ).m_MagFilter = D3DTEXF_ANISOTROPIC;
+		pTexture->m_MagFilter = D3DTEXF_ANISOTROPIC;
 		break;
 	default:
 		Warning( "CShaderAPIDX8::TexMAGFilter: Unknown texFilterMode\n" );

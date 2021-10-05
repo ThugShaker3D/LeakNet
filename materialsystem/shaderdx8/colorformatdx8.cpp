@@ -87,7 +87,7 @@ ImageFormat D3DFormatToImageFormat( D3DFORMAT format )
 
 	Assert( 0 );
 	// Bogus baby!
-	return (ImageFormat)-1;
+	return IMAGE_FORMAT_UNKNOWN;
 }
 
 D3DFORMAT ImageFormatToD3DFormat( ImageFormat format )
@@ -136,7 +136,7 @@ D3DFORMAT ImageFormatToD3DFormat( ImageFormat format )
 	}
 
 	Assert( 0 );
-	return (D3DFORMAT)-1;
+	return D3DFMT_UNKNOWN;
 }
 
 
@@ -145,14 +145,28 @@ D3DFORMAT ImageFormatToD3DFormat( ImageFormat format )
 // Determines what formats we actually *do* support
 //-----------------------------------------------------------------------------
 
-static bool TestTextureFormat( D3DFORMAT format, bool isRenderTarget ) 
+static bool TestTextureFormat( D3DFORMAT format, bool isRenderTarget )
 {
-	// See if we can do it!
-    HRESULT hr = D3D()->CheckDeviceFormat( 
-		g_DisplayAdapter, g_DeviceType, ImageFormatToD3DFormat(g_DeviceFormat),
-        (!isRenderTarget) ? 0 : D3DUSAGE_RENDERTARGET, D3DRTYPE_TEXTURE, format);
+	int nUsage = isRenderTarget ? D3DUSAGE_RENDERTARGET : 0;
 
-    return SUCCEEDED( hr );
+	HRESULT hr = D3D_OK;
+
+	// IHV depth texture formats require a slightly different check...
+	if ( isRenderTarget && ( ( format == D3DFMT_D16 ) || ( format == D3DFMT_D24S8 ) ) )
+	{
+		hr = D3D()->CheckDeviceFormat(
+			g_DisplayAdapter, g_DeviceType, ImageFormatToD3DFormat( g_DeviceFormat ),
+			D3DUSAGE_DEPTHSTENCIL, D3DRTYPE_TEXTURE, format );
+	}
+	else if ( !isRenderTarget )
+	{
+		// See if we can do it!
+		hr = D3D()->CheckDeviceFormat(
+			g_DisplayAdapter, g_DeviceType, ImageFormatToD3DFormat( g_DeviceFormat ),
+			nUsage, D3DRTYPE_TEXTURE, format );
+	}
+
+	return SUCCEEDED( hr );
 }
 
 D3DFORMAT GetNearestD3DColorFormat( ImageFormat fmt, bool use16BitTextures, bool isRenderTarget )
@@ -261,6 +275,8 @@ D3DFORMAT GetNearestD3DColorFormat( ImageFormat fmt, bool use16BitTextures, bool
 	case IMAGE_FORMAT_A8:
 		if (TestTextureFormat(D3DFMT_A8, isRenderTarget))
 			return D3DFMT_A8;
+		if (TestTextureFormat(D3DFMT_A8R8G8B8, isRenderTarget))
+			return D3DFMT_A8R8G8B8;
 		break;
 
 	case IMAGE_FORMAT_P8:
@@ -297,15 +313,19 @@ D3DFORMAT GetNearestD3DColorFormat( ImageFormat fmt, bool use16BitTextures, bool
 	case IMAGE_FORMAT_RGBA16161616F:
 		if( TestTextureFormat( D3DFMT_A16B16G16R16F, isRenderTarget ) )
 			return D3DFMT_A16B16G16R16F;
+		if( TestTextureFormat( D3DFMT_A16B16G16R16, isRenderTarget ) )
+			return D3DFMT_A16B16G16R16;
 		break;
 	// GR - HDR
 	case IMAGE_FORMAT_RGBA16161616:
 		if( TestTextureFormat( D3DFMT_A16B16G16R16, isRenderTarget ) )
 			return D3DFMT_A16B16G16R16;
+		if( TestTextureFormat( D3DFMT_A16B16G16R16F, isRenderTarget ) )
+			return D3DFMT_A16B16G16R16F;
 		break;
 	}
 
-	return (D3DFORMAT)-1;
+	return D3DFMT_UNKNOWN;
 }
 
 bool Prefer16BitTextures()
@@ -332,9 +352,9 @@ void InitializeColorInformation( UINT displayAdapter, D3DDEVTYPE deviceType,
 		}
 		// By default, we know nothing about it
 		g_D3DColorFormat[fmt] = GetNearestD3DColorFormat( (ImageFormat)fmt, use16BitTextures, false );
-		Assert( g_D3DColorFormat[fmt] != D3DFMT_UNKNOWN );
+	//	Assert( g_D3DColorFormat[fmt] != D3DFMT_UNKNOWN ); // VXP: Not critical
 		g_D3DRenderTargetFormat[fmt] = GetNearestD3DColorFormat( (ImageFormat)fmt, use16BitTextures, true );
-		Assert( g_D3DRenderTargetFormat[fmt] != D3DFMT_UNKNOWN );
+	//	Assert( g_D3DRenderTargetFormat[fmt] != D3DFMT_UNKNOWN ); // VXP: Not critical
 		++fmt;
 	}
 
@@ -364,9 +384,9 @@ void InitializeColorInformation( UINT displayAdapter, D3DDEVTYPE deviceType,
 //-----------------------------------------------------------------------------
 bool D3DSupportsCompressedTextures()
 {
-	return	(g_D3DColorFormat[IMAGE_FORMAT_DXT1] != -1) &&
-			(g_D3DColorFormat[IMAGE_FORMAT_DXT3] != -1) &&
-			(g_D3DColorFormat[IMAGE_FORMAT_DXT5] != -1);
+	return	( g_D3DColorFormat[IMAGE_FORMAT_DXT1] != D3DFMT_UNKNOWN ) &&
+			( g_D3DColorFormat[IMAGE_FORMAT_DXT3] != D3DFMT_UNKNOWN ) &&
+			( g_D3DColorFormat[IMAGE_FORMAT_DXT5] != D3DFMT_UNKNOWN );
 }
 
 
@@ -418,7 +438,7 @@ static inline bool IsDepthFormatCompatible(D3DFORMAT depthFormat, D3DFORMAT rend
 D3DFORMAT FindNearestSupportedDepthFormat(D3DFORMAT depthFormat, D3DFORMAT renderTargetFormat)
 {
 	// This is the default case, used for rendering to the main render target
-	if ((int)renderTargetFormat == -1)
+	if ( (int)renderTargetFormat == D3DFMT_UNKNOWN )
 	{
 		renderTargetFormat = ImageFormatToD3DFormat(g_DeviceFormat);
 	}

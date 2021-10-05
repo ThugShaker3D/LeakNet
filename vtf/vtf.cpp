@@ -278,7 +278,7 @@ CVTFTexture::CVTFTexture()
 {
 	m_nWidth = 0;
 	m_nHeight = 0;
-	m_Format = (ImageFormat)-1;
+	m_Format = IMAGE_FORMAT_UNKNOWN;
 
 	m_nMipCount = 0;
 	m_nFaceCount = 0;
@@ -294,7 +294,7 @@ CVTFTexture::CVTFTexture()
 	m_nImageAllocSize = 0;
 
 	// Image format
-	m_LowResImageFormat = (ImageFormat)-1;
+	m_LowResImageFormat = IMAGE_FORMAT_UNKNOWN;
 	m_nLowResImageWidth = 0;
 	m_nLowResImageHeight = 0;
 	m_pLowResImageData = NULL;
