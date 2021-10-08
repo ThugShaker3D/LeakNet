@@ -513,9 +513,9 @@ public:
 	bool SupportsVertexAndPixelShaders() const;
 	bool SupportsPixelShaders_1_4() const;
 	bool SupportsPixelShaders_2_0() const;
-	bool SupportsPixelShaders_3_0() const;
+	bool SupportsPixelShaders_2_b() const;
 	bool SupportsVertexShaders_2_0() const;
-	bool SupportsVertexShaders_3_0() const;
+	bool SupportsShaderModel_3_0() const;
 	bool SupportsPartialTextureDownload() const;
 	bool SupportsStateSnapshotting() const;
 	int  MaximumAnisotropicLevel() const;
@@ -1227,7 +1227,7 @@ bool CShaderAPIEmpty::SupportsPixelShaders_2_0() const
 	return true;
 }
 
-bool CShaderAPIEmpty::SupportsPixelShaders_3_0() const
+bool CShaderAPIEmpty::SupportsPixelShaders_2_b() const
 {
 	if ( (ShaderUtil()->GetConfig().dxSupportLevel > 0) &&
 		 (ShaderUtil()->GetConfig().dxSupportLevel < 95) )
@@ -1245,7 +1245,7 @@ bool CShaderAPIEmpty::SupportsVertexShaders_2_0() const
 	return true;
 }
 
-bool CShaderAPIEmpty::SupportsVertexShaders_3_0() const
+bool CShaderAPIEmpty::SupportsShaderModel_3_0() const
 {
 	if ( (ShaderUtil()->GetConfig().dxSupportLevel > 0) &&
 		 (ShaderUtil()->GetConfig().dxSupportLevel < 95) )

@@ -41,9 +41,9 @@ public:
 	virtual bool SupportsVertexAndPixelShaders() const = 0;
 	virtual bool SupportsPixelShaders_1_4() const = 0;
 	virtual bool SupportsPixelShaders_2_0() const = 0;
-	virtual bool SupportsPixelShaders_3_0() const = 0;
+	virtual bool SupportsPixelShaders_2_b() const = 0;
 	virtual bool SupportsVertexShaders_2_0() const = 0;
-	virtual bool SupportsVertexShaders_3_0() const = 0;
+	virtual bool SupportsShaderModel_3_0() const = 0;
 	virtual bool SupportsPartialTextureDownload() const = 0;
 	virtual bool SupportsStateSnapshotting() const = 0;
 	virtual int  MaximumAnisotropicLevel() const = 0;	// 0 means no anisotropic filtering

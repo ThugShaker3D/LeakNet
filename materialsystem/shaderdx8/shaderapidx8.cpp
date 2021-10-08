@@ -520,9 +520,9 @@ public:
 	bool SupportsVertexAndPixelShaders() const;
 	bool SupportsPixelShaders_1_4() const;
 	bool SupportsPixelShaders_2_0() const;
-	bool SupportsPixelShaders_3_0() const;
+	bool SupportsPixelShaders_2_b() const;
+	bool SupportsShaderModel_3_0() const;
 	bool SupportsVertexShaders_2_0() const;
-	bool SupportsVertexShaders_3_0() const;
 	bool SupportsPartialTextureDownload() const;
 	bool SupportsStateSnapshotting() const;
 	int  MaximumAnisotropicLevel() const;
@@ -805,11 +805,11 @@ private:
 		bool m_HasSetDeviceGammaRamp;
 		bool m_SupportsVertexShaders;
 		bool m_SupportsVertexShaders_2_0;
-		bool m_SupportsVertexShaders_3_0;
 		bool m_SupportsPixelShaders;
 		bool m_SupportsPixelShaders_1_4;
 		bool m_SupportsPixelShaders_2_0;
-		bool m_SupportsPixelShaders_3_0;
+		bool m_SupportsPixelShaders_2_b;
+		bool m_SupportsShaderModel_3_0;
 		CompressedTextureState_t m_SupportsCompressedTextures;
 		bool m_bSupportsAnisotropicFiltering;
 		int	 m_nMaxAnisotropy;
@@ -2551,7 +2551,7 @@ void CShaderAPIDX8::ComputeDXSupportLevel()
 	// So, 70 = DX7, 80 = DX8, 81 = DX8 w/ 1.4 pixel shaders, etc.
 	// NOTE: 82 = NVidia nv3x cards, which can't run dx9 fast	
 
-	if ( m_Caps.m_SupportsVertexShaders_3_0 && m_Caps.m_SupportsPixelShaders_3_0 )
+	if ( m_Caps.m_SupportsShaderModel_3_0 )
 	{
 		m_Caps.m_DXSupportLevel = 95;
 		return;
@@ -2675,18 +2675,16 @@ bool CShaderAPIDX8::DetermineHardwareCaps( )
 #ifdef DX8_COMPATABILITY_MODE
 	m_Caps.m_SupportsPixelShaders_1_4 = false;
 	m_Caps.m_SupportsPixelShaders_2_0 = false;
-	m_Caps.m_SupportsPixelShaders_3_0 = false;
+	m_Caps.m_SupportsPixelShaders_2_b = false;
 	m_Caps.m_SupportsVertexShaders_2_0 = false;
-	m_Caps.m_SupportsVertexShaders_3_0 = false;
+	m_Caps.m_SupportsShaderModel_3_0 = false;
 	m_Caps.m_SupportsMipmappedCubemaps = false;
 #else
-//	m_Caps.m_SupportsPixelShaders_1_4 = ( D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 1 ) &&
-//		(D3DSHADER_VERSION_MINOR( caps.PixelShaderVersion ) >= 4); // VXP: Previously faulty check - modern MINOR does never exceeds 4
-	m_Caps.m_SupportsPixelShaders_1_4 = D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 2;
-	m_Caps.m_SupportsPixelShaders_2_0 = D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 2;
-	m_Caps.m_SupportsPixelShaders_3_0 = D3DSHADER_VERSION_MAJOR( caps.PixelShaderVersion ) >= 3;
-	m_Caps.m_SupportsVertexShaders_2_0 = D3DSHADER_VERSION_MAJOR( caps.VertexShaderVersion ) >= 2;
-	m_Caps.m_SupportsVertexShaders_3_0 = D3DSHADER_VERSION_MAJOR( caps.VertexShaderVersion ) >= 3;
+	m_Caps.m_SupportsPixelShaders_1_4 = ( caps.PixelShaderVersion & 0xffff ) >= 0x0104;
+	m_Caps.m_SupportsPixelShaders_2_0 = ( caps.PixelShaderVersion & 0xffff ) >= 0x0200;
+	m_Caps.m_SupportsPixelShaders_2_b = ( ( caps.PixelShaderVersion & 0xffff ) >= 0x0200 && ( caps.PS20Caps.NumInstructionSlots >= 512 ) );
+	m_Caps.m_SupportsVertexShaders_2_0 = ( caps.VertexShaderVersion & 0xffff ) >= 0x0200;
+	m_Caps.m_SupportsShaderModel_3_0 = ( caps.VertexShaderVersion & 0xffff ) >= 0x0300;
 	m_Caps.m_SupportsMipmappedCubemaps = ( caps.TextureCaps & D3DPTEXTURECAPS_MIPCUBEMAP ) ? true : false;
 #endif
 	if ( D3DSupportsCompressedTextures() )
@@ -2976,13 +2974,13 @@ void CShaderAPIDX8::SpewDriverInfo() const
 	Warning( "m_NumTextureUnits: %d\n", m_Caps.m_NumTextureUnits );
 	Warning( "m_NumTextureStages: %d\n", m_Caps.m_NumTextureStages );
 	Warning( "m_HasSetDeviceGammaRamp: %s\n", m_Caps.m_HasSetDeviceGammaRamp ? "Y" : "N" );
-	Warning( "m_SupportsVertexShaders: %s\n", m_Caps.m_SupportsVertexShaders ? "Y" : "N" );
-	Warning( "m_SupportsVertexShaders_2_0: %s\n", m_Caps.m_SupportsVertexShaders_2_0 ? "Y" : "N" );
-	Warning( "m_SupportsVertexShaders_3_0: %s\n", m_Caps.m_SupportsVertexShaders_3_0 ? "Y" : "N" );
 	Warning( "m_SupportsPixelShaders: %s\n", m_Caps.m_SupportsPixelShaders ? "Y" : "N" );
 	Warning( "m_SupportsPixelShaders_1_4: %s\n", m_Caps.m_SupportsPixelShaders_1_4 ? "Y" : "N" );
 	Warning( "m_SupportsPixelShaders_2_0: %s\n", m_Caps.m_SupportsPixelShaders_2_0 ? "Y" : "N" );
-	Warning( "m_SupportsPixelShaders_3_0: %s\n", m_Caps.m_SupportsPixelShaders_3_0 ? "Y" : "N" );
+	Warning( "m_SupportsPixelShaders_2_b: %s\n", m_Caps.m_SupportsPixelShaders_2_b ? "Y" : "N" );
+	Warning( "m_SupportsVertexShaders: %s\n", m_Caps.m_SupportsVertexShaders ? "Y" : "N" );
+	Warning( "m_SupportsVertexShaders_2_0: %s\n", m_Caps.m_SupportsVertexShaders_2_0 ? "Y" : "N" );
+	Warning( "m_SupportsShaderModel_3_0: %s\n", m_Caps.m_SupportsShaderModel_3_0 ? "Y" : "N" );
 
 	switch ( m_Caps.m_SupportsCompressedTextures )
 	{
@@ -3140,13 +3138,13 @@ bool CShaderAPIDX8::SupportsPixelShaders_2_0() const
 	return m_Caps.m_SupportsPixelShaders_2_0;
 }
 
-bool CShaderAPIDX8::SupportsPixelShaders_3_0() const
+bool CShaderAPIDX8::SupportsPixelShaders_2_b() const
 {
-	if ( (ShaderUtil()->GetConfig().dxSupportLevel != 0) &&
-		 (GetDXSupportLevel() < 95) )
+	if ( ( ShaderUtil()->GetConfig().dxSupportLevel != 0 ) &&
+		( GetDXSupportLevel() < 90 ) )
 		return false;
 
-	return m_Caps.m_SupportsPixelShaders_3_0;
+	return m_Caps.m_SupportsPixelShaders_2_b;
 }
 
 bool CShaderAPIDX8::SupportsVertexShaders_2_0() const 
@@ -3158,13 +3156,13 @@ bool CShaderAPIDX8::SupportsVertexShaders_2_0() const
 	return m_Caps.m_SupportsVertexShaders_2_0;
 }
 
-bool CShaderAPIDX8::SupportsVertexShaders_3_0() const
+bool CShaderAPIDX8::SupportsShaderModel_3_0() const
 {
-	if ( (ShaderUtil()->GetConfig().dxSupportLevel != 0) &&
-		 (GetDXSupportLevel() < 95) )
+	if ( ( ShaderUtil()->GetConfig().dxSupportLevel != 0 ) &&
+		( GetDXSupportLevel() < 95 ) )
 		return false;
 
-	return m_Caps.m_SupportsVertexShaders_3_0;
+	return m_Caps.m_SupportsShaderModel_3_0;
 }
 
 bool CShaderAPIDX8::SupportsPartialTextureDownload() const
