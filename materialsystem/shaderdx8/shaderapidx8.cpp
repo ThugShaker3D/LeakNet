@@ -988,7 +988,7 @@ private:
 	bool FindTexture( int id, int& idx );
 
 	// Deletes a D3D texture
-	bool DeleteD3DTexture( int idx );
+	void DeleteD3DTexture( int idx );
 
 	// Unbinds a texture
 	void UnbindTexture( int textureIdx );
@@ -5823,7 +5823,7 @@ void CShaderAPIDX8::CreateTexture( unsigned int textureNum, int width, int heigh
 // Deletes a texture...
 //-----------------------------------------------------------------------------
 
-bool CShaderAPIDX8::DeleteD3DTexture( int idx )
+void CShaderAPIDX8::DeleteD3DTexture( int idx )
 {
 	int numDeallocated = 0;
 	Texture_t *pTexture = &GetTexture( idx );
@@ -5838,6 +5838,7 @@ bool CShaderAPIDX8::DeleteD3DTexture( int idx )
 		RECORD_INT( pTexture->m_BindId );
 
 		bIsDepthStencilSurfaceReleased = pTexture->GetDepthStencilSurface()->Release() == 0;
+		Assert( bIsDepthStencilSurfaceReleased );
 		pTexture->GetDepthStencilSurface() = 0;
 		numDeallocated = 1;
 	}
@@ -5849,6 +5850,7 @@ bool CShaderAPIDX8::DeleteD3DTexture( int idx )
 			RECORD_INT( pTexture->m_BindId );
 
 			bIsSuccessfulRelease = DestroyD3DTexture( pTexture->GetTexture() );
+			Assert( bIsSuccessfulRelease );
 			pTexture->GetTexture() = 0;
 			numDeallocated = 1;
 		}
@@ -5866,6 +5868,7 @@ bool CShaderAPIDX8::DeleteD3DTexture( int idx )
 				if ( pTexture->GetTexture( j ))
 				{
 					bIsSuccessfulRelease = DestroyD3DTexture( pTexture->GetTexture( j ) );
+					Assert( bIsSuccessfulRelease );
 					pTexture->GetTexture( j ) = 0;
 					++numDeallocated;
 				}
@@ -5882,23 +5885,14 @@ bool CShaderAPIDX8::DeleteD3DTexture( int idx )
 	{
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_TEXTURE_BYTES_ALLOCATED, 
 			-pTexture->m_SizeBytes * numDeallocated, true );
-		DevMsg( "Deallocated %i textures\n", numDeallocated );
 	}
 	else
 	{
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_LIGHTMAP_BYTES_ALLOCATED, 
 			-pTexture->m_SizeBytes * numDeallocated, true );
-		DevMsg( "Deallocated %i lightmaps\n", numDeallocated );
 	}
 
 	pTexture->m_NumCopies = 0;
-
-	if ( pTexture->m_Flags & Texture_t::IS_DEPTH_STENCIL ) // VXP: If it was depth stencil
-	{
-		return bIsDepthStencilSurfaceReleased;
-	}
-
-	return bIsSuccessfulRelease && ( numCopies == numDeallocated );
 }
 
 
@@ -5960,8 +5954,7 @@ void CShaderAPIDX8::DeleteTexture( unsigned int textureNum )
 	if (found)
 	{
 		// Delete it baby
-		bool bSuccessfulDeletion = DeleteD3DTexture( i );
-		Assert( bSuccessfulDeletion );
+		DeleteD3DTexture( i );
 
 		// Unbind it!
 		UnbindTexture( i );
