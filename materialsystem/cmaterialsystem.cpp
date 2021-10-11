@@ -2283,22 +2283,24 @@ void CMaterialSystem::AllocateLightmapTexture( int lightmap )
 	}
 
 	char debugName[256];
-	Q_snprintf( debugName, sizeof( debugName ), "[lightmap %d]", lightmap );
 	
 	// don't mipmap lightmaps
 	if( HardwareConfig()->GetDXSupportLevel() < 70 )
 	{
+		Q_snprintf( debugName, sizeof( debugName ), "[lightmap %d] - DX<70", lightmap );
 		g_pShaderAPI->CreateTexture( lightmap + FIRST_LIGHTMAP_TEXID,
 			GetLightmapWidth(lightmap), GetLightmapHeight(lightmap), IMAGE_FORMAT_BGRX5551, 
 			1, 1, flags, debugName );
 	}
 	else
 	{
+		Q_snprintf( debugName, sizeof( debugName ), "[lightmap %d]", lightmap );
 		g_pShaderAPI->CreateTexture( lightmap + FIRST_LIGHTMAP_TEXID,
 			GetLightmapWidth(lightmap), GetLightmapHeight(lightmap), IMAGE_FORMAT_RGBA8888, 
 			1, 1, flags, debugName );
 		if( bAllocAlphaTexture )
 		{
+			Q_snprintf( debugName, sizeof( debugName ), "[lightmap %d - ALPHA]", lightmap );
 			// GR - TODO: we actually need to check if IMAGE_FORMAT_A8 is supported
 			g_pShaderAPI->CreateTexture( lightmap + FIRST_LIGHTMAP_ALPHA_TEXID,
 				GetLightmapWidth(lightmap), GetLightmapHeight(lightmap), IMAGE_FORMAT_A8, 
@@ -2489,6 +2491,7 @@ void CMaterialSystem::ReleaseLightmapPages()
 	for( int i = 0; i < m_NumLightmapPages; i++ )
 	{
 		g_pShaderAPI->DeleteTexture( i + FIRST_LIGHTMAP_TEXID );
+		g_pShaderAPI->DeleteTexture( i + FIRST_LIGHTMAP_ALPHA_TEXID );
 	}
 }
 
