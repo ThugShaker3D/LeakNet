@@ -36,7 +36,7 @@ IDirect3DBaseTexture *CreateD3DTexture( int width, int height, ImageFormat dstFo
 //-----------------------------------------------------------------------------
 // Texture destruction
 //-----------------------------------------------------------------------------
-void DestroyD3DTexture( IDirect3DBaseTexture *pTex );
+bool DestroyD3DTexture( IDirect3DBaseTexture *pTex );
 
 int GetD3DTextureRefCount( IDirect3DBaseTexture *pTex );
 

@@ -219,9 +219,9 @@ public:
 
 	// Texture management methods
 	virtual void CreateTexture( unsigned int textureNum, int width, int height,
-		ImageFormat dstImageFormat, int numMipLevels, int numCopies, int flags = 0 ) = 0;
+		ImageFormat dstImageFormat, int numMipLevels, int numCopies, int flags = 0, const char *pDebugName = "" ) = 0;
 	virtual void DeleteTexture( unsigned int textureNum ) = 0;
-	virtual void CreateDepthTexture( unsigned int textureNum, ImageFormat renderTargetFormat, int width, int height ) = 0;
+	virtual void CreateDepthTexture( unsigned int textureNum, ImageFormat renderTargetFormat, int width, int height, const char *pDebugName ) = 0;
 	virtual bool IsTexture( unsigned int textureNum ) = 0;
 	virtual bool IsTextureResident( unsigned int textureNum ) = 0;
 

@@ -451,8 +451,8 @@ public:
 	void TexSetPriority( int priority );
 
 	void CreateTexture( unsigned int textureNum, int width, 
-		int height, ImageFormat dstImageFormat, int numMipLevels, int numCopies, int creationFlags );
-	void CreateDepthTexture( unsigned int textureNum, ImageFormat renderTargetFormat, int width, int height );
+		int height, ImageFormat dstImageFormat, int numMipLevels, int numCopies, int creationFlags, const char *pDebugName );
+	void CreateDepthTexture( unsigned int textureNum, ImageFormat renderTargetFormat, int width, int height, const char *pDebugName );
 	void TexImage2D( int level, int cubeFaceID, ImageFormat dstFormat, int width, int height, 
 							 ImageFormat srcFormat, void *imageData );
 	void TexSubImage2D( int level, int cubeFaceID, int xOffset, int yOffset, int width, int height,
@@ -726,6 +726,8 @@ private:
 		unsigned char m_NumCopies;		// copies are used to optimize procedural textures
 		unsigned char m_CurrentCopy;	// the current copy we're using...
 
+		CUtlSymbol				m_DebugName;
+
 		// stats stuff
 		int m_SizeBytes;
 		int m_SizeTexels;
@@ -986,7 +988,7 @@ private:
 	bool FindTexture( int id, int& idx );
 
 	// Deletes a D3D texture
-	void DeleteD3DTexture( int idx );
+	bool DeleteD3DTexture( int idx );
 
 	// Unbinds a texture
 	void UnbindTexture( int textureIdx );
@@ -2703,7 +2705,7 @@ bool CShaderAPIDX8::DetermineHardwareCaps( )
 	// NEED TO TEST THIS ON DX9 TO SEE IF IT IS FIXED!
 	// NOTE: Initting more constants than we are ever going to use may cause the 
 	// driver to try to keep track of them.. I'm forcing this to 96 so that this doesn't happen.
-#if 0
+#if 1
 	m_Caps.m_NumVertexShaderConstants = caps.MaxVertexShaderConst;
 #else
 	m_Caps.m_NumVertexShaderConstants = ( caps.MaxVertexShaderConst > 100 ) ? 100 : 96;
@@ -3459,7 +3461,7 @@ void CShaderAPIDX8::CreateAmbientCubeTexture()
 	{
 		CreateTexture( TEXTURE_AMBIENT_CUBE, AMBIENT_CUBE_TEXTURE_SIZE,
 			AMBIENT_CUBE_TEXTURE_SIZE, IMAGE_FORMAT_RGB888, 1, NUM_AMBIENT_CUBE_TEXTURES, 
-			TEXTURE_CREATE_CUBEMAP | TEXTURE_CREATE_MANAGED );
+			TEXTURE_CREATE_CUBEMAP | TEXTURE_CREATE_MANAGED, "TEXTURE_AMBIENT_CUBE" );
 	}
 }
 
@@ -4141,7 +4143,7 @@ void CShaderAPIDX8::ReleaseResources()
 			if ( pTexture->m_NumCopies == 1 )
 			{
 				if ( pTexture->GetTexture() )
-					Warning( "Didn't correctly clean up texture %d\n", pTexture->m_BindId );
+					Warning( "Didn't correctly clean up texture %d (%s)\n", pTexture->m_BindId, pTexture->m_DebugName.String() );
 			}
 			else
 			{
@@ -4149,7 +4151,7 @@ void CShaderAPIDX8::ReleaseResources()
 				{
 					if ( pTexture->GetTexture( k ) != 0 )
 					{
-						Warning( "Didn't correctly clean up texture %d\n", pTexture->m_BindId );
+						Warning( "Didn't correctly clean up texture %d (%s)\n", pTexture->m_BindId, pTexture->m_DebugName.String() );
 						break;
 					}
 				}
@@ -5639,7 +5641,7 @@ void CShaderAPIDX8::SetLightmapTextureIdRange( int firstId, int lastId )
 	m_LastLightmapId = lastId;
 }
 
-void CShaderAPIDX8::CreateDepthTexture( unsigned int textureNum, ImageFormat renderTargetFormat, int width, int height )
+void CShaderAPIDX8::CreateDepthTexture( unsigned int textureNum, ImageFormat renderTargetFormat, int width, int height, const char *pDebugName )
 {
 	// This will change all the bind indices; we need to save this info off
 	int temp[NUM_TEXTURE_STAGES];
@@ -5706,7 +5708,7 @@ void CShaderAPIDX8::CreateDepthTexture( unsigned int textureNum, ImageFormat ren
 // Creates a lovely texture
 //-----------------------------------------------------------------------------
 void CShaderAPIDX8::CreateTexture( unsigned int textureNum, int width, int height, 
-	ImageFormat dstImageFormat, int numMipLevels, int numCopies, int creationFlags )
+	ImageFormat dstImageFormat, int numMipLevels, int numCopies, int creationFlags, const char *pDebugName )
 {
 	bool isCubeMap = (creationFlags & TEXTURE_CREATE_CUBEMAP) != 0;
 	bool isRenderTarget = (creationFlags & TEXTURE_CREATE_RENDERTARGET) != 0;
@@ -5740,6 +5742,7 @@ void CShaderAPIDX8::CreateTexture( unsigned int textureNum, int width, int heigh
 
 	Texture_t *pTexture = &GetTexture( i );	
 	pTexture->m_Flags = 0;
+	pTexture->m_DebugName = pDebugName;
 
 	RECORD_COMMAND( DX8_CREATE_TEXTURE, 11 );
 	RECORD_INT( textureNum );
@@ -5820,10 +5823,13 @@ void CShaderAPIDX8::CreateTexture( unsigned int textureNum, int width, int heigh
 // Deletes a texture...
 //-----------------------------------------------------------------------------
 
-void CShaderAPIDX8::DeleteD3DTexture( int idx )
+bool CShaderAPIDX8::DeleteD3DTexture( int idx )
 {
 	int numDeallocated = 0;
 	Texture_t *pTexture = &GetTexture( idx );
+	int numCopies = pTexture->m_NumCopies;
+	bool bIsDepthStencilSurfaceReleased = false;
+	bool bIsSuccessfulRelease = false;
 
 	if( pTexture->m_Flags & Texture_t::IS_DEPTH_STENCIL  )
 	{
@@ -5831,7 +5837,7 @@ void CShaderAPIDX8::DeleteD3DTexture( int idx )
 		RECORD_COMMAND( DX8_DESTROY_DEPTH_TEXTURE, 1 );
 		RECORD_INT( pTexture->m_BindId );
 
-		pTexture->GetDepthStencilSurface()->Release();
+		bIsDepthStencilSurfaceReleased = pTexture->GetDepthStencilSurface()->Release() == 0;
 		pTexture->GetDepthStencilSurface() = 0;
 		numDeallocated = 1;
 	}
@@ -5842,7 +5848,7 @@ void CShaderAPIDX8::DeleteD3DTexture( int idx )
 			RECORD_COMMAND( DX8_DESTROY_TEXTURE, 1 );
 			RECORD_INT( pTexture->m_BindId );
 
-			DestroyD3DTexture( pTexture->GetTexture() );
+			bIsSuccessfulRelease = DestroyD3DTexture( pTexture->GetTexture() );
 			pTexture->GetTexture() = 0;
 			numDeallocated = 1;
 		}
@@ -5859,7 +5865,7 @@ void CShaderAPIDX8::DeleteD3DTexture( int idx )
 			{
 				if ( pTexture->GetTexture( j ))
 				{
-					DestroyD3DTexture( pTexture->GetTexture( j ) );
+					bIsSuccessfulRelease = DestroyD3DTexture( pTexture->GetTexture( j ) );
 					pTexture->GetTexture( j ) = 0;
 					++numDeallocated;
 				}
@@ -5876,14 +5882,23 @@ void CShaderAPIDX8::DeleteD3DTexture( int idx )
 	{
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_TEXTURE_BYTES_ALLOCATED, 
 			-pTexture->m_SizeBytes * numDeallocated, true );
+		DevMsg( "Deallocated %i textures\n", numDeallocated );
 	}
 	else
 	{
 		g_Stats.IncrementCountedStat( MATERIAL_SYSTEM_STATS_LIGHTMAP_BYTES_ALLOCATED, 
 			-pTexture->m_SizeBytes * numDeallocated, true );
+		DevMsg( "Deallocated %i lightmaps\n", numDeallocated );
 	}
 
 	pTexture->m_NumCopies = 0;
+
+	if ( pTexture->m_Flags & Texture_t::IS_DEPTH_STENCIL ) // VXP: If it was depth stencil
+	{
+		return bIsDepthStencilSurfaceReleased;
+	}
+
+	return bIsSuccessfulRelease && ( numCopies == numDeallocated );
 }
 
 
@@ -5945,7 +5960,8 @@ void CShaderAPIDX8::DeleteTexture( unsigned int textureNum )
 	if (found)
 	{
 		// Delete it baby
-		DeleteD3DTexture( i );
+		bool bSuccessfulDeletion = DeleteD3DTexture( i );
+		Assert( bSuccessfulDeletion );
 
 		// Unbind it!
 		UnbindTexture( i );

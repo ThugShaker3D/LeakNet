@@ -452,8 +452,8 @@ public:
 	void SetLightmapTextureIdRange( int firstId, int lastId );
 
 	void CreateTexture( unsigned int textureNum, int width, int height,
-		ImageFormat dstImageFormat, int numMipLevels, int numCopies, int flags );
-	void CreateDepthTexture( unsigned int textureNum, ImageFormat renderFormat, int width, int height );
+		ImageFormat dstImageFormat, int numMipLevels, int numCopies, int flags, const char *pDebugName );
+	void CreateDepthTexture( unsigned int textureNum, ImageFormat renderFormat, int width, int height, const char *pDebugName );
 	void DeleteTexture( unsigned int textureNum );
 	bool IsTexture( unsigned int textureNum );
 	bool IsTextureResident( unsigned int textureNum );
@@ -1904,11 +1904,11 @@ void CShaderAPIEmpty::SetLightmapTextureIdRange( int firstId, int lastId )
 }
 
 void CShaderAPIEmpty::CreateTexture( unsigned int textureNum, int width, int height,
-		ImageFormat dstImageFormat, int numMipLevels, int numCopies, int flags )
+		ImageFormat dstImageFormat, int numMipLevels, int numCopies, int flags, const char *pDebugName )
 {
 }
 
-void CShaderAPIEmpty::CreateDepthTexture( unsigned int textureNum, ImageFormat renderFormat, int width, int height )
+void CShaderAPIEmpty::CreateDepthTexture( unsigned int textureNum, ImageFormat renderFormat, int width, int height, const char *pDebugName )
 {
 }
 

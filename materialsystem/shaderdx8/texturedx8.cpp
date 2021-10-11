@@ -193,14 +193,16 @@ IDirect3DBaseTexture* CreateD3DTexture( int width, int height,
 //-----------------------------------------------------------------------------
 // Texture destruction
 //-----------------------------------------------------------------------------
-void DestroyD3DTexture( IDirect3DBaseTexture* pTex )
+bool DestroyD3DTexture( IDirect3DBaseTexture* pTex )
 {
-	if (pTex)
-	{
-		int ref = pTex->Release();
-		Assert( ref == 0 );
-		--s_TextureCount;
-	}
+	if ( !pTex )
+		return false;
+
+	int ref = pTex->Release();
+	Assert( ref == 0 );
+	--s_TextureCount;
+
+	return ref == 0;
 }
 
 //-----------------------------------------------------------------------------
@@ -625,7 +627,8 @@ unsigned int ComputeTextureMemorySize( const GUID &nDeviceGUID, D3DDEVTYPE devic
 		RECORD_COMMAND( DX8_DESTROY_TEXTURE, 1 );
 		RECORD_INT( i );
 
-		DestroyD3DTexture( textures[i] );
+		bool success = DestroyD3DTexture( textures[i] );
+		Assert( success );
 	}
 #else
 	totalSize = 102236160;

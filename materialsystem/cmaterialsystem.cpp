@@ -2281,25 +2281,28 @@ void CMaterialSystem::AllocateLightmapTexture( int lightmap )
 	{
 		flags |= TEXTURE_CREATE_MANAGED;
 	}
+
+	char debugName[256];
+	Q_snprintf( debugName, sizeof( debugName ), "[lightmap %d]", lightmap );
 	
 	// don't mipmap lightmaps
 	if( HardwareConfig()->GetDXSupportLevel() < 70 )
 	{
 		g_pShaderAPI->CreateTexture( lightmap + FIRST_LIGHTMAP_TEXID,
 			GetLightmapWidth(lightmap), GetLightmapHeight(lightmap), IMAGE_FORMAT_BGRX5551, 
-			1, 1, flags );
+			1, 1, flags, debugName );
 	}
 	else
 	{
 		g_pShaderAPI->CreateTexture( lightmap + FIRST_LIGHTMAP_TEXID,
 			GetLightmapWidth(lightmap), GetLightmapHeight(lightmap), IMAGE_FORMAT_RGBA8888, 
-			1, 1, flags );
+			1, 1, flags, debugName );
 		if( bAllocAlphaTexture )
 		{
 			// GR - TODO: we actually need to check if IMAGE_FORMAT_A8 is supported
 			g_pShaderAPI->CreateTexture( lightmap + FIRST_LIGHTMAP_ALPHA_TEXID,
 				GetLightmapWidth(lightmap), GetLightmapHeight(lightmap), IMAGE_FORMAT_A8, 
-				1, 1, flags );
+				1, 1, flags, debugName );
 		}
 	}
 
@@ -2376,7 +2379,7 @@ void CMaterialSystem::AllocateStandardTextures( )
 	unsigned char texel[3];
 
 	// don't mipmap lightmaps
-	g_pShaderAPI->CreateTexture( FULLBRIGHT_LIGHTMAP_TEXID, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_MANAGED );
+	g_pShaderAPI->CreateTexture( FULLBRIGHT_LIGHTMAP_TEXID, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_MANAGED, "[FULLBRIGHT_LIGHTMAP_TEXID]" );
 	g_pShaderAPI->ModifyTexture( FULLBRIGHT_LIGHTMAP_TEXID );
 	g_pShaderAPI->TexMinFilter( SHADER_TEXFILTERMODE_LINEAR );
 	g_pShaderAPI->TexMagFilter( SHADER_TEXFILTERMODE_LINEAR );
@@ -2386,7 +2389,7 @@ void CMaterialSystem::AllocateStandardTextures( )
 
 	// allocate a black single texel texture
 	// lightmap at lightmapPage = -2
-	g_pShaderAPI->CreateTexture( BLACK_TEXID, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_MANAGED );
+	g_pShaderAPI->CreateTexture( BLACK_TEXID, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_MANAGED, "BLACK_TEXID" );
 	g_pShaderAPI->ModifyTexture( BLACK_TEXID );
 	g_pShaderAPI->TexMinFilter( SHADER_TEXFILTERMODE_LINEAR );
 	g_pShaderAPI->TexMagFilter( SHADER_TEXFILTERMODE_LINEAR );
@@ -2395,7 +2398,7 @@ void CMaterialSystem::AllocateStandardTextures( )
 
 	// allocate a black single texel texture
 	// lightmap at lightmapPage = -2
-	g_pShaderAPI->CreateTexture( GREY_TEXID, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_MANAGED );
+	g_pShaderAPI->CreateTexture( GREY_TEXID, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_MANAGED, "GREY_TEXID" );
 	g_pShaderAPI->ModifyTexture( GREY_TEXID );
 	g_pShaderAPI->TexMinFilter( SHADER_TEXFILTERMODE_LINEAR );
 	g_pShaderAPI->TexMagFilter( SHADER_TEXFILTERMODE_LINEAR );
@@ -2403,7 +2406,7 @@ void CMaterialSystem::AllocateStandardTextures( )
 	g_pShaderAPI->TexImage2D( 0, 0, IMAGE_FORMAT_RGB888, 1, 1, IMAGE_FORMAT_RGB888, texel );
 
 	// allocate a single texel flat normal texture at lightmapPage = -3
-	g_pShaderAPI->CreateTexture( FLAT_NORMAL_TEXTURE, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_MANAGED );
+	g_pShaderAPI->CreateTexture( FLAT_NORMAL_TEXTURE, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_MANAGED, "FLAT_NORMAL_TEXTURE" );
 	g_pShaderAPI->ModifyTexture( FLAT_NORMAL_TEXTURE );
 	g_pShaderAPI->TexMinFilter( SHADER_TEXFILTERMODE_LINEAR );
 	g_pShaderAPI->TexMagFilter( SHADER_TEXFILTERMODE_LINEAR );
@@ -2414,7 +2417,7 @@ void CMaterialSystem::AllocateStandardTextures( )
 	g_pShaderAPI->TexImage2D( 0, 0, IMAGE_FORMAT_RGB888, 1, 1, IMAGE_FORMAT_RGB888, texel );
 
 	// allocate a single texel fullbright 1 lightmap for use with bump textures at lightmapPage = -4
-	g_pShaderAPI->CreateTexture( FULLBRIGHT_BUMPED_LIGHTMAP_TEXID, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_MANAGED );
+	g_pShaderAPI->CreateTexture( FULLBRIGHT_BUMPED_LIGHTMAP_TEXID, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_MANAGED, "FULLBRIGHT_BUMPED_LIGHTMAP_TEXID" );
 	g_pShaderAPI->ModifyTexture( FULLBRIGHT_BUMPED_LIGHTMAP_TEXID );
 	g_pShaderAPI->TexMinFilter( SHADER_TEXFILTERMODE_LINEAR );
 	g_pShaderAPI->TexMagFilter( SHADER_TEXFILTERMODE_LINEAR );
@@ -2425,12 +2428,12 @@ void CMaterialSystem::AllocateStandardTextures( )
 	g_pShaderAPI->TexImage2D( 0, 0, IMAGE_FORMAT_RGB888, 1, 1, IMAGE_FORMAT_RGB888, texel );
 
 	// allocate two single texel textures for frame sync'ing.
-//	g_pShaderAPI->CreateTexture( FRAMESYNC_TEXID1, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_DYNAMIC );
+//	g_pShaderAPI->CreateTexture( FRAMESYNC_TEXID1, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_DYNAMIC, "FRAMESYNC_TEXID1" );
 //	g_pShaderAPI->ModifyTexture( FRAMESYNC_TEXID1 );
 //	texel[0] = texel[1] = texel[2] = 0;
 //	g_pShaderAPI->TexImage2D( 0, 0, IMAGE_FORMAT_RGB888, 1, 1, IMAGE_FORMAT_RGB888, texel );
 
-//	g_pShaderAPI->CreateTexture( FRAMESYNC_TEXID2, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_DYNAMIC );
+//	g_pShaderAPI->CreateTexture( FRAMESYNC_TEXID2, 1, 1, IMAGE_FORMAT_RGB888, 1, 1, TEXTURE_CREATE_DYNAMIC, "FRAMESYNC_TEXID2" );
 //	g_pShaderAPI->ModifyTexture( FRAMESYNC_TEXID2 );
 //	texel[0] = texel[1] = texel[2] = 0;
 //	g_pShaderAPI->TexImage2D( 0, 0, IMAGE_FORMAT_RGB888, 1, 1, IMAGE_FORMAT_RGB888, texel );
@@ -2508,6 +2511,8 @@ void CMaterialSystem::DrawScreenSpaceQuad( IMaterial* pMaterial )
 	int w, h;
 
 	GetRenderTargetDimensions( w, h );
+	if ( w == 0 || h == 0 )
+		return;
 
 	float s0, t0;
 	float s1, t1;

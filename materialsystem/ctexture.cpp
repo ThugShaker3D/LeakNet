@@ -633,13 +633,16 @@ void CTexture::AllocateShaderAPITextures( )
 		// of determining how many copies of the texture we should store.
 		g_pShaderAPI->CreateTexture( m_pTexIDs[i], 
 			m_nActualWidth, m_nActualHeight, m_ImageFormat, m_nActualMipCount,
-			nCopies, nCreateFlags );
+			nCopies, nCreateFlags, GetName() );
 	}
 
 	// Create the depth render target buffer
 	if (m_nFlags & TEXTUREFLAGS_DEPTHRENDERTARGET)
-	{	
-		g_pShaderAPI->CreateDepthTexture( m_pTexIDs[1], m_ImageFormat, m_nActualWidth, m_nActualHeight );
+	{
+		char debugName[128];
+		sprintf( debugName, "%s_ZBuffer", GetName() );
+
+		g_pShaderAPI->CreateDepthTexture( m_pTexIDs[1], m_ImageFormat, m_nActualWidth, m_nActualHeight, debugName );
 	}
 
 	m_nFlags |= TEXTUREFLAGS_ALLOCATED;
