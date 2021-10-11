@@ -3323,20 +3323,24 @@ void CMeshMgr::RestoreBuffers()
 //-----------------------------------------------------------------------------
 void CMeshMgr::CleanUp()
 {
+	HRESULT hr = D3D_OK;
+
 	// Necessary for cleanup
 	RECORD_COMMAND( DX8_SET_STREAM_SOURCE, 3 );
 	RECORD_INT( -1 );
 	RECORD_INT( 0 );
 	RECORD_INT( 0 );
 
-	D3DDevice()->SetStreamSource( 0, 0, 0, 0 );
+	hr = D3DDevice()->SetStreamSource( 0, 0, 0, 0 );
+	Assert( hr == D3D_OK );
 
 	RECORD_COMMAND( DX8_SET_STREAM_SOURCE, 3 );
 	RECORD_INT( -1 );
 	RECORD_INT( 1 );
 	RECORD_INT( 0 );
 
-	D3DDevice()->SetStreamSource( 1, 0, 0, 0 );
+	hr = D3DDevice()->SetStreamSource( 1, 0, 0, 0 );
+	Assert( hr == D3D_OK );
 
 	if (m_pDynamicIndexBuffer)
 	{
@@ -3386,10 +3390,17 @@ void CMeshMgr::DestroyVertexBuffers()
 		if (m_DynamicVertexBuffers[i].m_pBuffer)
 		{
 			delete m_DynamicVertexBuffers[i].m_pBuffer;
+			m_DynamicVertexBuffers[i].m_pBuffer = 0; // VXP: Try to immediately get rid of the pointer
 		}
 	}
 	m_DynamicVertexBuffers.RemoveAll();
 	m_DynamicMesh.Reset();
+
+	Assert( m_DynamicVertexBuffers.Count() == 0 &&
+			m_DynamicMesh.GetVertexFormat() == 0 &&
+			m_DynamicMesh.GetVertexBuffer() == 0 &&
+			m_DynamicMesh.GetIndexBuffer() == 0 );
+
 }
 
 
