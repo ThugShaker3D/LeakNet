@@ -654,14 +654,14 @@ void CSentence::ParseCloseCaption( CUtlBuffer& buf )
 				break;
 
 			char cc_type[32];
-			char cc_stream[ 512 ];
+			char cc_stream[ 4096 ];
 			int cc_length;
 			float start, end;
 
 			memset( cc_stream, 0, sizeof( cc_stream ) );
 
 			buf.GetString( token );
-			strcpy( cc_type, token );
+			Q_strncpy( cc_type, token, sizeof( cc_type ) );
 
 			bool unicode = false;
 			if ( !_stricmp( cc_type, "unicode" ) )
@@ -681,7 +681,7 @@ void CSentence::ParseCloseCaption( CUtlBuffer& buf )
 			buf.Get( cc_stream, cc_length );
 			cc_stream[ cc_length ] = 0;
 			
-			wchar_t converted[ 256 ];
+			wchar_t converted[ 4096 ];
 			// FIXME: Do unicode parsing, raw data parsing
 			if ( unicode )
 			{
