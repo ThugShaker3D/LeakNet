@@ -29,7 +29,7 @@ inline void ConvertPositionToIVP( const Vector &in, IVP_U_Float_Point &out )
 	tmpZ = in[1];
 
 	out.k[0] = HL2IVP(in[0]);
-	out.k[1] = -HL2IVP(in[2]);
+	out.k[1] = (in[2] != 0.0f) ? -HL2IVP(in[2]) : 0.0f; // VXP: Should prevent from unnecessary negative zeroes
 	out.k[2] = HL2IVP(tmpZ);
 }
 
@@ -40,7 +40,7 @@ inline void ConvertPositionToIVP( const Vector &in, IVP_U_Point &out )
 	tmpZ = in[1];
 
 	out.k[0] = HL2IVP(in[0]);
-	out.k[1] = -HL2IVP(in[2]);
+	out.k[1] = (in[2] != 0.0f) ? -HL2IVP(in[2]) : 0.0f; // VXP: Should prevent from unnecessary negative zeroes
 	out.k[2] = HL2IVP(tmpZ);
 }
 
@@ -49,7 +49,7 @@ inline void ConvertPositionToIVP( float &x, float &y, float &z )
 	float tmpZ;
 
 	tmpZ = y;
-	y = -HL2IVP(z);
+	y = (z != 0.0f) ? -HL2IVP(z) : 0.0f; // VXP: Should prevent from unnecessary negative zeroes
 	z = HL2IVP(tmpZ);
 	x = HL2IVP(x);
 }
@@ -61,7 +61,7 @@ inline void ConvertDirectionToIVP( const Vector &in, IVP_U_Float_Point &out )
 	tmpZ = in[1];
 
 	out.k[0] = in[0];
-	out.k[1] = -in[2];
+	out.k[1] = (in[2] != 0.0f) ? -in[2] : 0.0f; // VXP: Should prevent from unnecessary negative zeroes
 	out.k[2] = tmpZ;
 }
 
@@ -73,7 +73,7 @@ inline void ConvertDirectionToIVP( const Vector &in, IVP_U_Point &out )
 	tmpZ = in[1];
 
 	out.k[0] = in[0];
-	out.k[1] = -in[2];
+	out.k[1] = (in[2] != 0.0f) ? -in[2] : 0.0f; // VXP: Should prevent from unnecessary negative zeroes
 	out.k[2] = tmpZ;
 }
 
@@ -89,7 +89,7 @@ inline void ConvertAngularImpulseToIVP( const AngularImpulse &in, IVP_U_Float_Po
 	tmpZ = in[1];
 
 	out.k[0] = DEG2RAD(in[0]);
-	out.k[1] = -DEG2RAD(in[2]);
+	out.k[1] = (in[2] != 0.0f) ? -DEG2RAD(in[2]) : 0.0f; // VXP: Should prevent from unnecessary negative zeroes
 	out.k[2] = DEG2RAD(tmpZ);
 }
 

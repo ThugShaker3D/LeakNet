@@ -481,9 +481,14 @@ IVP_Compact_Ledge *IVP_SurfaceBuilder_Pointsoup::convert_pointsoup_to_compact_le
     // starting qhull
     // --------------
 
-#if defined(PSXII) || defined(WIN32) || defined(LINUX) || defined(GEKKO)
-    FILE *outfile = NULL;   // output from qh_produce_output() use NULL to skip qh_produce_output()
-    FILE *errfile = NULL;   // error messages from qhull code
+#if defined(PSXII) || defined(LINUX) || defined(GEKKO)
+	FILE *outfile = NULL;   // output from qh_produce_output() use NULL to skip qh_produce_output()
+	FILE *errfile = NULL;   // error messages from qhull code
+#elif defined(WIN32)
+	// VXP: Helps to prevent not only messages, but also a crash at fprintf, caused by NULL stream on it's input params
+	FILE *tmpfile = fopen( "nul", "w" );
+	FILE *outfile = tmpfile;
+	FILE *errfile = tmpfile;
 #else
     FILE *outfile = stderr;     // stdout // output from qh_produce_output() use NULL to skip qh_produce_output()
     FILE *errfile = stderr;     // stderr // error messages from qhull code
