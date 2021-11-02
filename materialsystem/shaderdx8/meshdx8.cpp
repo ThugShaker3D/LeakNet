@@ -1864,6 +1864,7 @@ void CMeshDX8::RenderPass()
 			int numPrimitives = NumPrimitives( s_NumVertices, pPrim->m_NumIndices );
 
 #ifdef CHECK_INDICES_NOT_RIGHT_NOW_NO_LINELIST_SUPPORT_WHICH_MAKES_THIS_PAINFUL_FOR_DEBUG_MODE
+//#ifdef CHECK_INDICES
 			// g_pLastVertex - this is the current vertex buffer
 			// g_pLastColorMesh - this is the curent color mesh, if there is one.
 			// g_pLastIndex - this is the current index buffer.

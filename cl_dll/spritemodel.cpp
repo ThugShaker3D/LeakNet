@@ -226,6 +226,7 @@ static IMaterial *FindSpriteMaterial( const char *pName )
 //-----------------------------------------------------------------------------
 void CEngineSprite::Shutdown( void )
 {
+	// VXP: FIXME: Isn't this supposed to do the same as UnloadMaterial, is it?
 }
 
 //-----------------------------------------------------------------------------

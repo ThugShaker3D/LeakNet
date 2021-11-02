@@ -200,7 +200,7 @@ void CPlayerClassInfiltrator::StopDisguising( void )
 bool CPlayerClassInfiltrator::ClientCommand( const char *pcmd )
 {
 	// Toggle thermal vision
-	if ( FStrEq( pcmd, "special" ) )
+	if ( FStrEq( pcmd, "special" ) ) // VXP: FIXME: Why without underscore?
 	{
 		Assert( m_pPlayer );
 		// Toggle

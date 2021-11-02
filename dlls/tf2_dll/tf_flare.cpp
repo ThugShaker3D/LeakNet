@@ -60,6 +60,7 @@ void CSignalFlare::Precache( void )
 	//engine->PrecacheModel("models/flare.mdl" );
 
 	// Precache sound(s).
+	// VXP: FIXME: Use soundscript names here
 	enginesound->PrecacheSound("items/flare/impact.wav");
 	enginesound->PrecacheSound("items/flare/burn.wav");
 }
