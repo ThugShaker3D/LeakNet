@@ -5199,8 +5199,16 @@ void SimplifyModel (void)
 		{
 			for (j = 0; j < 3; j++)
 			{
-				g_bonetable[k].bmin[j] = 0.0;
-				g_bonetable[k].bmax[j] = 0.0;
+				if ( g_bUseBoneInBBox )
+				{
+					g_bonetable[k].bmin[j] = 0.0;
+					g_bonetable[k].bmax[j] = 0.0;
+				}
+				else
+				{
+					g_bonetable[k].bmin[j] = 9999.0;
+					g_bonetable[k].bmax[j] = -9999.0;
+				}
 			}
 		}
 		// try all the connect vertices

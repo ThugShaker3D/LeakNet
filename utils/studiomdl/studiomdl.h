@@ -1189,6 +1189,7 @@ extern bool g_bCheckLengths;
 extern bool g_bPrintBones;
 extern bool g_bPerf;
 extern bool g_bFast;
+extern bool g_bUseBoneInBBox;
 
 EXTERN int g_numcollapse;
 EXTERN char *g_collapse[MAXSTUDIOSRCBONES];

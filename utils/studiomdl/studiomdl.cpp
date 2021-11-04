@@ -46,6 +46,7 @@ bool g_IHVTest = false;
 bool g_bCheckLengths = false;
 bool g_bPrintBones = false;
 bool g_bPerf = false;
+bool g_bUseBoneInBBox = true;
 
 CUtlVector< s_hitboxset > g_hitboxsets;
 CUtlVector< char >	g_KeyValueText;
@@ -4415,6 +4416,14 @@ void Cmd_TranslucentTwoPass( )
 	}
 }
 
+//-----------------------------------------------------------------------------
+// Indicates the model should not use the bone origin when calculating bboxes, sequence boxes, etc.
+//-----------------------------------------------------------------------------
+void Cmd_SkipBoneInBBox()
+{
+	g_bUseBoneInBBox = false;
+}
+
 
 //-----------------------------------------------------------------------------
 // Key value block!
@@ -5294,6 +5303,10 @@ void ParseScript (void)
 		else if (!_stricmp (token, "$keyvalues"))
 		{
 			Option_KeyValues( &g_KeyValueText );
+		}
+		else if ( !_stricmp( token, "$skipboneinbbox" ) )
+		{
+			Cmd_SkipBoneInBBox( );
 		}
 		else
 		{
