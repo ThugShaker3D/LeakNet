@@ -164,14 +164,17 @@ struct s_bonetable_t
 	Vector			rotscale;	// rotation values scale
 	int				group;		// hitgroup
 	Vector			bmin, bmax;	// bounding box
+	bool			bPreDefined;
 	matrix3x4_t		rawLocal;
 	matrix3x4_t		srcRealign;
+	bool			bPreAligned;
 	matrix3x4_t		boneToPose;
 	int				flags;
 	int				proceduralindex;
 	int				physicsBoneIndex;
 	int				surfacePropIndex;
 	Quaternion		qAlignment;
+	bool			bDontCollapse;
 };
 EXTERN	s_bonetable_t g_bonetable[MAXSTUDIOSRCBONES];
 extern int findGlobalBone( const char *name );	// finds a named bone in the global bone table
@@ -190,6 +193,9 @@ struct s_importbone_t
 {
 	char			name[MAXSTUDIONAME];
 	char			parent[MAXSTUDIONAME];
+	matrix3x4_t		rawLocal;
+	bool			bPreAligned;
+	matrix3x4_t		srcRealign;
 };
 EXTERN s_importbone_t g_importbone[MAXSTUDIOSRCBONES];
 

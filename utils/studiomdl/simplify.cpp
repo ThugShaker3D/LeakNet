@@ -2698,6 +2698,9 @@ void CollapseBones( void )
 
 	for (k = 0; k < g_numbones; k++)
 	{
+		if ( g_bonetable[k].bDontCollapse )
+			continue;
+
 		bool collapse = true;
 
 		for (i = 0; collapse && i < g_numsources; i++)
@@ -3034,14 +3037,23 @@ int BuildGobalBonetable( )
 						g_importbone[i].name, g_importbone[i].parent );
 				}
 			}
+			g_bonetable[k].bPreDefined = true;
+			g_bonetable[k].rawLocal = g_importbone[i].rawLocal;
 			g_numbones++;
 		}
+		g_bonetable[k].bDontCollapse = true;
+		g_bonetable[k].srcRealign = g_importbone[i].srcRealign;
+		g_bonetable[k].bPreAligned = true;
 	}
 
 	// union of all used bones
 	for (i = 0; i < g_numsources; i++)
 	{
 		s_source_t *psource = g_source[i];
+
+		matrix3x4_t srcBoneToWorld[MAXSTUDIOSRCBONES];
+		BuildRawTransforms( psource, 0, srcBoneToWorld );
+
 		for (j = 0; j < psource->numbones; j++)
 		{
 			if (psource->boneref[j])
@@ -3059,8 +3071,28 @@ int BuildGobalBonetable( )
 					g_bonetable[k].bonecontroller	= 0;
 					g_bonetable[k].flags			|= psource->boneref[j];
 					AngleMatrix( psource->rawanim[0][j].rot, psource->rawanim[0][j].pos, g_bonetable[k].rawLocal );
+					MatrixCopy( srcBoneToWorld[j], g_bonetable[k].boneToPose );
 					// printf("%d : %s (%s)\n", k, g_bonetable[k].name, g_bonetable[g_bonetable[k].parent].name );
 					g_numbones++;
+				}
+				else if (g_bonetable[k].bPreDefined)
+				{
+					g_bonetable[k].bPreDefined  = false;
+					g_bonetable[k].flags			|= psource->boneref[j];
+					// look up original in heirarchy?
+
+					MatrixCopy( srcBoneToWorld[j], g_bonetable[k].boneToPose );
+
+					if (g_bonetable[k].parent == -1)
+					{
+						MatrixCopy( srcBoneToWorld[j], g_bonetable[k].rawLocal );
+					}
+					else
+					{
+						matrix3x4_t tmp;
+						MatrixInvert( g_bonetable[g_bonetable[k].parent].boneToPose, tmp );
+						ConcatTransforms( tmp, srcBoneToWorld[ j ], g_bonetable[k].rawLocal ); 
+					}
 				}
 				else
 				{
@@ -3549,7 +3581,7 @@ void RealignBones( )
 	for (k = 0; k < g_numbones; k++)
 	{
 		// printf("%s  %.4f %.4f %.4f  (%d)\n", g_bonetable[k].name, g_bonetable[k].pos.x, g_bonetable[k].pos.y, g_bonetable[k].pos.z, children[k] );
-		if (childbone[k] != -1)
+		if (!g_bonetable[k].bPreAligned && childbone[k] != -1)
 		{
 			float d = g_bonetable[childbone[k]].pos.Length();
 
@@ -3642,12 +3674,15 @@ void RealignBones( )
 	// build realignment transforms
 	for (k = 0; k < g_numbones; k++)
 	{
-		matrix3x4_t poseToBone;
+		if (!g_bonetable[k].bPreAligned)
+		{
+			matrix3x4_t poseToBone;
 
-		MatrixInvert( g_bonetable[k].boneToPose, poseToBone );
-		ConcatTransforms( poseToBone, boneToPose[k], g_bonetable[k].srcRealign );
+			MatrixInvert( g_bonetable[k].boneToPose, poseToBone );
+			ConcatTransforms( poseToBone, boneToPose[k], g_bonetable[k].srcRealign );
 
-		MatrixCopy( boneToPose[k], g_bonetable[k].boneToPose );
+			MatrixCopy( boneToPose[k], g_bonetable[k].boneToPose );
+		}
 	}
 
 	// printf("\n");
@@ -3655,20 +3690,23 @@ void RealignBones( )
 	// rebuild default angles, position, etc.
 	for (k = 0; k < g_numbones; k++)
 	{
-		matrix3x4_t bonematrix;
-		if (g_bonetable[k].parent == -1)
+		if (!g_bonetable[k].bPreAligned)
 		{
-			MatrixCopy( g_bonetable[k].boneToPose, bonematrix );
-		}
-		else
-		{
-			matrix3x4_t poseToBone;
-			// convert my transform into parent relative space
-			MatrixInvert( g_bonetable[g_bonetable[k].parent].boneToPose, poseToBone );
-			ConcatTransforms( poseToBone, g_bonetable[k].boneToPose, bonematrix );
-		}
+			matrix3x4_t bonematrix;
+			if (g_bonetable[k].parent == -1)
+			{
+				MatrixCopy( g_bonetable[k].boneToPose, bonematrix );
+			}
+			else
+			{
+				matrix3x4_t poseToBone;
+				// convert my transform into parent relative space
+				MatrixInvert( g_bonetable[g_bonetable[k].parent].boneToPose, poseToBone );
+				ConcatTransforms( poseToBone, g_bonetable[k].boneToPose, bonematrix );
+			}
 
-		MatrixAngles( bonematrix, g_bonetable[k].rot, g_bonetable[k].pos );
+			MatrixAngles( bonematrix, g_bonetable[k].rot, g_bonetable[k].pos );
+		}
 	}
 
 	// exit(0);

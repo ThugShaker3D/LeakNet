@@ -4591,6 +4591,48 @@ void Cmd_DefineBone( )
 	GetToken (false);
 	strcpyn( g_importbone[g_numimportbones].parent, token );
 
+	Vector pos;
+	QAngle angles;
+
+	// default pos
+	GetToken (false);
+	pos.x = atof( token );
+	GetToken (false);
+	pos.y = atof( token );
+	GetToken (false);
+	pos.z = atof( token );
+	GetToken (false);
+	angles.x = atof( token );
+	GetToken (false);
+	angles.y = atof( token );
+	GetToken (false);
+	angles.z = atof( token );
+	AngleMatrix( angles, pos, g_importbone[g_numimportbones].rawLocal );
+
+	if (TokenAvailable())
+	{
+		g_importbone[g_numimportbones].bPreAligned = true;
+		// realign pos
+		GetToken (false);
+		pos.x = atof( token );
+		GetToken (false);
+		pos.y = atof( token );
+		GetToken (false);
+		pos.z = atof( token );
+		GetToken (false);
+		angles.x = atof( token );
+		GetToken (false);
+		angles.y = atof( token );
+		GetToken (false);
+		angles.z = atof( token );
+
+		AngleMatrix( angles, pos, g_importbone[g_numimportbones].srcRealign );
+	}
+	else
+	{
+		SetIdentityMatrix( g_importbone[g_numimportbones].srcRealign );
+	}
+
 	g_numimportbones++;
 }
 
