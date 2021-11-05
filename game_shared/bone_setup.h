@@ -31,6 +31,14 @@ public:
 };
 
 
+mstudioanimdesc_t *GetAnimDescriptions(
+	const studiohdr_t *pStudioHdr,
+	mstudioseqdesc_t *pseqdesc,
+	int x,
+	int y
+	);
+
+
 //-----------------------------------------------------------------------------
 // Purpose: blends together all the bones from two p:q lists
 //
