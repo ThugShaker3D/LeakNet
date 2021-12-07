@@ -64,7 +64,7 @@ private:
 	CPanelAnimationVar( float, m_flOpenCloseTime, "OpenCloseTime", "1" );
 
 	CPanelAnimationVar( float, m_flBlur, "Blur", "0" );
-	CPanelAnimationVar( float, m_flTextScan, "TextScane", "1" );
+	CPanelAnimationVar( float, m_flTextScan, "TextScan", "1" );
 
 	CPanelAnimationVar( float, m_flAlphaOverride, "Alpha", "255.0" );
 	CPanelAnimationVar( float, m_flSelectionAlphaOverride, "SelectionAlpha", "255.0" );
