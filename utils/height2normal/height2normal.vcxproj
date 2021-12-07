@@ -180,10 +180,17 @@ if exist "$(TargetDir)$(TargetName).pdb" copy "$(TargetDir)$(TargetName).pdb" ".
     <ClInclude Include="..\..\Public\TGALoader.h" />
     <ClInclude Include="..\..\Public\TGAWriter.h" />
     <ClInclude Include="..\..\Public\UtlBuffer.h" />
+    <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
     <Library Include="..\..\lib\public\tier0.lib" />
     <Library Include="..\..\lib\public\vstdlib.lib" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="height2normal.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="height2normal.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

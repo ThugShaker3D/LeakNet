@@ -180,11 +180,18 @@ if exist "$(TargetDir)$(TargetName).pdb" copy "$(TargetDir)$(TargetName).pdb" ".
     <ClInclude Include="..\..\public\filesystem_helpers.h" />
     <ClInclude Include="..\..\public\filesystem_tools.h" />
     <ClInclude Include="..\..\public\interface.h" />
+    <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
     <Library Include="..\..\lib\public\tier0.lib" />
     <Library Include="..\..\lib\public\vstdlib.lib" />
     <Library Include="..\..\lib\public\vtf.lib" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="vtex.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="vtex.ico" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
