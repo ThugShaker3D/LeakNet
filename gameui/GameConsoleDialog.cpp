@@ -191,6 +191,7 @@ CGameConsoleDialog::~CGameConsoleDialog()
 //-----------------------------------------------------------------------------
 void CGameConsoleDialog::Activate()
 {
+	engine->ClientCmd( "setpause" );
 	BaseClass::Activate();
 	m_pEntry->RequestFocus();
 }
