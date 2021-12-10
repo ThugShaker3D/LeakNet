@@ -19,9 +19,16 @@
 //=========================================================
 
 // Spawnflags.
-#define	SF_CITIZEN_MEDIC			1024	//1024
-#define SF_CITIZEN_RANDOM_HEAD		4096
-#define SF_CITIZEN_FOLLOW			65536	//follow the player as soon as I spawn.
+#define SF_CITIZEN_FOLLOW				65536	//follow the player as soon as I spawn.
+
+////////////////////////////////////////////////////////////////////
+// VXP: NOTE: Hope this will not break a backwards compatibility with some old WC mappack maps
+#define	SF_CITIZEN_MEDIC				131072 // VXP: Was 1024
+#define SF_CITIZEN_RANDOM_HEAD			262144 // VXP: Was 4096
+////////////////////////////////////////////////////////////////////
+
+#define SF_CITIZEN_AMMO_RESUPPLIER		524288 // VXP: FIXME: Not used
+#define SF_CITIZEN_NOT_COMMANDABLE		1048576 // VXP: FIXME: Not used
 
 #define CITIZEN_AE_HEAL 1
 
