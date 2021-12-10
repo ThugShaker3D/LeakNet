@@ -557,16 +557,16 @@ void CBaseAnimating::DispatchAnimEvents ( CBaseAnimating *eventHandler )
 
 	if (!m_bSequenceLoops && m_bSequenceFinished)
 	{
-		flEnd = 1.0f;
+		flEnd = 1.01f;
 	}
 	m_flLastEventCheck = flEnd;
 
-	/*
+#ifdef _DEBUG
 	if (m_debugOverlays & OVERLAY_NPC_SELECTED_BIT)
 	{
-		Msg( "%s:%s : checking %.2f %.2f (%d)\n", STRING(GetModelName()), pstudiohdr->pSeqdesc( m_nSequence )->pszLabel(), flStart, flEnd, m_bSequenceFinished );
+		DevMsg( "%s:%s : checking %.2f %.2f (%d)\n", STRING(GetModelName()), pstudiohdr->pSeqdesc( m_nSequence )->pszLabel(), flStart, flEnd, m_bSequenceFinished );
 	}
-	*/
+#endif // _DEBUG
 
 	// FIXME: does not handle negative framerates!
 	int index = 0;
@@ -576,17 +576,18 @@ void CBaseAnimating::DispatchAnimEvents ( CBaseAnimating *eventHandler )
 		// calc when this event should happen
 		event.eventtime = m_flAnimTime + (event.cycle - m_flCycle) / flCycleRate;
 
-		/*
+#ifdef _DEBUG
 		if (m_debugOverlays & OVERLAY_NPC_SELECTED_BIT)
 		{
-			Msg( "dispatch %i (%i) cycle %f event cycle %f cyclerate %f\n", 
+			DevMsg( "dispatch %i (%i) cycle %f event cycle %f cyclerate %f\n", 
 				(int)(index - 1), 
 				(int)event.event, 
 				(float)m_flCycle, 
 				(float)event.cycle, 
 				(float)flCycleRate );
 		}
-		*/
+#endif // _DEBUG
+
 		eventHandler->HandleAnimEvent( &event );
 	}
 }
