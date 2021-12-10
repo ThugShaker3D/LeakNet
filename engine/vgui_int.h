@@ -36,6 +36,9 @@ void	VGui_HideDebugSystem( void );
 void	VGui_DebugSystemKeyPressed( void );
 bool	VGui_IsShiftKeyDown( void );
 
+bool	VGui_IsInLevel( void );
+bool	VGui_IsInBackgroundLevel( void );
+
 int		VGui_NeedSteamPassword(char *szAccountName, char *szUserName);
 void	VGui_NotifyOfServerConnect(const char *game, int IP, int port);
 void	VGui_NotifyOfServerDisconnect( void );

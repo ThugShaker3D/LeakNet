@@ -17,6 +17,7 @@
 #include <vgui/IVGui.h>
 
 #include "GameConsole.h"
+#include "GameUI_Interface.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
@@ -50,8 +51,10 @@ void CBasePanel::OnChildAdded(VPANEL child)
 //-----------------------------------------------------------------------------
 void CBasePanel::PaintBackground()
 {
-	const char *levelName = engine->GetLevelName();
-	if (levelName && levelName[0])
+	bool bIsInLevel = GameUI().IsInLevel();
+	bool bIsInBackgroundLevel = GameUI().IsInBackgroundLevel();
+
+	if ( bIsInLevel )
 	{
 		// render filled background in game
 		int swide, stall;
@@ -59,6 +62,10 @@ void CBasePanel::PaintBackground()
 		surface()->DrawSetColor(0, 0, 0, 128);
 		surface()->DrawFilledRect(0, 0, swide, stall);		
 		return;	
+	}
+	else if ( bIsInBackgroundLevel )
+	{
+		return;
 	}
 
 	switch (m_eBackgroundState)

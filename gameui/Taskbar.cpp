@@ -409,16 +409,8 @@ void CTaskbar::UpdateGameMenus()
 	}
 
 	// check our current state
-	bool isInGame = false, isMulti = false;
-	const char *lvl = engine->GetLevelName();
-	if (lvl && *lvl)
-	{
-		isInGame = true;
-		if (engine->GetMaxClients() > 1)
-		{
-			isMulti = true;
-		}
-	}
+	bool isInGame = baseuifuncs->IsInLevel();
+	bool isMulti = isInGame && ( engine->GetMaxClients() > 1 );
 
 	// iterate all the menu items
 	m_pGameMenu->UpdateMenuItemState(isInGame, isMulti);

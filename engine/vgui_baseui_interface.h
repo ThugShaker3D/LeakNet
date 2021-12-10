@@ -119,6 +119,9 @@ public:
 	void ShowConsole();
 	bool IsGameUIVisible();
 
+	bool IsInLevel();
+	bool IsInBackgroundLevel();
+
 private:
 	enum { MAX_NUM_FACTORIES = 5 };
 	CreateInterfaceFn m_FactoryList[MAX_NUM_FACTORIES];

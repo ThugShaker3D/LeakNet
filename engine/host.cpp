@@ -2037,7 +2037,7 @@ void Host_Changelevel( bool loadfromsavedgame, const char *mapname, const char *
 		saverestore->Finish( pSaveData );
 
 		g_ServerGlobalVariables.curtime = sv.gettime();
-		serverGameDLL->LevelInit( level, CM_EntityString(), oldlevel, startspot, true );
+		serverGameDLL->LevelInit( level, CM_EntityString(), oldlevel, startspot, true, false );
 		sv.paused = true;		// pause until all clients connect
 		sv.loadgame = true;
 	}
@@ -2045,7 +2045,7 @@ void Host_Changelevel( bool loadfromsavedgame, const char *mapname, const char *
 #endif
 	{
 		g_ServerGlobalVariables.curtime = sv.gettime();
-		serverGameDLL->LevelInit( level, CM_EntityString(), NULL, NULL, false );
+		serverGameDLL->LevelInit( level, CM_EntityString(), NULL, NULL, false, false );
 	}
 
 	SV_ActivateServer();
@@ -2094,7 +2094,7 @@ SERVER TRANSITIONS
 
 ===============================================================================
 */
-bool Host_NewGame( char *mapName, bool loadGame )
+bool Host_NewGame( char *mapName, bool loadGame, bool bBackgroundLevel )
 {
 	extern char	*CM_EntityString( void );
 	extern ConVar host_map;
@@ -2119,10 +2119,12 @@ bool Host_NewGame( char *mapName, bool loadGame )
 	if ( !SV_SpawnServer ( mapName, NULL ) )
 		return false;
 
+	sv.m_bIsLevelMainMenuBackground = bBackgroundLevel;
+
 	// make sure the time is set
 	g_ServerGlobalVariables.curtime = sv.gettime();
 
-	serverGameDLL->LevelInit( mapName, CM_EntityString(), NULL, NULL, loadGame );
+	serverGameDLL->LevelInit( mapName, CM_EntityString(), NULL, NULL, loadGame, bBackgroundLevel );
 
 	if ( loadGame )
 	{

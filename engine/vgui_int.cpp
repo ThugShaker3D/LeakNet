@@ -883,3 +883,19 @@ bool VGui_IsShiftKeyDown( void )
 		    vgui::input()->IsKeyDown( vgui::KEY_RSHIFT );
 }
 
+bool VGui_IsInLevel()
+{
+	if ( staticUIFuncs )
+	{
+		return staticUIFuncs->IsInLevel();
+	}
+}
+
+bool VGui_IsInBackgroundLevel()
+{
+	if ( staticUIFuncs )
+	{
+		return staticUIFuncs->IsInBackgroundLevel();
+	}
+}
+

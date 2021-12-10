@@ -808,7 +808,14 @@ void CGameUI::HideGameUI()
 //	TRACE_FUNCTION("CGameUI::HideGameUI");
 	// we can't hide the UI if we're not in a level
 	const char *levelName = engine->GetLevelName();
-	if (levelName && levelName[0])
+
+	bool bIsInLevel = ( levelName && levelName[0] );
+	bool bIsLevelBackground = engine->IsLevelMainMenuBackground();
+
+	if ( !bIsInLevel )
+		return;
+
+	if ( !bIsLevelBackground )
 	{
 		//show both the background panel and the taskbar 
 		staticPanel->SetVisible(false);
@@ -1092,5 +1099,31 @@ void CGameUI::GetSteamPassword( const char *szAccountName, const char *szUserNam
 	pSteamPasswordDialog->RequestFocus();
 
 	pSteamPasswordDialog->SetVisible(true);
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: returns true if we're currently playing the game
+//-----------------------------------------------------------------------------
+bool CGameUI::IsInLevel()
+{
+	const char *levelName = engine->GetLevelName();
+	if ( levelName && levelName[0] && !engine->IsLevelMainMenuBackground() )
+	{
+		return true;
+	}
+	return false;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: returns true if we're at the main menu and a background level is loaded
+//-----------------------------------------------------------------------------
+bool CGameUI::IsInBackgroundLevel()
+{
+	const char *levelName = engine->GetLevelName();
+	if ( levelName && levelName[0] && engine->IsLevelMainMenuBackground() )
+	{
+		return true;
+	}
+	return false;
 }
 

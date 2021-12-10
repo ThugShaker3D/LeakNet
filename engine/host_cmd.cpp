@@ -324,7 +324,7 @@ void Host_Ping_f (void)
 // Input  : editmode - 
 //-----------------------------------------------------------------------------
 extern void GetPlatformMapPath( const char *pMapPath, char *pPlatformMapPath, int maxLength );
-void Host_Map_Helper( bool editmode )
+void Host_Map_Helper( bool editmode, bool bBackground )
 {
 	int		i;
 	char	name[MAX_QPATH];
@@ -372,7 +372,7 @@ void Host_Map_Helper( bool editmode )
 	}
 
 	// JAY: UNDONE: Remove this?
-	HostState_NewGame( name );
+	HostState_NewGame( name, bBackground );
 
 	// If any test scripts are running, make them wait until the map is loaded.
 	GetTestScriptMgr()->SetWaitCheckPoint( "FinishedMapLoad" );
@@ -389,7 +389,7 @@ command from the console.  Active clients are kicked off.
 */
 void Host_Map_f (void)
 {
-	Host_Map_Helper( false );
+	Host_Map_Helper( false, false );
 }
 
 /* 
@@ -404,7 +404,21 @@ command from the console.  Active clients are kicked off.
 */
 void Host_Map_Edit_f (void)
 {
-	Host_Map_Helper( true );
+	Host_Map_Helper( true, false );
+}
+
+/*
+======================
+Host_Map_Background_f
+
+handle a 
+map_background <servername>
+Runs a map as the background
+======================
+*/
+void Host_Map_Background_f (void)
+{
+	Host_Map_Helper( false, true );
 }
 
 
@@ -423,7 +437,7 @@ void Host_Restart_f (void)
 	if (cmd_source != src_command)
 		return;
 
-	HostState_NewGame( sv.name );
+	HostState_NewGame( sv.name, false );
 }
 
 /*
@@ -458,7 +472,7 @@ void Host_Reload_f (void)
 	else
 #endif
 	{
-		HostState_NewGame( host_map.GetString() );
+		HostState_NewGame( host_map.GetString(), false ); // VXP: FIXME: Better use sv.name
 	}
 }
 
@@ -802,7 +816,7 @@ void Host_TogglePause_f (void)
 	CPlayerState *pl = serverGameClients->GetPlayerState( sv_player );
 	if ( pl )
 	{
-		SV_BroadcastPrintf( "%s %s the game\n", STRING( pl->netname ), !sv.paused ? "paused" : "unpaused" );
+		SV_BroadcastPrintf( "%s %s the game\n", STRING( pl->netname ), sv.paused ? "paused" : "unpaused" );
 	}
 
 	// send notification to all clients

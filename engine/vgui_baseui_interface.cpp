@@ -463,14 +463,24 @@ void CBaseUI::HideGameUI()
 //	staticGameConsole->Hide();
 	const char *levelName = engineClient->GetLevelName();
 
-	if (levelName && levelName[0])
+	bool bIsInLevel = (levelName && levelName[0]);
+	bool bIsLevelBackground = engineClient->IsLevelMainMenuBackground();
+
+	if ( !bIsInLevel )
+		return;
+
+	if ( !bIsLevelBackground )
 	{
 		staticGameUIPanel->SetVisible(false);
 		staticGameUIPanel->SetPaintBackgroundEnabled(false);
 
-	
 		staticClientDLLPanel->SetVisible(true);
 		staticClientDLLPanel->SetMouseInputEnabled(true);
+	}
+	else
+	{
+		if ( engineClient->GetMaxClients() <= 1 && cl.paused )
+			Cbuf_AddText( "unpause\n" );
 	}
 }
 
@@ -508,6 +518,15 @@ void CBaseUI::ShowConsole()
 bool CBaseUI::IsGameUIVisible() 
 {
 	return staticGameUIFuncs->IsGameUIActive();
+}
+
+bool CBaseUI::IsInLevel()
+{
+	return staticGameUIFuncs->IsInLevel();
+}
+bool CBaseUI::IsInBackgroundLevel()
+{
+	return staticGameUIFuncs->IsInBackgroundLevel();
 }
 
 

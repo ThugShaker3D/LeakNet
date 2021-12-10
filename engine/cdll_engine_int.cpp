@@ -789,6 +789,11 @@ class CEngineClient : public IVEngineClient
 		return cl.levelname;
 	}
 
+	bool IsLevelMainMenuBackground( void )
+	{
+		return sv.IsLevelMainMenuBackground();
+	}
+
 	virtual void PlayerInfo_SetValueForKey( const char *key, const char *value )
 	{
 		Info_SetValueForStarKey(cls.userinfo, key, value, MAX_INFO_STRING );

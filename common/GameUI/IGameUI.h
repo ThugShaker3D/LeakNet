@@ -56,6 +56,9 @@ public:
 	virtual void GetSteamPassword( const char *szAccountName, const char *szUserName ) = 0;
 
 	virtual void ValidateCDKey(bool force, bool inConnect) = 0;
+
+	virtual bool IsInLevel() = 0;
+	virtual bool IsInBackgroundLevel() = 0;
 };
 
 // the interface version is the number to call GameUI_GetInterface(int interfaceNumber) with

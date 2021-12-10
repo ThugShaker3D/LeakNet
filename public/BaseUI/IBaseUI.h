@@ -42,6 +42,9 @@ public:
 	virtual bool IsGameUIVisible() = 0;
 	virtual void HideConsole() = 0;
 	virtual void ShowConsole() = 0;
+
+	virtual bool IsInLevel() = 0;
+	virtual bool IsInBackgroundLevel() = 0;
 };
 
 #define BASEUI_INTERFACE_VERSION "BaseUI001"

@@ -116,6 +116,8 @@ public:
 	// Clear out memory for this structure
 	void		Clear( void );
 
+	bool		IsLevelMainMenuBackground( void )	{ return m_bIsLevelMainMenuBackground; }
+
 	// Data
 public:
 	server_state_t	state;			// some actions are only valid during load
@@ -155,6 +157,8 @@ public:
 	byte		multicast_buf[MAX_MULTICAST];	// Longest multicast message
 
 	bool		allowsignonwrites;
+
+	bool		m_bIsLevelMainMenuBackground;	// true if the level running only as the background to the main menu
 
 	bf_write	signon;
 	byte		signon_buffer[ NET_MAX_PAYLOAD ];

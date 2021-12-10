@@ -217,6 +217,8 @@ void CServerState::Clear( void )
 	active = false;
 	paused = false;
 	loadgame = false;
+
+	m_bIsLevelMainMenuBackground = false;
 	
 	tickcount = 0;
 	
@@ -717,6 +719,8 @@ void SV_Init (void)
 //-----------------------------------------------------------------------------
 void SV_Shutdown( void )
 {
+	sv.m_bIsLevelMainMenuBackground = false;
+
 	// TODO clear stuff out here
 	SV_MapOverClients( SV_DeleteClientFrames );
 

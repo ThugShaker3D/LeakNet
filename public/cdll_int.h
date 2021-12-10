@@ -314,6 +314,9 @@ public:
 	virtual void		SaveFreeMemory( void *pSaveMem ) = 0;
 	// GR - returns the HDR support status
 	virtual bool        SupportsHDR() = 0;
+
+	// is this level loaded as just the background to the main menu? (active, but unplayable)
+	virtual bool		IsLevelMainMenuBackground( void ) = 0;
 };
 
 
