@@ -53,6 +53,7 @@ inline bool R_CullBox( const Vector& mins, const Vector& maxs )
 void R_DrawScreenRect( float left, float top, float right, float bottom );
 
 void R_DrawPortals();
+float GetScreenAspect();
 
 
 #endif // GL_RMAIN_H

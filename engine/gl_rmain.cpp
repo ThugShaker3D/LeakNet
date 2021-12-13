@@ -129,6 +129,20 @@ float CalcFov( float fov_x, float width, float height )
 	return RAD2DEG(half_fov_y) * 2;
 }
 
+//-----------------------------------------------------------------------------
+// Returns the aspect ratio of the screen
+//-----------------------------------------------------------------------------
+float GetScreenAspect()
+{
+	// use the override if set
+//	if ( r_aspectratio.GetFloat() > 0.0f )
+//		return r_aspectratio.GetFloat();
+
+	int width, height;
+	materialSystemInterface->GetRenderTargetDimensions( width, height );
+	return ( height != 0 ) ? ( ( float )width / ( float )height ) : 1.0f;
+}
+
 void R_DrawScreenRect( float left, float top, float right, float bottom )
 {
 	float mat[16], proj[16];
@@ -222,6 +236,12 @@ void R_DrawPortals()
 class CRender : public IRender
 {
 public:
+	CRender()
+	{
+		// VXP: Force the default screen aspect ratio to 4:3
+		m_screenAspectRatio = ( 4.0f / 3.0f );
+	}
+
 	void FrameBegin( void );
 	void FrameEnd( void );
 
@@ -239,6 +259,8 @@ public:
 	void DrawSceneEnd( void );
 
 	// utility functions
+	float GetProjectionMatrixScreenAspect();
+	void SetProjectionMatrixScreenAspect( float screenaspect );
 	void SetProjectionMatrix( float fov, float zNear, float zFar, bool forceAspectRatio1To1 );
 	void SetProjectionMatrixOrtho(float left, float top, float right, float bottom, float zNear, float zFar);
 
@@ -284,6 +306,8 @@ private:
 
 	float		m_zNear;
 	float		m_zFar;
+
+	float		m_screenAspectRatio;
 	
 	// matrices
 	VMatrix		m_matrixView;
@@ -709,7 +733,24 @@ void CRender::SetViewport( int x, int y, int w, int h )
 	materialSystemInterface->Viewport( x, y2, w, h );
 }
 
-ConVar r_anamorphic( "r_anamorphic", "0", FCVAR_ARCHIVE );
+//-----------------------------------------------------------------------------
+// Purpose: Gets a game screen aspect
+// Output : Aspect ratio, saved previously
+//-----------------------------------------------------------------------------
+float CRender::GetProjectionMatrixScreenAspect()
+{
+	return m_screenAspectRatio;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Sets a game screen aspect
+// Input  : Aspect ratio, better being not RT ones
+//-----------------------------------------------------------------------------
+void CRender::SetProjectionMatrixScreenAspect( float screenaspect )
+{
+	if ( m_screenAspectRatio != screenaspect )
+		m_screenAspectRatio = screenaspect;
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -734,7 +775,7 @@ void CRender::SetProjectionMatrix( float fov, float zNear, float zFar, bool forc
 	}
 	else
 	{
-		screenaspect = ( float )m_view.width / ( float )m_view.height;
+	//	screenaspect = ( float )m_view.width / ( float )m_view.height;
 #if 0
 		if( screenaspect == ( 4.0f / 3.0f ) )
 		{
@@ -754,20 +795,23 @@ void CRender::SetProjectionMatrix( float fov, float zNear, float zFar, bool forc
 			Assert( 0 );
 		}
 #endif
-		// garymcthack!!!  This is bogus. . . need to find a way to figure out the physical
-		// aspect ratio of the screen pixel.
-		switch( r_anamorphic.GetInt() )
+	//	screenaspect = GetScreenAspect();
+
+		// VXP: Looks like m_view.width/m_view.height and width/height are always the same,
+		// since the SCR_CalcRefdef is passing just the same output from GetRenderTargetDimensions
+		// So I can get rid of GetRenderTargetDimensions call here
+	//	int width, height;
+	//	materialSystemInterface->GetRenderTargetDimensions( width, height );
+
+		// VXP: This is not a RT or something like that, so let's just save it in cache as a game screen aspect ratio
+		if ( m_view.width != m_view.height )
 		{
-		case 1:
-			screenaspect = ( 16.0f / 9.0f );
-			break;
-		case 2:
-			screenaspect = ( 16.0f / 10.0f );
-			break;
-		default:
-			screenaspect = ( 4.0f / 3.0f );
-			break;
+			float aspect = ( ( float )m_view.width / ( float )m_view.height );
+			SetProjectionMatrixScreenAspect( aspect );
 		}
+
+		// VXP: Set the same screen aspect ratio for every call, if forceAspectRatio1To1 is not set
+		screenaspect = GetProjectionMatrixScreenAspect();
 	}
 	materialSystemInterface->PerspectiveX( fov,  screenaspect, zNear, zFar );
 }

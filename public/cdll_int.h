@@ -317,6 +317,9 @@ public:
 
 	// is this level loaded as just the background to the main menu? (active, but unplayable)
 	virtual bool		IsLevelMainMenuBackground( void ) = 0;
+
+	// current screen aspect ratio (eg. 4.0f/3.0f, 16.0f/9.0f)
+	virtual float		GetScreenAspectRatio() = 0;
 };
 
 

@@ -978,6 +978,11 @@ class CEngineClient : public IVEngineClient
 	{
 		::SaveFreeMemory( pSaveMem );
 	}
+
+	virtual float GetScreenAspectRatio()
+	{
+		return GetScreenAspect();
+	}
 };
 
 static CEngineClient s_VEngineClient;

@@ -673,8 +673,6 @@ void CViewRender::DrawLowEndMonitors( CViewSetup cameraView, const vrect_t *rect
 #endif // HL2_CLIENT_DLL
 }
 
-ConVar r_anamorphic( "r_anamorphic", "0" );
-
 static float ScaleFOVByWidthRatio( float fovDegrees, float ratio )
 {
 	float halfAngleRadians = fovDegrees * ( 0.5f * M_PI / 180.0f );
@@ -745,20 +743,9 @@ void CViewRender::Render( vrect_t *rect )
 	m_bOverrideVisOrigin	= false;
 	m_nNumVisOrigins		= 0;
 
-	// hook into the r_anamorphic convar from the engine.
-	switch( r_anamorphic.GetInt() )
-	{
-	case 1:
-		m_View.fov = ScaleFOVByWidthRatio( m_View.fov, ( 16.0f / 9.0f ) / ( 4.0f / 3.0f ) );
-		m_View.fovViewmodel = ScaleFOVByWidthRatio( m_View.fovViewmodel, ( 16.0f / 9.0f ) / ( 4.0f / 3.0f ) );
-		break;
-	case 2:
-		m_View.fov = ScaleFOVByWidthRatio( m_View.fov, ( 16.0f / 10.0f ) / ( 4.0f / 3.0f ) );
-		m_View.fovViewmodel = ScaleFOVByWidthRatio( m_View.fovViewmodel, ( 16.0f / 10.0f ) / ( 4.0f / 3.0f ) );
-		break;
-	default:
-		break;
-	}
+	float aspectRatio = engine->GetScreenAspectRatio() * 0.75f;	 // / ( 4 / 3 )
+	m_View.fov = ScaleFOVByWidthRatio( m_View.fov, aspectRatio );
+	m_View.fovViewmodel = ScaleFOVByWidthRatio( m_View.fovViewmodel, aspectRatio );
 	
 	// Invoke pre-render methods
 	// IGameSystem::PreRenderAllSystems();
