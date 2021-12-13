@@ -161,19 +161,25 @@ void CNPC_Citizen::SelectCitizenModel()
 			SetModelName(MAKE_STRING("models/humans/male_03.mdl"));
 			break;
 		case 3:
-			SetModelName(MAKE_STRING("models/humans/male_07.mdl"));
+			SetModelName(MAKE_STRING("models/humans/male_04.mdl"));
 			break;
 		case 4:
-			SetModelName(MAKE_STRING("models/humans/male_08.mdl"));
+			SetModelName(MAKE_STRING("models/humans/male_05.mdl"));
 			break;
 		case 5:
+			SetModelName(MAKE_STRING("models/humans/male_07.mdl"));
+			break;
+		case 6:
+			SetModelName(MAKE_STRING("models/humans/male_08.mdl"));
+			break;
+		case 7:
 			SetModelName(MAKE_STRING("models/humans/male_09.mdl"));
 			break;
 		}
 
 		m_nextHead++;
 
-		if( m_nextHead > 5 )
+		if( m_nextHead > 7 )
 		{
 			m_nextHead = 0;
 		}
