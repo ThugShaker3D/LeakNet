@@ -462,9 +462,12 @@ bool CPhysBox::CreateVPhysics()
 	PhysModelParseSolid( tmpSolid, this, GetModelIndex() );
 	if ( m_massScale > 0 )
 	{
-		float mass = tmpSolid.params.mass * m_massScale;
-		mass = clamp( mass, 0.5, 1e6 );
-		tmpSolid.params.mass = mass;
+		// VXP: Clamping now implemented in VPhysics' InitObjectTemplate, so we don't need any additional clamping here
+	//	float mass = tmpSolid.params.mass * m_massScale;
+	//	mass = clamp( mass, VPHYSICS_MIN_MASS, VPHYSICS_MAX_MASS );
+	//	tmpSolid.params.mass = mass;
+		
+		tmpSolid.params.mass *= m_massScale;
 	}
 
 	PhysSolidOverride( tmpSolid, m_iszOverrideScript );
@@ -1169,9 +1172,7 @@ void CPhysMagnet::Spawn( void )
 	PhysModelParseSolid( tmpSolid, this, GetModelIndex() );
 	if ( m_massScale > 0 )
 	{
-		float mass = tmpSolid.params.mass * m_massScale;
-		mass = clamp( mass, 0.5, 1e6 );
-		tmpSolid.params.mass = mass;
+		tmpSolid.params.mass *= m_massScale;
 	}
 	PhysSolidOverride( tmpSolid, m_iszOverrideScript );
 	VPhysicsInitNormal( GetSolid(), GetSolidFlags(), true, &tmpSolid );

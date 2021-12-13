@@ -627,7 +627,9 @@ void CShadowController::AttachObject( void )
 
 	if ( !m_allowPhysicsRotation )
 	{
-		IVP_U_Float_Point ri( 1e15f, 1e15f, 1e15f );
+		// VXP: Initial thing was a huge 1e15f! Why? IVP_Core::calc_calc() was struggling a big time about it.
+		// get_rot_inertia() returned inf! There was fucking huge numbers!
+		IVP_U_Float_Point ri( VPHYSICS_MAX_INERTIA, VPHYSICS_MAX_INERTIA, VPHYSICS_MAX_INERTIA );
 		pCore->set_rotation_inertia( &ri );
 	}
 	if ( !m_allowPhysicsMovement )
@@ -638,7 +640,8 @@ void CShadowController::AttachObject( void )
 
 		// VXP: Figured out that 1e3f must be the highest possible value to not causing crash.
 		// Hopefully, it will stay as is
-		m_pObject->SetMass( 1e3f );
+		// UPD: I'm actually will use VPHYSICS_MAX_MASS to unify all the max mass stuff in the engine
+		m_pObject->SetMass( VPHYSICS_MAX_MASS );
 		//pCore->inv_rot_inertia.hesse_val = 0.0f;
 		m_pObject->EnableGravity( false );
 	}

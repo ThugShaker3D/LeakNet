@@ -48,6 +48,10 @@
 #define lbs2kg(x)		((x)*KG_PER_POUND)
 #define kg2lbs(x)		((x)*POUNDS_PER_KG)
 
+// VXP: Putting that so we don't have to worry about infinite values in IVP's set_mass
+const float VPHYSICS_MIN_MASS = 0.1f;
+const float VPHYSICS_MAX_MASS = 5e4f;
+const float VPHYSICS_MAX_INERTIA = VPHYSICS_MAX_MASS; // VXP: Because why not
 
 class IPhysicsObject;
 class IPhysicsEnvironment;

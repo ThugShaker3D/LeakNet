@@ -424,6 +424,7 @@ void *CPhysicsObject::GetGameData( void ) const
 void CPhysicsObject::SetMass( float mass )
 {
 	Assert( mass > 0 );
+	mass = clamp( mass, 0, VPHYSICS_MAX_MASS ); // NOTE: Allow zero procedurally, but not by initialization
 	m_pObject->change_mass( mass );
 	SetVolume( m_volume );
 }
@@ -1156,6 +1157,7 @@ bool CPhysicsObject::IsFluid()
 static void InitObjectTemplate( IVP_Template_Real_Object &objectTemplate, int materialIndex, objectparams_t *pParams, bool isStatic )
 {
 	objectTemplate.mass = pParams->mass;
+	objectTemplate.mass = clamp( objectTemplate.mass, VPHYSICS_MIN_MASS, VPHYSICS_MAX_MASS );
 	
 	if ( materialIndex >= 0 )
 	{

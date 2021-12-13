@@ -1071,9 +1071,7 @@ bool CPhysicsProp::CreateVPhysics()
 	
 	if ( m_massScale > 0 )
 	{
-		float mass = tmpSolid.params.mass * m_massScale;
-		mass = clamp( mass, 0.5, 1e6 );
-		tmpSolid.params.mass = mass;
+		tmpSolid.params.mass *= m_massScale;
 	}
 
 	if ( m_inertiaScale > 0 )

@@ -1444,10 +1444,10 @@ static void ConvertModelToPhysCollide( CUtlVector<CPhysCollisionEntry *> &collis
 		}
 	}
 
-	// Clamp mass to 100,000 kg
-	if ( mass > 1e5f )
+	// Clamp mass to 50,000 kg
+	if ( mass > VPHYSICS_MAX_MASS )
 	{
-		mass = 1e5f;
+		mass = VPHYSICS_MAX_MASS;
 	}
 
 	collisionList.AddToTail( new CPhysCollisionEntrySolid( pCollide, pMaterial, mass ) );
