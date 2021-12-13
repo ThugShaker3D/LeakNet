@@ -1839,6 +1839,9 @@ static void InstallWindowHook( HWND hWnd )
     wc.hInstance     = hInst;
     wc.lpszClassName = "shaderdx8";
 
+    // In case an old one is sitting around still...
+	UnregisterClass( "shaderdx8", hInst );
+
 	RegisterClass( &wc );
 
 	// Create the window
