@@ -226,7 +226,7 @@ private:
 
 	int m_nCrabCount;				// How many headcrabs we have on our back.
 	bool m_bCrabs[MAX_CRABS];		// Which crabs in particular are on our back.
-	int m_flNextCrabThrowTime;		// The next time we are allowed to throw a headcrab.
+	float m_flNextCrabThrowTime;	// The next time we are allowed to throw a headcrab.
 
 	float m_flNextPainSoundTime;
 	float m_flNextFlinchTime;

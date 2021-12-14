@@ -163,7 +163,7 @@ int ACT_ZOMBIE_WALLPOUND;
 BEGIN_DATADESC( CZombie )
 
 	DEFINE_FIELD( CZombie, m_hBlockingDoor, FIELD_EHANDLE ),
-	DEFINE_FIELD( CZombie, m_vecDoorBashYaw, FIELD_INTEGER ),
+	DEFINE_FIELD( CZombie, m_vecDoorBashYaw, FIELD_FLOAT ),
 	DEFINE_EMBEDDED( CZombie, m_DurationDoorBash ),
 	DEFINE_EMBEDDED( CZombie, m_NextTimeToStartDoorBash ),
 	DEFINE_FIELD( CZombie, m_vPositionCharged, FIELD_POSITION_VECTOR ),

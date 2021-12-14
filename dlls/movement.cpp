@@ -90,7 +90,7 @@ BEGIN_DATADESC( CPathKeyFrame )
 
 	DEFINE_FIELD( CPathKeyFrame, m_Origin, FIELD_VECTOR ),
 	DEFINE_FIELD( CPathKeyFrame, m_Angles, FIELD_VECTOR ),
-	DEFINE_ARRAY( CPathKeyFrame, m_qAngle, FIELD_FLOAT, 4 ),
+	DEFINE_FIELD( CPathKeyFrame, m_qAngle, FIELD_QUATERNION ),
 
 	DEFINE_KEYFIELD( CPathKeyFrame, m_iNextKey, FIELD_STRING, "NextKey" ),
 	DEFINE_FIELD( CPathKeyFrame, m_flNextTime, FIELD_FLOAT ),	// derived from speed
