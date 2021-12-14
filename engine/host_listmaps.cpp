@@ -6,6 +6,8 @@
 
 // Imported from other .cpp files
 void Host_Map_f (void);
+void Host_Changelevel_f( void );
+void Host_Changelevel2_f( void );
 void Host_Map_Background_f( void );
 
 //-----------------------------------------------------------------------------
@@ -567,6 +569,51 @@ static int Host_DemoMap_f_CompletionFunc( char const *partial, char commands[ CO
 	return _Host_Map_f_CompletionFunc( cmdname, partial, commands );
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: 
+// Input  : *partial - 
+//			context - 
+//			longest - 
+//			maxcommands - 
+//			**commands - 
+// Output : int
+//-----------------------------------------------------------------------------
+static int Host_Changelevel_f_CompletionFunc( char const *partial, char commands[COMMAND_COMPLETION_MAXITEMS][COMMAND_COMPLETION_ITEM_LENGTH] )
+{
+	char const *cmdname = "changelevel ";
+	return _Host_Map_f_CompletionFunc( cmdname, partial, commands );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+// Input  : *partial - 
+//			context - 
+//			longest - 
+//			maxcommands - 
+//			**commands - 
+// Output : int
+//-----------------------------------------------------------------------------
+static int Host_Changelevel2_f_CompletionFunc( char const *partial, char commands[COMMAND_COMPLETION_MAXITEMS][COMMAND_COMPLETION_ITEM_LENGTH] )
+{
+	char const *cmdname = "changelevel2 ";
+	return _Host_Map_f_CompletionFunc( cmdname, partial, commands );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+// Input  : *partial - 
+//			context - 
+//			longest - 
+//			maxcommands - 
+//			**commands - 
+// Output : int
+//-----------------------------------------------------------------------------
+static int Host_Map_Background_f_CompletionFunc( char const *partial, char commands[COMMAND_COMPLETION_MAXITEMS][COMMAND_COMPLETION_ITEM_LENGTH] )
+{
+	char const *cmdname = "map_background ";
+	return _Host_Map_f_CompletionFunc( cmdname, partial, commands );
+}
+
 
 //-----------------------------------------------------------------------------
 // Purpose: do a dir of the maps dir
@@ -624,7 +671,9 @@ static ConCommand demomap("demomap", Host_DemoMap_f, "demomap mapname demoname: 
 #endif
 
 #ifndef BENCHMARK
-static ConCommand maps("maps", Host_Maps_f, "Displays list of maps." );
-static ConCommand map("map", Host_Map_f, "Start playing on specified map.", 0, Host_Map_f_CompletionFunc );
-static ConCommand map_background( "map_background", Host_Map_Background_f, "Runs a map as the background to the main menu.", 0, Host_Map_f_CompletionFunc );
+static ConCommand maps( "maps", Host_Maps_f, "Displays list of maps." );
+static ConCommand map( "map", Host_Map_f, "Start playing on specified map.", 0, Host_Map_f_CompletionFunc );
+static ConCommand changelevel( "changelevel", Host_Changelevel_f, "Continue game on a new level.", 0, Host_Changelevel_f_CompletionFunc );
+static ConCommand changelevel2( "changelevel2", Host_Changelevel2_f, "Continue game on a new level in the unit.", 0, Host_Changelevel2_f_CompletionFunc );
+static ConCommand map_background( "map_background", Host_Map_Background_f, "Runs a map as the background to the main menu.", 0, Host_Map_Background_f_CompletionFunc );
 #endif

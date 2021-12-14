@@ -1593,8 +1593,6 @@ static ConCommand mat_showtextures("mat_showtextures", Host_ShowTextures_f);
 static ConCommand restart("restart", Host_Restart_f);
 static ConCommand disconnect("disconnect", Host_Disconnect_f);
 static ConCommand reload("reload", Host_Reload_f);
-static ConCommand changelevel("changelevel", Host_Changelevel_f);
-static ConCommand changelevel2("changelevel2", Host_Changelevel2_f);
 static ConCommand version("version", Host_Version_f);
 static ConCommand say("say", Host_Say_f);
 static ConCommand say_team("say_team", Host_Say_Team_f);
