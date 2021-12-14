@@ -106,7 +106,7 @@ BEGIN_DATADESC( CEnvMeteorSpawner )
 
 	// Key Fields.
 	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_iMeteorType, FIELD_INTEGER, "MeteorType" ),
-	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_bSkybox, FIELD_INTEGER, "SpawnInSkybox" ),
+	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_bSkybox, FIELD_BOOLEAN, "SpawnInSkybox" ),
 	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_flMinSpawnTime, FIELD_FLOAT, "SpawnIntervalMin" ),
 	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_flMaxSpawnTime, FIELD_FLOAT, "SpawnIntervalMax" ),
 	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_nMinSpawnCount, FIELD_INTEGER, "SpawnCountMin" ),
@@ -604,7 +604,7 @@ BEGIN_DATADESC( CShootingStarSpawner )
 
 	// keys 
 	DEFINE_KEYFIELD_NOT_SAVED( CShootingStarSpawner, m_flSpawnInterval, FIELD_FLOAT, "SpawnInterval" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CShootingStarSpawner, m_bSkybox, FIELD_INTEGER, "SpawnInSkybox" ),
+	DEFINE_KEYFIELD_NOT_SAVED( CShootingStarSpawner, m_bSkybox, FIELD_BOOLEAN, "SpawnInSkybox" ),
 
 END_DATADESC()
 
