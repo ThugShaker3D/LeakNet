@@ -5820,7 +5820,7 @@ void CBasePlayer::SetupVPhysicsShadow( CPhysCollide *pStandModel, const char *pS
 
 	// VXP: 1e17f is a number that makes it works, but I leave 1e16f instead so it has a little overhead I guess
 	// But why? It shouldn't change very much anyway.
-	solid.params.inertia = 1e16f; // VXP: FIXME: Was 1e24f - watch GL#211
+	solid.params.inertia = VPHYSICS_MAX_INERTIA; // VXP: FIXME: Originally was 1e24f, and then 1e16f - watch GL#211
 	solid.params.enableCollisions = false;
 	//disable drag
 	solid.params.dragCoefficient = 0;

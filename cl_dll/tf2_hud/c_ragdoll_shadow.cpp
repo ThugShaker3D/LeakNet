@@ -79,7 +79,7 @@ IPhysicsObject *PhysModelCreateCustom( C_BaseEntity *pEntity, const CPhysCollide
 	solid_t solid;
 	solid.params = g_PhysDefaultObjectParams;
 	solid.params.mass = 85.0f;
-	solid.params.inertia = 1e16f; // VXP: FIXME: Was 1e24f - watch GL#211
+	solid.params.inertia = VPHYSICS_MAX_INERTIA; // VXP: FIXME: Originally was 1e24f, and then 1e16f - watch GL#211
 	int surfaceProp = -1;
 	if ( props && props[0] )
 	{
