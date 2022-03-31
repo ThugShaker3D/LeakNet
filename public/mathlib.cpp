@@ -344,11 +344,11 @@ float _SSE_Sqrt(float x)
 	}
 #elif _LINUX
 	__asm__ __volatile__(
-		"sqrtss %X1, %%xmm0\n\t"
-           	"movss %%xmm0, %X0\n\t"
-       		: "=X" (root)
-		: "X" (x)
-		: "%xmm0"
+		"movss %1,%%xmm2\n"
+		"sqrtss %%xmm2,%%xmm1\n"
+		"movss %%xmm1,%0"
+		: "=m" (root)
+		: "m" (x)
 	);
 #endif
 	return root;
@@ -372,7 +372,6 @@ float _SSE_Sqrt(float x)
 		return (0.5f * rroot) * (3.f - (x * rroot) * rroot);
 	}
 #else
-
 	// Intel / Kipps SSE RSqrt.  Significantly faster than above.
 	inline float _SSE_RSqrtAccurate(float a)
 	{
@@ -398,21 +397,21 @@ float _SSE_Sqrt(float x)
 		}
 #elif _LINUX
 	 __asm__ __volatile__(
-		"movss   %X1, %%xmm3 \n\t"
-                "movss   %X2, %%xmm1 \n\t"
-                "movss   %X3, %%xmm2 \n\t"
-                "rsqrtss %%xmm3, %%xmm0 \n\t"
-                "mulss   %%xmm0, %%xmm3 \n\t"
-                "mulss   %%xmm0, %%xmm1 \n\t"
-                "mulss   %%xmm0, %%xmm3 \n\t"
-                "subss   %%xmm3, %%xmm2 \n\t"
-                "mulss   %%xmm2, %%xmm1 \n\t"
-                "movss   %%xmm1, %X0 \n\t"
-		: "=X" (x)
-		: "X" (a), "X" (half), "X" (three)
+	"movss   %1, %%xmm3 \n\t"
+	"movss   %2, %%xmm1 \n\t"
+	"movss   %3, %%xmm2 \n\t"
+	"rsqrtss %%xmm3, %%xmm0 \n\t"
+	"mulss   %%xmm0, %%xmm3 \n\t"
+	"mulss   %%xmm0, %%xmm1 \n\t"
+	"mulss   %%xmm0, %%xmm3 \n\t"
+	"subss   %%xmm3, %%xmm2 \n\t"
+	"mulss   %%xmm2, %%xmm1 \n\t"
+	"movss   %%xmm1, %0 \n\t"
+	: "=m" (x)
+	: "m" (a), "m" (half), "m" (three)
 	);
 #else
-#error
+#error "Not Implemented"
 #endif
 
 		return x;
@@ -436,8 +435,8 @@ inline float _SSE_RSqrtFast(float x)
 	 __asm__ __volatile__(
 		"rsqrtss %1, %%xmm0 \n\t"
 		"movss %%xmm0, %0 \n\t"
-		: "=X" (x)
-		: "X" (rroot)
+		: "=m" (x)
+		: "m" (rroot)
 		: "%xmm0"
 	);
 #else
@@ -495,29 +494,29 @@ float FASTCALL _SSE_VectorNormalize (Vector& vec)
 #elif _LINUX
 		__asm__ __volatile__(
 #ifdef ALIGNED_VECTOR
-                        "movaps          %X2, %%xmm4 \n\t"
-                        "movaps          %%xmm4, %%xmm1 \n\t"
+	"movaps          %2, %%xmm4 \n\t"
+	"movaps          %%xmm4, %%xmm1 \n\t"
 #else
-                        "movups          %X2, %%xmm4 \n\t"
-                        "movaps          %%xmm4, %%xmm1 \n\t"
+	"movups          %2, %%xmm4 \n\t"
+	"movaps          %%xmm4, %%xmm1 \n\t"
 #endif
-                        "mulps           %%xmm4, %%xmm1 \n\t"
-                        "movhlps         %%xmm1, %%xmm3 \n\t"
-                        "movaps          %%xmm1, %%xmm2 \n\t"
-                        "shufps          $1, %%xmm2, %%xmm2 \n\t"
-                        "addss           %%xmm2, %%xmm1 \n\t"
-                        "addss           %%xmm3, %%xmm1 \n\t"
-                        "sqrtss          %%xmm1, %%xmm1 \n\t"
-                        "movss           %%xmm1, %X0 \n\t"
-                        "rcpss           %%xmm1, %%xmm1 \n\t"
-                        "shufps          $0, %%xmm1, %%xmm1 \n\t"
-                        "mulps           %%xmm1, %%xmm4 \n\t"
-                        "movaps          %%xmm4, %X1 \n\t"
-                        : "=X" (radius), "=X" (result)
-                        : "X" (*v)
- 		);
+	"mulps           %%xmm4, %%xmm1 \n\t"
+	"movhlps         %%xmm1, %%xmm3 \n\t"
+	"movaps          %%xmm1, %%xmm2 \n\t"
+	"shufps          $1, %%xmm2, %%xmm2 \n\t"
+	"addss           %%xmm2, %%xmm1 \n\t"
+	"addss           %%xmm3, %%xmm1 \n\t"
+	"sqrtss          %%xmm1, %%xmm1 \n\t"
+	"movss           %%xmm1, %0 \n\t"
+	"rcpss           %%xmm1, %%xmm1 \n\t"
+	"shufps          $0, %%xmm1, %%xmm1 \n\t"
+	"mulps           %%xmm1, %%xmm4 \n\t"
+	"movaps          %%xmm4, %1 \n\t"
+	: "=m" (radius), "=m" (result)
+	: "m" (*v)
+		);
 #else
-#error
+#error "Not Implemented"
 #endif
 		vec.x = result[0];
 		vec.y = result[1];
@@ -563,28 +562,26 @@ float _SSE_InvRSquared(const float* v)
 #elif _LINUX
 		__asm__ __volatile__(
 #ifdef ALIGNED_VECTOR
-                        "movaps          %X1, %%xmm4 \n\t"
+	"movaps          %1, %%xmm4 \n\t"
 #else
-                        "movups          %X1, %%xmm4 \n\t"
+	"movups          %1, %%xmm4 \n\t"
 #endif
-                        "movaps          %%xmm4, %%xmm1 \n\t"
-                        "mulps           %%xmm4, %%xmm1 \n\t"
-			"movhlps         %%xmm1, %%xmm3 \n\t"
-			"movaps          %%xmm1, %%xmm2 \n\t"
-                        "shufps          $1, %%xmm2, %%xmm2 \n\t"
-                        "addss           %%xmm2, %%xmm1 \n\t"
-                        "addss           %%xmm3, %%xmm1 \n\t"
-			"maxss           %%xmm5, %%xmm1 \n\t"
-                        "rcpss           %%xmm1, %%xmm0 \n\t"
-			"movss           %%xmm0, %X0 \n\t" 
-                        : "=X" (inv_r2)
-                        : "X" (*v), "0" (inv_r2)
- 		);
-
+	"movaps          %%xmm4, %%xmm1 \n\t"
+	"mulps           %%xmm4, %%xmm1 \n\t"
+	"movhlps         %%xmm1, %%xmm3 \n\t"
+	"movaps          %%xmm1, %%xmm2 \n\t"
+	"shufps          $1, %%xmm2, %%xmm2 \n\t"
+	"addss           %%xmm2, %%xmm1 \n\t"
+	"addss           %%xmm3, %%xmm1 \n\t"
+	"maxss           %%xmm5, %%xmm1 \n\t"
+	"rcpss           %%xmm1, %%xmm0 \n\t"
+	"movss           %%xmm0, %0 \n\t"
+	: "=m" (inv_r2)
+	: "m" (*v), "0" (inv_r2)
+		);
 #else
-#error
+	#error "Not Implemented"
 #endif
-
 	return inv_r2;
 }
 
