@@ -210,3 +210,4 @@ $(SND_OBJ_DIR)/%.o: $(SND_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(ENGINE_OBJ_DIR)
 	-rm -f engine_$(ARCH).$(SHLIBEXT)
+	-rm -f engine_map.txt

@@ -46,3 +46,4 @@ $(TIER0_OBJ_DIR)/%.o: $(TIER0_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(TIER0_OBJ_DIR)
 	-rm -f tier0_$(ARCH).$(SHLIBEXT)
+	-rm -f tier0_map.txt

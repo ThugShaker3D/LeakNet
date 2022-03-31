@@ -37,3 +37,4 @@ $(UNITLIB_OBJ_DIR)/%.o: $(UNITLIB_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(UNITLIB_OBJ_DIR)
 	-rm -f unitlib_$(ARCH).$(SHLIBEXT)
+	-rm -f unitlib_map.txt

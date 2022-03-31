@@ -59,3 +59,4 @@ $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(FS_OBJ_DIR)
 	-rm -f filesystem_$(ARCH).$(SHLIBEXT)
+	-rm -f stdio_map.txt

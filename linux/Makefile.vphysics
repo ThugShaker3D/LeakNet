@@ -97,4 +97,4 @@ $(TIER0_OBJ_DIR)/%.o: $(TIER0_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(VPHYSICS_OBJ_DIR)
 	-rm -f vphysics_$(ARCH).$(SHLIBEXT)
-
+	-rm -f vphysics_map.txt

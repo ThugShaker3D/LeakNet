@@ -98,3 +98,4 @@ $(SHADER_OBJ_DIR)/%.o: $(SHADER_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(MAT_OBJ_DIR)
 	-rm -f materialsystem_$(ARCH).$(SHLIBEXT)
+	-rm -f materialsystem_map.txt

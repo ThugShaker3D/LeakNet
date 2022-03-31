@@ -46,3 +46,4 @@ $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(SHADER_OBJ_DIR)
 	-rm -f shaderapiempty_$(ARCH).$(SHLIBEXT)
+	-rm -f shaderempty_map.txt

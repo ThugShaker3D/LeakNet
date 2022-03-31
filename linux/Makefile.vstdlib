@@ -51,3 +51,4 @@ clean:
 	-rm -rf $(VSTDLIB_OBJ_DIR)
 	-rm -rf $(TIER0_OBJ_DIR)
 	-rm -f vstdlib_$(ARCH).$(SHLIBEXT)
+	-rm -f vstdlib_map.txt

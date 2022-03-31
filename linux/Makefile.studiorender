@@ -66,3 +66,4 @@ $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(STUDIO_OBJ_DIR)
 	-rm -f studiorender_$(ARCH).$(SHLIBEXT)
+	-rm -f studiorender_map.txt

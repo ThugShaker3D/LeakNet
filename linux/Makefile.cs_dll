@@ -465,3 +465,4 @@ $(GAME_SHARED_HL2_OBJ_DIR)/%.o: $(GAME_SHARED_HL2_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(GAME_OBJ_DIR)
 	-rm -f cs_$(ARCH).$(SHLIBEXT)
+	-rm -f cs_map.txt
