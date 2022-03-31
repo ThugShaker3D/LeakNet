@@ -20,49 +20,9 @@ ARCH=i486
 # the symbol map file to tell the linker what to export
 MAP=module.map
 
-ifeq "$(HOSTNAME)" "alfred_linux.valvesoftware.com"
-	CC=gcc
-	CPLUS=g++
-	CPP_LIB=-lstdc++
-endif
-
-ifeq "$(HOSTNAME)" "alfred"
-	CC=/usr/bin/gcc
-	CPLUS=/usr/bin/g++
-	CPP_LIB = /usr/lib/gcc-lib/i586-mandrake-linux-gnu/2.96/libstdc++.a
-endif
-
-ifeq "$(HOSTNAME)" "linuxbuild2"
-        CC=/usr/local/bin/gcc
-        CPLUS=/usr/local/bin/g++
-        CPP_LIB = /usr/local/lib/gcc-lib/i686-pc-linux-gnu/2.95.2/libstdc++.a
-endif
-
-ifeq "$(HOSTNAME)" "linuxbuild3"
-        CC=/usr/bin/gcc
-        CPLUS=/usr/bin/g++
-        CPP_LIB = /usr/lib/gcc-lib/i586-mandrake-linux-gnu/2.96/libstdc++.a
-endif
-
-
-ifeq "$(HOSTNAME)" "alfred_linux"
-	CC=gcc
-	CPLUS=g++
-	# this should be a .a file if we can find one...
-	CPP_LIB = /usr/lib/gcc-lib/i586-mandrake-linux-gnu/3.2/libstdc++.so 
-#else
-#	CC=/usr/local/bin/gcc
-#	CPLUS=/usr/local/bin/gcc
-#	CPLUS=/usr/local/bin/g++
-#	CPP_LIB = /usr/lib/gcc-lib/i486-linux/egcs-2.91.66/libstdc++.a 
-#	CPP_LIB = /usr/local/lib/gcc-lib/i686-pc-linux-gnu/2.95.2/libstdc++.a
-#	CPP_LIB = -lstdc++
-else
-	CC=gcc
-	CPLUS=g++
-	#CPP_LIB=/usr/lib/gcc/x86_64-linux-gnu/9/libstdc++.a
-	CPP_LIB=-lstdc++
-endif
+CC=gcc
+CPLUS=g++
+CPP_LIB=-lstdc++
 
 #ARCH_CFLAGS_I486="-mcpu=i586 -mmmx -msse"
 # -msse2"
