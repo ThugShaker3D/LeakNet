@@ -13,7 +13,12 @@ DEBUG = -g -ggdb
 CFLAGS+= $(DEBUG)
 
 INCLUDEDIRS=-I$(PUBLIC_SRC_DIR) -Dstrcmpi=strcasecmp
+
 LDFLAGS=-lm -ldl tier0_$(ARCH).$(SHLIBEXT) vstdlib_$(ARCH).$(SHLIBEXT)
+
+ifeq ($(ARCH), i486)
+	LDFLAGS+=-m32
+endif
 
 DO_CC=$(CPLUS) $(INCLUDEDIRS) -w $(CFLAGS) -o $@ -c $<
 
