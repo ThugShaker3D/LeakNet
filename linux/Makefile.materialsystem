@@ -4,9 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../materialsystem/materialsystem.dsp
-SOURCE_SHADER_DSP=../shaderlib/shaderlib.dsp
-
 MAT_SRC_DIR=$(SOURCE_DIR)/materialsystem
 TIER0_PUBLIC_SRC_DIR=$(SOURCE_DIR)/public/tier0
 VSTDLIB_PUBLIC_SRC_DIR=$(SOURCE_DIR)/vstdlib
@@ -78,8 +75,6 @@ dirs:
 	-mkdir $(TIER0_OBJ_DIR)
 	-mkdir $(VSTDLIB_OBJ_DIR)
 	-mkdir $(SHADER_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
-	$(CHECK_DSP) $(SOURCE_SHADER_DSP)
 
 materialsystem_$(ARCH).$(SHLIBEXT): $(MAT_OBJS) $(TIER0_OBJS) $(VSTDLIB_OBJS) $(PUBLIC_OBJS) $(SHADER_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(MAT_OBJS) $(TIER0_OBJS) $(VSTDLIB_OBJS) $(PUBLIC_OBJS) $(SHADER_OBJS) $(LDFLAGS) $(CPP_LIB) 

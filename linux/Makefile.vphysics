@@ -4,8 +4,6 @@
 # July 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=$(SOURCE_DIR)/vphysics/vphysics.dsp
-
 PUBLIC_SRC_DIR=$(SOURCE_DIR)/public
 VPHYSICS_SRC_DIR=$(SOURCE_DIR)/vphysics
 
@@ -83,7 +81,6 @@ dirs:
 	-mkdir $(VPHYSICS_OBJ_DIR)
 	-mkdir $(PUBLIC_OBJ_DIR)
 	-mkdir $(TIER0_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
 
 vphysics_$(ARCH).$(SHLIBEXT): $(VPHYSICS_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@  $(VPHYSICS_OBJS) $(PUBLIC_OBJS) $(TIER0_OBJS) $(LDFLAGS) $(CPP_LIB) 

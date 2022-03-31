@@ -4,7 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../ivp/havana/havok/hk_math/hk_math.dsp
 HK_SRC_DIR=$(SOURCE_DIR)/ivp/havana/havok
 HK_MATH_SRC_DIR=$(SOURCE_DIR)/ivp/havana/havok/hk_math
 HK_MATH_OBJ_DIR=$(BUILD_OBJ_DIR)/ivp/hk_math
@@ -74,7 +73,6 @@ dirs:
 	-mkdir $(HK_INCR_OBJ_DIR)
 	-mkdir $(HK_VECTOR3_OBJ_DIR)
 	-mkdir $(HK_QUATERNION_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
 
 hk_math_$(ARCH).$(LIBEXT): $(HK_MATH) $(HK_GAUSS) $(HK_VECTOR3) $(HK_LCP) $(HK_INCR) $(HK_QUATERNION)
 	$(ARCMD) $@ $(HK_MATH) $(HK_GAUSS) $(HK_VECTOR3) $(HK_LCP) $(HK_INCR) $(HK_QUATERNION)

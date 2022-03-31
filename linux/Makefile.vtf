@@ -4,7 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DIR=../vtf/vtf.dsp
 VTF_SRC_DIR=$(SOURCE_DIR)/vtf
 VTF_OBJ_DIR=$(BUILD_OBJ_DIR)/vtf
 
@@ -32,7 +31,6 @@ all: dirs vtf_$(ARCH).$(LIBEXT)
 dirs:
 	-mkdir $(BUILD_OBJ_DIR)
 	-mkdir $(VTF_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
 
 vtf_$(ARCH).$(LIBEXT): $(VTF_OBJS)
 	$(ARCMD) $@ $(VTF_OBJS) $(ARLDFLAGS)	

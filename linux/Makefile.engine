@@ -4,8 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../engine/engine.dsp
-
 ENGINE_SRC_DIR=$(SOURCE_DIR)/engine
 TIER0_PUBLIC_SRC_DIR=$(SOURCE_DIR)/public/tier0
 VSTDLIB_PUBLIC_SRC_DIR=$(SOURCE_DIR)/vstdlib
@@ -187,7 +185,6 @@ dirs:
 	-mkdir $(PUBLIC_OBJ_DIR)
 	-mkdir $(COMMON_OBJ_DIR)
 	-mkdir $(SND_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
 
 engine_$(ARCH).$(SHLIBEXT): $(ENGINE_OBJS) $(TIER0_OBJS) $(VSTDLIB_OBJS) $(PUBLIC_OBJS) $(COMMON_OBJS) $(SND_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(ENGINE_OBJS) $(TIER0_OBJS) $(VSTDLIB_OBJS) $(PUBLIC_OBJS) $(COMMON_OBJS) $(SND_OBJS) $(LDFLAGS) $(CPP_LIB)

@@ -4,7 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../materialsystem/shaderempty/shaderempty.dsp
 SHADER_SRC_DIR=$(SOURCE_DIR)/materialsystem/shaderempty
 MAT_SRC_DIR=$(SOURCE_DIR)/materialsystem
 
@@ -34,7 +33,6 @@ dirs:
 	-mkdir $(BUILD_OBJ_DIR)
 	-mkdir $(SHADER_OBJ_DIR)
 	-mkdir $(PUBLIC_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
 
 shaderapiempty_$(ARCH).$(SHLIBEXT): $(SHADER_OBJS) $(PUBLIC_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@ $(SHADER_OBJS) $(PUBLIC_OBJS) $(LDFLAGS) $(CPP_LIB)

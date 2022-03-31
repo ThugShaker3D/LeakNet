@@ -4,8 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../tier0/tier0.dsp
-
 TIER0_SRC_DIR=$(SOURCE_DIR)/tier0
 TIER0_OBJ_DIR=$(BUILD_OBJ_DIR)/tier0
 
@@ -38,7 +36,6 @@ all: dirs tier0_$(ARCH).$(SHLIBEXT)
 dirs:
 	-mkdir $(BUILD_OBJ_DIR)
 	-mkdir $(TIER0_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
 
 tier0_$(ARCH).$(SHLIBEXT): $(TIER0_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(TIER0_OBJS)

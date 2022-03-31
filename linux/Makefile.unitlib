@@ -4,7 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../unitlib/unitlib.dsp
 UNITLIB_SRC_DIR=$(SOURCE_DIR)/unitlib
 UNITLIB_OBJ_DIR=$(BUILD_OBJ_DIR)/unitlib
 
@@ -28,7 +27,6 @@ all: dirs unitlib_$(ARCH).$(SHLIBEXT)
 dirs:
 	-mkdir $(BUILD_OBJ_DIR)
 	-mkdir $(UNITLIB_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
 
 unitlib_$(ARCH).$(SHLIBEXT): $(UNITLIB_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@ $(UNITLIB_OBJS) $(LDFLAGS) $(CPP_LIB)

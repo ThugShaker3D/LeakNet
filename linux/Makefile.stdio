@@ -4,7 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../filesystem/filesystem_stdio/filesystem_stdio.dsp
 FS_SRC_DIR=$(SOURCE_DIR)/filesystem/filesystem_stdio
 TIER0_PUBLIC_SRC_DIR=$(SOURCE_DIR)/public/tier0
 
@@ -44,7 +43,6 @@ dirs:
 	-mkdir $(FS_OBJ_DIR)
 	-mkdir $(TIER0_OBJ_DIR)
 	-mkdir $(PUBLIC_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
 
 filesystem_$(ARCH).$(SHLIBEXT): $(FS_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(FS_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(LDFLAGS) $(CPP_LIB)

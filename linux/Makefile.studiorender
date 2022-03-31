@@ -4,7 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../studiorender/studiorender.dsp
 STUDIO_SRC_DIR=$(SOURCE_DIR)/studiorender
 TIER0_PUBLIC_SRC_DIR=$(SOURCE_DIR)/public/tier0
 
@@ -51,7 +50,6 @@ dirs:
 	-mkdir $(STUDIO_OBJ_DIR)
 	-mkdir $(PUBLIC_OBJ_DIR)
 	-mkdir $(TIER0_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
 
 studiorender_$(ARCH).$(SHLIBEXT): $(STUDIO_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@ $(STUDIO_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(LDFLAGS) $(CPP_LIB)

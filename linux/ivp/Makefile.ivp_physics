@@ -4,7 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../ivp/ivp_workspaces_src/win32/ivp_physics_lib.dsp
 IVP_CONTROLLER_SRC_DIR=$(SOURCE_DIR)/ivp/ivp_controller/
 IVP_CONTROLLER_OBJ_DIR=$(BUILD_OBJ_DIR)/ivp/ivp_controller/
 
@@ -147,7 +146,6 @@ dirs:
 	-mkdir $(IVP_PHYSICS_COL_OBJ_DIR)
 	-mkdir $(IVP_SURFACE_MANAGER_OBJ_DIR)
 	-mkdir $(IVP_CONTROLLER_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
 
 ivp_physics_$(ARCH).$(LIBEXT): $(IVP_PHYSICS_OBJS)  $(IVP_UTILITY) $(IVP_INTERN) $(IVP_PHYSIC_COL) $(IVP_SURFACE_MANAGER) $(IVP_CONTROLLER) $(IVP_CONTROLLER_VALVE)
 	$(ARCMD) $@ $(IVP_PHYSICS_OBJS) $(IVP_UTILITY) $(IVP_CONTROLLER_VALVE) $(IVP_PHYSICS_COL) \

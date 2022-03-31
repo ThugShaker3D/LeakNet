@@ -4,7 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../vstdlib/vstdlib.dsp
 VSTDLIB_SRC_DIR=$(SOURCE_DIR)/vstdlib
 TIER0_PUBLIC_SRC_DIR=$(SOURCE_DIR)/public/tier0
 
@@ -38,7 +37,6 @@ dirs:
 	-mkdir $(BUILD_OBJ_DIR)
 	-mkdir $(VSTDLIB_OBJ_DIR)
 	-mkdir $(TIER0_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
 
 vstdlib_$(ARCH).$(SHLIBEXT): $(VSTDLIB_OBJS) $(TIER0_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(VSTDLIB_OBJS) $(TIER0_OBJS) $(LDFLAGS) $(CPP_LIB)
