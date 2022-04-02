@@ -1413,7 +1413,6 @@ if exist $(TargetDir)server.dll copy $(TargetDir)server.dll ..\..\cstrike\bin\se
     <ClCompile Include="func_occluder.cpp" />
     <ClCompile Include="func_smokevolume.cpp" />
     <ClCompile Include="game.cpp" />
-    <ClCompile Include="gamehandle.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release CounterStrike|Win32'">
       </PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release TF2|Win32'">

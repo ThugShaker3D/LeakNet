@@ -28818,11 +28818,6 @@ SOURCE=.\game_ui.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\gamehandle.cpp
-# SUBTRACT CPP /YX /Yc /Yu
-# End Source File
-# Begin Source File
-
 SOURCE=.\GameInterface.cpp
 # End Source File
 # Begin Source File
