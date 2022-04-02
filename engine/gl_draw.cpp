@@ -41,7 +41,14 @@ void Draw_Shutdown ( void )
 //-----------------------------------------------------------------------------
 void GL_UnloadMaterial( IMaterial *pMaterial )
 {
-	pMaterial->DecrementReferenceCount();
+	if( pMaterial )
+	{
+		pMaterial->DecrementReferenceCount();
+	}
+	else
+	{
+		DevMsg("GL_UnloadMaterial: pMaterial == NULL!\n");
+	}
 }
 
 //-----------------------------------------------------------------------------
