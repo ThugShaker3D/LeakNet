@@ -851,15 +851,15 @@ void InitStudioRender( void )
 
 	extern CreateInterfaceFn g_MaterialSystemClientFactory;
 
-	g_pStudioRenderModule = FileSystem_LoadModule( "StudioRender.dll" );
+	g_pStudioRenderModule = FileSystem_LoadModule( "studiorender" );
 	if( !g_pStudioRenderModule )
 	{
-		Sys_Error( "Can't load StudioRender.dll\n" );
+		Sys_Error( "Can't load studiorender\n" );
 	}
 	CreateInterfaceFn studioRenderFactory = Sys_GetFactory( g_pStudioRenderModule );
 	if (!studioRenderFactory )
 	{
-		Sys_Error( "Can't get factory for StudioRender.dll\n" );
+		Sys_Error( "Can't get factory for studiorender\n" );
 	}
 	g_pStudioRender = ( IStudioRender * )studioRenderFactory( STUDIO_RENDER_INTERFACE_VERSION, NULL );
 	if (!g_pStudioRender)
