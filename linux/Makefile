@@ -20,8 +20,8 @@ ARCH=i486
 # the symbol map file to tell the linker what to export
 MAP=module.map
 
-CC=gcc
-CPLUS=g++
+CC?=gcc
+CPLUS?=g++
 CPP_LIB=-lstdc++
 
 #ARCH_CFLAGS_I486="-mcpu=i586 -mmmx -msse"
