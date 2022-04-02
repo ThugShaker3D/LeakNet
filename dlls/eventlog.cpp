@@ -7,7 +7,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "cbase.h"
-#include "EventLog.h"
+#include "eventlog.h"
 #include <keyvalues.h>
 
 

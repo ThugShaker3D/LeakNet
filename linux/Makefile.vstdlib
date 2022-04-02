@@ -6,7 +6,10 @@
 
 VSTDLIB_SRC_DIR=$(SOURCE_DIR)/vstdlib
 TIER0_PUBLIC_SRC_DIR=$(SOURCE_DIR)/public/tier0
+PUBLIC_SRC_DIR=$(SOURCE_DIR)/public
 
+
+PUBLIC_OBJ_DIR=$(BUILD_OBJ_DIR)/vstdlib/public
 VSTDLIB_OBJ_DIR=$(BUILD_OBJ_DIR)/vstdlib
 TIER0_OBJ_DIR=$(BUILD_OBJ_DIR)/vstdlib/tier0
 
@@ -26,15 +29,19 @@ DO_CC=$(CPLUS) $(INCLUDEDIRS) -w $(CFLAGS) -o $@ -c $<
 VSTDLIB_OBJS = \
 	$(VSTDLIB_OBJ_DIR)/commandline.o \
 	$(VSTDLIB_OBJ_DIR)/random.o \
+	$(VSTDLIB_OBJ_DIR)/KeyValuesSystem.o \
 	$(VSTDLIB_OBJ_DIR)/strtools.o \
 
 TIER0_OBJS = \
+	$(PUBLIC_OBJ_DIR)/mempool.o \
+	$(PUBLIC_OBJ_DIR)/utlsymbol.o \
 	$(TIER0_OBJ_DIR)/memoverride.o 
 
 all: dirs vstdlib_$(ARCH).$(SHLIBEXT)
 
 dirs:
 	-mkdir $(BUILD_OBJ_DIR)
+	-mkdir $(PUBLIC_OBJ_DIR)
 	-mkdir $(VSTDLIB_OBJ_DIR)
 	-mkdir $(TIER0_OBJ_DIR)
 
@@ -44,11 +51,15 @@ vstdlib_$(ARCH).$(SHLIBEXT): $(VSTDLIB_OBJS) $(TIER0_OBJS)
 $(VSTDLIB_OBJ_DIR)/%.o: $(VSTDLIB_SRC_DIR)/%.cpp
 	$(DO_CC) $(SHLIBCFLAGS)
 
+$(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
+	$(DO_CC) $(SHLIBCFLAGS)
+
 $(TIER0_OBJ_DIR)/%.o: $(TIER0_PUBLIC_SRC_DIR)/%.cpp
 	$(DO_CC) $(SHLIBCFLAGS)
 
 clean:
 	-rm -rf $(VSTDLIB_OBJ_DIR)
+	-rm -rf $(PUBLIC_OBJ_DIR)
 	-rm -rf $(TIER0_OBJ_DIR)
 	-rm -f vstdlib_$(ARCH).$(SHLIBEXT)
 	-rm -f vstdlib_map.txt
