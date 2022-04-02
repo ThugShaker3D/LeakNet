@@ -13,9 +13,8 @@ PUBLIC_OBJ_DIR=$(BUILD_OBJ_DIR)/vstdlib/public
 VSTDLIB_OBJ_DIR=$(BUILD_OBJ_DIR)/vstdlib
 TIER0_OBJ_DIR=$(BUILD_OBJ_DIR)/vstdlib/tier0
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS)
-DEBUG = -g -ggdb
-CFLAGS+= $(DEBUG)
+DEBUG=-g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG)
 
 INCLUDEDIRS=-I$(PUBLIC_SRC_DIR) -Dstrcmpi=strcasecmp
 
@@ -40,10 +39,10 @@ TIER0_OBJS = \
 all: dirs vstdlib_$(ARCH).$(SHLIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
-	-mkdir $(PUBLIC_OBJ_DIR)
-	-mkdir $(VSTDLIB_OBJ_DIR)
-	-mkdir $(TIER0_OBJ_DIR)
+	-mkdir -p $(BUILD_OBJ_DIR)
+	-mkdir -p $(PUBLIC_OBJ_DIR)
+	-mkdir -p $(VSTDLIB_OBJ_DIR)
+	-mkdir -p $(TIER0_OBJ_DIR)
 
 vstdlib_$(ARCH).$(SHLIBEXT): $(VSTDLIB_OBJS) $(TIER0_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(VSTDLIB_OBJS) $(TIER0_OBJS) $(LDFLAGS) $(CPP_LIB)

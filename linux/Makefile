@@ -112,7 +112,7 @@ TARGETS=\
 	dedicated \
 
 build_dir:
-	if [ ! -d $(BUILD_DIR) ];then mkdir $(BUILD_DIR);fi
+	if [ ! -d $(BUILD_DIR) ];then mkdir -p $(BUILD_DIR);fi
 	cd $(BUILD_DIR)
 
 targets: $(TARGETS)

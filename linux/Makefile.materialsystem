@@ -15,9 +15,8 @@ VSTDLIB_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem/vstdlib
 PUBLIC_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem/public
 SHADER_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem/shader
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS)
-DEBUG= -g -ggdb
-CFLAGS+= $(DEBUG)
+DEBUG=-g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG)
 
 INCLUDEDIRS=-I$(PUBLIC_SRC_DIR) -I$(COMMON_SRC_DIR) -I. -DIMAGE_LOADER_NO_DXTC -Dstrcmpi=strcasecmp  -D_alloca=alloca
 
@@ -69,12 +68,12 @@ SHADER_OBJS = \
 all: dirs materialsystem_$(ARCH).$(SHLIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
-	-mkdir $(MAT_OBJ_DIR)
-	-mkdir $(PUBLIC_OBJ_DIR)
-	-mkdir $(TIER0_OBJ_DIR)
-	-mkdir $(VSTDLIB_OBJ_DIR)
-	-mkdir $(SHADER_OBJ_DIR)
+	-mkdir -p $(BUILD_OBJ_DIR)
+	-mkdir -p $(MAT_OBJ_DIR)
+	-mkdir -p $(PUBLIC_OBJ_DIR)
+	-mkdir -p $(TIER0_OBJ_DIR)
+	-mkdir -p $(VSTDLIB_OBJ_DIR)
+	-mkdir -p $(SHADER_OBJ_DIR)
 
 materialsystem_$(ARCH).$(SHLIBEXT): $(MAT_OBJS) $(TIER0_OBJS) $(VSTDLIB_OBJS) $(PUBLIC_OBJS) $(SHADER_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(MAT_OBJS) $(TIER0_OBJS) $(VSTDLIB_OBJS) $(PUBLIC_OBJS) $(SHADER_OBJS) $(LDFLAGS) $(CPP_LIB) 

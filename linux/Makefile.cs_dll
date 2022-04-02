@@ -25,8 +25,8 @@ GAME_SHARED_OBJ_DIR=$(BUILD_OBJ_DIR)/cs_dll/game_shared
 GAME_SHARED_CSTRIKE_OBJ_DIR=$(BUILD_OBJ_DIR)/cs_dll/game_shared/cstrike
 GAME_SHARED_HL2_OBJ_DIR=$(BUILD_OBJ_DIR)/cs_dll/game_shared/hl2
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS)
-#CFLAGS+= -g -ggdb
+DEBUG=-g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG)
 
 INCLUDEDIRS= -I$(GAME_SHARED_SRC_DIR) -I$(PUBLIC_SRC_DIR) -I$(COMMON_SRC_DIR) -I$(GAME_SRC_DIR) -I$(CSTRIKE_SRC_DIR) -I$(ENGINE_SRC_DIR) -I$(HL2_SRC_DIR) -I$(GAME_SHARED_HL2_SRC_DIR) -I$(GAME_SHARED_CSTRIKE_SRC_DIR)
 DEFINES=-DCSTRIKE_DLL -DSWDS -Dstrcmpi=strcasecmp -D_alloca=alloca -DGAME_DLL -DUSES_SAVERESTORE -DVECTOR 
@@ -266,7 +266,6 @@ GAME_OBJS = \
         $(GAME_OBJ_DIR)/te_killplayerattachments.o \
         $(GAME_OBJ_DIR)/te_largefunnel.o \
         $(GAME_OBJ_DIR)/TemplateEntities.o \
-        $(GAME_OBJ_DIR)/tempmonster.o \
         $(GAME_OBJ_DIR)/te_muzzleflash.o \
         $(GAME_OBJ_DIR)/te_particlesystem.o \
         $(GAME_OBJ_DIR)/te_playerdecal.o \
@@ -430,17 +429,17 @@ GAME_SHARED_OBJS = \
 all: dirs cs_$(ARCH).$(SHLIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
-	-mkdir $(GAME_OBJ_DIR)
-	-mkdir $(CSTRIKE_OBJ_DIR)
-	-mkdir $(TIER0_OBJ_DIR)
-	-mkdir $(PUBLIC_OBJ_DIR)
-	-mkdir $(COMMON_OBJ_DIR)
-	-mkdir $(KEYFRAME_OBJ_DIR)
-	-mkdir $(GAME_SHARED_OBJ_DIR)
-	-mkdir $(GAME_SHARED_CSTRIKE_OBJ_DIR)
-	-mkdir $(TIER0_OBJ_DIR)
-	-mkdir $(GAME_SHARED_HL2_OBJ_DIR)
+	-mkdir -p $(BUILD_OBJ_DIR)
+	-mkdir -p $(GAME_OBJ_DIR)
+	-mkdir -p $(CSTRIKE_OBJ_DIR)
+	-mkdir -p $(TIER0_OBJ_DIR)
+	-mkdir -p $(PUBLIC_OBJ_DIR)
+	-mkdir -p $(COMMON_OBJ_DIR)
+	-mkdir -p $(KEYFRAME_OBJ_DIR)
+	-mkdir -p $(GAME_SHARED_OBJ_DIR)
+	-mkdir -p $(GAME_SHARED_CSTRIKE_OBJ_DIR)
+	-mkdir -p $(TIER0_OBJ_DIR)
+	-mkdir -p $(GAME_SHARED_HL2_OBJ_DIR)
 
 cs_$(ARCH).$(SHLIBEXT): $(GAME_SHARED_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(KEYFRAME_OBJS) $(GAME_OBJS) $(GAME_SHARED_CSTRIKE_OBJS) $(CSTRIKE_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@ $(GAME_SHARED_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(KEYFRAME_OBJS) $(GAME_OBJS) $(GAME_SHARED_CSTRIKE_OBJS) $(CSTRIKE_OBJS) $(LDFLAGS) $(CPP_LIB)
