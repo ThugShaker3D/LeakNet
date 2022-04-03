@@ -65,14 +65,14 @@ HK_QUATERNION = \
 all: dirs hk_math_$(ARCH).$(LIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
+	-mkdir -p $(BUILD_OBJ_DIR)
 	-mkdir -p $(HK_BASE_OBJ_DIR)
-	-mkdir $(HK_MATH_OBJ_DIR)
-	-mkdir $(HK_GAUSS_OBJ_DIR)
-	-mkdir $(HK_LCP_OBJ_DIR)
-	-mkdir $(HK_INCR_OBJ_DIR)
-	-mkdir $(HK_VECTOR3_OBJ_DIR)
-	-mkdir $(HK_QUATERNION_OBJ_DIR)
+	-mkdir -p $(HK_MATH_OBJ_DIR)
+	-mkdir -p $(HK_GAUSS_OBJ_DIR)
+	-mkdir -p $(HK_LCP_OBJ_DIR)
+	-mkdir -p $(HK_INCR_OBJ_DIR)
+	-mkdir -p $(HK_VECTOR3_OBJ_DIR)
+	-mkdir -p $(HK_QUATERNION_OBJ_DIR)
 
 hk_math_$(ARCH).$(LIBEXT): $(HK_MATH) $(HK_GAUSS) $(HK_VECTOR3) $(HK_LCP) $(HK_INCR) $(HK_QUATERNION)
 	$(ARCMD) $@ $(HK_MATH) $(HK_GAUSS) $(HK_VECTOR3) $(HK_LCP) $(HK_INCR) $(HK_QUATERNION)

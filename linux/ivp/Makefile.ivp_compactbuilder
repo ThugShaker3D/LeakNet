@@ -70,7 +70,7 @@ IVP_COMPACTBUILDER_OBJS = \
 all: dirs ivp_compactbuilder_$(ARCH).$(LIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
+	-mkdir -p $(BUILD_OBJ_DIR)
 	-mkdir -p $(IVP_COMPACTBUILDER_OBJ_DIR)
 
 ivp_compactbuilder_$(ARCH).$(LIBEXT): $(IVP_COMPACTBUILDER_OBJS)
