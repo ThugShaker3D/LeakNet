@@ -2570,10 +2570,12 @@ int CGameMovement::CheckStuck( void )
 
 	// Deal with stuckness...
 
+#ifndef SWDS
 	MoveHelper()->Con_NPrintf( player->IsServer() ? 1 : 0, "%s stuck on object %i/%s", 
 		player->IsServer() ? "server" : "client",
 		hitent,
 		MoveHelper()->GetName(hitent) );
+#endif
 
 	VectorCopy( mv->m_vecOrigin, base );
 

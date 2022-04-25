@@ -6,9 +6,9 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "EntityInput.h"
-#include "EntityOutput.h"
-#include "EventQueue.h"
+#include "entityinput.h"
+#include "entityoutput.h"
+#include "eventqueue.h"
 #include "player.h"
 #include "world.h"
 #include "ndebugoverlay.h"

@@ -4,8 +4,6 @@
 # July 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=$(SOURCE_DIR)/vphysics/vphysics.dsp
-
 PUBLIC_SRC_DIR=$(SOURCE_DIR)/public
 VPHYSICS_SRC_DIR=$(SOURCE_DIR)/vphysics
 
@@ -25,8 +23,8 @@ IVP_COMPACT_SRC_DIR=$(SOURCE_DIR)/ivp/ivp_compact_builder
 HAVOK_SRC_DIR=$(SOURCE_DIR)/ivp/havana/havok
 HAVANA_SRC_DIR=$(SOURCE_DIR)/ivp/havana
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) -UENABLE_IVP_MOPP
-#CFLAGS+= -g -ggdb
+DEBUG=-g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG) -UENABLE_IVP_MOPP
 
 INCLUDEDIRS=-I$(IVP_PHYSICS_SRC_DIR) -I$(IVP_SURFACE_SRC_DIR) -I$(IVP_COLLISION_SRC_DIR) -I$(IVP_INTERN_SRC_DIR) -I$(HAVANA_SRC_DIR) -I$(HAVOK_SRC_DIR) -I$(IVP_COMPACT_SRC_DIR) -I$(IVP_CONTROLLER_SRC_DIR) -I$(IVP_UTILITY_SRC_DIR) -I$(PUBLIC_SRC_DIR) -Dstrcmpi=strcasecmp
 
@@ -79,14 +77,13 @@ TIER0_OBJS = \
 all: dirs vphysics_$(ARCH).$(SHLIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
-	-mkdir $(VPHYSICS_OBJ_DIR)
-	-mkdir $(PUBLIC_OBJ_DIR)
-	-mkdir $(TIER0_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
+	-mkdir -p $(BUILD_OBJ_DIR)
+	-mkdir -p $(VPHYSICS_OBJ_DIR)
+	-mkdir -p $(PUBLIC_OBJ_DIR)
+	-mkdir -p $(TIER0_OBJ_DIR)
 
 vphysics_$(ARCH).$(SHLIBEXT): $(VPHYSICS_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS)
-	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@  $(VPHYSICS_OBJS) $(PUBLIC_OBJS) $(TIER0_OBJS) $(LDFLAGS) $(CPP_LIB) 
+	$(CPLUS) $(SHLIBLDFLAGS) -Wl,--no-undefined -o $(BUILD_DIR)/$@  $(VPHYSICS_OBJS) $(PUBLIC_OBJS) $(TIER0_OBJS) $(LDFLAGS) $(CPP_LIB) 
 
 $(VPHYSICS_OBJ_DIR)/%.o: $(VPHYSICS_SRC_DIR)/%.cpp
 	$(DO_CC) $(SHLIBCFLAGS)
@@ -100,4 +97,4 @@ $(TIER0_OBJ_DIR)/%.o: $(TIER0_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(VPHYSICS_OBJ_DIR)
 	-rm -f vphysics_$(ARCH).$(SHLIBEXT)
-
+	-rm -f vphysics_map.txt

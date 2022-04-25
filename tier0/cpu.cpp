@@ -18,7 +18,15 @@
 static bool cpuid(unsigned long function, unsigned long& out_eax, unsigned long& out_ebx, unsigned long& out_ecx, unsigned long& out_edx)
 {
 #ifdef _LINUX
-	asm("cpuid": "=a" (out_eax), "=b" (out_ebx), "=c" (out_ecx), "=d" (out_edx) : "a" (function));
+	asm("mov %%ebx, %%esi\n\t"
+	"cpuid\n\t"
+	"xchg %%esi, %%ebx"
+	: "=a" (out_eax),
+	"=S" (out_ebx),
+	"=c" (out_ecx),
+	"=d" (out_edx)
+	: "a" (function) );
+
 	return true;
 #else
 	bool retval = true;

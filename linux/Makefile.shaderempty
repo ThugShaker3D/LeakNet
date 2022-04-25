@@ -4,15 +4,14 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../materialsystem/shaderempty/shaderempty.dsp
 SHADER_SRC_DIR=$(SOURCE_DIR)/materialsystem/shaderempty
 MAT_SRC_DIR=$(SOURCE_DIR)/materialsystem
 
 SHADER_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem/shaderempty
 PUBLIC_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem/shaderempty/public
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS)
-#CFLAGS+= -g -ggdb
+DEBUG=-g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG)
 
 INCLUDEDIRS=-I$(PUBLIC_SRC_DIR) -I$(COMMON_SRC_DIR) -I$(MAT_SRC_DIR) -Dstrcmpi=strcasecmp 
 
@@ -31,10 +30,9 @@ PUBLIC_OBJS = \
 all: dirs shaderapiempty_$(ARCH).$(SHLIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
-	-mkdir $(SHADER_OBJ_DIR)
-	-mkdir $(PUBLIC_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
+	-mkdir -p $(BUILD_OBJ_DIR)
+	-mkdir -p $(SHADER_OBJ_DIR)
+	-mkdir -p $(PUBLIC_OBJ_DIR)
 
 shaderapiempty_$(ARCH).$(SHLIBEXT): $(SHADER_OBJS) $(PUBLIC_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@ $(SHADER_OBJS) $(PUBLIC_OBJS) $(LDFLAGS) $(CPP_LIB)
@@ -48,3 +46,4 @@ $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(SHADER_OBJ_DIR)
 	-rm -f shaderapiempty_$(ARCH).$(SHLIBEXT)
+	-rm -f shaderempty_map.txt

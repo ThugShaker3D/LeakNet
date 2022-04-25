@@ -4,12 +4,11 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../unitlib/unitlib.dsp
 UNITLIB_SRC_DIR=$(SOURCE_DIR)/unitlib
 UNITLIB_OBJ_DIR=$(BUILD_OBJ_DIR)/unitlib
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS)
-#CFLAGS+= -g -ggdb
+DEBUG=-g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG)
 
 INCLUDEDIRS=-I$(PUBLIC_SRC_DIR) -Dstrcmpi=strcasecmp
 
@@ -26,9 +25,8 @@ UNITLIB_OBJS = \
 all: dirs unitlib_$(ARCH).$(SHLIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
-	-mkdir $(UNITLIB_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
+	-mkdir -p $(BUILD_OBJ_DIR)
+	-mkdir -p $(UNITLIB_OBJ_DIR)
 
 unitlib_$(ARCH).$(SHLIBEXT): $(UNITLIB_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@ $(UNITLIB_OBJS) $(LDFLAGS) $(CPP_LIB)
@@ -39,3 +37,4 @@ $(UNITLIB_OBJ_DIR)/%.o: $(UNITLIB_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(UNITLIB_OBJ_DIR)
 	-rm -f unitlib_$(ARCH).$(SHLIBEXT)
+	-rm -f unitlib_map.txt

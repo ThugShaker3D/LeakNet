@@ -4,8 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../dlls/hl.dsp
-
 HL2_SRC_DIR=$(SOURCE_DIR)/dlls/hl2_dll
 GAME_SRC_DIR=$(SOURCE_DIR)/dlls
 CSTRIKE_SRC_DIR=$(SOURCE_DIR)/dlls/cstrike
@@ -27,13 +25,13 @@ GAME_SHARED_OBJ_DIR=$(BUILD_OBJ_DIR)/cs_dll/game_shared
 GAME_SHARED_CSTRIKE_OBJ_DIR=$(BUILD_OBJ_DIR)/cs_dll/game_shared/cstrike
 GAME_SHARED_HL2_OBJ_DIR=$(BUILD_OBJ_DIR)/cs_dll/game_shared/hl2
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS)
-#CFLAGS+= -g -ggdb
+DEBUG=-g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG)
 
 INCLUDEDIRS= -I$(GAME_SHARED_SRC_DIR) -I$(PUBLIC_SRC_DIR) -I$(COMMON_SRC_DIR) -I$(GAME_SRC_DIR) -I$(CSTRIKE_SRC_DIR) -I$(ENGINE_SRC_DIR) -I$(HL2_SRC_DIR) -I$(GAME_SHARED_HL2_SRC_DIR) -I$(GAME_SHARED_CSTRIKE_SRC_DIR)
 DEFINES=-DCSTRIKE_DLL -DSWDS -Dstrcmpi=strcasecmp -D_alloca=alloca -DGAME_DLL -DUSES_SAVERESTORE -DVECTOR 
 #-Dsprintf=use_Q_snprintf_instead_of_sprintf -Dstrncpy=use_Q_strncpy_instead -D_snprintf=use_Q_snprintf_instead
-LDFLAGS= -lm -ldl tier0_$(ARCH).$(SHLIBEXT) vstdlib_$(ARCH).$(SHLIBEXT)
+LDFLAGS= -lm -ldl tier0_$(ARCH).$(SHLIBEXT) vstdlib_$(ARCH).$(SHLIBEXT) -Wl,--no-undefined
 
 DO_CC=$(CPLUS) $(INCLUDEDIRS) $(DEFINES) -w $(CFLAGS) -o $@ -c $<
 
@@ -112,6 +110,7 @@ GAME_OBJS = \
         $(GAME_OBJ_DIR)/bmodels.o \
         $(GAME_OBJ_DIR)/buttons.o \
         $(GAME_OBJ_DIR)/cbase.o \
+	$(GAME_OBJ_DIR)/cplane.o \
         $(GAME_OBJ_DIR)/client.o \
         $(GAME_OBJ_DIR)/controlentities.o \
         $(GAME_OBJ_DIR)/CRagdollMagnet.o \
@@ -134,12 +133,14 @@ GAME_OBJS = \
         $(GAME_OBJ_DIR)/EnvSpark.o \
         $(GAME_OBJ_DIR)/env_texturetoggle.o \
         $(GAME_OBJ_DIR)/env_zoom.o \
+	$(GAME_OBJ_DIR)/eventlog.o \
         $(GAME_OBJ_DIR)/event_tempentity_tester.o \
         $(GAME_OBJ_DIR)/explode.o \
         $(GAME_OBJ_DIR)/filters.o \
         $(GAME_OBJ_DIR)/fire.o \
         $(GAME_OBJ_DIR)/fire_smoke.o \
         $(GAME_OBJ_DIR)/fourwheelvehiclephysics.o \
+	$(GAME_OBJ_DIR)/fogcontroller.o \
         $(GAME_OBJ_DIR)/func_areaportalbase.o \
         $(GAME_OBJ_DIR)/func_areaportal.o \
         $(GAME_OBJ_DIR)/func_areaportalwindow.o \
@@ -218,6 +219,7 @@ GAME_OBJS = \
         $(GAME_OBJ_DIR)/rope.o \
         $(GAME_OBJ_DIR)/saverestore_gamedll.o \
         $(GAME_OBJ_DIR)/sceneentity.o \
+	$(GAME_OBJ_DIR)/skycamera.o \
         $(GAME_OBJ_DIR)/scripted.o \
         $(GAME_OBJ_DIR)/scriptedtarget.o \
         $(GAME_OBJ_DIR)/sendproxy.o \
@@ -264,7 +266,6 @@ GAME_OBJS = \
         $(GAME_OBJ_DIR)/te_killplayerattachments.o \
         $(GAME_OBJ_DIR)/te_largefunnel.o \
         $(GAME_OBJ_DIR)/TemplateEntities.o \
-        $(GAME_OBJ_DIR)/tempmonster.o \
         $(GAME_OBJ_DIR)/te_muzzleflash.o \
         $(GAME_OBJ_DIR)/te_particlesystem.o \
         $(GAME_OBJ_DIR)/te_playerdecal.o \
@@ -288,6 +289,7 @@ GAME_OBJS = \
         $(GAME_OBJ_DIR)/world.o \
 
 CSTRIKE_OBJS = \
+	$(CSTRIKE_OBJ_DIR)/cs_eventlog.o \
 	$(CSTRIKE_OBJ_DIR)/cs_bot_temp.o \
         $(CSTRIKE_OBJ_DIR)/cs_client.o \
         $(CSTRIKE_OBJ_DIR)/cs_hostage.o \
@@ -326,6 +328,7 @@ PUBLIC_OBJS = \
        $(PUBLIC_OBJ_DIR)/utlbuffer.o \
        $(PUBLIC_OBJ_DIR)/utlsymbol.o \
        $(PUBLIC_OBJ_DIR)/vmatrix.o \
+       $(PUBLIC_OBJ_DIR)/keyvalues.o \
 
 KEYFRAME_OBJS = \
 	$(KEYFRAME_OBJ_DIR)/keyframe.o \
@@ -373,6 +376,7 @@ GAME_SHARED_OBJS = \
 	$(GAME_SHARED_OBJ_DIR)/activitylist.o \
         $(GAME_SHARED_OBJ_DIR)/ammodef.o \
         $(GAME_SHARED_OBJ_DIR)/animation.o \
+	$(GAME_SHARED_OBJ_DIR)/collisionproperty.o \
         $(GAME_SHARED_OBJ_DIR)/basecombatcharacter_shared.o \
         $(GAME_SHARED_OBJ_DIR)/basecombatweapon_shared.o \
         $(GAME_SHARED_OBJ_DIR)/baseentity_shared.o \
@@ -425,18 +429,17 @@ GAME_SHARED_OBJS = \
 all: dirs cs_$(ARCH).$(SHLIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
-	-mkdir $(GAME_OBJ_DIR)
-	-mkdir $(CSTRIKE_OBJ_DIR)
-	-mkdir $(TIER0_OBJ_DIR)
-	-mkdir $(PUBLIC_OBJ_DIR)
-	-mkdir $(COMMON_OBJ_DIR)
-	-mkdir $(KEYFRAME_OBJ_DIR)
-	-mkdir $(GAME_SHARED_OBJ_DIR)
-	-mkdir $(GAME_SHARED_CSTRIKE_OBJ_DIR)
-	-mkdir $(TIER0_OBJ_DIR)
-	-mkdir $(GAME_SHARED_HL2_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
+	-mkdir -p $(BUILD_OBJ_DIR)
+	-mkdir -p $(GAME_OBJ_DIR)
+	-mkdir -p $(CSTRIKE_OBJ_DIR)
+	-mkdir -p $(TIER0_OBJ_DIR)
+	-mkdir -p $(PUBLIC_OBJ_DIR)
+	-mkdir -p $(COMMON_OBJ_DIR)
+	-mkdir -p $(KEYFRAME_OBJ_DIR)
+	-mkdir -p $(GAME_SHARED_OBJ_DIR)
+	-mkdir -p $(GAME_SHARED_CSTRIKE_OBJ_DIR)
+	-mkdir -p $(TIER0_OBJ_DIR)
+	-mkdir -p $(GAME_SHARED_HL2_OBJ_DIR)
 
 cs_$(ARCH).$(SHLIBEXT): $(GAME_SHARED_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(KEYFRAME_OBJS) $(GAME_OBJS) $(GAME_SHARED_CSTRIKE_OBJS) $(CSTRIKE_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@ $(GAME_SHARED_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(KEYFRAME_OBJS) $(GAME_OBJS) $(GAME_SHARED_CSTRIKE_OBJS) $(CSTRIKE_OBJS) $(LDFLAGS) $(CPP_LIB)
@@ -468,3 +471,4 @@ $(GAME_SHARED_HL2_OBJ_DIR)/%.o: $(GAME_SHARED_HL2_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(GAME_OBJ_DIR)
 	-rm -f cs_$(ARCH).$(SHLIBEXT)
+	-rm -f cs_map.txt

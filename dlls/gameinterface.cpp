@@ -86,9 +86,6 @@ TABLEID g_StringTableMaterials = INVALID_STRING_TABLE;
 CGlobalVars *gpGlobals;
 edict_t *g_pDebugEdictBase = 0;
 static int		g_nCommandClientIndex = 0;
-void *gGameDLLHandle;
-void *GetGameModuleHandle();
-
 
 static ConVar sv_showhitboxes( "sv_showhitboxes", "-1", FCVAR_CHEAT | FCVAR_SERVER, "Send server-side hitboxes for specified entity to client (NOTE:  this uses lots of bandwidth, use on listen server only)." );
 //-----------------------------------------------------------------------------
@@ -310,7 +307,6 @@ bool CServerGameDLL::DLLInit(CreateInterfaceFn engineFactory,
 	gpGlobals = pGlobals;
 
 	MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f );
-	gGameDLLHandle = (void *)GetGameModuleHandle();
 
 	// save these in case other system inits need them
 	factorylist_t factories;

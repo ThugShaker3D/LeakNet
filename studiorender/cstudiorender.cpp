@@ -86,6 +86,7 @@ CStudioRender::~CStudioRender()
 
 void CStudioRender::InitDebugMaterials( void )
 {
+#ifdef _WIN32
 	m_pMaterialMRMWireframe = 
 		m_pMaterialSystem->FindMaterial( "debug/debugmrmwireframe", NULL, true );
 	m_pMaterialMRMWireframe->IncrementReferenceCount();
@@ -120,10 +121,12 @@ void CStudioRender::InitDebugMaterials( void )
 	m_pMaterialWorldWireframe = 
 		m_pMaterialSystem->FindMaterial( "debug/debugworldwireframe", NULL, true );
 	m_pMaterialWorldWireframe->IncrementReferenceCount();
+#endif
 }
 
 void CStudioRender::ShutdownDebugMaterials( void )
 {
+#ifdef _WIN32
 	m_pMaterialMRMWireframe->DecrementReferenceCount();
 	m_pMaterialMRMWireframe = NULL;
 
@@ -141,6 +144,7 @@ void CStudioRender::ShutdownDebugMaterials( void )
 	
 	m_pMaterialWorldWireframe->DecrementReferenceCount();
 	m_pMaterialWorldWireframe = NULL;
+#endif
 }
 
 static void ReleaseMaterialSystemObjects()

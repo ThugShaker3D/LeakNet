@@ -4,18 +4,20 @@
 # August 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../dedicated/dedicated.dsp
-
 DEDICATED_SRC_DIR=$(SOURCE_DIR)/dedicated
 DEDICATED_OBJ_DIR=$(BUILD_OBJ_DIR)/dedicated
 PUBLIC_OBJ_DIR=$(BUILD_OBJ_DIR)/dedicated/public
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS)
-DEBUG = -g -ggdb
-CFLAGS+= $(DEBUG)
+DEBUG=-g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG)
 
 INCLUDEDIRS=-I$(PUBLIC_SRC_DIR) -Dstrcmpi=strcasecmp
+
 LDFLAGS=-lm -ldl tier0_$(ARCH).$(SHLIBEXT) vstdlib_$(ARCH).$(SHLIBEXT)
+
+ifeq ($(ARCH), i486)
+	LDFLAGS+=-m32
+endif
 
 DO_CC=$(CPLUS) $(INCLUDEDIRS) -w $(CFLAGS) -o $@ -c $<
 
@@ -35,10 +37,9 @@ PUBLIC_OBJS = \
 all: dirs hlds_$(ARCH)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
-	-mkdir $(DEDICATED_OBJ_DIR)
-	-mkdir $(PUBLIC_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
+	-mkdir -p $(BUILD_OBJ_DIR)
+	-mkdir -p $(DEDICATED_OBJ_DIR)
+	-mkdir -p $(PUBLIC_OBJ_DIR)
 
 hlds_$(ARCH): $(DEDICATED_OBJS) $(PUBLIC_OBJS)
 	$(CPLUS) $(DEBUG) -o $(BUILD_DIR)/$@ $(DEDICATED_OBJS) $(PUBLIC_OBJS) $(CPP_LIB) $(LDFLAGS)

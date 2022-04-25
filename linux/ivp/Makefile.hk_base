@@ -4,7 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../ivp/havana/havok/hk_base/hk_base.dsp
 HK_SRC_DIR=$(SOURCE_DIR)/ivp/havana/havok
 HK_BASE_SRC_DIR=$(SOURCE_DIR)/ivp/havana/havok/hk_base
 HK_BASE_OBJ_DIR=$(BUILD_OBJ_DIR)/ivp/hk_base
@@ -27,8 +26,8 @@ HK_BASE_STRING_OBJ_DIR=$(BUILD_OBJ_DIR)/ivp/hk_base/string
 HK_BASE_IDSERVER_SRC_DIR=$(SOURCE_DIR)/ivp/havana/havok/hk_base/id_server
 HK_BASE_IDSERVER_OBJ_DIR=$(BUILD_OBJ_DIR)/ivp/hk_base/id_server
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) -D_LIB -DLINUX
-#CFLAGS+= -g -ggdb
+DEBUG= -g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG) -D_LIB -DLINUX
 
 INCLUDEDIRS=-I$(HK_SRC_DIR) -I$(HK_BASE_MEMORY_SRC_DIR) -I$(HK_BASE_SRC_DIR) -I$(HK_BASE_IDSERVER_SRC_DIR) -I$(HK_BASE_STOPWATCH_SRC_DIR) -I$(HK_BASE_ARRAY_SRC_DIR) -I$(HK_BASE_HASH_SRC_DIR)
 
@@ -63,16 +62,15 @@ HK_BASE_STRING = \
 all: dirs hk_base_$(ARCH).$(LIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
+	-mkdir -p $(BUILD_OBJ_DIR)
 	-mkdir -p $(HK_BASE_OBJ_DIR)
-	-mkdir $(HK_BASE_IDSERVER_OBJ_DIR)
-	-mkdir $(HK_BASE_ARRAY_OBJ_DIR)
-	-mkdir $(HK_BASE_STRING_OBJ_DIR)
-	-mkdir $(HK_BASE_MEMORY_OBJ_DIR)
-	-mkdir $(HK_BASE_STOPWATCH_OBJ_DIR)
-	-mkdir $(HK_BASE_STRING_OBJ_DIR)
-	-mkdir $(HK_BASE_HASH_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
+	-mkdir -p $(HK_BASE_IDSERVER_OBJ_DIR)
+	-mkdir -p $(HK_BASE_ARRAY_OBJ_DIR)
+	-mkdir -p $(HK_BASE_STRING_OBJ_DIR)
+	-mkdir -p $(HK_BASE_MEMORY_OBJ_DIR)
+	-mkdir -p $(HK_BASE_STOPWATCH_OBJ_DIR)
+	-mkdir -p $(HK_BASE_STRING_OBJ_DIR)
+	-mkdir -p $(HK_BASE_HASH_OBJ_DIR)
 
 hk_base_$(ARCH).$(LIBEXT): $(HK_BASE) $(HK_BASE_MEMORY) $(HK_BASE_HASH) $(HK_BASE_ARRAY) $(HK_BASE_IDSERVER) $(HK_BASE_STOPWATCH) $(HK_BASE_STRING)
 	$(ARCMD) $@ $(HK_BASE) $(HK_BASE_MEMORY)  $(HK_BASE_HASH) $(HK_BASE_ARRAY) $(HK_BASE_IDSERVER) $(HK_BASE_STOPWATCH) $(HK_BASE_STRING) $(ARLDFLAGS)	

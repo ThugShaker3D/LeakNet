@@ -4,7 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../studiorender/studiorender.dsp
 STUDIO_SRC_DIR=$(SOURCE_DIR)/studiorender
 TIER0_PUBLIC_SRC_DIR=$(SOURCE_DIR)/public/tier0
 
@@ -12,8 +11,8 @@ STUDIO_OBJ_DIR=$(BUILD_OBJ_DIR)/studio
 TIER0_OBJ_DIR=$(BUILD_OBJ_DIR)/studio/tier0
 PUBLIC_OBJ_DIR=$(BUILD_OBJ_DIR)/studio/public
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS)
-#CFLAGS+= -g -ggdb
+DEBUG=-g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG)
 
 INCLUDEDIRS=-I$(PUBLIC_SRC_DIR) -I$(COMMON_SRC_DIR) -DIMAGE_LOADER_NO_DXTC -Dstrcmpi=strcasecmp  -D_alloca=alloca
 
@@ -47,11 +46,10 @@ PUBLIC_OBJS = \
 all: dirs studiorender_$(ARCH).$(SHLIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
-	-mkdir $(STUDIO_OBJ_DIR)
-	-mkdir $(PUBLIC_OBJ_DIR)
-	-mkdir $(TIER0_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
+	-mkdir -p $(BUILD_OBJ_DIR)
+	-mkdir -p $(STUDIO_OBJ_DIR)
+	-mkdir -p $(PUBLIC_OBJ_DIR)
+	-mkdir -p $(TIER0_OBJ_DIR)
 
 studiorender_$(ARCH).$(SHLIBEXT): $(STUDIO_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@ $(STUDIO_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(LDFLAGS) $(CPP_LIB)
@@ -68,3 +66,4 @@ $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(STUDIO_OBJ_DIR)
 	-rm -f studiorender_$(ARCH).$(SHLIBEXT)
+	-rm -f studiorender_map.txt

@@ -4,9 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../materialsystem/materialsystem.dsp
-SOURCE_SHADER_DSP=../shaderlib/shaderlib.dsp
-
 MAT_SRC_DIR=$(SOURCE_DIR)/materialsystem
 TIER0_PUBLIC_SRC_DIR=$(SOURCE_DIR)/public/tier0
 VSTDLIB_PUBLIC_SRC_DIR=$(SOURCE_DIR)/vstdlib
@@ -18,9 +15,8 @@ VSTDLIB_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem/vstdlib
 PUBLIC_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem/public
 SHADER_OBJ_DIR=$(BUILD_OBJ_DIR)/materialsystem/shader
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS)
-DEBUG= -g -ggdb
-CFLAGS+= $(DEBUG)
+DEBUG=-g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG)
 
 INCLUDEDIRS=-I$(PUBLIC_SRC_DIR) -I$(COMMON_SRC_DIR) -I. -DIMAGE_LOADER_NO_DXTC -Dstrcmpi=strcasecmp  -D_alloca=alloca
 
@@ -72,14 +68,12 @@ SHADER_OBJS = \
 all: dirs materialsystem_$(ARCH).$(SHLIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
-	-mkdir $(MAT_OBJ_DIR)
-	-mkdir $(PUBLIC_OBJ_DIR)
-	-mkdir $(TIER0_OBJ_DIR)
-	-mkdir $(VSTDLIB_OBJ_DIR)
-	-mkdir $(SHADER_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
-	$(CHECK_DSP) $(SOURCE_SHADER_DSP)
+	-mkdir -p $(BUILD_OBJ_DIR)
+	-mkdir -p $(MAT_OBJ_DIR)
+	-mkdir -p $(PUBLIC_OBJ_DIR)
+	-mkdir -p $(TIER0_OBJ_DIR)
+	-mkdir -p $(VSTDLIB_OBJ_DIR)
+	-mkdir -p $(SHADER_OBJ_DIR)
 
 materialsystem_$(ARCH).$(SHLIBEXT): $(MAT_OBJS) $(TIER0_OBJS) $(VSTDLIB_OBJS) $(PUBLIC_OBJS) $(SHADER_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(MAT_OBJS) $(TIER0_OBJS) $(VSTDLIB_OBJS) $(PUBLIC_OBJS) $(SHADER_OBJS) $(LDFLAGS) $(CPP_LIB) 
@@ -103,3 +97,4 @@ $(SHADER_OBJ_DIR)/%.o: $(SHADER_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(MAT_OBJ_DIR)
 	-rm -f materialsystem_$(ARCH).$(SHLIBEXT)
+	-rm -f materialsystem_map.txt

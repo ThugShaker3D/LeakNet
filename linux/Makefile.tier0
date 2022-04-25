@@ -4,13 +4,11 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../tier0/tier0.dsp
-
 TIER0_SRC_DIR=$(SOURCE_DIR)/tier0
 TIER0_OBJ_DIR=$(BUILD_OBJ_DIR)/tier0
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS)
-CFLAGS+= -g -ggdb
+DEBUG=-g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG)
 
 INCLUDEDIRS=-I$(PUBLIC_SRC_DIR) -Dstrcmpi=strcasecmp
 
@@ -36,9 +34,8 @@ TIER0_OBJS = \
 all: dirs tier0_$(ARCH).$(SHLIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
-	-mkdir $(TIER0_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
+	-mkdir -p $(BUILD_OBJ_DIR)
+	-mkdir -p $(TIER0_OBJ_DIR)
 
 tier0_$(ARCH).$(SHLIBEXT): $(TIER0_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(TIER0_OBJS)
@@ -49,3 +46,4 @@ $(TIER0_OBJ_DIR)/%.o: $(TIER0_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(TIER0_OBJ_DIR)
 	-rm -f tier0_$(ARCH).$(SHLIBEXT)
+	-rm -f tier0_map.txt

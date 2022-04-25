@@ -4,7 +4,6 @@
 # June 2003, alfred@valvesoftware.com
 #
 
-SOURCE_DSP=../filesystem/filesystem_stdio/filesystem_stdio.dsp
 FS_SRC_DIR=$(SOURCE_DIR)/filesystem/filesystem_stdio
 TIER0_PUBLIC_SRC_DIR=$(SOURCE_DIR)/public/tier0
 
@@ -12,9 +11,8 @@ FS_OBJ_DIR=$(BUILD_OBJ_DIR)/filesystem
 TIER0_OBJ_DIR=$(BUILD_OBJ_DIR)/filesystem/tier0
 PUBLIC_OBJ_DIR=$(BUILD_OBJ_DIR)/filesystem/public
 
-CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS)
-DEBUG =  -g -ggdb
-CFLAGS+= $(DEBUG)
+DEBUG=-g -ggdb
+CFLAGS=$(BASE_CFLAGS) $(ARCH_CFLAGS) $(DEBUG)
 
 INCLUDEDIRS=-I$(PUBLIC_SRC_DIR) -Dstrcmpi=strcasecmp
 
@@ -40,11 +38,10 @@ PUBLIC_OBJS = \
 all: dirs filesystem_$(ARCH).$(SHLIBEXT)
 
 dirs:
-	-mkdir $(BUILD_OBJ_DIR)
-	-mkdir $(FS_OBJ_DIR)
-	-mkdir $(TIER0_OBJ_DIR)
-	-mkdir $(PUBLIC_OBJ_DIR)
-	$(CHECK_DSP) $(SOURCE_DSP)
+	-mkdir -p $(BUILD_OBJ_DIR)
+	-mkdir -p $(FS_OBJ_DIR)
+	-mkdir -p $(TIER0_OBJ_DIR)
+	-mkdir -p $(PUBLIC_OBJ_DIR)
 
 filesystem_$(ARCH).$(SHLIBEXT): $(FS_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) $(DEBUG) -o $(BUILD_DIR)/$@ $(FS_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(LDFLAGS) $(CPP_LIB)
@@ -61,3 +58,4 @@ $(PUBLIC_OBJ_DIR)/%.o: $(PUBLIC_SRC_DIR)/%.cpp
 clean:
 	-rm -rf $(FS_OBJ_DIR)
 	-rm -f filesystem_$(ARCH).$(SHLIBEXT)
+	-rm -f stdio_map.txt
