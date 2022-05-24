@@ -196,6 +196,23 @@ void Cbuf_InsertTextLines (char *text)
 	}
 }
 
+void Cbuf_AdjustCmdText( char *text, int i )
+{
+	if ( i == cmd_text.cursize )
+		cmd_text.cursize = 0;
+	else
+	{
+		i++;
+		cmd_text.cursize -= i;
+		Q_memcpy( text, text + i, cmd_text.cursize );
+	}
+
+	// VXP: FIXME: cmd_text contains all the previous data, corrupted or not.
+	// All the things are controlled by cmd_text.cursize, but anyways.
+	// This could clean all the gunk out, but... Let's leave it as is for now
+//	text[cmd_text.cursize] = 0;
+}
+
 /*
 ============
 Cbuf_Execute
@@ -223,23 +240,28 @@ void Cbuf_Execute (void)
 			if (text[i] == '\n')
 				break;
 		}
+
+		if ( i >= sizeof( line ) )
+		{
+			char tmpbuf[5020];
+			memcpy( tmpbuf, text, i );
+			tmpbuf[i] = 0;
+			Warning( "Cbuf_Execute: cmd exceeded maximum string length (%i >= %i)! Tried to execute \"%s\"\n", i, sizeof(line), tmpbuf );
 			
-				
+			// VXP: Re-adjust cmd_text anyway
+			Cbuf_AdjustCmdText( text, i );
+
+		//	return;
+			continue; // VXP: Proceed all the remains here, so all the next cmds would execute in time
+		}
+
 		memcpy (line, text, i);
 		line[i] = 0;
 		
 	// delete the text from the command buffer and move remaining commands down
 	// this is necessary because commands (exec, alias) can insert data at the
 	// beginning of the text buffer
-
-		if (i == cmd_text.cursize)
-			cmd_text.cursize = 0;
-		else
-		{
-			i++;
-			cmd_text.cursize -= i;
-			Q_memcpy (text, text+i, cmd_text.cursize);
-		}
+		Cbuf_AdjustCmdText( text, i );
 
 	// execute the command line
 		Cmd_ExecuteString (line, src_command);
