@@ -150,7 +150,7 @@ void  _SpewInfo( SpewType_t type, char const* pFile, int line )
 
 SpewRetval_t  _SpewMessage( SpewType_t spewType, char const* pMsgFormat, va_list args )
 {
-	char pTempBuffer[1024];
+	char pTempBuffer[5020];
 	int len = 0;
 	int tempLen = 0;
 
@@ -181,7 +181,7 @@ SpewRetval_t  _SpewMessage( SpewType_t spewType, char const* pMsgFormat, va_list
 		len += tempLen;
 	}
 
-	assert( len < 1024 ); /* use normal assert here; to avoid recursion. */
+	assert( len < 5020 ); /* use normal assert here; to avoid recursion. */
 	assert( s_SpewOutputFunc );
 	
 	/* direct it to the appropriate target(s) */
