@@ -14,6 +14,8 @@
 // on the same machine.
 //=============================================================================
 
+#define FASTER_BBOX_COMPUTING
+
 #include "quakedef.h"
 
 #include "glquake.h"
@@ -954,7 +956,10 @@ void R_ComputeBBox( DrawModelState_t& state, const Vector& origin,
 	pseqdesc = state.m_pStudioHdr->pSeqdesc( sequence );
 
 // UNDONE: Test this, it should be faster and still 100% accurate
-#if 0
+// VXP: FIXME: Yes, it IS faster (can't say anything meaningful about accuracy though) with -O0:
+// https://onlinegdb.com/XMfsOxZlO or http://cpp.sh/8jgk6 (1-5ms vs 5-40ms)
+// Even with -O3 the second one sometimes gets > 0ms, while the first always stays at 0ms
+#ifdef FASTER_BBOX_COMPUTING
 	Vector localCenter = (pseqdesc->bbmin + pseqdesc->bbmax) * 0.5;
 	Vector localExtents = pseqdesc->bbmax - localCenter;
 	Vector worldCenter;
@@ -984,7 +989,7 @@ void R_ComputeBBox( DrawModelState_t& state, const Vector& origin,
   		if (p2[2] < mins[2]) mins[2] = p2[2];
   		if (p2[2] > maxs[2]) maxs[2] = p2[2];
   	}
-#endif
+#endif // FASTER_BBOX_COMPUTING
 }
 
 //-----------------------------------------------------------------------------
