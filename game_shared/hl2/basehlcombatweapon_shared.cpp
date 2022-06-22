@@ -179,6 +179,10 @@ float CBaseHLCombatWeapon::CalcViewmodelBob( void )
 			return 0.0f;// just use old value
 		}
 
+		if (player->GetMoveType() == MOVETYPE_NOCLIP) {
+			return 0.0f;
+		}
+
 		lasttime = gpGlobals->curtime;
 
 		bobtime += gpGlobals->frametime;
