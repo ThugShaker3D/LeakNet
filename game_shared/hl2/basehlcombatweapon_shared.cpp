@@ -134,12 +134,10 @@ void CBaseHLCombatWeapon::WeaponIdle( void )
 #if defined( CLIENT_DLL )
 
 #define	HL2_BOB_CYCLE_MIN		1.0f
-
 #define	HL2_BOB_CYCLE_MAX		0.45f
 #define	HL2_BOB_CYCLE_MAX_OLD	0.8f
-
-#define	HL2_BOB					0.01f
-#define	HL2_BOB_UP				0.5f
+#define	HL2_BOB			0.01f
+#define	HL2_BOB_UP		0.5f
 
 float	g_lateralBob;
 float	g_verticalBob;
@@ -167,7 +165,8 @@ float CBaseHLCombatWeapon::CalcViewmodelBob( void )
 	static	float bobtime;
 	static	float lastbobtime;
 	float	cycle;
-	if (cl_oldvmbob.GetBool()) {
+	if ( cl_oldvmbob.GetBool() )
+	{
 		// HL1-like viewmodel bob calculation
 		Vector			vel;
 
@@ -179,32 +178,33 @@ float CBaseHLCombatWeapon::CalcViewmodelBob( void )
 			return 0.0f;// just use old value
 		}
 
-		if (player->GetMoveType() == MOVETYPE_NOCLIP) {
+		if (player->GetMoveType() == MOVETYPE_NOCLIP)
+		{
 			return 0.0f;
 		}
 
 		lastbobtime = gpGlobals->curtime;
 		bobtime += gpGlobals->frametime;
 
-		cycle = bobtime - (int)(bobtime / HL2_BOB_CYCLE_MAX_OLD) * HL2_BOB_CYCLE_MAX_OLD;
+		cycle = bobtime - (int)(bobtime/HL2_BOB_CYCLE_MAX_OLD)*HL2_BOB_CYCLE_MAX_OLD;
 		cycle /= HL2_BOB_CYCLE_MAX_OLD;
 
-		if (cycle < HL2_BOB_UP)
+		if ( cycle < HL2_BOB_UP )
 		{
 			cycle = M_PI * cycle / HL2_BOB_UP;
 		}
 		else
 		{
-			cycle = M_PI + M_PI * (cycle - HL2_BOB_UP) / (1.0 - HL2_BOB_UP);
+			cycle = M_PI + M_PI*(cycle - HL2_BOB_UP)/(1.0 - HL2_BOB_UP);
 		}
 
 		// bob is proportional to simulated velocity in the xy plane
 		// (don't count Z, or jumping messes it up)
-		VectorCopy(player->GetLocalVelocity(), vel);
+		VectorCopy( player->GetLocalVelocity(), vel );
 		vel[2] = 0;
 
-		g_lateralBob = sqrt(vel[0] * vel[0] + vel[1] * vel[1]) * HL2_BOB;
-		g_lateralBob = g_lateralBob * 0.3 + g_lateralBob * 0.7 * sin(cycle);
+		g_lateralBob = sqrt( vel[0] * vel[0] + vel[1] * vel[1] )*HL2_BOB;
+		g_lateralBob = g_lateralBob*0.3 + g_lateralBob*0.7*sin(cycle);
 		g_lateralBob = clamp(g_lateralBob, -7.0f, 4.0f);
 
 		//NOTENOTE: We don't use this return value in our case (need to restructure the calculation function setup!)
@@ -287,7 +287,8 @@ void CBaseHLCombatWeapon::AddViewmodelBob( CBaseViewModel *viewmodel, Vector &or
 
 	CalcViewmodelBob();
 
-	if (cl_oldvmbob.GetBool()) {
+	if ( cl_oldvmbob.GetBool() )
+	{
 		// Z bob a bit more
 		origin[2] += (g_lateralBob * 0.1f);
 
