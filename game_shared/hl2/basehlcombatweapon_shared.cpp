@@ -164,11 +164,11 @@ static ConVar	v_ipitch_level( "v_ipitch_level", "0.3"/*, FCVAR_UNREGISTERED*/ );
 //-----------------------------------------------------------------------------
 float CBaseHLCombatWeapon::CalcViewmodelBob( void )
 {
+	static	float bobtime;
+	static	float lastbobtime;
+	float	cycle;
 	if (cl_oldvmbob.GetBool()) {
 		// HL1-like viewmodel bob calculation
-		static	double	bobtime;
-		float			cycle;
-		static float	lasttime;
 		Vector			vel;
 
 		CBasePlayer* player = ToBasePlayer( GetOwner() );
@@ -183,9 +183,9 @@ float CBaseHLCombatWeapon::CalcViewmodelBob( void )
 			return 0.0f;
 		}
 
-		lasttime = gpGlobals->curtime;
-
+		lastbobtime = gpGlobals->curtime;
 		bobtime += gpGlobals->frametime;
+
 		cycle = bobtime - (int)(bobtime / HL2_BOB_CYCLE_MAX_OLD) * HL2_BOB_CYCLE_MAX_OLD;
 		cycle /= HL2_BOB_CYCLE_MAX_OLD;
 
@@ -210,9 +210,6 @@ float CBaseHLCombatWeapon::CalcViewmodelBob( void )
 		//NOTENOTE: We don't use this return value in our case (need to restructure the calculation function setup!)
 		return 0.0f;
 	}
-	static	float bobtime;
-	static	float lastbobtime;
-	float	cycle;
 	
 	CBasePlayer *player = ToBasePlayer( GetOwner() );
 	//Assert( player );
