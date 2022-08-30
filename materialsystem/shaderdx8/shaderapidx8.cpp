@@ -2462,7 +2462,7 @@ static inline int ReadHexValue( KeyValues *pVal, const char *pName )
 	}
 
 	char *pTemp;
-	int nVal = strtol( pString, &pTemp, 16 );
+	int nVal = strtol( pString, &pTemp, 10 ); // VXP: Previously was 16, but this is stupid, since m_flValue already contains converted value
 	return (pTemp != pString) ? nVal : -1;
 }
 
