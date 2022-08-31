@@ -404,6 +404,11 @@ class CEngineClient : public IVEngineClient
 		return ::Con_IsVisible();
 	}
 
+	bool GameUI_IsVisible( void )
+	{
+		return ::GameUI_IsVisible();
+	}
+
 	int GetPlayer( void )
 	{
 		return cl.playernum  + 1;

@@ -26,6 +26,7 @@ void Con_Shutdown (void);   // Free overlay line buffer.
 void Con_ClearNotify (void);
 
 bool Con_IsVisible();
+bool GameUI_IsVisible();
 
 vgui::Panel* Con_GetConsolePanel();
 

@@ -436,6 +436,11 @@ bool Con_IsVisible()
 	return (VGui_IsConsoleVisible());	
 }
 
+bool GameUI_IsVisible()
+{
+	return (VGui_IsGameUIVisible());
+}
+
 
 
 void Con_NPrintf( int idx, char *fmt, ... )

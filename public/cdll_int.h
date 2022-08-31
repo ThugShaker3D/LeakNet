@@ -152,7 +152,10 @@ public:
 
 	// text message system
 	virtual client_textmessage_t	*TextMessageGet( const char *pName ) = 0;
+
+	// VXP: Visibility
 	virtual bool				Con_IsVisible( void ) = 0;
+	virtual bool				GameUI_IsVisible( void ) = 0;
 
 	// Get the local player index. Returns 0 if it can't be found.
 	virtual int					GetPlayer( void )=0;
