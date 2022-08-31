@@ -121,26 +121,31 @@ void CFPSPanel::Paint()
 	int i = 0;
 	int x = 2;
 
-	if ( cl_showfps.GetInt() && gpGlobals->absoluteframetime > 0.0 )
-	{
+	const float NewWeight = 0.1f;
+	static float AverageFPS = -1;
+	static int high = -1;
+	static int low = -1;
+	C_BasePlayer *player;
+	Vector vel( 0, 0, 0 );
+
+	float frametimeAbs = gpGlobals->absoluteframetime;
+
+	if ( engine->Con_IsVisible() )
 		i++;
 
-
-		static float AverageFPS = -1;
-		static int high = -1;
-		static int low = -1;
-		if( cl_showfps.GetInt() == 2 )
+	if ( cl_showfps.GetInt() && frametimeAbs > 0.0 )
+	{
+		if ( cl_showfps.GetInt() == 2 )
 		{
+			float NewFrame = 1.f / frametimeAbs;
 
-			const float NewWeight  = 0.1f;
-			float NewFrame = 1.f / gpGlobals->absoluteframetime;
-
-			if( AverageFPS < 0.f )
+			if ( AverageFPS < 0.f )
 			{
 				AverageFPS = NewFrame;
 				high = (int)AverageFPS;
 				low = (int)AverageFPS;
-			} else
+			}
+			else
 			{				
 				AverageFPS *= ( 1.f - NewWeight ) ;
 				AverageFPS += ( ( NewFrame ) * NewWeight );
@@ -151,36 +156,51 @@ void CFPSPanel::Paint()
 			if( NewFrameInt > high ) high = NewFrameInt;	
 
 			
-			g_pMatSystemSurface->DrawColoredText( m_hFont, x, 2, 255, 255, 255, 255, "%3i fps (%3i, %3i) on %s", (int)AverageFPS, low, high, engine->GetLevelName() );
-
-		} else
+			g_pMatSystemSurface->DrawColoredText( m_hFont, x, 2 + i * ( vgui::surface()->GetFontTall( m_hFont ) + 2 ),
+												  255, 255, 255, 255,
+												  "%3i fps (%3i, %3i) on %s",
+												  (int)AverageFPS, low, high, engine->GetLevelName() );
+		}
+		else
 		{
 			AverageFPS = -1;
-			g_pMatSystemSurface->DrawColoredText( m_hFont, x, 2, 255, 255, 255, 255, "%3i fps on %s", 
-				(int)(1.f / gpGlobals->absoluteframetime), engine->GetLevelName() );
+			g_pMatSystemSurface->DrawColoredText( m_hFont, x, 2 + i * ( vgui::surface()->GetFontTall( m_hFont ) + 2 ),
+												  255, 255, 255, 255,
+												  "%3i fps on %s",
+												  (int)(1.f / frametimeAbs), engine->GetLevelName() );
 		}
+
+		i++;
 	}
 
 	if ( cl_showpos.GetInt() )
 	{
+		// Player position
 		g_pMatSystemSurface->DrawColoredText( m_hFont, x, 2 + i * ( vgui::surface()->GetFontTall( m_hFont ) + 2 ), 
-			255, 255, 255, 255, 
-			"pos:  %.2f %.2f %.2f", 
-			MainViewOrigin().x, MainViewOrigin().y, MainViewOrigin().z );
-
+											  255, 255, 255, 255, 
+											  "pos:  %.2f %.2f %.2f", 
+											  MainViewOrigin().x, MainViewOrigin().y, MainViewOrigin().z );
 		i++;
 
-		Vector vel( 0, 0, 0 );
-		C_BasePlayer *player = C_BasePlayer::GetLocalPlayer();
+		// Player angles
+		g_pMatSystemSurface->DrawColoredText( m_hFont, x, 2 + i * (vgui::surface()->GetFontTall( m_hFont ) + 2),
+											  255, 255, 255, 255,
+											  "ang:  %.2f %.2f %.2f",
+											  MainViewAngles().x, MainViewAngles().y, MainViewAngles().z );
+		i++;
+
+		vel = vec3_origin;
+		player = C_BasePlayer::GetLocalPlayer();
 		if ( player )
 		{
 			vel = player->GetLocalVelocity();
 		}
 
+		// Player velocity
 		g_pMatSystemSurface->DrawColoredText( m_hFont, x, 2 + i * ( vgui::surface()->GetFontTall( m_hFont ) + 2 ), 
-			255, 255, 255, 255, 
-			"vel:  %.2f", 
-			vel.Length() );
+											  255, 255, 255, 255, 
+											  "vel:  %.2f", 
+											  vel.Length() );
 	}
 }
 
