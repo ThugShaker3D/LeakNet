@@ -885,17 +885,12 @@ bool VGui_IsShiftKeyDown( void )
 
 bool VGui_IsInLevel()
 {
-	if ( staticUIFuncs )
-	{
-		return staticUIFuncs->IsInLevel();
-	}
+	return staticUIFuncs && staticUIFuncs->IsInLevel();
+//	return staticUIFuncs ? staticUIFuncs->IsInLevel() : false; // VXP: Or we can do it that way too
 }
 
 bool VGui_IsInBackgroundLevel()
 {
-	if ( staticUIFuncs )
-	{
-		return staticUIFuncs->IsInBackgroundLevel();
-	}
+	return staticUIFuncs && staticUIFuncs->IsInBackgroundLevel();
 }
 
