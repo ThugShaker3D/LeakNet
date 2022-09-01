@@ -833,3 +833,9 @@ void CViewRender::Render( vrect_t *rect )
 	AllowCurrentViewAccess( false );
 }
 
+CON_COMMAND( getpos, "dump position and angles to the console" )
+{
+	Warning( "setpos %f %f %f;", MainViewOrigin().x, MainViewOrigin().y, MainViewOrigin().z );
+	Warning( "setang %f %f %f\n", MainViewAngles().x, MainViewAngles().y, MainViewAngles().z );
+}
+
