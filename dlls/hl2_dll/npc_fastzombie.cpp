@@ -141,12 +141,12 @@ envelopePoint_t envFastZombieVolumeFrenzy[] =
 //=========================================================
 // animation events
 //=========================================================
-#define		FASTZOMBIE_AE_LEAP			50
-#define		FASTZOMBIE_AE_GALLOP_LEFT	51
-#define		FASTZOMBIE_AE_GALLOP_RIGHT	52
+int FASTZOMBIE_AE_LEAP         = 50;
+int FASTZOMBIE_AE_GALLOP_LEFT  = 51;
+int FASTZOMBIE_AE_GALLOP_RIGHT = 52;
 
-#define		FASTZOMBIE_AE_CLIMB_LEFT	60
-#define		FASTZOMBIE_AE_CLIMB_RIGHT	61
+int FASTZOMBIE_AE_CLIMB_LEFT   = 60;
+int FASTZOMBIE_AE_CLIMB_RIGHT  = 61;
 
 //=========================================================
 // tasks
@@ -944,56 +944,65 @@ int CFastZombie::RangeAttack1Conditions( float flDot, float flDist )
 //-----------------------------------------------------------------------------
 void CFastZombie::HandleAnimEvent( animevent_t *pEvent )
 {
-	switch ( pEvent->event )
+	if ( pEvent->event == FASTZOMBIE_AE_CLIMB_LEFT )
 	{
-	case FASTZOMBIE_AE_CLIMB_LEFT:
-	case FASTZOMBIE_AE_CLIMB_RIGHT:
+	}
+
+	if ( pEvent->event == FASTZOMBIE_AE_CLIMB_RIGHT )
+	{
 		if( ++m_iClimbCount % 3 == 0 )
 		{
 			ENVELOPE_CONTROLLER.SoundChangePitch( m_pLayer2, random->RandomFloat( 100, 150 ), 0.0 );
 			ENVELOPE_CONTROLLER.SoundPlayEnvelope( m_pLayer2, SOUNDCTRL_CHANGE_VOLUME, envFastZombieVolumeClimb, ARRAYSIZE(envFastZombieVolumeClimb) );
 		}
-		break;
+		return;
+	}
 
-	case FASTZOMBIE_AE_LEAP:
+	if ( pEvent->event == FASTZOMBIE_AE_LEAP )
+	{
 		LeapAttack();
-		break;
-	
-	case FASTZOMBIE_AE_GALLOP_LEFT:
-		{
-			EmitSound( "NPC_FastZombie.GallopLeft" );
-		}
-		break;
+		return;
+	}
 
-	case FASTZOMBIE_AE_GALLOP_RIGHT:
-		{
-			EmitSound( "NPC_FastZombie.GallopRight" );
-		}
-		break;
+	if ( pEvent->event == FASTZOMBIE_AE_GALLOP_LEFT )
+	{
+		EmitSound( "NPC_FastZombie.GallopLeft" );
+		return;
+	}
 
-	case ZOMBIE_AE_ATTACK_RIGHT:
+	if ( pEvent->event == FASTZOMBIE_AE_GALLOP_RIGHT )
+	{
+		EmitSound( "NPC_FastZombie.GallopRight" );
+		return;
+	}
+
+	if ( pEvent->event == ZOMBIE_AE_ATTACK_RIGHT )
 	{
 		Vector right;
+
 		AngleVectors( GetLocalAngles(), NULL, &right, NULL );
 		right = right * -50;
 
-		ClawAttack( 50, 3, QAngle( -3, -5, -3 ), right );
-		break;
+		QAngle qa( -3, -5, -3 );
+
+		ClawAttack( 50, 3, qa, right );
+		return;
 	}
 
-	case ZOMBIE_AE_ATTACK_LEFT:
+	if ( pEvent->event == ZOMBIE_AE_ATTACK_LEFT )
 	{
 		Vector right;
+
 		AngleVectors( GetLocalAngles(), NULL, &right, NULL );
 		right = right * 50;
-		ClawAttack( 50, 3, QAngle( -3, 5, -3 ), right );
-		break;
+
+		QAngle qa( -3, 5, -3 );
+
+		ClawAttack( 50, 3, qa, right );
+		return;
 	}
 
-	default:
-		BaseClass::HandleAnimEvent( pEvent );
-		break;
-	}
+	BaseClass::HandleAnimEvent( pEvent );
 }
 
 
@@ -1300,8 +1309,9 @@ void CFastZombie::LeapAttackTouch( CBaseEntity *pOther )
 	Vector forward;
 	AngleVectors( GetLocalAngles(), &forward );
 	QAngle qaPunch( 15, random->RandomInt(-5,5), random->RandomInt(-5,5) );
+	Vector vecPunch = forward * 500;
 	
-	ClawAttack( 50, 5, qaPunch, forward * 500 );
+	ClawAttack( 50, 5, qaPunch, vecPunch );
 
 	SetTouch( NULL );
 }

@@ -1,13 +1,33 @@
 //-----------------------------------------------------------------------------
 // This is just a little redirection tool so I can get all the dlls in bin
 //-----------------------------------------------------------------------------
+#ifdef _WIN32
 
 #include <windows.h>
 #include <stdio.h>
 #include <assert.h>
 
+#elif _LINUX
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <dlfcn.h>
+#include <limits.h>
+#include <string.h>
+#define MAX_PATH PATH_MAX
+
+#else
+#error
+#endif
+
+#ifdef _WIN32
 typedef int (*LauncherMain_t)( HINSTANCE hInstance, HINSTANCE hPrevInstance, 
 							  LPSTR lpCmdLine, int nCmdShow );
+#elif _LINUX
+typedef int (*LauncherMain_t)( int argc, char **argv );
+#else
+#error
+#endif
 
 //-----------------------------------------------------------------------------
 // Purpose: Return the directory where this .exe is running from
@@ -44,6 +64,7 @@ static char *GetBaseDir( const char *pszBuffer )
 	return basedir;
 }
 
+#ifdef _WIN32
 int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow )
 {
 	// Must add 'bin' to the path....
@@ -85,4 +106,29 @@ int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdL
 	LauncherMain_t main = (LauncherMain_t)GetProcAddress( launcher, "LauncherMain" );
 	return main( hInstance, hPrevInstance, lpCmdLine, nCmdShow );
 }
+#elif _LINUX
 
+int main( int argc, char *argv[] )
+{
+	void *launcher = dlopen("bin/launcher.so", RTLD_NOW );
+	if ( !launcher )
+	{
+		fprintf( stderr, "Failed to load the launcher\n" );
+		return 0;
+	}
+
+	LauncherMain_t lmain = (LauncherMain_t)dlsym( launcher, "LauncherMain" );
+	if ( !lmain )
+	{
+		fprintf( stderr, "Failed to load the launcher entry proc\n" );
+		return 0;
+	}
+
+	return lmain( argc, argv );
+}
+
+#else
+
+#error 
+
+#endif

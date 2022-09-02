@@ -23,18 +23,18 @@
 //
 // Animation events.
 //
-#define	ZOMBIE_AE_ATTACK_RIGHT		0x01
-#define	ZOMBIE_AE_ATTACK_LEFT		0x02
-#define	ZOMBIE_AE_ATTACK_BOTH		0x03
-#define ZOMBIE_AE_SWATITEM			10
-#define ZOMBIE_AE_STARTSWAT			11
-#define ZOMBIE_AE_STEP_LEFT			16 // Footsteps sounds
-#define ZOMBIE_AE_STEP_RIGHT		17
-#define ZOMBIE_AE_SCUFF_LEFT		18 // foot drags, scuff sound
-#define ZOMBIE_AE_SCUFF_RIGHT		19
-#define ZOMBIE_AE_ATTACK_SCREAM		20
-#define ZOMBIE_AE_GET_UP			21 // for scripted get-ups
-#define ZOMBIE_AE_POUND				22 // pounding walls/doors/obstacles
+extern int ZOMBIE_AE_ATTACK_RIGHT;
+extern int ZOMBIE_AE_ATTACK_LEFT;
+extern int ZOMBIE_AE_ATTACK_BOTH;
+extern int ZOMBIE_AE_SWATITEM;
+extern int ZOMBIE_AE_STARTSWAT;
+extern int ZOMBIE_AE_STEP_LEFT;
+extern int ZOMBIE_AE_STEP_RIGHT;
+extern int ZOMBIE_AE_SCUFF_LEFT;
+extern int ZOMBIE_AE_SCUFF_RIGHT;
+extern int ZOMBIE_AE_ATTACK_SCREAM;
+extern int ZOMBIE_AE_GET_UP;
+extern int ZOMBIE_AE_POUND;
 
 
 #define ZOMBIE_BODYGROUP_HEADCRAB	1	// The crab on our head
