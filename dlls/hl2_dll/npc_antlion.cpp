@@ -58,21 +58,19 @@ ConVar	sk_antlion_jump_damage( "sk_antlion_jump_damage", "0" );
 extern ConVar bugbait_radius;
 
 //Animation events
-//#define ANTLION_AE_					11
-#define	ANTLION_AE_FOOTSTEP_SOFT		12	//Soft footstep
-#define	ANTLION_AE_FOOTSTEP				13	//Normal footstep
-#define	ANTLION_AE_FOOTSTEP_HEAVY		14	//Hard footstep
-#define ANTLION_AE_MELEE_HIT1			15	//Melee hit, one arm
-#define ANTLION_AE_MELEE_HIT2			16	//Melee hit, both arms
-//#define ANTLION_AE_					17
-#define	ANTLION_AE_START_JUMP			18	//Start of the jump
-#define	ANTLION_AE_BURROW_IN			19	//Burrowing in
-#define	ANTLION_AE_BURROW_OUT			20	//Burrowing out
-#define	ANTLION_AE_VANISH				21	//Vanish (invis and not solid)
-#define	ANTLION_AE_OPEN_WINGS			22	//Open wings (sound and bodygroup)
-#define	ANTLION_AE_CLOSE_WINGS			23  //Close wings (sound and bodygroup)
-#define	ANTLION_AE_MELEE1_SOUND			24
-#define	ANTLION_AE_MELEE2_SOUND			25
+int ANTLION_AE_FOOTSTEP_SOFT  = 12;
+int ANTLION_AE_FOOTSTEP       = 13;
+int ANTLION_AE_FOOTSTEP_HEAVY = 14;
+int ANTLION_AE_MELEE_HIT1     = 15;
+int ANTLION_AE_MELEE_HIT2     = 16;
+int ANTLION_AE_START_JUMP     = 18;
+int ANTLION_AE_BURROW_IN      = 19;
+int ANTLION_AE_BURROW_OUT     = 20;
+int ANTLION_AE_VANISH         = 21;
+int ANTLION_AE_OPEN_WINGS     = 22;
+int ANTLION_AE_CLOSE_WINGS    = 23;
+int ANTLION_AE_MELEE1_SOUND   = 24;
+int ANTLION_AE_MELEE2_SOUND   = 25;
 
 //Attack range definitions
 #define	ANTLION_MELEE1_RANGE		100.0f
@@ -590,19 +588,20 @@ void CNPC_Antlion::MeleeAttack( float distance, float damage, QAngle &viewPunch,
 //-----------------------------------------------------------------------------
 void CNPC_Antlion::HandleAnimEvent( animevent_t *pEvent )
 {
-	switch ( pEvent->event )
+	if ( pEvent->event == ANTLION_AE_OPEN_WINGS )
 	{
-	case ANTLION_AE_OPEN_WINGS:
 		SetWings( true );
 		return;
-		break;
+	}
 
-	case ANTLION_AE_CLOSE_WINGS:
+	if ( pEvent->event == ANTLION_AE_CLOSE_WINGS )
+	{
 		SetWings( false );
 		return;
-		break;
+	}
 
-	case ANTLION_AE_VANISH:
+	if ( pEvent->event == ANTLION_AE_VANISH )
+	{
 		AddSolidFlags( FSOLID_NOT_SOLID );
 		m_takedamage	= DAMAGE_NO;
 		m_fEffects		|= EF_NODRAW;
@@ -611,10 +610,10 @@ void CNPC_Antlion::HandleAnimEvent( animevent_t *pEvent )
 		SetWings( false );
 
 		return;
-		break;
+	}
 
-	case ANTLION_AE_BURROW_IN:
-		{
+	if ( pEvent->event == ANTLION_AE_BURROW_IN )
+	{
 		//Burrowing sound
 		EmitSound( "NPC_Antlion.BurrowIn" );
 
@@ -630,11 +629,10 @@ void CNPC_Antlion::HandleAnimEvent( animevent_t *pEvent )
 		}
 
 		return;
-		}
-		break;
+	}
 
-	case ANTLION_AE_BURROW_OUT:	
-		{
+	if ( pEvent->event == ANTLION_AE_BURROW_OUT )
+	{
 		EmitSound( "NPC_Antlion.BurrowOut" );
 
 		//Shake the screen
@@ -647,57 +645,58 @@ void CNPC_Antlion::HandleAnimEvent( animevent_t *pEvent )
 		RemoveFlag( FL_NOTARGET );
 
 		return;
-		}
-		break;
+	}
 
-	case ANTLION_AE_FOOTSTEP_SOFT:
-		{
+	if ( pEvent->event == ANTLION_AE_FOOTSTEP_SOFT )
+	{
 		EmitSound( "NPC_Antlion.FootstepSoft" );
 		return;
-		}
-		break;
-	
-	case ANTLION_AE_FOOTSTEP:
-		{
-		EmitSound( "NPC_Antlion.Footstep" );return;
-		}
-		break;
+	}
 
-	case ANTLION_AE_FOOTSTEP_HEAVY:
-		{
-			EmitSound( "NPC_Antlion.FootstepHeavy" );
-			return;
-		}
-		break;
-
-	case ANTLION_AE_MELEE_HIT1:
-		MeleeAttack( ANTLION_MELEE1_RANGE, sk_antlion_swipe_damage.GetFloat(), QAngle( 20.0f, 0.0f, -12.0f ), Vector( -250.0f, 1.0f, 1.0f ) );
+	if ( pEvent->event == ANTLION_AE_FOOTSTEP )
+	{
+		EmitSound( "NPC_Antlion.Footstep" );
 		return;
-		break;
+	}
 
-	case ANTLION_AE_MELEE_HIT2:
-		MeleeAttack( ANTLION_MELEE1_RANGE, sk_antlion_swipe_damage.GetFloat(), QAngle( 20.0f, 0.0f, 0.0f ), Vector( -350.0f, 1.0f, 1.0f ) );
+	if ( pEvent->event == ANTLION_AE_FOOTSTEP_HEAVY )
+	{
+		EmitSound( "NPC_Antlion.FootstepHeavy" );
 		return;
-		break;
+	}
 
-	case ANTLION_AE_MELEE1_SOUND:
-		{
-			EmitSound( "NPC_Antlion.MeleeAttackSingle" );
-			return;
-		}
-		break;
+	if ( pEvent->event == ANTLION_AE_MELEE_HIT1 )
+	{
+		QAngle qa( 20.0f, 0.0f, -12.0f );
+		Vector vec( -250.0f, 1.0f, 1.0f );
+		MeleeAttack( ANTLION_MELEE1_RANGE, sk_antlion_swipe_damage.GetFloat(), qa, vec );
+		return;
+	}
 
-	case ANTLION_AE_MELEE2_SOUND:
-		{
-			EmitSound( "NPC_Antlion.MeleeAttackDouble" );
-			return;
-		}
-		break;
+	if ( pEvent->event == ANTLION_AE_MELEE_HIT2 )
+	{
+		QAngle qa( 20.0f, 0.0f, -12.0f );
+		Vector vec( -350.0f, 1.0f, 1.0f );
+		MeleeAttack( ANTLION_MELEE1_RANGE, sk_antlion_swipe_damage.GetFloat(), qa, vec );
+		return;
+	}
 
-	case ANTLION_AE_START_JUMP:
+	if ( pEvent->event == ANTLION_AE_MELEE1_SOUND )
+	{
+		EmitSound( "NPC_Antlion.MeleeAttackSingle" );
+		return;
+	}
+
+	if ( pEvent->event == ANTLION_AE_MELEE2_SOUND )
+	{
+		EmitSound( "NPC_Antlion.MeleeAttackDouble" );
+		return;
+	}
+
+	if ( pEvent->event == ANTLION_AE_START_JUMP )
+	{
 		StartJump();
 		return;
-		break;
 	}
 
 	BaseClass::HandleAnimEvent( pEvent );
