@@ -291,6 +291,7 @@ Vector CCSPlayer::FireBullets3(
 					vecEnd = vecSrc + (vecDir * flDistance);
 
 					CTakeDamageInfo info( pevAttacker, pevAttacker, iCurrentDamage, iDamageType );
+					CalculateBulletDamageForce(&info, iBulletType, vecDir, tr.endpos);
 					pEntity->DispatchTraceAttack( info, vecDir, &tr );
 					
 					iCurrentDamage *= flDamageModifier;
@@ -302,6 +303,7 @@ Vector CCSPlayer::FireBullets3(
 					vecEnd = vecSrc + (vecDir * flDistance);
 
 					CTakeDamageInfo info( pevAttacker, pevAttacker, iCurrentDamage, iDamageType );
+					CalculateBulletDamageForce(&info, iBulletType, vecDir, tr.endpos);
 					pEntity->DispatchTraceAttack( info, vecDir, &tr );
 					
 					iCurrentDamage *= 0.75;

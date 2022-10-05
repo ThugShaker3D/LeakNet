@@ -49,8 +49,8 @@ public:
 	void PrimaryAttack();
 	void SecondaryAttack();
 	void WeaponAnimation( int iAnimation );
-	int Stab (int fFirst );
-	int Swing( int fFirst );
+	bool Stab (int fFirst );
+	bool Swing( int fFirst );
 	bool Deploy();
 	void Holster( int skiplocal = 0 );
 	bool CanDrop();
@@ -61,6 +61,8 @@ public:
 public:
 	
 	trace_t m_trHit;
+	EHANDLE m_pTraceHitEnt;
+
 	CNetworkVar( int, m_iSwing );
 
 

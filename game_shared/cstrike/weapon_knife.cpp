@@ -182,7 +182,24 @@ void CKnife::SecondaryAttack()
 
 void CKnife::Smack()
 {
-	UTIL_ImpactTrace( &m_trHit, DMG_BULLET );
+	if ( !GetPlayerOwner() )
+		return;
+
+//	UTIL_ImpactTrace( &m_trHit, DMG_BULLET );
+
+	// VXP: This below essentially is just like UTIL_ImpactTrace, but using the m_pTraceHitEnt
+	m_trHit.m_pEnt = m_pTraceHitEnt;
+	CBaseEntity *pEntity = m_trHit.m_pEnt;
+
+	// Is the entity valid, is the surface sky?
+	if ( !pEntity || (m_trHit.surface.flags & SURF_SKY) )
+		return;
+
+	if (m_trHit.fraction == 1.0)
+		return;
+
+	pEntity->ImpactTrace( &m_trHit, DMG_BULLET, NULL );
+
 	//DecalGunshot( &m_trHit, BULLET_PLAYER_CROWBAR, false, pPlayer->pev, false );
 }
 
@@ -214,11 +231,11 @@ void CKnife::WeaponIdle()
 }
 
 
-int CKnife::Swing( int fFirst )
+bool CKnife::Swing( int fFirst )
 {
 	CCSPlayer *pPlayer = GetPlayerOwner();
 
-	int fDidHit = false;
+	bool bDidHit = false;
 
 	Vector vForward;
 	AngleVectors( pPlayer->EyeAngles(), &vForward );
@@ -288,7 +305,7 @@ int CKnife::Swing( int fFirst )
 	else
 	{
 		// hit
-		fDidHit = true;
+		bDidHit = true;
 
 		if ( pPlayer->HasShield() == false )
 		{
@@ -396,17 +413,17 @@ int CKnife::Swing( int fFirst )
 		//ResetPlayerShieldAnim();
 	}
 	
-	return fDidHit;
+	return bDidHit;
 }
 
 
 
-int CKnife::Stab( int fFirst )
+bool CKnife::Stab( int fFirst )
 {
 	CCSPlayer *pPlayer = GetPlayerOwner();
 
 
-	int fDidHit = false;
+	bool bDidHit = false;
 
 	trace_t tr;
 
@@ -455,7 +472,7 @@ int CKnife::Stab( int fFirst )
 	else
 	{
 		// hit
-		fDidHit = true;
+		bDidHit = true;
 		
 		//SendWeaponAnim( KNIFE_STABHIT, UseDecrement() ? 1: 0 );
 		SendWeaponAnim( FilterKnifeActivity( ACT_VM_SWINGHIT ) );
@@ -539,12 +556,16 @@ int CKnife::Stab( int fFirst )
 #endif
 		// delay the decal a bit
 		m_trHit = tr;
+
+		// Store the ent in an EHANDLE, just in case it goes away by the time we get into our think function.
+		m_pTraceHitEnt = tr.m_pEnt;
+
 		SetThink( &CKnife::Smack );
 		SetNextThink( gpGlobals->curtime + 0.2 );
 
 		//pPlayer->m_iWeaponVolume = flVol * KNIFE_WALLHIT_VOLUME;
 	}
-	return fDidHit;
+	return bDidHit;
 }
 
 
