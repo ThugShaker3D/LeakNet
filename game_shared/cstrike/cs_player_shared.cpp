@@ -282,33 +282,30 @@ Vector CCSPlayer::FireBullets3(
 			//int iDamageType = CSGameRules()->GetAmmoDef()->DamageType( iBulletType );
 			UTIL_ImpactTrace( &tr, iDamageType );
 
-			// Apply damage. Server only.
-			#ifndef CLIENT_DLL			
-				if ( (tr.m_pEnt->GetSolid() == SOLID_BSP) && ( iPenetration != 0 ) )
-				{
-					vecSrc = tr.endpos + (vecDir * iPenetrationPower);
-					flDistance = (flDistance - flCurrentDistance) * 0.5;
-					vecEnd = vecSrc + (vecDir * flDistance);
+#ifndef CLIENT_DLL // Apply damage. Server only.	
+			float flDistanceMultiplier = 1.0f;
 
-					CTakeDamageInfo info( pevAttacker, pevAttacker, iCurrentDamage, iDamageType );
-					CalculateBulletDamageForce(&info, iBulletType, vecDir, tr.endpos);
-					pEntity->DispatchTraceAttack( info, vecDir, &tr );
-					
-					iCurrentDamage *= flDamageModifier;
-				}
-				else
-				{
-					vecSrc = tr.endpos + (vecDir * 42);
-					flDistance = (flDistance - flCurrentDistance) * 0.75;
-					vecEnd = vecSrc + (vecDir * flDistance);
+			if ( (tr.m_pEnt->GetSolid() == SOLID_BSP) && ( iPenetration != 0 ) )
+			{
+				flDistanceMultiplier = 0.5f;
+			}
+			else
+			{
+				iPenetrationPower = 42;
+				flDistanceMultiplier = 0.75f;
+				flDamageModifier = 0.75f;
+			} 
 
-					CTakeDamageInfo info( pevAttacker, pevAttacker, iCurrentDamage, iDamageType );
-					CalculateBulletDamageForce(&info, iBulletType, vecDir, tr.endpos);
-					pEntity->DispatchTraceAttack( info, vecDir, &tr );
-					
-					iCurrentDamage *= 0.75;
-				} 
-			#endif
+			vecSrc = tr.endpos + (vecDir * iPenetrationPower);
+			flDistance = (flDistance - flCurrentDistance) * flDistanceMultiplier;
+			vecEnd = vecSrc + (vecDir * flDistance);
+
+			CTakeDamageInfo info(pevAttacker, pevAttacker, iCurrentDamage, iDamageType);
+			CalculateBulletDamageForce(&info, iBulletType, vecDir, tr.endpos);
+			pEntity->DispatchTraceAttack(info, vecDir, &tr);
+
+			iCurrentDamage *= flDamageModifier;
+#endif
 		}
 		else
 		{
