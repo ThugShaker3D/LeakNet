@@ -8,6 +8,12 @@
 #include "cbase.h"
 #include "hl1_basecombatweapon_shared.h"
 
+BEGIN_DATADESC( CBaseHL1CombatWeapon )
+
+	DEFINE_ENTITYFUNC( CBaseHL1CombatWeapon, FallThink ),
+
+END_DATADESC()
+
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------

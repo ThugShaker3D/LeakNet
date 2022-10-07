@@ -33,6 +33,8 @@ public:
 	void SetObjectCollisionBox( void );
 	void FallInit( void );						// prepare to fall to the ground
 	void FallThink( void );						// make the weapon fall to the ground after spawning
+
+	DECLARE_DATADESC();
 #endif
 };
 

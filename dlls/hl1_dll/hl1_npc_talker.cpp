@@ -37,6 +37,8 @@ BEGIN_DATADESC( CHL1NPCTalker )
 	DEFINE_ENTITYFUNC( CHL1NPCTalker, Touch ),
 	DEFINE_FIELD( CHL1NPCTalker, m_bInBarnacleMouth,	FIELD_BOOLEAN ),
 
+	DEFINE_USEFUNC( CHL1NPCTalker, FollowerUse ),
+
 END_DATADESC()
 
 void CHL1NPCTalker::RunTask( const Task_t *pTask )
