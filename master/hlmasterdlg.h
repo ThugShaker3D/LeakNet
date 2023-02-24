@@ -16,12 +16,13 @@ class CHLMasterDlg : public CDialog
 // Construction
 public:
 	void Packet_RequestsBatch( void );
-	void Packet_WONMonitor( void );
 
 	int VerToInt( const char *pszVersion );
 	BOOL IsLessThan( const char *pszUser, const char *pszServer );
 	BOOL IsEqualTo( const char *pszStringA, const char *pszStringB );
+#if defined(_STEAM_HLMASTER)
 	void ParseVersion( void );
+#endif
 	CHLMasterDlg( int nMasterPort, 
 					BOOL bGenerateLogs,
 					CString strLocalIPAddress,
@@ -58,17 +59,14 @@ public:
 	void GetPacketCommand (void);
 	void PacketCommand();
 
-	void Peer_Heartbeat( sv_t *sv );
 	void Peer_Heartbeat2( sv_t *sv );
 	void Peer_Shutdown( sv_t *sv );
 	void Packet_GetPeerMessage( void );
-	void Peer_GetHeartbeat( void );
 	void Peer_GetHeartbeat2( void );
 	void Peer_GetShutdown( void );
 
 	void Packet_GetChallenge (void);
 	void Packet_GetMasterServers ();
-	void Packet_Heartbeat();
 	void Packet_Heartbeat2();
 	void Packet_Shutdown();
 	void Packet_GetServers();
@@ -210,6 +208,7 @@ private:
 	void FreeGameServers( void );
 	int HashServer( netadr_t *address );
 
+#if defined( _STEAM_HLMASTER )
 	char m_szHLVersion[32];
 	char m_szCSVersion[32];
 	char m_szTFCVersion[32];
@@ -217,6 +216,7 @@ private:
 	char m_szOpForVersion[32];
 	char m_szRicochetVersion[32];
 	char m_szDODVersion[32];
+#endif
 
 	int  m_nUsers;
 	int  m_nServerCount;
@@ -225,7 +225,4 @@ private:
 	int	 m_nLanServerCount;
 	int	 m_nLanUsers;
 	int  m_nLanBotCount;
-
-
-
 };

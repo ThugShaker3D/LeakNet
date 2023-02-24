@@ -24,11 +24,10 @@ static double		curtime = 0.0;
 static double		lastcurtime = 0.0;
 static int			lowshift;
 
-int CURRENT_MASTER_PROTOCOL = PROTOCOL_VERSION;
-
 #define LOAD_MIN		2000
 #define SV_PER_PKT ( 1500 / 6 )
 #define MAX_PACKETS_ALLOWED 8
+#define UPDATE_STATS_TIME 15.0f
 
 #include "archtypes.h"     // DAL
 #include "crc.h"
@@ -297,72 +296,6 @@ double Sys_FloatTime (void)
 }
 
 
-void CHLMasterDlg::Peer_GetHeartbeat( void )
-{
-	// Read in an ip address as 6 bytes
-	unsigned char ip[4];
-	unsigned short port;
-	int i;
-	int nusers;
-	char *pgamedir = NULL;
-	char *pinfo = NULL;
-	char gamedir [ 1024 ];
-	char szAddress[ 256 ];
-	sv_t *sv;
-	netadr_t svadr;
-	BOOL bNewServer = FALSE;
-
-	for ( i = 0; i < 4; i++ )
-		ip[i] = MSG_ReadByte();
-
-	port = ntohs((unsigned short)MSG_ReadShort());
-
-	sprintf( szAddress, "%i.%i.%i.%i:%i", (int)ip[0], (int)ip[1], (int)ip[2], (int)ip[3], (int)port );
-	
-	svadr = StringToAdr( szAddress );
-
-	nusers = (int)MSG_ReadShort();
-
-	sprintf( gamedir, "valve" );
-	
-	pgamedir = MSG_ReadString();
-	if ( pgamedir && pgamedir[0] )
-		strcpy( gamedir, pgamedir );
-
-	_strlwr( gamedir );
-
-	pinfo = MSG_ReadString();
-
-	// Find it in the list
-	sv = FindServerByAddress( &svadr );
-
-	if (!sv)
-	{	
-		int h;
-		sv = (sv_t *)malloc(sizeof(*sv));
-		memset (sv, 0, sizeof(*sv));
-		sv->address = svadr;
-
-		// Assign the unique id.
-		sv->uniqueid = m_nUniqueID++;
-
-		h = HashServer( &svadr );
-
-		sv->next = servers[ h ];
-		servers[ h ] = sv;
-		bNewServer = TRUE; // Try and send it the master's public key
-	}
-
-	sv->time = (int)Sys_FloatTime();
-
-	SetCriteria( &sv->gamedir, gamedir );
-	
-	sv->players = nusers;
-	
-	strcpy( sv->info, pinfo );
-	sv->info_length = strlen( sv->info ) + 1;
-}
-
 void CHLMasterDlg::Peer_GetHeartbeat2( void )
 {
 	// Read in an ip address as 6 bytes
@@ -440,8 +373,7 @@ void CHLMasterDlg::Peer_GetHeartbeat2( void )
 	_strlwr( map );
 	_strlwr( os );
 
-	// protocol != 1 for Sony stand-alone game support...1.1.1.0 engine license (EricS)
-	if ( !islan && !m_bAllowOldProtocols && ( protocol != CURRENT_MASTER_PROTOCOL ) && ( protocol != 1 ) ) 
+	if ( !islan && !m_bAllowOldProtocols && protocol != PROTOCOL_VERSION ) 
 	{
 		return;
 	}
@@ -532,64 +464,6 @@ void CHLMasterDlg::Peer_GetShutdown( void )
 		{
 			svp = &sv->next;
 		}
-	}
-}
-
-void CHLMasterDlg::Peer_Heartbeat( sv_t *sv )
-{
-	// Send it to other masters
-	unsigned char msgbuf[ 2048 ], *pch;
-	int i = 0;
-	sv_t *masters;
-
-	// Construct the appropriate message:
-	*( unsigned char *)&msgbuf[i] = M2M_MSG;
-	i += sizeof( unsigned char );
-
-	*( unsigned char *)&msgbuf[i] = PEER_HEARTBEAT;
-	i += sizeof( unsigned char );
-
-	// Now send the ip address
-	*( unsigned int *)&msgbuf[i] = sv->address.sin_addr.s_addr;
-	i += sizeof ( unsigned int );
-
-	*( unsigned short *)&msgbuf[i] = sv->address.sin_port;
-	i += sizeof( unsigned short );
-
-	// Now write # of users
-	*( unsigned short *)&msgbuf[i] = (unsigned short)sv->players;
-	i += sizeof( unsigned short );
-
-	// Now write the basedir
-	pch = (unsigned char *)sv->gamedir.value;
-
-	while ( *pch )
-	{
-		*( unsigned char *)&msgbuf[i++] = *pch++;
-	}
-
-	// Terminal zero
-	*( unsigned char *)&msgbuf[i++] = '\0';
-
-	// Now write the info string
-	pch = (unsigned char *)sv->info;
-	while ( *pch )
-	{
-		*( unsigned char *)&msgbuf[i++] = *pch++;
-	}
-
-	// Terminal zero
-	*( unsigned char *)&msgbuf[i++] = '\0';
-
-	// Send to all masters
-	masters = masterservers;
-	while( masters )
-	{
-		if ( !CompareAdr( masters->address, net_local_adr ) )
-		{
-			Sys_SendPacket ( &masters->address, (unsigned char *)msgbuf, i );
-		}
-		masters = masters->next;
 	}
 }
 
@@ -702,9 +576,6 @@ void CHLMasterDlg::Packet_GetPeerMessage( void )
 	b = MSG_ReadByte();
 	switch ( b )
 	{
-	case PEER_HEARTBEAT:
-		Peer_GetHeartbeat();
-		break;
 	case PEER_HEARTBEAT2:
 		Peer_GetHeartbeat2();
 		break;
@@ -822,7 +693,7 @@ int CHLMasterDlg::RunModalLoop(DWORD dwFlags)
 
 		tCurrent = clock();
 
-		if ( (float)(tCurrent - tLast)/CLOCKS_PER_SEC > 60.0f )
+		if ( (float)(tCurrent - tLast)/CLOCKS_PER_SEC >= UPDATE_STATS_TIME )
 		{
 			tLast = tCurrent;
 			UpdateCount();
@@ -1013,13 +884,12 @@ CHLMasterDlg::CHLMasterDlg( int nMasterPort,
 					CWnd* pParent /*=NULL*/)
 	: CDialog(CHLMasterDlg::IDD, pParent)
 {
-	//{{AFX_DATA_INIT(CHLMasterDlg)
 	m_bShowTraffic = TRUE;
-	m_bAllowOldProtocols = FALSE;
-	//}}AFX_DATA_INIT
+	m_bAllowOldProtocols = TRUE;
 
 	logfile = NULL;
 
+#if defined(_STEAM_HLMASTER)
 	strcpy( m_szHLVersion, "1.0.1.0" );
 	strcpy( m_szCSVersion, "1.0.0.0" );
 	strcpy( m_szTFCVersion, "1.0.0.0" );
@@ -1027,6 +897,7 @@ CHLMasterDlg::CHLMasterDlg( int nMasterPort,
 	strcpy( m_szOpForVersion, "1.0.0.0" );
 	strcpy( m_szRicochetVersion, "1.0.0.0" );
 	strcpy( m_szDODVersion, "1.0.0.0" );
+#endif
 
 	m_nLanServerCount = 0;
 	m_nLanUsers = 0;
@@ -1168,11 +1039,7 @@ BOOL CHLMasterDlg::OnInitDialog()
 	
 	char szText[256];
 
-#if defined( _STEAM_HLMASTER )
-	sprintf(szText, "Steam HLMaster %i/HL:%s/CS:%s/TFC:%s/DMC:%s/DOD:%s/Ricochet:%s/OpFor:%s", CURRENT_MASTER_PROTOCOL, m_szHLVersion, m_szCSVersion, m_szTFCVersion, m_szDMCVersion, m_szDODVersion, m_szRicochetVersion, m_szOpForVersion );
-#else
-	sprintf(szText, "HL Master %s - %i/HL:%s/CS:%s (" __DATE__ ")", AdrToString(net_local_adr ), CURRENT_MASTER_PROTOCOL, m_szHLVersion, m_szCSVersion );	
-#endif
+	sprintf(szText, "HLMaster %s - protocol v%i", AdrToString(net_local_adr), PROTOCOL_VERSION);
 
 	SetWindowText(szText);
 
@@ -1293,7 +1160,9 @@ void CHLMasterDlg::NET_Init()
 void CHLMasterDlg::Master_Init()
 {
 	OpenNewLogfile ();
+#if defined( _STEAM_HLMASTER )
 	ParseVersion();
+#endif
 	ParseServers();
 }
 
@@ -1600,108 +1469,6 @@ void CHLMasterDlg::AdjustCounts( void )
 	}
 }
 
-/*
-===============
-Packet_Heartbeat
-===============
-*/
-void CHLMasterDlg::Packet_Heartbeat (void)
-{
-	static char szSName[2048];
-	
-	sv_t	*sv;
-	unsigned		num;
-	int		seq;
-	int nChallengeValue;
-	char *gamedir;
-
-	char *info;
-
-	BOOL bNewServer = FALSE;
-	int nprotocol;
-
-	//UpdateData( TRUE );
-
-	nChallengeValue = atoi(MSG_ReadString());
-	
-	seq = atoi(MSG_ReadString());
-
-	//  read current users
-	num = atoi(MSG_ReadString());
-
-	nprotocol = atoi(MSG_ReadString()); // Throw away
-
-	gamedir = MSG_ReadString();
-
-	info = MSG_ReadString();
-
-	if ( !m_bAllowOldProtocols && ( nprotocol != CURRENT_MASTER_PROTOCOL ) )
-	{
-		RejectConnection(&packet_from, "Outdated protocol.");
-		return;
-	}
-
-	int challenge_result = CheckChallenge( nChallengeValue, &packet_from );
-
-	switch ( challenge_result )
-	{
-	case 1:
-		RejectConnection(&packet_from, "Bad challenge.");
-		return;
-	case 2:
-		RejectConnection(&packet_from, "No challenge for your address.");
-		return;
-	case 0:
-	default:
-		break;
-	}
-
-/*  find the server */
-	sv = FindServerByAddress( &packet_from );
-
-	if (!sv)
-	{
-		int h;
-		sv = (sv_t *)malloc(sizeof(*sv));
-		memset (sv, 0, sizeof(*sv));
-		sv->address = packet_from;
-
-		// Assign the unique id.
-		sv->uniqueid = m_nUniqueID++;
-
-		h = HashServer( &packet_from );
-
-		sv->next = servers[ h ];
-		servers[ h ] = sv;
-		bNewServer = TRUE; // Try and send it the master's public key
-	}
-
-	sv->time = m_curtime;
-
-	if ( gamedir && gamedir[0] && ( strlen( gamedir ) <= 254 ) )
-	{
-		SetCriteria( &sv->gamedir, gamedir );
-	}
-	else
-	{
-		SetCriteria( &sv->gamedir, "" );
-	}
-
-	sv->players = num;
-
-	if ( strlen( info ) + 1 < sizeof( sv->info ) )
-	{
-		strcpy( sv->info, info );
-	}
-	else
-	{
-		strcpy( sv->info, "" );
-	}
-	sv->info_length = strlen( sv->info ) + 1;
-
-	Peer_Heartbeat( sv );
-}
-
 int CHLMasterDlg::CheckChallenge( int challenge, netadr_t *adr )
 {
 	int i;
@@ -1802,8 +1569,10 @@ void CHLMasterDlg::Packet_Heartbeat2 (void)
 	_strlwr( map );
 	_strlwr( os );
 
+	//UTIL_VPrintf("protocol: %i challenge: %i num: %i maxplayers: %i bots: %i dedicated: %i password: %i secure: %i, gamedir: %s, map: %s, os: %s, lan: %i, proxy: %i, isproxytarget: %i, version: %s\n", protocol, challenge, num, maxplayers, bots, dedicated, password, secure, gamedir, map, os, islan, isproxy, isproxytarget, version);
+
 	// protocol != 1 for Sony stand-alone game support...1.1.1.0 engine license (EricS)
-	if ( !m_bAllowOldProtocols && ( protocol != CURRENT_MASTER_PROTOCOL ) && ( protocol != 1 ) )
+	if ( !m_bAllowOldProtocols && ( protocol != PROTOCOL_VERSION ) && ( protocol != 1 ) )
 	{
 		RejectConnection(&packet_from, "Outdated protocol.");
 
@@ -2524,74 +2293,66 @@ void CHLMasterDlg::PacketCommand (void)
 		UTIL_VPrintf ("Bad packet size: %i\r\n", packet_length);
 		return;
 	}
-	
-	// Check for WON Monitoring tool status request.
-	if ( packet_length == 8 )
-	{
-		if ( packet_data[ 0 ] == 3 &&
-			 packet_data[ 1 ] == 1 &&
-			 packet_data[ 2 ] == 5 )
-		{
-			Packet_WONMonitor();
-			return;
-		}
-	}
 
 	switch (packet_data[0])
 	{
-// obseleted by S2M_HEARTBEAT2
-//	case S2M_HEARTBEAT:
-//		Packet_Heartbeat ();
-//		break;
 	case S2M_HEARTBEAT2:
+		UTIL_Printf("Heatbeat2 from %s\r\n", AdrToString(packet_from));
 		Packet_Heartbeat2 ();
 		break;
 	case S2M_SHUTDOWN:
+		UTIL_Printf("Shutdown from %s\r\n", AdrToString(packet_from));
 		Packet_Shutdown ();
 		break;
 	case A2M_GET_SERVERS:
+		UTIL_Printf("GetServers from %s\r\n", AdrToString(packet_from));
 		Packet_GetServers ();
 		break;	
 	case A2M_GET_SERVERS_BATCH:
+		UTIL_Printf("GetServers_batch from %s\r\n", AdrToString(packet_from));
 		Packet_GetBatch ();
 		break;	
 	case A2M_GET_SERVERS_BATCH2:
+		UTIL_Printf("GetServers_batch2 from %s\r\n", AdrToString(packet_from));
 		Packet_GetBatch2 ();
-		break;	
-	case A2M_GETMASTERSERVERS:
-		Packet_GetMasterServers ();
-		break;	
+		break;
+	// tyabus: i don't think we need this
+	/*case A2M_GETMASTERSERVERS:
+		//UTIL_Printf("GetServerMasterServers from %s\r\n", AdrToString(packet_from));
+		//Packet_GetMasterServers ();
+		break;*/
 	case A2A_PING:
+		UTIL_Printf("Ping from %s\r\n", AdrToString(packet_from));
 		Packet_Ping ();
 		break;	
 	case A2M_GET_MOTD:
+		UTIL_Printf("Motd from %s\r\n", AdrToString(packet_from));
 		Packet_Motd ();
 		break;	
 	case A2A_GETCHALLENGE:
+		UTIL_Printf("GetChallenge from %s\r\n", AdrToString(packet_from));
 		Packet_GetChallenge();
 		break;
 	case A2A_NACK:
+		UTIL_Printf("NACK from %s\r\n", AdrToString(packet_from));
 		break;
 	case A2M_GETACTIVEMODS:
+		UTIL_Printf("GetActiveMods from %s\r\n", AdrToString(packet_from));
 		Packet_GetModBatch();
 		break;
 	case A2M_GETACTIVEMODS2:
+		UTIL_Printf("GetActiveMods2 from %s\r\n", AdrToString(packet_from));
 		Packet_GetModBatch2();
 		break;
 	case A2M_GETACTIVEMODS3:
+		UTIL_Printf("GetActiveMods3 from %s\r\n", AdrToString(packet_from));
 		Packet_GetModBatch3();
 		break;
 	case M2M_MSG:
+		UTIL_Printf("MSG from %s\r\n", AdrToString(packet_from));
 		Packet_GetPeerMessage();
 		break;
 	default:
-		/*
-		if ( !strnicmp( ( char *)&packet_data[0], "users", strlen( "users" ) ) )
-		{
-			Packet_RequestsBatch();
-			break;
-		}
-		*/
 		UTIL_VPrintf ("Bad PacketCommand from %s\r\n", AdrToString (packet_from));
 		break;
 	}	
@@ -2725,7 +2486,7 @@ void CHLMasterDlg::NET_GetLocalAddress (void)
 		Sys_Error ("NET_Init: getsockname:", strerror(errno));
 	net_local_adr.sin_port = address.sin_port;
 
-	UTIL_Printf("IP address %s\r\n", AdrToString (net_local_adr) );
+	UTIL_Printf("IP address: %s\r\n", AdrToString (net_local_adr) );
 }
 
 void CHLMasterDlg::UTIL_VPrintf (char *msg, ...)
@@ -2755,7 +2516,7 @@ void CHLMasterDlg::UTIL_VPrintf (char *msg, ...)
 void CHLMasterDlg::UTIL_Printf (char *msg, ...)
 {
 	UpdateData(TRUE);
-	if (!m_bShowTraffic)
+	if (!m_bShowTraffic || m_bShowPackets)
 		return;
 
 	char szText[256];
@@ -3199,7 +2960,7 @@ void CHLMasterDlg::GenerateFakeServers( void )
 		memset (sv, 0, sizeof(*sv));
 
 		// Create a fake internet address
-		adr.sin_addr.S_un.S_un_b.s_b1 = (unsigned char)( rand() & 255 );
+		adr.sin_addr.S_un.S_un_b.s_b1 = (unsigned char)( rand() & 254 );
 		adr.sin_addr.S_un.S_un_b.s_b2 = (unsigned char)( rand() & 255 );
 		adr.sin_addr.S_un.S_un_b.s_b3 = (unsigned char)( rand() & 255 );
 		adr.sin_addr.S_un.S_un_b.s_b4 = (unsigned char)( rand() & 255 );
@@ -3315,17 +3076,6 @@ void CHLMasterDlg::ParseServers()
 	char *pszBuffer = NULL;
 	FILE *fp;
 	int nSize;
-
-#if 0
-	if ( CheckParm( "-fake", NULL ) )
-	{
-		netadr_t localadr;
-		memset( &localadr, 0, sizeof( localadr ) );
-		localadr = StringToAdr( "63.75.210.16:27010" );
-		AddServer( &masterservers, &localadr );
-		return;
-	}
-#endif
 
 	fp = fopen("servers.lst", "rb");
 	if (!fp)
@@ -3555,6 +3305,7 @@ Packet_GetServers
 */
 void CHLMasterDlg::Packet_GetMasterServers()
 {
+/*
 	sv_t	*sv;
 	int		i;
 	BOOL bOldOnly = FALSE;
@@ -3718,7 +3469,8 @@ void CHLMasterDlg::Packet_GetMasterServers()
 	*(int *)&reply[i] = 0xffffffff;
 	i += sizeof( int );
 
-	Sys_SendPacket (&packet_from, (unsigned char *)reply, i);	
+	Sys_SendPacket (&packet_from, (unsigned char *)reply, i);
+	*/
 }
 
 void CHLMasterDlg::FreeServers()
@@ -3758,6 +3510,7 @@ void CHLMasterDlg::FreeServers()
 	}
 }
 
+#if defined( _STEAM_HLMASTER )
 void CHLMasterDlg::ParseVersion( void )
 {
 	// Read from a file.
@@ -3808,8 +3561,6 @@ void CHLMasterDlg::ParseVersion( void )
 		strcpy( m_szCSVersion, token.token );
 	}
 
-#if defined( _STEAM_HLMASTER )
-
 	token.ParseNextToken();
 
 	// Get the version of TFC
@@ -3858,8 +3609,6 @@ void CHLMasterDlg::ParseVersion( void )
 		strcpy( m_szRicochetVersion, token.token );
 	}
 
-#endif
-
 	token.ParseNextToken();
 
 	// Get the version of DOD
@@ -3875,7 +3624,7 @@ void CHLMasterDlg::ParseVersion( void )
 	token.ParseNextToken();
 
 	// Get the protocol version
-	if ( strlen(token.token) > 0 )
+	if (strlen(token.token) > 0)
 	{
 		CURRENT_MASTER_PROTOCOL = atoi( token.token );
 		if ( CURRENT_MASTER_PROTOCOL <= 0 )
@@ -3886,6 +3635,7 @@ void CHLMasterDlg::ParseVersion( void )
 
 	delete[] pszBuffer;
 }
+#endif
 
 BOOL CHLMasterDlg::IsLessThan( const char *pszUser, const char *pszServer )
 {
@@ -3924,28 +3674,6 @@ int CHLMasterDlg::VerToInt( const char *pszVersion )
 	*pOut = '\0';
 
 	return atoi( szOut );
-}
-
-void CHLMasterDlg::Packet_WONMonitor( void )
-{
-	unsigned int		blob;
-	int		i;
-	
-	msg_readcount = 3;
-
-	blob = MSG_ReadData( sizeof( unsigned int ), &blob );
-
-	UTIL_VPrintf ("Packet_WONMonitor from %s\r\n", AdrToString (packet_from));
-
-	i = 0;
-
-	reply[ i++ ] = 3;
-	reply[ i++ ] = 1;
-	reply[ i++ ] = 6;
-	*( unsigned int * )&reply[ i ] = blob;
-	i += sizeof( unsigned int );
-	
-	Sys_SendPacket ( &packet_from, (unsigned char *)reply, i );
 }
 
 void CHLMasterDlg::FreeGameServers( void )
