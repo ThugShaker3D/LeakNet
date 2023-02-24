@@ -621,7 +621,7 @@ void CL_ConnectionlessPacket (void)
 		if ( s_connection.authprotocol == PROTOCOL_AUTHCERTIFICATE )
 		{
 			// Make sure we have a certificate
-			COM_CheckAuthenticationType();
+			//COM_CheckAuthenticationType();
 			if ( !gfUseLANAuthentication )
 			{
 				Con_Printf( "The server requires that you authenticated.\nAuth not supported in this build.\n" );
@@ -1162,6 +1162,7 @@ void CL_SendConnectPacket (void)
 	switch ( s_connection.authprotocol )
 	{
 	default:
+		Con_Printf("Bogus auth protocol, falling back to HASHEDCDKEY\n");
 		s_connection.authprotocol = PROTOCOL_HASHEDCDKEY;
 		// Fall through, bogus protocol type, use CD key hash.
 	case PROTOCOL_HASHEDCDKEY:
