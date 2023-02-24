@@ -1196,8 +1196,7 @@ void CBaseEntity::FireBullets(int cShots, const Vector &vecSrc,
 			}
 		}
 		// make bullet trails
-		//FIXME: Removed for E3 - jdw
-		//UTIL_BubbleTrail( vecSrc, tr.endpos, (flDistance * tr.fraction) / 64.0 );
+		UTIL_BubbleTrail( vecSrc, tr.endpos, (flDistance * tr.fraction) / 64.0 );
 	}
 
 	ApplyMultiDamage();
