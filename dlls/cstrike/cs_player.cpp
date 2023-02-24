@@ -980,12 +980,16 @@ void CCSPlayer::CSWeaponDrop( CBaseCombatWeapon *pWeapon )
 {
 	if ( pWeapon )
 	{
+		// tyabus: don't let players drop the knife
+		if (!Q_strcmp(pWeapon->GetClassname(), "weapon_knife"))
+			return;
+
 		Vector vForward;
 		GetVectors( &vForward, NULL, NULL );
 		Vector vTossPos = WorldSpaceCenter() + vForward * 150;
 
 		Weapon_Drop( pWeapon, &vTossPos, NULL );
-		pWeapon->AddSolidFlags( FSOLID_NOT_SOLID );
+		pWeapon->AddSolidFlags( FSOLID_NOT_STANDABLE | FSOLID_TRIGGER );
 	}
 }
 
