@@ -757,6 +757,29 @@ void SV_CountPlayers( int *clients )
 }
 
 /*
+==================
+void SV_CountBots
+
+Counts number of bots (fakeclients).
+==================
+*/
+void SV_CountBots( int *fakeclients )
+{
+	int i;
+	client_t* cl;
+
+	*fakeclients = 0;
+
+	for (i = 0, cl = svs.clients; i < svs.maxclients; i++, cl++)
+	{
+		if ((cl->active || cl->spawned || cl->connected) && cl->fakeclient)
+		{
+			(*fakeclients)++;
+		}
+	}
+}
+
+/*
 =============================================================================
 
 EVENT MESSAGES
@@ -2151,11 +2174,10 @@ void SVC_Info ( qboolean bDetailed )
 	else // LOOP BACK
 		buf.WriteString( "LOOPBACK" );
 
-//!!!BETA mwhmwh
-	sprintf(gd, "BETA: %s", host_name.GetString());
+	//!!!BETA mwhmwh
+	sprintf(gd, "%s", host_name.GetString());
 	//Q_snprintf(gd, sizeof( gd ), "BETA:  Valve Test" );
 	buf.WriteString( gd);
-//!!! end beta
 
 	buf.WriteString( sv.name);
 

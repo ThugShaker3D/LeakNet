@@ -100,8 +100,9 @@ void CMaster::SendHeartbeat ( adrlist_t *p )
 {
 // TODO REENABLE BEFORE SHIPPING
 	static char	string[2048];    // Buffer for sending heartbeat
-	int			active;          // Number of active client connections
+	int			active, bots = 0;          // Number of active client connections
 	char        szGD[ MAX_OSPATH ];
+	char		szOS[2];
 
 	if (m_bNoMasters ||      // We are ignoring heartbeats
 		gfUseLANAuthentication || // No HB on lan games
@@ -124,20 +125,44 @@ void CMaster::SendHeartbeat ( adrlist_t *p )
 	if(!m_bInitialized)
 		InitConnection();
 
-	//
-	// count active users
-	//
-	SV_CountPlayers( &active );
+	// current os
+#if _WIN32
+	strcpy(szOS, "w");
+#else
+	strcpy(szOS, "l");
+#endif
 
-	memset(string, 0, 2048);
+	// count active users
+	SV_CountPlayers( &active );
+	
+	// count active bots
+	SV_CountBots( &bots );
+
+	memset(string, 0, sizeof(string));
 	
 	COM_FileBase( com_gamedir, szGD );
 
-	// Send to master
-	Q_snprintf (string, sizeof( string ), "%c\n%i\n%i\n%i\n%i\n%s\n", S2M_HEARTBEAT, p->heartbeatchallenge,
-		1, active, PROTOCOL_VERSION, szGD );
+	Info_SetValueForKey(string, "protocol", va("%i", PROTOCOL_VERSION), sizeof(string));
+	Info_SetValueForKey(string, "challenge", va("%i", p->heartbeatchallenge), sizeof(string));
+	Info_SetValueForKey(string, "players", va("%i", active), sizeof(string));
+	Info_SetValueForKey(string, "max", va("%i", svs.maxclients), sizeof(string));
+	Info_SetValueForKey(string, "bots", va("%i", bots), sizeof(string));
+	Info_SetValueForKey(string, "dedicated", va("%i", isDedicated), sizeof(string));
+	Info_SetValueForKey(string, "password", va("%i", isDedicated), sizeof(string));
+	Info_SetValueForKey(string, "secure", va("%i", 0), sizeof(string));
+	Info_SetValueForKey(string, "gamedir", va("%s", szGD), sizeof(string));
+	Info_SetValueForKey(string, "map", va("%s", sv.name), sizeof(string));
+	Info_SetValueForKey(string, "os", va("%s", szOS), sizeof(string));
+	Info_SetValueForKey(string, "lan", va("%i", sv_lan.GetBool()), sizeof(string));
+	Info_SetValueForKey(string, "proxy", va("%i", 0), sizeof(string));
+	Info_SetValueForKey(string, "proxytarget", va("%i", 0), sizeof(string));
+	//Info_SetValueForKey(string, "proxyaddress", va("%s", "none"), sizeof(string));
+	Info_SetValueForKey(string, "version", va("%s", VERSION_STRING), sizeof(string));
 
-	NET_SendPacket (NS_SERVER, strlen(string), string,  p->adr );
+	// Send to master
+	Q_snprintf(string, sizeof(string), "%c%s", S2M_HEARTBEAT2, string);
+
+	NET_SendPacket (NS_SERVER, strlen(string), string, p->adr );
 }
 
 //-----------------------------------------------------------------------------
@@ -329,13 +354,13 @@ void CMaster::InitConnection( void )
 
 			if (!bIgnore)
 			{
-				Con_Printf("Adding master server: %s\n", szAdr);
+				DevMsg("Adding master server: %s\n", szAdr);
 				NET_StringToAdr(szAdr, &adr);
 				AddServer(&adr);
 				nCount++;
 			}
 			else
-				Con_Printf("Unable to resolve: %s\n", szAdr);
+				Warning("Unable to resolve: %s\n", szAdr);
 		}
 	}
 	else
@@ -345,11 +370,11 @@ void CMaster::InitConnection( void )
 	}
 
 	if (nCount >= 1)
-		Con_Printf("Parsed %i master servers\n", nCount);
+		DevMsg("Parsed %i master servers\n", nCount);
 
 	if (!nCount && bFoundServers)
 	{
-		Con_Printf("No masters parsed from servers/MasterServers.vdf\n");
+		DevMsg("No masters parsed from servers/MasterServers.vdf\n");
 		UseDefault();
 	}
 }

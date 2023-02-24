@@ -436,6 +436,7 @@ float SV_CalcPing( client_t *cl, int numsamples = 1 );
 int SV_CalcPacketLoss (client_t *cl);
 
 void SV_CountPlayers( int * );
+void SV_CountBots(int * );
 void SV_New_f (void);
 
 int SV_ModelIndex (const char *name);
