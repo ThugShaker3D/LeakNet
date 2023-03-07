@@ -1,10 +1,4 @@
 // Copyright (C) Ipion Software GmbH 1999-2000. All rights reserved.
-
-
-#ifndef WIN32
-#	pragma implementation "ivp_actuator_spring.hxx"
-#endif
-
 #include <ivp_physics.hxx>
 #include <ivp_solver_core_reaction.hxx>
 
