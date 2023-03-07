@@ -15,7 +15,7 @@
 #include "server.h"
 #include "master.h"
 #include "filesystem.h"
-#include "KeyValues.h"
+#include "keyvalues.h"
 #include "proto_oob.h"
 #include "vstdlib/icommandline.h"
 
@@ -76,7 +76,6 @@ extern IFileSystem* g_pFileSystem;
 
 
 #define	HEARTBEAT_SECONDS	300
-//#define MASTER_PARSE_FILE "woncomm.lst"
 
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
@@ -98,7 +97,6 @@ CMaster::~CMaster( void )
 //-----------------------------------------------------------------------------
 void CMaster::SendHeartbeat ( adrlist_t *p )
 {
-// TODO REENABLE BEFORE SHIPPING
 	static char	string[2048];    // Buffer for sending heartbeat
 	int			active, bots = 0;          // Number of active client connections
 	char        szGD[ MAX_OSPATH ];
@@ -170,7 +168,6 @@ void CMaster::SendHeartbeat ( adrlist_t *p )
 //-----------------------------------------------------------------------------
 void CMaster::CheckHeartbeat (void)
 {
-// TODO REENABLE BEFORE SHIPPING
 	unsigned char c;    // Buffer for sending heartbeat
 	adrlist_t *p;
 
