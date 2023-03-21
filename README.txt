@@ -1,2 +1,2 @@
-For the first compile you should use "dev_build_all_pause_debug.bat" for Debug configuration or "dev_build_all_pause_release.bat" for release.
-	- VXP
+My first attempt to port LeakNet 1.0 codebase to VS 2010.
+Keeping it here for archival purposes
