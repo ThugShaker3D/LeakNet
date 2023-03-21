@@ -181,17 +181,14 @@ public:
 	{
 		if ( !pObj )
 			return;
-	//	unsigned short gameFlags = pObj->GetGameFlags();
-	//	gameFlags &= ~FVPHYSICS_CONSTRAINT_STATIC;
-	//	pObj->SetGameFlags( gameFlags );
-		PhysClearGameFlags( pObj, FVPHYSICS_CONSTRAINT_STATIC );
+		unsigned short gameFlags = pObj->GetGameFlags();
+		gameFlags &= ~FVPHYSICS_CONSTRAINT_STATIC;
+		pObj->SetGameFlags( gameFlags );
 
 	}
 
-	virtual void Deactivate()
+	void Deactivate()
 	{
-		if ( !m_pConstraint )
-			return;
 		m_pConstraint->Deactivate();
 		ClearStaticFlag( m_pConstraint->GetReferenceObject() );
 		ClearStaticFlag( m_pConstraint->GetAttachedObject() );
@@ -229,9 +226,7 @@ public:
 
 	void InputBreak( inputdata_t &inputdata )
 	{
-		if ( m_pConstraint ) 
-			m_pConstraint->Deactivate();
-
+		m_pConstraint->Deactivate();
 		OnBreak();
 	}
 
@@ -242,13 +237,7 @@ public:
 
 	void InputTurnOn( inputdata_t &inputdata )
 	{
-		if ( m_pConstraint )
-		{
-		//	ActivateConstraint();
-			m_pConstraint->Activate();
-			m_pConstraint->GetReferenceObject()->Wake();
-			m_pConstraint->GetAttachedObject()->Wake();
-		}
+		ActivateConstraint();
 	}
 	void InputTurnOff( inputdata_t &inputdata )
 	{
@@ -266,7 +255,6 @@ public:
 
 protected:	
 	void GetConstraintObjects( hl_constraint_info_t &info );
-	void SetupTeleportationHandling( hl_constraint_info_t &info );
 	bool ActivateConstraint( void );
 	virtual IPhysicsConstraint *CreateConstraint( IPhysicsConstraintGroup *pGroup, const hl_constraint_info_t &info ) = 0;
 
@@ -319,7 +307,6 @@ CPhysConstraint::CPhysConstraint( void )
 
 CPhysConstraint::~CPhysConstraint()
 {
-	Deactivate();
 	physenv->DestroyConstraint( m_pConstraint );
 }
 
@@ -361,25 +348,8 @@ void FindPhysicsAnchor( string_t name, hl_constraint_info_t &info, int index )
 	{
 		info.anchorPosition[index] = vec3_origin;
 		info.pObjects[index] = FindPhysicsObject( STRING(name) );
-	//	if ( info.pObjects[index] == NULL )
-	//	{
-	//		DevMsg( "FindPhysicsAnchor: %i object wasn't found\n", index );
-	//	}
-	}
-}
 
-void CPhysConstraint::SetupTeleportationHandling( hl_constraint_info_t &info )
-{
-	CBaseEntity *pEntity0 = (CBaseEntity *)info.pObjects[0]->GetGameData();
-	if ( pEntity0 )
-	{
-		g_pNotify->AddEntity( this, pEntity0 );
-	}
-
-	CBaseEntity *pEntity1 = (CBaseEntity *)info.pObjects[1]->GetGameData();
-	if ( pEntity1 )
-	{
-		g_pNotify->AddEntity( this, pEntity1 );
+		AssertMsg1( info.pObjects[index], "FindPhysicsAnchor: %i object wasn't found\n", index );
 	}
 }
 
@@ -428,7 +398,11 @@ void CPhysConstraint::GetConstraintObjects( hl_constraint_info_t &info )
 	}
 	else if ( info.pObjects[0] && info.pObjects[1] )
 	{
-		SetupTeleportationHandling( info );
+		CBaseEntity *pEntity0 = (CBaseEntity *)info.pObjects[0]->GetGameData();
+		g_pNotify->AddEntity( this, pEntity0 );
+
+		CBaseEntity *pEntity1 = (CBaseEntity *)info.pObjects[1]->GetGameData();
+		g_pNotify->AddEntity( this, pEntity1 );
 	}
 }
 
@@ -436,13 +410,13 @@ void CPhysConstraint::Activate( void )
 {
 	BaseClass::Activate();
 
-//	if ( !m_pConstraint )
-//	{
+	if ( !m_pConstraint )
+	{
 		if ( !ActivateConstraint() )
 		{
 			UTIL_Remove(this);
 		}
-//	}
+	}
 }
 
 IPhysicsConstraintGroup *GetConstraintGroup( string_t systemName )
@@ -471,46 +445,33 @@ bool CPhysConstraint::ActivateConstraint( void )
 		// already have a constraint, don't make a new one
 		info.pObjects[0] = m_pConstraint->GetReferenceObject();
 		info.pObjects[1] = m_pConstraint->GetAttachedObject();
-		if ( info.pObjects[0] && info.pObjects[1] )
-		{
-			SetupTeleportationHandling( info );
-		}
-
 		if ( m_spawnflags & SF_CONSTRAINT_DISABLE_COLLISION )
 		{
 			physenv->DisableCollisions( info.pObjects[0], info.pObjects[1] );
 		}
-		return true;
+		m_pConstraint->Activate();
 	}
-	GetConstraintObjects( info );
+	else
+	{
+		GetConstraintObjects( info );
 
-	if ( !info.pObjects[0] && !info.pObjects[1] )
-	{
-		return false;
-	}
+		if ( !info.pObjects[0] && !info.pObjects[1] )
+		{
+			return false;
+		}
 
-	if ( info.pObjects[0]->IsStatic() && info.pObjects[1]->IsStatic() )
-	{
-		Warning("Constraint (%s) attached to two static objects (%s and %s)!!!\n", STRING(GetEntityName()), STRING(m_nameAttach1), m_nameAttach2 == NULL_STRING ? "world" : STRING(m_nameAttach2) );
-		return false;
-	}
+		IPhysicsConstraintGroup *pGroup = GetConstraintGroup( m_nameSystem );
+		m_pConstraint = CreateConstraint( pGroup, info );
+		if ( !m_pConstraint )
+		{
+			return false;
+		}
+		m_pConstraint->SetGameData( (void *)this );
 
-	if ( info.pObjects[0]->GetShadowController() && info.pObjects[1]->GetShadowController() )
-	{
-		Warning("Constraint (%s) attached to two shadow objects (%s and %s)!!!\n", STRING(GetEntityName()), STRING(m_nameAttach1), m_nameAttach2 == NULL_STRING ? "world" : STRING(m_nameAttach2) );
-		return false;
-	}
-	IPhysicsConstraintGroup *pGroup = GetConstraintGroup( m_nameSystem );
-	m_pConstraint = CreateConstraint( pGroup, info );
-	if ( !m_pConstraint )
-	{
-		return false;
-	}
-	m_pConstraint->SetGameData( (void *)this );
-
-	if ( pGroup )
-	{
-		pGroup->Activate();
+		if ( pGroup )
+		{
+			pGroup->Activate();
+		}
 	}
 
 	if ( m_spawnflags & SF_CONSTRAINT_DISABLE_COLLISION )
@@ -545,8 +506,6 @@ public:
 			DevMsg("CreateConstraint: ERROR: Hinge with bad data!!!\n" );
 			return NULL;
 		}
-		GetBreakParams( m_hinge.constraint );
-		m_hinge.constraint.strength = 1.0;
 		// BUGBUG: These numbers are very hard to edit
 		// Scale by 1000 to make things easier
 		// CONSIDER: Unify the units of torque around something other 
@@ -595,8 +554,8 @@ void CPhysHinge::Spawn( void )
 	UTIL_SnapDirectionToAxis( m_hinge.worldAxisDirection );
 
 	m_hinge.hingeAxis.SetAxisFriction( 0, 0, 0 );
-//	GetBreakParams( m_hinge.constraint );
-//	m_hinge.constraint.strength = 1.0;
+	GetBreakParams( m_hinge.constraint );
+	m_hinge.constraint.strength = 1.0;
 }
 
 
@@ -717,7 +676,9 @@ IPhysicsConstraint *CPhysFixed::CreateConstraint( IPhysicsConstraintGroup *pGrou
 	// constraining to the world means object 1 is fixed
 	if ( info.pObjects[0] == g_PhysWorldObject )
 	{
-		PhysSetGameFlags( info.pObjects[1], FVPHYSICS_CONSTRAINT_STATIC );
+		unsigned short gameFlags = info.pObjects[1]->GetGameFlags();
+		gameFlags |= FVPHYSICS_CONSTRAINT_STATIC;
+		info.pObjects[1]->SetGameFlags( gameFlags );
 	}
 
 	return physenv->CreateFixedConstraint( info.pObjects[0], info.pObjects[1], pGroup, fixed );

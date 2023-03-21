@@ -1343,7 +1343,7 @@ private:
 	Vector			m_vecAbsMaxs;
 
 	// Velocity of the thing we're standing on (world space)
-	Vector			m_vecBaseVelocity;
+	Vector			m_vecBaseVelocity; // VXP: TODO: CNetworkVarForDerived?
 
 	// Global velocity
 	Vector			m_vecAbsVelocity;

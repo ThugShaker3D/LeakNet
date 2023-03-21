@@ -1486,8 +1486,10 @@ BEGIN_SIMPLE_DATADESC( thinkfunc_t )
 
 	// NOTE:  If these are ever save/restored in single player, they should probably be encoded
 	//  as FIELD_TICK/FIELD_TIME
-	DEFINE_FIELD( thinkfunc_t,		m_nNextThinkTick,	FIELD_INTEGER	),
-	DEFINE_FIELD( thinkfunc_t,		m_nLastThinkTick,	FIELD_INTEGER	),
+//	DEFINE_FIELD( thinkfunc_t,		m_nNextThinkTick,	FIELD_INTEGER	),
+//	DEFINE_FIELD( thinkfunc_t,		m_nLastThinkTick,	FIELD_INTEGER	),
+	DEFINE_FIELD( thinkfunc_t,		m_nNextThinkTick,	FIELD_TICK	), // VXP
+	DEFINE_FIELD( thinkfunc_t,		m_nLastThinkTick,	FIELD_TICK	), // VXP
 
 END_DATADESC()
 

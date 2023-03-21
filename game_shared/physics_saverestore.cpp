@@ -12,7 +12,6 @@
 #include "isaverestore.h"
 #include "physics.h"
 #include "physics_saverestore.h"
-#include "saverestoretypes.h"
 #include "gamestringpool.h"
 
 #if !defined( CLIENT_DLL )
@@ -394,9 +393,6 @@ public:
 	
 	void QueueSave( CBaseEntity *pOwner, typedescription_t *pTypeDesc, void **ppPhysObj, PhysInterfaceId_t type )
 	{
-		if ( !pOwner )
-			return;
-
 		bool fOnlyNotingExistence = !pOwner->ShouldSavePhysics();
 		
 		QueuedItem_t item;
@@ -420,9 +416,6 @@ public:
 			// Don't doing the box thing for things like wheels on cars
 			IPhysicsObject *pPhysObj = (IPhysicsObject *)(*ppPhysObj);
 
-			if ( !pPhysObj )
-				return;
-
 			item.header.modelName = GetModelName( pPhysObj );
 			if ( item.header.modelName == NULL_STRING )
 			{
@@ -433,12 +426,10 @@ public:
 				}
 				else 
 				{
-				//	IPhysicsObject *pPhys = (IPhysicsObject *)(*ppPhysObj);
-				//	if ( pPhys && pPhys->GetSphereRadius() != 0 )
-					if ( pPhysObj && pPhysObj->GetSphereRadius() != 0 )
+					IPhysicsObject *pPhys = (IPhysicsObject *)(*ppPhysObj);
+					if ( pPhys && pPhys->GetSphereRadius() != 0 )
 					{
-					//	item.header.sphere.radius = pPhys->GetSphereRadius();
-						item.header.sphere.radius = pPhysObj->GetSphereRadius();
+						item.header.sphere.radius = pPhys->GetSphereRadius();
 					}
 					else
 					{
