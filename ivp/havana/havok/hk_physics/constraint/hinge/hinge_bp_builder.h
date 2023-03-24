@@ -13,6 +13,7 @@ protected:
 public:
 	void set_position_os( int body_index, const hk_Vector3 &position );
 	void set_axis_ws( hk_Rigid_Body *a, hk_Rigid_Body *b, const hk_Vector3& axis_ws );
+	void set_axis_perp_os( int obj_index, const hk_Vector3& perp_os );
 	void set_tau( hk_real );
 	void set_joint_friction(hk_real Nm);
 		// sets a joint friction === set_angular_motor( 0.0f, Nm )
@@ -22,6 +23,7 @@ public:
 
 	void set_angular_limits( hk_real lower, hk_real upper );
 	const hk_Hinge_BP *get_blueprint(){ return &m_hinge_bp; };
+	void set_axis_perp_os(const hk_Vector3& axis_os, int index);
 };
 
 #endif /*HK_PHYSICS_HINGE_BP_BUILDER_H*/
