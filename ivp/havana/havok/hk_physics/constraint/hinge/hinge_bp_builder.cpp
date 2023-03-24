@@ -14,7 +14,14 @@ void hk_Hinge_BP_Builder::set_axis_ws( hk_Rigid_Body *a, hk_Rigid_Body *b, const
 	n_axis.normalize();
 	m_hinge_bp.m_axis_os[ 0 ].m_direction.set_rotated_inv_dir( a->get_cached_transform(), n_axis );
 	m_hinge_bp.m_axis_os[ 1 ].m_direction.set_rotated_inv_dir( b->get_cached_transform(), n_axis );
-	
+}
+
+void hk_Hinge_BP_Builder::set_axis_perp_os(const hk_Vector3 &perp_os, int index)
+{
+    float normalizedLength = 1.0f / sqrtf(perp_os.length_squared());
+    m_hinge_bp.m_axis_perp_os[ index ].x = (perp_os.x * normalizedLength);
+    m_hinge_bp.m_axis_perp_os[ index ].y = (perp_os.y * normalizedLength);
+    m_hinge_bp.m_axis_perp_os[ index ].z = (perp_os.z * normalizedLength);
 }
 
 void hk_Hinge_BP_Builder::set_angular_motor(hk_real angular_velocity, hk_real max_torque)
