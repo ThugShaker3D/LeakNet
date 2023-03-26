@@ -1146,7 +1146,7 @@ void Sys_SetRegKeyValue( char *pszSubKey, char *pszElement,	char *pszValue )
 #endif
 }
 
-#define SOURCE_ENGINE_APP_CLASS "Valve.Source"
+#define SOURCE_ENGINE_APP_CLASS "LeakNet.Source"
 
 void Sys_CreateFileAssociations( int count, FileAssociationInfo *list )
 {
@@ -1163,7 +1163,7 @@ void Sys_CreateFileAssociations( int count, FileAssociationInfo *list )
 	COM_FileBase( appname, base_exe_name );
 	COM_DefaultExtension( base_exe_name, ".exe", sizeof( base_exe_name ) );
 
-	// HKEY_CLASSES_ROOT/Valve.Source/shell/open/command == "u:\tf2\hl2.exe" "%1" quoted
+	// HKEY_CLASSES_ROOT/LeakNet.Source/shell/open/command == "u:\tf2\hl2.exe" "%1" quoted
 	Sys_SetRegKeyValueUnderRoot( HKEY_CLASSES_ROOT, va( "%s\\shell\\open\\command", SOURCE_ENGINE_APP_CLASS ), "", quoted_appname_with_arg );
 	// HKEY_CLASSES_ROOT/Applications/hl2.exe/shell/open/command == "u:\tf2\hl2.exe" "%1" quoted
 	Sys_SetRegKeyValueUnderRoot( HKEY_CLASSES_ROOT, va( "Applications\\%s\\shell\\open\\command", base_exe_name ), "", quoted_appname_with_arg );
@@ -1172,7 +1172,7 @@ void Sys_CreateFileAssociations( int count, FileAssociationInfo *list )
 	{
 		FileAssociationInfo *fa = &list[ i ];
 		// Create file association for our .exe
-		// HKEY_CLASSES_ROOT/.dem == "Valve.Source"
+		// HKEY_CLASSES_ROOT/.dem == "LeakNet.Source"
 		Sys_SetRegKeyValueUnderRoot( HKEY_CLASSES_ROOT, fa->extension, "", SOURCE_ENGINE_APP_CLASS );
 	}
 #endif
