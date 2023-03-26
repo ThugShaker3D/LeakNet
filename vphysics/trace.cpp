@@ -589,7 +589,9 @@ bool CTraceSolverSweptObject::SweepSingleConvex( void )
 			return false;
 
 		m_axis = SolveGJKSet( simplex, vert );
+		CHECK_VALID(m_axis);
 		float testLen = VectorNormalize( m_axis );
+		CHECK_VALID(m_axis);
 		// contains the origin
 		if ( testLen < DIST_EPSILON )
 		{
@@ -708,7 +710,7 @@ struct voronoiface_t
 	int		normalEdgeIndex[2];
 
 	Vector	normal;
-	float	dist;
+	vec_t	dist;
 	int		score;
 	int		faceFlip;
 
@@ -831,7 +833,12 @@ Vector SolveEdge( simplex_t &simplex, const voronoiedge_t &edge, const simplexve
 		simplex.verts[0] = t0;
 		simplex.verts[1] = t1;
 
-		return x * t0.position + (1.f-x)*t1.position;
+		return x * t0.position + (1.f - x) * t1.position;
+	//	Vector res1;
+	//	VectorMultiply(t0.position, x, res1);
+	//	Vector res2;
+	//	VectorMultiply(t1.position, (1.f - x), res2);
+	//	return res1 + res2;
 	}
 	else
 	{
@@ -848,6 +855,9 @@ Vector SolveFace( simplex_t &simplex, const voronoiface_t &face, const simplexve
 	simplex.verts[1] = t1;
 	simplex.verts[2] = t2;
 	return face.normal * face.dist;
+//	Vector res;
+//	VectorMultiply(face.normal, face.dist, res);
+//	return res;
 }
 
 Vector SolveTetrahedron( simplex_t &simplex, const simplexvert_t **vertList )
@@ -882,12 +892,16 @@ Vector SolveVoronoiRegion3( simplex_t &simplex, const simplexvert_t &newPoint )
 	int vertScores[3];
 	memset( vertScores, 0, sizeof(vertScores) );
 
+	char buffer[512];
+
 	for ( i = 0; i < 3; i++ )
 	{
 		const Vector &v1 = vertList[g_VEdges[i].vertIndex[1]]->position;
 		const Vector &v0 = vertList[g_VEdges[i].vertIndex[0]]->position;
 		g_VEdges[i].dir = v1 - v0;
+		CHECK_VALID(g_VEdges[i].dir);
 		VectorNormalize( g_VEdges[i].dir );
+		CHECK_VALID(g_VEdges[i].dir);
 		g_VEdges[i].score = 0;
 		g_VEdges[i].dot[0] = DotProduct( v0, g_VEdges[i].dir );
 		g_VEdges[i].dot[1] = DotProduct( v1, g_VEdges[i].dir );
@@ -907,10 +921,18 @@ Vector SolveVoronoiRegion3( simplex_t &simplex, const simplexvert_t &newPoint )
 	// compute each face's normal (needed for edge & face tests)
 	{
 		face0.normal = CrossProduct( g_VEdges[ face0.normalEdgeIndex[0] ].dir, g_VEdges[ face0.normalEdgeIndex[1] ].dir );
+
+		snprintf(buffer, sizeof(buffer), "face0.normal: %f, %f, %f",
+			face0.normal.x, face0.normal.y, face0.normal.z);
+		CHECK_VALID(face0.normal);
+
 		VectorNormalize( face0.normal );
+
+		CHECK_VALID(face0.normal);
 
 		face0.faceFlip = 0;
 		face0.dist = DotProduct( face0.normal, vertList[face0.vertIndex[0]]->position );
+		Assert(IsFinite(face0.dist));
 
 		face0.score = 0;
 	}
@@ -964,7 +986,9 @@ Vector SolveVoronoiRegion4( simplex_t &simplex, const simplexvert_t &newPoint )
 		const Vector &v1 = vertList[g_VEdges[i].vertIndex[1]]->position;
 		const Vector &v0 = vertList[g_VEdges[i].vertIndex[0]]->position;
 		g_VEdges[i].dir = v1 - v0;
+		CHECK_VALID(g_VEdges[i].dir);
 		VectorNormalize( g_VEdges[i].dir );
+		CHECK_VALID(g_VEdges[i].dir);
 		g_VEdges[i].score = 0;
 		g_VEdges[i].dot[0] = DotProduct( v0, g_VEdges[i].dir );
 		g_VEdges[i].dot[1] = DotProduct( v1, g_VEdges[i].dir );
@@ -984,7 +1008,9 @@ Vector SolveVoronoiRegion4( simplex_t &simplex, const simplexvert_t &newPoint )
 	for ( i = 0; i < 4; i++ )
 	{
 		g_VFaces[i].normal = CrossProduct( g_VEdges[ g_VFaces[i].normalEdgeIndex[0] ].dir, g_VEdges[ g_VFaces[i].normalEdgeIndex[1] ].dir );
+		CHECK_VALID(g_VFaces[i].normal);
 		VectorNormalize( g_VFaces[i].normal );
+		CHECK_VALID(g_VFaces[i].normal);
 
 		g_VFaces[i].faceFlip = 0;
 		g_VFaces[i].dist = DotProduct( g_VFaces[i].normal, vertList[g_VFaces[i].vertIndex[0]]->position );

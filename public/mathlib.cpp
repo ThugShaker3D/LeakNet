@@ -27,6 +27,9 @@
 #include "amd3dx.h"
 #include "vector.h"
 
+// VXP: Enables experimental super-safe(???) normalizing
+//#define VECTORNORMALIZE_EXPERIMENTAL
+
 static bool s_bMathlibInitialized = false;
 
 
@@ -123,13 +126,84 @@ float _rsqrtf(float x)
 	return 1.f / _sqrtf( x );
 }
 
+#ifndef VECTORNORMALIZE_EXPERIMENTAL
+float FASTCALL _VectorNormalize(Vector& vec)
+{
+	Assert(s_bMathlibInitialized);
+	float radius = sqrtf(vec.x * vec.x + vec.y * vec.y + vec.z * vec.z);
+
+	// FLT_EPSILON is added to the radius to eliminate the possibility of divide by zero.
+	float iradius = 1.f / (radius + FLT_EPSILON);
+
+	vec.x *= iradius;
+	vec.y *= iradius;
+	vec.z *= iradius;
+
+	return radius;
+}
+#else
+// VXP: This is pretty cool, but not working with current codebase unfortunately...
 float FASTCALL _VectorNormalize (Vector& vec)
 {
 	Assert( s_bMathlibInitialized );
-	float radius = sqrtf(vec.x*vec.x + vec.y*vec.y + vec.z*vec.z);
 
-	// FLT_EPSILON is added to the radius to eliminate the possibility of divide by zero.
-	float iradius = 1.f / ( radius + FLT_EPSILON );
+	char buffer[512];
+
+	Assert(IsFinite(vec.x));
+	Assert(IsFinite(vec.y));
+	Assert(IsFinite(vec.z));
+
+	float absX = fabs(vec.x);
+	float absY = fabs(vec.y);
+	float absZ = fabs(vec.z);
+	float maxValue = max(absX, max(absY, absZ));
+
+	// VXP: Vector is too small
+/*
+//	if (maxValue <= FLT_EPSILON)
+	if (maxValue == 0.0f)
+	{
+	//	vec = vec3_origin;
+		return 0.0f;
+	}
+*/
+
+	Vector tmpVec = vec;
+	float invMax = 1.0f / (maxValue + FLT_EPSILON);
+	tmpVec.x *= invMax;
+	tmpVec.y *= invMax;
+	tmpVec.z *= invMax;
+
+	double lengthSqr = tmpVec.x * tmpVec.x + tmpVec.y * tmpVec.y + tmpVec.z * tmpVec.z;
+
+	// VXP: Vector is too large
+	if ( !IsFinite(lengthSqr) )
+	{
+		vec = vec3_origin;
+		return 0.0f;
+	}
+
+	snprintf(buffer, sizeof(buffer), "Faulty vector: %f, %f, %f, lengthSqr: %f", vec.x, vec.y, vec.z, lengthSqr);
+	
+//	AssertMsg(IsFinite(lengthSqr), buffer);
+
+	float radius = (float)sqrt(lengthSqr);
+//	AssertMsg(IsFinite(radius), buffer);
+
+	// VXP: Vector is zero-length
+//	if (radius == 0.0f)
+	if (radius <= FLT_EPSILON)
+	{
+	//	vec = vec3_origin;
+		return 0.0f;
+	}
+
+	// VXP: Vector is already normalized
+//	if (radius == 1.0f)
+//		return 1.0f;
+
+	float iradius = 1.0f / (radius + FLT_EPSILON);
+//	AssertMsg(IsFinite(iradius), buffer);
 	
 	vec.x *= iradius;
 	vec.y *= iradius;
@@ -137,6 +211,7 @@ float FASTCALL _VectorNormalize (Vector& vec)
 	
 	return radius;
 }
+#endif // VECTORNORMALIZE_EXPERIMENTAL
 
 // TODO: Add fast C VectorNormalizeFast.
 // Perhaps use approximate rsqrt trick, if the accuracy isn't too bad.

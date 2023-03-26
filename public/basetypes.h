@@ -11,6 +11,7 @@
 #pragma once
 #endif
 
+#include <math.h>
 
 #include "protected_things.h"
 #include "commonmacros.h"
@@ -116,7 +117,8 @@ inline vec_t BitsToFloat( unsigned long i )
 
 inline bool IsFinite( vec_t f )
 {
-	return ((FloatBits(f) & 0x7F800000) != 0x7F800000);
+//	return ((FloatBits(f) & 0x7F800000) != 0x7F800000);
+	return isfinite(f);
 }
 
 inline unsigned long FloatAbsBits( vec_t f )
