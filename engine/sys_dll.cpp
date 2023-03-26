@@ -977,7 +977,7 @@ void LoadEntityDLLs( char *szBaseDir )
 		char *testdirectory = dirs[i];
 		// Load the game .dll
 #ifdef _WIN32
-		Q_snprintf( szDllFilename, sizeof( szDllFilename ), "%s\\bin\\server", testdirectory );
+		Q_snprintf(szDllFilename, sizeof(szDllFilename), "%s\\%s\\bin\\server.dll", szBaseDir, testdirectory);
 #elif _LINUX
 		Q_snprintf( szDllFilename, sizeof( szDllFilename ), "%s/bin/server", testdirectory );
 #else
