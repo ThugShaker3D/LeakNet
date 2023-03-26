@@ -970,7 +970,7 @@ void LoadEntityDLLs( char *szBaseDir )
 
 	char dirs[2][MAX_PATH];
 	Q_snprintf( dirs[0], MAX_PATH, "%s", szGameDir );
-	Q_snprintf( dirs[1], MAX_PATH, "hl2" );
+	Q_snprintf( dirs[1], MAX_PATH, com_defaultgamedir );
 
 	for ( int i = 0; i < (sizeof( dirs ) / sizeof( dirs[0] )); i++ )
 	{
