@@ -30,6 +30,8 @@
 // For rand(). We really need a library!
 #include <stdlib.h>
 
+#include "tier0/dbg.h"
+
 #include "vector2d.h"
 
 // Uncomment this to add extra asserts to check for NANs, uninitialized vecs, etc.
@@ -46,7 +48,7 @@
 
 
 #ifdef VECTOR_PARANOIA
-#define CHECK_VALID( _v)	assert( (_v).IsValid() )
+#define CHECK_VALID( _v)	Assert( (_v).IsValid() )
 #else
 #define CHECK_VALID( _v)	0
 #endif
@@ -539,7 +541,7 @@ FORCEINLINE void VectorSubtract( Vector const& a, Vector const& b, Vector& c )
 FORCEINLINE void VectorMultiply( Vector const& a, vec_t b, Vector& c )
 {
 	CHECK_VALID(a);
-	assert( IsFinite(b) );
+	Assert( IsFinite(b) );
 	c.x = a.x * b;
 	c.y = a.y * b;
 	c.z = a.z * b;
