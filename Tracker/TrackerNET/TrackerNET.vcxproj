@@ -107,11 +107,12 @@
       <AdditionalDependencies>WS2_32.LIB;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <CustomBuildStep>
-      <Command>if exist ..\..\..\Platform\Friends\TrackerNET.dll attrib -r ..\..\..\Platform\Friends\TrackerNET.dll  
-if exist $(TargetPath) copy $(TargetPath) ..\..\..\Platform\Friends\TrackerNET.dll  
-if exist ..\..\..\TrackerServer\TrackerNET.dll attrib -r ..\..\..\TrackerServer\TrackerNET.dll  
-if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerNET.dll</Command>
-      <Outputs>..\..\..\Platform\Friends\TrackerNET.dll;..\..\..\TrackerServer\TrackerNET.dll;%(Outputs)</Outputs>
+      <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\Platform\Friends\$(TargetName)$(TargetExt)"
+call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\Platform\Friends\$(TargetName).pdb"
+call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\TrackerServer\$(TargetName)$(TargetExt)"
+call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\TrackerServer\$(TargetName).pdb"</Command>
+      <Outputs>..\..\..\Platform\Friends\$(TargetName)$(TargetExt);..\..\..\Platform\Friends\$(TargetName).pdb;..\..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;%(Outputs)</Outputs>
+      <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">

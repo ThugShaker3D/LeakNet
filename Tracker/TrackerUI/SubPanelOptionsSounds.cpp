@@ -17,7 +17,7 @@ using namespace vgui;
 CSubPanelOptionsSounds::CSubPanelOptionsSounds()
 	: PropertyPage(NULL, "SubPanelOptionsSounds")
 {
-	LoadControlSettings("Friends/SubPanelOptionsSounds.res");
+	LoadControlSettings("Friends/SubPanelOptionsSounds.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

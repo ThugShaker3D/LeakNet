@@ -26,7 +26,7 @@ CSubPanelSelectLoginOption::CSubPanelSelectLoginOption(Panel *parent, const char
 
 	m_pCreateUserButton->SetSelected(true);
 
-	LoadControlSettings("Friends/SubPanelSelectLoginOption.res");
+	LoadControlSettings("Friends/SubPanelSelectLoginOption.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

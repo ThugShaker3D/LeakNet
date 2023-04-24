@@ -26,7 +26,7 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 CSubPanelCreateUser::CSubPanelCreateUser(Panel *parent, const char *panelName) : WizardSubPanel(parent, panelName)
 {
-	LoadControlSettings("Friends/SubPanelCreateUser.res");
+	LoadControlSettings("Friends/SubPanelCreateUser.res", "PLATFORM");
 
 	// get the email edit control
 	Panel *emailEdit = FindChildByName("EmailEdit");

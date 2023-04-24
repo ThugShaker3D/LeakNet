@@ -40,7 +40,7 @@ CSubPanelFindBuddyResults::CSubPanelFindBuddyResults(vgui::Panel *parent, const 
 
 	m_pInfoText = new Label(this, "InfoText", "");
 
-	LoadControlSettings("Friends/SubPanelFindBuddyResults.res");
+	LoadControlSettings("Friends/SubPanelFindBuddyResults.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

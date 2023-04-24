@@ -29,7 +29,7 @@ static const int CREATEUSER_TIMEOUT = 10000;	// 10 second timeout
 //-----------------------------------------------------------------------------
 CSubPanelCreateUser3::CSubPanelCreateUser3(Panel *parent, const char *panelName) : WizardSubPanel(parent, panelName)
 {
-	LoadControlSettings("Friends/SubPanelCreateUser3.res");
+	LoadControlSettings("Friends/SubPanelCreateUser3.res", "PLATFORM");
 
 	m_pProgressBar = dynamic_cast<ProgressBar *>(FindChildByName("ProgressBar"));
 	m_pLabel = dynamic_cast<Label *>(FindChildByName("InfoText"));

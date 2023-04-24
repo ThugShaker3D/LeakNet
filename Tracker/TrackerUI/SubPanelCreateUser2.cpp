@@ -22,7 +22,7 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 CSubPanelCreateUser2::CSubPanelCreateUser2(vgui::Panel *parent, const char *panelName) : WizardSubPanel(parent, panelName)
 {
-	LoadControlSettings("Friends/SubPanelCreateUser2.res");
+	LoadControlSettings("Friends/SubPanelCreateUser2.res", "PLATFORM");
 
 	m_pUserNameEdit = dynamic_cast<TextEntry *>(FindChildByName("LoginIDEdit"));
 	m_pFirstNameEdit = dynamic_cast<TextEntry *>(FindChildByName("FirstNameEdit"));

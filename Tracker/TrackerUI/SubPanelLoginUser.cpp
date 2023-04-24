@@ -28,7 +28,7 @@ CSubPanelLoginUser::CSubPanelLoginUser(Panel *parent, const char *panelName) : W
 	m_pEmailEdit->AddActionSignalTarget(this);
 	m_pPassword->AddActionSignalTarget(this);
 
-	LoadControlSettings("Friends/SubPanelLoginUser.res");
+	LoadControlSettings("Friends/SubPanelLoginUser.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

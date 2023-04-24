@@ -48,7 +48,7 @@ CSubPanelFindBuddy::CSubPanelFindBuddy(vgui::Panel *parent, const char *panelNam
 	m_pLastNameEdit = new TextEntry(this, "LastNameEdit");
 	m_pEmailEdit = new TextEntry(this, "EmailEdit");
 
-	LoadControlSettings("Friends/SubPanelFindBuddy.res");
+	LoadControlSettings("Friends/SubPanelFindBuddy.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

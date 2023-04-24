@@ -27,7 +27,7 @@ CSubPanelUserInfoStatus::CSubPanelUserInfoStatus(int userID)
 {
 	m_iUserID = userID;
 
-	LoadControlSettings("Friends/SubPanelUserInfoStatus.res");
+	LoadControlSettings("Friends/SubPanelUserInfoStatus.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

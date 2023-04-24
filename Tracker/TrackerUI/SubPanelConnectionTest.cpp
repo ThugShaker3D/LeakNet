@@ -27,7 +27,7 @@ CSubPanelConnectionTest::CSubPanelConnectionTest(vgui::Panel *parent, const char
 
 	ServerSession().AddNetworkMessageWatch(this, TSVC_PINGACK);
 
-	LoadControlSettings("Friends/SubPanelConnectionTest.res");
+	LoadControlSettings("Friends/SubPanelConnectionTest.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

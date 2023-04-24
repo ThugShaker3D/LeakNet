@@ -106,9 +106,10 @@
       <AdditionalDependencies>wsock32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <CustomBuildStep>
-      <Command>if exist ..\..\..\Platform\Friends\TrackerUI.dll attrib -r ..\..\..\Platform\Friends\TrackerUI.dll 
-if exist $(TargetPath) copy $(TargetPath) ..\..\..\Platform\Friends\TrackerUI.dll </Command>
-      <Outputs>..\..\..\Platform\Friends\TrackerUI.dll;%(Outputs)</Outputs>
+      <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\Platform\Friends\$(TargetName)$(TargetExt)"
+call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\Platform\Friends\$(TargetName).pdb"</Command>
+      <Outputs>..\..\..\Platform\Friends\$(TargetName)$(TargetExt);..\..\..\Platform\Friends\$(TargetName).pdb;%(Outputs)</Outputs>
+      <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">

@@ -47,7 +47,7 @@ CSubPanelOptionsConnection::CSubPanelOptionsConnection()
 		m_pInternetSpeed->AddItem(g_Speeds[i].description, NULL);
 	}
 
-	LoadControlSettings("Friends/SubPanelOptionsConnection.res");
+	LoadControlSettings("Friends/SubPanelOptionsConnection.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

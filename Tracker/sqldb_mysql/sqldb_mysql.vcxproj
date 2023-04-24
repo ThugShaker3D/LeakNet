@@ -104,9 +104,9 @@
       <AdditionalDependencies>..\..\utils\mysql\lib\mysql++.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <CustomBuildStep>
-      <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\TrackerServer\$(TargetName).$(TargetExt)"
+      <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\TrackerServer\$(TargetName)$(TargetExt)"
 call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\TrackerServer\$(TargetName).pdb"</Command>
-      <Outputs>..\..\..\TrackerServer\$(TargetName).$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;%(Outputs)</Outputs>
+      <Outputs>..\..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;%(Outputs)</Outputs>
       <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
     </CustomBuildStep>
   </ItemDefinitionGroup>
@@ -151,7 +151,7 @@ call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\TrackerServer\
     </Link>
     <CustomBuildStep>
       <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\TrackerServer\$(TargetName).$(TargetExt)"</Command>
-      <Outputs>..\..\..\TrackerServer\$(TargetName).$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;%(Outputs)</Outputs>
+      <Outputs>..\..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;%(Outputs)</Outputs>
       <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
     </CustomBuildStep>
   </ItemDefinitionGroup>

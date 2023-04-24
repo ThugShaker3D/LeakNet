@@ -38,7 +38,7 @@ CDialogAuthRequest::CDialogAuthRequest() : Frame(NULL, "DialogAuthRequest")
 	m_pOKButton = new Button(this, "OKButton", "#TrackerUI_OK");
 	m_pCancelButton = new Button(this, "CancelButton", "#TrackerUI_Cancel");
 
-	LoadControlSettings("Friends/DialogAuthRequest.res");
+	LoadControlSettings("Friends/DialogAuthRequest.res", "PLATFORM");
 
 	m_pAcceptButton->SetText("#TrackerUI_AllowPersonToSeeYou");
 	m_pDeclineButton->SetText("#TrackerUI_BlockThisPerson");

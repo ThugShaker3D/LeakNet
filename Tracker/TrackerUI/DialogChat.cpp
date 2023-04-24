@@ -190,7 +190,7 @@ CDialogChat::CDialogChat(int userID) : Frame(NULL, "ChatDialog")
 	m_pBuddyList = NULL;	// buddylist is created when used
 	m_bPostMessageRecievedTime = false;
 
-	LoadControlSettings("Friends/DialogChat.res");
+	LoadControlSettings("Friends/DialogChat.res", "PLATFORM");
 
 	// disable Invite button if there are no entries in menulist
 	if ( !m_pInviteButton->populateMenu() )

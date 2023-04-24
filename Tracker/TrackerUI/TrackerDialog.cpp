@@ -484,7 +484,7 @@ void CTrackerDialog::Initialize( void )
 	m_bNeedUpdateToFriendStatus = false;
 
 	// load settings (they are dynamically resized after this)
-	LoadControlSettings("Friends/TrackerDialog.res");
+	LoadControlSettings("Friends/TrackerDialog.res", "PLATFORM");
 
 	// Start minimized
 	SetVisible(false);

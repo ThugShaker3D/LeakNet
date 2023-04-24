@@ -29,7 +29,7 @@ CDialogAbout::CDialogAbout() : Frame(NULL, "DialogAbout")
 
 	SetTitle("#TrackerUI_FriendsAboutTitle", true);
 
-	LoadControlSettings("Friends/DialogAbout.res");
+	LoadControlSettings("Friends/DialogAbout.res", "PLATFORM");
 
 	GetDoc()->LoadDialogState(this, "About");
 }

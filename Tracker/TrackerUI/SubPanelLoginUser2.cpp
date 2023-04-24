@@ -38,7 +38,7 @@ CSubPanelLoginUser2::CSubPanelLoginUser2(Panel *parent, const char *panelName) :
 	m_bGotReply = false;
 
 	// note that loading control settings should always come after creating new controls
-	LoadControlSettings("Friends/SubPanelLoginUser2.res");
+	LoadControlSettings("Friends/SubPanelLoginUser2.res", "PLATFORM");
 
 	ServerSession().AddNetworkMessageWatch(this, TSVC_USERVALID);
 }

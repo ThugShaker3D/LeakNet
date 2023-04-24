@@ -18,7 +18,7 @@ using namespace vgui;
 CSubPanelOptionsChat::CSubPanelOptionsChat()
 	: PropertyPage(NULL, "SubPanelOptionsChat")
 {
-	LoadControlSettings("Friends/SubPanelOptionsChat.res");
+	LoadControlSettings("Friends/SubPanelOptionsChat.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

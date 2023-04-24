@@ -21,7 +21,7 @@ using namespace vgui;
 CSubPanelOptionsPersonal::CSubPanelOptionsPersonal()
 	: PropertyPage(NULL, "SubPanelOptionsPersonal")
 {
-	LoadControlSettings("Friends/SubPanelOptionsPersonal.res");
+	LoadControlSettings("Friends/SubPanelOptionsPersonal.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

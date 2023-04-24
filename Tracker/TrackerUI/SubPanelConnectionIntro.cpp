@@ -16,7 +16,7 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 CSubPanelConnectionIntro::CSubPanelConnectionIntro(Panel *parent, const char *panelName) : WizardSubPanel(parent, panelName)
 {
-	LoadControlSettings("Friends/SubPanelConnectionIntro.res");
+	LoadControlSettings("Friends/SubPanelConnectionIntro.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

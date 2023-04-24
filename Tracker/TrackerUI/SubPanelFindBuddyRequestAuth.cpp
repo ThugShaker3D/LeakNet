@@ -29,7 +29,7 @@ CSubPanelFindBuddyRequestAuth::CSubPanelFindBuddyRequestAuth(vgui::Panel *parent
 //	m_pAuthYes = new RadioButton("Yes (recommended)", 20, 20, 40, 40);
 //	m_pAuthNo = new RadioButton("No", 30, 30, 50, 50);
 
-	LoadControlSettings("Friends/SubPanelFindBuddyRequestAuth.res");
+	LoadControlSettings("Friends/SubPanelFindBuddyRequestAuth.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

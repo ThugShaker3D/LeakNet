@@ -20,7 +20,7 @@ CSubPanelUserInfoDetails::CSubPanelUserInfoDetails(int userID)
 	: PropertyPage(NULL, "SubPanelUserInfoDetails")
 {
 	m_iUserID = userID;
-	LoadControlSettings("Friends/SubPanelUserInfoDetails.res");
+	LoadControlSettings("Friends/SubPanelUserInfoDetails.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

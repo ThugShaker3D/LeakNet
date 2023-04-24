@@ -24,7 +24,7 @@ CDialogRemoveUser::CDialogRemoveUser(int userID) : vgui::Frame(NULL, "DialogRemo
 {
 	m_iUserID = userID;
 
-	LoadControlSettings("Friends/DialogRemoveUser.res");
+	LoadControlSettings("Friends/DialogRemoveUser.res", "PLATFORM");
 
 	GetDoc()->LoadDialogState(this, "RemoveUser");
 }

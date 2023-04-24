@@ -27,7 +27,7 @@ CSubPanelFindBuddyComplete::CSubPanelFindBuddyComplete(vgui::Panel *parent, cons
 {
 	m_pInfoText = new Label(this, "InfoText", "");
 
-	LoadControlSettings("Friends/SubPanelFindBuddyComplete.res");
+	LoadControlSettings("Friends/SubPanelFindBuddyComplete.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------
