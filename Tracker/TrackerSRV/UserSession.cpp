@@ -9,7 +9,8 @@
 //=============================================================================
 
 #include "UserSession.h"
-#include "Random.h"
+#include <time.h>
+#include "GameUI/Random.h"
 #include "SessionManager.h"
 #include "TrackerDatabaseManager.h"
 #include "../public/ITrackerUserDatabase.h"
@@ -26,7 +27,6 @@
 
 #include <assert.h>
 #include <stdlib.h>
-#include <time.h>
 
 extern IDebugConsole *g_pConsole;
 
@@ -216,15 +216,15 @@ struct UserMsgDispatch_t
 // ordered from most called to least called
 static UserMsgDispatch_t g_UserMsgDispatch[] =
 {
-	{ TCLS_HEARTBEAT, CUserSession::ReceivedMsg_Heartbeat },
-	{ TCLS_ROUTETOFRIEND, CUserSession::ReceivedMsg_RouteToFriend },
-	{ TCLS_MESSAGE, CUserSession::ReceivedMsg_Message },
-	{ TCLS_RESPONSE, CUserSession::ReceivedMsg_Response },
-	{ TCLS_FRIENDINFO, CUserSession::ReceivedMsg_FriendInfo },
-	{ TCLS_AUTHUSER, CUserSession::ReceivedMsg_AuthUser },
-	{ TCLS_REQAUTH, CUserSession::ReceivedMsg_ReqAuth },
-	{ TCLS_FRIENDSEARCH, CUserSession::ReceivedMsg_FindUser },
-	{ TCLS_SETINFO, CUserSession::ReceivedMsg_SetInfo },
+	{ TCLS_HEARTBEAT,		&CUserSession::ReceivedMsg_Heartbeat },
+	{ TCLS_ROUTETOFRIEND,	&CUserSession::ReceivedMsg_RouteToFriend },
+	{ TCLS_MESSAGE,			&CUserSession::ReceivedMsg_Message },
+	{ TCLS_RESPONSE,		&CUserSession::ReceivedMsg_Response },
+	{ TCLS_FRIENDINFO,		&CUserSession::ReceivedMsg_FriendInfo },
+	{ TCLS_AUTHUSER,		&CUserSession::ReceivedMsg_AuthUser },
+	{ TCLS_REQAUTH,			&CUserSession::ReceivedMsg_ReqAuth },
+	{ TCLS_FRIENDSEARCH,	&CUserSession::ReceivedMsg_FindUser },
+	{ TCLS_SETINFO,			&CUserSession::ReceivedMsg_SetInfo },
 };
 
 
@@ -239,24 +239,24 @@ struct DBReplyMapItem_t
 
 static DBReplyMapItem_t g_DBMsgDispatch[] =
 {
-	{ CMD_LOGIN,			STATE_NORMAL,			CUserSession::DBMsg_Login },
-	{ CMD_LOGOFF,			STATE_NORMAL,			CUserSession::DBMsg_Logoff },
-	{ CMD_GETSESSIONINFO,	STATE_SENDINGSTATUS,	CUserSession::DBMsg_GetSessionInfo_SendingStatus },
-	{ CMD_GETSESSIONINFO,	STATE_EXCHANGESTATUS,	CUserSession::DBMsg_GetSessionInfo_ExchangeStatus },
-	{ CMD_GETSESSIONINFO,	STATE_SENDINGOFFLINESTATUS,	CUserSession::DBMsg_GetSessionInfo_SendingOfflineStatus },
-	{ CMD_GETSESSIONINFO,	STATE_ADDWATCH,			CUserSession::DBMsg_GetSessionInfo_AddWatch },
-	{ CMD_GETSESSIONINFO,	STATE_DISCONNECTINGUSER,CUserSession::DBMsg_GetSessionInfo_DisconnectingUser },
-	{ CMD_GETSESSIONINFO,	STATE_CHECKMESSAGES,	CUserSession::DBMsg_GetSessionInfo_CheckMessages },
-	{ CMD_FINDUSERS,		STATE_NORMAL,			CUserSession::DBMsg_FindUsers },
-	{ CMD_GETINFO,			STATE_NORMAL,			CUserSession::DBMsg_GetInfo },
-	{ CMD_ISAUTHED,			STATE_GETFRIENDINFO,	CUserSession::DBMsg_GetFriendInfo_IsAuthed },
-	{ CMD_ISAUTHED,			STATE_REQUESTINGAUTH,	CUserSession::DBMsg_RequestAuth_IsAuthed },
-	{ CMD_GETWATCHERS,		STATE_NORMAL,			CUserSession::DBMsg_GetWatchers },
-	{ CMD_GETFRIENDLIST,	STATE_NORMAL,			CUserSession::DBMsg_GetFriendList },
-	{ CMD_GETFRIENDSTATUS,	STATE_NORMAL,			CUserSession::DBMsg_GetFriendStatus },
-	{ CMD_GETFRIENDSGAMESTATUS, STATE_NORMAL,		CUserSession::DBMsg_GetFriendsGameStatus },
-	{ CMD_GETMESSAGE,		STATE_NORMAL,			CUserSession::DBMsg_GetMessage },
-	{ CMD_DELETEMESSAGE,	STATE_NORMAL,			CUserSession::DBMsg_DeleteMessage },
+	{ CMD_LOGIN,			STATE_NORMAL,				&CUserSession::DBMsg_Login },
+	{ CMD_LOGOFF,			STATE_NORMAL,				&CUserSession::DBMsg_Logoff },
+	{ CMD_GETSESSIONINFO,	STATE_SENDINGSTATUS,		&CUserSession::DBMsg_GetSessionInfo_SendingStatus },
+	{ CMD_GETSESSIONINFO,	STATE_EXCHANGESTATUS,		&CUserSession::DBMsg_GetSessionInfo_ExchangeStatus },
+	{ CMD_GETSESSIONINFO,	STATE_SENDINGOFFLINESTATUS,	&CUserSession::DBMsg_GetSessionInfo_SendingOfflineStatus },
+	{ CMD_GETSESSIONINFO,	STATE_ADDWATCH,				&CUserSession::DBMsg_GetSessionInfo_AddWatch },
+	{ CMD_GETSESSIONINFO,	STATE_DISCONNECTINGUSER,	&CUserSession::DBMsg_GetSessionInfo_DisconnectingUser },
+	{ CMD_GETSESSIONINFO,	STATE_CHECKMESSAGES,		&CUserSession::DBMsg_GetSessionInfo_CheckMessages },
+	{ CMD_FINDUSERS,		STATE_NORMAL,				&CUserSession::DBMsg_FindUsers },
+	{ CMD_GETINFO,			STATE_NORMAL,				&CUserSession::DBMsg_GetInfo },
+	{ CMD_ISAUTHED,			STATE_GETFRIENDINFO,		&CUserSession::DBMsg_GetFriendInfo_IsAuthed },
+	{ CMD_ISAUTHED,			STATE_REQUESTINGAUTH,		&CUserSession::DBMsg_RequestAuth_IsAuthed },
+	{ CMD_GETWATCHERS,		STATE_NORMAL,				&CUserSession::DBMsg_GetWatchers },
+	{ CMD_GETFRIENDLIST,	STATE_NORMAL,				&CUserSession::DBMsg_GetFriendList },
+	{ CMD_GETFRIENDSTATUS,	STATE_NORMAL,				&CUserSession::DBMsg_GetFriendStatus },
+	{ CMD_GETFRIENDSGAMESTATUS, STATE_NORMAL,			&CUserSession::DBMsg_GetFriendsGameStatus },
+	{ CMD_GETMESSAGE,		STATE_NORMAL,				&CUserSession::DBMsg_GetMessage },
+	{ CMD_DELETEMESSAGE,	STATE_NORMAL,				&CUserSession::DBMsg_DeleteMessage },
 };
 
 //-----------------------------------------------------------------------------
@@ -1690,7 +1690,8 @@ void CUserSession::DBMsg_GetFriendStatus(int returnVal, void *dataBlock)
 		int gamerCount = 0;
 
 		// find all users who are in a game
-		for (int i = 0; i < count; i++)
+		int i;
+		for (i = 0; i < count; i++)
 		{
 			if (user[i].userStatus == STATUS_INGAME)
 			{

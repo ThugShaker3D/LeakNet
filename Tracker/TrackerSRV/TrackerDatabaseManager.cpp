@@ -144,7 +144,8 @@ bool CTrackerDatabaseManager::ReloadUserDistribution()
 
 		// try and find the server in the existing list
 		bool bFound = false;
-		for (int i = 0; i < m_UserDatabase.Size(); i++)
+		int i;
+		for (i = 0; i < m_UserDatabase.Size(); i++)
 		{
 			db_t &database = m_UserDatabase[i];
 			if (!_stricmp(database.serverName, server.serverName) && !_stricmp(database.catalogName, server.catalogName))

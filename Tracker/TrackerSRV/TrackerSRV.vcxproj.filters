@@ -27,7 +27,7 @@
     <ClCompile Include="LocalDebugConsole.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\common\MemPool.cpp">
+    <ClCompile Include="..\..\public\MemPool.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\TrackerNET\NetAddress.cpp">
@@ -36,7 +36,7 @@
     <ClCompile Include="PrecompHeader.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\common\Random.cpp">
+    <ClCompile Include="..\..\common\GameUI\Random.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="SessionManager.cpp">
@@ -80,7 +80,7 @@
     <ClInclude Include="PrecompHeader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\common\Random.h">
+    <ClInclude Include="..\..\common\GameUI\Random.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="SessionManager.h">
@@ -107,5 +107,9 @@
     <ClInclude Include="..\common\UtlMsgBuffer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="..\..\lib\public\tier0.lib" />
+    <Library Include="..\..\lib\public\vstdlib.lib" />
   </ItemGroup>
 </Project>

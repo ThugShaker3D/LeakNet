@@ -115,7 +115,6 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerSRV.dll 
     <ClCompile>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <InlineFunctionExpansion>Default</InlineFunctionExpansion>
-      <FunctionLevelLinking>false</FunctionLevelLinking>
       <Optimization>Disabled</Optimization>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <WarningLevel>Level4</WarningLevel>
@@ -124,7 +123,7 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerSRV.dll 
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <AdditionalIncludeDirectories>..\..\public;..\public;..\..\common;..\common;..\..\utils\mysql\include;..\..\utils\mysql\mysql\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;TRACKERSRV_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;TRACKERSRV_EXPORTS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>.\Debug\</AssemblerListingLocation>
       <BrowseInformation>true</BrowseInformation>
       <PrecompiledHeaderOutputFile>.\Debug\TrackerSRV.pch</PrecompiledHeaderOutputFile>
@@ -160,17 +159,18 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerSRV.dll 
       <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;comdlg32.lib;advapi32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <CustomBuildStep>
-      <Command>if exist ..\..\..\TrackerServer\TrackerSRV.dll attrib -r ..\..\..\TrackerServer\TrackerSRV.dll 
-if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerSRV.dll </Command>
-      <Outputs>..\..\..\TrackerServer\TrackerSRV.dll;%(Outputs)</Outputs>
+      <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\TrackerServer\$(TargetName)$(TargetExt)"
+call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\TrackerServer\$(TargetName).pdb"</Command>
+      <Outputs>..\..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;%(Outputs)</Outputs>
+      <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\common\MemPool.cpp">
+    <ClCompile Include="..\..\public\MemPool.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
       </PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="..\..\common\Random.cpp">
+    <ClCompile Include="..\..\common\GameUI\Random.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
       </PrecompiledHeader>
     </ClCompile>
@@ -216,7 +216,7 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerSRV.dll 
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\common\Random.h" />
+    <ClInclude Include="..\..\common\GameUI\Random.h" />
     <ClInclude Include="..\..\public\interface.h" />
     <ClInclude Include="..\common\CompletionEvent.h" />
     <ClInclude Include="..\common\DebugConsole_Interface.h" />
@@ -233,6 +233,10 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerSRV.dll 
     <ClInclude Include="TrackerDatabaseManager.h" />
     <ClInclude Include="TrackerSRV_Interface.h" />
     <ClInclude Include="UserSession.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="..\..\lib\public\tier0.lib" />
+    <Library Include="..\..\lib\public\vstdlib.lib" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
