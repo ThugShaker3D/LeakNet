@@ -27,7 +27,7 @@ CDialogAddServer::CDialogAddServer(vgui::Panel *parent, IGameList *gameList) : F
 
 	SetTitle("#ServerBrowser_AddServersTitle", true);
 
-	LoadControlSettings("Servers/DialogAddServer.res");
+	LoadControlSettings("Servers/DialogAddServer.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

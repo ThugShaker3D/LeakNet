@@ -30,7 +30,7 @@ CDialogServerPassword::CDialogServerPassword(vgui::Panel *parent) : Frame(parent
 	m_pConnectButton = new Button(this, "ConnectButton", "#ServerBrowser_Connect");
 	m_pPasswordEntry->SetTextHidden(true);
 
-	LoadControlSettings("Servers/DialogServerPassword.res");
+	LoadControlSettings("Servers/DialogServerPassword.res", "PLATFORM");
 
 	SetTitle("#ServerBrowser_ServerRequiresPasswordTitle", true);
 

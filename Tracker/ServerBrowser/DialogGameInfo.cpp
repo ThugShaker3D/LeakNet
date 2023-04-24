@@ -90,7 +90,7 @@ CDialogGameInfo::CDialogGameInfo(IGameList *gameList, unsigned int serverID, int
 	// let us be ticked every frame
 	ivgui()->AddTickSignal(this->GetVPanel());
 
-	LoadControlSettings("Servers\\DialogGameInfo.res");
+	LoadControlSettings("Servers\\DialogGameInfo.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

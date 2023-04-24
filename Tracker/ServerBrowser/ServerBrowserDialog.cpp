@@ -104,7 +104,7 @@ CServerBrowserDialog::CServerBrowserDialog(vgui::Panel *parent) : Frame(parent, 
 
 	m_pStatusLabel = new Label(this, "StatusLabel", "");
 
-	LoadControlSettingsAndUserConfig("Servers/DialogServerBrowser.res");
+	LoadControlSettingsAndUserConfig("Servers/DialogServerBrowser.res", "PLATFORM");
 
 	m_pStatusLabel->SetText("");
 
