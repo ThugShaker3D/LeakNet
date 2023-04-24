@@ -20,18 +20,18 @@
 #include "ServerSession.h"
 #include "DialogRemoveUser.h"
 
-#include <VGUI_Controls.h>
-#include <VGUI_IScheme.h>
-#include <VGUI_ISystem.h>
-#include <VGUI_IInput.h>
-#include <VGUI_IPanel.h>
-#include <VGUI_ISurface.h>
-#include <VGUI_IVGui.h>
+#include <vgui_controls/Controls.h>
+#include <VGUI/IScheme.h>
+#include <VGUI/ISystem.h>
+#include <VGUI/IInput.h>
+#include <VGUI/IPanel.h>
+#include <VGUI/ISurface.h>
+#include <VGUI/IVGui.h>
 
-#include <VGUI_Cursor.h>
-#include <VGUI_Menu.h>
-#include <VGUI_MouseCode.h>
-#include <VGUI_TextImage.h>
+#include <VGUI/Cursor.h>
+#include <vgui_controls/Menu.h>
+#include <VGUI/MouseCode.h>
+#include <vgui_controls/TextImage.h>
 
 using namespace vgui;
 

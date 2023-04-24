@@ -16,6 +16,7 @@ using namespace vgui;
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
 CSubPanelOptionsChat::CSubPanelOptionsChat()
+	: PropertyPage(NULL, "SubPanelOptionsChat")
 {
 	LoadControlSettings("Friends/SubPanelOptionsChat.res");
 }

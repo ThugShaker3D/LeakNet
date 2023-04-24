@@ -8,7 +8,7 @@
 #include "Buddy.h"
 #include "DialogChat.h"
 #include "OnlineStatus.h"
-#include "Random.h"
+#include "GameUI/Random.h"
 #include "ServerSession.h"
 #include "SubPanelBuddyList.h"
 #include "Tracker.h"
@@ -16,21 +16,21 @@
 #include "TrackerDoc.h"
 #include "TrackerProtocol.h"
 
-#include <VGUI_Button.h>
-#include <VGUI_KeyCode.h>
-#include <VGUI_Menu.h>
-#include <VGUI_MenuButton.h>
-#include <VGUI_TextEntry.h>
-#include <VGUI_TextImage.h>
-#include <VGUI_IPanel.h>
+#include <vgui_controls/Button.h>
+#include <VGUI/KeyCode.h>
+#include <vgui_controls/Menu.h>
+#include <vgui_controls/MenuButton.h>
+#include <vgui_controls/TextEntry.h>
+#include <vgui_controls/TextImage.h>
+#include <VGUI/IPanel.h>
 
-#include <VGUI_Controls.h>
-#include <VGUI_IInput.h>
-#include <VGUI_IScheme.h>
-#include <VGUI_ISurface.h>
-#include <VGUI_ISystem.h>
+#include <vgui_controls/Controls.h>
+#include <VGUI/IInput.h>
+#include <VGUI/IScheme.h>
+#include <VGUI/ISurface.h>
+#include <VGUI/ISystem.h>
 
-#include <VGUI_ILocalize.h>
+#include <VGUI/ILocalize.h>
 
 #include <ctype.h>
 #include <stdio.h>

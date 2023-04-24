@@ -15,9 +15,9 @@
 #define NTAB 32
 #define NDIV (1+(IM-1)/NTAB)
 
-static long idum = 0;
+static time_t idum = 0;
 
-void SeedRandomNumberGenerator(long lSeed)
+void SeedRandomNumberGenerator(time_t lSeed)
 {
 	if (lSeed)
 	{
@@ -37,12 +37,12 @@ void SeedRandomNumberGenerator(long lSeed)
 	}
 }
 
-long ran1(void)
+time_t ran1(void)
 {
-	int j;
-	long k;
-	static long iy=0;
-	static long iv[NTAB];
+	time_t j;
+	time_t k;
+	static time_t iy=0;
+	static time_t iv[NTAB];
 	
 	if (idum <= 0 || !iy)
 	{
@@ -99,7 +99,7 @@ long RandomLong( long lLow, long lHigh )
 
 	unsigned long maxAcceptable;
 	unsigned long x = lHigh-lLow+1;
-	unsigned long n;
+	time_t n;
 	if (x <= 0 || MAX_RANDOM_RANGE < x-1)
 	{
 		return lLow;

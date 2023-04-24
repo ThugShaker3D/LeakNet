@@ -9,11 +9,11 @@
 #include "SubPanelError.h"
 #include "Tracker.h"
 
-#include <VGUI_Controls.h>
-#include <VGUI_ISurface.h>
-#include <VGUI_KeyValues.h>
-#include <VGUI_TextEntry.h>
-#include <VGUI_WizardPanel.h>
+#include <vgui_controls/Controls.h>
+#include <VGUI/ISurface.h>
+#include <KeyValues.h>
+#include <vgui_controls/TextEntry.h>
+#include <vgui_controls/WizardPanel.h>
 
 #include <string.h>
 
@@ -48,7 +48,7 @@ bool CSubPanelCreateUser::OnNextButton()
 		return false;
 
 	char buf[256];
-	emailEdit->GetText(0, buf, 255);
+	emailEdit->GetText(buf, 255);
 
 	// write the data out into the wizard
 	KeyValues *dat = GetWizardData();

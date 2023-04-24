@@ -10,6 +10,8 @@
 #include <stdio.h>
 #include <stdarg.h>
 
+#include <VGUI/ISystem.h>
+
 static bool g_bStandaloneMode;
 
 //-----------------------------------------------------------------------------
@@ -30,8 +32,7 @@ void Tracker_SetStandaloneMode(bool mode)
 	g_bStandaloneMode = mode;
 }
 
-#include <VGUI_Controls.h>
-#include <VGUI_ISystem.h>
+#include <vgui_controls/Controls.h>
 
 //-----------------------------------------------------------------------------
 // Purpose: Log-writing function for debugging purposes

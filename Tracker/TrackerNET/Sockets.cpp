@@ -13,7 +13,7 @@
 #define FD_SETSIZE 1024
 
 #include "Sockets.h"
-#include "random.h"
+#include "GameUI/random.h"
 #include "winlite.h"
 
 #include <winsock.h>
@@ -113,7 +113,8 @@ bool CSockets::InitializeSockets( unsigned short portMin, unsigned short portMax
 
 	// bind ourselves to the first available port
 	bool bFirst = false;
-	for ( unsigned short port = (unsigned short)portMin; port <= portMax; port++ )
+	unsigned short port;
+	for ( port = (unsigned short)portMin; port <= portMax; port++ )
 	{
 		if (bFirst)
 		{

@@ -7,9 +7,9 @@
 
 #include "BuddySectionHeader.h"
 
-#include <VGUI_Controls.h>
-#include <VGUI_IScheme.h>
-#include <VGUI_ISurface.h>
+#include <vgui_controls/Controls.h>
+#include <VGUI/IScheme.h>
+#include <VGUI/ISurface.h>
 
 using namespace vgui;
 

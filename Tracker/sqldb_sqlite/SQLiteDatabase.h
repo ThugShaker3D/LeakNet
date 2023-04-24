@@ -20,7 +20,8 @@
 #include "windows.h"
 //#include "iostream.h"
 //#include <minwinbase.h>
-#include <sqlite3.h>
+//#include <sqlite3.h>
+#include "sqlambda.h"
 
 #include "CompletionEvent.h"
 #include "ISQLDBReplyTarget.h"
@@ -60,11 +61,11 @@ public:
 	void AddCommandToQueue(ISQLDBCommand *cmd, ISQLDBReplyTarget *replyTarget, int returnState = 0);
 
 	// returns access to the db
-	sqlite3 &DB() { return *m_Connection; }
+	sqlite::database &DB() { return m_Connection; }
 
 private:
 	// connect to SQL server
-	sqlite3 *m_Connection;
+	sqlite::database m_Connection;
 
 	// threading data
 	bool m_bRunThread;

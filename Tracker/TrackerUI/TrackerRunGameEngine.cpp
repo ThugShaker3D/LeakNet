@@ -11,11 +11,11 @@
 #include "IRunGameEngine.h"
 #include "TrackerDialog.h"
 
-#include <VGUI_Controls.h>
-#include <VGUI_ISystem.h>
-#include <VGUI_IVGui.h>
-#include <VGUI_MessageBox.h>
-#include <VGUI_KeyValues.h>
+#include <vgui_controls/Controls.h>
+#include <VGUI/ISystem.h>
+#include <VGUI/IVGui.h>
+#include <vgui_controls/MessageBox.h>
+#include <KeyValues.h>
 
 using namespace vgui;
 
@@ -128,11 +128,20 @@ public:
 	{
 	}
 
-	virtual const char *GetUserName(int userID)
+	virtual int GetPlayerCount()
+	{
+		return 0;
+	}
+
+	virtual unsigned int GetPlayerUserID(int playerIndex)
+	{
+		return 0;
+	}
+
+	virtual const char *GetPlayerName(int userID)
 	{
 		return NULL;
 	}
-
 };
 
 EXPOSE_SINGLE_INTERFACE(CTrackerRunGameEngine, IRunGameEngine, RUNGAMEENGINE_INTERFACE_VERSION);

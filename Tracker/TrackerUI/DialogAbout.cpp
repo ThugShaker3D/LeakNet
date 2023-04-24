@@ -8,10 +8,10 @@
 #include "DialogAbout.h"
 #include "TrackerDoc.h"
 
-#include <VGUI_Button.h>
-#include <VGUI_Controls.h>
-#include <VGUI_ISystem.h>
-#include <VGUI_TextEntry.h>
+#include <vgui_controls/Button.h>
+#include <vgui_controls/Controls.h>
+#include <VGUI/ISystem.h>
+#include <vgui_controls/TextEntry.h>
 
 #include <stdio.h>
 

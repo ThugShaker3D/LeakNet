@@ -12,8 +12,8 @@
 #define SERVERSESSION_H
 #pragma once
 
-#include <VGUI.h>
-#include <VGUI_PHandle.h>
+#include <VGUI/VGUI.h>
+#include <vgui_controls/PHandle.h>
 
 #include "../TrackerNET/TrackerNET_Interface.h"
 class CNetAddress;
@@ -26,7 +26,7 @@ namespace vgui
 class Panel;
 };
 
-using vgui::KeyValues;
+//using vgui::KeyValues;
 
 #include "UtlVector.h"
 

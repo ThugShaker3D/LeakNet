@@ -61,7 +61,8 @@ const char *COnlineStatus::IDToString(int statusID)
 int COnlineStatus::StringToID(const char *statusString)
 {
 	// search the lists for the string
-	for (int i = 0; i < (sizeof(g_OnlineStatusStrings)/sizeof(g_OnlineStatusStrings[0])); i++)
+	int i;
+	for (i = 0; i < (sizeof(g_OnlineStatusStrings)/sizeof(g_OnlineStatusStrings[0])); i++)
 	{
 		if (!_stricmp(statusString, g_OnlineStatusStrings[i]))
 		{

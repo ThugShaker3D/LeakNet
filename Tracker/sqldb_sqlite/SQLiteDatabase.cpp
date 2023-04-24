@@ -17,11 +17,7 @@ extern IDebugConsole *g_pConsole;
 //-----------------------------------------------------------------------------
 CSQLiteDatabase::CSQLiteDatabase() : m_Connection(false)
 {
-	int rc = sqlite3_open("tracker", &m_Connection);
-	if (rc)
-	{
-		sqlite3_close(m_Connection);
-	}
+//	m_Connection = sqlite::database("tracker.db");
 }
 
 //-----------------------------------------------------------------------------
@@ -48,7 +44,7 @@ CSQLiteDatabase::~CSQLiteDatabase()
 //-----------------------------------------------------------------------------
 static DWORD WINAPI staticThreadFunc(void *param)
 {
-	((CMySqlDatabase *)param)->RunThread();
+	((CSQLiteDatabase *)param)->RunThread();
 	return 0;
 }
 
@@ -58,24 +54,20 @@ static DWORD WINAPI staticThreadFunc(void *param)
 //-----------------------------------------------------------------------------
 bool CSQLiteDatabase::Initialize(const char *serverName, const char *catalogName)
 {
-	// attempt to connect to the database via named pipes
-	m_Connection.connect(catalogName, serverName, "", "", true);
-
 	// check the connection
-	if (!m_Connection.connected())
+	try
 	{
-		// try again, using tcp/ip to connect instead
-		m_Connection.connect(catalogName, serverName, "", "", false);
-
-		if (!m_Connection.connected())
-		{
-			g_pConsole->Print(5, "Failed to connect to MySqlDB %s : %s\n", serverName, m_Connection.error().c_str());
-			return false;
-		}
+		// attempt to connect to the database via named pipes
+		m_Connection = sqlite::database(catalogName);
+	}
+	catch (std::exception& e)
+	{
+		g_pConsole->Print(5, "Failed to connect to SQLiteDB %s : %s\n", serverName, e.what());
+		return false;
 	}
 	
 	// print out database info
-	g_pConsole->Print(5, "Server info: %s, %s\n", m_Connection.server_info().c_str(), m_Connection.host_info().c_str());
+//	g_pConsole->Print(5, "Server info: %s, %s\n", m_Connection.server_info().c_str(), m_Connection.host_info().c_str());
 
 	// prepare critical sections
 	//!! need to download SDK and replace these with InitializeCriticalSectionAndSpinCount() calls

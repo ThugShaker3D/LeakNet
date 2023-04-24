@@ -12,7 +12,7 @@
 
 // common files
 #include "proto_oob.h"
-#include "random.h"
+#include "GameUI/random.h"
 
 #include "Buddy.h"
 #include "interface.h"
@@ -30,12 +30,12 @@
 #include <string.h>
 #include <time.h>
 
-#include <VGUI_KeyValues.h>
-#include <VGUI_Panel.h>
+#include <KeyValues.h>
+#include <vgui_controls/Panel.h>
 
-#include <VGUI_Controls.h>
-#include <VGUI_ISystem.h>
-#include <VGUI_IVGui.h>
+#include <vgui_controls/Controls.h>
+#include <VGUI/ISystem.h>
+#include <VGUI/IVGui.h>
 #include "FileSystem.h"
 
 #ifndef min
@@ -104,7 +104,8 @@ CServerSession::CServerSession()
 	masterServers->LoadFromFile(filesystem(), "Friends/servers.dat", "PLATFORM");
 
 	// iterate through the servers adding them to the list
-	for (KeyValues *kv = masterServers->GetFirstSubKey(); kv != NULL; kv = kv->GetNextKey())
+	KeyValues* kv;
+	for (kv = masterServers->GetFirstSubKey(); kv != NULL; kv = kv->GetNextKey())
 	{
 		const char *addr = kv->GetString("address", NULL);
 
@@ -380,15 +381,15 @@ struct ServerMsgDispatch_t
 
 static ServerMsgDispatch_t g_ServerMsgDispatch[] =
 {
-	{ TSVC_CHALLENGE,	CServerSession::ReceivedMsg_Challenge },
-	{ TSVC_LOGINOK,		CServerSession::ReceivedMsg_LoginOK },
-	{ TSVC_LOGINFAIL,	CServerSession::ReceivedMsg_LoginFail },
-	{ TSVC_DISCONNECT,	CServerSession::ReceivedMsg_Disconnect },
-	{ TSVC_FRIENDS,		CServerSession::ReceivedMsg_Friends },
-	{ TSVC_FRIENDUPDATE, CServerSession::ReceivedMsg_FriendUpdate },
-	{ TSVC_GAMEINFO,	CServerSession::ReceivedMsg_GameInfo },
-	{ TSVC_HEARTBEAT,	CServerSession::ReceivedMsg_Heartbeat },
-	{ TSVC_PINGACK,		CServerSession::ReceivedMsg_PingAck },
+	{ TSVC_CHALLENGE,	&CServerSession::ReceivedMsg_Challenge },
+	{ TSVC_LOGINOK,		&CServerSession::ReceivedMsg_LoginOK },
+	{ TSVC_LOGINFAIL,	&CServerSession::ReceivedMsg_LoginFail },
+	{ TSVC_DISCONNECT,	&CServerSession::ReceivedMsg_Disconnect },
+	{ TSVC_FRIENDS,		&CServerSession::ReceivedMsg_Friends },
+	{ TSVC_FRIENDUPDATE,&CServerSession::ReceivedMsg_FriendUpdate },
+	{ TSVC_GAMEINFO,	&CServerSession::ReceivedMsg_GameInfo },
+	{ TSVC_HEARTBEAT,	&CServerSession::ReceivedMsg_Heartbeat },
+	{ TSVC_PINGACK,		&CServerSession::ReceivedMsg_PingAck },
 };
 
 // optimizer problem with the dispatch code

@@ -10,8 +10,8 @@
 #include "TrackerDoc.h"
 #include "ServerSession.h"
 
-#include <VGUI_TextImage.h>
-#include <VGUI_IScheme.h>
+#include <vgui_controls/TextImage.h>
+#include <VGUI/IScheme.h>
 
 #include <stdio.h>
 

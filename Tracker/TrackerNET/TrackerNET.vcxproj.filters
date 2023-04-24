@@ -23,13 +23,13 @@
     <ClCompile Include="..\..\public\interface.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\common\MemPool.cpp">
+    <ClCompile Include="..\..\public\MemPool.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="NetAddress.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\common\Random.cpp">
+    <ClCompile Include="..\..\common\GameUI\Random.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="ReceiveMessage.cpp">
@@ -97,5 +97,9 @@
     <ClInclude Include="..\common\winlite.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="..\..\lib\public\tier0.lib" />
+    <Library Include="..\..\lib\public\vstdlib.lib" />
   </ItemGroup>
 </Project>

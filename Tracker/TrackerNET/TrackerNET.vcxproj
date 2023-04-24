@@ -66,7 +66,6 @@
     <ClCompile>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <InlineFunctionExpansion>Default</InlineFunctionExpansion>
-      <FunctionLevelLinking>false</FunctionLevelLinking>
       <Optimization>Disabled</Optimization>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <WarningLevel>Level4</WarningLevel>
@@ -75,7 +74,7 @@
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <AdditionalIncludeDirectories>..\..\public;..\public;..\..\common;..\common;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;TRACKERNET_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;TRACKERNET_EXPORTS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>.\Debug\</AssemblerListingLocation>
       <BrowseInformation>true</BrowseInformation>
       <PrecompiledHeaderOutputFile>.\Debug\TrackerNET.pch</PrecompiledHeaderOutputFile>
@@ -165,8 +164,8 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerNET.dll<
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\common\MemPool.cpp" />
-    <ClCompile Include="..\..\common\Random.cpp" />
+    <ClCompile Include="..\..\public\MemPool.cpp" />
+    <ClCompile Include="..\..\common\GameUI\Random.cpp" />
     <ClCompile Include="..\..\public\interface.cpp" />
     <ClCompile Include="..\common\CompletionEvent.cpp" />
     <ClCompile Include="..\common\IceKey.cpp" />
@@ -195,6 +194,10 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerNET.dll<
     <ClInclude Include="ThreadedSocket.h" />
     <ClInclude Include="threads.h" />
     <ClInclude Include="TrackerNET_Interface.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="..\..\lib\public\tier0.lib" />
+    <Library Include="..\..\lib\public\vstdlib.lib" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

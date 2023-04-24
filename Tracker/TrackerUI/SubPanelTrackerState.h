@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#include <VGUI_EditablePanel.h>
+#include <vgui_controls/EditablePanel.h>
 
 namespace vgui
 {
@@ -33,7 +33,7 @@ private:
 	virtual void PerformLayout();
 	virtual void OnCommand(const char *command);
 
-	vgui::TextEntry *m_pMessage;
+	vgui::RichText*m_pMessage;
 	vgui::Button *m_pSignInButton;
 
 	typedef vgui::EditablePanel BaseClass;
