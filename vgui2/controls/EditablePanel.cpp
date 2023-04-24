@@ -538,9 +538,9 @@ void EditablePanel::SaveUserConfig()
 //-----------------------------------------------------------------------------
 // Purpose: combines both of the above, LoadControlSettings & LoadUserConfig
 //-----------------------------------------------------------------------------
-void EditablePanel::LoadControlSettingsAndUserConfig(const char *dialogResourceName, int dialogID)
+void EditablePanel::LoadControlSettingsAndUserConfig(const char *dialogResourceName, const char* pathID, int dialogID)
 {
-	LoadControlSettings(dialogResourceName);
+	LoadControlSettings(dialogResourceName, pathID);
 	LoadUserConfig(dialogResourceName, dialogID);
 }
 

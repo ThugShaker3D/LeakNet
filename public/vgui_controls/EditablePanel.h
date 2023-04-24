@@ -43,7 +43,7 @@ public:
 	virtual void SaveUserConfig();
 
 	// combines both of the above, LoadControlSettings & LoadUserConfig
-	virtual void LoadControlSettingsAndUserConfig(const char *dialogResourceName, int dialogID = 0);
+	virtual void LoadControlSettingsAndUserConfig(const char *dialogResourceName, const char* pathID = NULL, int dialogID = 0);
 
 	// Override to change how build mode is activated
 	virtual void ActivateBuildMode();
