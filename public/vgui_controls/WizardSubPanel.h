@@ -76,9 +76,9 @@ public:
 protected:
 	virtual void ApplySchemeSettings(IScheme *pScheme);
 
-private:
 	typedef vgui::EditablePanel BaseClass;
 
+private:
 	WizardPanel *_wizardPanel;
 };
 

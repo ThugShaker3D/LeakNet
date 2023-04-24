@@ -27,6 +27,8 @@ public:
 
 	virtual void PerformLayout();
 
+	virtual bool CanBeDefaultButton(void);
+
 private:
 	virtual void ApplySchemeSettings(vgui::IScheme *pScheme);
 

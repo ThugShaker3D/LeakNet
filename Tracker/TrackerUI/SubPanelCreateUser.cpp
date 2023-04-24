@@ -64,7 +64,7 @@ bool CSubPanelCreateUser::OnNextButton()
 void CSubPanelCreateUser::PerformLayout()
 {
 	GetWizardPanel()->SetTitle("#TrackerUI_Friends_CreateNewUser_1_of_3_Title", false);
-	surface()->SetTitle(GetVPanel(), "#TrackerUI_Friends_CreateNewUserTitle");
+//	surface()->SetTitle(GetVPanel(), "#TrackerUI_Friends_CreateNewUserTitle");
 	GetWizardPanel()->SetFinishButtonEnabled(false);
 
 	// make sure we have a valid email address before letting the user move on
@@ -73,7 +73,7 @@ void CSubPanelCreateUser::PerformLayout()
 	if (emailEdit)
 	{
 		char buf[256];
-		emailEdit->GetText(0, buf, 255);
+		emailEdit->GetText(buf, 255);
 		if (strlen(buf) > 0)
 		{
 			nextValid = true;
@@ -94,7 +94,7 @@ WizardSubPanel *CSubPanelCreateUser::GetNextSubPanel()
 	if (emailEdit)
 	{
 		char buf[256];
-		emailEdit->GetText(0, buf, 255);
+		emailEdit->GetText(buf, 255);
 		if (!IsEmailAddressValid(buf))
 		{
 			// return error dialog
@@ -123,7 +123,7 @@ void CSubPanelCreateUser::OnTextChanged()
 		if (emailEdit)
 		{
 			char text[256];
-			emailEdit->GetText(0, text, 254);
+			emailEdit->GetText(text, 254);
 			GetWizardPanel()->SetNextButtonEnabled(strlen(text) > 0);
 		}
 	}

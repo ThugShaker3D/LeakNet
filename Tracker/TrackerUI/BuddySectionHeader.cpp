@@ -30,10 +30,10 @@ CBuddySectionHeader::CBuddySectionHeader(vgui::Panel *parent, const char *text) 
 void CBuddySectionHeader::ApplySchemeSettings(vgui::IScheme *pScheme)
 {
 	Label::ApplySchemeSettings(pScheme);
-	SetFgColor(GetSchemeColor("SectionTextColor"));
-	m_SectionDividerColor = GetSchemeColor("SectionDividerColor");
-	SetBgColor(GetSchemeColor("BuddyListBgColor", GetBgColor()));
-	SetFont(scheme()->GetFont(scheme()->GetDefaultScheme(), "DefaultVerySmall"));
+	SetFgColor(GetSchemeColor("SectionTextColor", pScheme));
+	m_SectionDividerColor = GetSchemeColor("SectionDividerColor", pScheme);
+	SetBgColor(GetSchemeColor("BuddyListBgColor", GetBgColor(), pScheme));
+	SetFont(pScheme->GetFont("DefaultVerySmall", IsProportional()));
 }
 
 //-----------------------------------------------------------------------------

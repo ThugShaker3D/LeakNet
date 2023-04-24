@@ -73,7 +73,7 @@
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <AdditionalIncludeDirectories>..\..\vgui2\include;..\..\vgui2\controls;..\..\common;..\common;..\..\public;..\public;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;TRACKERUI_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;TRACKERUI_EXPORTS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>.\Debug\</AssemblerListingLocation>
       <BrowseInformation>true</BrowseInformation>
       <PrecompiledHeaderOutputFile>.\Debug\TrackerUI.pch</PrecompiledHeaderOutputFile>
@@ -159,7 +159,7 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\Platform\Friends\TrackerUI.dl
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\engine\Info.cpp" />
+    <ClCompile Include="..\..\common\info_key.cpp" />
     <ClCompile Include="..\..\common\GameUI\Random.cpp" />
     <ClCompile Include="..\..\public\interface.cpp" />
     <ClCompile Include="..\common\IceKey.cpp" />
@@ -208,13 +208,7 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\Platform\Friends\TrackerUI.dl
     <ClCompile Include="TrackerUser.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="..\..\Platform\Script1.rc">
-      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">\Games\HL2Leak\AHL2_Rewrite\src_main\Platform;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">\Games\HL2Leak\AHL2_Rewrite\src_main\Platform;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-    </ResourceCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="..\..\common\info.h" />
+    <ClInclude Include="..\..\common\info_key.h" />
     <ClInclude Include="..\..\common\ITrackerUser.h" />
     <ClInclude Include="..\..\common\Random.h" />
     <ClInclude Include="..\..\public\interface.h" />
@@ -263,7 +257,10 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\Platform\Friends\TrackerUI.dl
     <Image Include="..\..\Platform\icon1.ico" />
   </ItemGroup>
   <ItemGroup>
-    <Library Include="..\..\vgui2\bin\vgui_controls.lib" />
+    <Library Include="..\..\lib\public\tier0.lib" />
+    <Library Include="..\..\lib\public\vgui_controls.lib" />
+    <Library Include="..\..\lib\public\vgui_surfacelib.lib" />
+    <Library Include="..\..\lib\public\vstdlib.lib" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
