@@ -110,7 +110,6 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerServer.e
     <ClCompile>
       <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
       <InlineFunctionExpansion>Default</InlineFunctionExpansion>
-      <FunctionLevelLinking>false</FunctionLevelLinking>
       <Optimization>Disabled</Optimization>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <WarningLevel>Level3</WarningLevel>
@@ -149,14 +148,19 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerServer.e
       <AdditionalDependencies>ws2_32.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <CustomBuildStep>
-      <Command>if exist ..\..\..\TrackerServer\TrackerServer.exe attrib -r ..\..\..\TrackerServer\TrackerServer.exe 
-if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerServer.exe </Command>
-      <Outputs>..\..\..\TrackerServer\TrackerServer.exe;%(Outputs)</Outputs>
+      <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\TrackerServer\$(TargetName)$(TargetExt)"
+call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\TrackerServer\$(TargetName).pdb"</Command>
+      <Outputs>..\..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;%(Outputs)</Outputs>
+      <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="..\..\public\interface.cpp" />
     <ClCompile Include="TrackerServer.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Library Include="..\..\lib\public\tier0.lib" />
+    <Library Include="..\..\lib\public\vstdlib.lib" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
