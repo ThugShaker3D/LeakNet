@@ -123,10 +123,14 @@
 if not exist ..\..\bin\ mkdir ..\..\bin\
 copy "$(TargetPath)" ..\..\bin\vstdlib.dll  
 if exist "$(TargetDir)vstdlib.pdb" copy "$(TargetDir)vstdlib.pdb" ..\..\bin\vstdlib.pdb  
+
+call ..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\TrackerServer\$(TargetName)$(TargetExt)"
+call ..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\TrackerServer\$(TargetName).pdb"
+
 if exist ..\lib\public\vstdlib.lib attrib -r ..\lib\public\vstdlib.lib  
 if exist "$(TargetDir)vstdlib.lib" copy "$(TargetDir)vstdlib.lib" ..\lib\public\vstdlib.lib</Command>
       <Message>Publishing to target directory (..\..\bin\)...</Message>
-      <Outputs>..\..\bin\vstdlib.dll;..\..\bin\vstdlib.pdb;..\lib\public\vstdlib.lib;%(Outputs)</Outputs>
+      <Outputs>..\..\bin\vstdlib.dll;..\..\bin\vstdlib.pdb;..\lib\public\vstdlib.lib;..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\TrackerServer\$(TargetName).pdb;%(Outputs)</Outputs>
       <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
     </CustomBuildStep>
     <PostBuildEvent>
