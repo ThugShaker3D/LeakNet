@@ -12,6 +12,7 @@ materialsystem_fixed_green_shader
 *.ncb
 *[Dd]ebug*/
 *[Rr]elease*/
+*[Tt]emplate*/
 *.opt
 *.aps
 
