@@ -78,7 +78,7 @@ CBaseGamesPage::CBaseGamesPage(vgui::Panel *parent, const char *name) : Property
 
 	CreateFilters();
 
-	LoadControlSettings("Servers/DialogServerPage.res");
+	LoadControlSettings("Servers/DialogServerPage.res", "PLATFORM");
 
 	m_pGameList->SetVisible( false );
 
