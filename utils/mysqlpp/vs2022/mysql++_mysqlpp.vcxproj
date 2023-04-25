@@ -157,7 +157,7 @@
       <Command>call ..\..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\lib\common\$(TargetName)$(TargetExt)"
 call ..\..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\lib\common\$(TargetName).pdb"
 
-call ..\..\..\filecopy.bat "$(ProjectDir)..\mysql\lib\libmysql.lib" "$(ProjectDir)..\..\..\lib\common\"</Command>
+call ..\..\..\filecopy.bat "$(ProjectDir)..\mysql\lib\libmysql.lib" "$(ProjectDir)..\..\..\lib\common\libmysql.lib"</Command>
       <Outputs>..\..\..\lib\common\$(TargetName)$(TargetExt);..\..\..\lib\common\$(TargetName).pdb;$(ProjectDir)..\..\..\lib\common\libmysql.lib;%(Outputs)</Outputs>
       <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;$(ProjectDir)..\mysql\lib\libmysql.lib;%(Inputs)</Inputs>
     </CustomBuildStep>

@@ -108,7 +108,7 @@
       <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\TrackerServer\$(TargetName)$(TargetExt)"
 call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\TrackerServer\$(TargetName).pdb"
 
-call ..\..\filecopy.bat "$(ProjectDir)..\..\utils\mysqlpp\mysql\lib\libmysql.dll" "$(ProjectDir)..\..\..\TrackerServer\"</Command>
+call ..\..\filecopy.bat "$(ProjectDir)..\..\utils\mysqlpp\mysql\lib\libmysql.dll" "$(ProjectDir)..\..\..\TrackerServer\libmysql.dll"</Command>
       <Outputs>..\..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;$(ProjectDir)..\..\..\TrackerServer\libmysql.dll;%(Outputs)</Outputs>
       <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;$(ProjectDir)..\..\utils\mysqlpp\mysql\lib\libmysql.dll;%(Inputs)</Inputs>
     </CustomBuildStep>
