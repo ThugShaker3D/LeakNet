@@ -137,6 +137,43 @@ static void *Sys_GetProcAddress( const char *pModuleName, const char *pName )
 	return GetProcAddress( GetModuleHandle(pModuleName), pName );
 }
 
+static void Sys_SpewLoadModuleError()
+{
+#if defined( _WIN32 )
+	char* lpMsgBuf;
+
+	FormatMessage(
+		FORMAT_MESSAGE_ALLOCATE_BUFFER |
+		FORMAT_MESSAGE_FROM_SYSTEM |
+		FORMAT_MESSAGE_IGNORE_INSERTS,
+		NULL,
+		GetLastError(),
+		MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), // Default language
+		(LPTSTR)&lpMsgBuf,
+		0,
+		NULL
+	);
+
+/*
+	va_list	argptr;
+	char text[1024];
+	va_start(argptr, lpMsgBuf);
+	snprintf(text, sizeof(text), "LoadLibrary: %s\n", argptr);
+	va_end(argptr);
+	OutputDebugString( text );
+*/
+	printf("LoadLibrary: %s\n", lpMsgBuf); // VXP: Not working in platform apps unfortunately
+
+	LocalFree((HLOCAL)lpMsgBuf);
+#elif defined( _LINUX )
+	const char* pError = dlerror();
+	if (pError)
+	{
+		printf("dlerror(): %s\n", pError);
+	}
+#endif // _LINUX
+}
+
 //-----------------------------------------------------------------------------
 // Purpose: Loads a DLL/component from disk and returns a handle to it
 // Input  : *pModuleName - filename of the component
@@ -147,61 +184,46 @@ CSysModule	*Sys_LoadModule( const char *pModuleName )
 	// If using the Steam filesystem, either the DLL must be a minimum footprint
 	// file in the depot (MFP) or a filesystem GetLocalCopy() call must be made
 	// prior to the call to this routine.
+
+	HMODULE hDLL;
+
 #if defined( _WIN32 )
-	HMODULE hDLL = LoadLibrary( pModuleName );
+	hDLL = LoadLibrary( pModuleName );
 #elif defined( _LINUX )
 	char szCwd[1024];
-        char szAbsoluteModuleName[1024];
+	char szAbsoluteModuleName[1024];
 
-        getcwd( szCwd, sizeof( szCwd ) );
-        if ( szCwd[ strlen( szCwd ) - 1 ] == '/' )
-                szCwd[ strlen( szCwd ) - 1 ] = 0;
+	getcwd( szCwd, sizeof( szCwd ) );
+	if ( szCwd[ strlen( szCwd ) - 1 ] == '/' )
+		szCwd[ strlen( szCwd ) - 1 ] = 0;
 
-        _snprintf( szAbsoluteModuleName, sizeof(szAbsoluteModuleName),"%s/%s", szCwd, pModuleName );
+	_snprintf( szAbsoluteModuleName, sizeof(szAbsoluteModuleName),"%s/%s", szCwd, pModuleName );
 
-        HMODULE hDLL = dlopen( szAbsoluteModuleName, RTLD_NOW );
+	hDLL = dlopen( szAbsoluteModuleName, RTLD_NOW );
 #endif // _LINUX
 
 	if( !hDLL )
 	{
+#ifdef _DEBUG
+		// So you can see what the error is in the debugger...
+		Sys_SpewLoadModuleError();
+#endif // _DEBUG
+
 		char str[512];
-		char* lpMsgBuf;
 #if defined( _WIN32 )
-
-		FormatMessage(
-			FORMAT_MESSAGE_ALLOCATE_BUFFER |
-			FORMAT_MESSAGE_FROM_SYSTEM |
-			FORMAT_MESSAGE_IGNORE_INSERTS,
-			NULL,
-			GetLastError(),
-			MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), // Default language
-			(LPTSTR)&lpMsgBuf,
-			0,
-			NULL
-		);
-		LocalFree((HLOCAL)lpMsgBuf);
-
 		Q_snprintf( str, sizeof(str), "%s.dll", pModuleName );
 		hDLL = LoadLibrary( str );
 #elif defined( _LINUX )
 		_snprintf( str, sizeof(str), "%s_i486.so", szAbsoluteModuleName );
-                hDLL = dlopen(str, RTLD_NOW);
+			hDLL = dlopen(str, RTLD_NOW);
 #endif // _LINUX
-// So you can see what the error is in the debugger...
-#ifdef _DEBUG
+
 		if ( !hDLL )
 		{
-#if defined( _WIN32 )
-			
-#elif defined( _LINUX )
-			const char *pError = dlerror();
-			if ( pError )
-			{
-				printf( "dlerror(): %s\n", pError );
-			}
-#endif // _LINUX
+#ifdef _DEBUG
+			Sys_SpewLoadModuleError();
+#endif // _DEBUG
 		}
-#endif
 	}
 
 	return reinterpret_cast<CSysModule *>(hDLL);
