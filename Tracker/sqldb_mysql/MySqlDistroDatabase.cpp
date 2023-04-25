@@ -80,16 +80,16 @@ bool CMySqlDistroDatabase::GetUserDistribution(CUtlVector<trackerserver_t> &serv
 	query << "select serverName, catalogName, backupServerName, backupCatalogName, useridminimum, useridmaximum, nextValidUserId "
 			<< "from UserDistribution where dbtype = 0";
 
-	Result res = query.store();
-	if (!query.success())
+	StoreQueryResult res = query.store();
+	if (!res)
 	{
-		g_pConsole->Print(4, "** GetUserDistribution Error: %s", query.error().c_str());
+		g_pConsole->Print(4, "** GetUserDistribution Error: %s", query.error());
 		return false;
 	}
 
 	if (!res)
 	{
-		g_pConsole->Print(4, "** GetUserDistribution Error: %s", query.error().c_str());
+		g_pConsole->Print(4, "** GetUserDistribution Error: %s", query.error());
 		return false;
 	}
 
@@ -147,7 +147,7 @@ public:
 		// lock the database
 		// no one else will be able to access the table until this is complete
 		query << "lock tables UserDistribution WRITE";
-		query.execute(RESET_QUERY);
+		query.execute();
 		int result = 0;
 
 		try
@@ -158,25 +158,23 @@ public:
 				<< " where serverName = '" << m_szDestServer << "'"
 				<< " and catalogName = '" << m_szDestCatalog << "' LIMIT 1";
 
-			query.execute(RESET_QUERY);
-			if (query.success())
+			if (query.execute())
 			{
 				query << "update UserDistribution set userIDMinimum = "
 					<< (m_iUpperUserRange + 1)
 					<< " where serverName = '" << m_szSrcServer << "'"
 					<< " and catalogName = '" << m_szSrcCatalog << "' LIMIT 1";
 
-				query.execute(RESET_QUERY);
 				result = 1;
 
-				if (!query.success())
+				if (!query.execute())
 				{
-					g_pConsole->Print(4, "** UpdateUserDistribution Error: %s", query.error().c_str());
+					g_pConsole->Print(4, "** UpdateUserDistribution Error: %s", query.error());
 				}
 			}
 			else
 			{
-				g_pConsole->Print(4, "** UpdateUserDistribution Error: %s", query.error().c_str());
+				g_pConsole->Print(4, "** UpdateUserDistribution Error: %s", query.error());
 			}
 		}
 		catch (...)
@@ -239,14 +237,14 @@ public:
 		// lock the database
 		// no one else will be able to access the table until this is complete
 		query << "lock tables UserDistribution WRITE";
-		query.execute(RESET_QUERY);
+		query.execute();
 
 		int userID = -2;	// flag as error by default
 		try
 		{
 			// get the new userID
 			query << "select nextValidUserId from UserDistribution where nextValidUserID > 0 LIMIT 1";
-			Result res = query.store(RESET_QUERY);
+			StoreQueryResult res = query.store();
 			if (res)
 			{
 				Row row = res[0];
@@ -256,10 +254,9 @@ public:
 
 				// update database
 				query << "update UserDistribution set nextValidUserId = nextValidUserId + 1, userIDMaximum = userIDMaximum + 1 where nextValidUserID > 0 and dbtype = 0 LIMIT 1";
-				query.execute(RESET_QUERY);
-				if (!query.success())
+				if (!query.execute())
 				{
-					g_pConsole->Print(5, "** ReserveUserID Error: %s", query.error().c_str());
+					g_pConsole->Print(5, "** ReserveUserID Error: %s", query.error());
 				}
 			}
 		}

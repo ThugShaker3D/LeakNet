@@ -284,7 +284,7 @@ public:
 
 		// check to see if the user already exists
 		query << "select userID from User where emailAddress = " << m_szEmail;
-		Result res = query.store(RESET_QUERY);
+		StoreQueryResult res = query.store();
 		if (res)
 		{
 			// user already exists, exit
@@ -300,11 +300,9 @@ public:
 				<< m_szPassword << "\", \""
 				<< m_szEmail << "\" )";
 
-		query.execute();
-
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_Create Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_Create Error: %s\n", query.error());
 			m_iUserID = -2;
 		}
 
@@ -384,11 +382,11 @@ public:
 
 		// find the user in the database
 		query << "select password from User where userID = " << m_iUserID;
-		Result res = query.store(RESET_QUERY);
+		StoreQueryResult res = query.store();
 
 		if (!res)
 		{
-			g_pConsole->Print(4, "** User_Login Error: %s\n", connection.error().c_str());
+			g_pConsole->Print(4, "** User_Login Error: %s\n", connection.error());
 			return 0;
 		}
 
@@ -411,7 +409,7 @@ public:
 
 		// see if they are already logged on
 		query << "select status, userIP, userPort from UserStatus where userID = " << m_iUserID;
-		res = query.store(RESET_QUERY);
+		res = query.store();
 		if (!res || res.size() < 1)
 		{
 			// we're not in the table, insert
@@ -426,11 +424,9 @@ public:
 					<< " ) ";
 
 			// Run the status insert query
-			query.execute();
-
-			if (!query.success())
+			if (!query.execute())
 			{
-				g_pConsole->Print(4, "** User_Login (2) Error: %s\n", query.error().c_str());
+				g_pConsole->Print(4, "** User_Login (2) Error: %s\n", query.error());
 				return 0;
 			}
 		}
@@ -464,11 +460,9 @@ public:
 					<< ", lastModified = NULL"
 					<< " where UserStatus.userid = " << m_iUserID;
 
-			query.execute();
-
-			if (!query.success())
+			if (!query.execute())
 			{
-				g_pConsole->Print(4, "** User_Login (3) Error: %s\n", query.error().c_str());
+				g_pConsole->Print(4, "** User_Login (3) Error: %s\n", query.error());
 				return 0;
 			}
 		}
@@ -530,7 +524,7 @@ public:
 		Query query = connection.query();
 
 		query << "select userID, password from User where emailAddress = '" << m_szEmail << "'";
-		Result res = query.store(RESET_QUERY);
+		StoreQueryResult res = query.store();
 
 		if (!res || res.size() < 1)
 		{
@@ -597,16 +591,16 @@ public:
 	virtual int RunCommand(Connection &connection)
 	{
 		Query query = connection.query();
-		Result res;
+		StoreQueryResult res;
 
 		// get our login state
 		if (!m_bForceLogoff)
 		{
 			query << "select serverID from UserStatus where userID = " << m_iUserID;
-			res = query.store(RESET_QUERY);
+			res = query.store();
 			if (!res)
 			{
-				g_pConsole->Print(4, "** User_Logoff Error: %s\n", query.error().c_str());
+				g_pConsole->Print(4, "** User_Logoff Error: %s\n", query.error());
 			}
 			
 			if (res.size() < 1)
@@ -626,10 +620,9 @@ public:
 
 		// mark user as offline
 		query << "update UserStatus set status = 0, userIP = 0, userPort = 0, sessionID = 0 where userID = " << m_iUserID;
-		query.execute();
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_Logoff (2) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_Logoff (2) Error: %s\n", query.error());
 		}
 		query.reset();
 
@@ -701,11 +694,10 @@ public:
 		{
 			query << "update UserStatus set status = " << m_iStatus << " where userID = " << m_iUserID;
 		}
-		query.execute();
 
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_Update Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_Update Error: %s\n", query.error());
 		}
 
 		return 1;
@@ -740,11 +732,11 @@ public:
 		query << "select targetID from UserAuth where userID = "
 			<< m_iUserID
 			<< " and authLevel > 4";
-		Result res = query.store();
+		StoreQueryResult res = query.store();
 
-		if (!query.success())
+		if (!res)
 		{
-			g_pConsole->Print(4, "** User_GetFriendList Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_GetFriendList Error: %s\n", query.error());
 			return 0;
 		}
 
@@ -818,8 +810,7 @@ public:
 					<< m_iSessionID << ", "
 					<< m_iServerID << " )";
 
-			query.execute(RESET_QUERY);
-			if (!query.success())
+			if (!query.execute())
 			{
 				bSuccess = false;
 				// g_pConsole->Print(4, "** User_AddWatcher (3) Error: %s\n", query.error().c_str());
@@ -838,8 +829,8 @@ public:
 						query << ", ";
 					}
 				}
-				query.execute();
-				if (!query.success())
+
+				if (!query.execute())
 				{
 					bSuccess = false;
 					// g_pConsole->Print(4, "** User_AddWatcher (4) Error: %s\n", query.error().c_str());
@@ -853,17 +844,15 @@ public:
 				// looks like we have some dead entries; clear us out of the database
 				// make sure we're cleared out of the database already
 				query << "delete from Watcher where watcherID = " << m_iUserID;
-				query.execute(RESET_QUERY);
-				if (!query.success())
+				if (!query.execute())
 				{
-					g_pConsole->Print(4, "** User_AddWatcher Error: %s\n", query.error().c_str());
+					g_pConsole->Print(4, "** User_AddWatcher Error: %s\n", query.error());
 				}
 
 				query << "delete from WatchMap where watcherID = " << m_iUserID;
-				query.execute(RESET_QUERY);
-				if (!query.success())
+				if (!query.execute())
 				{
-					g_pConsole->Print(4, "** User_AddWatcher (2) Error: %s\n", query.error().c_str());
+					g_pConsole->Print(4, "** User_AddWatcher (2) Error: %s\n", query.error());
 				}
 			}
 		}
@@ -907,18 +896,16 @@ public:
 				<< m_iSessionID << ", "
 				<< m_iServerID << " )";
 
-		query.execute(RESET_QUERY);
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_AddSingleWatch Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_AddSingleWatch Error: %s\n", query.error());
 		}
 
 		// add into watchmap
 		query << "insert ignore into WatchMap ( watcherID, targetID ) values ( " << m_iUserID << ", " << m_iFriendID << " )";
-		query.execute();
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_AddSingleWatch (2) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_AddSingleWatch (2) Error: %s\n", query.error());
 		}
 
 		return 1;
@@ -950,20 +937,18 @@ public:
 
 		// clear the watch map first
 		query << "delete from WatchMap where watcherID = " << m_iUserID;
-		query.execute();
 		// check for errors
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_RemoveWatcher Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_RemoveWatcher Error: %s\n", query.error());
 		}
 		query.reset();
 
 		// delete from watch table
 		query << "delete from Watcher where watcherID = " << m_iUserID;
-		query.execute();
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_RemoveWatcher (2) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_RemoveWatcher (2) Error: %s\n", query.error());
 		}
 		query.reset();
 
@@ -1026,10 +1011,10 @@ public:
 		// we need to merge the db list and local list since the db UserStatus list may not have all the users in it
 		// the incoming list is assumed to be sorted
 
-		Result res = query.store();
+		StoreQueryResult res = query.store();
 		if (!res)
 		{
-			g_pConsole->Print(4, "** User_GetFriendsStatus Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_GetFriendsStatus Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -1135,10 +1120,10 @@ public:
 			query << " ) order by userID";
 		}
 
-		Result res = query.store();
+		StoreQueryResult res = query.store();
 		if (!res)
 		{
-			g_pConsole->Print(4, "** User_GetFriendsGameStatus Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_GetFriendsGameStatus Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -1285,11 +1270,11 @@ public:
 		query << " LIMIT " << ITrackerUserDatabase::MAX_FIND_USERS;
 
 		// Run the query
-		Result res = query.store();
+		StoreQueryResult res = query.store();
 
 		if (!res)
 		{
-			g_pConsole->Print(5, "Users_Find error: %s\n", query.error().c_str());
+			g_pConsole->Print(5, "Users_Find error: %s\n", query.error());
 			return 0;
 		}
 		data.usersReturned = res.size();
@@ -1362,10 +1347,10 @@ public:
 		Query query = connection.query();
 		query << "select status, sessionID, userIP, userPort, serverID from UserStatus where userID = " << m_iUserID;
 
-		Result res = query.store();
+		StoreQueryResult res = query.store();
 		if (!res)
 		{
-			g_pConsole->Print(4, "** User_GetSessionInfo Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_GetSessionInfo Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -1436,27 +1421,24 @@ public:
 
 		// insert the entry into the table
 		query << "insert into UserAuth ( userID, targetID, authLevel ) values ( " << m_iUserID << ", " << m_iTargetID << ", " << m_iNewAuthLevel << " )";
-		query.execute(RESET_QUERY);
 
-		if (!query.success())
+		if (!query.execute())
 		{
 			// there is probably already an existing entry, update it
 			query << "update UserAuth set authLevel = " << m_iNewAuthLevel << " where userID = " << m_iUserID << " and targetID = " << m_iTargetID;
-			query.execute(RESET_QUERY);
 
-			if (!query.success())
+			if (!query.execute())
 			{
-				g_pConsole->Print(4, "** User_SetAuth Error: %s\n", query.error().c_str());
+				g_pConsole->Print(4, "** User_SetAuth Error: %s\n", query.error());
 				return -1;
 			}
 		}
 
 		// add to watch map
 		query << "insert ignore into WatchMap ( watcherID, targetID ) values ( " << m_iUserID << ", " << m_iTargetID << " )";
-		query.execute();
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_SetAuth (2) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_SetAuth (2) Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -1500,26 +1482,24 @@ public:
 
 		// remove from watchmap, to ensure the deauthorization is effective immediately
 		query << "delete from WatchMap where watcherID = " << m_iUserID << " and targetID = " << m_iTargetID;
-		query.execute(RESET_QUERY);
+		query.execute();
 		query << "delete from WatchMap where watcherID = " << m_iTargetID << " and targetID = " << m_iUserID;
-		query.execute(RESET_QUERY);
 
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_RemoveAuth Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_RemoveAuth Error: %s\n", query.error());
 			return -1;
 		}
 
 		// remove userID -> targetID link
 		query << "delete from UserAuth where userID = " << m_iUserID << " and targetID = " << m_iTargetID;
-		query.execute(RESET_QUERY);
+		query.execute();
 		// remove targetID -> userID link
 		query << "delete from UserAuth where userID = " << m_iTargetID << " and targetID = " << m_iUserID;
-		query.execute(RESET_QUERY);
 
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_RemoveAuth (2) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_RemoveAuth (2) Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -1638,11 +1618,9 @@ public:
 				<< "' where userID = " << m_iUserID;
 		}
 
-		query.execute();
-
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_SetInfo Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_SetInfo Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -1693,10 +1671,10 @@ public:
 		Query query = connection.query();
 
 		query << "select authLevel from UserAuth where userID = " << m_iUserID << " and targetID = " << data.targetID;
-		Result res = query.store();
+		StoreQueryResult res = query.store();
 		if (!res)
 		{
-			g_pConsole->Print(4, "** User_IsAuthed Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_IsAuthed Error: %s\n", query.error());
 			return false;
 		}
 
@@ -1768,15 +1746,15 @@ public:
 		Query query = connection.query();
 
 		query << "select nickName, firstName, lastName, emailAddress from User where userID = " << data.targetID;
-		Result res = query.store();
+		StoreQueryResult res = query.store();
 		if (!res)
 		{
-			g_pConsole->Print(4, "** User_GetInfo Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_GetInfo Error: %s\n", query.error());
 			return -1;
 		}
 		if (res.size() != 1)
 		{
-			g_pConsole->Print(4, "** User_GetInfo (2) Error: Could not find user\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_GetInfo (2) Error: Could not find user\n", query.error());
 			return -1;
 		}
 
@@ -1837,11 +1815,11 @@ public:
 		// get all details of the users watching us
 		query << "select Watcher.watcherID, watcherSessionID, watcherServerID from Watcher inner join WatchMap on Watcher.watcherID = WatchMap.watcherID where WatchMap.targetID = " << m_iUserID;
 
-		Result res = query.store();
+		StoreQueryResult res = query.store();
 
 		if (!res)
 		{
-			g_pConsole->Print(4, "** User_GetWatchers Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_GetWatchers Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -1916,10 +1894,10 @@ public:
 
 		// make sure the sender isn't in the blocked list
 		query << "select userID from UserBlocked where userID = " << m_iToUID << " and blockedID = " << m_iFromUID;
-		Result res = query.store(RESET_QUERY);
+		StoreQueryResult res = query.store();
 		if (!res)
 		{
-			g_pConsole->Print(4, "** User_PostMessage Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_PostMessage Error: %s\n", query.error());
 			return 0;
 		}
 
@@ -1939,11 +1917,9 @@ public:
 				<< m_iFlags << ", "
 				<< "CURRENT_TIMESTAMP + 30000000 )";		// set the message to be discarded in 30 days
 
-		query.execute(RESET_QUERY);
-
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_PostMessage (3) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_PostMessage (3) Error: %s\n", query.error());
 			return 0;
 		}
 
@@ -1983,10 +1959,10 @@ public:
 
 		// get one message from the database
 		query << "select messageID, fromUserId, fromUserName, body, flags, minimumBuild, maximumBuild, deleteDate, CURRENT_TIMESTAMP from Message where toUserID = " << m_iUserID << " LIMIT 1";
-		Result res = query.store();
+		StoreQueryResult res = query.store();
 		if (!res)
 		{
-			g_pConsole->Print(4, "** User_GetMessage Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_GetMessage Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -2007,7 +1983,7 @@ public:
 		data.mininumBuild = row[5];
 		data.maximumBuild = row[6];
 
-		MysqlDateTime currentTime, deleteTime;
+		DateTime currentTime, deleteTime;
 		deleteTime = row[7];
 		currentTime = row[8];
 
@@ -2019,11 +1995,10 @@ public:
 			{
 				// delete the message right now
 				query << "delete from Message where messageID = " << data.msgID;
-				query.execute();
 
-				if (!query.success())
+				if (!query.execute())
 				{
-					g_pConsole->Print(4, "** User_GetMessage (2) Error: %s\n", query.error().c_str());
+					g_pConsole->Print(4, "** User_GetMessage (2) Error: %s\n", query.error());
 					return -1;
 				}
 
@@ -2082,11 +2057,10 @@ public:
 
 		// delete the message
 		query << "delete from Message where messageID = " << m_iMsgID << " and toUserID = " << m_iUserID;
-		query.execute();
 
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_DeleteMessage Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_DeleteMessage Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -2128,7 +2102,7 @@ public:
 													" and userID < " << m_iUpperUserIDRange <<
 													" and status > 0";
 
-		Result res = query.store();
+		StoreQueryResult res = query.store();
 		int onlineUsers = res[0][0];
 		return onlineUsers;
 	}
@@ -2171,11 +2145,11 @@ public:
 				<< " where userID > " << m_iLowerUserIDRange
 				<< " and userID < " << m_iUpperUserIDRange;
 
-		Result user = query.store(RESET_QUERY);
+		StoreQueryResult user = query.store();
 
 		if (!user)
 		{
-			g_pConsole->Print(6, "** Users_GetCompleteUserData (user) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(6, "** Users_GetCompleteUserData (user) Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -2188,7 +2162,8 @@ public:
 		// copy user data
 		m_pData->user.RemoveAll();
 		m_pData->user.AddMultipleToTail(user.size());
-		for (int i = 0; i < user.size(); i++)
+		int i;
+		for (i = 0; i < user.size(); i++)
 		{
 			Row row = user[i];
 			m_pData->user[i].userID = row[0];
@@ -2209,10 +2184,10 @@ public:
 				<< " or (targetID > " << m_iLowerUserIDRange
 				<< " and targetID < " << m_iUpperUserIDRange << ")";
 
-		Result userauth = query.store(RESET_QUERY);
+		StoreQueryResult userauth = query.store();
 		if (!userauth)
 		{
-			g_pConsole->Print(6, "** Users_GetCompleteUserData (userauth) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(6, "** Users_GetCompleteUserData (userauth) Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -2233,10 +2208,10 @@ public:
 				<< " where userID > " << m_iLowerUserIDRange
 				<< " and userID < " << m_iUpperUserIDRange;
 
-		Result userblocked = query.store(RESET_QUERY);
+		StoreQueryResult userblocked = query.store();
 		if (!userblocked)
 		{
-			g_pConsole->Print(6, "** Users_GetCompleteUserData (userblocked) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(6, "** Users_GetCompleteUserData (userblocked) Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -2256,10 +2231,10 @@ public:
 				<< " AND toUserID < " << m_iUpperUserIDRange
 				<< " )";
 
-		Result message = query.store(RESET_QUERY);
+		StoreQueryResult message = query.store();
 		if (!message)
 		{
-			g_pConsole->Print(6, "** Users_GetCompleteUserData (message) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(6, "** Users_GetCompleteUserData (message) Error: %s\n", query.error());
 			return -1;
 		}
 
@@ -2322,7 +2297,8 @@ public:
 
 		// insert user data
 //		query << "insert ignore into User (userID, nickName, firstName, lastName, emailAddress, password, firstLogon, lastLogon, logonCount) values ";
-		for (int i = 0; i < m_pData->user.Size(); i++)
+		int i;
+		for (i = 0; i < m_pData->user.Size(); i++)
 		{
 			char userName[64];
 			char firstName[64];
@@ -2339,10 +2315,9 @@ public:
 			char buffer[2048];
 			sprintf(buffer, "insert ignore into User (userID, nickName, firstName, lastName, emailAddress, password, firstLogon, lastLogon, logonCount) values ( %d, '%s', '%s', '%s', '%s', '%s', '%s', '%s', %d )", m_pData->user[i].userID, userName, firstName, lastName, emailAddress, password, m_pData->user[i].firstLogin, m_pData->user[i].lastLogin, m_pData->user[i].loginCount);
 			query << buffer;
-			query.execute(RESET_QUERY);
-			if (!query.success())
+			if (!query.execute())
 			{
-				g_pConsole->Print(6, "** Users_InsertCompleteUserData (user) Error: %s\n", query.error().c_str());
+				g_pConsole->Print(6, "** Users_InsertCompleteUserData (user) Error: %s\n", query.error());
 				return 0;
 			}
 	/*				
@@ -2389,10 +2364,9 @@ public:
 					query << ", ";
 				}
 			}
-			query.execute(RESET_QUERY);
-			if (!query.success())
+			if (!query.execute())
 			{
-				g_pConsole->Print(6, "** Users_InsertCompleteUserData (userauth) Error: %s\n", query.error().c_str());
+				g_pConsole->Print(6, "** Users_InsertCompleteUserData (userauth) Error: %s\n", query.error());
 				return 0;
 			}
 		}
@@ -2412,10 +2386,9 @@ public:
 					query << ", ";
 				}
 			}
-			query.execute(RESET_QUERY);
-			if (!query.success())
+			if (!query.execute())
 			{
-				g_pConsole->Print(6, "** Users_InsertCompleteUserData (userblocked) Error: %s\n", query.error().c_str());
+				g_pConsole->Print(6, "** Users_InsertCompleteUserData (userblocked) Error: %s\n", query.error());
 				return 0;
 			}
 		}
@@ -2447,10 +2420,9 @@ public:
 					query << ", ";
 				}
 			}
-			query.execute(RESET_QUERY);
-			if (!query.success())
+			if (!query.execute())
 			{
-				g_pConsole->Print(6, "** Users_InsertCompleteUserData (message) Error: %s\n", query.error().c_str());
+				g_pConsole->Print(6, "** Users_InsertCompleteUserData (message) Error: %s\n", query.error());
 				return 0;
 			}
 		}
@@ -2491,20 +2463,18 @@ public:
 		// delete from user status
 		query << "delete from UserStatus where userID > " << m_iLowerUserIDRange
 			<< " and userID < " << m_iUpperUserIDRange;
-		query.execute(RESET_QUERY);
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(6, "** Users_DeleteUserRange (UserStatus) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(6, "** Users_DeleteUserRange (UserStatus) Error: %s\n", query.error());
 			return 0;
 		}
 
 		// delete from user table
 		query << "delete from User where userID > " << m_iLowerUserIDRange
 			<< " and userID < " << m_iUpperUserIDRange;
-		query.execute(RESET_QUERY);
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(6, "** Users_DeleteUserRange (User) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(6, "** Users_DeleteUserRange (User) Error: %s\n", query.error());
 			return 0;
 		}
 
@@ -2512,30 +2482,27 @@ public:
 		query << "delete from UserAuth"
 				<< " where (userID > " << m_iLowerUserIDRange
 				<< " and userID < " << m_iUpperUserIDRange << ")";
-		query.execute(RESET_QUERY);
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(6, "** Users_DeleteUserRange (UserAuth) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(6, "** Users_DeleteUserRange (UserAuth) Error: %s\n", query.error());
 			return 0;
 		}
 
 		// delete from message
 		query << "delete from Message where toUserID > " << m_iLowerUserIDRange
 			<< " and toUserID < " << m_iUpperUserIDRange;
-		query.execute(RESET_QUERY);
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(6, "** Users_DeleteUserRange (Message) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(6, "** Users_DeleteUserRange (Message) Error: %s\n", query.error());
 			return 0;
 		}
 
 		// delete from blocked
 		query << "delete from UserBlocked where userID > " << m_iLowerUserIDRange
 			<< " and userID < " << m_iUpperUserIDRange;
-		query.execute(RESET_QUERY);
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(6, "** Users_DeleteUserRange (UserBlocked) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(6, "** Users_DeleteUserRange (UserBlocked) Error: %s\n", query.error());
 			return 0;
 		}
 
@@ -2573,10 +2540,9 @@ public:
 
 		// clear the userstatus table
 		query << "delete from UserStatus where serverID = " << m_iServerID;
-		query.execute();
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_KillAllUsersFromServer Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_KillAllUsersFromServer Error: %s\n", query.error());
 		}
 		query.reset();
 
@@ -2594,10 +2560,9 @@ public:
 
 		// clear the watcher table
 		query << "delete from Watcher where watcherServerID = " << m_iServerID;
-		query.execute();
-		if (!query.success())
+		if (!query.execute())
 		{
-			g_pConsole->Print(4, "** User_KillAllUsersFromServer (3) Error: %s\n", query.error().c_str());
+			g_pConsole->Print(4, "** User_KillAllUsersFromServer (3) Error: %s\n", query.error());
 		}
 		query.reset();
 
@@ -2910,10 +2875,10 @@ void CMySqlUserDatabase::Users_Flush()
 
 	// get the list of users logged on from our server
 	query << "select userID from UserStatus where serverID = " << m_iServerID << " and status > 0";
-	Result res = query.store(RESET_QUERY);
+	StoreQueryResult res = query.store();
 	if (!res)
 	{
-		g_pConsole->Print(4, "** Users_Flush Error: %s\n", query.error().c_str());
+		g_pConsole->Print(4, "** Users_Flush Error: %s\n", query.error());
 		return;
 	}
 

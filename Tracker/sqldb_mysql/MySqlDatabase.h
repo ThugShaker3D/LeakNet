@@ -17,7 +17,10 @@
 
 #include <iostream> 
 #include <iomanip> 
-#include <sqlplus.hh> 
+#include <windows.h>
+using namespace std;
+#include <mysql++.h> 
+using namespace mysqlpp;
 
 #include "CompletionEvent.h"
 #include "ISQLDBReplyTarget.h"
@@ -85,7 +88,7 @@ private:
 	CUtlLinkedList<msg_t, int> m_OutQueue;
 };
 
-class Connection;
+//class Connection;
 
 //-----------------------------------------------------------------------------
 // Purpose: Interface to a command
@@ -122,8 +125,8 @@ public:
 	CCriticalSection();
 	~CCriticalSection();
 
-	EnterCriticalSection();
-	LeaveCriticalSection();
+	void EnterCriticalSection();
+	void LeaveCriticalSection();
 
 private:
 	CRITICAL_SECTION m_CriticalSection;

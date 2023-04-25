@@ -42,4 +42,10 @@
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
+  <ItemGroup>
+    <Library Include="..\..\lib\public\tier0.lib" />
+    <Library Include="..\..\lib\public\vstdlib.lib" />
+    <Library Include="..\..\utils\mysqlpp\lib\mysqlpp.lib" />
+    <Library Include="..\..\utils\mysqlpp\mysql\lib\libmysql.lib" />
+  </ItemGroup>
 </Project>

@@ -62,13 +62,13 @@ bool CMySqlDatabase::Initialize(const char *serverName, const char *catalogName)
 
 		if (!m_Connection.connected())
 		{
-			g_pConsole->Print(5, "Failed to connect to MySqlDB %s : %s\n", serverName, m_Connection.error().c_str());
+			g_pConsole->Print(5, "Failed to connect to MySqlDB %s : %s\n", serverName, m_Connection.error());
 			return false;
 		}
 	}
 	
 	// print out database info
-	g_pConsole->Print(5, "Server info: %s, %s\n", m_Connection.server_info().c_str(), m_Connection.host_info().c_str());
+	g_pConsole->Print(5, "Server info: %s, %s\n", m_Connection.server_status(), m_Connection.server_version());
 
 	// prepare critical sections
 	//!! need to download SDK and replace these with InitializeCriticalSectionAndSpinCount() calls
@@ -242,7 +242,7 @@ CCriticalSection::~CCriticalSection()
 //-----------------------------------------------------------------------------
 // Purpose: wrapper
 //-----------------------------------------------------------------------------
-CCriticalSection::EnterCriticalSection()
+void CCriticalSection::EnterCriticalSection()
 {
 	::EnterCriticalSection(&m_CriticalSection);
 }
@@ -250,7 +250,7 @@ CCriticalSection::EnterCriticalSection()
 //-----------------------------------------------------------------------------
 // Purpose: wrapper
 //-----------------------------------------------------------------------------
-CCriticalSection::LeaveCriticalSection()
+void CCriticalSection::LeaveCriticalSection()
 {
 	::LeaveCriticalSection(&m_CriticalSection);
 }
