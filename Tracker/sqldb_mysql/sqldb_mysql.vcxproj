@@ -78,7 +78,6 @@
       <ObjectFileName>.\Debug\</ObjectFileName>
       <ProgramDataBaseFileName>.\Debug\</ProgramDataBaseFileName>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
-      <FunctionLevelLinking>true</FunctionLevelLinking>
     </ClCompile>
     <Midl>
       <SuppressStartupBanner>true</SuppressStartupBanner>
@@ -107,9 +106,11 @@
     </Link>
     <CustomBuildStep>
       <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\TrackerServer\$(TargetName)$(TargetExt)"
-call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\TrackerServer\$(TargetName).pdb"</Command>
-      <Outputs>..\..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;%(Outputs)</Outputs>
-      <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
+call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\TrackerServer\$(TargetName).pdb"
+
+call ..\..\filecopy.bat "$(ProjectDir)..\..\utils\mysqlpp\mysql\lib\libmysql.dll" "$(ProjectDir)..\..\..\TrackerServer\"</Command>
+      <Outputs>..\..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;$(ProjectDir)..\..\..\TrackerServer\libmysql.dll;%(Outputs)</Outputs>
+      <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;$(ProjectDir)..\..\utils\mysqlpp\mysql\lib\libmysql.dll;%(Inputs)</Inputs>
     </CustomBuildStep>
     <ProjectReference />
   </ItemDefinitionGroup>
