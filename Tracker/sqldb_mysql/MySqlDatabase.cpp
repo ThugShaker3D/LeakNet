@@ -52,13 +52,13 @@ static DWORD WINAPI staticThreadFunc(void *param)
 bool CMySqlDatabase::Initialize(const char *serverName, const char *catalogName)
 {
 	// attempt to connect to the database via named pipes
-	m_Connection.connect(catalogName, serverName, "", "", true);
+	m_Connection.connect(catalogName, serverName, "trackeruser", "trackerpass");
 
 	// check the connection
 	if (!m_Connection.connected())
 	{
 		// try again, using tcp/ip to connect instead
-		m_Connection.connect(catalogName, serverName, "", "", false);
+		m_Connection.connect(catalogName, serverName, "trackeruser", "trackerpass", 3306);
 
 		if (!m_Connection.connected())
 		{
@@ -68,7 +68,10 @@ bool CMySqlDatabase::Initialize(const char *serverName, const char *catalogName)
 	}
 	
 	// print out database info
-	g_pConsole->Print(5, "Server info: %s, %s\n", m_Connection.server_status(), m_Connection.server_version());
+	g_pConsole->Print(5,	"Server info: %s, %s\n%s\n",
+							m_Connection.server_version().c_str(),
+							m_Connection.ipc_info().c_str(),
+							m_Connection.server_status().c_str());
 
 	// prepare critical sections
 	//!! need to download SDK and replace these with InitializeCriticalSectionAndSpinCount() calls
