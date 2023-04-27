@@ -133,6 +133,7 @@ void CSubPanelBuddyList::PerformLayout()
 		if ( !buttonFound )
 		{
 			// create the button
+			// VXP: FIXME: Creating VGUI controls at PerformLayout is bad. Valve, please fix
 			CBuddyButton *newBuddy = new CBuddyButton(this, buddyID);
 			newBuddy->RefreshBuddyStatus();
 			newBuddy->InvalidateLayout(true, false);
