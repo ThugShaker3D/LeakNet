@@ -292,6 +292,7 @@ public:
 		}
 
 		// insert user into database
+		query.reset();
 		query << "insert into User ( userId, firstName, lastName, nickName,	password, emailAddress ) values ( "
 				<< m_iUserID << ", \""
 				<< m_szFirstName << "\", \""
@@ -408,11 +409,13 @@ public:
 		// we have a successful user and password, log them in
 
 		// see if they are already logged on
+		query.reset();
 		query << "select status, userIP, userPort from UserStatus where userID = " << m_iUserID;
 		res = query.store();
 		if (!res || res.size() < 1)
 		{
 			// we're not in the table, insert
+			query.reset();
 			query << "insert into UserStatus ( userID, serverID, status, userIP, userPort, sessionID, lastModified, buildNumber )"
 					<< " values ( " << m_iUserID 
 					<< ", " << m_iServerID
@@ -450,6 +453,7 @@ public:
 			}
 
 			// update the table
+			query.reset();
 			query << "update UserStatus set"
 					<< " status = "	<< m_iStatus
 					<< ", userIP = " << m_iUserIP
@@ -619,6 +623,7 @@ public:
 		}
 
 		// mark user as offline
+		query.reset();
 		query << "update UserStatus set status = 0, userIP = 0, userPort = 0, sessionID = 0 where userID = " << m_iUserID;
 		if (!query.execute())
 		{
@@ -819,6 +824,7 @@ public:
 			// add into watchmap
 			if (bSuccess)
 			{
+				query.reset();
 				query << "insert into WatchMap ( watcherID, targetID ) values ";
 				for (int i = 0; i < data.Size(); i++)
 				{
@@ -843,12 +849,14 @@ public:
 
 				// looks like we have some dead entries; clear us out of the database
 				// make sure we're cleared out of the database already
+				query.reset();
 				query << "delete from Watcher where watcherID = " << m_iUserID;
 				if (!query.execute())
 				{
 					g_pConsole->Print(4, "** User_AddWatcher Error: %s\n", query.error());
 				}
 
+				query.reset();
 				query << "delete from WatchMap where watcherID = " << m_iUserID;
 				if (!query.execute())
 				{
@@ -902,6 +910,7 @@ public:
 		}
 
 		// add into watchmap
+		query.reset();
 		query << "insert ignore into WatchMap ( watcherID, targetID ) values ( " << m_iUserID << ", " << m_iFriendID << " )";
 		if (!query.execute())
 		{
@@ -942,9 +951,9 @@ public:
 		{
 			g_pConsole->Print(4, "** User_RemoveWatcher Error: %s\n", query.error());
 		}
-		query.reset();
 
 		// delete from watch table
+		query.reset();
 		query << "delete from Watcher where watcherID = " << m_iUserID;
 		if (!query.execute())
 		{
@@ -1425,6 +1434,7 @@ public:
 		if (!query.execute())
 		{
 			// there is probably already an existing entry, update it
+			query.reset();
 			query << "update UserAuth set authLevel = " << m_iNewAuthLevel << " where userID = " << m_iUserID << " and targetID = " << m_iTargetID;
 
 			if (!query.execute())
@@ -1435,6 +1445,7 @@ public:
 		}
 
 		// add to watch map
+		query.reset();
 		query << "insert ignore into WatchMap ( watcherID, targetID ) values ( " << m_iUserID << ", " << m_iTargetID << " )";
 		if (!query.execute())
 		{
@@ -1483,6 +1494,8 @@ public:
 		// remove from watchmap, to ensure the deauthorization is effective immediately
 		query << "delete from WatchMap where watcherID = " << m_iUserID << " and targetID = " << m_iTargetID;
 		query.execute();
+
+		query.reset();
 		query << "delete from WatchMap where watcherID = " << m_iTargetID << " and targetID = " << m_iUserID;
 
 		if (!query.execute())
@@ -1492,9 +1505,12 @@ public:
 		}
 
 		// remove userID -> targetID link
+		query.reset();
 		query << "delete from UserAuth where userID = " << m_iUserID << " and targetID = " << m_iTargetID;
 		query.execute();
+
 		// remove targetID -> userID link
+		query.reset();
 		query << "delete from UserAuth where userID = " << m_iTargetID << " and targetID = " << m_iUserID;
 
 		if (!query.execute())
@@ -1908,6 +1924,7 @@ public:
 		}
 
 		// insert the message into the table
+		query.reset();
 		query << "insert into Message ( fromUserID, toUserID, dateSent, fromUserName, body,	flags, deleteDate ) values ( "
 				<< m_iFromUID << ", "
 				<< m_iToUID << ", "
@@ -1994,6 +2011,7 @@ public:
 			if (data.flags & MESSAGEFLAG_SYSTEM)
 			{
 				// delete the message right now
+				query.reset();
 				query << "delete from Message where messageID = " << data.msgID;
 
 				if (!query.execute())
@@ -2178,6 +2196,7 @@ public:
 		}
 
 		// get userauth table
+		query.reset();
 		query << "select userID, targetID, authLevel from UserAuth"
 				<< " where (userID > " << m_iLowerUserIDRange
 				<< " and userID < " << m_iUpperUserIDRange << ")"
@@ -2204,6 +2223,7 @@ public:
 		}
 
 		// get userblocked table
+		query.reset();
 		query << "select userID, blockedID from UserBlocked "
 				<< " where userID > " << m_iLowerUserIDRange
 				<< " and userID < " << m_iUpperUserIDRange;
@@ -2226,6 +2246,7 @@ public:
 		}
 
 		// get message table
+		query.reset();
 		query << "select fromUserID, toUserID, dateSent, body, flags, fromUserName, deleteDate, minimumBuild, maximumBuild from Message "
 				<< " where (toUserID > " << m_iLowerUserIDRange
 				<< " AND toUserID < " << m_iUpperUserIDRange
@@ -2351,6 +2372,7 @@ public:
 		// insert auth information
 		if (m_pData->userauth.Size())
 		{
+			query.reset();
 			query << "insert ignore into UserAuth (userID, targetID, authLevel) values ";
 			for (i = 0; i < m_pData->userauth.Size(); i++)
 			{
@@ -2374,6 +2396,7 @@ public:
 		// insert blocked info
 		if (m_pData->userblocked.Size())
 		{
+			query.reset();
 			query << "insert ignore into UserBlocked (userID, blockedID) values ";
 			for (i = 0; i < m_pData->userblocked.Size(); i++)
 			{
@@ -2396,6 +2419,7 @@ public:
 		// insert messages
 		if (m_pData->message.Size())
 		{
+			query.reset();
 			query << "insert into Message (fromUserID, toUserID, dateSent, body, flags, fromUserName, deleteDate, minimumBuild, maximumBuild) values ";
 			for (i = 0; i < m_pData->message.Size(); i++)
 			{
@@ -2470,6 +2494,7 @@ public:
 		}
 
 		// delete from user table
+		query.reset();
 		query << "delete from User where userID > " << m_iLowerUserIDRange
 			<< " and userID < " << m_iUpperUserIDRange;
 		if (!query.execute())
@@ -2479,6 +2504,7 @@ public:
 		}
 
 		// delete from userauth
+		query.reset();
 		query << "delete from UserAuth"
 				<< " where (userID > " << m_iLowerUserIDRange
 				<< " and userID < " << m_iUpperUserIDRange << ")";
@@ -2489,6 +2515,7 @@ public:
 		}
 
 		// delete from message
+		query.reset();
 		query << "delete from Message where toUserID > " << m_iLowerUserIDRange
 			<< " and toUserID < " << m_iUpperUserIDRange;
 		if (!query.execute())
@@ -2498,6 +2525,7 @@ public:
 		}
 
 		// delete from blocked
+		query.reset();
 		query << "delete from UserBlocked where userID > " << m_iLowerUserIDRange
 			<< " and userID < " << m_iUpperUserIDRange;
 		if (!query.execute())
@@ -2559,6 +2587,7 @@ public:
 		*/
 
 		// clear the watcher table
+		query.reset();
 		query << "delete from Watcher where watcherServerID = " << m_iServerID;
 		if (!query.execute())
 		{

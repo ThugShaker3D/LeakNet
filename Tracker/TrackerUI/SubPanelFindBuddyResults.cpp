@@ -206,9 +206,9 @@ bool CSubPanelFindBuddyResults::OnNextButton()
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CSubPanelFindBuddyResults::OnRowSelected(int startIndex, int endIndex)
+void CSubPanelFindBuddyResults::OnItemSelected(int itemID)
 {
-	if (startIndex > -1)
+	if (itemID > -1)
 	{
 		// they've selected an item so allow the user to move forward
 		GetWizardPanel()->SetNextButtonEnabled(true);
@@ -234,7 +234,7 @@ MessageMapItem_t CSubPanelFindBuddyResults::m_MessageMap[] =
 
 	MAP_MESSAGE_INT( CSubPanelFindBuddyResults, "NoFriends", OnNoFriends, "attempt" ),
 
-	MAP_MESSAGE_INT_INT( CSubPanelFindBuddyResults, "RowSelected", OnRowSelected, "startIndex", "endIndex" ),
+	MAP_MESSAGE_INT( CSubPanelFindBuddyResults, "ItemSelected", OnItemSelected, "itemID"),
 };
 IMPLEMENT_PANELMAP( CSubPanelFindBuddyResults, Panel );
 

@@ -153,6 +153,7 @@ public:
 		try
 		{
 			// get the new userID
+			query.reset();
 			query << "update UserDistribution set userIDMaximum = "
 				<< m_iUpperUserRange
 				<< " where serverName = '" << m_szDestServer << "'"
@@ -160,6 +161,7 @@ public:
 
 			if (query.execute())
 			{
+				query.reset();
 				query << "update UserDistribution set userIDMinimum = "
 					<< (m_iUpperUserRange + 1)
 					<< " where serverName = '" << m_szSrcServer << "'"
@@ -183,6 +185,7 @@ public:
 		}
 
 		// unlock the table
+		query.reset();
 		query << "unlock tables";
 		query.execute();
 
@@ -243,6 +246,7 @@ public:
 		try
 		{
 			// get the new userID
+			query.reset();
 			query << "select nextValidUserId from UserDistribution where nextValidUserID > 0 LIMIT 1";
 			StoreQueryResult res = query.store();
 			if (res)
@@ -253,6 +257,7 @@ public:
 				userID = row[0];
 
 				// update database
+				query.reset();
 				query << "update UserDistribution set nextValidUserId = nextValidUserId + 1, userIDMaximum = userIDMaximum + 1 where nextValidUserID > 0 and dbtype = 0 LIMIT 1";
 				if (!query.execute())
 				{
@@ -266,6 +271,7 @@ public:
 		}
 
 		// unlock the table
+		query.reset();
 		query << "unlock tables";
 		query.execute();
 
