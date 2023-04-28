@@ -46,6 +46,15 @@ CREATE TABLE `Message` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `Message`
+--
+
+LOCK TABLES `Message` WRITE;
+/*!40000 ALTER TABLE `Message` DISABLE KEYS */;
+/*!40000 ALTER TABLE `Message` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `User`
 --
 
@@ -116,6 +125,15 @@ CREATE TABLE `UserBlocked` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `UserBlocked`
+--
+
+LOCK TABLES `UserBlocked` WRITE;
+/*!40000 ALTER TABLE `UserBlocked` DISABLE KEYS */;
+/*!40000 ALTER TABLE `UserBlocked` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `UserDistribution`
 --
 
@@ -169,6 +187,16 @@ CREATE TABLE `UserStatus` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `UserStatus`
+--
+
+LOCK TABLES `UserStatus` WRITE;
+/*!40000 ALTER TABLE `UserStatus` DISABLE KEYS */;
+INSERT INTO `UserStatus` VALUES (2,313186576,0,0,0,0,NULL,9678,NULL,NULL,NULL);
+/*!40000 ALTER TABLE `UserStatus` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `Watcher`
 --
 
@@ -184,6 +212,15 @@ CREATE TABLE `Watcher` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
+-- Dumping data for table `Watcher`
+--
+
+LOCK TABLES `Watcher` WRITE;
+/*!40000 ALTER TABLE `Watcher` DISABLE KEYS */;
+/*!40000 ALTER TABLE `Watcher` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
 -- Table structure for table `WatchMap`
 --
 
@@ -197,6 +234,16 @@ CREATE TABLE `WatchMap` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
+--
+-- Dumping data for table `WatchMap`
+--
+
+LOCK TABLES `WatchMap` WRITE;
+/*!40000 ALTER TABLE `WatchMap` DISABLE KEYS */;
+/*!40000 ALTER TABLE `WatchMap` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
 /*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
@@ -205,4 +252,4 @@ CREATE TABLE `WatchMap` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2023-04-27 17:52:55
+-- Dump completed on 2023-04-28 12:17:10
