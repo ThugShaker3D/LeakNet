@@ -53,9 +53,9 @@ public:
 	enum
 	{
 		// keep the heartbeat rate as low as possible, since it is the major server load
-		HEARTBEAT_TIME = (5 * 60 * 1000),	// 5 minute heartbeat rate (millis)
+		HEARTBEAT_TIME = (30 * 1000),	// 5 minute heartbeat rate (millis)
 		
-		RECONNECT_TIME = (30 * 1000),		// 30 second reconnect time (if unable to connect to server)
+		RECONNECT_TIME = (10 * 1000),		// 30 second reconnect time (if unable to connect to server)
 
 		SERVERCONNECT_TIMEOUT = (8 * 1000), // 8 second server connection timeout
 	};
