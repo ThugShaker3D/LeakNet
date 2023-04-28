@@ -38,21 +38,13 @@ CREATE TABLE `Message` (
   `body` varchar(255) NOT NULL,
   `flags` int DEFAULT NULL,
   `deleteDate` varchar(15) DEFAULT NULL,
-  `messageID` int NOT NULL,
+  `messageID` int NOT NULL AUTO_INCREMENT,
   `minimumBuild` int DEFAULT NULL,
   `maximumBuild` int DEFAULT NULL,
-  PRIMARY KEY (`messageID`)
+  PRIMARY KEY (`messageID`),
+  UNIQUE KEY `messageID_UNIQUE` (`messageID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `Message`
---
-
-LOCK TABLES `Message` WRITE;
-/*!40000 ALTER TABLE `Message` DISABLE KEYS */;
-/*!40000 ALTER TABLE `Message` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `User`
@@ -76,16 +68,6 @@ CREATE TABLE `User` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `User`
---
-
-LOCK TABLES `User` WRITE;
-/*!40000 ALTER TABLE `User` DISABLE KEYS */;
-INSERT INTO `User` VALUES (2,'Vasiliy','Belyaev','UAVXP','123123','uavxp29@gmail.com',NULL,NULL,NULL),(3,'beleviy','velyaev','PXVAU','321321','uavxp@hotmail.com',NULL,NULL,NULL);
-/*!40000 ALTER TABLE `User` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `UserAuth`
 --
 
@@ -101,16 +83,6 @@ CREATE TABLE `UserAuth` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `UserAuth`
---
-
-LOCK TABLES `UserAuth` WRITE;
-/*!40000 ALTER TABLE `UserAuth` DISABLE KEYS */;
-INSERT INTO `UserAuth` VALUES (2,3,3);
-/*!40000 ALTER TABLE `UserAuth` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `UserBlocked`
 --
 
@@ -123,15 +95,6 @@ CREATE TABLE `UserBlocked` (
   PRIMARY KEY (`userID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `UserBlocked`
---
-
-LOCK TABLES `UserBlocked` WRITE;
-/*!40000 ALTER TABLE `UserBlocked` DISABLE KEYS */;
-/*!40000 ALTER TABLE `UserBlocked` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `UserDistribution`
@@ -152,16 +115,6 @@ CREATE TABLE `UserDistribution` (
   PRIMARY KEY (`serverName`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `UserDistribution`
---
-
-LOCK TABLES `UserDistribution` WRITE;
-/*!40000 ALTER TABLE `UserDistribution` DISABLE KEYS */;
-INSERT INTO `UserDistribution` VALUES ('127.0.0.1','Tracker',NULL,NULL,1,65538,3,0);
-/*!40000 ALTER TABLE `UserDistribution` ENABLE KEYS */;
-UNLOCK TABLES;
 
 --
 -- Table structure for table `UserStatus`
@@ -187,16 +140,6 @@ CREATE TABLE `UserStatus` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `UserStatus`
---
-
-LOCK TABLES `UserStatus` WRITE;
-/*!40000 ALTER TABLE `UserStatus` DISABLE KEYS */;
-INSERT INTO `UserStatus` VALUES (2,313186576,0,0,0,0,NULL,9678,NULL,NULL,NULL);
-/*!40000 ALTER TABLE `UserStatus` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `Watcher`
 --
 
@@ -212,15 +155,6 @@ CREATE TABLE `Watcher` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `Watcher`
---
-
-LOCK TABLES `Watcher` WRITE;
-/*!40000 ALTER TABLE `Watcher` DISABLE KEYS */;
-/*!40000 ALTER TABLE `Watcher` ENABLE KEYS */;
-UNLOCK TABLES;
-
---
 -- Table structure for table `WatchMap`
 --
 
@@ -233,15 +167,6 @@ CREATE TABLE `WatchMap` (
   PRIMARY KEY (`watcherID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `WatchMap`
---
-
-LOCK TABLES `WatchMap` WRITE;
-/*!40000 ALTER TABLE `WatchMap` DISABLE KEYS */;
-/*!40000 ALTER TABLE `WatchMap` ENABLE KEYS */;
-UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -252,4 +177,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2023-04-28 12:17:10
+-- Dump completed on 2023-04-28 13:37:49

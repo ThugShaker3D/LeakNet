@@ -19,7 +19,7 @@ if "!mysql_path!" equ "" (
 )
 
 REM echo "!mysql_path!bin\mysqldump.exe"
-"!mysql_path!bin\mysqldump.exe" --single-transaction  -u trackeruser -p --databases Tracker > tracker.sql
+"!mysql_path!bin\mysqldump.exe" --single-transaction --no-data -u trackeruser -p --databases Tracker > tracker.sql
 if !ERRORLEVEL! neq 0 call :error Cannot dump Tracker database&goto criticalerror
 
 
