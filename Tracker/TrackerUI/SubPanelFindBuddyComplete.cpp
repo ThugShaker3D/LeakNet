@@ -16,6 +16,8 @@
 #include <vgui_controls/WizardPanel.h>
 #include <KeyValues.h>
 
+#include "Buddy.h"
+
 #include <stdio.h>
 
 using namespace vgui;
@@ -76,7 +78,8 @@ void CSubPanelFindBuddyComplete::OnDisplayAsNext()
 	{
 		int targetID = user->GetInt("UID");
 
-		if (!GetDoc()->GetBuddy(targetID))
+		CBuddy *oldBuddy = GetDoc()->GetBuddy(targetID);
+		if (!oldBuddy)
 		{
 			// the buddy is not in our list yet, so add them
 			KeyValues *buddy = new KeyValues("Buddy");
@@ -93,6 +96,12 @@ void CSubPanelFindBuddyComplete::OnDisplayAsNext()
 			GetDoc()->AddNewBuddy(buddy);
 			buddy->deleteThis();
 			buddy = NULL;
+		}
+		else
+		{
+			// VXP: User removed the buddy, but re-added them again
+			oldBuddy->Data()->SetInt("Status", COnlineStatus::AWAITINGAUTHORIZATION);
+			oldBuddy->Data()->SetInt("Removed", 0);
 		}
 
 		// build our reason from our name
