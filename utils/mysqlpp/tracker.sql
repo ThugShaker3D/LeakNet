@@ -39,11 +39,11 @@ CREATE TABLE `Message` (
   `flags` int DEFAULT NULL,
   `deleteDate` varchar(15) DEFAULT NULL,
   `messageID` int NOT NULL AUTO_INCREMENT,
-  `minimumBuild` int DEFAULT NULL,
-  `maximumBuild` int DEFAULT NULL,
+  `minimumBuild` int DEFAULT '0',
+  `maximumBuild` int DEFAULT '65535',
   PRIMARY KEY (`messageID`),
   UNIQUE KEY `messageID_UNIQUE` (`messageID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -177,4 +177,4 @@ CREATE TABLE `WatchMap` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2023-04-28 13:37:49
+-- Dump completed on 2023-04-28 14:38:44
