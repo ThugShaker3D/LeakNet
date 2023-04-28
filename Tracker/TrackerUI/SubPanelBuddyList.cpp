@@ -80,29 +80,13 @@ void CSubPanelBuddyList::Clear()
 //-----------------------------------------------------------------------------
 void CSubPanelBuddyList::InvalidateAll()
 {
-	// Invalidate all the buttons
-	for (int i = 0; i < m_BuddyButtonDar.GetCount(); i++)
-	{
-		m_BuddyButtonDar[i]->InvalidateLayout();
-	}
-
-	InvalidateLayout();
-}
-
-//-----------------------------------------------------------------------------
-// Purpose: Moves all the buddy buttons into position
-//-----------------------------------------------------------------------------
-void CSubPanelBuddyList::PerformLayout()
-{
-	int ourStatus = ServerSession().GetStatus();
-
 	// loop through the buddies in the registry
-	KeyValues *buddyData = GetDoc()->Data()->FindKey("User/Buddies", true);
-	for (KeyValues *dat = buddyData->GetFirstSubKey(); dat != NULL; dat = dat->GetNextKey())
+	KeyValues* buddyData = GetDoc()->Data()->FindKey("User/Buddies", true);
+	for (KeyValues* dat = buddyData->GetFirstSubKey(); dat != NULL; dat = dat->GetNextKey())
 	{
 		// get the buddies name
 		unsigned int buddyID = atoi(dat->GetName());
-		if ( !buddyID )
+		if (!buddyID)
 			continue;
 
 		// check to see if the buddy is in the chat (if any)
@@ -120,9 +104,9 @@ void CSubPanelBuddyList::PerformLayout()
 
 		// check to see if that buddy is in the list
 		bool buttonFound = false;
-		for ( int i = 0; i < m_BuddyButtonDar.GetCount(); i++ )
+		for (int i = 0; i < m_BuddyButtonDar.GetCount(); i++)
 		{
-			if ( m_BuddyButtonDar[i]->GetBuddyID() == buddyID )
+			if (m_BuddyButtonDar[i]->GetBuddyID() == buddyID)
 			{
 				// we already have the button
 				buttonFound = true;
@@ -130,21 +114,22 @@ void CSubPanelBuddyList::PerformLayout()
 			}
 		}
 
-		if ( !buttonFound )
+		if (!buttonFound)
 		{
 			// create the button
 			// VXP: FIXME: Creating VGUI controls at PerformLayout is bad. Valve, please fix
-			CBuddyButton *newBuddy = new CBuddyButton(this, buddyID);
-			newBuddy->RefreshBuddyStatus();
+			CBuddyButton* newBuddy = new CBuddyButton(this, buddyID);
+		//	newBuddy->RefreshBuddyStatus();
 			newBuddy->InvalidateLayout(true, false);
 			newBuddy->Repaint();
+			
 
 			// insert into list in alphabetical order
 			bool bInserted = false;
-			const char *newName = dat->GetString("DisplayName");
+			const char* newName = dat->GetString("DisplayName");
 			for (int i = 0; i < m_BuddyButtonDar.GetCount(); i++)
 			{
-				const char *buddyName = GetDoc()->GetBuddy(m_BuddyButtonDar[i]->GetBuddyID())->DisplayName();
+				const char* buddyName = GetDoc()->GetBuddy(m_BuddyButtonDar[i]->GetBuddyID())->DisplayName();
 				if (_stricmp(newName, buddyName) < 0)
 				{
 					m_BuddyButtonDar.InsertElementAt(newBuddy, i);
@@ -160,12 +145,33 @@ void CSubPanelBuddyList::PerformLayout()
 		}
 	}
 
+	
+
+	// Invalidate all the buttons
+	for (int i = 0; i < m_BuddyButtonDar.GetCount(); i++)
+	{
+	//	m_BuddyButtonDar[i]->InvalidateLayout();
+		m_BuddyButtonDar[i]->RefreshBuddyStatus();
+		m_BuddyButtonDar[i]->InvalidateLayout(true, false);
+		m_BuddyButtonDar[i]->Repaint();
+	}
+
+	InvalidateLayout();
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Moves all the buddy buttons into position
+//-----------------------------------------------------------------------------
+void CSubPanelBuddyList::PerformLayout()
+{
+	int ourStatus = ServerSession().GetStatus();
+	KeyValues* buddyData = GetDoc()->Data()->FindKey("User/Buddies", true);
 	// sort the buddy buttons into different categories
 	panellist_t currentgameBuddies, ingameBuddies, onlineBuddies, offlineBuddies, awaitingAuthBuddies, unknownBuddies, requestingAuthBuddies;
 
 	for (int i = 0; i < m_BuddyButtonDar.GetCount(); i++)
 	{
-		CBuddyButton *buddy = m_BuddyButtonDar[i];
+		CBuddyButton* buddy = m_BuddyButtonDar[i];
 
 		buddy->RefreshBuddyStatus();
 		int buddyStatus = buddy->GetBuddyStatus();
@@ -180,17 +186,16 @@ void CSubPanelBuddyList::PerformLayout()
 		{
 			// do nothing with removed lads
 			buddy->SetVisible(false);
-		} 
+		}
 		else if (buddyStatus == COnlineStatus::REQUESTINGAUTHORIZATION)
 		{
 			requestingAuthBuddies.PutElement(buddy);
 		}
-		/* Just showing users we are awaiting authorization from as offline
 		else if (buddyStatus == COnlineStatus::AWAITINGAUTHORIZATION)
 		{
+			// Just showing users we are awaiting authorization from as offline
 			awaitingAuthBuddies.PutElement(buddy);
 		}
-		*/
 		else if (buddyStatus == COnlineStatus::UNKNOWNUSER)
 		{
 			unknownBuddies.PutElement(buddy);
