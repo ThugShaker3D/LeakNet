@@ -361,11 +361,20 @@ void CBaseViewModel::CalcViewModelView( CBasePlayer *owner, const Vector& eyePos
 
 #define MAX_VIEWMODEL_LAG 1.5f
 
+#if defined( HL2_CLIENT_DLL )
+extern ConVar	cl_oldvmbob;
+#endif
+
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 void CBaseViewModel::CalcViewModelLag( Vector& origin, QAngle& angles, QAngle& original_angles )
 {
+#if defined( HL2_CLIENT_DLL )
+	if ( cl_oldvmbob.GetBool() )
+		return;
+#endif
+	
 	// Calculate our drift
 	Vector	forward;
 	AngleVectors( angles, &forward, NULL, NULL );
