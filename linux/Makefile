@@ -84,6 +84,7 @@ MAKE_SHADEREMPTY=$(MAKE) -f Makefile.shaderempty
 MAKE_FS=$(MAKE) -f Makefile.stdio
 MAKE_ENGINE=$(MAKE) -f Makefile.engine
 MAKE_CSTRIKE=$(MAKE) -f Makefile.cs_dll
+MAKE_HL2=$(MAKE) -f Makefile.hl2_dll
 MAKE_DEDICATED=$(MAKE) -f Makefile.dedicated
 
 #############################################################################
@@ -109,6 +110,7 @@ TARGETS=\
 	stdio \
 	engine \
 	cs \
+	hl2 \
 	dedicated \
 
 build_dir:
@@ -165,6 +167,9 @@ engine: stdio shaderempty vstdlib tier0
 cs: engine
 	$(MAKE_CSTRIKE) ARCH=$(ARCH) $(BASE_DEFINES_I486)
 
+hl2: engine
+	$(MAKE_HL2) ARCH=$(ARCH) $(BASE_DEFINES_I486)
+
 dedicated: tier0 vstdlib
 	$(MAKE_DEDICATED) ARCH=$(ARCH) $(BASE_DEFINES_I486)
 
@@ -185,5 +190,6 @@ clean:
 	$(MAKE_FS) ARCH=$(ARCH) LIBEXT=$(LIBEXT) BUILD_DIR=$(BUILD_DIR) SHLIBEXT=$(SHLIBEXT)  BUILD_OBJ_DIR=$(BUILD_OBJ_DIR) clean
 	$(MAKE_ENGINE) ARCH=$(ARCH) LIBEXT=$(LIBEXT) BUILD_DIR=$(BUILD_DIR) SHLIBEXT=$(SHLIBEXT)  BUILD_OBJ_DIR=$(BUILD_OBJ_DIR) clean
 	$(MAKE_CSTRIKE) ARCH=$(ARCH) LIBEXT=$(LIBEXT) BUILD_DIR=$(BUILD_DIR) SHLIBEXT=$(SHLIBEXT)  BUILD_OBJ_DIR=$(BUILD_OBJ_DIR) clean
+	$(MAKE_HL2) ARCH=$(ARCH) LIBEXT=$(LIBEXT) BUILD_DIR=$(BUILD_DIR) SHLIBEXT=$(SHLIBEXT)  BUILD_OBJ_DIR=$(BUILD_OBJ_DIR) clean
 	$(MAKE_DEDICATED) ARCH=$(ARCH) LIBEXT=$(LIBEXT) BUILD_DIR=$(BUILD_DIR) SHLIBEXT=$(SHLIBEXT)  BUILD_OBJ_DIR=$(BUILD_OBJ_DIR) clean
 	-rm -rf $(BUILD_OBJ_DIR)

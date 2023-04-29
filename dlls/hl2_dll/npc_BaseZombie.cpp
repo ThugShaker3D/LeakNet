@@ -159,6 +159,18 @@ public:
 
 CAngryZombieCounter	AngryZombieCounter;
 
+int ZOMBIE_AE_ATTACK_RIGHT  = 0x01;
+int ZOMBIE_AE_ATTACK_LEFT   = 0x02;
+int ZOMBIE_AE_ATTACK_BOTH   = 0x03;
+int ZOMBIE_AE_SWATITEM      = 10;
+int ZOMBIE_AE_STARTSWAT     = 11;
+int ZOMBIE_AE_STEP_LEFT     = 16; // Footsteps sounds
+int ZOMBIE_AE_STEP_RIGHT    = 17;
+int ZOMBIE_AE_SCUFF_LEFT    = 18; // foot drags, scuff sound
+int ZOMBIE_AE_SCUFF_RIGHT   = 19;
+int ZOMBIE_AE_ATTACK_SCREAM = 20;
+int ZOMBIE_AE_GET_UP        = 21; // for scripted get-ups
+int ZOMBIE_AE_POUND         = 22; // pounding walls/doors/obstacles
 
 //=========================================================
 //=========================================================
@@ -813,133 +825,154 @@ void CNPC_BaseZombie::PoundSound()
 //-----------------------------------------------------------------------------
 void CNPC_BaseZombie::HandleAnimEvent( animevent_t *pEvent )
 {
-	switch ( pEvent->event )
+	if ( pEvent->event == ZOMBIE_AE_POUND )
 	{
-	case ZOMBIE_AE_POUND:
 		PoundSound();
-		break;
+		return;
+	}
 
-	case ZOMBIE_AE_STEP_LEFT:
+	if ( pEvent->event == ZOMBIE_AE_STEP_LEFT )
+	{
 		FootstepSound( false );
-		break;
-	
-	case ZOMBIE_AE_STEP_RIGHT:
-		FootstepSound( true );
-		break;
+		return;
+	}
 
-	case ZOMBIE_AE_GET_UP:
+	if ( pEvent->event == ZOMBIE_AE_STEP_RIGHT )
+	{
+		FootstepSound( true );
+		return;
+	}
+
+	if ( pEvent->event == ZOMBIE_AE_GET_UP )
+	{
 		m_flNextMoanSound = gpGlobals->curtime;
 		MoanSound( envDefaultZombieMoanVolumeFast, ARRAYSIZE( envDefaultZombieMoanVolumeFast ) );
-		break;
+		return;
+	}
 
-	case ZOMBIE_AE_SCUFF_LEFT:
+	if ( pEvent->event == ZOMBIE_AE_SCUFF_LEFT )
+	{
 		FootscuffSound( false );
-		break;
+		return;
+	}
 
-	case ZOMBIE_AE_SCUFF_RIGHT:
+	if ( pEvent->event == ZOMBIE_AE_SCUFF_RIGHT )
+	{
 		FootscuffSound( true );
-		break;
+		return;
+	}
 
 	// all swat animations are handled as a single case.
-	case ZOMBIE_AE_STARTSWAT:
+	if ( pEvent->event == ZOMBIE_AE_STARTSWAT )
+	{
 		AttackSound();
-		break;
-
-	case ZOMBIE_AE_ATTACK_SCREAM:
-		AttackSound();
-		break;
-
-	case ZOMBIE_AE_SWATITEM:
-		{
-			CBaseEntity *pEnemy = GetEnemy();
-			if ( pEnemy )
-			{
-				Vector v;
-				CBaseEntity *pPhysicsEntity = m_hPhysicsEnt;
-				if( !pPhysicsEntity )
-				{
-					Msg( "**Zombie: Missing my physics ent!!" );
-					return;
-				}
-				
-				IPhysicsObject *pPhysObj = pPhysicsEntity->VPhysicsGetObject();
-
-				if( !pPhysObj )
-				{
-					Msg( "**Zombie: No Physics Object for physics Ent!" );
-					return;
-				}
-
-				EmitSound( "NPC_BaseZombie.Swat" );
-				PhysicsImpactSound( pEnemy, pPhysObj, CHAN_BODY, pPhysObj->GetMaterialIndex(), 0.5 );
-
-				Vector physicsCenter = pPhysicsEntity->WorldSpaceCenter();
-				v = pEnemy->WorldSpaceCenter() - physicsCenter;
-				VectorNormalize(v);
-
-				// Send the object at 800 in/sec toward the enemy.  Add 200 in/sec up velocity to keep it
-				// in the air for a second or so.
-				v = v * 800;
-				v.z += 200;
-
-				// add some spin so the object doesn't appear to just fly in a straight line
-				// Also this spin will move the object slightly as it will press on whatever the object
-				// is resting on.
-				AngularImpulse angVelocity( random->RandomFloat(-180, 180), 20, random->RandomFloat(-360, 360) );
-
-				pPhysObj->AddVelocity( &v, &angVelocity );
-
-				// If we don't put the object scan time well into the future, the zombie
-				// will re-select the object he just hit as it is flying away from him.
-				// It will likely always be the nearest object because the zombie moved
-				// close enough to it to hit it.
-				m_hPhysicsEnt = NULL;
-
-				m_flNextSwatScan = gpGlobals->curtime + ZOMBIE_SWAT_DELAY;
-			}
-		}
-		break;
-
-		case ZOMBIE_AE_ATTACK_RIGHT:
-		{
-			Vector right, forward;
-			AngleVectors( GetLocalAngles(), &forward, &right, NULL );
-			
-			right = right * 100;
-			forward = forward * 200;
-
-			ClawAttack( ZOMBIE_MELEE_REACH, sk_zombie_dmg_one_slash.GetFloat(), QAngle( -15, -20, -10 ), right + forward );
-			break;
-		}
-
-		case ZOMBIE_AE_ATTACK_LEFT:
-		{
-			Vector right, forward;
-			AngleVectors( GetLocalAngles(), &forward, &right, NULL );
-
-			right = right * -100;
-			forward = forward * 200;
-
-			ClawAttack( ZOMBIE_MELEE_REACH, sk_zombie_dmg_one_slash.GetFloat(), QAngle( -15, 20, -10 ), right + forward );
-			break;
-		}
-
-		case ZOMBIE_AE_ATTACK_BOTH:
-		{
-			Vector forward;
-			QAngle qaPunch( 45, random->RandomInt(-5,5), random->RandomInt(-5,5) );
-			AngleVectors( GetLocalAngles(), &forward );
-			forward = forward * 200;
-			ClawAttack( ZOMBIE_MELEE_REACH, sk_zombie_dmg_one_slash.GetFloat(), qaPunch, forward );
-			break;
-		}
-
-		default:
-		{
-			BaseClass::HandleAnimEvent( pEvent );
-			break;
-		}
+		return;
 	}
+
+	if ( pEvent->event == ZOMBIE_AE_ATTACK_SCREAM )
+	{
+		AttackSound();
+		return;
+	}
+
+	if ( pEvent->event == ZOMBIE_AE_SWATITEM )
+	{
+		CBaseEntity *pEnemy = GetEnemy();
+		if ( pEnemy )
+		{
+			Vector v;
+			CBaseEntity *pPhysicsEntity = m_hPhysicsEnt;
+			if( !pPhysicsEntity )
+			{
+				Msg( "**Zombie: Missing my physics ent!!" );
+				return;
+			}
+
+			IPhysicsObject *pPhysObj = pPhysicsEntity->VPhysicsGetObject();
+
+			if( !pPhysObj )
+			{
+				Msg( "**Zombie: No Physics Object for physics Ent!" );
+				return;
+			}
+
+			EmitSound( "NPC_BaseZombie.Swat" );
+			PhysicsImpactSound( pEnemy, pPhysObj, CHAN_BODY, pPhysObj->GetMaterialIndex(), 0.5 );
+
+			Vector physicsCenter = pPhysicsEntity->WorldSpaceCenter();
+			v = pEnemy->WorldSpaceCenter() - physicsCenter;
+			VectorNormalize(v);
+
+			// Send the object at 800 in/sec toward the enemy.  Add 200 in/sec up velocity to keep it
+			// in the air for a second or so.
+			v = v * 800;
+			v.z += 200;
+
+			// add some spin so the object doesn't appear to just fly in a straight line
+			// Also this spin will move the object slightly as it will press on whatever the object
+			// is resting on.
+			AngularImpulse angVelocity( random->RandomFloat(-180, 180), 20, random->RandomFloat(-360, 360) );
+
+			pPhysObj->AddVelocity( &v, &angVelocity );
+
+			// If we don't put the object scan time well into the future, the zombie
+			// will re-select the object he just hit as it is flying away from him.
+			// It will likely always be the nearest object because the zombie moved
+			// close enough to it to hit it.
+			m_hPhysicsEnt = NULL;
+
+			m_flNextSwatScan = gpGlobals->curtime + ZOMBIE_SWAT_DELAY;
+		}
+		return;
+	}
+
+	if ( pEvent->event == ZOMBIE_AE_ATTACK_RIGHT )
+	{
+		Vector right, forward;
+
+		AngleVectors( GetLocalAngles(), &forward, &right, NULL );
+
+		right = right * 100;
+		forward = forward * 200;
+
+		QAngle qa( -15, -20, -10 );
+		Vector vec = right + forward;
+
+		ClawAttack( ZOMBIE_MELEE_REACH, sk_zombie_dmg_one_slash.GetFloat(), qa, vec );
+		return;
+	}
+
+	if ( pEvent->event == ZOMBIE_AE_ATTACK_LEFT )
+	{
+		Vector right, forward;
+
+		AngleVectors( GetLocalAngles(), &forward, &right, NULL );
+
+		right = right * -100;
+		forward = forward * 200;
+
+		QAngle qa( -15, 20, -10 );
+		Vector vec = right + forward;
+
+		ClawAttack( ZOMBIE_MELEE_REACH, sk_zombie_dmg_one_slash.GetFloat(), qa, vec );
+		return;
+	}
+
+	if ( pEvent->event == ZOMBIE_AE_ATTACK_BOTH )
+	{
+		Vector forward;
+		QAngle qaPunch( 45, random->RandomInt(-5,5), random->RandomInt(-5,5) );
+
+		AngleVectors( GetLocalAngles(), &forward );
+
+		forward = forward * 200;
+
+		ClawAttack( ZOMBIE_MELEE_REACH, sk_zombie_dmg_one_slash.GetFloat(), qaPunch, forward );
+		return;
+	}
+
+	BaseClass::HandleAnimEvent( pEvent );
+	
 }
 
 //-----------------------------------------------------------------------------

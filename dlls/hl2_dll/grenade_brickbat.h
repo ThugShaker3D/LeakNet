@@ -21,7 +21,14 @@
 
 #include "basegrenade_shared.h"
 
-enum BrickbatAmmo_t;
+enum BrickbatAmmo_t
+{
+	BRICKBAT_ROCK = 0,
+	BRICKBAT_BOTTLE,
+	BRICKBAT_CREMATORHEAD,
+	
+	NUM_BRICKBAT_AMMO_TYPES
+};
 
 class CGrenade_Brickbat : public CBaseGrenade
 {
