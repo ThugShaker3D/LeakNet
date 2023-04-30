@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2002, Valve LLC, All rights reserved. ============
+//========= Copyright  1996-2002, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -944,11 +944,7 @@ int CFastZombie::RangeAttack1Conditions( float flDot, float flDist )
 //-----------------------------------------------------------------------------
 void CFastZombie::HandleAnimEvent( animevent_t *pEvent )
 {
-	if ( pEvent->event == FASTZOMBIE_AE_CLIMB_LEFT )
-	{
-	}
-
-	if ( pEvent->event == FASTZOMBIE_AE_CLIMB_RIGHT )
+	if ( pEvent->event == FASTZOMBIE_AE_CLIMB_LEFT || pEvent->event == FASTZOMBIE_AE_CLIMB_RIGHT )
 	{
 		if( ++m_iClimbCount % 3 == 0 )
 		{
