@@ -15,24 +15,25 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <SccProjectName>"$/Src/engine/voice_codecs/miles", PUUCAAAA</SccProjectName>
+    <SccProjectName>"$/Src/engine/voice_codecs/minimp3", PUUCAAAA</SccProjectName>
     <SccLocalPath>.</SccLocalPath>
-    <ProjectGuid>{6AF59313-89D3-4D75-AD4E-88EA9BF1FAC2}</ProjectGuid>
+    <ProjectGuid>{F48B6813-1E78-44C7-8764-ACA1978F2850}</ProjectGuid>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Template|Win32'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v142</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v142</PlatformToolset>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v142</PlatformToolset>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>MultiByte</CharacterSet>
   </PropertyGroup>
@@ -82,9 +83,9 @@
       <MinimalRebuild>true</MinimalRebuild>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <AdditionalIncludeDirectories>..\frame_encoder;..\..\..\public;..\..;..\..\..\common;..\..\move;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;MILES_EXPORTS;_CRT_SECURE_NO_WARNINGS;WINDOWS_IGNORE_PACKING_MISMATCH;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_WARNINGS;WINDOWS_IGNORE_PACKING_MISMATCH;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>.\Debug\</AssemblerListingLocation>
-      <PrecompiledHeaderOutputFile>.\Debug\miles.pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderOutputFile>.\Debug\minimp3.pch</PrecompiledHeaderOutputFile>
       <ObjectFileName>.\Debug\</ObjectFileName>
       <ProgramDataBaseFileName>.\Debug\</ProgramDataBaseFileName>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -92,7 +93,7 @@
     <Midl>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <TypeLibraryName>.\Debug\miles.tlb</TypeLibraryName>
+      <TypeLibraryName>.\Debug\minimp3.tlb</TypeLibraryName>
       <MkTypLibCompatible>true</MkTypLibCompatible>
       <TargetEnvironment>Win32</TargetEnvironment>
     </Midl>
@@ -102,22 +103,22 @@
     </ResourceCompile>
     <Bscmake>
       <SuppressStartupBanner>true</SuppressStartupBanner>
-      <OutputFile>.\Debug\miles.bsc</OutputFile>
+      <OutputFile>.\Debug\minimp3.bsc</OutputFile>
     </Bscmake>
     <Link>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <LinkDLL>true</LinkDLL>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Console</SubSystem>
-      <OutputFile>.\Debug\miles.dll</OutputFile>
-      <ImportLibrary>.\Debug\miles.lib</ImportLibrary>
+      <OutputFile>.\Debug\minimp3.dll</OutputFile>
+      <ImportLibrary>.\Debug\minimp3.lib</ImportLibrary>
       <AdditionalDependencies>odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
     </Link>
     <CustomBuildStep>
-      <Command>call ..\..\..\filecopy.bat "$(TargetPath)" ..\..\..\..\bin\vaudio_miles.dll
-call ..\..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" ..\..\..\..\bin\vaudio_miles.pdb</Command>
-      <Outputs>..\..\..\..\bin\vaudio_miles.dll;..\..\..\..\bin\vaudio_miles.pdb;%(Outputs)</Outputs>
+      <Command>call ..\..\..\filecopy.bat "$(TargetPath)" ..\..\..\..\bin\vaudio_minimp3.dll
+call ..\..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" ..\..\..\..\bin\vaudio_minimp3.pdb</Command>
+      <Outputs>..\..\..\..\bin\vaudio_minimp3.dll;..\..\..\..\bin\vaudio_minimp3.pdb;%(Outputs)</Outputs>
       <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
     </CustomBuildStep>
     <PostBuildEvent>
@@ -135,16 +136,16 @@ call ..\..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" ..\..\..\..\bin\vaudi
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <WarningLevel>Level3</WarningLevel>
       <AdditionalIncludeDirectories>..\frame_encoder;..\..\..\public;..\..;..\..\..\common;..\..\move;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;MILES_EXPORTS;_CRT_SECURE_NO_WARNINGS;WINDOWS_IGNORE_PACKING_MISMATCH;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USRDLL;_CRT_SECURE_NO_WARNINGS;WINDOWS_IGNORE_PACKING_MISMATCH;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>.\Release\</AssemblerListingLocation>
-      <PrecompiledHeaderOutputFile>.\Release\miles.pch</PrecompiledHeaderOutputFile>
+      <PrecompiledHeaderOutputFile>.\Release\minimp3.pch</PrecompiledHeaderOutputFile>
       <ObjectFileName>.\Release\</ObjectFileName>
       <ProgramDataBaseFileName>.\Release\</ProgramDataBaseFileName>
     </ClCompile>
     <Midl>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <TypeLibraryName>.\Release\miles.tlb</TypeLibraryName>
+      <TypeLibraryName>.\Release\minimp3.tlb</TypeLibraryName>
       <MkTypLibCompatible>true</MkTypLibCompatible>
       <TargetEnvironment>Win32</TargetEnvironment>
     </Midl>
@@ -154,21 +155,21 @@ call ..\..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" ..\..\..\..\bin\vaudi
     </ResourceCompile>
     <Bscmake>
       <SuppressStartupBanner>true</SuppressStartupBanner>
-      <OutputFile>.\Release\miles.bsc</OutputFile>
+      <OutputFile>.\Release\minimp3.bsc</OutputFile>
     </Bscmake>
     <Link>
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <LinkDLL>true</LinkDLL>
       <SubSystem>Console</SubSystem>
-      <OutputFile>.\Release\miles.dll</OutputFile>
-      <ImportLibrary>.\Release\miles.lib</ImportLibrary>
+      <OutputFile>.\Release\minimp3.dll</OutputFile>
+      <ImportLibrary>.\Release\minimp3.lib</ImportLibrary>
       <AdditionalDependencies>odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
     </Link>
     <CustomBuildStep>
-      <Command>call ..\..\..\filecopy.bat "$(TargetPath)" ..\..\..\..\bin\vaudio_miles.dll
-call ..\..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" ..\..\..\..\bin\vaudio_miles.pdb</Command>
-      <Outputs>..\..\..\..\bin\vaudio_miles.dll;..\..\..\..\bin\vaudio_miles.pdb;%(Outputs)</Outputs>
+      <Command>call ..\..\..\filecopy.bat "$(TargetPath)" ..\..\..\..\bin\vaudio_minimp3.dll
+call ..\..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" ..\..\..\..\bin\vaudio_minimp3.pdb</Command>
+      <Outputs>..\..\..\..\bin\vaudio_minimp3.dll;..\..\..\..\bin\vaudio_minimp3.pdb;%(Outputs)</Outputs>
       <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
     </CustomBuildStep>
     <PostBuildEvent>
@@ -180,18 +181,13 @@ call ..\..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" ..\..\..\..\bin\vaudi
     <ClCompile Include="..\..\..\Public\interface.cpp" />
     <ClCompile Include="..\..\..\public\tier0\memoverride.cpp" />
     <ClCompile Include="..\frame_encoder\voice_codec_frame.cpp" />
-    <ClCompile Include="milesbase.cpp" />
-    <ClCompile Include="mp3_miles.cpp" />
-    <ClCompile Include="voice_codec_miles.cpp" />
+    <ClCompile Include="vaudio_minimp3.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\common\Miles\MSS.H" />
     <ClInclude Include="..\..\..\Public\interface.h" />
     <ClInclude Include="..\..\..\public\vaudio\ivaudio.h" />
-    <ClInclude Include="milesbase.h" />
   </ItemGroup>
   <ItemGroup>
-    <Library Include="..\..\..\lib\common\mss32.lib" />
     <Library Include="..\..\..\lib\public\tier0.lib" />
     <Library Include="..\..\..\lib\public\vstdlib.lib" />
   </ItemGroup>

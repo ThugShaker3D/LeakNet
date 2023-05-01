@@ -3,11 +3,6 @@
 
 // HK_EXPORT_PUBLIC
 
-
-#ifdef HK_HAVE_PRAGMA_INTERFACE
-//#	pragma interface
-#endif
-
 #define HK_SORTED_SET_MAXVALUE 1e10f
 
 #define HK_SORTED_SET_USELONG

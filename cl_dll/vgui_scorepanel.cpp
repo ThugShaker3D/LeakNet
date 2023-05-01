@@ -418,7 +418,7 @@ void ScorePanel::SetVisible( bool state )
 
 bool ScorePanel::ShouldDraw( void )
 {
-	return ( CHudElement::ShouldDraw() && m_iShowscoresHeld );
+	return ( CHudElement::ShouldDraw() && m_iShowscoresHeld && engine->GetMaxClients() >= 2 );
 }
 
 void ScorePanel::Paint( void )
@@ -1100,6 +1100,10 @@ void ScorePanel::Open( void )
 //-----------------------------------------------------------------------------
 void ScorePanel::UserCmd_ShowScores( void )
 {
+	// Don't show the scoreboard in singleplayer
+	if (engine->GetMaxClients() < 2)
+		return;
+
 	m_iShowscoresHeld = true;
 
 	SetVisible( true );
@@ -1110,6 +1114,10 @@ void ScorePanel::UserCmd_ShowScores( void )
 //-----------------------------------------------------------------------------
 void ScorePanel::UserCmd_HideScores( void )
 {
+	// Don't show the scoreboard in singleplayer
+	if (engine->GetMaxClients() < 2)
+		return;
+
 	m_iShowscoresHeld = false;
 
 	SetVisible( false );

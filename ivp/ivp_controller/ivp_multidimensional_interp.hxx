@@ -2,11 +2,6 @@
 
 // IVP_EXPORT_PUBLIC
 
-#ifndef WIN32
-#	pragma interface
-#endif
-
-
 /**********************************************************************************
  * Name:        IVP_MI_VECTOR_ALLOCA
  * Description: Makro used to allocate memory on the stack a IVP_MI_Vector object

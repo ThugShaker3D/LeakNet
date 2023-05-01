@@ -14,9 +14,10 @@
 #include "quakedef.h"
 #include "server.h"
 #include "master.h"
+#include "filesystem.h"
+#include "keyvalues.h"
 #include "proto_oob.h"
 #include "vstdlib/icommandline.h"
-
 
 
 //-----------------------------------------------------------------------------
@@ -66,13 +67,15 @@ private:
 	adrlist_t *m_pMasterAddresses;
 	// If nomaster is true, the server will not send heartbeats to the master server
 	bool	m_bNoMasters;
+	bool	m_bInitialized;
 };
 
 static CMaster g_MasterServer;
 IMaster *master = (IMaster *)&g_MasterServer;
+extern IFileSystem* g_pFileSystem;
+
 
 #define	HEARTBEAT_SECONDS	300
-#define MASTER_PARSE_FILE "woncomm.lst"
 
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
@@ -80,6 +83,7 @@ IMaster *master = (IMaster *)&g_MasterServer;
 CMaster::CMaster( void )
 {
 	m_pMasterAddresses	= NULL;
+	m_bInitialized		= false;
 	m_bNoMasters		= false;
 }
 
@@ -93,14 +97,16 @@ CMaster::~CMaster( void )
 //-----------------------------------------------------------------------------
 void CMaster::SendHeartbeat ( adrlist_t *p )
 {
-// TODO REENABLE BEFORE SHIPPING
-#if 0
 	static char	string[2048];    // Buffer for sending heartbeat
-	int			active;          // Number of active client connections
+	int			active, bots = 0;          // Number of active client connections
 	char        szGD[ MAX_OSPATH ];
+	char		szOS[2];
 
-
-	if ( gfUseLANAuthentication )  // No HB on lan games
+	if (m_bNoMasters ||      // We are ignoring heartbeats
+		gfUseLANAuthentication || // No HB on lan games
+		sv_lan.GetInt() ||           // Lan servers don't heartbeat
+		(svs.maxclients <= 1) ||  // not a multiplayer server.
+		!sv.active)			  // only heartbeat if a server is running.
 		return;
 
 	if ( !p )
@@ -114,23 +120,47 @@ void CMaster::SendHeartbeat ( adrlist_t *p )
 	if ( (realtime - p->heartbeatwaitingtime ) >= HB_TIMEOUT )
 		return;
 
-	InitConnection();
+	if(!m_bInitialized)
+		InitConnection();
 
-	//
+	// current os
+#if _WIN32
+	strcpy(szOS, "w");
+#else
+	strcpy(szOS, "l");
+#endif
+
 	// count active users
-	//
 	SV_CountPlayers( &active );
+	
+	// count active bots
+	SV_CountBots( &bots );
 
-	memset(string, 0, 2048);
+	memset(string, 0, sizeof(string));
 	
 	COM_FileBase( com_gamedir, szGD );
 
-	// Send to master
-	Q_snprintf (string, sizeof( string ), "%c\n%i\n%i\n%i\n%i\n%s\n", S2M_HEARTBEAT, p->heartbeatchallenge,
-		1, active, PROTOCOL_VERSION, szGD );
+	Info_SetValueForKey(string, "protocol", va("%i", PROTOCOL_VERSION), sizeof(string));
+	Info_SetValueForKey(string, "challenge", va("%i", p->heartbeatchallenge), sizeof(string));
+	Info_SetValueForKey(string, "players", va("%i", active), sizeof(string));
+	Info_SetValueForKey(string, "max", va("%i", svs.maxclients), sizeof(string));
+	Info_SetValueForKey(string, "bots", va("%i", bots), sizeof(string));
+	Info_SetValueForKey(string, "dedicated", va("%i", isDedicated), sizeof(string));
+	Info_SetValueForKey(string, "password", va("%i", isDedicated), sizeof(string));
+	Info_SetValueForKey(string, "secure", va("%i", 0), sizeof(string));
+	Info_SetValueForKey(string, "gamedir", va("%s", szGD), sizeof(string));
+	Info_SetValueForKey(string, "map", va("%s", sv.name), sizeof(string));
+	Info_SetValueForKey(string, "os", va("%s", szOS), sizeof(string));
+	Info_SetValueForKey(string, "lan", va("%i", sv_lan.GetBool()), sizeof(string));
+	Info_SetValueForKey(string, "proxy", va("%i", 0), sizeof(string));
+	Info_SetValueForKey(string, "proxytarget", va("%i", 0), sizeof(string));
+	//Info_SetValueForKey(string, "proxyaddress", va("%s", "none"), sizeof(string));
+	Info_SetValueForKey(string, "version", va("%s", VERSION_STRING), sizeof(string));
 
-	NET_SendPacket (NS_SERVER, strlen(string), string,  p->adr );
-#endif
+	// Send to master
+	Q_snprintf(string, sizeof(string), "%c%s", S2M_HEARTBEAT2, string);
+
+	NET_SendPacket (NS_SERVER, strlen(string), string, p->adr );
 }
 
 //-----------------------------------------------------------------------------
@@ -138,8 +168,6 @@ void CMaster::SendHeartbeat ( adrlist_t *p )
 //-----------------------------------------------------------------------------
 void CMaster::CheckHeartbeat (void)
 {
-// TODO REENABLE BEFORE SHIPPING
-#if 0
 	unsigned char c;    // Buffer for sending heartbeat
 	adrlist_t *p;
 
@@ -150,9 +178,11 @@ void CMaster::CheckHeartbeat (void)
 		!sv.active )			  // only heartbeat if a server is running.
 		return;
 
-	InitConnection();
+	if(!m_bInitialized)
+		InitConnection();
 
 	p = m_pMasterAddresses;
+
 	while ( p )
 	{
 		// Time for another try?
@@ -180,7 +210,6 @@ void CMaster::CheckHeartbeat (void)
 		// Send to master asking for a challenge #
 		NET_SendPacket (NS_SERVER, 1, &c, p->adr);
 	}
-#endif
 }
 
 //-----------------------------------------------------------------------------
@@ -200,7 +229,8 @@ void CMaster::ShutdownConnection( void )
 		(svs.maxclients <= 1) )   // not a multiplayer server.
 		return;
 
-	InitConnection();
+	if(!m_bInitialized)
+		InitConnection();
 
 	Q_snprintf (string, sizeof( string ), "%c\n", S2M_SHUTDOWN);
 	
@@ -220,7 +250,8 @@ void CMaster::AddServer( netadr_t *adr )
 {
 	adrlist_t *n;
 
-	InitConnection();
+	if(!m_bInitialized)
+		InitConnection();
 
 	// See if it's there
 	n = m_pMasterAddresses;
@@ -266,6 +297,7 @@ void CMaster::UseDefault ( void )
 	if ( NET_StringToAdr ( szValveMasterAddress, &adr ) )
 	{
 		// Add to master list
+		Con_Printf("Using default master.\n");
 		AddServer( &adr );
 	}
 }
@@ -275,17 +307,11 @@ void CMaster::UseDefault ( void )
 //-----------------------------------------------------------------------------
 void CMaster::InitConnection( void )
 {
-	char szValveMasterAddress[256];
-	char szWONCommFile[MAX_OSPATH];
-	char *pbuffer;
-	char *pstart;
 	netadr_t adr;
 	char szAdr[64];
-	int nPort;
 	int nCount = 0;
-	qboolean bIgnore;
-	int nDefaultPort;
-	static qboolean bInitialized = false;
+	qboolean bIgnore = false;
+	static qboolean bFoundServers = false; // found servers/MasterServers.vdf
 
 	if ( m_bNoMasters ||      // We are ignoring heartbeats
 	     gfUseLANAuthentication || // No HB on lan games
@@ -296,111 +322,58 @@ void CMaster::InitConnection( void )
 	}
 
 	// Already able to initialize at least once?
-	if ( bInitialized )
+	if ( m_bInitialized )
 		return;
 
 	// So we don't do this a second time.
-	bInitialized = true;
+	m_bInitialized = true;
 
-	// Assume default master
-	Q_snprintf( szValveMasterAddress, sizeof( szValveMasterAddress ), VALVE_MASTER_ADDRESS);    // IP:PORT string
-	Q_snprintf( szWONCommFile, sizeof( szWONCommFile ), "%s", MASTER_PARSE_FILE );
-
-	const char *pComFile = CommandLine()->ParmValue( "-comm" );
-	if ( pComFile )
+	// load masters from config file
+	KeyValues* kv = new KeyValues("MasterServers");
+	if (kv->LoadFromFile((IBaseFileSystem*)g_pFileSystem, "servers/MasterServers.vdf"))
 	{
-		strcpy ( szWONCommFile, pComFile );
-	}
-
-	// Read them in from WONCOMM.LST
-	pbuffer = (char*)COM_LoadFile( szWONCommFile, 5, NULL ); // Use malloc
-	if ( !pbuffer )
-	{
-		Con_Printf( "Couldn't load woncomm.lst\nUsing default master\n" );
-		UseDefault();
-		return;
-	}
-
-	pstart = pbuffer;
-
-	while ( 1 )
-	{
-		pstart = COM_Parse( pstart );
-
-		if ( strlen(com_token) <= 0)
-			break;
-
-		bIgnore = true;
-
-		nDefaultPort = PORT_MASTER;
-		if ( !_stricmp( com_token, "Master" ) )
+		// iterate the list loading all the servers
+		for (KeyValues* srv = kv->GetFirstSubKey(); srv != NULL; srv = srv->GetNextKey())
 		{
-			bIgnore = FALSE;
-		}
+			bFoundServers = true;
 
-		// Now parse all addresses between { }
-		pstart = COM_Parse( pstart );
-		if ( strlen(com_token) <= 0 )
-			break;
+			memset(szAdr, 0, sizeof(szAdr));
 
-		if ( _stricmp ( com_token, "{" ) )
-			break;
-
-		// Parse addresses until we get to "}"
-		while ( 1 )
-		{
-			char base[256];
-
-			// Now parse all addresses between { }
-			pstart = COM_Parse( pstart );
-			
-			if (strlen(com_token) <= 0)
-				break;
-
-			if ( !_stricmp ( com_token, "}" ) )
-				break;
-			
-			Q_snprintf( base, sizeof( base ), "%s", com_token );
-				
-			pstart = COM_Parse( pstart );
-			
-			if (strlen(com_token) <= 0)
-				break;
-
-			if ( _stricmp( com_token, ":" ) )
-				break;
-
-			pstart = COM_Parse( pstart );
-			
-			if (strlen(com_token) <= 0)
-				break;
-
-			nPort = atoi ( com_token );
-			if ( !nPort )
-				nPort = nDefaultPort;
-
-			Q_snprintf( szAdr, sizeof( szAdr ), "%s:%i", base, nPort );
-
-			// Can we resolve it any better
-			if ( !NET_StringToAdr( szAdr, &adr ) )
+			// Check the length of string
+			if (Q_strlen(srv->GetString("addr")) <= 63)
+				Q_strcpy(szAdr, srv->GetString("addr"));
+			else
 				bIgnore = true;
 
-			if ( !bIgnore )
+			// Can we resolve it any better
+			if (!NET_StringToAdr(szAdr, &adr))
+				bIgnore = true;
+
+			if (!bIgnore)
 			{
-				Con_Printf( "Adding master server %s\n", NET_AdrToString( adr ) );
-				AddServer( &adr );
+				DevMsg("Adding master server: %s\n", szAdr);
+				NET_StringToAdr(szAdr, &adr);
+				AddServer(&adr);
 				nCount++;
 			}
+			else
+				Warning("Unable to resolve: %s\n", szAdr);
 		}
 	}
-
-	if ( !nCount )
+	else
 	{
-		Con_Printf( "No masters parsed from woncomm.lst\nUsing default master\n" );
+		Warning("Could not load file servers/MasterServers.vdf\n");
 		UseDefault();
 	}
 
-	free( pbuffer );
+	if (nCount >= 1)
+		DevMsg("Parsed %i master servers\n", nCount);
+
+	if (!nCount && bFoundServers)
+	{
+		DevMsg("No masters parsed from servers/MasterServers.vdf\n");
+		UseDefault();
+	}
 }
 
 //-----------------------------------------------------------------------------
@@ -466,6 +439,9 @@ void CMaster::SetMaster_f (void)
 	{
 		adrlist_t *p;
 		Con_Printf("Usage:\nSetmaster <add | remove | enable | disable> <IP:port>\n");
+
+		if (m_bNoMasters)
+			Con_Printf("Master server communication disabled\n");
 
 		p = m_pMasterAddresses;
 		if ( !p )
