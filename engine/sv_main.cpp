@@ -757,6 +757,29 @@ void SV_CountPlayers( int *clients )
 }
 
 /*
+==================
+void SV_CountBots
+
+Counts number of bots (fakeclients).
+==================
+*/
+void SV_CountBots( int *fakeclients )
+{
+	int i;
+	client_t* cl;
+
+	*fakeclients = 0;
+
+	for (i = 0, cl = svs.clients; i < svs.maxclients; i++, cl++)
+	{
+		if ((cl->active || cl->spawned || cl->connected) && cl->fakeclient)
+		{
+			(*fakeclients)++;
+		}
+	}
+}
+
+/*
 =============================================================================
 
 EVENT MESSAGES
@@ -1568,18 +1591,23 @@ int SV_FinishCertificateCheck( netadr_t *adr, int nAuthProtocol, char *szRawCert
 	switch ( nAuthProtocol )
 	{
 	default:
+		// User tried to sneak in with lan authentication, even though we are requring full
+		// Now way
+		//
+		SV_RejectConnection(adr, "Invalid authentication message.\n");
+		return 0;
 	case PROTOCOL_AUTHCERTIFICATE:
 		SV_RejectConnection( adr, "Authentication disabled!!!\n");
 		return 0;
 	case PROTOCOL_HASHEDCDKEY:
-		if ( !gfUseLANAuthentication )
+		/*if (!gfUseLANAuthentication)
 		{
 			// User tried to sneak in with lan authentication, even though we are requring full
 			// Now way
 			//
 			SV_RejectConnection( adr, "Invalid authentication message.\n");
 			return 0;
-		}
+		}*/
 
 		if ( Q_strlen( szRawCertificate ) != 32 )
 		{
@@ -1599,11 +1627,11 @@ int SV_FinishCertificateCheck( netadr_t *adr, int nAuthProtocol, char *szRawCert
 			nHashCount++;
 		}
 
-		if ( nHashCount >= MAX_IDENTICAL_CDKEYS )
+		/*if (nHashCount >= MAX_IDENTICAL_CDKEYS)
 		{
 			SV_RejectConnection( adr, "CD Key already in use.\n");
 			return 0;
-		}
+		}*/
 		break;
 	}
 
@@ -2042,21 +2070,7 @@ void SVC_GetChallenge (void)
 	}
 
 	// Also, tell the client what kind of connection protocol to use.
-	if ( sv.active && ( svs.maxclients > 1 ) )
-	{
-		if ( !sv_lan.GetInt() )
-		{
-			COM_CheckAuthenticationType();
-		}
-		else
-		{
-			gfUseLANAuthentication = true;
-		}
-	}
-	else
-	{
-		gfUseLANAuthentication = true;  // Use CD Key Hash
-	}
+	COM_CheckAuthenticationType();
 
 	if ( gfUseLANAuthentication )  // We have a valid certificate.
 	{
@@ -2064,10 +2078,10 @@ void SVC_GetChallenge (void)
 	}
 	else
 	{
-		Assert( 0 );
+		//Assert( 0 );
 		// n = PROTOCOL_AUTHCERTIFICATE;
 		n = PROTOCOL_HASHEDCDKEY;
-		gfUseLANAuthentication = true;
+		//gfUseLANAuthentication = true;
 	}
 
 	Q_snprintf(data, sizeof( data ), "%c%c%c%c%c00000000 %u %i\n",
@@ -2160,11 +2174,10 @@ void SVC_Info ( qboolean bDetailed )
 	else // LOOP BACK
 		buf.WriteString( "LOOPBACK" );
 
-//!!!BETA mwhmwh
-//	sprintf(gd, "BETA:%s", host_name.GetString());
-	Q_snprintf(gd, sizeof( gd ), "BETA:  Valve Test" );
+	//!!!BETA mwhmwh
+	sprintf(gd, "%s", host_name.GetString());
+	//Q_snprintf(gd, sizeof( gd ), "BETA:  Valve Test" );
 	buf.WriteString( gd);
-//!!! end beta
 
 	buf.WriteString( sv.name);
 

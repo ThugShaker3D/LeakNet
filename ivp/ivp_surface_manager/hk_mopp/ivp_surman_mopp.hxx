@@ -13,10 +13,6 @@
 #ifndef IVP_SURMAN_MOPP_INCLUDED
 #define IVP_SURMAN_MOPP_INCLUDED
 
-#ifndef WIN32
-#pragma interface
-#endif
-
 class IVP_Compact_Mopp;
 class hkMoppCode;
 

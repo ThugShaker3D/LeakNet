@@ -23,8 +23,6 @@ class CTetherHook : public CBaseAnimating
 {
 	DECLARE_CLASS( CTetherHook, CBaseAnimating );
 public:
-	typedef CBaseAnimating BaseClass;
-
 	bool	CreateVPhysics( void );
 	void	Spawn( void );
 

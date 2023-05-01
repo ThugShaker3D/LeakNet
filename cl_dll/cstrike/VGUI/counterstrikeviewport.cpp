@@ -62,61 +62,61 @@
 #include "vguicenterprint.h"
 #include "text_message.h"
 
-ICSViewPortMsgs *gCSViewPortMsgs = NULL;
+ICSViewPortMsgs* gCSViewPortMsgs = NULL;
 extern VGuiLibraryInterface_t clientInterface;
 extern ConVar hud_autoreloadscript;
 
-CON_COMMAND( buyequip, "Buy CStrike equipment" )
+CON_COMMAND(buyequip, "Buy CStrike equipment")
 {
-	if ( gViewPortInterface ) 
-		gViewPortInterface->ShowVGUIMenu( MENU_EQUIPMENT );
+	if (gViewPortInterface)
+		gViewPortInterface->ShowVGUIMenu(MENU_EQUIPMENT);
 }
 
-CON_COMMAND( buy, "Buy CStrike items" )
+CON_COMMAND(buy, "Buy CStrike items")
 {
-	C_CSPlayer *pPlayer = C_CSPlayer::GetLocalCSPlayer();
-	if ( pPlayer && pPlayer->CanShowBuyMenu() )
+	C_CSPlayer* pPlayer = C_CSPlayer::GetLocalCSPlayer();
+	if (pPlayer && pPlayer->CanShowBuyMenu())
 	{
-		gViewPortInterface->ShowVGUIMenu( MENU_BUY );
+		gViewPortInterface->ShowVGUIMenu(MENU_BUY);
 	}
 	else
 	{
-		internalCenterPrint->Print( hudtextmessage->LookupString( "#Cstrike_Not_In_Buy_Zone" ) );
+		internalCenterPrint->Print(hudtextmessage->LookupString("#Cstrike_Not_In_Buy_Zone"));
 	}
 }
 
-CON_COMMAND( chooseteam, "Choose a new team" )
+CON_COMMAND(chooseteam, "Choose a new team")
 {
-	C_CSPlayer *pPlayer = C_CSPlayer::GetLocalCSPlayer();
-	if ( pPlayer && pPlayer->CanShowTeamMenu() )
-		gViewPortInterface->ShowVGUIMenu( MENU_TEAM );
+	C_CSPlayer* pPlayer = C_CSPlayer::GetLocalCSPlayer();
+	if (pPlayer && pPlayer->CanShowTeamMenu())
+		gViewPortInterface->ShowVGUIMenu(MENU_TEAM);
 }
 
-CON_COMMAND( commandmenu, "Show command menu" )
+CON_COMMAND(commandmenu, "Show command menu")
 {
-	if ( gViewPortInterface )
+	if (gViewPortInterface)
 		gViewPortInterface->ShowCommandMenu();
 }
 
-CON_COMMAND( spec_help, "Show spectator help screen")
+CON_COMMAND(spec_help, "Show spectator help screen")
 {
-	if ( gViewPortInterface )
-		gViewPortInterface->ShowVGUIMenu( MENU_SPECHELP );
+	if (gViewPortInterface)
+		gViewPortInterface->ShowVGUIMenu(MENU_SPECHELP);
 }
 
-CON_COMMAND( spec_menu, "Activates spectator menu")
+CON_COMMAND(spec_menu, "Activates spectator menu")
 {
 	bool showIt = true;
 
-	if ( engine->Cmd_Argc() == 2 )
+	if (engine->Cmd_Argc() == 2)
 	{
-		 showIt = atoi( engine->Cmd_Argv( 1 ) ) == 1;
+		showIt = atoi(engine->Cmd_Argv(1)) == 1;
 	}
 
-	if ( !gViewPortInterface )
+	if (!gViewPortInterface)
 		return;
 
-	if( showIt  )
+	if (showIt)
 	{
 		gViewPortInterface->GetSpectatorInterface()->ShowGUI();
 	}
@@ -126,11 +126,11 @@ CON_COMMAND( spec_menu, "Activates spectator menu")
 	}
 }
 
-CON_COMMAND( togglescores, "Toggles score panel")
+CON_COMMAND(togglescores, "Toggles score panel")
 {
-	if ( gViewPortInterface )
+	if (gViewPortInterface)
 	{
-		if (gViewPortInterface->IsScoreBoardVisible() )
+		if (gViewPortInterface->IsScoreBoardVisible())
 		{
 			gViewPortInterface->HideScoreBoard();
 		}
@@ -141,20 +141,20 @@ CON_COMMAND( togglescores, "Toggles score panel")
 	}
 }
 
-CON_COMMAND( overview_zoom, "Sets overview map zoom" )
+CON_COMMAND(overview_zoom, "Sets overview map zoom")
 {
-	if ( engine->Cmd_Argc() == 2 )
+	if (engine->Cmd_Argc() == 2)
 	{
-		gViewPortInterface->GetMapOverviewInterface()->SetZoom( atof(engine->Cmd_Argv( 1 )) );
+		gViewPortInterface->GetMapOverviewInterface()->SetZoom(atof(engine->Cmd_Argv(1)));
 	}
 }
 
-CON_COMMAND( overview_size, "Sets overview map size" )
+CON_COMMAND(overview_size, "Sets overview map size")
 {
-	if ( engine->Cmd_Argc() == 2 )
+	if (engine->Cmd_Argc() == 2)
 	{
-		int s = atoi(engine->Cmd_Argv( 1 ));
-		gViewPortInterface->GetMapOverviewInterface()->SetBounds( 0,0, s, s );
+		int s = atoi(engine->Cmd_Argv(1));
+		gViewPortInterface->GetMapOverviewInterface()->SetBounds(0, 0, s, s);
 		gViewPortInterface->GetSpectatorInterface()->Update();
 	}
 }
@@ -167,7 +167,7 @@ CounterStrikeViewport::CounterStrikeViewport() : m_CursorNone(vgui::dc_none)
 {
 	gCSViewPortMsgs = this;
 
-	SetCursor( m_CursorNone );
+	SetCursor(m_CursorNone);
 
 	vgui::HScheme scheme = vgui::scheme()->LoadSchemeFromFile("resource/ClientScheme.res", "ClientScheme");
 	SetScheme(scheme);
@@ -184,20 +184,20 @@ CounterStrikeViewport::CounterStrikeViewport() : m_CursorNone(vgui::dc_none)
 
 	SetProportional(true);
 
-	ivgui()->AddTickSignal( GetVPanel() );
+	ivgui()->AddTickSignal(GetVPanel());
 }
 
 //-----------------------------------------------------------------------------
 // Purpose: destructor
 //-----------------------------------------------------------------------------
-CounterStrikeViewport::~CounterStrikeViewport() 
+CounterStrikeViewport::~CounterStrikeViewport()
 {
 
 }
 
 void CounterStrikeViewport::Enable()
 {
-	
+
 }
 
 void CounterStrikeViewport::Disable()
@@ -206,19 +206,19 @@ void CounterStrikeViewport::Disable()
 
 void CounterStrikeViewport::OnThink()
 {
-	m_pAnimController->UpdateAnimations( gpGlobals->curtime );
+	m_pAnimController->UpdateAnimations(gpGlobals->curtime);
 
 	// check the auto-reload cvar
 	m_pAnimController->SetAutoReloadScript(hud_autoreloadscript.GetBool());
 }
 
-void CounterStrikeViewport::ApplySchemeSettings( vgui::IScheme *pScheme )
+void CounterStrikeViewport::ApplySchemeSettings(vgui::IScheme* pScheme)
 {
-	BaseClass::ApplySchemeSettings( pScheme );
+	BaseClass::ApplySchemeSettings(pScheme);
 
-	gHUD.InitColors( pScheme );
+	gHUD.InitColors(pScheme);
 
-	SetPaintBackgroundEnabled( false );
+	SetPaintBackgroundEnabled(false);
 }
 
 
@@ -228,54 +228,54 @@ void CounterStrikeViewport::ApplySchemeSettings( vgui::IScheme *pScheme )
 void CounterStrikeViewport::ReloadScheme()
 {
 	// See if scheme should change
-	C_BasePlayer *pPlayer = C_BasePlayer::GetLocalPlayer();
-	if(!pPlayer)
+	C_BasePlayer* pPlayer = C_BasePlayer::GetLocalPlayer();
+	if (!pPlayer)
 		return;
 	int team = pPlayer->GetTeamNumber();
-	if ( team )
+	if (team)
 	{
-		vgui::HScheme scheme = vgui::scheme()->LoadSchemeFromFile( "resource/ClientScheme.res", "HudScheme" );
+		vgui::HScheme scheme = vgui::scheme()->LoadSchemeFromFile("resource/ClientScheme.res", "HudScheme");
 
 		SetScheme(scheme);
-		SetProportional( true );
+		SetProportional(true);
 		m_pAnimController->SetScheme(scheme);
 	}
 
 	// Force a reload
-	if ( !m_pAnimController->SetScriptFile("scripts/HudAnimations.txt", true) )
+	if (!m_pAnimController->SetScriptFile("scripts/HudAnimations.txt", true))
 	{
-		Assert( 0 );
+		Assert(0);
 	}
 
-	SetProportional( true );
-	
+	SetProportional(true);
+
 	// reload the .res file from disk
 	LoadControlSettings("scripts/HudLayout.res");
 
 	gHUD.RefreshHudTextures();
 
-	InvalidateLayout( true, true );
+	InvalidateLayout(true, true);
 }
 
 
 //-----------------------------------------------------------------------------
 // Purpose: called when engine starts up initially
 //-----------------------------------------------------------------------------
-void CounterStrikeViewport::Start( IGameUIFuncs *pGameUIFuncs, IGameEventManager * gameeventmanager )
+void CounterStrikeViewport::Start(IGameUIFuncs* pGameUIFuncs, IGameEventManager* gameeventmanager)
 {
 	// construct our panels
-	m_pClassMenu = NULL; 
+	m_pClassMenu = NULL;
 	m_pTeamMenu = new CCSTeamMenu(NULL);
 	m_pBuyMenu = NULL; // buy menu needs money info, so create it at the last possible moment
 
-	SetClientDllInterface( &clientInterface );
+	SetClientDllInterface(&clientInterface);
 
-	BaseClass::Start( pGameUIFuncs, gameeventmanager );
+	BaseClass::Start(pGameUIFuncs, gameeventmanager);
 
-	m_pPrivateSpectatorGUI = new CCSSpectatorGUI( NULL );
+	m_pPrivateSpectatorGUI = new CCSSpectatorGUI(NULL);
 	m_pSpectatorGUI = m_pPrivateSpectatorGUI; // override spectator interface so the viewport uses our spectatorUI
 
-	m_pPrivateClientScoreBoard = new CCSClientScoreBoardDialog( NULL );
+	m_pPrivateClientScoreBoard = new CCSClientScoreBoardDialog(NULL);
 	m_pClientScoreBoard = m_pPrivateClientScoreBoard;
 }
 
@@ -284,38 +284,38 @@ void CounterStrikeViewport::Start( IGameUIFuncs *pGameUIFuncs, IGameEventManager
 //-----------------------------------------------------------------------------
 void CounterStrikeViewport::SetParent(vgui::VPANEL parent)
 {
-	BaseClass::SetParent( parent );
-	if ( m_pClassMenu )
+	BaseClass::SetParent(parent);
+	if (m_pClassMenu)
 	{
-		m_pClassMenu->SetParent( parent );
+		m_pClassMenu->SetParent(parent);
 	}
-	m_pTeamMenu->SetParent( parent );
-	if ( m_pBuyMenu )
+	m_pTeamMenu->SetParent(parent);
+	if (m_pBuyMenu)
 	{
-		m_pBuyMenu->SetParent( parent );
+		m_pBuyMenu->SetParent(parent);
 	}
 }
 
 //-----------------------------------------------------------------------------
 // Purpose: called on each level change
 //-----------------------------------------------------------------------------
-void CounterStrikeViewport::OnLevelChange(const char * mapname)
+void CounterStrikeViewport::OnLevelChange(const char* mapname)
 {
-	BaseClass::OnLevelChange( mapname );
+	BaseClass::OnLevelChange(mapname);
 }
 
 //-----------------------------------------------------------------------------
 // Purpose: hides all vgui menus
 //-----------------------------------------------------------------------------
-void CounterStrikeViewport::HideAllVGUIMenu( void )
+void CounterStrikeViewport::HideAllVGUIMenu(void)
 {
 	BaseClass::HideAllVGUIMenu();
-	if ( m_pClassMenu )
+	if (m_pClassMenu)
 	{
 		m_pClassMenu->SetVisible(false);
 	}
 	m_pTeamMenu->SetVisible(false);
-	if ( m_pBuyMenu )
+	if (m_pBuyMenu)
 	{
 		m_pBuyMenu->SetVisible(false);
 	}
@@ -324,9 +324,9 @@ void CounterStrikeViewport::HideAllVGUIMenu( void )
 //-----------------------------------------------------------------------------
 // Purpose: process key input
 //-----------------------------------------------------------------------------
-int	 CounterStrikeViewport::KeyInput( int down, int keynum, const char *pszCurrentBinding )
+int	 CounterStrikeViewport::KeyInput(int down, int keynum, const char* pszCurrentBinding)
 {
-// DON'T run the base class code here, enter shouldn't bring up the team menu in CS
+	// DON'T run the base class code here, enter shouldn't bring up the team menu in CS
 
 	return 1;
 }
@@ -334,32 +334,32 @@ int	 CounterStrikeViewport::KeyInput( int down, int keynum, const char *pszCurre
 //-----------------------------------------------------------------------------
 // Purpose: hides a particular vgui menu
 //-----------------------------------------------------------------------------
-void CounterStrikeViewport::HideVGUIMenu( int iMenu )
+void CounterStrikeViewport::HideVGUIMenu(int iMenu)
 {
-	switch( iMenu )
+	switch (iMenu)
 	{
 	case MENU_TERRORIST:
 	case MENU_CT:
-		if ( m_pClassMenu )
+		if (m_pClassMenu)
 		{
-			m_pClassMenu->SetVisible( false );
+			m_pClassMenu->SetVisible(false);
 		}
 		break;
 	case MENU_TEAM:
-		if ( m_pTeamMenu )
+		if (m_pTeamMenu)
 		{
-			m_pTeamMenu->SetVisible( false );
+			m_pTeamMenu->SetVisible(false);
 		}
 		break;
 	case MENU_BUY:
 	case MENU_EQUIPMENT:
-		if ( m_pBuyMenu )
+		if (m_pBuyMenu)
 		{
-			m_pBuyMenu->SetVisible( false );
+			m_pBuyMenu->SetVisible(false);
 		}
 		break;
 	default:
-		BaseClass::HideVGUIMenu( iMenu );
+		BaseClass::HideVGUIMenu(iMenu);
 		break;
 	}
 }
@@ -367,15 +367,15 @@ void CounterStrikeViewport::HideVGUIMenu( int iMenu )
 //-----------------------------------------------------------------------------
 // Purpose: returns true if the iMenu is visible
 //-----------------------------------------------------------------------------
-bool CounterStrikeViewport::IsVGUIMenuActive( int iMenu )
+bool CounterStrikeViewport::IsVGUIMenuActive(int iMenu)
 {
-	switch( iMenu )
+	switch (iMenu)
 	{
 	case MENU_TERRORIST:
 	case MENU_CT:
-		if ( m_pClassMenu )
+		if (m_pClassMenu)
 		{
-			return (m_pClassMenu->IsVisible() || m_pClientScoreBoard->IsVisible() ) ;
+			return (m_pClassMenu->IsVisible() || m_pClientScoreBoard->IsVisible());
 		}
 		else
 		{
@@ -383,9 +383,9 @@ bool CounterStrikeViewport::IsVGUIMenuActive( int iMenu )
 		}
 		break;
 	case MENU_TEAM:
-		if ( m_pTeamMenu )
+		if (m_pTeamMenu)
 		{
-			return (m_pTeamMenu->IsVisible() || m_pClientScoreBoard->IsVisible()) ;
+			return (m_pTeamMenu->IsVisible() || m_pClientScoreBoard->IsVisible());
 		}
 		else
 		{
@@ -394,7 +394,7 @@ bool CounterStrikeViewport::IsVGUIMenuActive( int iMenu )
 		break;
 	case MENU_BUY:
 	case MENU_EQUIPMENT:
-		if ( m_pBuyMenu )
+		if (m_pBuyMenu)
 		{
 			return m_pBuyMenu->IsVisible();
 		}
@@ -404,7 +404,7 @@ bool CounterStrikeViewport::IsVGUIMenuActive( int iMenu )
 		}
 		break;
 	default:
-		return BaseClass::IsVGUIMenuActive( iMenu );
+		return BaseClass::IsVGUIMenuActive(iMenu);
 		break;
 	}
 }
@@ -412,58 +412,58 @@ bool CounterStrikeViewport::IsVGUIMenuActive( int iMenu )
 //-----------------------------------------------------------------------------
 // Purpose: displays the menu specified by iMenu
 //-----------------------------------------------------------------------------
-void CounterStrikeViewport::DisplayVGUIMenu( int iMenu )
+void CounterStrikeViewport::DisplayVGUIMenu(int iMenu)
 {
-	m_pBackGround->SetVisible( true );
+	m_pBackGround->SetVisible(true);
 
-	switch( iMenu )
+	switch (iMenu)
 	{
 	case MENU_TERRORIST:
-		
-		if ( m_pClassMenu )
+
+		if (m_pClassMenu)
 		{
 			m_pClassMenu->MarkForDeletion(); // kill the old menu
 		}
 		g_lastPanel = NULL;
-		
+
 		m_pClassMenu = new CCSClassMenu(GetViewPortPanel());
 
 		m_pClassMenu->Update(NULL, TEAM_TERRORIST);
 		m_pClassMenu->Activate();
 		break;
 	case MENU_CT:
-	
-		if ( m_pClassMenu )
+
+		if (m_pClassMenu)
 		{
 			m_pClassMenu->MarkForDeletion(); // kill the old menu
 		}
 		g_lastPanel = NULL;
-		
+
 		m_pClassMenu = new CCSClassMenu(GetViewPortPanel());
 
 		m_pClassMenu->Update(NULL, TEAM_CT);
 		m_pClassMenu->Activate();
 		break;
 	case MENU_TEAM:
-		m_pTeamMenu->Update( clientInterface.GetLevelName(), clientInterface.IsSpectatingAllowed(), const_cast<const char **>(m_sTeamNames), BaseClass::GetNumberOfTeams() );
+		m_pTeamMenu->Update(IGameSystem::MapName(), clientInterface.IsSpectatingAllowed(), const_cast<const char**>(m_sTeamNames), BaseClass::GetNumberOfTeams());
 		m_pTeamMenu->Activate();
 		break;
 	case MENU_BUY:
-		if ( !m_pBuyMenu )
+		if (!m_pBuyMenu)
 		{
-			m_pBuyMenu = new CBuyMenu( GetViewPortPanel() );
+			m_pBuyMenu = new CBuyMenu(GetViewPortPanel());
 		}
 		m_pBuyMenu->ActivateBuyMenu();
 		break;
 	case MENU_EQUIPMENT:
-		if ( !m_pBuyMenu )
+		if (!m_pBuyMenu)
 		{
-			m_pBuyMenu = new CBuyMenu( GetViewPortPanel() );
+			m_pBuyMenu = new CBuyMenu(GetViewPortPanel());
 		}
 		m_pBuyMenu->ActivateEquipmentMenu();
 		break;
 	default:
-		BaseClass::DisplayVGUIMenu( iMenu );
+		BaseClass::DisplayVGUIMenu(iMenu);
 		break;
 	}
 
@@ -481,21 +481,21 @@ void CounterStrikeViewport::UpdateSpectatorPanel()
 void CounterStrikeViewport::OnTick()
 {
 	BaseClass::OnTick();
-	if ( m_pSpectatorGUI->IsGUIVisible() )
+	if (m_pSpectatorGUI->IsGUIVisible())
 	{
 		m_pSpectatorGUI->UpdateTimer();
 	}
 }
 
-int CounterStrikeViewport::MsgFunc_TeamInfo( const char *pszName, int iSize, void *pbuf )
+int CounterStrikeViewport::MsgFunc_TeamInfo(const char* pszName, int iSize, void* pbuf)
 {
 	//MIKETODO: team state networking
 	/*
 	BEGIN_READ( pbuf, iSize );
 	short cl = READ_BYTE();
-	
+
 	if ( cl > 0 && cl <= MAX_PLAYERS )
-	{  
+	{
 		// set the players team
 		strncpy( g_PlayerExtraInfo[cl].teamname, READ_STRING(), MAX_TEAM_NAME );
 
@@ -521,7 +521,7 @@ int CounterStrikeViewport::MsgFunc_TeamInfo( const char *pszName, int iSize, voi
 	return 1;
 }
 
-int CounterStrikeViewport::MsgFunc_ScoreInfo( const char *pszName, int iSize, void *pbuf )
+int CounterStrikeViewport::MsgFunc_ScoreInfo(const char* pszName, int iSize, void* pbuf)
 {
 	//MIKETODO: team state networking
 	/*
@@ -538,7 +538,7 @@ int CounterStrikeViewport::MsgFunc_ScoreInfo( const char *pszName, int iSize, vo
 		g_PlayerExtraInfo[cl].deaths = deaths;
 		g_PlayerExtraInfo[cl].playerclass = playerclass;
 
-		// don't update this as it can be WRONG!, 
+		// don't update this as it can be WRONG!,
 		//	g_PlayerExtraInfo[cl].teamnumber = teamnumber;
 
 		//Dont go bellow 0!
@@ -563,39 +563,39 @@ int CounterStrikeViewport::MsgFunc_ScoreInfo( const char *pszName, int iSize, vo
 //		short: teams kills
 //		short: teams deaths 
 // if this message is never received, then scores will simply be the combined totals of the players.
-int CounterStrikeViewport::MsgFunc_TeamScore( const char *pszName, int iSize, void *pbuf )
+int CounterStrikeViewport::MsgFunc_TeamScore(const char* pszName, int iSize, void* pbuf)
 {
-	BEGIN_READ( pbuf, iSize );
-	const char *TeamName = READ_STRING();
+	BEGIN_READ(pbuf, iSize);
+	const char* TeamName = READ_STRING();
 
 	// find the team matching the name
 	int i;
-	for ( i = 1; i <= BaseClass::GetNumberOfTeams(); i++ )
+	for (i = 1; i <= BaseClass::GetNumberOfTeams(); i++)
 	{
-		if ( !strnicmp( TeamName, m_pClientScoreBoard->GetTeamName( i ), strlen(TeamName) ) )
+		if (!strnicmp(TeamName, m_pClientScoreBoard->GetTeamName(i), strlen(TeamName)))
 			break;
 	}
 
-	if ( i >BaseClass::GetNumberOfTeams() && i< MAX_TEAMS) // new team
+	if (i > BaseClass::GetNumberOfTeams() && i < MAX_TEAMS) // new team
 	{
-		BaseClass::SetNumberOfTeams(GetNumberOfTeams()+1);
-		if ( !m_sTeamNames[i] || strlen( m_sTeamNames[i] ) < (strlen(TeamName) + 1 ) ) 
+		BaseClass::SetNumberOfTeams(GetNumberOfTeams() + 1);
+		if (!m_sTeamNames[i] || strlen(m_sTeamNames[i]) < (strlen(TeamName) + 1))
 		{
-			if ( m_sTeamNames[i] )
+			if (m_sTeamNames[i])
 			{
-				free( m_sTeamNames[i] );
+				free(m_sTeamNames[i]);
 			}
-			m_sTeamNames[i] = (char *)malloc( strlen( TeamName ) + 1 );
+			m_sTeamNames[i] = (char*)malloc(strlen(TeamName) + 1);
 		}
-		strcpy( m_sTeamNames[i], TeamName );
-		m_pClientScoreBoard->SetTeamName( i, TeamName );
+		strcpy(m_sTeamNames[i], TeamName);
+		m_pClientScoreBoard->SetTeamName(i, TeamName);
 	}
 
 	// use this new score data instead of combined player scores
 	//g_TeamInfo[i].scores_overriden = TRUE;
 	//g_TeamInfo[i].frags = ;
 	//g_TeamInfo[i].deaths = 
-	m_pClientScoreBoard->SetTeamDetails( i, READ_SHORT(), 0 );
+	m_pClientScoreBoard->SetTeamDetails(i, READ_SHORT(), 0);
 
 	return 1;
 }

@@ -9,9 +9,6 @@
 
 #ifndef IVP_CONTROLLER_FAKE_JETSKI_H
 #define IVP_CONTROLLER_FAKE_JETSKI_H
-#ifndef WIN32
-#pragma interface
-#endif
 
 #include "ivp_car_system.hxx"
 #include "ivp_controller.hxx"

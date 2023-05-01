@@ -469,28 +469,23 @@ bool CHostState::IsGameShuttingDown( void )
 			 ( m_nextState == HS_GAME_SHUTDOWN ) );
 }
 
-// Determine if this is a valid game
+// Determine if this is a valid game configuration
 static bool Host_ValidGame( void )
 {
-	// No multi-client single player games
+	// No multi-client singleplayer games
 	if ( svs.maxclients > 1 )
 	{
-		if ( deathmatch.GetInt() )
+		if ( deathmatch.GetInt() || coop.GetBool())
 			return true;
 	}
-	else
+	// No single-client multiplayer games
+	else if (svs.maxclients == 1)
 	{
-		/*
-		// Single player must have CD validation
-		if ( IsValidCD() )
-		{
+		if (!deathmatch.GetInt() && !coop.GetInt())
 			return true;
-		}
-		*/
-		return true;
 	}
 
-	Con_DPrintf("Unable to launch game\n");
+	Con_DPrintf("Unable to launch the game\n");
 	return false;
 }
 
