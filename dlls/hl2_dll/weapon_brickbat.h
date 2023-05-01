@@ -20,15 +20,7 @@
 #define	WEAPON_BRICKBAT_H
 
 #include "basehlcombatweapon.h"
-
-enum BrickbatAmmo_t
-{
-	BRICKBAT_ROCK = 0,
-	BRICKBAT_BOTTLE,
-	BRICKBAT_CREMATORHEAD,
-	
-	NUM_BRICKBAT_AMMO_TYPES
-};
+#include "grenade_brickbat.h"
 
 class CGrenade_Brickbat;
 
