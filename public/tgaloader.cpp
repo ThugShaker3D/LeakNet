@@ -698,7 +698,9 @@ static void DecompressRow( CUtlBuffer& buf, TGAHeader_t const& header, unsigned 
 
 	} while( pixelsLeftInRow );
 
+#ifdef _DEBUG
 	assert( pDst == pLast );
+#endif
 }
 
 //-----------------------------------------------------------------------------

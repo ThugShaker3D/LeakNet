@@ -1716,7 +1716,12 @@ COM_CheckAuthenticationType()
 */
 void COM_CheckAuthenticationType()
 {
-	gfUseLANAuthentication = true;
+	if (sv_lan.GetBool())
+	{
+		gfUseLANAuthentication = true;
+	}
+	else
+		gfUseLANAuthentication = false;
 }
 
 /*

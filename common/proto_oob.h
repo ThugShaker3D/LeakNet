@@ -20,8 +20,10 @@
 // the second character will allways be \n if the message isn't a single
 // byte long (?? not true anymore?)
 
-// Server is sending heartbeat to Server Master
-#define	S2M_HEARTBEAT			'a'	// + challeange + sequence + active + #channels + channels
+// Server is sending heartbeat to Server Master (outdated)
+//#define	S2M_HEARTBEAT			'a'	// + challeange + sequence + active + #channels + channels
+// Server is sending heartbeat to Master Server
+#define	S2M_HEARTBEAT2			'0'	// Look into CMaster::SendHeartbeat for param sequence
 // Server is ending current game
 #define	S2M_SHUTDOWN			'b' // no params
 

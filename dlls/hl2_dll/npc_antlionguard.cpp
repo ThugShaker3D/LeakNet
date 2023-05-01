@@ -917,7 +917,7 @@ void CNPC_AntlionGuard::Shove( void )
 	CBaseEntity *pHurt = NULL;
 	CBaseEntity *pTarget;
 
-	pTarget = ( m_hShoveTarget == NULL ) ? GetEnemy() : m_hShoveTarget;
+	pTarget = ( m_hShoveTarget == NULL ) ? GetEnemy() : m_hShoveTarget.Get();
 
 	if ( pTarget == NULL )
 	{

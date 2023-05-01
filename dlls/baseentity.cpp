@@ -3987,6 +3987,60 @@ static int CC_EntFireAutoCompletionFunc( char const* partial, char commands[COMM
 static ConCommand ent_fire("ent_fire", CC_Ent_Fire, "Usage:\n   ent_fire <target> [action] [value] [delay]\n", FCVAR_CHEAT, CC_EntFireAutoCompletionFunc );
 
 //------------------------------------------------------------------------------
+// Purpose: Create an NPC of the given type
+//------------------------------------------------------------------------------
+void CC_Ent_Create(void)
+{
+	CBasePlayer* pPlayer = UTIL_GetCommandClient();
+	if (!pPlayer)
+	{
+		return;
+	}
+
+	// fires a command from the console
+	if (engine->Cmd_Argc() < 2)
+	{
+		ClientPrint(pPlayer, HUD_PRINTCONSOLE, "Usage:\n   ent_create <entity name> <param 1 name> <param name 2> ...\n");
+	}
+
+	// Try to create entity
+	CBaseEntity* entity = dynamic_cast<CBaseEntity*>(CreateEntityByName( engine->Cmd_Argv( 1 ) ) );
+	if (entity)
+	{
+		entity->Precache();
+
+		// Pass in any additional parameters.
+		for (int i = 2; i + 1 < engine->Cmd_Argc(); i += 2)
+		{
+			const char* pKeyName = engine->Cmd_Argv(i);
+			const char* pValue = engine->Cmd_Argv(i + 1);
+			entity->KeyValue(pKeyName, pValue);
+		}
+
+		DispatchSpawn(entity);
+
+		// Now attempt to drop into the world
+		trace_t tr;
+		Vector forward;
+		pPlayer->EyeVectors(&forward);
+		UTIL_TraceLine(pPlayer->EyePosition(),
+			pPlayer->EyePosition() + forward * MAX_TRACE_LENGTH, MASK_SOLID,
+			pPlayer, COLLISION_GROUP_NONE, &tr);
+		if (tr.fraction != 1.0)
+		{
+			// Raise the end position a little up off the floor, place the npc and drop him down
+			tr.endpos.z += 12;
+			entity->Teleport(&tr.endpos, NULL, NULL);
+			UTIL_DropToFloor(entity, MASK_SOLID);
+		}
+
+		entity->Activate();
+	}
+}
+static ConCommand ent_create("ent_create", CC_Ent_Create, "Creates an entity of the given type where the player is looking.  Additional parameters can be passed in in the form: ent_create <entity name> <param 1 name> <param 1> <param 2 name> <param 2>...<param N name> <param N>", FCVAR_CHEAT);
+
+
+//------------------------------------------------------------------------------
 // Purpose : 
 // Input   :
 // Output  :

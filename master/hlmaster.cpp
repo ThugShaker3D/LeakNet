@@ -102,21 +102,15 @@ BOOL CHLMasterApp::InitInstance()
 	//  of your final executable, you should remove from the following
 	//  the specific initialization routines you do not need.
 
-#ifdef _AFXDLL
-	Enable3dControls();			// Call this when using MFC in a shared DLL
-#else
-	Enable3dControlsStatic();	// Call this when linking to MFC statically
-#endif
-
 	// Parse command line for standard shell commands, DDE, file open
 	CHLCmdInfo cmdInfo;
 	ParseCommandLine( cmdInfo );
 
 	if ( cmdInfo.m_bAskedForHelp )
-		{
-		MessageBox(NULL,"Usage: hlmaster [/udpport=#] [/logs=(true|false)] [/localip=a.b.c.d]","hl master command line",MB_OK);
-		return FALSE;
-		}
+	{
+			MessageBox(NULL,"Usage: hlmaster [/udpport=#] [/logs=(true|false)] [/localip=a.b.c.d]","hl master command line",MB_OK);
+			return FALSE;
+	}
 	
 	CHLMasterDlg dlg( cmdInfo.m_nPort, cmdInfo.m_bGenerateLogs, cmdInfo.m_strLocalIPAddress );
 	m_pMainWnd = &dlg;

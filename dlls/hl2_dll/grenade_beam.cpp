@@ -36,6 +36,12 @@ LINK_ENTITY_TO_CLASS( grenade_beam_chaser, CGrenadeBeamChaser );
 //------------------------------------------------------------------------------
 void CGrenadeBeamChaser::Spawn( void )
 {
+	if (!m_pTarget)
+	{
+		Warning("%s spawned without m_pTarget!\n", GetClassname(), GetLocalOrigin());
+		UTIL_Remove(this);
+	}
+
 	SetSolid( SOLID_NONE );
 	SetMoveType( MOVETYPE_FLY );
 	SetThink(&CGrenadeBeamChaser::ChaserThink);

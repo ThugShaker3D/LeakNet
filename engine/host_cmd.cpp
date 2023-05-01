@@ -232,19 +232,18 @@ void Host_Status_f (void)
 // ============================================================
 // Server status information.
 	print ( "hostname:  %s\n", host_name.GetString() );
-	print ( "version :  %s\n", gpszVersionString );
-	print ( "build   :  %d\n", build_number() );
+	print ( "version :  %s (%d)\n", gpszVersionString, build_number());
 	
 	if ( !noip )
 	{
 		print ( "tcp/ip  :  %s\n", NET_AdrToString (net_local_adr) );
 	}
 
-	print (" map     :  %s at: %d x, %d y, %d z\n", sv.name, (int)r_origin[0], (int)r_origin[1], (int)r_origin[2]);
+	print ("map     :  %s at: %d x, %d y, %d z\n", sv.name, (int)r_origin[0], (int)r_origin[1], (int)r_origin[2]);
 
 	SV_CountPlayers( &nClients );
 
-	print (" players: %i active (%i max)\n\n", nClients, svs.maxclients);
+	print ("players: %i active (%i max)\n\n", nClients, svs.maxclients);
 // ============================================================
 
 	// Early exit for this server.
@@ -257,7 +256,7 @@ void Host_Status_f (void)
 				if ( !client->active )
 					continue;
 
-				print( "#%i - %s\n" , j + 1, client->name );
+				print( "#%i - %s\n" , j + 1, client->name);
 			}
 			return;
 		}

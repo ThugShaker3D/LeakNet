@@ -5,11 +5,6 @@
 #ifndef IVP_SOLVER_CORE_REACTION_INCLUDED
 #define IVP_SOLVER_CORE_REACTION_INCLUDED
 
-#ifndef WIN32
-//#	pragma interface
-#endif
-
-
 
 class IVP_U_Point_4: public IVP_U_Float_Hesse {
 public:

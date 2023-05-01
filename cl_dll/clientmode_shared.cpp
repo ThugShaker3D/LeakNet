@@ -259,7 +259,11 @@ vgui::Panel *ClientModeShared::GetMessagePanel()
 //-----------------------------------------------------------------------------
 void ClientModeShared::StartMessageMode( int iMessageModeType )
 {
-	if ( m_pChatElement )
+	// Don't allow messagemode in singleplayer
+	if( engine->GetMaxClients() < 2 )
+		return;
+
+	if( m_pChatElement )
 	{
 		m_pChatElement->StartMessageMode( iMessageModeType );
 	}

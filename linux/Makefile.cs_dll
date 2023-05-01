@@ -426,7 +426,7 @@ GAME_SHARED_OBJS = \
         $(GAME_SHARED_OBJ_DIR)/weapon_parse.o \
         $(GAME_SHARED_OBJ_DIR)/SpriteTrail.o \
 
-all: dirs cs_$(ARCH).$(SHLIBEXT)
+all: dirs cs_server_$(ARCH).$(SHLIBEXT)
 
 dirs:
 	-mkdir -p $(BUILD_OBJ_DIR)
@@ -441,7 +441,7 @@ dirs:
 	-mkdir -p $(TIER0_OBJ_DIR)
 	-mkdir -p $(GAME_SHARED_HL2_OBJ_DIR)
 
-cs_$(ARCH).$(SHLIBEXT): $(GAME_SHARED_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(KEYFRAME_OBJS) $(GAME_OBJS) $(GAME_SHARED_CSTRIKE_OBJS) $(CSTRIKE_OBJS)
+cs_server_$(ARCH).$(SHLIBEXT): $(GAME_SHARED_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(KEYFRAME_OBJS) $(GAME_OBJS) $(GAME_SHARED_CSTRIKE_OBJS) $(CSTRIKE_OBJS)
 	$(CPLUS) $(SHLIBLDFLAGS) -o $(BUILD_DIR)/$@ $(GAME_SHARED_OBJS) $(TIER0_OBJS) $(PUBLIC_OBJS) $(KEYFRAME_OBJS) $(GAME_OBJS) $(GAME_SHARED_CSTRIKE_OBJS) $(CSTRIKE_OBJS) $(LDFLAGS) $(CPP_LIB)
 
 $(GAME_OBJ_DIR)/%.o: $(GAME_SRC_DIR)/%.cpp
@@ -470,5 +470,5 @@ $(GAME_SHARED_HL2_OBJ_DIR)/%.o: $(GAME_SHARED_HL2_SRC_DIR)/%.cpp
 
 clean:
 	-rm -rf $(GAME_OBJ_DIR)
-	-rm -f cs_$(ARCH).$(SHLIBEXT)
-	-rm -f cs_map.txt
+	-rm -f cs_server_$(ARCH).$(SHLIBEXT)
+	-rm -f cs_server_map.txt
