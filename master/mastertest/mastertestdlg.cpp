@@ -9,6 +9,7 @@
 #include "..\HLMasterProtocol.h"
 #include "proto_version.h"
 #include "proto_oob.h"
+#include "info_key.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW

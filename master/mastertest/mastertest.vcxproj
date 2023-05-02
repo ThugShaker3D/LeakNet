@@ -168,7 +168,7 @@ if exist "$(TargetDir)$(TargetName).pdb" copy "$(TargetDir)$(TargetName).pdb" ".
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="..\info.cpp" />
+    <ClCompile Include="..\..\common\info_key.cpp" />
     <ClCompile Include="HLMasterAsyncSocket.cpp" />
     <ClCompile Include="mastertest.cpp" />
     <ClCompile Include="mastertestDlg.cpp" />

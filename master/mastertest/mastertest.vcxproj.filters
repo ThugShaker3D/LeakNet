@@ -18,9 +18,6 @@
     <ClCompile Include="HLMasterAsyncSocket.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\info.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="mastertest.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -34,6 +31,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="UTIL.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\common\info_key.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

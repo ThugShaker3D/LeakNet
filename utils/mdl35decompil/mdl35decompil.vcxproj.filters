@@ -50,7 +50,6 @@
     <Library Include="..\..\lib\common\hk_math.lib" />
     <Library Include="..\..\lib\common\ivp_compactbuilder.lib" />
     <Library Include="..\..\lib\common\ivp_physics.lib" />
-    <Library Include="..\..\lib\common\mss32.lib" />
     <Library Include="..\..\lib\common\mxtk.lib" />
     <Library Include="..\..\lib\common\s3tc.lib" />
     <Library Include="..\..\lib\common\Steam.lib" />
