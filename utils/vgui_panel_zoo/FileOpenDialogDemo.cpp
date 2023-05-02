@@ -6,10 +6,10 @@
 //=============================================================================
 #include "DemoPage.h"
 
-#include <VGUI_IVGui.h>
-#include <VGUI_Controls.h>
-#include <VGUI_KeyValues.h>
-#include <VGUI_FileOpenDialog.h>
+#include <VGUI/IVGui.h>
+#include <vgui_controls/Controls.h>
+#include <KeyValues.h>
+#include <vgui_controls/FileOpenDialog.h>
 
 using namespace vgui;
 
@@ -54,7 +54,7 @@ void FileOpenDemo::SetVisible(bool status)
 		if (!m_hFileDialog.Get())
 		{
 			// Pop up the dialog
-			FileOpenDialog *pFileDialog = new FileOpenDialog (NULL, "Find the TestFile");
+			FileOpenDialog *pFileDialog = new FileOpenDialog (NULL, "Find the TestFile", true);
 			m_hFileDialog = pFileDialog;
 			m_hFileDialog->AddActionSignalTarget(this);
 		}

@@ -7,10 +7,10 @@
 
 #include "DemoPage.h"
 
-#include <VGUI_IVGui.h>
-#include <VGUI_Controls.h>
-#include <VGUI_IScheme.h>
-#include <VGUI_IImage.h>
+#include <VGUI/IVGui.h>
+#include <vgui_controls/Controls.h>
+#include <VGUI/IScheme.h>
+#include <VGUI/IImage.h>
 
 using namespace vgui;
 
@@ -57,7 +57,7 @@ void ImageDemo::ApplySchemeSettings(IScheme *pScheme)
 	BaseClass::ApplySchemeSettings( pScheme );
 
 	// now insert an image
-	m_pImage = pScheme->GetImage("Resource/valve_logo");
+	m_pImage = scheme()->GetImage("Resource/valve_logo", true);
 }
 
 //-----------------------------------------------------------------------------

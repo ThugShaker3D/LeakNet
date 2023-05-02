@@ -7,14 +7,14 @@
 
 #include "DemoPage.h"
 
-#include <VGUI_IVGui.h>
-#include <VGUI_Controls.h>
+#include <VGUI/IVGui.h>
+#include <vgui_controls/Controls.h>
 
-#include <VGUI_Menu.h> 
-#include <VGUI_MenuItem.h>
-#include <VGUI_MenuButton.h>
-#include <VGUI_KeyValues.h>
-#include <VGUI_Label.h>
+#include <vgui_controls/Menu.h> 
+#include <vgui_controls/MenuItem.h>
+#include <vgui_controls/MenuButton.h>
+#include <KeyValues.h>
+#include <vgui_controls/Label.h>
 
 using namespace vgui;
 
@@ -283,7 +283,7 @@ void SampleMenus::InitMenus()
 	m_pOuterMenu->AddMenuItem("Disabled Menuitem", "Disabled", this);
 
 	Panel *menuItem = m_pOuterMenu->FindChildByName("Disabled Menuitem");
-	assert(menuItem);
+	Assert(menuItem);
 	menuItem->SetEnabled(false);
 
 	m_pOuterMenu->AddMenuItem("Normal Menuitem", "junk", this);
@@ -344,7 +344,7 @@ void SampleMenus::InitMenus()
 	m_pOuterMenu2->AddCheckableMenuItem("Disabled Menuitem", "Disabled", this);
 
 	menuItem = m_pOuterMenu2->FindChildByName("Disabled Menuitem");
-	assert(menuItem);
+	Assert(menuItem);
 	menuItem->SetEnabled(false);
 
 	m_pOuterMenu2->AddMenuItem("Normal Menuitem", "junk", this);

@@ -1,11 +1,12 @@
 #include "interface.h"
 #include "..\..\tracker\common\winlite.h"
-#include <VGUI_Controls.h>
-#include <VGUI_Panel.h>
-#include <VGUI_IScheme.h>
-#include <VGUI_ISurface.h>
-#include <VGUI_ILocalize.h>
-#include <VGUI_IVGui.h>
+#include <VGUI/VGui.h>
+#include <vgui_controls/Controls.h>
+#include <vgui_controls/Panel.h>
+#include <VGUI/IScheme.h>
+#include <VGUI/ISurface.h>
+#include <VGUI/ILocalize.h>
+#include <VGUI/IVGui.h>
 #include "filesystem.h"
 
 #include "CControlCatalog.h"
@@ -50,20 +51,22 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	factories[0] = vguiFactory;
 	factories[1] = filesystemFactory;
 
-	if (!vgui::VGui_InitInterfacesList(factories, 2))
+	if (!vgui::VGui_InitInterfacesList("VGUIPanelZoo", factories, 2))
 	{
 		printf("Fatal error: Could not initalize vgui2.dll\n");
 		return 3;
 	}
 	
 	// In order to load resource files the file must be in your vgui filesystem path.
-	vgui::filesystem()->AddSearchPath("../", "resources");
+	vgui::filesystem()->AddSearchPath("../hl2/", "GAME");
+	vgui::filesystem()->AddSearchPath("../hl3/", "MOD");
+	vgui::filesystem()->AddSearchPath("../platform/", "PLATFORM");
 
 	// Init the surface
 	vgui::surface()->Init();
 
 	// Load the scheme
-	if (!vgui::scheme()->LoadSchemeFromFile("Resource/TrackerScheme.res"))
+	if (!vgui::scheme()->LoadSchemeFromFile("Resource/TrackerScheme.res", "TrackerScheme"))
 		return 1;
 
 	// localization

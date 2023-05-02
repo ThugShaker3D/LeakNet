@@ -280,7 +280,7 @@ void CLabeledSlider::DrawTickLabels()
 	{
 		surface()->DrawSetTextFont(pScheme->GetFont("DefaultVerySmall"));
 
-		surface()->DrawPrintText( (const unsigned short *)m_szTickCaptions[ 0 ], strlen( m_szTickCaptions[ 0 ] ) );
+		surface()->DrawPrintText( (const wchar_t *)m_szTickCaptions[ 0 ], strlen( m_szTickCaptions[ 0 ] ) );
 	}
 
 	if ( m_szTickCaptions[ 1 ][ 0 ] )
@@ -290,7 +290,7 @@ void CLabeledSlider::DrawTickLabels()
 		// was 5 *  now is 2 *
 		surface()->DrawSetTextPos( (int)( m_nNumTicks * pixelspertick - 2 * strlen( m_szTickCaptions[ 1 ] ) ), y);
 
-		surface()->DrawPrintText((const unsigned short *) m_szTickCaptions[ 1 ], strlen( m_szTickCaptions[ 1 ] ) );
+		surface()->DrawPrintText((const wchar_t *) m_szTickCaptions[ 1 ], strlen( m_szTickCaptions[ 1 ] ) );
 	}
 }
 

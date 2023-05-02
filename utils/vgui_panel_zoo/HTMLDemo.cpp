@@ -6,9 +6,9 @@
 //=============================================================================
 #include "DemoPage.h"
 
-#include <VGUI_IVGui.h>
+#include <VGUI/IVGui.h>
 
-#include <VGUI_HTML.h>
+#include <vgui_controls/HTML.h>
 
 
 using namespace vgui;
