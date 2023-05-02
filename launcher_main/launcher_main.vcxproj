@@ -121,10 +121,10 @@ if exist ..\..\tf2.exe attrib -r ..\..\tf2.exe
 copy "$(TargetPath)" ..\..\tf2.exe  
 if exist "$(TargetDir)launcher_main.pdb" copy "$(TargetDir)launcher_main.pdb" ..\..\tf2.pdb  
 if exist "$(TargetDir)launcher_main.pdb" copy "$(TargetDir)launcher_main.pdb" ..\..\hl2.pdb  
-attrib -r ..\..\tf2.dat  
-attrib -r ..\..\hl2.dat  
-..\..\bin\newdat ..\..\tf2.exe  
-..\..\bin\newdat ..\..\hl2.exe</Command>
+REM attrib -r ..\..\tf2.dat  
+REM attrib -r ..\..\hl2.dat  
+REM ..\..\bin\newdat ..\..\tf2.exe  
+REM ..\..\bin\newdat ..\..\hl2.exe</Command>
       <Message>Publishing to target directory (..\..\bin\)...</Message>
       <Outputs>..\..\hl2.exe;..\..\hl2.pdb;..\..\tf2.exe;..\..\tf2.pdb;%(Outputs)</Outputs>
       <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
@@ -179,10 +179,10 @@ if exist ..\..\tf2.exe attrib -r ..\..\tf2.exe
 copy "$(TargetPath)" ..\..\tf2.exe  
 if exist "$(TargetDir)launcher_main.pdb" copy "$(TargetDir)launcher_main.pdb" ..\..\tf2.pdb  
 if exist "$(TargetDir)launcher_main.pdb" copy "$(TargetDir)launcher_main.pdb" ..\..\hl2.pdb  
-attrib -r ..\..\tf2.dat  
-attrib -r ..\..\hl2.dat  
-..\..\bin\newdat ..\..\tf2.exe  
-..\..\bin\newdat ..\..\hl2.exe</Command>
+REM attrib -r ..\..\tf2.dat  
+REM attrib -r ..\..\hl2.dat  
+REM ..\..\bin\newdat ..\..\tf2.exe  
+REM ..\..\bin\newdat ..\..\hl2.exe</Command>
       <Message>Publishing to target directory (..\..\bin\)...</Message>
       <Outputs>..\..\hl2.exe;..\..\hl2.pdb;..\..\tf2.exe;..\..\tf2.pdb;%(Outputs)</Outputs>
       <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
