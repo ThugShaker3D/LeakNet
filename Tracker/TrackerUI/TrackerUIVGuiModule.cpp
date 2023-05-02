@@ -66,7 +66,9 @@ CTrackerUIVGuiModule::~CTrackerUIVGuiModule()
 //-----------------------------------------------------------------------------
 bool CTrackerUIVGuiModule::Initialize(CreateInterfaceFn *factories, int factoryCount)
 {
-	Tracker_SetStandaloneMode(true);
+	// VXP: FIXME: Was true for some reason (it is now in-game only).
+	// Need to determine this automatically!
+	Tracker_SetStandaloneMode(false);
 
 	// load the vgui interfaces
 	if ( vgui::VGui_InitInterfacesList("TrackerUI", factories, factoryCount))
