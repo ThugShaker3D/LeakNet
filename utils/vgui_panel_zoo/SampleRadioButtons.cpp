@@ -29,7 +29,7 @@ class SampleRadioButtons: public DemoPage
 //-----------------------------------------------------------------------------
 SampleRadioButtons::SampleRadioButtons(Panel *parent, const char *name) : DemoPage(parent, name)
 {
-	LoadControlSettings("Demo/SampleRadioButtons.res");
+	LoadControlSettings("Demo/SampleRadioButtons.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

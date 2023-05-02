@@ -56,7 +56,7 @@ DefaultColors::DefaultColors(Panel *parent, const char *name) : DemoPage(parent,
 		sprintf(buf, "ColorPanel%d", i);
 		m_pColorPanel[i-1] = new Panel (this, buf);
 	}
-	LoadControlSettings("Demo/DefaultColors.res");
+	LoadControlSettings("Demo/DefaultColors.res", "PLATFORM");
 
 }
 

@@ -30,7 +30,7 @@ class SampleCheckButtons: public DemoPage
 //-----------------------------------------------------------------------------
 SampleCheckButtons::SampleCheckButtons(Panel *parent, const char *name) : DemoPage(parent, name)
 {
-	LoadControlSettings("Demo/SampleCheckButtons.res");
+	LoadControlSettings("Demo/SampleCheckButtons.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

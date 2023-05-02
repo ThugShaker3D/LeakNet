@@ -32,7 +32,7 @@ TooltipsDemo::TooltipsDemo(Panel *parent, const char *name) : DemoPage(parent, n
 	ToggleButton *pButton = new ToggleButton (this, "RadioDesc5", "");
 	pButton->SetTooltipFormatToSingleLine();
 
-	LoadControlSettings("Demo/SampleToolTips.res");
+	LoadControlSettings("Demo/SampleToolTips.res", "PLATFORM");
 }
 
 //-----------------------------------------------------------------------------

@@ -82,7 +82,7 @@ WizardSubPanel(parent, panelName)
 	m_pEmailEdit = new TextEntry(this, "EmailEdit");
 		
 	// The layout of the controls is loaded from a resource file.
-	LoadControlSettings("Demo/WizardPanelDemo.res");
+	LoadControlSettings("Demo/WizardPanelDemo.res", "PLATFORM");
 }
 
 

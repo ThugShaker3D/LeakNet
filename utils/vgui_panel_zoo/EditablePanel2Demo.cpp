@@ -121,7 +121,7 @@ EditablePanel2Demo::EditablePanel2Demo(Panel *parent, const char *name) : DemoPa
 	}
 
 	// Load the resource file settings into our panel.
-	LoadControlSettings("Demo/EditablePanelDemo.res");
+	LoadControlSettings("Demo/EditablePanelDemo.res", "PLATFORM");
 
 	// When the settings are applied (in applySettings()) our panels gain the 
 	// additional layout specified by the resource keyValues.

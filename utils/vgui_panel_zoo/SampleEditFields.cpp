@@ -39,7 +39,7 @@ SampleEditFields::SampleEditFields(Panel *parent, const char *name) : DemoPage(p
 	m_pTextEntry->InsertString("with content");
 	m_pTextEntry->SetEnabled(false);
 
-	LoadControlSettings("Demo/SampleEditFields.res");
+	LoadControlSettings("Demo/SampleEditFields.res", "PLATFORM");
 
 }
 
