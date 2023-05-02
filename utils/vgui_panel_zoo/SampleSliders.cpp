@@ -46,6 +46,7 @@ SampleSliders::SampleSliders(Panel *parent, const char *name) : DemoPage(parent,
 	m_pSlider->SetPos(90,50);
 	m_pSlider->SetSize(165, 30);
 	m_pSlider->SetTickCaptions("0", "test");
+	m_pSlider->SetRange(0, 100);
 	m_pSlider->SetNumTicks(7);
 	m_pSlider->SetZPos(0);
 
@@ -57,6 +58,7 @@ SampleSliders::SampleSliders(Panel *parent, const char *name) : DemoPage(parent,
 	m_pSlider2 = new Slider (this, "ALabeledSlider");
 	m_pSlider2->SetPos(290,50);
 	m_pSlider2->SetSize(165, 50);
+	m_pSlider2->SetRange(0, 100);
 	m_pSlider2->SetNumTicks(7);
 	m_pSlider2->SetZPos(0);
 
@@ -70,6 +72,7 @@ SampleSliders::SampleSliders(Panel *parent, const char *name) : DemoPage(parent,
 	m_pSliderLabel->GetSize(wide, tall);
 	m_pSlider3->SetPos(90+wide,125);
 	m_pSlider3->SetSize(150, 50);
+	m_pSlider3->SetRange(0, 100);
 	m_pSlider3->SetNumTicks(5);
 
 }

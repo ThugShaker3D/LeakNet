@@ -71,6 +71,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	// localization
 	vgui::localize()->AddFile(vgui::filesystem(), "Resource/platform_english.txt");
+	vgui::localize()->AddFile(vgui::filesystem(), "Resource/vgui_english.txt");
 
 	// Make a embedded panel
 	vgui::Panel *panel = new vgui::Panel(NULL, "TopPanel");
