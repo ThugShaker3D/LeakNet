@@ -24,15 +24,6 @@
     <ClCompile Include="testfile.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\common\info_key.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\common\GameUI\Random.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="..\common\IceKey.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\TrackerUI\Buddy.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -69,6 +60,12 @@
     <ClCompile Include="..\TrackerUI\DialogUserInfo.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\common\IceKey.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\common\info_key.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\TrackerUI\OnlineStatus.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -76,6 +73,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\TrackerUI\PanelValveLogo.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\common\GameUI\Random.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="..\TrackerUI\ServerSession.cpp">
@@ -167,18 +167,6 @@
     <ClInclude Include="..\..\public\interface.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\common\info_key.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\common\ITrackerUser.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\common\Random.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="..\common\TrackerProtocol.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="..\TrackerUI\Buddy.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -212,6 +200,12 @@
     <ClInclude Include="..\TrackerUI\DialogUserInfo.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\common\info_key.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\common\ITrackerUser.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="..\TrackerUI\OnlineStatus.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -219,6 +213,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\TrackerUI\PanelValveLogo.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\common\Random.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\TrackerUI\ServerSession.h">
@@ -294,6 +291,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\TrackerUI\TrackerDoc.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\common\TrackerProtocol.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
