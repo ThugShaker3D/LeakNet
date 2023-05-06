@@ -43,7 +43,7 @@ CREATE TABLE `Message` (
   `maximumBuild` int DEFAULT '65535',
   PRIMARY KEY (`messageID`),
   UNIQUE KEY `messageID_UNIQUE` (`messageID`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -132,7 +132,7 @@ CREATE TABLE `UserStatus` (
   `sessionID` int DEFAULT NULL,
   `lastModified` datetime DEFAULT NULL,
   `buildNumber` int DEFAULT NULL,
-  `gameIP` int DEFAULT NULL,
+  `gameIP` bigint DEFAULT NULL,
   `gamePort` int DEFAULT NULL,
   `gameType` varchar(32) DEFAULT NULL,
   PRIMARY KEY (`userID`)
@@ -177,4 +177,4 @@ CREATE TABLE `WatchMap` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2023-04-28 14:38:44
+-- Dump completed on 2023-05-06 16:47:54
