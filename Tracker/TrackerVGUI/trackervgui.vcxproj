@@ -106,7 +106,7 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\Platform\Bin\trackervgui.exe 
       <MinimalRebuild>true</MinimalRebuild>
       <RuntimeTypeInfo>true</RuntimeTypeInfo>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
-      <AdditionalIncludeDirectories>..\..\public;..\..\vgui2\vlocalize;..\..\common;..\..\vgui2\controls;..\..\vgui2\include;../../vgui2/controls;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\..\public;..\..\vgui2\vlocalize;..\..\common;..\..\vgui2\controls;..\..\vgui2\include;../../vgui2/controls;..\common;..\public;..\TrackerUI;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <AssemblerListingLocation>.\Debug\</AssemblerListingLocation>
       <PrecompiledHeaderOutputFile>.\Debug\trackervgui.pch</PrecompiledHeaderOutputFile>
@@ -138,19 +138,108 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\Platform\Bin\trackervgui.exe 
       <AdditionalDependencies>odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <CustomBuildStep>
-      <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\bin\$(TargetName)$(TargetExt)"
-call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\bin\$(TargetName).pdb"</Command>
-      <Outputs>..\..\..\bin\$(TargetName)$(TargetExt);..\..\..\bin\$(TargetName).pdb;%(Outputs)</Outputs>
+      <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\Platform\Friends\$(TargetName)$(TargetExt)"
+call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\Platform\Friends\$(TargetName).pdb"</Command>
+      <Outputs>..\..\..\Platform\Friends\$(TargetName)$(TargetExt);..\..\..\Platform\Friends\$(TargetName).pdb;%(Outputs)</Outputs>
       <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\common\info_key.cpp" />
+    <ClCompile Include="..\..\common\GameUI\Random.cpp" />
     <ClCompile Include="..\..\public\interface.cpp" />
+    <ClCompile Include="..\common\IceKey.cpp" />
     <ClCompile Include="..\..\vgui2\controls\LabeledSlider.cpp" />
+    <ClCompile Include="..\TrackerUI\Buddy.cpp" />
+    <ClCompile Include="..\TrackerUI\BuddyButton.cpp" />
+    <ClCompile Include="..\TrackerUI\BuddySectionHeader.cpp" />
+    <ClCompile Include="..\TrackerUI\BuildNum.cpp" />
+    <ClCompile Include="..\TrackerUI\DialogAbout.cpp" />
+    <ClCompile Include="..\TrackerUI\DialogAuthRequest.cpp" />
+    <ClCompile Include="..\TrackerUI\DialogChat.cpp" />
+    <ClCompile Include="..\TrackerUI\DialogFindBuddy.cpp" />
+    <ClCompile Include="..\TrackerUI\DialogLoginUser.cpp" />
+    <ClCompile Include="..\TrackerUI\DialogOptions.cpp" />
+    <ClCompile Include="..\TrackerUI\DialogRemoveUser.cpp" />
+    <ClCompile Include="..\TrackerUI\DialogUserInfo.cpp" />
+    <ClCompile Include="..\TrackerUI\OnlineStatus.cpp" />
+    <ClCompile Include="..\TrackerUI\OnlineStatusSelectComboBox.cpp" />
+    <ClCompile Include="..\TrackerUI\PanelValveLogo.cpp" />
+    <ClCompile Include="..\TrackerUI\ServerSession.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelBuddyList.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelConnectionIntro.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelConnectionTest.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelCreateUser.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelCreateUser2.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelCreateUser3.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelError.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelFindBuddy.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelFindBuddyComplete.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelFindBuddyRequestAuth.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelFindBuddyResults.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelLoginUser.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelLoginUser2.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelOptionsChat.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelOptionsConnection.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelOptionsPersonal.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelOptionsSounds.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelSelectLoginOption.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelTrackerState.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelUserInfoDetails.cpp" />
+    <ClCompile Include="..\TrackerUI\SubPanelUserInfoStatus.cpp" />
+    <ClCompile Include="..\TrackerUI\Tracker.cpp" />
+    <ClCompile Include="..\TrackerUI\TrackerDialog.cpp" />
+    <ClCompile Include="..\TrackerUI\TrackerDoc.cpp" />
+    <ClCompile Include="..\TrackerUI\TrackerRunGameEngine.cpp" />
+    <ClCompile Include="..\TrackerUI\TrackerUIVGuiModule.cpp" />
+    <ClCompile Include="..\TrackerUI\TrackerUser.cpp" />
     <ClCompile Include="testfile.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\common\info_key.h" />
+    <ClInclude Include="..\..\common\ITrackerUser.h" />
+    <ClInclude Include="..\..\common\Random.h" />
     <ClInclude Include="..\..\public\interface.h" />
+    <ClInclude Include="..\common\TrackerProtocol.h" />
+    <ClInclude Include="..\TrackerUI\Buddy.h" />
+    <ClInclude Include="..\TrackerUI\BuddyButton.h" />
+    <ClInclude Include="..\TrackerUI\BuddySectionHeader.h" />
+    <ClInclude Include="..\TrackerUI\DialogAbout.h" />
+    <ClInclude Include="..\TrackerUI\DialogAuthRequest.h" />
+    <ClInclude Include="..\TrackerUI\DialogChat.h" />
+    <ClInclude Include="..\TrackerUI\DialogFindBuddy.h" />
+    <ClInclude Include="..\TrackerUI\DialogLoginUser.h" />
+    <ClInclude Include="..\TrackerUI\DialogOptions.h" />
+    <ClInclude Include="..\TrackerUI\DialogRemoveUser.h" />
+    <ClInclude Include="..\TrackerUI\DialogUserInfo.h" />
+    <ClInclude Include="..\TrackerUI\OnlineStatus.h" />
+    <ClInclude Include="..\TrackerUI\OnlineStatusSelectComboBox.h" />
+    <ClInclude Include="..\TrackerUI\PanelValveLogo.h" />
+    <ClInclude Include="..\TrackerUI\ServerSession.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelBuddyList.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelConnectionIntro.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelConnectionTest.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelCreateUser.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelCreateUser2.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelCreateUser3.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelError.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelFindBuddy.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelFindBuddyComplete.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelFindBuddyRequestAuth.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelFindBuddyResults.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelLoginUser.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelLoginUser2.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelOptionsChat.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelOptionsConnection.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelOptionsPersonal.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelOptionsSounds.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelSelectLoginOption.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelUserInfoDetails.h" />
+    <ClInclude Include="..\TrackerUI\SubPanelUserInfoStatus.h" />
+    <ClInclude Include="..\TrackerUI\SystemBuddyButton.h" />
+    <ClInclude Include="..\TrackerUI\Tracker.h" />
+    <ClInclude Include="..\TrackerUI\TrackerDialog.h" />
+    <ClInclude Include="..\TrackerUI\TrackerDoc.h" />
   </ItemGroup>
   <ItemGroup>
     <Library Include="..\..\lib\public\tier0.lib" />
