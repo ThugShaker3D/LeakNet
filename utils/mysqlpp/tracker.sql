@@ -32,7 +32,7 @@ DROP TABLE IF EXISTS `Message`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Message` (
   `fromUserID` int NOT NULL,
-  `toUserID` int NOT NULL,
+  `toUserID` int unsigned NOT NULL,
   `dateSent` varchar(15) DEFAULT NULL,
   `fromUserName` varchar(32) NOT NULL,
   `body` varchar(255) NOT NULL,
@@ -54,7 +54,7 @@ DROP TABLE IF EXISTS `User`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `User` (
-  `userID` int NOT NULL,
+  `userID` int unsigned NOT NULL,
   `firstName` varchar(32) DEFAULT NULL,
   `lastName` varchar(32) DEFAULT NULL,
   `nickName` varchar(32) DEFAULT NULL,
@@ -75,8 +75,8 @@ DROP TABLE IF EXISTS `UserAuth`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `UserAuth` (
-  `userID` int NOT NULL,
-  `targetID` int DEFAULT NULL,
+  `userID` int unsigned NOT NULL,
+  `targetID` int unsigned DEFAULT NULL,
   `authLevel` int DEFAULT NULL,
   PRIMARY KEY (`userID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -90,7 +90,7 @@ DROP TABLE IF EXISTS `UserBlocked`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `UserBlocked` (
-  `userID` int NOT NULL,
+  `userID` int unsigned NOT NULL,
   `blockedID` int DEFAULT NULL,
   PRIMARY KEY (`userID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -124,16 +124,16 @@ DROP TABLE IF EXISTS `UserStatus`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `UserStatus` (
-  `userID` int NOT NULL,
-  `serverID` int DEFAULT NULL,
+  `userID` int unsigned NOT NULL,
+  `serverID` int unsigned DEFAULT NULL,
   `status` int DEFAULT NULL,
-  `userIP` bigint DEFAULT NULL,
-  `userPort` int DEFAULT NULL,
-  `sessionID` int DEFAULT NULL,
+  `userIP` int unsigned DEFAULT NULL,
+  `userPort` int unsigned DEFAULT NULL,
+  `sessionID` int unsigned DEFAULT NULL,
   `lastModified` datetime DEFAULT NULL,
   `buildNumber` int DEFAULT NULL,
-  `gameIP` bigint DEFAULT NULL,
-  `gamePort` int DEFAULT NULL,
+  `gameIP` int unsigned DEFAULT NULL,
+  `gamePort` int unsigned DEFAULT NULL,
   `gameType` varchar(32) DEFAULT NULL,
   PRIMARY KEY (`userID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -147,9 +147,9 @@ DROP TABLE IF EXISTS `Watcher`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `Watcher` (
-  `watcherID` int NOT NULL,
-  `watcherSessionID` int DEFAULT NULL,
-  `watcherServerID` int DEFAULT NULL,
+  `watcherID` int unsigned NOT NULL,
+  `watcherSessionID` int unsigned DEFAULT NULL,
+  `watcherServerID` int unsigned DEFAULT NULL,
   PRIMARY KEY (`watcherID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -162,8 +162,8 @@ DROP TABLE IF EXISTS `WatchMap`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `WatchMap` (
-  `watcherID` int NOT NULL,
-  `targetID` int NOT NULL,
+  `watcherID` int unsigned NOT NULL,
+  `targetID` int unsigned NOT NULL,
   PRIMARY KEY (`watcherID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -177,4 +177,4 @@ CREATE TABLE `WatchMap` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2023-05-06 16:47:54
+-- Dump completed on 2023-05-06 17:23:41
