@@ -149,9 +149,14 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\TrackerServer\TrackerServer.e
     </Link>
     <CustomBuildStep>
       <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\TrackerServer\$(TargetName)$(TargetExt)"
-call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\TrackerServer\$(TargetName).pdb"</Command>
-      <Outputs>..\..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;%(Outputs)</Outputs>
-      <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
+call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\TrackerServer\$(TargetName).pdb"
+
+call ..\..\filecopy.bat "$(ProjectDir)..\..\..\bin\tier0.dll" "$(ProjectDir)..\..\..\TrackerServer\tier0.dll"
+call ..\..\filecopy.bat "$(ProjectDir)..\..\..\bin\tier0.pdb" "..\..\..\TrackerServer\tier0.pdb"
+call ..\..\filecopy.bat "$(ProjectDir)..\..\..\bin\vstdlib.dll" "$(ProjectDir)..\..\..\TrackerServer\vstdlib.dll"
+call ..\..\filecopy.bat "$(ProjectDir)..\..\..\bin\vstdlib.pdb" "..\..\..\TrackerServer\vstdlib.pdb"</Command>
+      <Outputs>..\..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;..\..\..\TrackerServer\tier0.dll;..\..\..\TrackerServer\tier0.pdb;..\..\..\TrackerServer\vstdlib.dll;..\..\..\TrackerServer\vstdlib.pdb;%(Outputs)</Outputs>
+      <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;..\..\..\bin\tier0.dll;..\..\..\bin\tier0.pdb;..\..\..\bin\vstdlib.dll;..\..\..\bin\vstdlib.pdb;%(Inputs)</Inputs>
     </CustomBuildStep>
   </ItemDefinitionGroup>
   <ItemGroup>
