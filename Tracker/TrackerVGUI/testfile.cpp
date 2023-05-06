@@ -59,7 +59,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	}
 	
 	// In order to load resource files the file must be in your vgui filesystem path.
-//	vgui::filesystem()->AddSearchPath("../hl2/", "GAME");
+	vgui::filesystem()->AddSearchPath("../hl2/", "GAME");
 	vgui::filesystem()->AddSearchPath("../platform/", "PLATFORM");
 
 	// Init the surface

@@ -138,9 +138,9 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\Platform\Bin\trackervgui.exe 
       <AdditionalDependencies>odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <CustomBuildStep>
-      <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\Platform\Friends\$(TargetName)$(TargetExt)"
-call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\Platform\Friends\$(TargetName).pdb"</Command>
-      <Outputs>..\..\..\Platform\Friends\$(TargetName)$(TargetExt);..\..\..\Platform\Friends\$(TargetName).pdb;%(Outputs)</Outputs>
+      <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\bin\$(TargetName)$(TargetExt)"
+call ..\..\filecopy.bat "$(TargetDir)$(TargetName).pdb" "..\..\..\bin\$(TargetName).pdb"</Command>
+      <Outputs>..\..\..\bin\$(TargetName)$(TargetExt);..\..\..\bin\$(TargetName).pdb;%(Outputs)</Outputs>
       <Inputs>$(TargetDir)$(TargetName)$(TargetExt);$(TargetDir)$(TargetName).pdb;%(Inputs)</Inputs>
     </CustomBuildStep>
   </ItemDefinitionGroup>
