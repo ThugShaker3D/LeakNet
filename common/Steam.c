@@ -1159,7 +1159,7 @@ STEAM_RegisterAppProgressCallback
   function for progress indication.
 ===================================
 */
-STEAM_RegisterAppProgressCallback( void(*fpProgCallBack)(void), int freq )
+void STEAM_RegisterAppProgressCallback( void(*fpProgCallBack)(void), int freq )
 {
 	AppProgressCallback = fpProgCallBack;
 	AppProgressCallbackFreq = freq;
@@ -1173,7 +1173,7 @@ STEAM_RegisterAppKeepAliveTicCallback
   function for keep alive indication.
 ===================================
 */
-STEAM_RegisterAppKeepAliveTicCallback( void(*fpKeepAliveTicCallBack)(char *scr_msg) )
+void STEAM_RegisterAppKeepAliveTicCallback( void(*fpKeepAliveTicCallBack)(char *scr_msg) )
 {
 	AppKeepAliveTicCallback = fpKeepAliveTicCallBack;
 }

@@ -183,17 +183,18 @@ if exist "$(TargetDir)$(TargetName).pdb" copy "$(TargetDir)$(TargetName).pdb" ".
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\common\Steam.c" />
     <ClCompile Include="..\..\Public\characterset.cpp" />
     <ClCompile Include="..\..\Public\interface.cpp" />
     <ClCompile Include="..\..\public\tier0\memoverride.cpp" />
     <ClCompile Include="..\..\Public\utlsymbol.cpp" />
     <ClCompile Include="BaseFileSystem.cpp" />
-    <ClCompile Include="FileSystem_Stdio.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-    </ClCompile>
+    <ClCompile Include="filesystem_steam.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\common\Steam.h" />
+    <ClInclude Include="..\..\common\SteamCommon.h" />
+    <ClInclude Include="..\..\common\Steamlib.h" />
     <ClInclude Include="..\..\public\appframework\IAppSystem.h" />
     <ClInclude Include="..\..\Public\basetypes.h" />
     <ClInclude Include="..\..\Public\BSPFILE.H" />
@@ -219,6 +220,7 @@ if exist "$(TargetDir)$(TargetName).pdb" copy "$(TargetDir)$(TargetName).pdb" ".
     <ClInclude Include="BaseFileSystem.h" />
   </ItemGroup>
   <ItemGroup>
+    <Library Include="..\..\lib\common\Steam.lib" />
     <Library Include="..\..\lib\public\tier0.lib" />
     <Library Include="..\..\lib\public\vstdlib.lib" />
   </ItemGroup>
