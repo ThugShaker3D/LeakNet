@@ -48,6 +48,7 @@
 
 #include "vgui/htmlwindow.h"
 
+#include "UtlDict.h"
 #include "FileSystem.h"
 #include "SteamBootStrapper.h"
 
@@ -291,6 +292,13 @@ private:
 	bool _needMouse;
 	
 	int		m_TextPos[2];
+
+	static bool TextureLessFunc(const Texture &lhs, const Texture &rhs);
+	Texture *GetTextureById(int id);
+	Texture *AllocTextureForId(int id);
+
+	CUtlRBTree<Texture, int> m_VGuiSurfaceTextures;
+	Texture *m_pCurrentTexture;
 };
 
 CWin32Surface g_Surface;
@@ -508,30 +516,28 @@ private:
 
 static CSurfaceDragDropTarget staticDragDropTarget;
 
-
-#define MAXTEXTURECOUNT 256
-static int      staticTextureCount = 0;
-static Texture  staticTexture[MAXTEXTURECOUNT];
-static Texture *staticTextureCurrent = NULL;
-
-static Texture *staticGetTextureById(int id)
+bool CWin32Surface::TextureLessFunc(const Texture &lhs, const Texture &rhs)
 {
-	if(staticTextureCurrent!=null)
+	return lhs._id < rhs._id;
+}
+
+Texture *CWin32Surface::GetTextureById(int id)
+{
+	Texture findTex = { id };
+	int index = m_VGuiSurfaceTextures.Find(findTex);
+	if (m_VGuiSurfaceTextures.IsValidIndex(index))
 	{
-		if(staticTextureCurrent->_id==id)
-		{
-			return staticTextureCurrent;
-		}
+		return &m_VGuiSurfaceTextures[index];
 	}
-	
-	for(int i=0;i<staticTextureCount;i++)
-	{
-		if(staticTexture[i]._id==id)
-		{
-			return &staticTexture[i];
-		}
-	}
-	return null;
+
+	return NULL;
+}
+
+Texture *CWin32Surface::AllocTextureForId(int id)
+{
+	Texture newTex = { id };
+	int index = m_VGuiSurfaceTextures.Insert(newTex);
+	return &m_VGuiSurfaceTextures[index];
 }
 
 //-----------------------------------------------------------------------------
@@ -599,9 +605,10 @@ static void staticGenerateIconForTexture(Texture *texture, HDC hdc)
 //-----------------------------------------------------------------------------
 // Purpose: Constructor, basic variable initialization
 //-----------------------------------------------------------------------------
-CWin32Surface::CWin32Surface()
+CWin32Surface::CWin32Surface() : m_VGuiSurfaceTextures(0, 128, TextureLessFunc)
 {
 	_currentCursor = NULL;
+	m_pCurrentTexture = NULL;
 
 	initStaticData();
 
@@ -643,9 +650,12 @@ CWin32Surface::CWin32Surface()
 CWin32Surface::~CWin32Surface()
 {
 	// free all the textures
-	for (int i = 0; i < staticTextureCount; i++)
+	for (int i = 0; i < m_VGuiSurfaceTextures.MaxElement(); i++)
 	{
-		Texture *texture = &staticTexture[i];
+		if (!m_VGuiSurfaceTextures.IsValidIndex(i))
+			continue;
+
+		Texture *texture = &m_VGuiSurfaceTextures[i];
 
 		if (texture->_bitmap)
 		{
@@ -970,7 +980,7 @@ void CWin32Surface::SetNotifyIcon(VPANEL context, HTexture iconID, VPANEL panelT
 	Texture *texture = NULL;
 	if (iconID)
 	{
-		texture = staticGetTextureById(iconID);
+		texture = GetTextureById(iconID);
 
 		if (!texture->_icon)
 		{
@@ -1175,7 +1185,7 @@ int CWin32Surface::CreateNewTextureID( bool procedural )
 //-----------------------------------------------------------------------------
 bool CWin32Surface::IsTextureIDValid(int id)
 {
-	return (staticGetTextureById(id) != NULL);
+	return (GetTextureById(id) != NULL);
 }
 
 //-----------------------------------------------------------------------------
@@ -1236,8 +1246,8 @@ void CWin32Surface::PaintHTMLWindow(IHTML *htmlwin)
 //-----------------------------------------------------------------------------
 void CWin32Surface::DrawSetTexture(int id)
 {
-	Texture *texture = staticGetTextureById(id);
-	staticTextureCurrent = texture;
+	Texture *texture = GetTextureById(id);
+	m_pCurrentTexture = texture;
 }
 
 HBITMAP staticCreateBitmapHandle(int wide, int tall, HDC hdc, int bpp, void **dib);
@@ -1246,7 +1256,7 @@ HBITMAP staticCreateBitmapHandle(int wide, int tall, HDC hdc, int bpp, void **di
 //-----------------------------------------------------------------------------
 void CWin32Surface::DrawSetTextureRGBA(int id,const unsigned char* rgba,int wide,int tall, int hardwareFilter, bool forceReload)
 {
-	Texture *texture = staticGetTextureById(id);
+	Texture *texture = GetTextureById(id);
 
 	if (texture)
 	{
@@ -1263,7 +1273,7 @@ void CWin32Surface::DrawSetTextureRGBA(int id,const unsigned char* rgba,int wide
 	if (!texture)
 	{
 		// allocate a new texture
-		texture = &staticTexture[staticTextureCount++];
+		texture = AllocTextureForId(id);
 		memset(texture, 0, sizeof(Texture));
 	}
 
@@ -1284,8 +1294,7 @@ void CWin32Surface::DrawSetTextureRGBA(int id,const unsigned char* rgba,int wide
 
 	}
 
-	staticTextureCurrent = texture;
-
+	m_pCurrentTexture = texture;
 }
 
 //-----------------------------------------------------------------------------
@@ -1297,7 +1306,7 @@ void CWin32Surface::DrawSetTextureRGBA(int id,const unsigned char* rgba,int wide
 //-----------------------------------------------------------------------------
 bool CWin32Surface::DrawGetTextureFile(int id, char *filename, int maxlen )
 {
-	Texture *texture = staticGetTextureById(id);
+	Texture *texture = GetTextureById(id);
 	if ( !texture )
 		return false;
 
@@ -1307,15 +1316,15 @@ bool CWin32Surface::DrawGetTextureFile(int id, char *filename, int maxlen )
 
 int	  CWin32Surface::DrawGetTextureId( char const *filename )
 {
-	int i;
-	for ( i = 0; i < staticTextureCount; i++ )
+	int i = m_VGuiSurfaceTextures.FirstInorder();
+	while ( i != m_VGuiSurfaceTextures.InvalidIndex() )
 	{
-		Texture *texture = staticGetTextureById(i);
-		if ( !texture )
-			continue;
+		Texture *texture = &m_VGuiSurfaceTextures[i];
 
 		if ( !Q_stricmp( filename, texture->_filename ) )
-			return i;
+			return texture->_id;
+
+		i = m_VGuiSurfaceTextures.NextInorder( i );
 	}
 
 	return -1;
@@ -1327,15 +1336,15 @@ int	  CWin32Surface::DrawGetTextureId( char const *filename )
 //-----------------------------------------------------------------------------
 void CWin32Surface::DrawSetTextureFile(int id, const char *filename, int hardwareFilter, bool forceReload /*= false*/)
 {
-	Texture *texture = staticGetTextureById(id);
-	
+	Texture *texture = GetTextureById(id);
+
 	if (!texture || _stricmp(filename, texture->_filename) || forceReload )
 	{
 		// no texture, or the filename is different;  load the new texture
 		if (!texture)
 		{
 			// allocate a new texture
-			texture = &staticTexture[staticTextureCount++];
+			texture = AllocTextureForId(id);
 			memset(texture, 0, sizeof(Texture));
 		}
 		if (texture)
@@ -1363,7 +1372,7 @@ void CWin32Surface::DrawSetTextureFile(int id, const char *filename, int hardwar
 		}
 	}
 
-	staticTextureCurrent = texture;
+	m_pCurrentTexture = texture;
 }
 
 //-----------------------------------------------------------------------------
@@ -1371,7 +1380,7 @@ void CWin32Surface::DrawSetTextureFile(int id, const char *filename, int hardwar
 //-----------------------------------------------------------------------------
 void CWin32Surface::DrawTexturedRect(int x0,int y0,int x1,int y1)
 {
-	if (staticTextureCurrent == null)
+	if (m_pCurrentTexture == null)
 	{
 		return;
 	}
@@ -1381,15 +1390,15 @@ void CWin32Surface::DrawTexturedRect(int x0,int y0,int x1,int y1)
 		return;
 	}
 
-	HBITMAP bitmap = staticTextureCurrent->_bitmap;
-	int wide = staticTextureCurrent->_wide;
-	int tall = staticTextureCurrent->_tall;
+	HBITMAP bitmap = m_pCurrentTexture->_bitmap;
+	int wide = m_pCurrentTexture->_wide;
+	int tall = m_pCurrentTexture->_tall;
 
 	HGDIOBJ oldObject;
 
-	if (staticTextureCurrent->_bMask)
+	if (m_pCurrentTexture->_bMask)
 	{
-		HBITMAP bitmap_mask = staticTextureCurrent->_maskBitmap;
+		HBITMAP bitmap_mask = m_pCurrentTexture->_maskBitmap;
 
 		// draw the mask first to clear out the background to black 
 		oldObject = ::SelectObject(PLAT(_currentContextPanel)->textureDC, bitmap_mask);
@@ -1416,7 +1425,7 @@ void CWin32Surface::DrawTexturedRect(int x0,int y0,int x1,int y1)
 //-----------------------------------------------------------------------------
 void CWin32Surface::DrawGetTextureSize(int id, int &wide, int &tall)
 {
-	Texture *texture = staticGetTextureById(id);
+	Texture *texture = GetTextureById(id);
 
 	if (!texture)
 		return;
