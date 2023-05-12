@@ -80,14 +80,21 @@ CServerSession::CServerSession()
 	m_pNet = (ITrackerNET *)netFactory(TRACKERNET_INTERFACE_VERSION, NULL);
 
 	// listen on any port between 27000-27100 (make this user configurable eventually)
+	bool bSocketBind = true;
 	if (Tracker_StandaloneMode())
 	{
-		m_pNet->Initialize(27000, 27100);
+		bSocketBind = m_pNet->Initialize(27000, 27100);
 	}
 	else
 	{
 		// use a different port in the game
-		m_pNet->Initialize(27001, 27100);
+		bSocketBind = m_pNet->Initialize(27001, 27100);
+	}
+
+	if (!bSocketBind)
+	{
+		ivgui()->DPrintf2("ERROR: Cannot bind socket!\n");
+		WriteToLog("ERROR: Cannot bind socket!\n");
 	}
 
 	m_iWatchCount = 0;

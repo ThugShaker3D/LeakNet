@@ -185,6 +185,7 @@ SOCKET CSockets::CreateUDPSocket( void )
 	SOCKET socket = ::socket( PF_INET, SOCK_DGRAM, IPPROTO_UDP );
 	if ( socket == INVALID_SOCKET )
 	{
+		assert(::WSAGetLastError() != 0);
 		return INVALID_SOCKET;
 	}
 

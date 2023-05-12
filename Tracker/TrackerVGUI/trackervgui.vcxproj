@@ -135,7 +135,7 @@ if exist $(TargetPath) copy $(TargetPath) ..\..\..\Platform\Bin\trackervgui.exe 
       <SubSystem>Windows</SubSystem>
       <IgnoreSpecificDefaultLibraries>libcd.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <OutputFile>.\Debug\trackervgui.exe</OutputFile>
-      <AdditionalDependencies>odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>odbc32.lib;odbccp32.lib;wsock32.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <CustomBuildStep>
       <Command>call ..\..\filecopy.bat "$(TargetPath)" "$(ProjectDir)..\..\..\bin\$(TargetName)$(TargetExt)"

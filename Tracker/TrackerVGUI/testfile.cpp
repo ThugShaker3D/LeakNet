@@ -13,6 +13,13 @@
 
 #include "TrackerDialog.h"
 #include "Tracker.h"
+#include "IRunGameEngine.h"
+//#include "ServerSession.h"
+#include "ServerBrowser/IServerBrowser.h"
+#include <WinSock2.h>
+
+extern IRunGameEngine* g_pRunGameEngine;
+extern IServerBrowser* g_pIServerBrowser;
 
 //-----------------------------------------------------------------------------
 // Purpose: Entry point
@@ -20,6 +27,9 @@
 //-----------------------------------------------------------------------------
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
+	WSAData wsaData;
+	int nReturnCode = ::WSAStartup(MAKEWORD(2, 0), &wsaData);
+
 	// Load vgui
 	CSysModule *vguiModule = Sys_LoadModule("bin/vgui2.dll");
 	if (!vguiModule)
@@ -62,6 +72,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	vgui::filesystem()->AddSearchPath("../hl2/", "GAME");
 	vgui::filesystem()->AddSearchPath("../platform/", "PLATFORM");
 
+	// From CGameUI::Start
+	vgui::filesystem()->AddSearchPath("../platform/config", "CONFIG");
+//	vgui::system()->SetUserConfigFile("InGameDialogConfig.vdf", "CONFIG");
+
 	// Init the surface
 	vgui::surface()->Init();
 
@@ -74,6 +88,23 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	vgui::localize()->AddFile(vgui::filesystem(), "Resource/vgui_english.txt");
 	vgui::localize()->AddFile(vgui::filesystem(), "friends/trackerui_english.txt");
 
+
+
+
+
+	if (!g_pRunGameEngine)
+	{
+		g_pRunGameEngine = (IRunGameEngine*)Sys_GetFactoryThis()(RUNGAMEENGINE_INTERFACE_VERSION, NULL);
+	}
+
+	if (!g_pIServerBrowser)
+	{
+		g_pIServerBrowser = (IServerBrowser*)Sys_GetFactoryThis()(SERVERBROWSER_INTERFACE_VERSION, NULL);
+	}
+
+
+
+
 	// Make a embedded panel
 	vgui::Panel *panel = new vgui::Panel(NULL, "TopPanel");
 	vgui::surface()->SetEmbeddedPanel( panel->GetVPanel() );
@@ -84,8 +115,10 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	// Add our main window
 //	CControlCatalog *panelZoo = new CControlCatalog();
 //	panelZoo->Activate();
+
+	Tracker_SetStandaloneMode(true);
+
 	CTrackerDialog* trackerDialog = new CTrackerDialog;
-	
 	trackerDialog->SetTitle("#TrackerUI_Friends_Title", true);
 	trackerDialog->MakePopup();
 
@@ -93,8 +126,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	{
 		trackerDialog->SetVisible(false);
 	}
-
-	Tracker_SetStandaloneMode(false);
 
 	CTrackerDialog::GetInstance()->Activate();
 
@@ -115,6 +146,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 //	delete panel;
 
 	Sys_UnloadModule(vguiModule);
+
+	::WSACleanup();
+
 	return 1;
 }
 
