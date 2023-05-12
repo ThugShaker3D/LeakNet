@@ -331,8 +331,11 @@ void CTrackerDialog::StartTrackerWithUser(int userID)
 	// fire up the main panel
 	SetEnabled(true);
 
-	// always Start invisible
-	SetVisible(false);
+	if (!Tracker_StandaloneMode())
+	{
+		// Start invisible, except Standalone mode
+		SetVisible(false);
+	}
 
 	// set our initial position
 	int x, y, wide, tall;
@@ -486,10 +489,12 @@ void CTrackerDialog::Initialize( void )
 	// load settings (they are dynamically resized after this)
 	LoadControlSettings("Friends/TrackerDialog.res", "PLATFORM");
 
-	// Start minimized
-	SetVisible(false);
-
-	if (Tracker_StandaloneMode())
+	if (!Tracker_StandaloneMode())
+	{
+		// Start minimized
+		SetVisible(false);
+	}
+	else
 	{
 		// initialize auto-away
 		system()->SetWatchForComputerUse(true);
@@ -974,7 +979,14 @@ void CTrackerDialog::OnCommand(const char *command)
 //-----------------------------------------------------------------------------
 void CTrackerDialog::OnClose()
 {
-	SetVisible(false);
+	if (!Tracker_StandaloneMode())
+	{
+		SetVisible(false);
+	}
+	else
+	{
+		vgui::ivgui()->Stop();
+	}
 }
 
 
@@ -1217,8 +1229,12 @@ void CTrackerDialog::OnLoginFail(int reason)
 	box->MoveToFront();
 	box->DoModal();
 
-	// hide self
-	SetVisible(false);
+	if (!Tracker_StandaloneMode())
+	{
+		// hide self
+		SetVisible(false);
+	}
+
 	Tracker_GetRunGameEngineInterface()->SetTrackerUserID(0);
 }
 

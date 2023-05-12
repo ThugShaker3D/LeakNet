@@ -124,7 +124,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	if (trackerDialog->Start())
 	{
-		trackerDialog->SetVisible(false);
+	//	trackerDialog->SetVisible(false);
 	}
 
 	CTrackerDialog::GetInstance()->Activate();
@@ -136,13 +136,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	}
 
 	// Shutdown
-	CTrackerDialog::GetInstance()->ShutdownUI();
 	CTrackerDialog::GetInstance()->Shutdown();
 	CTrackerDialog::GetInstance()->MarkForDeletion();
 	vgui::surface()->Shutdown();
 
 //	delete panelZoo;
-	delete trackerDialog;
+//	delete trackerDialog;
 //	delete panel;
 
 	Sys_UnloadModule(vguiModule);
