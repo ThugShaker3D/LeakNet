@@ -339,7 +339,12 @@ bool CMoveHelperServer::PlayerFallingDamage( void )
 		if ( g_pGameRules->FlPlayerFallDeathDoesScreenFade( m_pHostPlayer ) )
 		{
 			color32 black = {0, 0, 0, 255};
-			UTIL_ScreenFade( m_pHostPlayer, black, 0, 9999, FFADE_OUT | FFADE_STAYOUT );
+
+			// VXP: The 9999 fadeHold value is causing a few discrepancies in code.
+			// Firstly it's converting to 65536 server-side, then to 32768 when it comes to client.
+			// Secondly, it is already flagged with FFADE_STAYOUT, so fadeHold would not even be considered valid anyways.
+			// Either way, I think it's safe to set the fadeHold to 0 and call it a day
+			UTIL_ScreenFade( m_pHostPlayer, black, 0, 0, FFADE_OUT | FFADE_STAYOUT );
 		}
 		return(false);
 	}
