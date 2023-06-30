@@ -260,6 +260,7 @@ void CBaseProp::Spawn( void )
 		else if ( iResult == PARSE_FAILED_NO_DATA )
 		{
 			// If we don't have data, but we're a prop_physics, fail
+			// VXP: NOTE: If this entity is a physics_prop - it won't be removed. Let's say I'll leave this for compatibility
 			if ( FClassnameIs( this, "prop_physics" ) )
 			{
 				Warning( "%s at %.0f %.0f %0.f uses model %s, which requires that it be used on a prop_static. DELETED.\n", GetClassname(), GetAbsOrigin().x, GetAbsOrigin().y, GetAbsOrigin().z, szModel );
@@ -270,7 +271,10 @@ void CBaseProp::Spawn( void )
 		else if ( iResult == PARSE_SUCCEEDED )
 		{
 			// If we have data, and we're a static prop, fail
-			if ( !FClassnameIs( this, "prop_physics" ) && !FClassnameIs( this, "prop_physics_override" ) && !FClassnameIs( this, "prop_dynamic_override" ) )
+			if (	!FClassnameIs( this, "prop_physics" )
+				&&	!FClassnameIs( this, "physics_prop" ) // VXP: Let's not remove this entity, if it's a physics_prop one
+				&&	!FClassnameIs( this, "prop_physics_override" )
+				&&	!FClassnameIs( this, "prop_dynamic_override" ) )
 			{
 				Warning( "%s at %.0f %.0f %0.f uses model %s, which requires that it be used on a prop_physics. DELETED.\n", GetClassname(), GetAbsOrigin().x, GetAbsOrigin().y, GetAbsOrigin().z, szModel );
 				UTIL_Remove( this );
