@@ -540,7 +540,7 @@ void R_DrawSkyBox( float zFar, int nDrawFlags /*= 0x3F*/  )
 			break;
 		}
 		// Hack, try to find backfacing surfaces on the inside of the cube to avoid binding their texture
-		if ( DotProduct( vpn, normal ) < (-1 + 0.70710678) )
+		if ( DotProduct( vpn, normal ) < -0.65f )
 			continue;
 
 		Vector positionArray[4];
