@@ -121,9 +121,6 @@ vgui::DHANDLE<CLoadingDialog> g_hLoadingDialog;
 
 static CGameUI g_GameUI;
 
-static WHANDLE g_hMutex = NULL;
-static WHANDLE g_hWaitMutex = NULL;
-
 static IGameClientExports *g_pGameClientExports = NULL;
 IGameClientExports *GameClientExports()
 {
@@ -507,9 +504,6 @@ void CGameUI::Start(struct cl_enginefuncs_s *engineFuncs, int interfaceVersion, 
 	{
 		vgui::ivgui()->DPrintf2("Initializing platform...\n");
 
-		// open a mutex
-		Sys_SetLastError(SYS_NO_ERROR);
-
 		// primary mutex is the platform.exe name
 		char szExeName[sizeof(m_szPlatformDir) + 32];
 		sprintf(szExeName, "%splatform.exe", m_szPlatformDir);
@@ -520,37 +514,6 @@ void CGameUI::Start(struct cl_enginefuncs_s *engineFuncs, int interfaceVersion, 
 			if (*ch == '\\')
 			{
 				*ch = '/';
-			}
-		}
-
-		g_hMutex = Sys_CreateMutex("ValvePlatformUIMutex");
-		g_hWaitMutex = Sys_CreateMutex("ValvePlatformWaitMutex");
-		if (g_hMutex == NULL || g_hWaitMutex == NULL || Sys_GetLastError() == SYS_ERROR_INVALID_HANDLE)
-		{
-			// error, can't get handle to mutex
-			if (g_hMutex)
-			{
-				Sys_ReleaseMutex(g_hMutex);
-			}
-			if (g_hWaitMutex)
-			{
-				Sys_ReleaseMutex(g_hWaitMutex);
-			}
-			g_hMutex = NULL;
-			g_hWaitMutex = NULL;
-			Error("Tracker Error: Could not access Tracker, bad mutex\n");
-			return;
-		}
-		unsigned int waitResult = Sys_WaitForSingleObject(g_hMutex, 0);
-		if (!(waitResult == SYS_WAIT_OBJECT_0 || waitResult == SYS_WAIT_ABANDONED))
-		{
-			// mutex locked, need to close other tracker
-
-			// get the wait mutex, so that tracker.exe knows that we're trying to acquire ValveTrackerMutex
-			waitResult = Sys_WaitForSingleObject(g_hWaitMutex, 0);
-			if (waitResult == SYS_WAIT_OBJECT_0 || waitResult == SYS_WAIT_ABANDONED)
-			{
-				Sys_EnumWindows(SendShutdownMsgFunc, 1);
 			}
 		}
 		m_bTryingToLoadTracker = true;
@@ -564,7 +527,6 @@ void CGameUI::Start(struct cl_enginefuncs_s *engineFuncs, int interfaceVersion, 
 
 	// SRC version
 	//engine->ClientCmd("loop media/gamestartup.mp3\n");
-
 }
 
 //-----------------------------------------------------------------------------
@@ -729,17 +691,6 @@ void CGameUI::Shutdown()
 
 	// free mod info
 	ModInfo().FreeModInfo();
-	
-	// release platform mutex
-	// close the mutex
-	if (g_hMutex)
-	{
-		Sys_ReleaseMutex(g_hMutex);
-	}
-	if (g_hWaitMutex)
-	{
-		Sys_ReleaseMutex(g_hWaitMutex);
-	}
 }
 
 //-----------------------------------------------------------------------------
@@ -852,47 +803,41 @@ void CGameUI::RunFrame()
 		g_pTaskbar->RunFrame();
 	}
 
-	if (m_bTryingToLoadTracker && g_hMutex && g_hWaitMutex)
+	// try and load tracker
+	if (m_bTryingToLoadTracker)
 	{
-		// try and load tracker
-		unsigned int waitResult = Sys_WaitForSingleObject(g_hMutex, 0);
-		if (waitResult == SYS_WAIT_OBJECT_0 || waitResult == SYS_WAIT_ABANDONED)
+		// we got the tracker mutex, so load tracker
+		// clear the loading flag
+		m_bTryingToLoadTracker = false;
+
+		g_VModuleLoader.LoadPlatformModules(m_FactoryList, m_iNumFactories, false);
+
+		// get our own interfaces
+		for (int i = 0; i < g_VModuleLoader.GetModuleCount(); i++)
 		{
-			// we got the tracker mutex, so load tracker
-			// clear the loading flag
-			m_bTryingToLoadTracker = false;
-
-			g_VModuleLoader.LoadPlatformModules(m_FactoryList, m_iNumFactories, false);
-
-			// get our own interfaces
-			for (int i = 0; i < g_VModuleLoader.GetModuleCount(); i++)
+			if (!g_pFriendsUser && g_VModuleLoader.GetModuleFactory(i) )
 			{
-				if (!g_pFriendsUser && g_VModuleLoader.GetModuleFactory(i) )
-				{
-					g_pFriendsUser = (IFriendsUser *)(g_VModuleLoader.GetModuleFactory(i))(FRIENDSUSER_INTERFACE_VERSION, NULL);
-				}
+				g_pFriendsUser = (IFriendsUser *)(g_VModuleLoader.GetModuleFactory(i))(FRIENDSUSER_INTERFACE_VERSION, NULL);
 			}
+		}
 
-			// release the wait mutex
-			Sys_ReleaseMutex(g_hWaitMutex);
+		// notify the game of our game name
+		const char *fullGamePath = engine->GetGameDirectory();
+		const char *pathSep = strrchr( fullGamePath, '/' );
+		if ( !pathSep )
+		{
+			pathSep = strrchr( fullGamePath, '\\' );
+		}
 
-			// notify the game of our game name
-			const char *fullGamePath = engine->GetGameDirectory();
-			const char *pathSep = strrchr( fullGamePath, '/' );
-			if ( !pathSep )
-			{
-				pathSep = strrchr( fullGamePath, '\\' );
-			}
-			if ( pathSep )
-			{
-				g_VModuleLoader.PostMessageToAllModules(new KeyValues("ActiveGameName", "name", pathSep + 1));
-			}
+		if ( pathSep )
+		{
+			g_VModuleLoader.PostMessageToAllModules(new KeyValues("ActiveGameName", "name", pathSep + 1));
+		}
 
-			// notify the ui of a game connect if we're already in a game
-			if (m_iGameIP)
-			{
-				g_VModuleLoader.PostMessageToAllModules(new KeyValues("ConnectedToGame", "ip", m_iGameIP, "port", m_iGamePort));
-			}
+		// notify the ui of a game connect if we're already in a game
+		if (m_iGameIP)
+		{
+			g_VModuleLoader.PostMessageToAllModules(new KeyValues("ConnectedToGame", "ip", m_iGameIP, "port", m_iGamePort));
 		}
 	}
 
