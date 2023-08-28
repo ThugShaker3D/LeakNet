@@ -426,7 +426,6 @@ void CGameUI::Start(struct cl_enginefuncs_s *engineFuncs, int interfaceVersion, 
 				vgui::filesystem()->AddSearchPath(path, "PLATFORM");
 			}
 		}
-		vgui::filesystem()->AddSearchPath("platform", "PLATFORM");
 
 		// setup config file directory
 		char szConfigDir[512];

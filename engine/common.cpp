@@ -1628,6 +1628,12 @@ void COM_InitFilesystem (void)
 	Q_snprintf( dir, sizeof( dir ), "%s/%s", host_parms.basedir, pModDir );
 	g_pFileSystem->AddSearchPath( dir, "MOD", PATH_ADD_TO_TAIL );
 
+	// VXP: Init PLATFORM directory here, instead of GameUI
+	// This should be handy for hlds
+	char platform_dir[MAX_OSPATH];
+	Q_snprintf( platform_dir, sizeof( platform_dir ), "%s/platform", host_parms.basedir );
+	g_pFileSystem->AddSearchPath( platform_dir, "PLATFORM", PATH_ADD_TO_HEAD );
+
 	// Set LOGDIR to be something reasonable
 	COM_SetupLogDir( NULL );
 }

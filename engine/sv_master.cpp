@@ -330,7 +330,7 @@ void CMaster::InitConnection( void )
 
 	// load masters from config file
 	KeyValues* kv = new KeyValues("MasterServers");
-	if (kv->LoadFromFile((IBaseFileSystem*)g_pFileSystem, "servers/MasterServers.vdf"))
+	if (kv->LoadFromFile( (IBaseFileSystem*)g_pFileSystem, "servers/MasterServers.vdf", "PLATFORM" ) )
 	{
 		// iterate the list loading all the servers
 		for (KeyValues* srv = kv->GetFirstSubKey(); srv != NULL; srv = srv->GetNextKey())
@@ -352,7 +352,7 @@ void CMaster::InitConnection( void )
 			if (!bIgnore)
 			{
 				DevMsg("Adding master server: %s\n", szAdr);
-				NET_StringToAdr(szAdr, &adr);
+			//	NET_StringToAdr(szAdr, &adr); // VXP: No need to do this the second time
 				AddServer(&adr);
 				nCount++;
 			}
