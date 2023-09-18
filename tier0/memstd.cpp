@@ -133,6 +133,7 @@ size_t CStdMemAlloc::GetSize( void *pMem )
 	return _msize( pMem );
 #elif _LINUX
 	Assert( "GetSize() not implemented");
+	return 0;
 #endif
 }
 
