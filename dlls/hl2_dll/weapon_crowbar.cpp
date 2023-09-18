@@ -13,7 +13,7 @@
 #include "mathlib.h"
 #include "in_buttons.h"
 #include "soundent.h"
-#include "BaseBludgeonWeapon.h"
+#include "basebludgeonweapon.h"
 #include "vstdlib/random.h"
 
 ConVar    sk_plr_dmg_crowbar		( "sk_plr_dmg_crowbar","0");

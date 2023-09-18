@@ -5,8 +5,8 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "func_monitor.h"
-#include "point_camera.h"
+#include "Func_Monitor.h"
+#include "Point_Camera.h"
 
 
 BEGIN_DATADESC( CFuncMonitor )

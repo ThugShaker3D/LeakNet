@@ -20,12 +20,12 @@
 *
 ****/
 
-#include "AI_Network.h"
-#include "AI_Default.h"
-#include "AI_Schedule.h"
-#include "AI_Hull.h"
-#include "AI_Node.h"
-#include "AI_Task.h"
+#include "ai_network.h"
+#include "ai_default.h"
+#include "ai_schedule.h"
+#include "ai_hull.h"
+#include "ai_node.h"
+#include "ai_task.h"
 #include "entitylist.h"
 #include "basecombatweapon.h"
 #include "soundenvelope.h"

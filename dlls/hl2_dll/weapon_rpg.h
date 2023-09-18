@@ -1,6 +1,6 @@
 #include "basehlcombatweapon.h"
 #include "sprite.h"
-#include "NPCEvent.h"
+#include "npcevent.h"
 #include "smoke_trail.h"
 
 #pragma once

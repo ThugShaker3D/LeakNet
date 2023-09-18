@@ -51,12 +51,11 @@ unsigned long Plat_MSTime()
 
 }
 
-
-
 bool vtune( bool resume )
 {
+	Assert( "vtune not implemented" );
+	return false;
 }
-
 
 // -------------------------------------------------------------------------------------------------- //
 // Memory stuff.

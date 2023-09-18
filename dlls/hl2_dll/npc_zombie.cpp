@@ -7,15 +7,15 @@
 //
 //=============================================================================
 
-#include "CBase.h"
+#include "cbase.h"
 
 #include "doors.h"
 
 #include "simtimer.h"
-#include "NPC_BaseZombie.h"
-#include "AI_Hull.h"
-#include "AI_Navigator.h"
-#include "AI_Memory.h"
+#include "npc_BaseZombie.h"
+#include "ai_hull.h"
+#include "ai_navigator.h"
+#include "ai_memory.h"
 
 
 ConVar	sk_zombie_health( "sk_zombie_health","0");

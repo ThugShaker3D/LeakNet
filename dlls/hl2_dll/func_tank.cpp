@@ -6,11 +6,11 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "Sprite.h"
+#include "sprite.h"
 #include "EnvLaser.h"
 #include "basecombatweapon.h"
 #include "explode.h"
-#include "EventQueue.h"
+#include "eventqueue.h"
 #include "gamerules.h"
 #include "ammodef.h"
 #include "in_buttons.h"
@@ -25,7 +25,7 @@
 #include "shake.h"
 #include "particle_smokegrenade.h"
 #include "player.h"
-#include "EntityList.h"
+#include "entitylist.h"
 
 ConVar mortar_visualize("mortar_visualize", "0" );
 

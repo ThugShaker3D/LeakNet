@@ -13,7 +13,7 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "CBaseSpriteProjectile.h"
+#include "cbasespriteprojectile.h"
 
 LINK_ENTITY_TO_CLASS( baseprojectile, CBaseSpriteProjectile );
 

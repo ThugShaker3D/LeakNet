@@ -10,7 +10,7 @@
 #include "igamemovement.h"
 #include "hl_movedata.h"
 #include "ipredictionsystem.h"
-#include "iServervehicle.h"
+#include "iservervehicle.h"
 
 class CHLPlayerMove : public CPlayerMove
 {

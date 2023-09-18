@@ -11,18 +11,18 @@
 
 #include "cbase.h"
 #include "ai_basenpc.h"
-#include "AI_Default.h"
-#include "AI_Schedule.h"
-#include "AI_Hull.h"
-#include "AI_Motor.h"
+#include "ai_default.h"
+#include "ai_schedule.h"
+#include "ai_hull.h"
+#include "ai_motor.h"
 #include "game.h"
-#include "NPC_Headcrab.h"
-#include "NPCEvent.h"
-#include "EntityList.h"
-#include "AI_Task.h"
+#include "npc_headcrab.h"
+#include "npcevent.h"
+#include "entitylist.h"
+#include "ai_task.h"
 #include "activitylist.h"
 #include "engine/IEngineSound.h"
-#include "NPC_BaseZombie.h"
+#include "npc_BaseZombie.h"
 
 #define BREATH_VOL_MAX  0.6
 

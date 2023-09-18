@@ -2,7 +2,7 @@
 
 #include "CSharedModelLoader.h"
 #include "modelgen.h"
-#include <vstdlib\strtools.h>
+#include <vstdlib/strtools.h>
 
 #define TYPICAL_SHAREDANIMGROUP_FILESIZE 14 * 1024 * 1024 // Just about 1384588 bytes
 

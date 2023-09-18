@@ -8,7 +8,7 @@
 #include "ai_hull.h"
 #include "ai_motor.h"
 #include "npc_talker.h"
-#include "npc_CombineS.h"
+#include "npc_combines.h"
 #include "bitstring.h"
 #include "engine/IEngineSound.h"
 #include "soundent.h"

@@ -23,16 +23,16 @@
 //
 //=========================================================
 #include "cbase.h"
-#include "AI_Default.h"
-#include "AI_Task.h"
-#include "AI_Schedule.h"
-#include "AI_Hull.h"
+#include "ai_default.h"
+#include "ai_task.h"
+#include "ai_schedule.h"
+#include "ai_hull.h"
 #include "soundent.h"
 #include "game.h"
-#include "NPCEvent.h"
-#include "EntityList.h"
+#include "npcevent.h"
+#include "entitylist.h"
 #include "activitylist.h"
-#include "AI_BaseNPC.h"
+#include "ai_basenpc.h"
 #include "engine/IEngineSound.h"
 
 //=========================================================

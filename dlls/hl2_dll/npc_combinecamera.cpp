@@ -23,9 +23,9 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "AI_BaseNPC.h"
-#include "AI_Senses.h"
-#include "AI_Memory.h"
+#include "ai_basenpc.h"
+#include "ai_senses.h"
+#include "ai_memory.h"
 #include "engine/IEngineSound.h"
 #include "ammodef.h"
 #include "sprite.h"

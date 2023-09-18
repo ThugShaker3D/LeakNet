@@ -7,8 +7,8 @@
 
 
 #include "cbase.h"
-#include "BaseCombatCharacter.h"
-#include "EntityList.h"
+#include "basecombatcharacter.h"
+#include "entitylist.h"
 #include "func_movelinear.h"
 
 

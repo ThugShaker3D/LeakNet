@@ -81,8 +81,6 @@ bool ConCommandBase::IsCommand( void ) const
 //-----------------------------------------------------------------------------
 void ConCommandBase::Create( char const *pName, char const *pHelpString /*= 0*/, int flags /*= 0*/ )
 {
-	static char *empty_string = "";
-
 	m_pParent			= this;
 
 	m_bRegistered		= false;
@@ -90,7 +88,7 @@ void ConCommandBase::Create( char const *pName, char const *pHelpString /*= 0*/,
 	// Name should be static data
 	Assert( pName );
 	m_pszName			= pName;
-	m_pszHelpString		= pHelpString ? pHelpString : empty_string;
+	m_pszHelpString		= pHelpString ? pHelpString : "";
 
 	m_nFlags = flags;
 
@@ -631,10 +629,8 @@ void ConVar::Create( char const *pName, char const *pDefaultValue, int flags /*=
 	char const *pHelpString /*= NULL*/, bool bMin /*= false*/, float fMin /*= 0.0*/,
 	bool bMax /*= false*/, float fMax /*= false*/, FnChangeCallback callback /*= NULL*/ )
 {
-	static char *empty_string = "";
-
 	// Name should be static data
-	m_pszDefaultValue	= pDefaultValue ? pDefaultValue : empty_string;
+	m_pszDefaultValue	= pDefaultValue ? pDefaultValue : "";
 	Assert( pDefaultValue );
 
 	m_StringLength = strlen( m_pszDefaultValue ) + 1;

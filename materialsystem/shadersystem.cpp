@@ -436,47 +436,46 @@ void CShaderSystem::UnloadShaderDLL( const char *pFullPath )
 	}
 }
 
+// Make sure these match the bits in imaterial.h
+static const char* s_pShaderStateString[] =
+{
+	"$debug",
+	"$no_fullbright",
+	"$no_draw",
+	"$use_in_fillrate_mode",
 
+	"$vertexcolor",
+	"$vertexalpha",
+	"$selfillum",
+	"$additive",
+	"$alphatest",
+	"$multipass",
+	"$znearer",
+	"$model",
+	"$flat",
+	"$nocull",
+	"$nofog",
+	"$ignorez",
+	"$decal",
+	"$envmapsphere",
+	"$noalphamod",
+	"$envmapcameraspace",
+	"$nooverbright",
+	"$basealphaenvmapmask",
+	"$translucent",
+	"$normalmapalphaenvmapmask",
+	"$softwareskin",
+	"$opaquetexture",
+	"$envmapmode",
+
+	""			// last one must be null
+};
+	
 //-----------------------------------------------------------------------------
 // returns strings associated with the shader state flags...
 //-----------------------------------------------------------------------------
 char const* CShaderSystem::ShaderStateString( int i )
 {
-	// Make sure these match the bits in imaterial.h
-	static char* s_pShaderStateString[] =
-	{
-		"$debug",
-		"$no_fullbright",
-		"$no_draw",
-		"$use_in_fillrate_mode",
-
-		"$vertexcolor",
-		"$vertexalpha",
-		"$selfillum",
-		"$additive",
-		"$alphatest",
-		"$multipass",
-		"$znearer",
-		"$model",
-		"$flat",
-		"$nocull",
-		"$nofog",
-		"$ignorez",
-		"$decal",
-		"$envmapsphere",
-		"$noalphamod",
-		"$envmapcameraspace",
-		"$nooverbright",
-		"$basealphaenvmapmask",
-		"$translucent",
-		"$normalmapalphaenvmapmask",
-		"$softwareskin",
-		"$opaquetexture",
-		"$envmapmode",
-
-		""			// last one must be null
-	};
-
 	return s_pShaderStateString[i];
 }
 

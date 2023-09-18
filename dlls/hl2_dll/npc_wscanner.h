@@ -15,7 +15,7 @@
 #ifndef	NPC_WSCANNER_H
 #define	NPC_WSCANNER_H
 
-#include "AI_BaseNPC_Flyer.h"
+#include "ai_basenpc_flyer.h"
 
 //-----------------------------------------------------------------------------
 // Attachment points.

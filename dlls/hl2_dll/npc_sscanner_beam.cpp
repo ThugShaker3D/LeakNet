@@ -9,7 +9,7 @@
 #include "beam_shared.h"
 #include "npc_sscanner_beam.h"
 #include "ndebugoverlay.h"
-#include "AI_BaseNPC.h"
+#include "ai_basenpc.h"
 
 #define	SHIELD_BEAM_BRIGHTNESS		155.0
 

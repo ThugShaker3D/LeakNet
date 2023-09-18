@@ -6,11 +6,11 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "AI_Task.h"
-#include "AI_Default.h"
-#include "AI_Schedule.h"
-#include "AI_Hull.h"
-#include "AI_BaseNPC.h"
+#include "ai_task.h"
+#include "ai_default.h"
+#include "ai_schedule.h"
+#include "ai_hull.h"
+#include "ai_basenpc.h"
 #include "ai_trackpather.h"
 #include "ai_pathfinder.h"
 #include "ai_waypoint.h"

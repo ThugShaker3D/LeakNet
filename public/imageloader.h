@@ -73,7 +73,7 @@ enum ImageFormat
 
 struct ImageFormatInfo_t
 {
-	char* m_pName;
+	const char* m_pName;
 	int m_NumBytes;
 	int m_NumRedBits;
 	int m_NumGreeBits;

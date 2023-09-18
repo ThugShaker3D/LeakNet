@@ -10,9 +10,9 @@
 #pragma once
 #endif
 
-#include "AI_BaseNPC.h"
-#include "AI_BaseHumanoid.h"
-#include "AI_Behavior.h"
+#include "ai_basenpc.h"
+#include "ai_basehumanoid.h"
+#include "ai_behavior.h"
 #include "ai_behavior_assault.h"
 #include "ai_behavior_standoff.h"
 #include "ai_behavior_follow.h"

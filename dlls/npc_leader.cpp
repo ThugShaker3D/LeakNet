@@ -10,9 +10,9 @@
 #include "scripted.h"
 #include "soundent.h"
 #include "animation.h"
-#include "EntityList.h"
-#include "AI_Navigator.h"
-#include "AI_Motor.h"
+#include "entitylist.h"
+#include "ai_navigator.h"
+#include "ai_motor.h"
 #include "engine/IEngineSound.h"
 
 BEGIN_DATADESC( CNPCLeader )

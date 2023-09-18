@@ -11,7 +11,7 @@
 #include "ammodef.h"
 #include "in_buttons.h"
 #include "ndebugoverlay.h"
-#include "ieffects.h"
+#include "IEffects.h"
 #include "info_act.h"
 #include "tf_obj_mcv_selection_panel.h"
 #include "info_vehicle_bay.h"

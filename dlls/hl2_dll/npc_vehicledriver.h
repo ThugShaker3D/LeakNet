@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#include "AI_BaseNPC.h"
+#include "ai_basenpc.h"
 #include "plane.h"
 
 class CPropVehicleDriveable;

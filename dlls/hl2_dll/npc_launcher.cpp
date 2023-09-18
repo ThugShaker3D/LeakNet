@@ -6,9 +6,9 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "AI_BaseNPC.h"
-#include "AI_Senses.h"
-#include "AI_Squad.h"
+#include "ai_basenpc.h"
+#include "ai_senses.h"
+#include "ai_squad.h"
 #include "grenade_homer.h"
 #include "grenade_pathfollower.h"
 #include "explode.h"

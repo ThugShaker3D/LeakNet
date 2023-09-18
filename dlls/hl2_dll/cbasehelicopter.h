@@ -5,7 +5,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "AI_BaseNPC.h"
+#include "ai_basenpc.h"
 #include "ai_trackpather.h"
 
 #pragma once

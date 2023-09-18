@@ -10,8 +10,8 @@
 //=============================================================================
 
 #include	"cbase.h"
-#include	"NPCevent.h"
-#include	"AI_BaseNPC.h"
+#include	"npcevent.h"
+#include	"ai_basenpc.h"
 #include	"ai_hull.h"
 #include	"ai_basehumanoid.h"
 #include	"npc_alyx.h"

@@ -15,7 +15,7 @@
 #ifndef	NPC_ANTLIONGRUB_H
 #define	NPC_ANTLIONGRUB_H
 
-#include "AI_BaseNPC.h"
+#include "ai_basenpc.h"
 #include "soundenvelope.h"
 #include "bitstring.h"
 

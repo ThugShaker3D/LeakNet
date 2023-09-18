@@ -15,7 +15,7 @@
 #ifndef	NPC_MSYNTH_H
 #define	NPC_MSYNTH_H
 
-#include "AI_BaseNPC_Flyer.h"
+#include "ai_basenpc_flyer.h"
 
 //-----------------------------------------------------------------------------
 // Attachment points.

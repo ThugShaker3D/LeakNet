@@ -14,7 +14,7 @@
 
 #include "hl1_basecombatweapon_shared.h"
 #include "sprite.h"
-#include "NPCEvent.h"
+#include "npcevent.h"
 #include "smoke_trail.h"
 #include "hl1_basegrenade.h"
 

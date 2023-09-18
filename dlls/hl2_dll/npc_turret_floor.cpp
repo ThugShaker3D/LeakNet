@@ -6,16 +6,16 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "AI_BaseNPC.h"
-#include "AI_Senses.h"
-#include "AI_Memory.h"
+#include "ai_basenpc.h"
+#include "ai_senses.h"
+#include "ai_memory.h"
 #include "engine/IEngineSound.h"
 #include "ammodef.h"
 #include "sprite.h"
 #include "hl2_dll/hl2_player.h"
 #include "soundenvelope.h"
 #include "physics_saverestore.h"
-#include "ieffects.h"
+#include "IEffects.h"
 
 class CTurretTipController;
 extern proficiencyinfo_t g_WeaponProficiencyTable[];
