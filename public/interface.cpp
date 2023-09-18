@@ -75,8 +75,8 @@ void* CreateInterface( const char *pName, int *pReturnCode )
 #define WIN32_LEAN_AND_MEAN
 #include "windows.h"
 #elif defined( _LINUX )
-// Linux doesn't have this function so this emulates its functionality
 //
+// Linux doesn't have this function so this emulates its functionality
 //
 void *GetModuleHandle(const char *name)
 {
@@ -90,8 +90,8 @@ void *GetModuleHandle(const char *name)
                 return NULL;
         }
         
-        char szCwd[1024];
-        char szAbsoluteModuleName[1024];
+        char szCwd[1024] = { 0 };
+        char szAbsoluteModuleName[1024] = { 0 };
 
         getcwd( szCwd, sizeof( szCwd ) );
         if ( szCwd[ strlen( szCwd ) - 1 ] == '/' )
@@ -122,9 +122,8 @@ void *GetModuleHandle(const char *name)
         // in short dlopen() inc a ref count
         // so dec the ref count by performing the close
         dlclose(handle);
-       return handle;
+	return handle;
 }
-
 #endif // _LINUX
 
 //-----------------------------------------------------------------------------
@@ -179,7 +178,7 @@ static void Sys_SpewLoadModuleError()
 // Input  : *pModuleName - filename of the component
 // Output : opaque handle to the module (hides system dependency)
 //-----------------------------------------------------------------------------
-CSysModule	*Sys_LoadModule( const char *pModuleName )
+CSysModule *Sys_LoadModule( const char *pModuleName )
 {
 	// If using the Steam filesystem, either the DLL must be a minimum footprint
 	// file in the depot (MFP) or a filesystem GetLocalCopy() call must be made
@@ -190,8 +189,8 @@ CSysModule	*Sys_LoadModule( const char *pModuleName )
 #if defined( _WIN32 )
 	hDLL = LoadLibrary( pModuleName );
 #elif defined( _LINUX )
-	char szCwd[1024];
-	char szAbsoluteModuleName[1024];
+	char szCwd[1024] = { 0 };
+	char szAbsoluteModuleName[1024] = { 0 };
 
 	getcwd( szCwd, sizeof( szCwd ) );
 	if ( szCwd[ strlen( szCwd ) - 1 ] == '/' )
@@ -215,7 +214,7 @@ CSysModule	*Sys_LoadModule( const char *pModuleName )
 		hDLL = LoadLibrary( str );
 #elif defined( _LINUX )
 		_snprintf( str, sizeof(str), "%s_i486.so", szAbsoluteModuleName );
-			hDLL = dlopen(str, RTLD_NOW);
+		hDLL = dlopen(str, RTLD_NOW);
 #endif // _LINUX
 
 		if ( !hDLL )
