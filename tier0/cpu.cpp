@@ -201,6 +201,10 @@ static unsigned char LogicalProcessorsPerPackage(void)
 	return (unsigned char) ((reg_ebx & NUM_LOGICAL_BITS) >> 16);
 }
 
+#if defined( _LINUX )
+uint64 CalculateCPUFreq(); // from cpu_linux.cpp
+#endif
+	
 // Measure the processor clock speed by sampling the cycle count, waiting
 // for some fraction of a second, then measuring the elapsed number of cycles.
 static int64 CalculateClockSpeed()
@@ -224,7 +228,6 @@ static int64 CalculateClockSpeed()
 	return (end.m_Int64 - start.m_Int64) << scale;
 
 #elif defined( _LINUX )
-	uint64 CalculateCPUFreq(); // from cpu_linux.cpp
 	int64 freq =(int64)CalculateCPUFreq();
 	if ( freq == 0 ) // couldn't calculate clock speed
 	{
