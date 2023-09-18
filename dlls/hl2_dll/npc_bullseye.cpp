@@ -8,7 +8,7 @@
 
 #include "cbase.h"
 #include "basecombatcharacter.h"
-#include "AI_BaseNPC.h"
+#include "ai_basenpc.h"
 #include "decals.h"
 #include "filters.h"
 #include "npc_bullseye.h"

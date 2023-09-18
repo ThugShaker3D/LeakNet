@@ -6,7 +6,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "EntityOutput.h"
-#include "EntityList.h"
+#include "entitylist.h"
 #include "tf_team.h"
 #include "baseentity.h"
 #include "engine/ienginesound.h"

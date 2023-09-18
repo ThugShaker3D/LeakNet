@@ -11,8 +11,8 @@
 #pragma once
 #endif
 
-#include "AI_BaseNPC.h"
-#include "Sprite.h"
+#include "ai_basenpc.h"
+#include "sprite.h"
 #include "SpriteTrail.h"
 #include "soundent.h"
 

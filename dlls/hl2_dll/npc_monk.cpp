@@ -7,10 +7,10 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "NPCEvent.h"
+#include "npcevent.h"
 #include "ai_baseactor.h"
 #include "ai_hull.h"
-#include "AmmoDef.h"
+#include "ammodef.h"
 #include "gamerules.h"
 #include "IEffects.h"
 #include "engine/IEngineSound.h"

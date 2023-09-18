@@ -16,7 +16,7 @@
 #include "basecombatweapon.h"
 #include "controlzone.h"
 #include "tf_shareddefs.h"
-#include "AmmoDef.h"
+#include "ammodef.h"
 #include "techtree.h"
 #include "in_buttons.h"
 #include "tf_team.h"

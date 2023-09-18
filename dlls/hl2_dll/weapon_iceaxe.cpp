@@ -13,7 +13,7 @@
 #include "mathlib.h"
 #include "in_buttons.h"
 #include "soundent.h"
-#include "BaseBludgeonWeapon.h"
+#include "basebludgeonweapon.h"
 #include "vstdlib/random.h"
 
 #define	ICEAXE_RANGE	60

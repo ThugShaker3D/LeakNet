@@ -10,8 +10,8 @@
 #pragma once
 
 
-#include "AI_BaseNPC.h"
-#include "SoundEnt.h"
+#include "ai_basenpc.h"
+#include "soundent.h"
 
 class CBaseHeadcrab : public CAI_BaseNPC
 {

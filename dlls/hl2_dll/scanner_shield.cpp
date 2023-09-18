@@ -8,7 +8,7 @@
 #include "cbase.h"
 #include "scanner_shield.h"
 #include "beam_shared.h"
-#include "Sprite.h"
+#include "sprite.h"
 #include "IEffects.h"
 #include "engine/IEngineSound.h"
 

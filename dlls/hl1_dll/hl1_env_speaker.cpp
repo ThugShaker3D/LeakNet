@@ -13,7 +13,7 @@
 #include "game.h"
 #include <ctype.h>
 #include "mem_fgets.h"
-#include "EntityList.h"
+#include "entitylist.h"
 #include "vstdlib/random.h"
 #include "engine/IEngineSound.h"
 #include "ndebugoverlay.h"

@@ -13,9 +13,9 @@
 #include "mathlib.h"
 #include "in_buttons.h"
 #include "soundent.h"
-#include "BaseBludgeonWeapon.h"
+#include "basebludgeonweapon.h"
 #include "decals.h"
-#include "AI_BaseNPC.h"
+#include "ai_basenpc.h"
 #include "npcevent.h"
 
 #define	STUNSTICK_RANGE		48

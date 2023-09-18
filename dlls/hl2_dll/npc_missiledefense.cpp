@@ -6,10 +6,10 @@
 //=============================================================================
 
 #include "cbase.h"
-#include	"AI_basenpc.h"
-#include	"AI_Hull.h"
-#include	"AI_Senses.h"
-#include "AI_Memory.h"
+#include	"ai_basenpc.h"
+#include	"ai_hull.h"
+#include	"ai_senses.h"
+#include "ai_memory.h"
 #include	"soundent.h"
 #include	"smoke_trail.h"
 #include	"weapon_rpg.h"

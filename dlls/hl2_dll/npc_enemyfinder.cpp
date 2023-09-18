@@ -8,9 +8,9 @@
 
 #include "cbase.h"
 #include "basecombatcharacter.h"
-#include "AI_BaseNPC.h"
+#include "ai_basenpc.h"
 #include "decals.h"
-#include "ieffects.h"
+#include "IEffects.h"
 
 
 #define SF_ENEMY_FINDER_CHECK_VIS (1 << 16)

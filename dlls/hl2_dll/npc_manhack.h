@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#include "AI_BaseNPC_PhysicsFlyer.h"
+#include "ai_basenpc_physicsflyer.h"
 #include "sprite.h"
 #include "SpriteTrail.h"
 

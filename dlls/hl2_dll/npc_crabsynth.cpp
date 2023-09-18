@@ -2,8 +2,8 @@
 #include "ai_basenpc.h"
 #include "ai_hull.h"
 #include "ai_route.h"
-#include "AI_Navigator.h"
-#include "AI_Memory.h"
+#include "ai_navigator.h"
+#include "ai_memory.h"
 #include "IEffects.h"
 
 class CCrabSynth : public CAI_BaseNPC

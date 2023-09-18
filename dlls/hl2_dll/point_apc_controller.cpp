@@ -8,7 +8,7 @@
 #include "cbase.h"
 #include "basecombatweapon.h"
 #include "explode.h"
-#include "EventQueue.h"
+#include "eventqueue.h"
 #include "gamerules.h"
 #include "ammodef.h"
 #include "in_buttons.h"
@@ -18,7 +18,7 @@
 #include "engine/IEngineSound.h"
 
 #include "player.h"
-#include "EntityList.h"
+#include "entitylist.h"
 #include "iservervehicle.h"
 
 

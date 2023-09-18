@@ -14,13 +14,13 @@
 
 #include "cbase.h"
 #include "npc_sscanner.h"
-#include "AI_Default.h"
-#include "AI_Hull.h"
-#include "AI_Hint.h"
-#include "AI_Node.h" // just for GetFloorZ()
-#include "AI_Navigator.h"
+#include "ai_default.h"
+#include "ai_hull.h"
+#include "ai_hint.h"
+#include "ai_node.h" // just for GetFloorZ()
+#include "ai_navigator.h"
 #include "ai_moveprobe.h"
-#include "AI_Squad.h"
+#include "ai_squad.h"
 #include "explode.h"
 #include "grenade_energy.h"
 #include "ndebugoverlay.h"

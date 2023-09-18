@@ -20,7 +20,7 @@
 #include "cbase.h"
 #include "ai_hull.h"
 #include "npc_talker.h"
-#include "npc_CombineE.h"
+#include "npc_combinee.h"
 
 ConVar	sk_combine_elite_health( "sk_combine_elite_health","0");
 ConVar	sk_combine_elite_kick( "sk_combine_elite_kick","0");

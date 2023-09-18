@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#include "AI_BaseNPC.h"
+#include "ai_basenpc.h"
 #include "ai_behavior.h"
 #include "ai_behavior_lead.h"
 #include "ai_behavior_standoff.h"

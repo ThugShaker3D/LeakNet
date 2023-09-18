@@ -7,7 +7,7 @@
 
 #include "cbase.h"
 #include "npc_lightstalk.h"
-#include "Sprite.h"
+#include "sprite.h"
 #include "ndebugoverlay.h"
 
 #define	LIGHTSTALK_MODEL			"models/lightstalk.mdl"

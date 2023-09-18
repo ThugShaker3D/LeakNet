@@ -11,7 +11,7 @@
 #include "soundent.h"
 #include "engine/IEngineSound.h"
 #include "npc_bullseye.h"
-#include "EntityList.h"
+#include "entitylist.h"
 
 #define	SF_BUGBAIT_SUPPRESS_CALL	0x00000001
 
