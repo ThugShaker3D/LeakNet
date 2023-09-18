@@ -117,7 +117,7 @@ void OutputDebugStringFormat( const char *pMsg, ... )
 		VCR_Read( tempData, tempLen );
 		tempData[tempLen] = 0;
 		fprintf( stderr, "FILE: " );
-		fprintf( stderr, tempData );
+		fprintf( stderr, "%s\n", tempData );
 
 		VCR_RuntimeAssert( memcmp( msg, tempData, len ) == 0 );
 	}
