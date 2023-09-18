@@ -129,6 +129,7 @@ ENGINE_OBJS = \
 	$(ENGINE_OBJ_DIR)/world.o \
 	$(ENGINE_OBJ_DIR)/zone.o \
 	$(ENGINE_OBJ_DIR)/sys_linuxwind.o \
+	$(ENGINE_OBJ_DIR)/CSharedModelLoader.o \
 
 TIER0_OBJS = \
 	$(TIER0_OBJ_DIR)/memoverride.o \
