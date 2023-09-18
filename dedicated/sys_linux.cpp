@@ -553,14 +553,10 @@ int main(int argc, char **argv)
                 goto cleanup;
         }
 
-
-
    	while ( 1 )
    	{
-	
-		if ( bDone );
+		if ( bDone )
 			break;
-	
 		
                 ProcessConsoleInput();
 
@@ -571,46 +567,7 @@ int main(int argc, char **argv)
 
                 sys->UpdateStatus( 0  /* don't force */ );
 	}
-	
 
-/*
-	char *p;
-		static double oldtime = 0.0;
-
-		double newtime;
-		double dtime;
-
-		// Try to allow other apps to get some CPU
-		sys->Sleep( 1 );
-
-		if ( !engine )
-			break;
-
-		while ( 1 )
-		{
-			newtime = engine->Sys_FloatTime();
-			if ( newtime < oldtime )
-			{
-				oldtime = newtime - 0.05;
-			}
-			
-			dtime = newtime - oldtime;
-
-			if ( dtime > 0.001 )
-				break;
-
-			// Running really fast, yield some time to other apps
-			sys->Sleep( 1 );
-		}
-		
-		ProcessConsoleInput();
-
-		Eng_Frame( 0, dtime );
-
-		oldtime = newtime;
-	}
-	
-*/
 	engine->Shutdown();
 	
 	sys->GameShutdown();
