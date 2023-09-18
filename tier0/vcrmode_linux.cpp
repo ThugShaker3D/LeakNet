@@ -357,6 +357,7 @@ static int VCR_Hook_PeekMessage(
 	)
 {
 	Assert( "VCR_Hook_PeekMessage unsupported" );
+	return 0;
 }
 
 
