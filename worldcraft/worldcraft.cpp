@@ -182,7 +182,7 @@ void CWorldcraft::BeginImportWCSettings(void)
 {
 	s_pszOldAppName = m_pszAppName;
 	m_pszAppName = "Worldcraft";
-	SetRegistryKey("Valve");
+	SetRegistryKey("LeakNet");
 }
 
 
@@ -194,7 +194,7 @@ void CWorldcraft::BeginImportVHESettings(void)
 {
 	s_pszOldAppName = m_pszAppName;
 	m_pszAppName = "Valve Hammer Editor";
-	SetRegistryKey("Valve");
+	SetRegistryKey("LeakNet");
 }
 
 
@@ -204,7 +204,7 @@ void CWorldcraft::BeginImportVHESettings(void)
 void CWorldcraft::EndImportSettings(void)
 {
 	m_pszAppName = s_pszOldAppName;
-	SetRegistryKey("Valve");
+	SetRegistryKey("LeakNet");
 }
 
 
@@ -594,7 +594,7 @@ BOOL CWorldcraft::InitInstance(void)
 
 	mychdir(m_szAppDir);
 
-	SetRegistryKey("Valve");
+	SetRegistryKey("LeakNet");
 	WriteProfileString("General", "Directory", m_szAppDir);
 
 	//

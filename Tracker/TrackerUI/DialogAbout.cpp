@@ -67,7 +67,7 @@ void CDialogAbout::PerformLayout()
 	m_pText->InsertString("Friends - Copyright © 2001 Valve LLC\n\nInstalled version: ");
 
 	char versionString[32];
-	if (!system()->GetRegistryString("HKEY_CURRENT_USER\\Software\\Valve\\Tracker\\Version", versionString, sizeof(versionString)))
+	if (!system()->GetRegistryString("HKEY_CURRENT_USER\\Software\\LeakNet\\Tracker\\Version", versionString, sizeof(versionString)))
 	{
 		strcpy(versionString, "<unknown>");
 	}

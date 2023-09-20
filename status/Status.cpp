@@ -59,7 +59,7 @@ BOOL CSVTestApp::InitInstance()
 	Enable3dControlsStatic();	// Call this when linking to MFC statically
 #endif
 
-	SetRegistryKey( "Valve" );
+	SetRegistryKey( "LeakNet" );
 
 	CStatusDlg dlg;
 	m_pMainWnd = &dlg;

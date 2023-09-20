@@ -64,7 +64,7 @@ void CSubPanelOptionsConnection::OnResetData()
 {
 	// get our internet speed from the registry
 	char speedText[32];
-	if (!system()->GetRegistryString("HKEY_CURRENT_USER\\Software\\Valve\\Tracker\\Rate", speedText, sizeof(speedText)-1))
+	if (!system()->GetRegistryString("HKEY_CURRENT_USER\\Software\\LeakNet\\Tracker\\Rate", speedText, sizeof(speedText)-1))
 	{
 		strcpy(speedText, "7500");
 	}
@@ -101,7 +101,7 @@ void CSubPanelOptionsConnection::OnApplyChanges()
 
 	char speedText[32];
 	sprintf(speedText, "%d", speed);
-	system()->SetRegistryString("HKEY_CURRENT_USER\\Software\\Valve\\Tracker\\Rate", speedText);
+	system()->SetRegistryString("HKEY_CURRENT_USER\\Software\\LeakNet\\Tracker\\Rate", speedText);
 }
 
 

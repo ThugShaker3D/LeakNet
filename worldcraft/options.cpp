@@ -230,11 +230,11 @@ static bool HammerSettingsFound(void)
 	HKEY hkeySoftware;
 	if (RegOpenKeyEx(HKEY_CURRENT_USER, "Software", 0, KEY_READ | KEY_WRITE, &hkeySoftware) == ERROR_SUCCESS)
 	{
-		HKEY hkeyValve;
-		if (RegOpenKeyEx(hkeySoftware, "Valve", 0, KEY_READ | KEY_WRITE, &hkeyValve) == ERROR_SUCCESS)
+		HKEY hkeyLeakNet;
+		if (RegOpenKeyEx(hkeySoftware, "LeakNet", 0, KEY_READ | KEY_WRITE, &hkeyLeakNet) == ERROR_SUCCESS)
 		{
 			HKEY hkeyWorldcraft;
-			if (RegOpenKeyEx(hkeyValve, "Hammer", 0, KEY_READ | KEY_WRITE, &hkeyWorldcraft) == ERROR_SUCCESS)
+			if (RegOpenKeyEx(hkeyLeakNet, "Hammer", 0, KEY_READ | KEY_WRITE, &hkeyWorldcraft) == ERROR_SUCCESS)
 			{
 				HKEY hkeyConfigured;
 				if (RegOpenKeyEx(hkeyWorldcraft, "Configured", 0, KEY_READ | KEY_WRITE, &hkeyConfigured) == ERROR_SUCCESS)
@@ -244,7 +244,7 @@ static bool HammerSettingsFound(void)
 				}
 				RegCloseKey(hkeyWorldcraft);
 			}
-			RegCloseKey(hkeyValve);
+			RegCloseKey(hkeyLeakNet);
 		}
 		RegCloseKey(hkeySoftware);
 	}
@@ -263,21 +263,21 @@ static bool ValveHammerEditorSettingsFound(void)
 	HKEY hkeySoftware;
 	if (RegOpenKeyEx(HKEY_CURRENT_USER, "Software", 0, KEY_READ | KEY_WRITE, &hkeySoftware) == ERROR_SUCCESS)
 	{
-		HKEY hkeyValve;
-		if (RegOpenKeyEx(hkeySoftware, "Valve", 0, KEY_READ | KEY_WRITE, &hkeyValve) == ERROR_SUCCESS)
+		HKEY hkeyLeakNet;
+		if (RegOpenKeyEx(hkeySoftware, "LeakNet", 0, KEY_READ | KEY_WRITE, &hkeyLeakNet) == ERROR_SUCCESS)
 		{
 			HKEY hkeyWorldcraft;
-			if (RegOpenKeyEx(hkeyValve, "Valve Hammer Editor", 0, KEY_READ | KEY_WRITE, &hkeyWorldcraft) == ERROR_SUCCESS)
+			if (RegOpenKeyEx(hkeyLeakNet, "Valve Hammer Editor", 0, KEY_READ | KEY_WRITE, &hkeyWorldcraft) == ERROR_SUCCESS)
 			{
 				HKEY hkeyConfigured;
-				if (RegOpenKeyEx(hkeyValve, "Configured", 0, KEY_READ | KEY_WRITE, &hkeyConfigured) == ERROR_SUCCESS)
+				if (RegOpenKeyEx(hkeyLeakNet, "Configured", 0, KEY_READ | KEY_WRITE, &hkeyConfigured) == ERROR_SUCCESS)
 				{
 					bFound = true;
 					RegCloseKey(hkeyConfigured);
 				}
 				RegCloseKey(hkeyWorldcraft);
 			}
-			RegCloseKey(hkeyValve);
+			RegCloseKey(hkeyLeakNet);
 		}
 		RegCloseKey(hkeySoftware);
 	}
@@ -296,16 +296,16 @@ static bool WorldcraftSettingsFound(void)
 	HKEY hkeySoftware;
 	if (RegOpenKeyEx(HKEY_CURRENT_USER, "Software", 0, KEY_READ | KEY_WRITE, &hkeySoftware) == ERROR_SUCCESS)
 	{
-		HKEY hkeyValve;
-		if (RegOpenKeyEx(hkeySoftware, "Valve", 0, KEY_READ | KEY_WRITE, &hkeyValve) == ERROR_SUCCESS)
+		HKEY hkeyLeakNet;
+		if (RegOpenKeyEx(hkeySoftware, "LeakNet", 0, KEY_READ | KEY_WRITE, &hkeyLeakNet) == ERROR_SUCCESS)
 		{
 			HKEY hkeyWorldcraft;
-			if (RegOpenKeyEx(hkeyValve, "Worldcraft", 0, KEY_READ | KEY_WRITE, &hkeyWorldcraft) == ERROR_SUCCESS)
+			if (RegOpenKeyEx(hkeyLeakNet, "Worldcraft", 0, KEY_READ | KEY_WRITE, &hkeyWorldcraft) == ERROR_SUCCESS)
 			{
 				bFound = true;
 				RegCloseKey(hkeyWorldcraft);
 			}
-			RegCloseKey(hkeyValve);
+			RegCloseKey(hkeyLeakNet);
 		}
 		RegCloseKey(hkeySoftware);
 	}
