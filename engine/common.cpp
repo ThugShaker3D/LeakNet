@@ -1632,7 +1632,7 @@ void COM_InitFilesystem (void)
 	// This should be handy for hlds
 	char platform_dir[MAX_OSPATH];
 	Q_snprintf( platform_dir, sizeof( platform_dir ), "%s/platform", host_parms.basedir );
-	g_pFileSystem->AddSearchPath( platform_dir, "PLATFORM", PATH_ADD_TO_HEAD );
+	g_pFileSystem->AddSearchPath( platform_dir, "PLATFORM", PATH_ADD_TO_TAIL );
 
 	// Set LOGDIR to be something reasonable
 	COM_SetupLogDir( NULL );
