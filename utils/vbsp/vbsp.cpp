@@ -631,12 +631,7 @@ void ProcessModels (void)
 
 void LoadPhysicsDLL( void )
 {
-	char dirname[512];
-	strcpy( dirname, basegamedir );
-	StripLastDir( dirname );
-
-	strcat( dirname, "VPHYSICS.DLL" );
-	PhysicsDLLPath( dirname );
+	PhysicsDLLPath( "vphysics" );
 }
 
 /*

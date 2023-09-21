@@ -6,7 +6,7 @@ CreateInterfaceFn GetPhysicsFactory( void )
 {
 	if ( !pPhysicsModule )
 	{
-		pPhysicsModule = Sys_LoadModule( "VPHYSICS.DLL" );
+		pPhysicsModule = Sys_LoadModule( "vphysics" );
 		if ( !pPhysicsModule )
 			return NULL;
 	}
