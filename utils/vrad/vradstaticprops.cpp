@@ -307,7 +307,7 @@ bool CVradStaticPropMgr::LoadStudioModelVtx( char const* pModelName, CUtlBuffer&
 {
 	char tempFileName[256];
 
-	char const* pFileNameModDir = ConstructFileName( pModelName, basedir );
+	char const* pFileNameModDir = ConstructFileName( pModelName, gamedir );
 	char const *pFileNameBaseGameDir = ConstructFileName( pModelName, basegamedir );
 
 	strcpy( tempFileName, pFileNameModDir );
@@ -338,7 +338,7 @@ bool LoadStudioModel( char const* pModelName, CUtlBuffer& buf )
 {
 	// No luck, gotta build it	
 	// Construct the file name...
-	char const* pFileNameModDir = ConstructFileName( pModelName, basedir );
+	char const* pFileNameModDir = ConstructFileName( pModelName, gamedir );
 	char const *pFileNameBaseGameDir = ConstructFileName( pModelName, basegamedir );
 	char pFilenameFound[256]; // VXP: Store the correct filename for the next warning messages
 
@@ -392,7 +392,7 @@ bool LoadStudioCollisionModel( char const* pModelName, CUtlBuffer& buf )
 	SetExtension( tmp, pModelName, ".phy" );
 	// No luck, gotta build it	
 	// Construct the file name...
-	char const* pFileNameModDir = ConstructFileName( tmp, basedir );
+	char const* pFileNameModDir = ConstructFileName( tmp, gamedir );
 	char const *pFileNameBaseGameDir = ConstructFileName( tmp, basegamedir );
 	if (!LoadFile( pFileNameModDir, buf ))
 	{
