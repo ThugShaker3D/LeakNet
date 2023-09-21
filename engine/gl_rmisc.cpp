@@ -311,7 +311,7 @@ void Cubemap_CreateDefaultCubemap( const char *pMapName, IBSPPack *iBSPPack )
 		flagUnion |= pSrcVTFTextures[i]->Flags();
 	}
 	bool bHasAlpha = 
-		( flagUnion & ( TEXTUREFLAGS_ONEBITALPHA | TEXTUREFLAGS_EIGHTBITALPHA ) != 0 );
+		( ( flagUnion & ( TEXTUREFLAGS_ONEBITALPHA | TEXTUREFLAGS_EIGHTBITALPHA ) ) != 0 );
 	
 	// Convert the cube to format that we can apply tools to it...
 //	ImageFormat originalFormat = pDstCubemap->Format();
@@ -616,6 +616,9 @@ void R_BuildCubemapSamples( int numIterations )
 			iBSPPack->AddFileToPack( textureName, localPath );
 			g_pFileSystem->RemoveFile( textureName, "GAME" );
 		}
+
+		// VXP: FIXME: We need to remove this nasty materialsrc/maps folder right here (GL#382)
+
 		Cubemap_CreateDefaultCubemap( mapName, iBSPPack );
 		
 		iBSPPack->WriteBSPFile( mapPath );
