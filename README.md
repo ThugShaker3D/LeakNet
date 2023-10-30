@@ -14,9 +14,10 @@
 * UAVXP
 
 #### Other:
+* SanyaSho
 * himdeez
-* xorusr
 * tyabus
+* xorusr
 
 
 It's all :')
