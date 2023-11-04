@@ -155,20 +155,31 @@ static const char *FindDependentMaterial( const char *pMaterialName, const char 
 static bool LoadSrcVTFFiles( IVTFTexture *pSrcVTFTextures[6], const char *pSkyboxBaseName )
 {
 	const char *facingName[6] = { "rt", "lf", "bk", "ft", "up", "dn" };
+
+	char dirs[2][1024];
+	Q_snprintf( dirs[0], 1024, "%s", gamedir );
+	Q_snprintf( dirs[1], 1024, "%s", basegamedir );
+
 	int i;
 	for( i = 0; i < 6; i++ )
 	{
 		FILE *fp;
 
-		char dirs[2][1024];
-		Q_snprintf( dirs[0], 1024, "%s", gamedir );
-		Q_snprintf( dirs[1], 1024, "%s", basegamedir );
+		char srcVMTFileName[1024];
+		sprintf( srcVMTFileName, "skybox/%s%s", pSkyboxBaseName, facingName[i] );
 
-		for ( int i = 0; i < (sizeof( dirs ) / sizeof( dirs[0] )); i++ )
+		// VXP: Gather $basetexture from a skybox material
+		char basetextureVal[512];
+		GetValueFromMaterial( srcVMTFileName, "$basetexture", basetextureVal, 511 );
+
+		// VXP: Check in mod directory first, in hl2 directory next
+		// VXP: FIXME: This should be integrated with a filesystem!
+		for ( int j = 0; j < (sizeof( dirs ) / sizeof( dirs[0] )); j++ )
 		{
 			char srcVTFFileName[1024];
-			sprintf( srcVTFFileName, "%smaterials/skybox/%s%s.vtf", dirs[i], pSkyboxBaseName, facingName[i] );
+			sprintf( srcVTFFileName, "%smaterials/%s.vtf", dirs[j], basetextureVal );
 
+			// VXP: If we've found a texture - break from searching
 			fp = fopen( srcVTFFileName, "rb" );
 			if ( fp )
 			{
