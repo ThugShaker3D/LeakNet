@@ -126,6 +126,7 @@ public:
 		return (x*x + y*y + z*z);		
 	}
 
+	vec_t	NormalizeInPlace();
 
 	// Get the distance from this vector to the other one.
 	vec_t	DistTo(const Vector &vOther) const;
@@ -1465,6 +1466,12 @@ inline void VectorMA( const Vector &start, float scale, const Vector &direction,
 	(*pfVectorMA)(start,scale,direction,dest);
 }
 #endif
+
+inline vec_t Vector::NormalizeInPlace()
+{
+	return VectorNormalize( *this );
+}
+
 
 #endif // _cplusplus
 
