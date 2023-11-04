@@ -143,7 +143,7 @@ bool GetValueFromMaterial( const char *pMaterialName, const char *pKey, char *pV
 	{
 //		Assert( 0 );
 		kv->deleteThis();
-		return NULL;
+		return false;
 	}
 
 	const char *pTmpValue = kv->GetString( pKey, NULL );
