@@ -17,6 +17,9 @@
 #include "materialpatch.h"
 
 
+#define DEFAULT_CUBEMAP_SIZE 32
+#define MAX_MATERIAL_NAME 512
+
 struct CubemapInfo_t
 {
 	int m_nTableId;
@@ -42,6 +45,17 @@ struct CubemapSideData_t
 };
 
 static CubemapSideData_t s_aCubemapSideData[MAX_MAP_BRUSHSIDES];
+
+
+// This is the list of materialvars which are used in our codebase to look up dependent materials
+static const char* s_pDependentMaterialVar[] =
+{
+	"$bottommaterial",	// Used by water materials
+	"$crackmaterial",	// Used by shattered glass materials
+//	"$fallbackmaterial",	// Used by all materials. VXP: Not used in LeakNet
+
+	"",					// Always must be last
+};
 
 
 
@@ -91,21 +105,10 @@ static void ForwardSlashToBackSlash( char *pname )
 	}
 }
 
+
 //-----------------------------------------------------------------------------
 // Finds materials that are used by a particular material
 //-----------------------------------------------------------------------------
-#define MAX_MATERIAL_NAME 512
-
-// This is the list of materialvars which are used in our codebase to look up dependent materials
-static const char *s_pDependentMaterialVar[] = 
-{
-	"$bottommaterial",	// Used by water materials
-	"$crackmaterial",	// Used by shattered glass materials
-	"$fallbackmaterial",	// Used by all materials
-
-	"",					// Always must be last
-};
-
 static const char *FindDependentMaterial( const char *pMaterialName, const char **ppMaterialVar = NULL )
 {
 	// FIXME: This is a terrible way of doing this! It creates a dependency
@@ -204,8 +207,6 @@ static bool LoadSrcVTFFiles( IVTFTexture *pSrcVTFTextures[6], const char *pSkybo
 
 	return true;
 }
-
-#define DEFAULT_CUBEMAP_SIZE 32
 
 void Cubemap_CreateDefaultCubemaps( void )
 {
