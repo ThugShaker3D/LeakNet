@@ -212,13 +212,31 @@ static bool LoadSrcVTFFiles( IVTFTexture *pSrcVTFTextures[6], const char *pSkybo
 		char srcVMTFileName[1024];
 		sprintf( srcVMTFileName, "skybox/%s%s", pSkyboxBaseName, facingName[i] );
 
-		bool found = false;
-		IMaterial* pMaterial = materialSystemInterface->FindMaterial( srcVMTFileName, &found, true );
-		IMaterialVar* pBaseTextureVar = pMaterial->FindVar( "$basetexture", NULL );
-		char const* basetextureVal = pBaseTextureVar->GetStringValue();
+		bool foundMat = false;
+		IMaterial* pMaterial = materialSystemInterface->FindMaterial( srcVMTFileName, &foundMat );
 
 		char srcVTFFileName[1024];
-		sprintf( srcVTFFileName, "materials/%s.vtf", basetextureVal );
+		bool foundVar = false;
+		if ( foundMat )
+		{
+			// VXP: Material file is present.
+			// Try to find a $basetexture var in it
+			IMaterialVar *pBaseTextureVar = pMaterial->FindVar( "$basetexture", &foundVar );
+
+			if ( foundVar )
+			{
+				// VXP: We've found a $basetexture var in material file
+				char const *basetextureVal = pBaseTextureVar->GetStringValue();
+				sprintf( srcVTFFileName, "materials/%s.vtf", basetextureVal );
+			}
+		}
+
+		if ( !foundMat || !foundVar )
+		{
+			// VXP: We can't find a texture mentioned in material file, or a material file itself.
+			// Fallback to load texture with the same name as material (original behavior)
+			sprintf( srcVTFFileName, "materials/skybox/%s%s.vtf", pSkyboxBaseName, facingName[i] );
+		}
 
 		FileHandle_t fp;
 		fp = g_pFileSystem->Open( srcVTFFileName, "rb" );
