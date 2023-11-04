@@ -975,6 +975,7 @@ int main (int argc, char **argv)
 		if( g_nDXLevel >= 70 )
 		{
 			Cubemap_FixupBrushSidesMaterials();
+			Cubemap_AttachDefaultCubemapToSpecularSides();
 		}
 		SetModelNumbers ();
 		SetLightStyles ();
