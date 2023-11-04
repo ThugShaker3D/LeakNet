@@ -792,6 +792,14 @@ void R_NewMap (void)
 		Con_DPrintf( "Level unlit, setting 'mat_fullbright 1'\n" );
 		mat_fullbright.SetValue( 1 );
 	}
+	else
+	{
+		if ( mat_fullbright.GetInt() == 1 )
+		{
+			Con_DPrintf( "Level is lit, while previous one probably wasn't. Setting 'mat_fullbright 0'\n" );
+			mat_fullbright.SetValue( 0 );
+		}
+	}
 
 	UpdateMaterialSystemConfig();
 	
