@@ -209,8 +209,16 @@ static bool LoadSrcVTFFiles( IVTFTexture *pSrcVTFTextures[6], const char *pSkybo
 	int i;
 	for( i = 0; i < 6; i++ )
 	{
+		char srcVMTFileName[1024];
+		sprintf( srcVMTFileName, "skybox/%s%s", pSkyboxBaseName, facingName[i] );
+
+		bool found = false;
+		IMaterial* pMaterial = materialSystemInterface->FindMaterial( srcVMTFileName, &found, true );
+		IMaterialVar* pBaseTextureVar = pMaterial->FindVar( "$basetexture", NULL );
+		char const* basetextureVal = pBaseTextureVar->GetStringValue();
+
 		char srcVTFFileName[1024];
-		sprintf( srcVTFFileName, "materials/skybox/%s%s.vtf", pSkyboxBaseName, facingName[i] );
+		sprintf( srcVTFFileName, "materials/%s.vtf", basetextureVal );
 
 		FileHandle_t fp;
 		fp = g_pFileSystem->Open( srcVTFFileName, "rb" );
