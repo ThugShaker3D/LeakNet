@@ -5676,9 +5676,6 @@ BEGIN_DATADESC( CRevertSaved )
 	DEFINE_KEYFIELD( CRevertSaved, m_Duration, FIELD_FLOAT, "duration" ),
 	DEFINE_KEYFIELD( CRevertSaved, m_HoldTime, FIELD_FLOAT, "holdtime" ),
 
-	DEFINE_INPUTFUNC( CRevertSaved, FIELD_VOID, "Reload", InputReload ),
-
-
 	// Function Pointers
 	DEFINE_FUNCTION( CRevertSaved, LoadThink ),
 
