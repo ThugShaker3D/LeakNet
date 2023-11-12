@@ -54,7 +54,7 @@ set(Public_Headers
     "../../public/cmodel.h"
     "../../public/collisionutils.h"
     "../../public/commonmacros.h"
-    "../../Public/dbg/dbg.h"
+    "../../public/tier0/dbg.h"
     "../../public/imageloader.h"
     "../../public/iscratchpad3d.h"
     "../../public/mathlib.h"

@@ -132,7 +132,7 @@ set(IVP_PHYSICS
     "../../ivp_physics/ive_graphics.hxx"
     "../../ivp_physics/ivp_anomaly_manager.cxx"
     "../../ivp_physics/ivp_anomaly_manager.hxx"
-    "../../ivp_physics/ivp_auth_empty.hxx"
+    #"../../ivp_physics/ivp_auth_empty.hxx"
     "../../ivp_physics/ivp_authenticity.hxx"
     "../../ivp_physics/ivp_ball.hxx"
     "../../ivp_physics/ivp_betterdebugmanager.cxx"
@@ -948,7 +948,7 @@ source_group("hk_physics %28havana%29\\constraint\\limited_ball_socket" FILES ${
 
 set(hk_physics_28havana29__constraint__local_constraint_system
     "../../havana/havok/hk_physics/constraint/local_constraint_system/local_constraint_system.h"
-    "../../havana/havok/hk_physics/constraint/local_constraint_system/local_constraint_system.inl"
+    #"../../havana/havok/hk_physics/constraint/local_constraint_system/local_constraint_system.inl"
     "../../havana/havok/hk_physics/constraint/local_constraint_system/local_constraint_system_bp.h"
 )
 source_group("hk_physics %28havana%29\\constraint\\local_constraint_system" FILES ${hk_physics_28havana29__constraint__local_constraint_system})

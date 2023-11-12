@@ -14,7 +14,7 @@ set(Header_Files
     "../public/icvar.h"
     "../public/interface.h"
     "../public/launcher_int.h"
-    "../public/platform/vcrmode.h"
+    "../public/tier0/vcrmode.h"
     "callbacks.h"
     "conproc.h"
     "dedicated.h"

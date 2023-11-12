@@ -5,8 +5,8 @@ set(PROJECT_NAME trackervgui)
 ################################################################################
 set(Header_Files
     "../../common/info_key.h"
-    "../../common/ITrackerUser.h"
-    "../../common/Random.h"
+    "../public/ITrackerUser.h"
+    "../../common/GameUI/Random.h"
     "../../public/interface.h"
     "../common/TrackerProtocol.h"
     "../TrackerUI/Buddy.h"
@@ -44,7 +44,7 @@ set(Header_Files
     "../TrackerUI/SubPanelSelectLoginOption.h"
     "../TrackerUI/SubPanelUserInfoDetails.h"
     "../TrackerUI/SubPanelUserInfoStatus.h"
-    "../TrackerUI/SystemBuddyButton.h"
+    #"../TrackerUI/SystemBuddyButton.h"
     "../TrackerUI/Tracker.h"
     "../TrackerUI/TrackerDialog.h"
     "../TrackerUI/TrackerDoc.h"

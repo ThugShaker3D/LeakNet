@@ -29,8 +29,8 @@ source_group("Find Buddy Wizard" FILES ${Find_Buddy_Wizard})
 
 set(Header_Files
     "../../common/info_key.h"
-    "../../common/ITrackerUser.h"
-    "../../common/Random.h"
+    "../public/ITrackerUser.h"
+    "../../common/GameUI/Random.h"
     "../../public/interface.h"
     "../common/TrackerProtocol.h"
     "Buddy.h"
@@ -42,7 +42,7 @@ set(Header_Files
     "PanelValveLogo.h"
     "ServerSession.h"
     "SubPanelBuddyList.h"
-    "SystemBuddyButton.h"
+    #"SystemBuddyButton.h"
     "Tracker.h"
     "TrackerDialog.h"
     "TrackerDoc.h"

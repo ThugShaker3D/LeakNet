@@ -58,7 +58,7 @@ set(Header_Files
     "../common/IVguiModule.h"
     "../common/IVGuiModuleLoader.h"
     "../public/BaseUI/IBaseUI.h"
-    "../public/BaseUI/IGameConsole.h"
+    "../common/GameUI/IGameConsole.h"
     "../public/cl_dll/IGameClientExports.h"
     "../public/interface.h"
     "../Tracker/common/TrackerMessageFlags.h"

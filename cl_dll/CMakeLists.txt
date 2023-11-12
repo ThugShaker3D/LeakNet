@@ -3782,7 +3782,7 @@ set(Source_Files__CounterStrike_DLL__vgui
     "cstrike/VGUI/cstrikespectatorgui.h"
     "cstrike/VGUI/cstriketeammenu.cpp"
     "cstrike/VGUI/cstriketeammenu.h"
-    "cstrike/VGUI/icstrikeviewport.h"
+    #"cstrike/VGUI/icstrikeviewport.h"
     "cstrike/VGUI/icstrikeviewportmsgs.h"
 )
 source_group("Source Files\\CounterStrike DLL\\vgui" FILES ${Source_Files__CounterStrike_DLL__vgui})

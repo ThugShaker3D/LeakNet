@@ -11,7 +11,7 @@ set(Header_Files
 source_group("Header Files" FILES ${Header_Files})
 
 set(Resource_Files
-    "../../../../../../Program Files/Microsoft Visual Studio/VC98/Include/BASETSD.H"
+    #"../../../../../../Program Files/Microsoft Visual Studio/VC98/Include/BASETSD.H"
 )
 source_group("Resource Files" FILES ${Resource_Files})
 

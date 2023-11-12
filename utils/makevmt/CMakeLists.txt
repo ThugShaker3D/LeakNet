@@ -4,7 +4,7 @@ set(PROJECT_NAME makevmt)
 # Source groups
 ################################################################################
 set(no_group_source_files
-    "ReadMe.txt"
+    #"ReadMe.txt"
 )
 source_group("" FILES ${no_group_source_files})
 

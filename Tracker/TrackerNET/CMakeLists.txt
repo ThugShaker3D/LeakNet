@@ -4,8 +4,8 @@ set(PROJECT_NAME TrackerNET)
 # Source groups
 ################################################################################
 set(Header_Files
-    "../../common/MemPool.h"
-    "../../common/Random.h"
+    "../../public/MemPool.h"
+    "../../common/GameUI/Random.h"
     "../../public/interface.h"
     "../common/IceKey.H"
     "../common/winlite.h"

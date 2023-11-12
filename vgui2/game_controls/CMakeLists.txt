@@ -4,7 +4,7 @@ set(PROJECT_NAME game_controls)
 # Source groups
 ################################################################################
 set(no_group_source_files
-    "MiniMap.h"
+    #"MiniMap.h"
 )
 source_group("" FILES ${no_group_source_files})
 

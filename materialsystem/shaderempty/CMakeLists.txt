@@ -4,7 +4,7 @@ set(PROJECT_NAME shaderapiempty)
 # Source groups
 ################################################################################
 set(Header_Files
-    "../../Public/platform/platform.h"
+    "../../public/tier0/platform.h"
 )
 source_group("Header Files" FILES ${Header_Files})
 
