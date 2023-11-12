@@ -1443,6 +1443,8 @@ void CBaseAnimating::SetModel( const char *szModelName )
 	}
 	
 	UTIL_SetModel( this, szModelName );
+
+	InitBoneControllers(); // VXP: Initializes poseparameters too, multiplayer needs it
 }
 
 studiohdr_t *CBaseAnimating::GetModelPtr( void ) 
