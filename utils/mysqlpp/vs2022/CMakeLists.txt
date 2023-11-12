@@ -220,7 +220,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\lib\common\$(TargetName)$(TargetExt);..\..\..\lib\common\$(TargetName).pdb;$(ProjectDir)..\..\..\lib\common\libmysql.lib;%(Outputs)"
+        OUTPUT "..\\..\\..\\lib\\common\\$(TargetName)$(TargetExt);..\\..\\..\\lib\\common\\$(TargetName).pdb;$(ProjectDir)..\\..\\..\\lib\\common\\libmysql.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> call ..\\..\\..\\filecopy.bat "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\..\\lib\\common\\${TARGET_NAME}$ENV{TargetExt}"
         COMMAND    $<CONFIG:Debug> call ..\\..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\lib\\common\\${TARGET_NAME}.pdb"

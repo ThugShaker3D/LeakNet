@@ -286,7 +286,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\bin\tier0.dll;..\..\bin\tier0.pdb;..\lib\public\tier0.lib;%(Outputs)"
+        OUTPUT "..\\..\\bin\\tier0.dll;..\\..\\bin\\tier0.pdb;..\\lib\\public\\tier0.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\tier0.dll attrib -r ..\\..\\bin\\tier0.dll
         COMMAND    $<CONFIG:Debug> if not exist ..\\..\\bin\\ mkdir ..\\..\\bin\\
@@ -308,11 +308,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND $<CONFIG:Template> if exist "${OUTPUT_DIRECTORY}tier0.pdb" copy "${OUTPUT_DIRECTORY}tier0.pdb" ..\\..\\bin\\tier0.pdb
         COMMAND $<CONFIG:Template> if exist ..\\lib\\public\\tier0.lib attrib -r ..\\lib\\public\\tier0.lib
         COMMAND $<CONFIG:Template> if exist "${OUTPUT_DIRECTORY}tier0.lib" copy "${OUTPUT_DIRECTORY}tier0.lib" ..\\lib\\public\\tier0.lib
-        COMMENT "Publishing to target directory (..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\bin\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\bin\tier0.dll;..\..\bin\tier0.pdb;..\lib\public\tier0.lib;%(Outputs)"
+        OUTPUT "..\\..\\bin\\tier0.dll;..\\..\\bin\\tier0.pdb;..\\lib\\public\\tier0.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\tier0.dll attrib -r ..\\..\\bin\\tier0.dll
         COMMAND    $<CONFIG:Debug> if not exist ..\\..\\bin\\ mkdir ..\\..\\bin\\
@@ -334,7 +334,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND $<CONFIG:Template> if exist "${OUTPUT_DIRECTORY}tier0.pdb" copy "${OUTPUT_DIRECTORY}tier0.pdb" ..\\..\\bin\\tier0.pdb
         COMMAND $<CONFIG:Template> if exist ..\\lib\\public\\tier0.lib attrib -r ..\\lib\\public\\tier0.lib
         COMMAND $<CONFIG:Template> if exist "${OUTPUT_DIRECTORY}tier0.lib" copy "${OUTPUT_DIRECTORY}tier0.lib" ..\\lib\\public\\tier0.lib
-        COMMENT "Publishing to target directory (..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\bin\\)..."
     )
 endif()
 

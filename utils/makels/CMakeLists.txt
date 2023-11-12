@@ -198,7 +198,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\makels.exe;..\..\..\bin\makels.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\makels.exe;..\\..\\..\\bin\\makels.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\makels.exe attrib -r ..\\..\\..\\bin\\makels.exe
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin
@@ -206,11 +206,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\makels.exe attrib -r ..\\..\\..\\bin\\makels.exe
         COMMAND  $<CONFIG:Release> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" copy "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\bin\\${TARGET_NAME}.pdb"
-        COMMENT "Copy to ..\..\..\bin"
+        COMMENT "Copy to ..\\..\\..\\bin"
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\makels.exe;..\..\..\bin\makels.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\makels.exe;..\\..\\..\\bin\\makels.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\makels.exe attrib -r ..\\..\\..\\bin\\makels.exe
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin
@@ -218,7 +218,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\makels.exe attrib -r ..\\..\\..\\bin\\makels.exe
         COMMAND  $<CONFIG:Release> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" copy "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\bin\\${TARGET_NAME}.pdb"
-        COMMENT "Copy to ..\..\..\bin"
+        COMMENT "Copy to ..\\..\\..\\bin"
     )
 endif()
 

@@ -259,7 +259,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\bin\hlds.exe;..\..\bin\hlds.pdb;..\..\bin\hlds.dat;%(Outputs)"
+        OUTPUT "..\\..\\bin\\hlds.exe;..\\..\\bin\\hlds.pdb;..\\..\\bin\\hlds.dat;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\hlds.exe attrib -r ..\\..\\bin\\hlds.exe
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\hlds.dat attrib -r ..\\..\\bin\\hlds.dat
@@ -276,7 +276,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\bin\hlds.exe;..\..\bin\hlds.pdb;..\..\bin\hlds.dat;%(Outputs)"
+        OUTPUT "..\\..\\bin\\hlds.exe;..\\..\\bin\\hlds.pdb;..\\..\\bin\\hlds.dat;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\hlds.exe attrib -r ..\\..\\bin\\hlds.exe
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\hlds.dat attrib -r ..\\..\\bin\\hlds.dat

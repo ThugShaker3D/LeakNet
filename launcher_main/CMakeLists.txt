@@ -243,7 +243,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\hl2.exe;..\..\hl2.pdb;..\..\tf2.exe;..\..\tf2.pdb;%(Outputs)"
+        OUTPUT "..\\..\\hl2.exe;..\\..\\hl2.pdb;..\\..\\tf2.exe;..\\..\\tf2.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\hl2.exe attrib -r ..\\..\\hl2.exe
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\hl2.exe
@@ -265,11 +265,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> REM attrib -r ..\\..\\hl2.dat
         COMMAND  $<CONFIG:Release> REM ..\\..\\bin\\newdat ..\\..\\tf2.exe
         COMMAND  $<CONFIG:Release> REM ..\\..\\bin\\newdat ..\\..\\hl2.exe
-        COMMENT "Publishing to target directory (..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\bin\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\hl2.exe;..\..\hl2.pdb;..\..\tf2.exe;..\..\tf2.pdb;%(Outputs)"
+        OUTPUT "..\\..\\hl2.exe;..\\..\\hl2.pdb;..\\..\\tf2.exe;..\\..\\tf2.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\hl2.exe attrib -r ..\\..\\hl2.exe
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\hl2.exe
@@ -291,7 +291,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> REM attrib -r ..\\..\\hl2.dat
         COMMAND  $<CONFIG:Release> REM ..\\..\\bin\\newdat ..\\..\\tf2.exe
         COMMAND  $<CONFIG:Release> REM ..\\..\\bin\\newdat ..\\..\\hl2.exe
-        COMMENT "Publishing to target directory (..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\bin\\)..."
     )
 endif()
 

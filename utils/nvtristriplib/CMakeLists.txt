@@ -239,7 +239,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\lib\public\nvtristrip.lib;%(Outputs)"
+        OUTPUT "..\\..\\lib\\public\\nvtristrip.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\lib\\public\\nvtristrip.lib attrib -r ..\\..\\lib\\public\\nvtristrip.lib
         COMMAND    $<CONFIG:Debug> if exist "${OUTPUT_DIRECTORY}nvtristrip.lib" copy "${OUTPUT_DIRECTORY}nvtristrip.lib" ..\\..\\lib\\public\\nvtristrip.lib
@@ -250,7 +250,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\lib\public\nvtristrip.lib;%(Outputs)"
+        OUTPUT "..\\..\\lib\\public\\nvtristrip.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\lib\\public\\nvtristrip.lib attrib -r ..\\..\\lib\\public\\nvtristrip.lib
         COMMAND    $<CONFIG:Debug> if exist "${OUTPUT_DIRECTORY}nvtristrip.lib" copy "${OUTPUT_DIRECTORY}nvtristrip.lib" ..\\..\\lib\\public\\nvtristrip.lib

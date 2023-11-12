@@ -232,7 +232,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\TrackerServer\TrackerServer.exe;%(Outputs)"
+        OUTPUT "..\\..\\..\\TrackerServer\\TrackerServer.exe;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\..\\TrackerServer\\${TARGET_NAME}$ENV{TargetExt}"
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\TrackerServer\\${TARGET_NAME}.pdb"
@@ -245,7 +245,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\TrackerServer\TrackerServer.exe;%(Outputs)"
+        OUTPUT "..\\..\\..\\TrackerServer\\TrackerServer.exe;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\..\\TrackerServer\\${TARGET_NAME}$ENV{TargetExt}"
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\TrackerServer\\${TARGET_NAME}.pdb"

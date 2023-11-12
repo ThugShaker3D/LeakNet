@@ -322,7 +322,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\stdshader_dbg.dll;..\..\..\bin\stdshader_dbg.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\stdshader_dbg.dll;..\\..\\..\\bin\\stdshader_dbg.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\stdshader_dbg.dll attrib -r ..\\..\\..\\bin\\stdshader_dbg.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dbg.dll
@@ -330,11 +330,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\stdshader_dbg.dll attrib -r ..\\..\\..\\bin\\stdshader_dbg.dll
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dbg.dll
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}stdshader_dbg.pdb" copy "${OUTPUT_DIRECTORY}stdshader_dbg.pdb" ..\\..\\..\\bin\\stdshader_dbg.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\stdshader_dbg.dll;..\..\..\bin\stdshader_dbg.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\stdshader_dbg.dll;..\\..\\..\\bin\\stdshader_dbg.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\stdshader_dbg.dll attrib -r ..\\..\\..\\bin\\stdshader_dbg.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dbg.dll
@@ -342,7 +342,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\stdshader_dbg.dll attrib -r ..\\..\\..\\bin\\stdshader_dbg.dll
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dbg.dll
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}stdshader_dbg.pdb" copy "${OUTPUT_DIRECTORY}stdshader_dbg.pdb" ..\\..\\..\\bin\\stdshader_dbg.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 endif()
 
@@ -701,7 +701,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\stdshader_dx6.dll;..\..\..\bin\stdshader_dx6.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\stdshader_dx6.dll;..\\..\\..\\bin\\stdshader_dx6.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\stdshader_dx6.dll attrib -r ..\\..\\..\\bin\\stdshader_dx6.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx6.dll
@@ -712,11 +712,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND $<CONFIG:Template> if exist ..\\..\\..\\bin\\stdshader_dx6.dll attrib -r ..\\..\\..\\bin\\stdshader_dx6.dll
         COMMAND $<CONFIG:Template> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx6.dll
         COMMAND $<CONFIG:Template> if exist "${OUTPUT_DIRECTORY}stdshader_dx6.pdb" copy "${OUTPUT_DIRECTORY}stdshader_dx6.pdb" ..\\..\\..\\bin\\stdshader_dx6.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\stdshader_dx6.dll;..\..\..\bin\stdshader_dx6.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\stdshader_dx6.dll;..\\..\\..\\bin\\stdshader_dx6.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\stdshader_dx6.dll attrib -r ..\\..\\..\\bin\\stdshader_dx6.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx6.dll
@@ -727,7 +727,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND $<CONFIG:Template> if exist ..\\..\\..\\bin\\stdshader_dx6.dll attrib -r ..\\..\\..\\bin\\stdshader_dx6.dll
         COMMAND $<CONFIG:Template> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx6.dll
         COMMAND $<CONFIG:Template> if exist "${OUTPUT_DIRECTORY}stdshader_dx6.pdb" copy "${OUTPUT_DIRECTORY}stdshader_dx6.pdb" ..\\..\\..\\bin\\stdshader_dx6.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 endif()
 
@@ -1053,7 +1053,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\stdshader_dx7.dll;..\..\..\bin\stdshader_dx7.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\stdshader_dx7.dll;..\\..\\..\\bin\\stdshader_dx7.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\stdshader_dx7.dll attrib -r ..\\..\\..\\bin\\stdshader_dx7.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx7.dll
@@ -1061,11 +1061,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\stdshader_dx7.dll attrib -r ..\\..\\..\\bin\\stdshader_dx7.dll
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx7.dll
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}stdshader_dx7.pdb" copy "${OUTPUT_DIRECTORY}stdshader_dx7.pdb" ..\\..\\..\\bin\\stdshader_dx7.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\stdshader_dx7.dll;..\..\..\bin\stdshader_dx7.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\stdshader_dx7.dll;..\\..\\..\\bin\\stdshader_dx7.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\stdshader_dx7.dll attrib -r ..\\..\\..\\bin\\stdshader_dx7.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx7.dll
@@ -1073,7 +1073,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\stdshader_dx7.dll attrib -r ..\\..\\..\\bin\\stdshader_dx7.dll
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx7.dll
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}stdshader_dx7.pdb" copy "${OUTPUT_DIRECTORY}stdshader_dx7.pdb" ..\\..\\..\\bin\\stdshader_dx7.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 endif()
 
@@ -1640,7 +1640,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\stdshader_dx8.dll;..\..\..\bin\stdshader_dx8.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\stdshader_dx8.dll;..\\..\\..\\bin\\stdshader_dx8.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\stdshader_dx8.dll attrib -r ..\\..\\..\\bin\\stdshader_dx8.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx8.dll
@@ -1651,11 +1651,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND $<CONFIG:Template> if exist ..\\..\\..\\bin\\stdshader_dx8.dll attrib -r ..\\..\\..\\bin\\stdshader_dx8.dll
         COMMAND $<CONFIG:Template> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx8.dll
         COMMAND $<CONFIG:Template> if exist "${OUTPUT_DIRECTORY}stdshader_dx8.pdb" copy "${OUTPUT_DIRECTORY}stdshader_dx8.pdb" ..\\..\\..\\bin\\stdshader_dx8.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\stdshader_dx8.dll;..\..\..\bin\stdshader_dx8.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\stdshader_dx8.dll;..\\..\\..\\bin\\stdshader_dx8.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\stdshader_dx8.dll attrib -r ..\\..\\..\\bin\\stdshader_dx8.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx8.dll
@@ -1666,7 +1666,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND $<CONFIG:Template> if exist ..\\..\\..\\bin\\stdshader_dx8.dll attrib -r ..\\..\\..\\bin\\stdshader_dx8.dll
         COMMAND $<CONFIG:Template> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx8.dll
         COMMAND $<CONFIG:Template> if exist "${OUTPUT_DIRECTORY}stdshader_dx8.pdb" copy "${OUTPUT_DIRECTORY}stdshader_dx8.pdb" ..\\..\\..\\bin\\stdshader_dx8.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 endif()
 
@@ -2054,7 +2054,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\stdshader_dx9.dll;..\..\..\bin\stdshader_dx9.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\stdshader_dx9.dll;..\\..\\..\\bin\\stdshader_dx9.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\stdshader_dx9.dll attrib -r ..\\..\\..\\bin\\stdshader_dx9.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx9.dll
@@ -2062,11 +2062,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\stdshader_dx9.dll attrib -r ..\\..\\..\\bin\\stdshader_dx9.dll
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx9.dll
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}stdshader_dx9.pdb" copy "${OUTPUT_DIRECTORY}stdshader_dx9.pdb" ..\\..\\..\\bin\\stdshader_dx9.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\stdshader_dx9.dll;..\..\..\bin\stdshader_dx9.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\stdshader_dx9.dll;..\\..\\..\\bin\\stdshader_dx9.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\stdshader_dx9.dll attrib -r ..\\..\\..\\bin\\stdshader_dx9.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx9.dll
@@ -2074,7 +2074,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\stdshader_dx9.dll attrib -r ..\\..\\..\\bin\\stdshader_dx9.dll
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_dx9.dll
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}stdshader_dx9.pdb" copy "${OUTPUT_DIRECTORY}stdshader_dx9.pdb" ..\\..\\..\\bin\\stdshader_dx9.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 endif()
 
@@ -2488,7 +2488,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\stdshader_hdr_dx9.dll;..\..\..\bin\stdshader_hdr_dx9.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\stdshader_hdr_dx9.dll;..\\..\\..\\bin\\stdshader_hdr_dx9.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\stdshader_hdr_dx9.dll attrib -r ..\\..\\..\\bin\\stdshader_hdr_dx9.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_hdr_dx9.dll
@@ -2499,11 +2499,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND $<CONFIG:Template> if exist ..\\..\\..\\bin\\stdshader_hdr_dx9.dll attrib -r ..\\..\\..\\bin\\stdshader_hdr_dx9.dll
         COMMAND $<CONFIG:Template> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_hdr_dx9.dll
         COMMAND $<CONFIG:Template> if exist "${OUTPUT_DIRECTORY}stdshader_hdr_dx9.pdb" copy "${OUTPUT_DIRECTORY}stdshader_hdr_dx9.pdb" ..\\..\\..\\bin\\stdshader_hdr_dx9.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\stdshader_hdr_dx9.dll;..\..\..\bin\stdshader_hdr_dx9.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\stdshader_hdr_dx9.dll;..\\..\\..\\bin\\stdshader_hdr_dx9.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\stdshader_hdr_dx9.dll attrib -r ..\\..\\..\\bin\\stdshader_hdr_dx9.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_hdr_dx9.dll
@@ -2514,7 +2514,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND $<CONFIG:Template> if exist ..\\..\\..\\bin\\stdshader_hdr_dx9.dll attrib -r ..\\..\\..\\bin\\stdshader_hdr_dx9.dll
         COMMAND $<CONFIG:Template> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\stdshader_hdr_dx9.dll
         COMMAND $<CONFIG:Template> if exist "${OUTPUT_DIRECTORY}stdshader_hdr_dx9.pdb" copy "${OUTPUT_DIRECTORY}stdshader_hdr_dx9.pdb" ..\\..\\..\\bin\\stdshader_hdr_dx9.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 endif()
 
@@ -2908,7 +2908,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\shader_nvfx.dll;..\..\..\bin\shader_nvfx.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\shader_nvfx.dll;..\\..\\..\\bin\\shader_nvfx.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\shader_nvfx.dll attrib -r ..\\..\\..\\bin\\shader_nvfx.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\shader_nvfx.dll
@@ -2916,11 +2916,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\shader_nvfx.dll attrib -r ..\\..\\..\\bin\\shader_nvfx.dll
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\shader_nvfx.dll
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}shader_nvfx.pdb" copy "${OUTPUT_DIRECTORY}shader_nvfx.pdb" ..\\..\\..\\bin\\shader_nvfx.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\shader_nvfx.dll;..\..\..\bin\shader_nvfx.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\shader_nvfx.dll;..\\..\\..\\bin\\shader_nvfx.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\shader_nvfx.dll attrib -r ..\\..\\..\\bin\\shader_nvfx.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\shader_nvfx.dll
@@ -2928,7 +2928,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\shader_nvfx.dll attrib -r ..\\..\\..\\bin\\shader_nvfx.dll
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\shader_nvfx.dll
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}shader_nvfx.pdb" copy "${OUTPUT_DIRECTORY}shader_nvfx.pdb" ..\\..\\..\\bin\\shader_nvfx.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 endif()
 
@@ -3335,7 +3335,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\shader_nvfx_ps20.dll;..\..\..\bin\shader_nvfx_ps20.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\shader_nvfx_ps20.dll;..\\..\\..\\bin\\shader_nvfx_ps20.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\shader_nvfx_ps20.dll attrib -r ..\\..\\..\\bin\\shader_nvfx_ps20.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\shader_nvfx_ps20.dll
@@ -3343,11 +3343,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\shader_nvfx_ps20.dll attrib -r ..\\..\\..\\bin\\shader_nvfx_ps20.dll
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\shader_nvfx_ps20.dll
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}shader_nvfx_ps20.pdb" copy "${OUTPUT_DIRECTORY}shader_nvfx_ps20.pdb" ..\\..\\..\\bin\\shader_nvfx_ps20.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\shader_nvfx_ps20.dll;..\..\..\bin\shader_nvfx_ps20.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\shader_nvfx_ps20.dll;..\\..\\..\\bin\\shader_nvfx_ps20.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\shader_nvfx_ps20.dll attrib -r ..\\..\\..\\bin\\shader_nvfx_ps20.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\shader_nvfx_ps20.dll
@@ -3355,7 +3355,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\shader_nvfx_ps20.dll attrib -r ..\\..\\..\\bin\\shader_nvfx_ps20.dll
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\shader_nvfx_ps20.dll
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}shader_nvfx_ps20.pdb" copy "${OUTPUT_DIRECTORY}shader_nvfx_ps20.pdb" ..\\..\\..\\bin\\shader_nvfx_ps20.pdb
-        COMMENT "Publishing to target directory (..\..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\..\\bin\\)..."
     )
 endif()
 

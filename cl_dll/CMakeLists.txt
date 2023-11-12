@@ -1411,7 +1411,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT ".\..\..\hl2\bin\client.dll;.\..\..\hl2\bin\client.pdb;%(Outputs)"
+        OUTPUT ".\\..\\..\\hl2\\bin\\client.dll;.\\..\\..\\hl2\\bin\\client.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist .\\..\\..\\hl2\\bin\\client.dll attrib -r .\\..\\..\\hl2\\bin\\client.dll
         COMMAND    $<CONFIG:Debug> copy "${OUTPUT_DIRECTORY}client.dll" .\\..\\..\\hl2\\bin
@@ -1419,7 +1419,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist .\\..\\..\\hl2\\bin\\client.dll attrib -r .\\..\\..\\hl2\\bin\\client.dll
         COMMAND  $<CONFIG:Release> copy "${OUTPUT_DIRECTORY}client.dll" .\\..\\..\\hl2\\bin
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" copy "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\hl2\\bin\\client.pdb"
-        COMMENT "Copying to hl2\bin"
+        COMMENT "Copying to hl2\\bin"
     )
 endif()
 
@@ -2926,7 +2926,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT ".\..\..\cstrike\bin\client.dll;%(Outputs)"
+        OUTPUT ".\\..\\..\\cstrike\\bin\\client.dll;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist .\\..\\..\\tf2\\bin\\client.dll attrib -r .\\..\\..\\tf2\\bin\\client.dll
         COMMAND    $<CONFIG:Debug> copy ${OUTPUT_DIRECTORY}client.dll .\\..\\..\\tf2\\bin
@@ -2937,11 +2937,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND $<CONFIG:Template> if exist .\\..\\..\\tf2\\bin\\client.dll attrib -r .\\..\\..\\tf2\\bin\\client.dll
         COMMAND $<CONFIG:Template> copy ${OUTPUT_DIRECTORY}client.dll .\\..\\..\\tf2\\bin
         COMMAND $<CONFIG:Template> if exist ${OUTPUT_DIRECTORY}client.pdb copy ${OUTPUT_DIRECTORY}client.pdb .\\..\\..\\tf2\\bin\\client.pdb
-        COMMENT "Copying to cstrike\bin"
+        COMMENT "Copying to cstrike\\bin"
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT ".\..\..\cstrike\bin\client.dll;%(Outputs)"
+        OUTPUT ".\\..\\..\\cstrike\\bin\\client.dll;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist .\\..\\..\\hl1\\bin\\client.dll attrib -r .\\..\\..\\hl1\\bin\\client.dll
         COMMAND    $<CONFIG:Debug> copy "${OUTPUT_DIRECTORY}client.dll" .\\..\\..\\hl1\\bin
@@ -2951,7 +2951,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" copy "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\hl1\\bin\\client.pdb"
         COMMAND $<CONFIG:Template> if exist .\\..\\..\\cstrike\\bin\\client.dll attrib -r .\\..\\..\\cstrike\\bin\\client.dll
         COMMAND $<CONFIG:Template> copy ${OUTPUT_DIRECTORY}client.dll .\\..\\..\\cstrike\\bin
-        COMMENT "Copying to cstrike\bin"
+        COMMENT "Copying to cstrike\\bin"
     )
 endif()
 
@@ -4444,7 +4444,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT ".\..\..\cstrike\bin\client.dll;.\..\..\cstrike\bin\client.pdb;%(Outputs)"
+        OUTPUT ".\\..\\..\\cstrike\\bin\\client.dll;.\\..\\..\\cstrike\\bin\\client.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist .\\..\\..\\cstrike\\bin\\client.dll attrib -r .\\..\\..\\cstrike\\bin\\client.dll
         COMMAND    $<CONFIG:Debug> copy "${OUTPUT_DIRECTORY}client.dll" .\\..\\..\\cstrike\\bin
@@ -4452,7 +4452,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist .\\..\\..\\cstrike\\bin\\client.dll attrib -r .\\..\\..\\cstrike\\bin\\client.dll
         COMMAND  $<CONFIG:Release> copy "${OUTPUT_DIRECTORY}client.dll" .\\..\\..\\cstrike\\bin
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" copy "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\cstrike\\bin\\client.pdb"
-        COMMENT "Copying to cstrike\bin"
+        COMMENT "Copying to cstrike\\bin"
     )
 endif()
 
@@ -6228,7 +6228,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT ".\..\..\tf2\bin\client.dll;.\..\..\tf2\bin\client.pdb;%(Outputs)"
+        OUTPUT ".\\..\\..\\tf2\\bin\\client.dll;.\\..\\..\\tf2\\bin\\client.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist .\\..\\..\\tf2\\bin\\client.dll attrib -r .\\..\\..\\tf2\\bin\\client.dll
         COMMAND    $<CONFIG:Debug> copy "${OUTPUT_DIRECTORY}client.dll" .\\..\\..\\tf2\\bin
@@ -6236,7 +6236,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist .\\..\\..\\tf2\\bin\\client.dll attrib -r .\\..\\..\\tf2\\bin\\client.dll
         COMMAND  $<CONFIG:Release> copy "${OUTPUT_DIRECTORY}client.dll" .\\..\\..\\tf2\\bin
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" copy "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\tf2\\bin\\client.pdb"
-        COMMENT "Copying to tf2\bin"
+        COMMENT "Copying to tf2\\bin"
     )
 endif()
 

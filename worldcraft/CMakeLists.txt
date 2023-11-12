@@ -1268,7 +1268,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\bin\wc.exe;..\..\bin\wc.pdb;%(Outputs)"
+        OUTPUT "..\\..\\bin\\wc.exe;..\\..\\bin\\wc.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\wc.exe attrib -r ..\\..\\bin\\wc.exe
         COMMAND    $<CONFIG:Debug> if exist "${OUTPUT_DIRECTORY}wc.exe" copy "${OUTPUT_DIRECTORY}wc.exe" ..\\..\\bin
@@ -1280,7 +1280,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\bin\wc.exe;..\..\bin\wc.pdb;%(Outputs)"
+        OUTPUT "..\\..\\bin\\wc.exe;..\\..\\bin\\wc.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\wc.exe attrib -r ..\\..\\bin\\wc.exe
         COMMAND    $<CONFIG:Debug> if exist "${OUTPUT_DIRECTORY}wc.exe" copy "${OUTPUT_DIRECTORY}wc.exe" ..\\..\\bin

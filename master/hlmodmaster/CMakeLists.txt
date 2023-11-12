@@ -218,7 +218,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "$(ProjectDir)..\..\..\bin\$(TargetName).exe;$(ProjectDir)..\..\..\bin\$(TargetName).pdb;%(Outputs)"
+        OUTPUT "$(ProjectDir)..\\..\\..\\bin\\$(TargetName).exe;$(ProjectDir)..\\..\\..\\bin\\$(TargetName).pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\..\\bin\\${TARGET_NAME}.exe"
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\bin\\${TARGET_NAME}.pdb"
@@ -227,7 +227,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "$(ProjectDir)..\..\..\bin\$(TargetName).exe;$(ProjectDir)..\..\..\bin\$(TargetName).pdb;%(Outputs)"
+        OUTPUT "$(ProjectDir)..\\..\\..\\bin\\$(TargetName).exe;$(ProjectDir)..\\..\\..\\bin\\$(TargetName).pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\..\\bin\\${TARGET_NAME}.exe"
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\bin\\${TARGET_NAME}.pdb"

@@ -351,7 +351,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\shaderapidx9.dll;..\..\..\bin\shaderapidx9.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\shaderapidx9.dll;..\\..\\..\\bin\\shaderapidx9.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\shaderapidx9.dll attrib -r ..\\..\\..\\bin\\shaderapidx9.dll
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\shaderapidx9.dll
@@ -365,7 +365,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\shaderapidx9.dll;..\..\..\bin\shaderapidx9.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\shaderapidx9.dll;..\\..\\..\\bin\\shaderapidx9.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\shaderapidx9.dll attrib -r ..\\..\\..\\bin\\shaderapidx9.dll
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\shaderapidx9.dll

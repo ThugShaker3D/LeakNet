@@ -586,7 +586,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\bin\MaterialSystem.dll;..\..\bin\MaterialSystem.pdb;%(Outputs)"
+        OUTPUT "..\\..\\bin\\MaterialSystem.dll;..\\..\\bin\\MaterialSystem.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\MaterialSystem.dll attrib -r ..\\..\\bin\\MaterialSystem.dll
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\MaterialSystem.pdb attrib -r ..\\..\\bin\\MaterialSystem.pdb
@@ -599,7 +599,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\bin\MaterialSystem.dll;..\..\bin\MaterialSystem.pdb;%(Outputs)"
+        OUTPUT "..\\..\\bin\\MaterialSystem.dll;..\\..\\bin\\MaterialSystem.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\MaterialSystem.dll attrib -r ..\\..\\bin\\MaterialSystem.dll
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\MaterialSystem.pdb attrib -r ..\\..\\bin\\MaterialSystem.pdb

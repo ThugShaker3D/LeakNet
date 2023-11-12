@@ -341,7 +341,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\bin\launcher.dll;..\..\bin\launcher.pdb;%(Outputs)"
+        OUTPUT "..\\..\\bin\\launcher.dll;..\\..\\bin\\launcher.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> attrib -r ..\\..\\bin\\launcher.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\bin\\launcher.dll
@@ -352,7 +352,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\bin\launcher.dll;..\..\bin\launcher.pdb;%(Outputs)"
+        OUTPUT "..\\..\\bin\\launcher.dll;..\\..\\bin\\launcher.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> attrib -r ..\\..\\bin\\launcher.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\bin\\launcher.dll
@@ -383,16 +383,16 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
             "wsock32;"
             "odbc32;"
             "odbccp32;"
-            "..\dx8sdk\lib\dinput8;"
-            "..\dx8sdk\lib\ddraw"
+            "..\\dx8sdk\\lib\\dinput8;"
+            "..\\dx8sdk\\lib\\ddraw"
         ">"
         "$<$<CONFIG:Release>:"
             "winmm;"
             "wsock32;"
             "odbc32;"
             "odbccp32;"
-            "..\dx8sdk\lib\dinput8;"
-            "..\dx8sdk\lib\ddraw"
+            "..\\dx8sdk\\lib\\dinput8;"
+            "..\\dx8sdk\\lib\\ddraw"
         ">"
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
@@ -402,16 +402,16 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
             "wsock32;"
             "odbc32;"
             "odbccp32;"
-            "..\dx8sdk\lib\dinput8;"
-            "..\dx8sdk\lib\ddraw"
+            "..\\dx8sdk\\lib\\dinput8;"
+            "..\\dx8sdk\\lib\\ddraw"
         ">"
         "$<$<CONFIG:Release>:"
             "winmm;"
             "wsock32;"
             "odbc32;"
             "odbccp32;"
-            "..\dx8sdk\lib\dinput8;"
-            "..\dx8sdk\lib\ddraw"
+            "..\\dx8sdk\\lib\\dinput8;"
+            "..\\dx8sdk\\lib\\ddraw"
         ">"
     )
 endif()

@@ -263,7 +263,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\lib\public\$(TargetName).lib;%(Outputs)"
+        OUTPUT "..\\..\\lib\\public\\$(TargetName).lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist "..\\..\\lib\\public\\${TARGET_NAME}.lib" attrib -r "..\\..\\lib\\public\\${TARGET_NAME}.lib"
         COMMAND    $<CONFIG:Debug> if exist "${OUTPUT_DIRECTORY}game_controls.lib" copy "${OUTPUT_DIRECTORY}game_controls.lib" ..\\..\\lib\\public
@@ -274,7 +274,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\lib\public\$(TargetName).lib;%(Outputs)"
+        OUTPUT "..\\..\\lib\\public\\$(TargetName).lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist "..\\..\\lib\\public\\${TARGET_NAME}.lib" attrib -r "..\\..\\lib\\public\\${TARGET_NAME}.lib"
         COMMAND    $<CONFIG:Debug> if exist "${OUTPUT_DIRECTORY}game_controls.lib" copy "${OUTPUT_DIRECTORY}game_controls.lib" ..\\..\\lib\\public

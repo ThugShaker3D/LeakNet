@@ -417,7 +417,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "$(ProjectDir)..\..\tf2\bin\$(TargetName).dll;$(ProjectDir)..\..\tf2\bin\$(TargetName).pdb;$(ProjectDir)..\..\hl2\bin\$(TargetName).dll;$(ProjectDir)..\..\hl2\bin\$(TargetName).pdb;$(ProjectDir)..\..\hl1\bin\$(TargetName).dll;$(ProjectDir)..\..\hl1\bin\$(TargetName).pdb;$(ProjectDir)..\..\cstrike\bin\$(TargetName).dll;$(ProjectDir)..\..\cstrike\bin\$(TargetName).pdb;%(Outputs)"
+        OUTPUT "$(ProjectDir)..\\..\\tf2\\bin\\$(TargetName).dll;$(ProjectDir)..\\..\\tf2\\bin\\$(TargetName).pdb;$(ProjectDir)..\\..\\hl2\\bin\\$(TargetName).dll;$(ProjectDir)..\\..\\hl2\\bin\\$(TargetName).pdb;$(ProjectDir)..\\..\\hl1\\bin\\$(TargetName).dll;$(ProjectDir)..\\..\\hl1\\bin\\$(TargetName).pdb;$(ProjectDir)..\\..\\cstrike\\bin\\$(TargetName).dll;$(ProjectDir)..\\..\\cstrike\\bin\\$(TargetName).pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\tf2\\bin\\${TARGET_NAME}.dll" attrib -r "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\tf2\\bin\\${TARGET_NAME}.dll"
         COMMAND    $<CONFIG:Debug> if not exist "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\tf2\\bin\\" mkdir "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\tf2\\bin\\"
@@ -454,7 +454,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "$(ProjectDir)..\..\tf2\bin\$(TargetName).dll;$(ProjectDir)..\..\tf2\bin\$(TargetName).pdb;$(ProjectDir)..\..\hl2\bin\$(TargetName).dll;$(ProjectDir)..\..\hl2\bin\$(TargetName).pdb;$(ProjectDir)..\..\hl1\bin\$(TargetName).dll;$(ProjectDir)..\..\hl1\bin\$(TargetName).pdb;$(ProjectDir)..\..\cstrike\bin\$(TargetName).dll;$(ProjectDir)..\..\cstrike\bin\$(TargetName).pdb;%(Outputs)"
+        OUTPUT "$(ProjectDir)..\\..\\tf2\\bin\\$(TargetName).dll;$(ProjectDir)..\\..\\tf2\\bin\\$(TargetName).pdb;$(ProjectDir)..\\..\\hl2\\bin\\$(TargetName).dll;$(ProjectDir)..\\..\\hl2\\bin\\$(TargetName).pdb;$(ProjectDir)..\\..\\hl1\\bin\\$(TargetName).dll;$(ProjectDir)..\\..\\hl1\\bin\\$(TargetName).pdb;$(ProjectDir)..\\..\\cstrike\\bin\\$(TargetName).dll;$(ProjectDir)..\\..\\cstrike\\bin\\$(TargetName).pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\tf2\\bin\\${TARGET_NAME}.dll" attrib -r "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\tf2\\bin\\${TARGET_NAME}.dll"
         COMMAND    $<CONFIG:Debug> if not exist "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\tf2\\bin\\" mkdir "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\tf2\\bin\\"

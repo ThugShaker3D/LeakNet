@@ -319,7 +319,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\bin\studiorender.dll;..\..\bin\studiorender.pdb;%(Outputs)"
+        OUTPUT "..\\..\\bin\\studiorender.dll;..\\..\\bin\\studiorender.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\studiorender.dll attrib -r ..\\..\\bin\\studiorender.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\bin\\studiorender.dll
@@ -333,7 +333,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\bin\studiorender.dll;..\..\bin\studiorender.pdb;%(Outputs)"
+        OUTPUT "..\\..\\bin\\studiorender.dll;..\\..\\bin\\studiorender.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\studiorender.dll attrib -r ..\\..\\bin\\studiorender.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\bin\\studiorender.dll

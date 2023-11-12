@@ -241,7 +241,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\lib\public\appframework.lib;%(Outputs)"
+        OUTPUT "..\\lib\\public\\appframework.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\lib\\public\\appframework.lib attrib -r ..\\lib\\public\\appframework.lib
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\lib\\public\\appframework.lib
@@ -249,11 +249,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> if exist ..\\lib\\public\\appframework.lib attrib -r ..\\lib\\public\\appframework.lib
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\lib\\public\\appframework.lib
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}appframework.pdb" copy "${OUTPUT_DIRECTORY}appframework.pdb" ..\\lib\\public\\appframework.pdb
-        COMMENT "Publishing to target directory (..\lib\public\)..."
+        COMMENT "Publishing to target directory (..\\lib\\public\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\lib\public\appframework.lib;%(Outputs)"
+        OUTPUT "..\\lib\\public\\appframework.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\lib\\public\\appframework.lib attrib -r ..\\lib\\public\\appframework.lib
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\lib\\public\\appframework.lib
@@ -261,7 +261,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist ..\\lib\\public\\appframework.lib attrib -r ..\\lib\\public\\appframework.lib
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\lib\\public\\appframework.lib
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}appframework.pdb" copy "${OUTPUT_DIRECTORY}appframework.pdb" ..\\lib\\public\\appframework.pdb
-        COMMENT "Publishing to target directory (..\lib\public\)..."
+        COMMENT "Publishing to target directory (..\\lib\\public\\)..."
     )
 endif()
 

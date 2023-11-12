@@ -276,7 +276,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\vvis.exe;..\..\..\bin\vvis.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\vvis.exe;..\\..\\..\\bin\\vvis.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist "..\\..\\..\\bin\\${TARGET_NAME}.exe" attrib -r "..\\..\\..\\bin\\${TARGET_NAME}.exe"
         COMMAND    $<CONFIG:Debug> if exist "${OUTPUT_DIRECTORY}vvis.exe" copy "${OUTPUT_DIRECTORY}vvis.exe" ..\\..\\..\\bin\\vvis.exe
@@ -287,7 +287,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\vvis.exe;..\..\..\bin\vvis.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\vvis.exe;..\\..\\..\\bin\\vvis.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist "..\\..\\..\\bin\\${TARGET_NAME}.exe" attrib -r "..\\..\\..\\bin\\${TARGET_NAME}.exe"
         COMMAND    $<CONFIG:Debug> if exist "${OUTPUT_DIRECTORY}vvis.exe" copy "${OUTPUT_DIRECTORY}vvis.exe" ..\\..\\..\\bin\\vvis.exe

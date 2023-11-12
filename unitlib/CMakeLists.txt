@@ -275,7 +275,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\bin\unitlib.dll;..\..\bin\unitlib.pdb;..\lib\public\unitlib.lib;%(Outputs)"
+        OUTPUT "..\\..\\bin\\unitlib.dll;..\\..\\bin\\unitlib.pdb;..\\lib\\public\\unitlib.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\unitlib.dll attrib -r ..\\..\\bin\\unitlib.dll
         COMMAND    $<CONFIG:Debug> if not exist ..\\..\\bin\\ mkdir ..\\..\\bin\\
@@ -289,11 +289,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}unitlib.pdb" copy "${OUTPUT_DIRECTORY}unitlib.pdb" ..\\..\\bin\\unitlib.pdb
         COMMAND  $<CONFIG:Release> if exist ..\\lib\\public\\unitlib.lib attrib -r ..\\lib\\public\\unitlib.lib
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}unitlib.lib" copy "${OUTPUT_DIRECTORY}unitlib.lib" ..\\lib\\public\\unitlib.lib
-        COMMENT "Publishing to target directory (..\..\bin) ..."
+        COMMENT "Publishing to target directory (..\\..\\bin) ..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\bin\unitlib.dll;..\..\bin\unitlib.pdb;..\lib\public\unitlib.lib;%(Outputs)"
+        OUTPUT "..\\..\\bin\\unitlib.dll;..\\..\\bin\\unitlib.pdb;..\\lib\\public\\unitlib.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\unitlib.dll attrib -r ..\\..\\bin\\unitlib.dll
         COMMAND    $<CONFIG:Debug> if not exist ..\\..\\bin\\ mkdir ..\\..\\bin\\
@@ -307,7 +307,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}unitlib.pdb" copy "${OUTPUT_DIRECTORY}unitlib.pdb" ..\\..\\bin\\unitlib.pdb
         COMMAND  $<CONFIG:Release> if exist ..\\lib\\public\\unitlib.lib attrib -r ..\\lib\\public\\unitlib.lib
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}unitlib.lib" copy "${OUTPUT_DIRECTORY}unitlib.lib" ..\\lib\\public\\unitlib.lib
-        COMMENT "Publishing to target directory (..\..\bin) ..."
+        COMMENT "Publishing to target directory (..\\..\\bin) ..."
     )
 endif()
 

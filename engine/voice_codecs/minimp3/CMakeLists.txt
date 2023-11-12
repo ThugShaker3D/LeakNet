@@ -287,7 +287,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\..\bin\vaudio_minimp3.dll;..\..\..\..\bin\vaudio_minimp3.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\..\\bin\\vaudio_minimp3.dll;..\\..\\..\\..\\bin\\vaudio_minimp3.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> call ..\\..\\..\\filecopy.bat "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\..\\bin\\vaudio_minimp3.dll
         COMMAND    $<CONFIG:Debug> call ..\\..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" ..\\..\\..\\..\\bin\\vaudio_minimp3.pdb
@@ -296,7 +296,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\..\bin\vaudio_minimp3.dll;..\..\..\..\bin\vaudio_minimp3.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\..\\bin\\vaudio_minimp3.dll;..\\..\\..\\..\\bin\\vaudio_minimp3.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> call ..\\..\\..\\filecopy.bat "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\..\\bin\\vaudio_minimp3.dll
         COMMAND    $<CONFIG:Debug> call ..\\..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" ..\\..\\..\\..\\bin\\vaudio_minimp3.pdb

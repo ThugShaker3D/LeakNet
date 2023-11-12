@@ -287,7 +287,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\TrackerServer\\$(TargetName)$(TargetExt);..\\..\\..\\TrackerServer\\$(TargetName).pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\..\\TrackerServer\\${TARGET_NAME}$ENV{TargetExt}"
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\TrackerServer\\${TARGET_NAME}.pdb"
@@ -296,7 +296,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\TrackerServer\$(TargetName)$(TargetExt);..\..\..\TrackerServer\$(TargetName).pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\TrackerServer\\$(TargetName)$(TargetExt);..\\..\\..\\TrackerServer\\$(TargetName).pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" "$<SHELL_PATH:${CMAKE_CURRENT_SOURCE_DIR}/>..\\..\\..\\TrackerServer\\${TARGET_NAME}$ENV{TargetExt}"
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\TrackerServer\\${TARGET_NAME}.pdb"
@@ -317,14 +317,14 @@ add_dependencies(${PROJECT_NAME}
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     set(ADDITIONAL_LIBRARY_DEPENDENCIES
         "$<$<CONFIG:Debug>:"
-            "$(ProjectDir)..\..\lib\common\libmysql;"
+            "$(ProjectDir)..\\..\\lib\\common\\libmysql;"
             "wsock32;"
-            "$(ProjectDir)..\..\lib\common\mysqlpp;"
+            "$(ProjectDir)..\\..\\lib\\common\\mysqlpp;"
             "odbc32;"
             "odbccp32"
         ">"
         "$<$<CONFIG:Release>:"
-            "..\..\utils\mysql\lib\mysql++;"
+            "..\\..\\utils\\mysql\\lib\\mysql++;"
             "odbc32;"
             "odbccp32"
         ">"
@@ -332,14 +332,14 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     set(ADDITIONAL_LIBRARY_DEPENDENCIES
         "$<$<CONFIG:Debug>:"
-            "$(ProjectDir)..\..\lib\common\libmysql;"
+            "$(ProjectDir)..\\..\\lib\\common\\libmysql;"
             "wsock32;"
-            "$(ProjectDir)..\..\lib\common\mysqlpp;"
+            "$(ProjectDir)..\\..\\lib\\common\\mysqlpp;"
             "odbc32;"
             "odbccp32"
         ">"
         "$<$<CONFIG:Release>:"
-            "..\..\utils\mysql\lib\mysql++;"
+            "..\\..\\utils\\mysql\\lib\\mysql++;"
             "odbc32;"
             "odbccp32"
         ">"

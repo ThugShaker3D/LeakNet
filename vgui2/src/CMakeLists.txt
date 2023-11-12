@@ -350,7 +350,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\vgui2.dll;..\..\..\bin\vgui2.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\vgui2.dll;..\\..\\..\\bin\\vgui2.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\vgui2.dll attrib -r ..\\..\\..\\bin\\vgui2.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\vgui2.dll
@@ -361,7 +361,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\vgui2.dll;..\..\..\bin\vgui2.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\vgui2.dll;..\\..\\..\\bin\\vgui2.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\vgui2.dll attrib -r ..\\..\\..\\bin\\vgui2.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\vgui2.dll

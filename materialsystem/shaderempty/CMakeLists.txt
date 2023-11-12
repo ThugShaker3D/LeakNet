@@ -278,7 +278,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\shaderapiempty.dll;..\..\..\bin\shaderapiempty.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\shaderapiempty.dll;..\\..\\..\\bin\\shaderapiempty.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\shaderapiempty.dll attrib -r ..\\..\\..\\bin\\shaderapiempty.dll
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\shaderapiempty.dll
@@ -289,7 +289,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\shaderapiempty.dll;..\..\..\bin\shaderapiempty.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\shaderapiempty.dll;..\\..\\..\\bin\\shaderapiempty.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\shaderapiempty.dll attrib -r ..\\..\\..\\bin\\shaderapiempty.dll
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\shaderapiempty.dll

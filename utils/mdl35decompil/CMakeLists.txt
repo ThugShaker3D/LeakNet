@@ -266,7 +266,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\mdl35decompil.exe;..\..\..\bin\mdl35decompil.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\mdl35decompil.exe;..\\..\\..\\bin\\mdl35decompil.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\mdl35decompil.exe attrib -r ..\\..\\..\\bin\\mdl35decompil.exe
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\mdl35decompil.exe
@@ -277,11 +277,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND $<CONFIG:Template> if exist ..\\..\\..\\bin\\mdl35decompil.exe attrib -r ..\\..\\..\\bin\\mdl35decompil.exe
         COMMAND $<CONFIG:Template> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\mdl35decompil.exe
         COMMAND $<CONFIG:Template> if exist "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" copy "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\bin\\${TARGET_NAME}.pdb"
-        COMMENT "copy to ..\..\..\bin\mdl35decompil.exe"
+        COMMENT "copy to ..\\..\\..\\bin\\mdl35decompil.exe"
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\mdl35decompil.exe;..\..\..\bin\mdl35decompil.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\mdl35decompil.exe;..\\..\\..\\bin\\mdl35decompil.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\mdl35decompil.exe attrib -r ..\\..\\..\\bin\\mdl35decompil.exe
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\mdl35decompil.exe
@@ -292,7 +292,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND $<CONFIG:Template> if exist ..\\..\\..\\bin\\mdl35decompil.exe attrib -r ..\\..\\..\\bin\\mdl35decompil.exe
         COMMAND $<CONFIG:Template> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\mdl35decompil.exe
         COMMAND $<CONFIG:Template> if exist "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" copy "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\bin\\${TARGET_NAME}.pdb"
-        COMMENT "copy to ..\..\..\bin\mdl35decompil.exe"
+        COMMENT "copy to ..\\..\\..\\bin\\mdl35decompil.exe"
     )
 endif()
 

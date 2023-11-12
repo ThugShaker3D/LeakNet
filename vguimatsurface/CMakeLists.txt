@@ -374,7 +374,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\bin\vguimatsurface.dll;..\..\bin\vguimatsurface.pdb;%(Outputs)"
+        OUTPUT "..\\..\\bin\\vguimatsurface.dll;..\\..\\bin\\vguimatsurface.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\vguimatsurface.dll attrib -r ..\\..\\bin\\vguimatsurface.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\bin\\vguimatsurface.dll
@@ -382,11 +382,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\bin\\vguimatsurface.dll attrib -r ..\\..\\bin\\vguimatsurface.dll
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\bin\\vguimatsurface.dll
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}vguimatsurface.pdb" copy "${OUTPUT_DIRECTORY}vguimatsurface.pdb" ..\\..\\bin\\vguimatsurface.pdb
-        COMMENT "Publishing to target directory (..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\bin\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\bin\vguimatsurface.dll;..\..\bin\vguimatsurface.pdb;%(Outputs)"
+        OUTPUT "..\\..\\bin\\vguimatsurface.dll;..\\..\\bin\\vguimatsurface.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\vguimatsurface.dll attrib -r ..\\..\\bin\\vguimatsurface.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\bin\\vguimatsurface.dll
@@ -394,7 +394,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\bin\\vguimatsurface.dll attrib -r ..\\..\\bin\\vguimatsurface.dll
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\bin\\vguimatsurface.dll
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}vguimatsurface.pdb" copy "${OUTPUT_DIRECTORY}vguimatsurface.pdb" ..\\..\\bin\\vguimatsurface.pdb
-        COMMENT "Publishing to target directory (..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\bin\\)..."
     )
 endif()
 

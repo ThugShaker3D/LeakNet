@@ -276,7 +276,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\..\lib\common\hk_base.lib;%(Outputs)"
+        OUTPUT "..\\..\\..\\..\\lib\\common\\hk_base.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\..\\lib\\common\\hk_base.lib attrib -r ..\\..\\..\\..\\lib\\common\\hk_base.lib
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\..\\lib\\common\\hk_base.lib
@@ -287,7 +287,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\..\lib\common\hk_base.lib;%(Outputs)"
+        OUTPUT "..\\..\\..\\..\\lib\\common\\hk_base.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\..\\lib\\common\\hk_base.lib attrib -r ..\\..\\..\\..\\lib\\common\\hk_base.lib
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\..\\lib\\common\\hk_base.lib

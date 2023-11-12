@@ -309,7 +309,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\FileSystem_Stdio.dll;..\..\..\bin\FileSystem_Stdio.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\FileSystem_Stdio.dll;..\\..\\..\\bin\\FileSystem_Stdio.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\FileSystem_Stdio.dll attrib -r ..\\..\\..\\bin\\FileSystem_Stdio.dll
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\FileSystem_Stdio.dll
@@ -320,7 +320,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\FileSystem_Stdio.dll;..\..\..\bin\FileSystem_Stdio.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\FileSystem_Stdio.dll;..\\..\\..\\bin\\FileSystem_Stdio.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\FileSystem_Stdio.dll attrib -r ..\\..\\..\\bin\\FileSystem_Stdio.dll
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\FileSystem_Stdio.dll
@@ -699,7 +699,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\FileSystem_Steam.dll;..\..\..\bin\FileSystem_Steam.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\FileSystem_Steam.dll;..\\..\\..\\bin\\FileSystem_Steam.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\FileSystem_Steam.dll attrib -r ..\\..\\..\\bin\\FileSystem_Steam.dll
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\FileSystem_Steam.dll
@@ -710,7 +710,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\FileSystem_Steam.dll;..\..\..\bin\FileSystem_Steam.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\FileSystem_Steam.dll;..\\..\\..\\bin\\FileSystem_Steam.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\FileSystem_Steam.dll attrib -r ..\\..\\..\\bin\\FileSystem_Steam.dll
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\FileSystem_Steam.dll

@@ -281,7 +281,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\bin\vstdlib.dll;..\..\bin\vstdlib.pdb;..\lib\public\vstdlib.lib;%(Outputs)"
+        OUTPUT "..\\..\\bin\\vstdlib.dll;..\\..\\bin\\vstdlib.pdb;..\\lib\\public\\vstdlib.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\vstdlib.dll attrib -r ..\\..\\bin\\vstdlib.dll
         COMMAND    $<CONFIG:Debug> if not exist ..\\..\\bin\\ mkdir ..\\..\\bin\\
@@ -297,11 +297,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}vstdlib.pdb" copy "${OUTPUT_DIRECTORY}vstdlib.pdb" ..\\..\\bin\\vstdlib.pdb
         COMMAND  $<CONFIG:Release> if exist ..\\lib\\public\\vstdlib.lib attrib -r ..\\lib\\public\\vstdlib.lib
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}vstdlib.lib" copy "${OUTPUT_DIRECTORY}vstdlib.lib" ..\\lib\\public\\vstdlib.lib
-        COMMENT "Publishing to target directory (..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\bin\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\bin\vstdlib.dll;..\..\bin\vstdlib.pdb;..\lib\public\vstdlib.lib;%(Outputs)"
+        OUTPUT "..\\..\\bin\\vstdlib.dll;..\\..\\bin\\vstdlib.pdb;..\\lib\\public\\vstdlib.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\vstdlib.dll attrib -r ..\\..\\bin\\vstdlib.dll
         COMMAND    $<CONFIG:Debug> if not exist ..\\..\\bin\\ mkdir ..\\..\\bin\\
@@ -317,7 +317,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}vstdlib.pdb" copy "${OUTPUT_DIRECTORY}vstdlib.pdb" ..\\..\\bin\\vstdlib.pdb
         COMMAND  $<CONFIG:Release> if exist ..\\lib\\public\\vstdlib.lib attrib -r ..\\lib\\public\\vstdlib.lib
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}vstdlib.lib" copy "${OUTPUT_DIRECTORY}vstdlib.lib" ..\\lib\\public\\vstdlib.lib
-        COMMENT "Publishing to target directory (..\..\bin\)..."
+        COMMENT "Publishing to target directory (..\\..\\bin\\)..."
     )
 endif()
 

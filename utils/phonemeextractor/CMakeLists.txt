@@ -321,7 +321,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\phonemeextractors\$(TargetName).dll;..\..\..\bin\phonemeextractors\$(TargetName).pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\phonemeextractors\\$(TargetName).dll;..\\..\\..\\bin\\phonemeextractors\\$(TargetName).pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist "..\\..\\..\\bin\\phonemeextractors\\${TARGET_NAME}.dll" attrib -r "..\\..\\..\\bin\\phonemeextractors\\${TARGET_NAME}.dll"
         COMMAND    $<CONFIG:Debug> if not exist ..\\..\\..\\bin\\phonemeextractors\\ mkdir ..\\..\\..\\bin\\phonemeextractors\\
@@ -334,7 +334,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\phonemeextractors\$(TargetName).dll;..\..\..\bin\phonemeextractors\$(TargetName).pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\phonemeextractors\\$(TargetName).dll;..\\..\\..\\bin\\phonemeextractors\\$(TargetName).pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist "..\\..\\..\\bin\\phonemeextractors\\${TARGET_NAME}.dll" attrib -r "..\\..\\..\\bin\\phonemeextractors\\${TARGET_NAME}.dll"
         COMMAND    $<CONFIG:Debug> if not exist ..\\..\\..\\bin\\phonemeextractors\\ mkdir ..\\..\\..\\bin\\phonemeextractors\\
@@ -739,7 +739,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\phonemeextractors\$(TargetName).dll;..\..\..\bin\phonemeextractors\$(TargetName).pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\phonemeextractors\\$(TargetName).dll;..\\..\\..\\bin\\phonemeextractors\\$(TargetName).pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist "..\\..\\..\\bin\\phonemeextractors\\${TARGET_NAME}.dll" attrib -r "..\\..\\..\\bin\\phonemeextractors\\${TARGET_NAME}.dll"
         COMMAND    $<CONFIG:Debug> if not exist ..\\..\\..\\bin\\phonemeextractors\\ mkdir ..\\..\\..\\bin\\phonemeextractors\\
@@ -752,7 +752,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\phonemeextractors\$(TargetName).dll;..\..\..\bin\phonemeextractors\$(TargetName).pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\phonemeextractors\\$(TargetName).dll;..\\..\\..\\bin\\phonemeextractors\\$(TargetName).pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist "..\\..\\..\\bin\\phonemeextractors\\${TARGET_NAME}.dll" attrib -r "..\\..\\..\\bin\\phonemeextractors\\${TARGET_NAME}.dll"
         COMMAND    $<CONFIG:Debug> if not exist ..\\..\\..\\bin\\phonemeextractors\\ mkdir ..\\..\\..\\bin\\phonemeextractors\\

@@ -253,7 +253,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\lib\vmpi\vmpi.lib;%(Outputs)"
+        OUTPUT "..\\..\\lib\\vmpi\\vmpi.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}vmpi.lib" ..\\..\\lib\\vmpi\\vmpi.lib
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\lib\\vmpi\\${TARGET_NAME}.pdb"
@@ -262,7 +262,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\lib\vmpi\vmpi.lib;%(Outputs)"
+        OUTPUT "..\\..\\lib\\vmpi\\vmpi.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}vmpi.lib" ..\\..\\lib\\vmpi\\vmpi.lib
         COMMAND    $<CONFIG:Debug> call ..\\..\\filecopy.bat "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\lib\\vmpi\\${TARGET_NAME}.pdb"

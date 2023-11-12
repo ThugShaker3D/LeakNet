@@ -335,7 +335,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\studiomdl.exe;..\..\..\bin\studiomdl.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\studiomdl.exe;..\\..\\..\\bin\\studiomdl.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\studiomdl.exe attrib -r ..\\..\\..\\bin\\studiomdl.exe
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\studiomdl.exe
@@ -343,11 +343,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\studiomdl.exe attrib -r ..\\..\\..\\bin\\studiomdl.exe
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\studiomdl.exe
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" copy "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\bin\\${TARGET_NAME}.pdb"
-        COMMENT "copy to ..\..\..\bin\studiomdl.exe"
+        COMMENT "copy to ..\\..\\..\\bin\\studiomdl.exe"
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\studiomdl.exe;..\..\..\bin\studiomdl.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\studiomdl.exe;..\\..\\..\\bin\\studiomdl.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\studiomdl.exe attrib -r ..\\..\\..\\bin\\studiomdl.exe
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\studiomdl.exe
@@ -355,7 +355,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist ..\\..\\..\\bin\\studiomdl.exe attrib -r ..\\..\\..\\bin\\studiomdl.exe
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\studiomdl.exe
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" copy "${OUTPUT_DIRECTORY}${TARGET_NAME}.pdb" "..\\..\\..\\bin\\${TARGET_NAME}.pdb"
-        COMMENT "copy to ..\..\..\bin\studiomdl.exe"
+        COMMENT "copy to ..\\..\\..\\bin\\studiomdl.exe"
     )
 endif()
 

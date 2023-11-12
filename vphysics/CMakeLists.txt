@@ -350,7 +350,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\bin\vphysics.dll;..\..\bin\vphysics.pdb;%(Outputs)"
+        OUTPUT "..\\..\\bin\\vphysics.dll;..\\..\\bin\\vphysics.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\vphysics.dll attrib -r ..\\..\\bin\\vphysics.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\bin\\vphysics.dll
@@ -365,7 +365,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\bin\vphysics.dll;..\..\bin\vphysics.pdb;%(Outputs)"
+        OUTPUT "..\\..\\bin\\vphysics.dll;..\\..\\bin\\vphysics.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\bin\\vphysics.dll attrib -r ..\\..\\bin\\vphysics.dll
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\bin\\vphysics.dll

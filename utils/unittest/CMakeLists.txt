@@ -241,7 +241,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\unittest.exe;..\..\..\bin\unittest.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\unittest.exe;..\\..\\..\\bin\\unittest.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\unittest.exe attrib -r ..\\..\\..\\bin\\unittest.exe
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\unittest.exe
@@ -253,7 +253,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\unittest.exe;..\..\..\bin\unittest.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\unittest.exe;..\\..\\..\\bin\\unittest.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\bin\\unittest.exe attrib -r ..\\..\\..\\bin\\unittest.exe
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\unittest.exe

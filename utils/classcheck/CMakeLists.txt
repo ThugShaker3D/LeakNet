@@ -266,7 +266,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\classcheck.exe;..\..\..\bin\classcheck.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\classcheck.exe;..\\..\\..\\bin\\classcheck.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist  ..\\..\\..\\bin\\classcheck.exe attrib -r ..\\..\\..\\bin\\classcheck.exe
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\classcheck.exe
@@ -277,7 +277,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\classcheck.exe;..\..\..\bin\classcheck.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\classcheck.exe;..\\..\\..\\bin\\classcheck.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist  ..\\..\\..\\bin\\classcheck.exe attrib -r ..\\..\\..\\bin\\classcheck.exe
         COMMAND    $<CONFIG:Debug> if exist "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\classcheck.exe

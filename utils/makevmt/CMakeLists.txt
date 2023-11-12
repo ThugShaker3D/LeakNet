@@ -250,7 +250,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\makevmt.exe;..\..\..\bin\makevmt.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\makevmt.exe;..\\..\\..\\bin\\makevmt.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> attrib -r ..\\..\\..\\bin\\makevmt.exe
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\makevmt.exe
@@ -261,7 +261,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\bin\makevmt.exe;..\..\..\bin\makevmt.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\bin\\makevmt.exe;..\\..\\..\\bin\\makevmt.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> attrib -r ..\\..\\..\\bin\\makevmt.exe
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\..\\..\\bin\\makevmt.exe
@@ -282,14 +282,14 @@ add_dependencies(${PROJECT_NAME}
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     set(ADDITIONAL_LIBRARY_DEPENDENCIES
         "$<$<CONFIG:Debug>:"
-            "..\..\lib\public\tier0;"
-            "..\..\lib\public\vstdlib;"
+            "..\\..\\lib\\public\\tier0;"
+            "..\\..\\lib\\public\\vstdlib;"
             "odbc32;"
             "odbccp32"
         ">"
         "$<$<CONFIG:Release>:"
-            "..\..\lib\public\tier0;"
-            "..\..\lib\public\vstdlib;"
+            "..\\..\\lib\\public\\tier0;"
+            "..\\..\\lib\\public\\vstdlib;"
             "odbc32;"
             "odbccp32"
         ">"
@@ -297,14 +297,14 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     set(ADDITIONAL_LIBRARY_DEPENDENCIES
         "$<$<CONFIG:Debug>:"
-            "..\..\lib\public\tier0;"
-            "..\..\lib\public\vstdlib;"
+            "..\\..\\lib\\public\\tier0;"
+            "..\\..\\lib\\public\\vstdlib;"
             "odbc32;"
             "odbccp32"
         ">"
         "$<$<CONFIG:Release>:"
-            "..\..\lib\public\tier0;"
-            "..\..\lib\public\vstdlib;"
+            "..\\..\\lib\\public\\tier0;"
+            "..\\..\\lib\\public\\vstdlib;"
             "odbc32;"
             "odbccp32"
         ">"

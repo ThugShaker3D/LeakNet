@@ -291,7 +291,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\..\..\lib\common\mxtk.lib;..\..\..\lib\common\mxtk.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\lib\\common\\mxtk.lib;..\\..\\..\\lib\\common\\mxtk.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\lib\\common\\mxtk.lib attrib -r ..\\..\\..\\lib\\common\\mxtk.lib
         COMMAND    $<CONFIG:Debug> copy "${OUTPUT_DIRECTORY}mxtk.lib" ..\\..\\..\\lib\\common\\mxtk.lib
@@ -302,7 +302,7 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\..\..\lib\common\mxtk.lib;..\..\..\lib\common\mxtk.pdb;%(Outputs)"
+        OUTPUT "..\\..\\..\\lib\\common\\mxtk.lib;..\\..\\..\\lib\\common\\mxtk.pdb;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\..\\..\\lib\\common\\mxtk.lib attrib -r ..\\..\\..\\lib\\common\\mxtk.lib
         COMMAND    $<CONFIG:Debug> copy "${OUTPUT_DIRECTORY}mxtk.lib" ..\\..\\..\\lib\\common\\mxtk.lib

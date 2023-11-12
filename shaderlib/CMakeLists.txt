@@ -239,7 +239,7 @@ endif()
 ################################################################################
 if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
     add_custom_command_if(
-        OUTPUT "..\lib\public\shaderlib.lib;%(Outputs)"
+        OUTPUT "..\\lib\\public\\shaderlib.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\lib\\public\\shaderlib.lib attrib -r ..\\lib\\public\\shaderlib.lib
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\lib\\public\\shaderlib.lib
@@ -247,11 +247,11 @@ if("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x64")
         COMMAND  $<CONFIG:Release> if exist ..\\lib\\public\\shaderlib.lib attrib -r ..\\lib\\public\\shaderlib.lib
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\lib\\public\\shaderlib.lib
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}shaderlib.pdb" copy "${OUTPUT_DIRECTORY}shaderlib.pdb" ..\\lib\\public\\shaderlib.pdb
-        COMMENT "Publishing to target directory (..\lib\public\)..."
+        COMMENT "Publishing to target directory (..\\lib\\public\\)..."
     )
 elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
     add_custom_command_if(
-        OUTPUT "..\lib\public\shaderlib.lib;%(Outputs)"
+        OUTPUT "..\\lib\\public\\shaderlib.lib;%(Outputs)"
         COMMANDS
         COMMAND    $<CONFIG:Debug> if exist ..\\lib\\public\\shaderlib.lib attrib -r ..\\lib\\public\\shaderlib.lib
         COMMAND    $<CONFIG:Debug> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\lib\\public\\shaderlib.lib
@@ -259,7 +259,7 @@ elseif("${CMAKE_VS_PLATFORM_NAME}" STREQUAL "x86")
         COMMAND  $<CONFIG:Release> if exist ..\\lib\\public\\shaderlib.lib attrib -r ..\\lib\\public\\shaderlib.lib
         COMMAND  $<CONFIG:Release> copy "$<SHELL_PATH:$<TARGET_FILE:${PROJECT_NAME}>>" ..\\lib\\public\\shaderlib.lib
         COMMAND  $<CONFIG:Release> if exist "${OUTPUT_DIRECTORY}shaderlib.pdb" copy "${OUTPUT_DIRECTORY}shaderlib.pdb" ..\\lib\\public\\shaderlib.pdb
-        COMMENT "Publishing to target directory (..\lib\public\)..."
+        COMMENT "Publishing to target directory (..\\lib\\public\\)..."
     )
 endif()
 
