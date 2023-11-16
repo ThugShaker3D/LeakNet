@@ -1,18 +1,6 @@
--- premake5.lua
 workspace "everything"
-   configurations { "Debug", "Release" }
+	configurations { "Debug", "Release" }
 
-project "tier0"
-   kind "SharedLib"
-   language "CC++"
-   targetdir "bin/%{cfg.buildcfg}"
+	buildpath = function(p) return "%{wks.location}/../"..p.."/" end
 
-   files { "**.h", "**.c" }
-
-   filter "configurations:Debug"
-      defines { "_DEBUG", "_WINDOWS", "_USRDLL", "TIER0_DLL_EXPORT", "_WIN32", "_CRT_SECURE_NO_WARNINGS", "%(PreprocessorDefinitions)" }
-      symbols "On"
-
-   filter "configurations:Release"
-      defines { "NDEBUG" }
-      optimize "On"
+	include "tier0"
