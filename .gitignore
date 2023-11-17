@@ -63,3 +63,8 @@ lib/
 # But not the mysql and mysql++ ones
 !/utils/mysqlpp/lib
 !/utils/mysqlpp/mysql/lib
+
+# Premake
+*.vcxproj
+*.vcxproj.filters
+*.sln
