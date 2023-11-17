@@ -26,9 +26,7 @@ project "tier0"
 		removefiles { "tier0/cpu.cpp", "tier0/platform.cpp", "tier0/security.cpp", "tier0/vcrmode.cpp" }
 
 	filter "configurations:Debug"
-		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "TIER0_DLL_EXPORT", "_WIN32", "_CRT_SECURE_NO_WARNINGS" }
-		symbols "Full"
+		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "TIER0_DLL_EXPORT", "_WIN32" }
 
 	filter "configurations:Release"
-		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "TIER0_DLL_EXPORT", "_WIN32", "_CRT_SECURE_NO_WARNINGS" }
-		optimize "Speed"
+		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "TIER0_DLL_EXPORT", "_WIN32" }
