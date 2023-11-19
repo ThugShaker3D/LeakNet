@@ -36,5 +36,6 @@ workspace "everything"
 
 
 
-	group "Low-level"
+	group "Common"
 	include "tier0"
+	include "vstdlib"
