@@ -15,6 +15,7 @@ workspace "everything"
 	vpaths {
 		["Header Files"] = { "**.h", "**.hpp" },
 		["Source Files"] = { "**.c", "**.cpp" },
+		["Shaders"] = { "**.fxc", "**.psh", "**.vsh" },
 		["*"] = "premake5.lua"
 	}
 
@@ -42,3 +43,4 @@ workspace "everything"
 	include "unitlib"
 	include "vtf"
 	include "shaderlib"
+	include "materialsystem/stdshaders"
