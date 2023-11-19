@@ -1,7 +1,7 @@
 project "tier0"
 	language "C++"
 	kind "SharedLib"
-	targetname "tier0"
+	targetname "%{prj.name}"
 	targetdir "%{cfg.buildcfg}"
 --	targetdir(buildpath("bin"))
 
@@ -60,9 +60,9 @@ project "tier0"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
-		"{COPYFILE} %{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.lib " .. src2("lib/public") .. "%{prj.targetname}.lib",
+		"{COPYFILE} %{prj.location}%{cfg.buildcfg}/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}%{cfg.buildcfg}/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}%{cfg.buildcfg}/%{prj.targetname}.lib " .. src2("lib/public") .. "%{prj.targetname}.lib",
 	}
 
 	buildoutputs {

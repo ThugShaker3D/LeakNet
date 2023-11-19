@@ -13,8 +13,8 @@ workspace "everything"
 	filter {}
 
 	vpaths {
-		["Header_Files/*"] = { "**.h", "**.hpp" },
-		["Source_Files/*"] = { "**.c", "**.cpp" },
+		["Header Files"] = { "**.h", "**.hpp" },
+		["Source Files"] = { "**.c", "**.cpp" },
 		["*"] = "premake5.lua"
 	}
 
