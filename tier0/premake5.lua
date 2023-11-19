@@ -52,11 +52,11 @@ project "tier0"
 	filter {}
 
 	filter "configurations:Debug"
-		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "TIER0_DLL_EXPORT", "_WIN32" }
+		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "TIER0_DLL_EXPORT" }
 	filter {}
 
 	filter "configurations:Release"
-		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "TIER0_DLL_EXPORT", "_WIN32" }
+		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "TIER0_DLL_EXPORT" }
 	filter {}
 
 	buildcommands {
