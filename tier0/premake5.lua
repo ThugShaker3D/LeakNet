@@ -2,18 +2,12 @@ project "tier0"
 	language "C++"
 	kind "SharedLib"
 	targetname "tier0"
---	targetdir "%{cfg.buildcfg}"
-	targetdir(buildpath("bin"))
+	targetdir "%{cfg.buildcfg}"
+--	targetdir(buildpath("bin"))
 
 --	flags {
 --		"NoCopyLocal"
 --	}
-
-	vpaths {
-		["Header_Files/*"] = { "**.h", "**.hpp" },
-		["Source_Files/*"] = { "**.c", "**.cpp" },
-		["*"] = "premake5.lua"
-	}
 
 	includedirs { src("common"), src("public") }
 	libdirs { src("lib/common"), src("lib/public") }
@@ -65,4 +59,20 @@ project "tier0"
 		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "TIER0_DLL_EXPORT", "_WIN32" }
 	filter {}
 
-	ok, err = os.copyfile("tier0.lib", src("lib/public"))
+	buildcommands {
+		"{COPYFILE} %{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.lib " .. src2("lib/public") .. "%{prj.targetname}.lib",
+	}
+
+	buildoutputs {
+		buildpath("bin") .. "/%{prj.targetname}.dll",
+		buildpath("bin") .. "/%{prj.targetname}.pdb",
+		src("lib/public") .. "/%{prj.targetname}.lib",
+	}
+
+	buildinputs {
+		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.dll",
+		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.pdb",
+		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.lib",
+	}

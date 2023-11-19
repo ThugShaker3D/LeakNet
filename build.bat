@@ -1,1 +1,1 @@
-msbuild tier0/tier0.vcxproj /p:configuration=Debug
+msbuild everything.sln /p:configuration=Debug
