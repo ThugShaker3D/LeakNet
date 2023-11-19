@@ -13,6 +13,10 @@ workspace "everything"
 	symbols "On"
 	symbolspath "$(OutDir)$(TargetName).pdb"
 
+--	flags {
+--		
+--	}
+
 	filter "configurations:Release"
 		optimize "Speed"
 
