@@ -208,3 +208,64 @@ project "stdshader_dx6"
 		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
 		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
 	}
+
+
+
+project "stdshader_dx7"
+	language "C++"
+	kind "SharedLib"
+	targetname "%{prj.name}"
+	local tdir = "%{cfg.buildcfg}_dx7"
+	targetdir(tdir)
+--	targetdir(buildpath("bin"))
+
+--	flags {
+--		"NoCopyLocal"
+--	}
+
+	includedirs { src("common"), src("public") }
+	libdirs { src("lib/common"), src("lib/public") }
+	staticruntime "On"
+
+	dependson {
+		"shaderlib",
+		"tier0",
+		"vstdlib",
+	}
+
+	-- Link a static library instead of adding it to the project
+	links {
+		"shaderlib.lib",
+		"tier0.lib",
+		"vstdlib.lib",
+	}
+
+	files {
+		"shatteredglass_dx7.cpp",
+		"vertexlitgeneric_dx7.cpp",
+
+		src("public/tier0/memoverride.cpp"),
+	}
+
+	filter "configurations:Debug"
+		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "STDSHADER_DX7_DLL_EXPORT" }
+	filter {}
+
+	filter "configurations:Release"
+		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "STDSHADER_DX7_DLL_EXPORT" }
+	filter {}
+
+	buildcommands {
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+	}
+
+	buildoutputs {
+		buildpath("bin") .. "/%{prj.targetname}.dll",
+		buildpath("bin") .. "/%{prj.targetname}.pdb",
+	}
+
+	buildinputs {
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
+	}
