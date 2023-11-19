@@ -37,19 +37,16 @@ project "vtf"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}%{cfg.buildcfg}/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
 		"{COPYFILE} %{prj.location}%{cfg.buildcfg}/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
 		"{COPYFILE} %{prj.location}%{cfg.buildcfg}/%{prj.targetname}.lib " .. src2("lib/public") .. "%{prj.targetname}.lib",
 	}
 
 	buildoutputs {
-		buildpath("bin") .. "/%{prj.targetname}.dll",
 		buildpath("bin") .. "/%{prj.targetname}.pdb",
 		src("lib/public") .. "/%{prj.targetname}.lib",
 	}
 
 	buildinputs {
-		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.dll",
 		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.pdb",
 		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.lib",
 	}
