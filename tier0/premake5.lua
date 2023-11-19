@@ -2,7 +2,8 @@ project "tier0"
 	language "C++"
 	kind "SharedLib"
 	targetname "%{prj.name}"
-	targetdir "%{cfg.buildcfg}"
+	local tdir = "%{cfg.buildcfg}"
+	targetdir(tdir)
 --	targetdir(buildpath("bin"))
 
 --	flags {
@@ -60,9 +61,9 @@ project "tier0"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}%{cfg.buildcfg}/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}%{cfg.buildcfg}/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
-		"{COPYFILE} %{prj.location}%{cfg.buildcfg}/%{prj.targetname}.lib " .. src2("lib/public") .. "%{prj.targetname}.lib",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.lib " .. src2("lib/public") .. "%{prj.targetname}.lib",
 	}
 
 	buildoutputs {
@@ -72,7 +73,7 @@ project "tier0"
 	}
 
 	buildinputs {
-		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.dll",
-		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.pdb",
-		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.lib",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.lib",
 	}

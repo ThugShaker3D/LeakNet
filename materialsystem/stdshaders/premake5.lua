@@ -2,7 +2,8 @@ project "stdshader_dbg"
 	language "C++"
 	kind "SharedLib"
 	targetname "%{prj.name}"
-	targetdir "%{cfg.buildcfg}_dbg"
+	local tdir = "%{cfg.buildcfg}_dbg"
+	targetdir(tdir)
 --	targetdir(buildpath("bin"))
 
 --	flags {
@@ -122,6 +123,88 @@ project "stdshader_dbg"
 	}
 
 	buildinputs {
-		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.dll",
-		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.pdb",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
+	}
+
+
+
+project "stdshader_dx6"
+	language "C++"
+	kind "SharedLib"
+	targetname "%{prj.name}"
+	local tdir = "%{cfg.buildcfg}_dx6"
+	targetdir(tdir)
+--	targetdir(buildpath("bin"))
+
+--	flags {
+--		"NoCopyLocal"
+--	}
+
+	includedirs { src("common"), src("public") }
+	libdirs { src("lib/common"), src("lib/public") }
+	staticruntime "On"
+
+	dependson {
+		"shaderlib",
+		"tier0",
+		"vstdlib",
+	}
+
+	-- Link a static library instead of adding it to the project
+	links {
+		"shaderlib.lib",
+		"tier0.lib",
+		"vstdlib.lib",
+	}
+
+	files {
+		"basetimesmod2xenvmap.cpp",
+		"cloud.cpp",
+		"decalbasetimeslightmapalphablendselfillum.cpp",
+		"decalmodulate.cpp",
+		"eyeball.cpp",
+		"fogsurface.cpp",
+		"lightmappedgeneric_dx6.cpp",
+		"lightmappedtwotexture.cpp",
+		"modulate_dx6.cpp",
+		"shadowbuild_dx6.cpp",
+		"shadow_dx6.cpp",
+		"skyfog.cpp",
+		"sky_dx6.cpp",
+		"sprite_dx6.cpp",
+		"unlitgeneric_dx6.cpp",
+		"unlittwotexture_dx6.cpp",
+		"vertexlitgeneric_dx6.cpp",
+		"viewalpha.cpp",
+		"volumetricfog.cpp",
+		"water_dx60.cpp",
+		"worldtwotextureblend.cpp",
+		"worldvertextransition_dx6.cpp",
+		"writez_dx6.cpp",
+
+		src("public/tier0/memoverride.cpp"),
+	}
+
+	filter "configurations:Debug"
+		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "STDSHADER_DX6_DLL_EXPORT" }
+	filter {}
+
+	filter "configurations:Release"
+		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "STDSHADER_DX6_DLL_EXPORT" }
+	filter {}
+
+	buildcommands {
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+	}
+
+	buildoutputs {
+		buildpath("bin") .. "/%{prj.targetname}.dll",
+		buildpath("bin") .. "/%{prj.targetname}.pdb",
+	}
+
+	buildinputs {
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
 	}

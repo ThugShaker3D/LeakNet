@@ -2,7 +2,8 @@ project "shaderlib"
 	language "C++"
 	kind "StaticLib"
 	targetname "%{prj.name}"
-	targetdir "%{cfg.buildcfg}"
+	local tdir = "%{cfg.buildcfg}"
+	targetdir(tdir)
 --	targetdir(buildpath("bin"))
 
 --	flags {
@@ -36,8 +37,8 @@ project "shaderlib"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}%{cfg.buildcfg}/%{prj.targetname}.pdb " .. src2("lib/public") .. "%{prj.targetname}.pdb",
-		"{COPYFILE} %{prj.location}%{cfg.buildcfg}/%{prj.targetname}.lib " .. src2("lib/public") .. "%{prj.targetname}.lib",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. src2("lib/public") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.lib " .. src2("lib/public") .. "%{prj.targetname}.lib",
 	}
 
 	buildoutputs {
@@ -46,6 +47,6 @@ project "shaderlib"
 	}
 
 	buildinputs {
-		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.pdb",
-		"%{prj.location}/%{cfg.buildcfg}/%{prj.targetname}.lib",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.lib",
 	}
