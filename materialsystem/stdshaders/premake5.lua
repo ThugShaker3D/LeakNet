@@ -845,3 +845,243 @@ project "stdshader_hdr_dx9"
 		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
 		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
 	}
+
+
+
+project "shader_nvfx"
+	language "C++"
+	kind "SharedLib"
+	targetname "%{prj.name}"
+	local tdir = "%{cfg.buildcfg}_nvfx"
+	targetdir(tdir)
+--	targetdir(buildpath("bin"))
+
+--	flags {
+--		"NoCopyLocal"
+--	}
+
+	includedirs { src("common"), src("public"), "fxctmp9_nv3x" }
+	libdirs { src("lib/common"), src("lib/public") }
+	staticruntime "On"
+
+	dependson {
+		"shaderlib",
+		"tier0",
+		"vstdlib",
+	}
+
+	-- Link a static library instead of adding it to the project
+	links {
+		"shaderlib.lib",
+		"tier0.lib",
+		"vstdlib.lib",
+	}
+
+	files {
+		"basevsshader.cpp",
+		"hsv.cpp",
+		"lightmappedgeneric.cpp",
+		"refract.cpp",
+		"shader_nvfx.cpp",
+		"shadow.cpp",
+		"shatteredglass.cpp",
+		"sky.cpp",
+		"teeth.cpp",
+		"unlitgeneric.cpp",
+		"vertexlitgeneric.cpp",
+		"water.cpp",
+		"worldvertexalpha.cpp",
+		"worldvertextransition.cpp",
+
+		src("public/bumpvects.cpp"),
+		src("public/mathlib.cpp"),
+		src("public/tier0/memoverride.cpp"),
+		src("public/vmatrix.cpp"),
+
+		"basevsshader.h",
+		"common_fxc.h",
+		"common_hlsl_cpp_consts.h",
+		"common_ps_fxc.h",
+		"common_vs_fxc.h",
+
+		"shader_nvfx.txt",
+
+		"hsv_ps20.fxc",
+		"lightmappedgeneric_ps20.fxc",
+		"lightmappedgeneric_vs20.fxc",
+		"refract_ps20.fxc",
+		"refract_vs20.fxc",
+		"screenspaceeffect_vs20.fxc",
+		"shadow_ps20.fxc",
+		"shadow_vs20.fxc",
+		"shatteredglass_ps20.fxc",
+		"shatteredglass_vs20.fxc",
+		"teeth_vs20.fxc",
+		"vertexlit_and_unlit_generic_ps20.fxc",
+		"vertexlit_and_unlit_generic_vs20.fxc",
+		"watercheap_ps20.fxc",
+		"watercheap_vs20.fxc",
+		"water_ps20.fxc",
+		"water_vs20.fxc",
+		"worldvertextransition_ps20.fxc",
+		"worldvertextransition_vs20.fxc",
+	}
+
+	filter 'files:**.fxc'
+		buildmessage "Preparing %{file.name} for %{prj.name}"
+		buildcommands {
+			src2("devtools/bin") .. "perl " .. src2("devtools/bin") .. "fxc_prep.pl -dx9 -nv3x -ps20a %{file.name}",
+		}
+		buildoutputs {
+			"fxctmp9_nv3x/%{file.basename}.inc",
+		}
+		buildinputs {
+			"common_fxc.h",
+			"common_hlsl_cpp_consts.h",
+			"common_ps_fxc.h",
+			"%{file.name}",
+		}
+	filter {}
+
+	filter "configurations:Debug"
+		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "NV3X", "shader_nvfx_DLL_EXPORT" }
+	filter {}
+
+	filter "configurations:Release"
+		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "NV3X", "shader_nvfx_DLL_EXPORT" }
+	filter {}
+
+	buildcommands {
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+	}
+
+	buildoutputs {
+		buildpath("bin") .. "/%{prj.targetname}.dll",
+		buildpath("bin") .. "/%{prj.targetname}.pdb",
+	}
+
+	buildinputs {
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
+	}
+
+
+
+project "shader_nvfx_ps20"
+	language "C++"
+	kind "SharedLib"
+	targetname "%{prj.name}"
+	local tdir = "%{cfg.buildcfg}_nvfx_ps20"
+	targetdir(tdir)
+--	targetdir(buildpath("bin"))
+
+--	flags {
+--		"NoCopyLocal"
+--	}
+
+	includedirs { src("common"), src("public"), "fxctmp9_nv3x_ps20" }
+	libdirs { src("lib/common"), src("lib/public") }
+	staticruntime "On"
+
+	dependson {
+		"shaderlib",
+		"tier0",
+		"vstdlib",
+	}
+
+	-- Link a static library instead of adding it to the project
+	links {
+		"shaderlib.lib",
+		"tier0.lib",
+		"vstdlib.lib",
+	}
+
+	files {
+		"basevsshader.cpp",
+		"hsv.cpp",
+		"lightmappedgeneric.cpp",
+		"refract.cpp",
+		"shader_nvfx.cpp",
+		"shadow.cpp",
+		"shatteredglass.cpp",
+		"sky.cpp",
+		"teeth.cpp",
+		"unlitgeneric.cpp",
+		"vertexlitgeneric.cpp",
+		"water.cpp",
+		"worldvertexalpha.cpp",
+		"worldvertextransition.cpp",
+
+		src("public/bumpvects.cpp"),
+		src("public/mathlib.cpp"),
+		src("public/tier0/memoverride.cpp"),
+		src("public/vmatrix.cpp"),
+
+		"basevsshader.h",
+		"common_fxc.h",
+		"common_hlsl_cpp_consts.h",
+		"common_ps_fxc.h",
+		"common_vs_fxc.h",
+
+		"shader_nvfx.txt",
+
+		"hsv_ps20.fxc",
+		"lightmappedgeneric_ps20.fxc",
+		"lightmappedgeneric_vs20.fxc",
+		"refract_ps20.fxc",
+		"refract_vs20.fxc",
+		"screenspaceeffect_vs20.fxc",
+		"shadow_ps20.fxc",
+		"shadow_vs20.fxc",
+		"shatteredglass_ps20.fxc",
+		"shatteredglass_vs20.fxc",
+		"teeth_vs20.fxc",
+		"vertexlit_and_unlit_generic_ps20.fxc",
+		"vertexlit_and_unlit_generic_vs20.fxc",
+		"watercheap_ps20.fxc",
+		"watercheap_vs20.fxc",
+		"water_ps20.fxc",
+		"water_vs20.fxc",
+		"worldvertextransition_ps20.fxc",
+		"worldvertextransition_vs20.fxc",
+	}
+
+	filter 'files:**.fxc'
+		buildmessage "Preparing %{file.name} for %{prj.name}"
+		buildcommands {
+			src2("devtools/bin") .. "perl " .. src2("devtools/bin") .. "fxc_prep.pl -dx9 -nv3x %{file.name}",
+		}
+		buildoutputs {
+			"fxctmp9_nv3x_ps20/%{file.basename}.inc",
+		}
+		buildinputs {
+			"common_fxc.h",
+			"common_hlsl_cpp_consts.h",
+			"common_ps_fxc.h",
+			"%{file.name}",
+		}
+	filter {}
+
+	filter "configurations:Debug"
+		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "NV3X", "PS20A", "shader_nvfx_DLL_EXPORT" }
+	filter {}
+
+	filter "configurations:Release"
+		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "NV3X", "PS20A", "shader_nvfx_DLL_EXPORT" }
+	filter {}
+
+	buildcommands {
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+	}
+
+	buildoutputs {
+		buildpath("bin") .. "/%{prj.targetname}.dll",
+		buildpath("bin") .. "/%{prj.targetname}.pdb",
+	}
+
+	buildinputs {
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
+	}
