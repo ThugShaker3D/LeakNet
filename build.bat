@@ -1,1 +1,1 @@
-msbuild everything.sln /p:configuration=Debug
+msbuild everything.sln /p:configuration=Debug /maxCpuCount
