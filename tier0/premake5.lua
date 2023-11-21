@@ -28,9 +28,6 @@ project "tier0"
 
 		"DESKey/ALGO.H",
 		"DESKey/DK2WIN32.H",
-
-		"DESKey/ALGO32.lib",
-		"DESKey/DK2WIN32.lib",
 	}
 
 	filter "system:Windows"
@@ -40,7 +37,11 @@ project "tier0"
 			"security.cpp",
 			"vcrmode.cpp",
 		}
-		links { "ws2_32" }
+		links {
+			"DESKey/ALGO32.lib",
+			"DESKey/DK2WIN32.lib",
+			"ws2_32",
+		}
 	filter {}
 	
 	filter "system:Linux"

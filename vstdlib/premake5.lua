@@ -34,8 +34,6 @@ project "vstdlib"
 		src("public/utlsymbol.cpp"),
 
 		src("public/vstdlib/**.h"),
-
-	--	src("lib/public/tier0.lib"),
 	}
 
 	filter "configurations:Debug"
