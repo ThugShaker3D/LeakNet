@@ -96,11 +96,11 @@ project "shaderdx8"
 	}
 
 	filter "configurations:Debug"
-		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "SHADERAPIDX9", "IMAGE_LOADER_NO_DXTC", "SHADER_DLL_EXPORT", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
+		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "SHADERAPIDX9", "IMAGE_LOADER_NO_DXTC", "WIN32", "SHADER_DLL_EXPORT", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
 	filter {}
 
 	filter "configurations:Release"
-		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "SHADERAPIDX9", "IMAGE_LOADER_NO_DXTC", "SHADER_DLL_EXPORT", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
+		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "SHADERAPIDX9", "IMAGE_LOADER_NO_DXTC", "WIN32", "SHADER_DLL_EXPORT", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
 	filter {}
 
 	buildcommands {

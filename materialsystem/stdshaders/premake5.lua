@@ -944,11 +944,11 @@ project "shader_nvfx"
 	filter {}
 
 	filter "configurations:Debug"
-		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "NV3X", "shader_nvfx_DLL_EXPORT" }
+		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "PS20A", "NV3X", "shader_nvfx_DLL_EXPORT" }
 	filter {}
 
 	filter "configurations:Release"
-		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "NV3X", "shader_nvfx_DLL_EXPORT" }
+		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "PS20A", "NV3X", "shader_nvfx_DLL_EXPORT" }
 	filter {}
 
 	buildcommands {
@@ -1064,11 +1064,11 @@ project "shader_nvfx_ps20"
 	filter {}
 
 	filter "configurations:Debug"
-		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "NV3X", "PS20A", "shader_nvfx_DLL_EXPORT" }
+		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "NV3X", "shader_nvfx_DLL_EXPORT" }
 	filter {}
 
 	filter "configurations:Release"
-		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "NV3X", "PS20A", "shader_nvfx_DLL_EXPORT" }
+		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "NV3X", "shader_nvfx_DLL_EXPORT" }
 	filter {}
 
 	buildcommands {

@@ -9,6 +9,7 @@ workspace "everything"
 		defines {
 			"_CRT_SECURE_NO_WARNINGS",
 			"_WIN32",
+			"_MBCS",
 		}
 	filter {}
 
