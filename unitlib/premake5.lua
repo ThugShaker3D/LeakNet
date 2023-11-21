@@ -30,11 +30,11 @@ project "unitlib"
 	}
 
 	filter "configurations:Debug"
-		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "UNITLIB_DLL_EXPORT", "_WIN32" }
+		defines { "_DEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "UNITLIB_DLL_EXPORT" }
 	filter {}
 
 	filter "configurations:Release"
-		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "UNITLIB_DLL_EXPORT", "_WIN32" }
+		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "fopen=dont_use_fopen", "UNITLIB_DLL_EXPORT" }
 	filter {}
 
 	buildcommands {
