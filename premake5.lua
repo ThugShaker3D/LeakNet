@@ -56,3 +56,4 @@ workspace "everything"
 
 	group "IVP"
 	include "ivp/havana/havok/hk_base"
+	include "ivp/havana/havok/hk_math"
