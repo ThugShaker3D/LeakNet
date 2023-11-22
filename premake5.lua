@@ -53,3 +53,6 @@ workspace "everything"
 	include "vgui2/vgui_surfacelib"
 	include "vgui2/src"
 	include "vgui2/controls"
+
+	group "IVP"
+	include "ivp/havana/havok/hk_base"
