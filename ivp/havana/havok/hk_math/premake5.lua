@@ -82,11 +82,11 @@ project "hk_math"
 	}
 
 	filter "configurations:Debug"
-		defines { "_DEBUG", "DEBUG", "WIN32", "HK_DEBUG" }
+		defines { "_DEBUG", "DEBUG", "_WINDOWS", "WIN32", "HK_DEBUG" }
 	filter {}
 
 	filter "configurations:Release"
-		defines { "NDEBUG", "WIN32","_WINDOWS" }
+		defines { "NDEBUG", "WIN32", "_WINDOWS" }
 	filter {}
 
 	buildcommands {
