@@ -54,7 +54,10 @@ workspace "everything"
 	include "vgui2/src"
 	include "vgui2/controls"
 
-	group "IVP"
+	group "Physics/IVP"
 	include "ivp/havana/havok/hk_base"
 	include "ivp/havana/havok/hk_math"
 	include "ivp/ivp_workspaces_src/win32"
+
+	group "Physics"
+	include "vphysics"
