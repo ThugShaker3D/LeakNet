@@ -55,6 +55,7 @@ workspace "everything"
 	include "vgui2/controls"
 	include "studiorender"
 	include "filesystem/filesystem_stdio"
+	include "appframework"
 
 	group "Physics/IVP"
 	include "ivp/havana/havok/hk_base"
