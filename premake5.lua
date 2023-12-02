@@ -72,3 +72,4 @@ workspace "everything"
 
 	group "Tools"
 	include "utils/vmpi"
+	include "utils/vbspinfo"
