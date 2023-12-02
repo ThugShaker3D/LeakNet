@@ -58,6 +58,7 @@ workspace "everything"
 	include "appframework"
 	include "vguimatsurface"
 	include "gameui"
+	include "tracker/serverbrowser"
 
 	group "Physics/IVP"
 	include "ivp/havana/havok/hk_base"
