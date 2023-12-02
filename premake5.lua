@@ -69,3 +69,6 @@ workspace "everything"
 
 	group "Physics"
 	include "vphysics"
+
+	group "Tools"
+	include "utils/vmpi"
