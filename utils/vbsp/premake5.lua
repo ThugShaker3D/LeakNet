@@ -13,7 +13,7 @@ project "vbsp"
 	includedirs {
 		src("public"),
 		"../common",
-		"../vmpi",
+	--	"../vmpi",
 	}
 	libdirs { src("lib/common"), src("lib/public") }
 	ignoredefaultlibraries { "LIBC" }
