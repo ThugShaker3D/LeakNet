@@ -53,7 +53,6 @@ workspace "everything"
 	include "vgui2/vgui_surfacelib"
 	include "vgui2/src"
 	include "vgui2/controls"
-	include "studiorender"
 
 	group "Physics/IVP"
 	include "ivp/havana/havok/hk_base"
