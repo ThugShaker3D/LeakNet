@@ -56,6 +56,7 @@ workspace "everything"
 	include "studiorender"
 	include "filesystem/filesystem_stdio"
 	include "appframework"
+	include "vguimatsurface"
 
 	group "Physics/IVP"
 	include "ivp/havana/havok/hk_base"
