@@ -59,6 +59,7 @@ workspace "everything"
 	include "vguimatsurface"
 	include "gameui"
 	include "tracker/serverbrowser"
+	include "engine/voice_codecs/miles"
 
 	group "Physics/IVP"
 	include "ivp/havana/havok/hk_base"
