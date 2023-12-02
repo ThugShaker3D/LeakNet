@@ -1,0 +1,68 @@
+project "minimp3"
+	language "C++"
+	kind "SharedLib"
+--	targetname "%{prj.name}"
+	targetname "vaudio_minimp3"
+	local tdir = "%{cfg.buildcfg}"
+	targetdir(tdir)
+--	targetdir(buildpath("bin"))
+
+--	flags {
+--		"NoCopyLocal"
+--	}
+
+	includedirs {
+		"../frame_encoder",
+		src("public"),
+		"../../",
+		src("common"),
+		src("engine/move"),
+	}
+	libdirs { src("lib/common"), src("lib/public") }
+--	ignoredefaultlibraries { "LIBCMT", "libcd" } -- VXP: NOTE: Seems like Debug compiles just fine without it
+	staticruntime "On"
+
+	dependson {
+		"tier0",
+		"vstdlib",
+	}
+
+	-- Link a static library instead of adding it to the project
+	links {
+		"tier0.lib",
+		"vstdlib.lib",
+	}
+
+	files {
+		"../frame_encoder/voice_codec_frame.cpp",
+		"vaudio_minimp3.cpp",
+
+		src("public/interface.cpp"),
+		src("public/tier0/memoverride.cpp"),
+
+		src("public/interface.h"),
+		src("public/vaudio/ivaudio.h"),
+	}
+
+	filter "configurations:Debug"
+		defines { "_DEBUG", "WIN32", "_WINDOWS", "_USRDLL", "WINDOWS_IGNORE_PACKING_MISMATCH" }
+	filter {}
+
+	filter "configurations:Release"
+		defines { "NDEBUG", "WIN32", "_WINDOWS", "_USRDLL", "WINDOWS_IGNORE_PACKING_MISMATCH" }
+	filter {}
+
+	buildcommands {
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+	}
+
+	buildoutputs {
+		buildpath("bin") .. "/%{prj.targetname}.dll",
+		buildpath("bin") .. "/%{prj.targetname}.pdb",
+	}
+
+	buildinputs {
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
+	}

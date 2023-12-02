@@ -60,6 +60,7 @@ workspace "everything"
 	include "gameui"
 	include "tracker/serverbrowser"
 	include "engine/voice_codecs/miles"
+	include "engine/voice_codecs/minimp3"
 
 	group "Physics/IVP"
 	include "ivp/havana/havok/hk_base"
