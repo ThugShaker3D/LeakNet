@@ -57,6 +57,7 @@ workspace "everything"
 	include "filesystem/filesystem_stdio"
 	include "appframework"
 	include "vguimatsurface"
+	include "gameui"
 
 	group "Physics/IVP"
 	include "ivp/havana/havok/hk_base"
