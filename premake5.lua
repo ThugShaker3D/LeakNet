@@ -1,3 +1,10 @@
+-- VXP: TODO: Put compiled binaries to a separate directory,
+-- then symlink them into the root folder.
+-- This will be handy for fast-switching build configurations,
+-- and faster build deployment.
+-- Disable this switch when symlinking batches are done and working
+USE_LEGACY_BUILD_FOLDER = true
+
 workspace "everything"
 	configurations { "Debug", "Release" }
 
@@ -20,8 +27,14 @@ workspace "everything"
 		["*"] = "premake5.lua"
 	}
 
-	buildpath = function(p) return "%{wks.location}/../"..p.."/" end
-	buildpath2 = function(p) return "%{wks.location}../"..p.."/" end -- Welp
+	if USE_LEGACY_BUILD_FOLDER then
+		buildpath = function(p) return "%{wks.location}/../"..p.."/" end
+		buildpath2 = function(p) return "%{wks.location}../"..p.."/" end -- Welp
+	else
+		buildpath = function(p) return "%{wks.location}/build/%{cfg.buildcfg}/"..p.."/" end
+		buildpath2 = function(p) return "%{wks.location}build/%{cfg.buildcfg}/"..p.."/" end -- Welp
+	end
+
 	src = function(p) return "%{wks.location}/"..p.."/" end
 	src2 = function(p) return "%{wks.location}"..p.."/" end -- Welp
 
