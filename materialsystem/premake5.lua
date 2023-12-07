@@ -123,6 +123,7 @@ project "materialsystem"
 
 	filter "configurations:Release"
 		defines { "NDEBUG", "_WINDOWS", "_USRDLL", "WIN32","fopen=dont_use_fopen", "DEFINE_MATERIALSYSTEM_INTERFACE", "MATERIALSYSTEM_EXPORTS", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
+		linkoptions { "/SAFESEH:NO" }
 	filter {}
 
 	buildcommands {

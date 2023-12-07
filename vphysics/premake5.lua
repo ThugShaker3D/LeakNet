@@ -106,6 +106,7 @@ project "vphysics"
 
 	filter "configurations:Release"
 		defines { "NDEBUG", "WIN32", "_USRDLL", "VPHYSICS_EXPORTS", "ENABLE_IVP_MOPP", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "_WINDOWS", "HAVANA_CONSTRAINTS", "HAVOK_MOPP" }
+		linkoptions { "/SAFESEH:NO" }
 	filter {}
 
 	buildcommands {

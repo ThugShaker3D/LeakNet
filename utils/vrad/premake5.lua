@@ -208,6 +208,7 @@ project "vrad"
 
 	filter "configurations:Release"
 		defines { "NDEBUG", "_USRDLL", "WIN32", "_WINDOWS", "MPI", "PROTECTED_THINGS_DISABLE" }
+		linkoptions { "/SAFESEH:NO" }
 	filter {}
 
 	buildcommands {

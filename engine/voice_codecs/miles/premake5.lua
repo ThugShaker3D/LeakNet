@@ -56,6 +56,7 @@ project "miles"
 
 	filter "configurations:Release"
 		defines { "NDEBUG", "WIN32", "_WINDOWS", "_USRDLL", "MILES_EXPORTS", "WINDOWS_IGNORE_PACKING_MISMATCH" }
+		linkoptions { "/SAFESEH:NO" }
 	filter {}
 
 	buildcommands {

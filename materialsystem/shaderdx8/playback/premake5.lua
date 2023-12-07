@@ -45,6 +45,7 @@ project "playback"
 
 	filter "configurations:Release"
 		defines { "NDEBUG", "_WINDOWS", "WIN32", "SHADERAPIDX9", "TGAWRITER_USE_FOPEN", "PROTECTED_THINGS_DISABLE" }
+		linkoptions { "/SAFESEH:NO" }
 	filter {}
 
 	buildcommands {

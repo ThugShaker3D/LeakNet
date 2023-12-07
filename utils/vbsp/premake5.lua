@@ -166,6 +166,7 @@ project "vbsp"
 
 	filter "configurations:Release"
 		defines { "NDEBUG", "MACRO_MATHLIB", "_CONSOLE", "PROTECTED_THINGS_DISABLE" }
+		linkoptions { "/SAFESEH:NO" }
 	filter {}
 
 	buildcommands {
