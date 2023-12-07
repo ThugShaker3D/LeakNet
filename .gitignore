@@ -69,3 +69,4 @@ lib/
 *.vcxproj
 *.vcxproj.filters
 *.sln
+symlink.data

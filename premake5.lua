@@ -3,7 +3,9 @@
 -- This will be handy for fast-switching build configurations,
 -- and faster build deployment.
 -- Disable this switch when symlinking batches are done and working
-USE_LEGACY_BUILD_FOLDER = true
+-- VXP: NOTE: Symlinking don't work like that now. It picks up target project build directories,
+-- not a "build" folder
+USE_LEGACY_BUILD_FOLDER = false
 
 workspace "everything"
 	configurations { "Debug", "Release" }
@@ -34,6 +36,66 @@ workspace "everything"
 		buildpath = function(p) return "%{wks.location}/build/%{cfg.buildcfg}/"..p.."/" end
 		buildpath2 = function(p) return "%{wks.location}build/%{cfg.buildcfg}/"..p.."/" end -- Welp
 	end
+
+	PROJECTS = {}
+	newaction {
+		trigger		= "symlink",
+		description	= "Make symlink list",
+		onProject	= function(prj)
+		--	printf("%s", table.tostring(prj, 2))
+		--	printf("%s", table.tostring(prj, 3))
+		--	printf("%s", prj.buildcfg)
+		--	printf("%s", prj.configs.Debug.buildtarget.relpath)
+		--	printf("%s", prj.targetdir)
+
+			-- VXP: HACK HACK
+			-- It's easier to do this than unfolding tokens in buildoutputs
+			-- VXP: TODO: Maybe Premake has some unfolding function already?
+			local cfgpostfix = nil
+			local temp = prj.configs.Debug.buildtarget.relpath
+			if temp ~= nil and string.contains(temp, "Debug_") then
+				local part1 = string.explode(temp, "Debug_")
+				local part2 = string.explode(part1[2], "/")
+			--	printf(part2[1])
+				cfgpostfix = part2[1]
+			end
+
+			-- VXP: Very hacky way, but I think it should work
+			if prj.build_folders == nil then return end
+
+			-- VXP: We don't want static libs (in case I've accidentally added one to a list)
+			if prj.kind == "StaticLib" then return end
+
+		--	printf(prj.location)
+
+		--	PROJECTS[prj.targetname] = prj.build_folders
+			table.insert(PROJECTS, {prj.targetname, prj.location, cfgpostfix or " ", prj.build_folders})
+		end,
+		onEnd = function()
+			local towrite = ""
+		--[[
+			for targetname, build_folders in pairs(PROJECTS) do
+				for _, folder in pairs(build_folders) do
+					printf("Adding %s folder to a %s", folder, targetname)
+					towrite = towrite .. targetname .. "*" .. folder .. "\r\n"
+				end
+			end
+		]]
+			for _, project in pairs(PROJECTS) do
+				local name = project[1]
+				local loc = project[2]
+				local cfgpostfix = project[3]
+				local folders = project[4]
+				for __, folder in pairs(folders) do
+					printf("%s: assigning %s output folder", name, folder)
+					towrite = towrite .. loc .. "*" .. name .. "*" .. cfgpostfix .. "*" .. folder .. "\r\n"
+				end
+			end
+			io.writefile("symlink.data", towrite)
+		end,
+	}
+
+
 
 	src = function(p) return "%{wks.location}/"..p.."/" end
 	src2 = function(p) return "%{wks.location}"..p.."/" end -- Welp
