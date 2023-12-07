@@ -83,6 +83,7 @@ for /F "eol=; tokens=1,2,3,4 delims=*" %%i in (symlink.data) do (
 	set cfgpostfix=%%k
 	set folder=%%l
 
+	REM Hope I will not change this naming "convention"
 	if "!cfgpostfix!"==" " (
 		set srcpath=!loc!/!build_config!/!name!
 	) else (
@@ -105,13 +106,14 @@ for /F "eol=; tokens=1,2,3,4 delims=*" %%i in (symlink.data) do (
 	REM if exist !srcpath!.exe copy /B /Y !srcpath!.exe !destpath!
 	REM if exist !srcpath!.pdb copy /B /Y !srcpath!.pdb !destpath!
 
-	echo "!destpath!\!name!.ext" "!srcpath!.ext"
+	echo "!srcpath!.***" to "!destpath!\!name!.***"
 
 	REM Safety: if file exists at destination path - remove it
 	if exist "!destpath!\!name!.dll" del /F /Q "!destpath!\!name!.dll"
 	if exist "!destpath!\!name!.exe" del /F /Q "!destpath!\!name!.exe"
 	if exist "!destpath!\!name!.pdb" del /F /Q "!destpath!\!name!.pdb"
 
+	REM Symlinking
 	if exist "!srcpath!.dll" mklink "!destpath!\!name!.dll" "!srcpath!.dll"
 	if exist "!srcpath!.exe" mklink "!destpath!\!name!.exe" "!srcpath!.exe"
 	if exist "!srcpath!.pdb" mklink "!destpath!\!name!.pdb" "!srcpath!.pdb"

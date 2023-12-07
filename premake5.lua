@@ -1,7 +1,3 @@
--- VXP: TODO: Put compiled binaries to a separate directory,
--- then symlink them into the root folder.
--- This will be handy for fast-switching build configurations,
--- and faster build deployment.
 -- Disable this switch when symlinking batches are done and working
 -- VXP: NOTE: Symlinking don't work like that now. It picks up target project build directories,
 -- not a "build" folder
@@ -37,6 +33,8 @@ workspace "everything"
 		buildpath2 = function(p) return "%{wks.location}build/%{cfg.buildcfg}/"..p.."/" end -- Welp
 	end
 
+	-- This will be handy for fast-switching build configurations,
+	-- and faster build deployment.
 	PROJECTS = {}
 	newaction {
 		trigger		= "symlink",
