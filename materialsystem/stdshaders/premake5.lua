@@ -1,4 +1,5 @@
-project "stdshader_dbg"
+local prj = project("stdshader_dbg")
+	prj.build_folders = {"bin"}
 	language "C++"
 	kind "SharedLib"
 	targetname "%{prj.name}"
@@ -126,13 +127,13 @@ project "stdshader_dbg"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		buildpath("bin") .. "/%{prj.targetname}.dll",
-		buildpath("bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 	}
 
 	buildinputs {
@@ -142,7 +143,8 @@ project "stdshader_dbg"
 
 
 
-project "stdshader_dx6"
+local prj = project("stdshader_dx6")
+	prj.build_folders = {"bin"}
 	language "C++"
 	kind "SharedLib"
 	targetname "%{prj.name}"
@@ -208,13 +210,13 @@ project "stdshader_dx6"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		buildpath("bin") .. "/%{prj.targetname}.dll",
-		buildpath("bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 	}
 
 	buildinputs {
@@ -224,7 +226,8 @@ project "stdshader_dx6"
 
 
 
-project "stdshader_dx7"
+local prj = project("stdshader_dx7")
+	prj.build_folders = {"bin"}
 	language "C++"
 	kind "SharedLib"
 	targetname "%{prj.name}"
@@ -269,13 +272,13 @@ project "stdshader_dx7"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		buildpath("bin") .. "/%{prj.targetname}.dll",
-		buildpath("bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 	}
 
 	buildinputs {
@@ -285,7 +288,8 @@ project "stdshader_dx7"
 
 
 
-project "stdshader_dx8"
+local prj = project("stdshader_dx8")
+	prj.build_folders = {"bin"}
 	language "C++"
 	kind "SharedLib"
 	targetname "%{prj.name}"
@@ -580,13 +584,13 @@ project "stdshader_dx8"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		buildpath("bin") .. "/%{prj.targetname}.dll",
-		buildpath("bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 	}
 
 	buildinputs {
@@ -596,7 +600,8 @@ project "stdshader_dx8"
 
 
 
-project "stdshader_dx9"
+local prj = project("stdshader_dx9")
+	prj.build_folders = {"bin"}
 	language "C++"
 	kind "SharedLib"
 	targetname "%{prj.name}"
@@ -700,13 +705,13 @@ project "stdshader_dx9"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		buildpath("bin") .. "/%{prj.targetname}.dll",
-		buildpath("bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 	}
 
 	buildinputs {
@@ -716,7 +721,8 @@ project "stdshader_dx9"
 
 
 
-project "stdshader_hdr_dx9"
+local prj = project("stdshader_hdr_dx9")
+	prj.build_folders = {"bin"}
 	language "C++"
 	kind "SharedLib"
 	targetname "%{prj.name}"
@@ -832,13 +838,13 @@ project "stdshader_hdr_dx9"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		buildpath("bin") .. "/%{prj.targetname}.dll",
-		buildpath("bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 	}
 
 	buildinputs {
@@ -848,7 +854,8 @@ project "stdshader_hdr_dx9"
 
 
 
-project "shader_nvfx"
+local prj = project("shader_nvfx")
+	prj.build_folders = {"bin"}
 	language "C++"
 	kind "SharedLib"
 	targetname "%{prj.name}"
@@ -952,13 +959,13 @@ project "shader_nvfx"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		buildpath("bin") .. "/%{prj.targetname}.dll",
-		buildpath("bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 	}
 
 	buildinputs {
@@ -968,7 +975,8 @@ project "shader_nvfx"
 
 
 
-project "shader_nvfx_ps20"
+local prj = project("shader_nvfx_ps20")
+	prj.build_folders = {"bin"}
 	language "C++"
 	kind "SharedLib"
 	targetname "%{prj.name}"
@@ -1072,13 +1080,13 @@ project "shader_nvfx_ps20"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		buildpath("bin") .. "/%{prj.targetname}.dll",
-		buildpath("bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 	}
 
 	buildinputs {

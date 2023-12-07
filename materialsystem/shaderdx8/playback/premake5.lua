@@ -1,4 +1,5 @@
-project "playback"
+local prj = project("playback")
+	prj.build_folders = {"bin"}
 	language "C++"
 	kind "WindowedApp"
 	targetname "%{prj.name}"
@@ -49,13 +50,13 @@ project "playback"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.exe " .. buildpath2("bin") .. "%{prj.targetname}.exe",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.exe " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.exe",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		buildpath("bin") .. "/%{prj.targetname}.exe",
-		buildpath("bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.exe",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 	}
 
 	buildinputs {

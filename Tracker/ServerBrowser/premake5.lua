@@ -1,4 +1,5 @@
-project "serverbrowser"
+local prj = project("serverbrowser")
+	prj.build_folders = {"platform/servers"}
 	language "C++"
 	kind "SharedLib"
 	targetname "%{prj.name}"
@@ -107,13 +108,13 @@ project "serverbrowser"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("platform/servers") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("platform/servers") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		buildpath("platform/servers") .. "/%{prj.targetname}.dll",
-		buildpath("platform/servers") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 	}
 
 	buildinputs {

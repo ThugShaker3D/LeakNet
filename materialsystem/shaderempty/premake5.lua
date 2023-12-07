@@ -1,4 +1,5 @@
-project "shaderempty"
+local prj = project("shaderempty")
+	prj.build_folders = {"bin"}
 	language "C++"
 	kind "SharedLib"
 --	targetname "%{prj.name}"
@@ -43,13 +44,13 @@ project "shaderempty"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		buildpath("bin") .. "/%{prj.targetname}.dll",
-		buildpath("bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 	}
 
 	buildinputs {

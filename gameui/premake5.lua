@@ -1,4 +1,5 @@
-project "gameui"
+local prj = project("gameui")
+	prj.build_folders = {"tf2/bin", "hl2/bin", "hl1/bin", "cstrike/bin"}
 	language "C++"
 	kind "SharedLib"
 	targetname "%{prj.name}"
@@ -164,31 +165,31 @@ project "gameui"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("tf2/bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("tf2/bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("hl2/bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("hl2/bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[2]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[2]) .. "%{prj.targetname}.pdb",
 
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("hl1/bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("hl1/bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[3]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[3]) .. "%{prj.targetname}.pdb",
 
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2("cstrike/bin") .. "%{prj.targetname}.dll",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2("cstrike/bin") .. "%{prj.targetname}.pdb",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[4]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[4]) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		buildpath("tf2/bin") .. "/%{prj.targetname}.dll",
-		buildpath("tf2/bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 
-		buildpath("hl2/bin") .. "/%{prj.targetname}.dll",
-		buildpath("hl2/bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[2]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[2]) .. "/%{prj.targetname}.pdb",
 
-		buildpath("hl1/bin") .. "/%{prj.targetname}.dll",
-		buildpath("hl1/bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[3]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[3]) .. "/%{prj.targetname}.pdb",
 
-		buildpath("cstrike/bin") .. "/%{prj.targetname}.dll",
-		buildpath("cstrike/bin") .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[4]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[4]) .. "/%{prj.targetname}.pdb",
 	}
 
 	buildinputs {
