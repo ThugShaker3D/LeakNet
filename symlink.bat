@@ -129,4 +129,5 @@ exit /B
 echo.
 echo Cannot proceed.
 echo.
+pause
 exit /B
