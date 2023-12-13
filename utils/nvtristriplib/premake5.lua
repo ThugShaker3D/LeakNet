@@ -1,7 +1,8 @@
-project "nvtristrip"
+project "nvtristriplib"
 	language "C++"
 	kind "StaticLib"
-	targetname "%{prj.name}"
+--	targetname "%{prj.name}"
+	targetname "nvtristrip"
 	local tdir = "%{cfg.buildcfg}"
 	targetdir(tdir)
 --	targetdir(buildpath("bin"))

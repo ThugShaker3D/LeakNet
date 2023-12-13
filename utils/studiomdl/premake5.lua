@@ -19,11 +19,11 @@ local prj = project("studiomdl")
 		src("game_shared"),
 	}
 	libdirs { src("lib/common"), src("lib/public") }
---	ignoredefaultlibraries { "LIBC", "libcp" }
+	ignoredefaultlibraries { "LIBCMT" }
 	staticruntime "On"
 
 	dependson {
-		"nvtristrip",
+		"nvtristriplib",
 		"tier0",
 		"vstdlib",
 	}
