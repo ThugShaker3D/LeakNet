@@ -1,7 +1,7 @@
 local prj = project("vphysics")
 	prj.build_folders = {"bin"}
 	language "C++"
-	kind "SharedLib" -- StaticLib, ConsoleApp
+	kind "SharedLib" -- StaticLib, ConsoleApp, WindowedApp
 	targetname "%{prj.name}"
 	local tdir = "%{cfg.buildcfg}"
 	targetdir(tdir)
