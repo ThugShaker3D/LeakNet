@@ -24,7 +24,7 @@ local prj = project("hlfaceposer")
 		"../phonemeextractor",
 	}
 	libdirs {
-		"../sapi51/lib/i386",
+	--	"../sapi51/lib/i386", -- Used in phonemeextractors
 		src("lib/common"),
 		src("lib/public"),
 	}
