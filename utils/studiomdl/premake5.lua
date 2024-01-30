@@ -19,7 +19,8 @@ local prj = project("studiomdl")
 		src("game_shared"),
 	}
 	libdirs { src("lib/common"), src("lib/public") }
-	ignoredefaultlibraries { "LIBCMT" }
+--	ignoredefaultlibraries { "LIBCMT" }
+	
 	staticruntime "On"
 
 	dependson {
@@ -128,10 +129,12 @@ local prj = project("studiomdl")
 
 	filter "configurations:Debug"
 		defines { "_DEBUG", "_CONSOLE", "PROTECTED_THINGS_DISABLE" }
+		ignoredefaultlibraries { "LIBCMT" }
 	filter {}
 
 	filter "configurations:Release"
 		defines { "NDEBUG", "_CONSOLE", "PROTECTED_THINGS_DISABLE" }
+		ignoredefaultlibraries { "libcd" }
 	filter {}
 
 	buildcommands {

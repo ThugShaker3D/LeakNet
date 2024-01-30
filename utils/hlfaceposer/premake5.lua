@@ -349,7 +349,7 @@ local prj = project("hlfaceposer")
 
 	filter "configurations:Release"
 		defines { "NDEBUG", "WIN32", "_WINDOWS", "PROTECTED_THINGS_DISABLE" }
-	--	linkoptions { "/SAFESEH:NO" }
+		linkoptions { "/SAFESEH:NO" }
 	filter {}
 
 	buildcommands {
