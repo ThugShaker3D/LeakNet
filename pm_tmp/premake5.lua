@@ -19,6 +19,8 @@ local prj = project("vphysics")
 --	ignoredefaultlibraries { "LIBC", "libcp" }
 	staticruntime "On"
 
+--	entrypoint "mainCRTStartup"
+
 	dependson {
 		"tier0",
 		"vstdlib",
