@@ -62,7 +62,11 @@ workspace "everything"
 			if prj.build_folders == nil then return end
 
 			-- VXP: We don't want static libs (in case I've accidentally added one to a list)
-			if prj.kind == "StaticLib" then return end
+			if prj.kind == "StaticLib" then
+				print(prj.targetname, prj.location, cfgpostfix or " ", prj.build_folders[1])
+				return
+			end
+		--	return
 
 		--	printf(prj.location)
 
@@ -90,6 +94,69 @@ workspace "everything"
 				end
 			end
 			io.writefile("symlink.data", towrite)
+		end,
+	}
+
+
+	function scandir(directory)
+		local i, t, popen = 0, {}, io.popen
+	--	local pfile = popen('dir "'..directory..'" /b /ad')
+		local pfile = popen('dir "'..directory..'" /B /A-D /S')
+		for filename in pfile:lines() do
+			i = i + 1
+			t[i] = filename
+		end
+		pfile:close()
+		return t
+	end
+
+	newaction {
+		trigger = "switch",
+		shortname = "Switch builds",
+		description = "Choose build configuration for a game. [Debug,Release]",
+		execute = function()
+			local build_config = _ARGS[1] or "Debug"
+
+			local cwd = os.getcwd()
+			cwd = cwd:gsub( "/", "\\") -- Replace / with \
+			local build_dir = "build\\" .. build_config
+			local files = scandir(build_dir)
+			print(cwd)
+			local cwd_length = string.len(cwd) + 2 -- Include the last char and a slash
+			local full_length = cwd_length + string.len(build_dir) + 1 -- Include a slash
+			
+			local dest_path = cwd .. "\\..\\"
+			print(dest_path)
+		--	print(path.getrelative(cwd, dest_path))
+
+			for _, fname in pairs(files) do
+				-- Skip lib folder
+				if string.contains(fname, "\\lib\\") then goto continue end
+
+				local src = string.sub(fname, full_length)
+				local dest_file = dest_path .. src
+
+				print("Trying to symlink " .. path.getname(src))
+				
+
+				-- Remove symlink before continuing
+				local sl_exist = os.islink(dest_file)
+				if sl_exist then
+					os.remove(dest_file)
+				end
+
+
+			--	print(src)
+			--	print(path.getrelative(dest_path, src))
+				local cmd = "mklink \"" .. dest_file .. "\" \"" .. cwd .. "\\" .. build_dir .. "\\" .. src .. "\""
+			--	print(cmd)
+				-- local result, errorCode = os.outputof(cmd)
+				-- print(result, errorCode)
+				local result = os.executef(cmd)
+			--	print(result)
+
+				::continue::
+			end
 		end,
 	}
 
