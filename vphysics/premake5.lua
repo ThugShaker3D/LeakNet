@@ -31,8 +31,8 @@ local prj = project("vphysics")
 		"havana_constraints",
 		"hk_base",
 		"hk_math",
-		"ivp_compactbuilder",
-		"ivp_physics",
+		"ivp_compactbuilder_lib",
+		"ivp_physics_lib",
 		"tier0",
 		"vstdlib",
 	}

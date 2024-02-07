@@ -1,4 +1,5 @@
-project "havana_constraints"
+local prj = project("havana_constraints")
+	prj.build_folders = {"lib/common"}
 	language "C++"
 	kind "StaticLib"
 	targetname "%{prj.name}"
@@ -75,13 +76,20 @@ project "havana_constraints"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. src2("lib/common") .. "%{prj.targetname}.pdb",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.lib " .. src2("lib/common") .. "%{prj.targetname}.lib",
+		-- Copy static lib from project folder to build folder
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.lib " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.lib",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
+		-- Symlink a library to src_main's lib folder
+		"if not exist " .. path.translate(src2(prj.build_folders[1])) .. " {MKDIR} " .. path.translate(src2(prj.build_folders[1])),
+		"if exist " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.lib {DELETE} " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.lib",
+		"mklink " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.lib " .. path.translate(buildpath2(prj.build_folders[1])) .. "%{prj.targetname}.lib",
+		"if exist " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.pdb {DELETE} " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.pdb",
+		"mklink " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.pdb " .. path.translate(buildpath2(prj.build_folders[1])) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		src("lib/common") .. "/%{prj.targetname}.pdb",
-		src("lib/common") .. "/%{prj.targetname}.lib",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.lib",
 	}
 
 	buildinputs {
@@ -91,7 +99,8 @@ project "havana_constraints"
 
 
 
-project "ivp_compactbuilder_lib"
+local prj = project("ivp_compactbuilder_lib")
+	prj.build_folders = {"lib/common"}
 	language "C++"
 	kind "StaticLib"
 --	targetname "%{prj.name}"
@@ -197,13 +206,20 @@ project "ivp_compactbuilder_lib"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. src2("lib/common") .. "%{prj.targetname}.pdb",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.lib " .. src2("lib/common") .. "%{prj.targetname}.lib",
+		-- Copy static lib from project folder to build folder
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.lib " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.lib",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
+		-- Symlink a library to src_main's lib folder
+		"if not exist " .. path.translate(src2(prj.build_folders[1])) .. " {MKDIR} " .. path.translate(src2(prj.build_folders[1])),
+		"if exist " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.lib {DELETE} " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.lib",
+		"mklink " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.lib " .. path.translate(buildpath2(prj.build_folders[1])) .. "%{prj.targetname}.lib",
+		"if exist " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.pdb {DELETE} " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.pdb",
+		"mklink " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.pdb " .. path.translate(buildpath2(prj.build_folders[1])) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		src("lib/common") .. "/%{prj.targetname}.pdb",
-		src("lib/common") .. "/%{prj.targetname}.lib",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.lib",
 	}
 
 	buildinputs {
@@ -213,7 +229,8 @@ project "ivp_compactbuilder_lib"
 
 
 
-project "ivp_physics_lib"
+local prj = project("ivp_physics_lib")
+	prj.build_folders = {"lib/common"}
 	language "C++"
 	kind "StaticLib"
 --	targetname "%{prj.name}"
@@ -454,13 +471,20 @@ project "ivp_physics_lib"
 	filter {}
 
 	buildcommands {
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. src2("lib/common") .. "%{prj.targetname}.pdb",
-		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.lib " .. src2("lib/common") .. "%{prj.targetname}.lib",
+		-- Copy static lib from project folder to build folder
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.lib " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.lib",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
+		-- Symlink a library to src_main's lib folder
+		"if not exist " .. path.translate(src2(prj.build_folders[1])) .. " {MKDIR} " .. path.translate(src2(prj.build_folders[1])),
+		"if exist " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.lib {DELETE} " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.lib",
+		"mklink " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.lib " .. path.translate(buildpath2(prj.build_folders[1])) .. "%{prj.targetname}.lib",
+		"if exist " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.pdb {DELETE} " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.pdb",
+		"mklink " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.pdb " .. path.translate(buildpath2(prj.build_folders[1])) .. "%{prj.targetname}.pdb",
 	}
 
 	buildoutputs {
-		src("lib/common") .. "/%{prj.targetname}.pdb",
-		src("lib/common") .. "/%{prj.targetname}.lib",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.lib",
 	}
 
 	buildinputs {

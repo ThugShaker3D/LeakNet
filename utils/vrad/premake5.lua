@@ -212,7 +212,12 @@ local prj = project("vrad")
 		linkoptions { "/SAFESEH:NO" }
 	filter {}
 
+	prebuildcommands {
+		"if not exist " .. src2("lib/common") .. "libmysql.lib {COPYFILE} " .. src2("utils/mysqlpp/mysql/lib") .. "libmysql.lib " .. src2("lib/common") .. "libmysql.lib",
+	}
+
 	buildcommands {
+		"if not exist " .. buildpath2("lib/common") .. "libmysql.dll {COPYFILE} " .. src2("utils/mysqlpp/mysql/lib") .. "libmysql.dll " .. buildpath2("lib/common") .. "libmysql.dll",
 		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
 		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
 	}
@@ -225,4 +230,8 @@ local prj = project("vrad")
 	buildinputs {
 		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
 		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
+	}
+
+	postbuildcommands {
+		"if not exist " .. src2("../bin") .. "libmysql.dll {COPYFILE} " .. src2("utils/mysqlpp/mysql/lib") .. "libmysql.dll " .. src2("../bin") .. "libmysql.dll",
 	}
