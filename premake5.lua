@@ -146,11 +146,12 @@ workspace "everything"
 				print("Trying to symlink " .. path.getname(src))
 				
 
-				-- Remove symlink before continuing
-				local sl_exist = os.islink(dest_file)
-				if sl_exist then
-					os.remove(dest_file)
-				end
+				-- Remove symlink or the old-style file before continuing
+				local sl_exist = false
+				sl_exist = os.isfile(dest_file)
+				if sl_exist then os.remove(dest_file) end
+				sl_exist = os.islink(dest_file)
+				if sl_exist then os.remove(dest_file) end
 
 
 			--	print(src)
