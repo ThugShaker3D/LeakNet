@@ -7,7 +7,7 @@ cd /d "%~dp0" && ( if exist "%temp%\getadmin.vbs" del "%temp%\getadmin.vbs" ) &&
 
 
 
-REM Usage: compile [/build] [/symlink] [build_config]
+REM Usage: compile [/premake] [/build] [/symlink] [build_config]
 
 REM The last one should always be a build configuration (Debug or Release)
 REM Default build config is Debug
@@ -23,8 +23,9 @@ set prefix=!param:~0,1!
 REM The prefix is '/'
 if "!prefix!"=="/" (
 	set mode=!param:~1!
-	if "!mode!"=="build" set execute1=build
-	if "!mode!"=="symlink" set execute2=symlink
+	if "!mode!"=="premake" set haspremake=1
+	if "!mode!"=="build" set hasbuild=1
+	if "!mode!"=="symlink" set hassymlink=1
 ) else (
 	set build_config=!param!
 )
@@ -39,7 +40,11 @@ echo.
 echo Executing...
 
 if "!build_config!"=="" set build_config=Debug
-if "!execute1!" neq "" echo Running !execute1!&&call !execute1! !build_config!
-if "!execute2!" neq "" echo Running !execute2!&&call !execute2! !build_config!
+if "!haspremake!"=="1"	set e=1&&	echo Running Premake&&	call premake&&					if "!ERRORLEVEL!" neq "0" set hasbuild=&&set hassymlink=&&	echo Premake error
+if "!hasbuild!"=="1"	set e=1&&	echo Running build&&	call build !build_config!&&		if "!ERRORLEVEL!" neq "0" set hassymlink=&&					echo Build error
+if "!hassymlink!"=="1"	set e=1&&	echo Running symlink&&	call symlink !build_config!&&	if "!ERRORLEVEL!" neq "0" 									echo Symlink error
+
+REM if "!e!"=="" echo Nothing to run. Quitting&&	echo.
+if "!e!"=="" compile /premake /build /symlink !build_config!
 
 pause
