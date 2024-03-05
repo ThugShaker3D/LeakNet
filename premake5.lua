@@ -133,6 +133,13 @@ workspace "everything"
 				-- Skip lib folder
 				if string.contains(fname, "\\lib\\") then goto continue end
 
+				-- Skip all the extensions except these:
+				local ext = path.getextension(fname)
+			--	print(ext)
+				if	ext ~= ".dll" and
+					ext ~= ".pdb" and
+					ext ~= ".exe" then goto continue end
+
 				local src = string.sub(fname, full_length)
 				local dest_file = dest_path .. src
 
