@@ -53,7 +53,7 @@ local prj = project("vstdlib")
 		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.lib " .. buildpath2(prj.build_folders[2]) .. "%{prj.targetname}.lib",
 		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[2]) .. "%{prj.targetname}.pdb",
 		-- Symlink a library to src_main's lib folder
-		"if not exist " .. path.translate(src2(prj.build_folders[2])) .. " {MKDIR} " .. path.translate(src2(prj.build_folders[2])),
+		"{MKDIR} " .. path.translate(src2(prj.build_folders[2])),
 		"if exist " .. path.translate(src2(prj.build_folders[2])) .. "%{prj.targetname}.lib {DELETE} " .. path.translate(src2(prj.build_folders[2])) .. "%{prj.targetname}.lib",
 		"mklink " .. path.translate(src2(prj.build_folders[2])) .. "%{prj.targetname}.lib " .. path.translate(buildpath2(prj.build_folders[2])) .. "%{prj.targetname}.lib",
 		"if exist " .. path.translate(src2(prj.build_folders[2])) .. "%{prj.targetname}.pdb {DELETE} " .. path.translate(src2(prj.build_folders[2])) .. "%{prj.targetname}.pdb",
