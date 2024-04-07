@@ -26,6 +26,7 @@ if "!prefix!"=="/" (
 	if "!mode!"=="premake" set haspremake=1
 	if "!mode!"=="build" set hasbuild=1
 	if "!mode!"=="symlink" set hassymlink=1
+	if "!mode!"=="?" set showusage=1
 ) else (
 	set build_config=!param!
 )
@@ -43,8 +44,22 @@ if "!build_config!"=="" set build_config=Debug
 if "!haspremake!"=="1"	set e=1&&	echo Running Premake&&	call premake&&					if "!ERRORLEVEL!" neq "0" set hasbuild=&&set hassymlink=&&	echo Premake error
 if "!hasbuild!"=="1"	set e=1&&	echo Running build&&	call build !build_config!&&		if "!ERRORLEVEL!" neq "0" set hassymlink=&&					echo Build error
 if "!hassymlink!"=="1"	set e=1&&	echo Running symlink&&	call symlink !build_config!&&	if "!ERRORLEVEL!" neq "0" 									echo Symlink error
+if "!showusage!"=="1"	goto usage
 
+REM Default actions if no parameters passed:
 REM if "!e!"=="" echo Nothing to run. Quitting&&	echo.
 if "!e!"=="" compile /premake /build /symlink !build_config!
 
+:pausequit
 pause
+goto quit
+
+:quit
+exit /B
+
+:usage
+echo.
+echo Usage: compile [/premake] [/build] [/symlink] [build_config]
+echo Defaults: compile /premake /build /symlink Debug
+echo.
+goto quit
