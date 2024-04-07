@@ -236,4 +236,5 @@ workspace "everything"
 	include "utils/vtex"
 	include "utils/unittest"
 	include "utils/bsppack"
+	include "utils/bspzip"
 
