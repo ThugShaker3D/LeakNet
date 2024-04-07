@@ -235,4 +235,5 @@ workspace "everything"
 	--include "utils/newdat" -- VXP: No need since we don't use this anymore
 	include "utils/vtex"
 	include "utils/unittest"
+	include "utils/bsppack"
 
