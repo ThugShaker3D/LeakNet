@@ -237,4 +237,5 @@ workspace "everything"
 	include "utils/unittest"
 	include "utils/bsppack"
 	include "utils/bspzip"
+	include "utils/height2normal"
 
