@@ -90,5 +90,6 @@ local prj = project("vphysics")
 	buildinputs {
 		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.lib",
 		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.exe",
 		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
 	}
