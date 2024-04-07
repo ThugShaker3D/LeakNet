@@ -232,3 +232,6 @@ workspace "everything"
 	include "utils/phonemeextractor"
 	include "utils/hlfaceposer"
 	include "utils/scenemanager"
+	--include "utils/newdat" -- VXP: No need since we don't use this anymore
+	include "utils/vtex"
+
