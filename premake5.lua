@@ -238,4 +238,5 @@ workspace "everything"
 	include "utils/bsppack"
 	include "utils/bspzip"
 	include "utils/height2normal"
+	include "utils/vtf2tga"
 
