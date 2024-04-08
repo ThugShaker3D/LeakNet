@@ -38,9 +38,9 @@ goto loop
 
 :exitloop
 echo.
-echo Executing...
 
 if "!build_config!"=="" set build_config=Debug
+echo Executing scripts for !build_config!...
 if "!haspremake!"=="1"	set e=1&&	echo Running Premake&&	call premake&					if "!ERRORLEVEL!" neq "0" set hasbuild=&&set hassymlink=&&	echo Premake error
 if "!hasbuild!"=="1"	set e=1&&	echo Running build&&	call build !build_config!&		if "!ERRORLEVEL!" neq "0" set hassymlink=&&					echo Build error
 if "!hassymlink!"=="1"	set e=1&&	echo Running symlink&&	call symlink !build_config!&	if "!ERRORLEVEL!" neq "0" 									echo Symlink error
