@@ -246,4 +246,5 @@ workspace "everything"
 	-- VXP: TODO: Check if custombuild is okay... Not sure for now
 	include "engine"
 	include "dedicated"
+	include "worldcraft"
 
