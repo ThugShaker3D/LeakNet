@@ -78,7 +78,7 @@ local prj = project("vtex")
 
 	buildoutputs {
 		-- Executables
-		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.exe",
 		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
 	}
 
