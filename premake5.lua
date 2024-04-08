@@ -241,3 +241,8 @@ workspace "everything"
 	include "utils/vtf2tga"
 	include "utils/bugreporter"
 
+	group "Engine"
+	-- VXP: TODO: Dedicated Debug/Release are for Tracker/hlds_gui
+	-- VXP: TODO: Check if custombuild is okay... Not sure for now
+	include "engine"
+
