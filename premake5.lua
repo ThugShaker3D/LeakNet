@@ -245,4 +245,5 @@ workspace "everything"
 	-- VXP: TODO: Dedicated Debug/Release are for Tracker/hlds_gui
 	-- VXP: TODO: Check if custombuild is okay... Not sure for now
 	include "engine"
+	include "dedicated"
 
