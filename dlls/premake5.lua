@@ -42,7 +42,7 @@ local prj = project("server_cstrike")
 
 
 
-	include("premake_common.lua")
+	dofile("premake_common.lua")
 	files {
 		"hl2_dll/env_speaker.cpp",
 		"cstrike/cs_bot_temp.cpp",
@@ -116,18 +116,7 @@ local prj = project("server_cstrike")
 		src("game_shared/cstrike/weapon_csbase.h"),
 		src("game_shared/cstrike/weapon_csbasegun.h"),
 	}
-
-
-
-	filter "files:**common/**.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/bone_setup.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/choreoactor.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/choreochannel.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/choreoevent.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/choreoscene.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/rope_helpers.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/sheetsimulator.cpp" flags { "NoPCH" }
-	filter "files:**public/**.cpp" flags { "NoPCH" } -- TODO: With exception of StringPool.cpp, UserCmd.cpp
+	dofile("premake_common_filters.lua")
 
 
 
@@ -158,8 +147,54 @@ local prj = project("server_cstrike")
 	}
 
 
---[[
--- hl1
+
+local prj = project("server_hl1")
+	prj.build_folders = {"hl1/bin"}
+	language "C++"
+	kind "SharedLib" -- StaticLib, ConsoleApp, WindowedApp
+--	targetname "%{prj.name}"
+	targetname "server"
+	local tdir = "%{cfg.buildcfg}_hl1"
+	targetdir(tdir)
+--	targetdir(buildpath("bin"))
+
+--	flags {
+--		"NoCopyLocal"
+--	}
+
+	includedirs {
+		src("game_shared/hl1"),
+		src("game_shared/hl2"),
+		src("public"),
+		src("game_shared"),
+		src("utils/common"),
+		src("dlls"),
+		src("dlls/hl1_dll"),
+		src("dlls/hl2_dll"),
+	}
+	libdirs { src("lib/public") }
+--	ignoredefaultlibraries { "LIBC", "libcp" }
+	staticruntime "On"
+
+--	entrypoint "mainCRTStartup"
+
+	pchheader "cbase.h"
+	pchsource "stdafx.cpp"
+
+	dependson {
+		"tier0",
+		"vstdlib",
+	}
+
+	-- Link a static library instead of adding it to the project
+	links {
+		"tier0.lib",
+		"vstdlib.lib",
+	}
+
+
+
+	dofile("premake_common.lua")
 	files {
 		"hl2_dll/antlion_dust.cpp",
 		"hl2_dll/assassin_smoke.cpp",
@@ -299,7 +334,38 @@ local prj = project("server_cstrike")
 		src("game_shared/hl2_shareddefs.h"),
 		src("game_shared/hl_movedata.h"),
 	}
+	dofile("premake_common_filters.lua")
 
+
+
+	filter "configurations:Debug"
+		defines { "_DEBUG", "HL1_DLL", "USES_SAVERESTORE", "fopen=dont_use_fopen", "GAME_DLL", "sprintf=use_Q_snprintf_instead_of_sprintf", "_WINDOWS", "VECTOR", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
+	filter {}
+
+	filter "configurations:Release"
+		defines { "NDEBUG", "HL1_DLL", "USES_SAVERESTORE", "GAME_DLL", "sprintf=use_Q_snprintf_instead_of_sprintf", "_WINDOWS", "VECTOR", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
+	--	linkoptions { "/SAFESEH:NO" }
+	filter {}
+
+	buildcommands {
+		-- Dynamic libs
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
+	}
+
+	buildoutputs {
+		-- Dynamic libs
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
+	}
+
+	buildinputs {
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
+	}
+
+
+--[[
 -- hl2
 	files {
 		"hl2_dll/antlion_dust.cpp",

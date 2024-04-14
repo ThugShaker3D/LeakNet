@@ -72,18 +72,18 @@ files {
 	"controlentities.cpp",
 	"cplane.cpp",
 	"cragdollmagnet.cpp",
-	"cstrike/cs_bot_temp.cpp",
-	"cstrike/cs_client.cpp",
-	"cstrike/cs_eventlog.cpp",
-	"cstrike/cs_hostage.cpp",
-	"cstrike/cs_player.cpp",
-	"cstrike/cs_playermove.cpp",
-	"cstrike/cs_team.cpp",
-	"cstrike/func_bomb_target.cpp",
-	"cstrike/func_buy_zone.cpp",
-	"cstrike/item_assaultsuit.cpp",
-	"cstrike/item_kevlar.cpp",
-	"cstrike/mapinfo.cpp",
+	-- "cstrike/cs_bot_temp.cpp",
+	-- "cstrike/cs_client.cpp",
+	-- "cstrike/cs_eventlog.cpp",
+	-- "cstrike/cs_hostage.cpp",
+	-- "cstrike/cs_player.cpp",
+	-- "cstrike/cs_playermove.cpp",
+	-- "cstrike/cs_team.cpp",
+	-- "cstrike/func_bomb_target.cpp",
+	-- "cstrike/func_buy_zone.cpp",
+	-- "cstrike/item_assaultsuit.cpp",
+	-- "cstrike/item_kevlar.cpp",
+	-- "cstrike/mapinfo.cpp",
 	"cterrainmorph.cpp",
 	"damagemodifier.cpp",
 	"doors.cpp",
@@ -133,7 +133,7 @@ files {
 	"globalstate.cpp",
 	"guntarget.cpp",
 	"hierarchy.cpp",
-	"hl2_dll/env_speaker.cpp",
+--	"hl2_dll/env_speaker.cpp",
 	"h_ai.cpp",
 	"h_export.cpp",
 	"init_factory.cpp",
@@ -276,43 +276,43 @@ files {
 	src("game_shared/choreoevent.cpp"),
 	src("game_shared/choreoscene.cpp"),
 	src("game_shared/collisionproperty.cpp"),
-	src("game_shared/cstrike/cs_gamemovement.cpp"),
-	src("game_shared/cstrike/cs_gamerules.cpp"),
-	src("game_shared/cstrike/cs_playeranimstate.cpp"),
-	src("game_shared/cstrike/cs_player_shared.cpp"),
-	src("game_shared/cstrike/cs_shareddefs.cpp"),
-	src("game_shared/cstrike/cs_usermessages.cpp"),
-	src("game_shared/cstrike/cs_weapon_parse.cpp"),
-	src("game_shared/cstrike/flashbang_projectile.cpp"),
-	src("game_shared/cstrike/hegrenade_projectile.cpp"),
-	src("game_shared/cstrike/weapon_ak47.cpp"),
-	src("game_shared/cstrike/weapon_aug.cpp"),
-	src("game_shared/cstrike/weapon_awp.cpp"),
-	src("game_shared/cstrike/weapon_basecsgrenade.cpp"),
-	src("game_shared/cstrike/weapon_c4.cpp"),
-	src("game_shared/cstrike/weapon_csbase.cpp"),
-	src("game_shared/cstrike/weapon_csbasegun.cpp"),
-	src("game_shared/cstrike/weapon_deagle.cpp"),
-	src("game_shared/cstrike/weapon_famas.cpp"),
-	src("game_shared/cstrike/weapon_fiveseven.cpp"),
-	src("game_shared/cstrike/weapon_flashbang.cpp"),
-	src("game_shared/cstrike/weapon_g3sg1.cpp"),
-	src("game_shared/cstrike/weapon_galil.cpp"),
-	src("game_shared/cstrike/weapon_glock.cpp"),
-	src("game_shared/cstrike/weapon_hegrenade.cpp"),
-	src("game_shared/cstrike/weapon_knife.cpp"),
-	src("game_shared/cstrike/weapon_m249.cpp"),
-	src("game_shared/cstrike/weapon_m3.cpp"),
-	src("game_shared/cstrike/weapon_m4a1.cpp"),
-	src("game_shared/cstrike/weapon_mac10.cpp"),
-	src("game_shared/cstrike/weapon_mp5navy.cpp"),
-	src("game_shared/cstrike/weapon_p228.cpp"),
-	src("game_shared/cstrike/weapon_p90.cpp"),
-	src("game_shared/cstrike/weapon_scout.cpp"),
-	src("game_shared/cstrike/weapon_sg550.cpp"),
-	src("game_shared/cstrike/weapon_sg552.cpp"),
-	src("game_shared/cstrike/weapon_ump45.cpp"),
-	src("game_shared/cstrike/weapon_usp.cpp"),
+	-- src("game_shared/cstrike/cs_gamemovement.cpp"),
+	-- src("game_shared/cstrike/cs_gamerules.cpp"),
+	-- src("game_shared/cstrike/cs_playeranimstate.cpp"),
+	-- src("game_shared/cstrike/cs_player_shared.cpp"),
+	-- src("game_shared/cstrike/cs_shareddefs.cpp"),
+	-- src("game_shared/cstrike/cs_usermessages.cpp"),
+	-- src("game_shared/cstrike/cs_weapon_parse.cpp"),
+	-- src("game_shared/cstrike/flashbang_projectile.cpp"),
+	-- src("game_shared/cstrike/hegrenade_projectile.cpp"),
+	-- src("game_shared/cstrike/weapon_ak47.cpp"),
+	-- src("game_shared/cstrike/weapon_aug.cpp"),
+	-- src("game_shared/cstrike/weapon_awp.cpp"),
+	-- src("game_shared/cstrike/weapon_basecsgrenade.cpp"),
+	-- src("game_shared/cstrike/weapon_c4.cpp"),
+	-- src("game_shared/cstrike/weapon_csbase.cpp"),
+	-- src("game_shared/cstrike/weapon_csbasegun.cpp"),
+	-- src("game_shared/cstrike/weapon_deagle.cpp"),
+	-- src("game_shared/cstrike/weapon_famas.cpp"),
+	-- src("game_shared/cstrike/weapon_fiveseven.cpp"),
+	-- src("game_shared/cstrike/weapon_flashbang.cpp"),
+	-- src("game_shared/cstrike/weapon_g3sg1.cpp"),
+	-- src("game_shared/cstrike/weapon_galil.cpp"),
+	-- src("game_shared/cstrike/weapon_glock.cpp"),
+	-- src("game_shared/cstrike/weapon_hegrenade.cpp"),
+	-- src("game_shared/cstrike/weapon_knife.cpp"),
+	-- src("game_shared/cstrike/weapon_m249.cpp"),
+	-- src("game_shared/cstrike/weapon_m3.cpp"),
+	-- src("game_shared/cstrike/weapon_m4a1.cpp"),
+	-- src("game_shared/cstrike/weapon_mac10.cpp"),
+	-- src("game_shared/cstrike/weapon_mp5navy.cpp"),
+	-- src("game_shared/cstrike/weapon_p228.cpp"),
+	-- src("game_shared/cstrike/weapon_p90.cpp"),
+	-- src("game_shared/cstrike/weapon_scout.cpp"),
+	-- src("game_shared/cstrike/weapon_sg550.cpp"),
+	-- src("game_shared/cstrike/weapon_sg552.cpp"),
+	-- src("game_shared/cstrike/weapon_ump45.cpp"),
+	-- src("game_shared/cstrike/weapon_usp.cpp"),
 	src("game_shared/decals.cpp"),
 	src("game_shared/effect_dispatch_data.cpp"),
 	src("game_shared/ehandle.cpp"),
@@ -449,11 +449,11 @@ files {
 	"cbase.h",
 	"client.h",
 	"cplane.h",
-	"cstrike/cs_client.h",
-	"cstrike/cs_hostage.h",
-	"cstrike/cs_player.h",
-	"cstrike/cs_team.h",
-	"cstrike/mapinfo.h",
+--	"cstrike/cs_client.h",
+--	"cstrike/cs_hostage.h",
+--	"cstrike/cs_player.h",
+--	"cstrike/cs_team.h",
+--	"cstrike/mapinfo.h",
 	"damagemodifier.h",
 	"doors.h",
 	"enginecallback.h",
@@ -586,16 +586,16 @@ files {
 	src("game_shared/choreoevent.h"),
 	src("game_shared/choreoscene.h"),
 	src("game_shared/collisionproperty.h"),
-	src("game_shared/cstrike/cs_gamerules.h"),
-	src("game_shared/cstrike/cs_playeranimstate.h"),
-	src("game_shared/cstrike/cs_shareddefs.h"),
-	src("game_shared/cstrike/cs_weapon_parse.h"),
-	src("game_shared/cstrike/flashbang_projectile.h"),
-	src("game_shared/cstrike/hegrenade_projectile.h"),
-	src("game_shared/cstrike/weapon_basecsgrenade.h"),
-	src("game_shared/cstrike/weapon_c4.h"),
-	src("game_shared/cstrike/weapon_csbase.h"),
-	src("game_shared/cstrike/weapon_csbasegun.h"),
+	-- src("game_shared/cstrike/cs_gamerules.h"),
+	-- src("game_shared/cstrike/cs_playeranimstate.h"),
+	-- src("game_shared/cstrike/cs_shareddefs.h"),
+	-- src("game_shared/cstrike/cs_weapon_parse.h"),
+	-- src("game_shared/cstrike/flashbang_projectile.h"),
+	-- src("game_shared/cstrike/hegrenade_projectile.h"),
+	-- src("game_shared/cstrike/weapon_basecsgrenade.h"),
+	-- src("game_shared/cstrike/weapon_c4.h"),
+	-- src("game_shared/cstrike/weapon_csbase.h"),
+	-- src("game_shared/cstrike/weapon_csbasegun.h"),
 	src("game_shared/decals.h"),
 	src("game_shared/effect_dispatch_data.h"),
 	src("game_shared/ehandle.h"),
@@ -771,85 +771,3 @@ files {
 	src("public/vstdlib/vstdlib.h"),
 	src("public/worldsize.h"),
 }
-
--- No precompiled headers (common):
---	../common/KeyFrame/keyframe.cpp
---	../game_shared/bone_setup.cpp
---	../game_shared/characterset.cpp
---	../game_shared/checksum_crc.cpp
---	../game_shared/choreoactor.cpp
---	../game_shared/choreochannel.cpp
---	../game_shared/choreoevent.cpp
---	../game_shared/choreoscene.cpp
---	../game_shared/rope_helpers.cpp
---	../game_shared/sheetsimulator.cpp
---	../public/tier0/memoverride.cpp
---	../public/bitbuf.cpp
---	../public/CollisionUtils.cpp
---	../public/convar.cpp
---	../public/dt_send.cpp
---	../public/Editor_SendCommand.cpp
---	../public/filesystem_helpers.cpp
---	../public/interface.cpp
---	../public/KeyValues.cpp
---	../public/Mathlib.cpp
---	../public/measure_section.cpp
---	../public/mem_fgets.cpp
---	../public/MemPool.cpp
---	../public/networkvar.cpp
---	../public/rope_physics.cpp
---	../public/server_class.cpp
---	../public/simple_physics.cpp
---	../public/StringRegistry.cpp
---	../public/studio.cpp
---	../public/UtlBuffer.cpp
---	../public/utlsymbol.cpp
---	../public/vmatrix.cpp
---	gamehandle.cpp
---	h_export.cpp
---	init_factory.cpp
---	mapentities.cpp
---	sendproxy.cpp
---	textstatsmgr.cpp
---	stdafx.cpp
-
-	filter "files:**common/keyframe/keyframe.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/bone_setup.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/characterset.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/checksum_crc.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/choreoactor.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/choreochannel.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/choreoevent.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/choreoscene.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/rope_helpers.cpp" flags { "NoPCH" }
-	filter "files:**game_shared/sheetsimulator.cpp" flags { "NoPCH" }
-	filter "files:**public/tier0/memoverride.cpp" flags { "NoPCH" }
-	filter "files:**public/bitbuf.cpp" flags { "NoPCH" }
-	filter "files:**public/collisionutils.cpp" flags { "NoPCH" }
-	filter "files:**public/convar.cpp" flags { "NoPCH" }
-	filter "files:**public/dt_send.cpp" flags { "NoPCH" }
-	filter "files:**public/editor_sendcommand.cpp" flags { "NoPCH" }
-	filter "files:**public/filesystem_helpers.cpp" flags { "NoPCH" }
-	filter "files:**public/interface.cpp" flags { "NoPCH" }
-	filter "files:**public/keyvalues.cpp" flags { "NoPCH" }
-	filter "files:**public/mathlib.cpp" flags { "NoPCH" }
-	filter "files:**public/measure_section.cpp" flags { "NoPCH" }
-	filter "files:**public/mem_fgets.cpp" flags { "NoPCH" }
-	filter "files:**public/mempool.cpp" flags { "NoPCH" }
-	filter "files:**public/networkvar.cpp" flags { "NoPCH" }
-	filter "files:**public/rope_physics.cpp" flags { "NoPCH" }
-	filter "files:**public/server_class.cpp" flags { "NoPCH" }
-	filter "files:**public/simple_physics.cpp" flags { "NoPCH" }
-	filter "files:**public/stringregistry.cpp" flags { "NoPCH" }
-	filter "files:**public/studio.cpp" flags { "NoPCH" }
-	filter "files:**public/utlbuffer.cpp" flags { "NoPCH" }
-	filter "files:**public/utlsymbol.cpp" flags { "NoPCH" }
-	filter "files:**public/vmatrix.cpp" flags { "NoPCH" }
---	filter "files:gamehandle.cpp" flags { "NoPCH" }
-	filter "files:h_export.cpp" flags { "NoPCH" }
-	filter "files:init_factory.cpp" flags { "NoPCH" }
-	filter "files:mapentities.cpp" flags { "NoPCH" }
-	filter "files:sendproxy.cpp" flags { "NoPCH" }
-	filter "files:textstatsmgr.cpp" flags { "NoPCH" }
---	filter "files:stdafx.cpp" flags { "NoPCH" }
-	filter {}
