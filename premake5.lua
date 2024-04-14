@@ -248,3 +248,6 @@ workspace "everything"
 	include "dedicated"
 	include "worldcraft"
 
+	group "Games"
+	include "dlls"
+
