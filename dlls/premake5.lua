@@ -365,8 +365,52 @@ local prj = project("server_hl1")
 	}
 
 
---[[
--- hl2
+
+local prj = project("server_hl2")
+	prj.build_folders = {"hl2/bin"}
+	language "C++"
+	kind "SharedLib" -- StaticLib, ConsoleApp, WindowedApp
+--	targetname "%{prj.name}"
+	targetname "server"
+	local tdir = "%{cfg.buildcfg}_hl2"
+	targetdir(tdir)
+--	targetdir(buildpath("bin"))
+
+--	flags {
+--		"NoCopyLocal"
+--	}
+
+	includedirs {
+		src("game_shared/hl2"),
+		src("public"),
+		src("game_shared"),
+		src("utils/common"),
+		src("dlls"),
+		src("dlls/hl2_dll"),
+	}
+	libdirs { src("lib/public") }
+--	ignoredefaultlibraries { "LIBC", "libcp" }
+	staticruntime "On"
+
+--	entrypoint "mainCRTStartup"
+
+	pchheader "cbase.h"
+	pchsource "stdafx.cpp"
+
+	dependson {
+		"tier0",
+		"vstdlib",
+	}
+
+	-- Link a static library instead of adding it to the project
+	links {
+		"tier0.lib",
+		"vstdlib.lib",
+	}
+
+
+
+	dofile("premake_common.lua")
 	files {
 		"hl2_dll/antlion_dust.cpp",
 		"hl2_dll/assassin_smoke.cpp",
@@ -431,7 +475,6 @@ local prj = project("server_hl1")
 		"hl2_dll/npc_conscript.cpp",
 		"hl2_dll/npc_crabsynth.cpp",
 		"hl2_dll/npc_cranedriver.cpp",
-		"hl2_dll/npc_cremator.cpp",
 		"hl2_dll/npc_crow.cpp",
 		"hl2_dll/npc_eli.cpp",
 		"hl2_dll/npc_enemyfinder.cpp",
@@ -469,7 +512,6 @@ local prj = project("server_hl1")
 		"hl2_dll/npc_vehicledriver.cpp",
 		"hl2_dll/npc_vortigaunt.cpp",
 		"hl2_dll/npc_wscanner.cpp",
-		"hl2_dll/npc_zassassin.cpp",
 		"hl2_dll/npc_zombie.cpp",
 		"hl2_dll/player_control.cpp",
 		"hl2_dll/player_manhack.cpp",
@@ -485,9 +527,7 @@ local prj = project("server_hl1")
 		"hl2_dll/vehicle_chopper.cpp",
 		"hl2_dll/vehicle_crane.cpp",
 		"hl2_dll/vehicle_jeep.cpp",
-		"hl2_dll/vehicle_jetski.cpp",
 		"hl2_dll/waterlodcontrol.cpp",
-		"hl2_dll/weapon_alyxgun.cpp",
 		"hl2_dll/weapon_ar1.cpp",
 		"hl2_dll/weapon_ar2.cpp",
 		"hl2_dll/weapon_binoculars.cpp",
@@ -574,7 +614,6 @@ local prj = project("server_hl1")
 		"hl2_dll/npc_combinee.h",
 		"hl2_dll/npc_combines.h",
 		"hl2_dll/npc_conscript.h",
-		"hl2_dll/npc_cremator.h",
 		"hl2_dll/npc_headcrab.h",
 		"hl2_dll/npc_houndeye.h",
 		"hl2_dll/npc_hydra.h",
@@ -590,11 +629,9 @@ local prj = project("server_hl1")
 		"hl2_dll/npc_stalker.h",
 		"hl2_dll/npc_vortigaunt.h",
 		"hl2_dll/npc_wscanner.h",
-		"hl2_dll/npc_zassassin.h",
 		"hl2_dll/player_control.h",
 		"hl2_dll/rotorwash.h",
 		"hl2_dll/scanner_shield.h",
-		"hl2_dll/weapon_alyxgun.h",
 		"hl2_dll/weapon_ar2.h",
 		"hl2_dll/weapon_brickbat.h",
 		"hl2_dll/weapon_flaregun.h",
@@ -640,6 +677,38 @@ local prj = project("server_hl1")
 		src("game_shared/solidsetdefaults.h"),
 		src("game_shared/touchlink.h"),
 	}
+	dofile("premake_common_filters.lua")
+
+
+
+	filter "configurations:Debug"
+		defines { "_DEBUG", "HL2_DLL", "USES_SAVERESTORE", "fopen=dont_use_fopen", "GAME_DLL", "sprintf=use_Q_snprintf_instead_of_sprintf", "_WINDOWS", "VECTOR", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
+	filter {}
+
+	filter "configurations:Release"
+		defines { "NDEBUG", "HL2_DLL", "USES_SAVERESTORE", "GAME_DLL", "sprintf=use_Q_snprintf_instead_of_sprintf", "_WINDOWS", "VECTOR", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
+	--	linkoptions { "/SAFESEH:NO" }
+	filter {}
+
+	buildcommands {
+		-- Dynamic libs
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
+	}
+
+	buildoutputs {
+		-- Dynamic libs
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
+	}
+
+	buildinputs {
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
+	}
+
+
+--[[
 
 -- tf2
 	files {
