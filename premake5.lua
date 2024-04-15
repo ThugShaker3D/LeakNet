@@ -250,4 +250,5 @@ workspace "everything"
 
 	group "Games"
 	include "dlls"
+	include "cl_dll"
 
