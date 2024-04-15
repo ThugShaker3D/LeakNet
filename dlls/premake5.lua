@@ -708,9 +708,61 @@ local prj = project("server_hl2")
 	}
 
 
---[[
 
--- tf2
+local prj = project("server_tf2")
+	prj.build_folders = {"tf2/bin"}
+	language "C++"
+	kind "SharedLib" -- StaticLib, ConsoleApp, WindowedApp
+--	targetname "%{prj.name}"
+	targetname "server"
+	local tdir = "%{cfg.buildcfg}_tf2"
+	targetdir(tdir)
+--	targetdir(buildpath("bin"))
+
+--	flags {
+--		"NoCopyLocal"
+--	}
+
+	includedirs {
+		".",
+		src("ivp/IVP_Physics"),
+		src("ivp/IVP_Collision"),
+		src("ivp/IVP_Controller"),
+		src("ivp/IVP_Utility"),
+		src("ivp/IVP_Surface_manager"),
+		src("ivp"), -- FIXME
+		src("ivp/IVP_Compact_Builder"),
+		src("statemachine"), -- FIXME
+		src("game_shared/tf2"),
+		src("public"),
+		src("game_shared"),
+		src("utils/common"),
+		src("dlls"),
+		src("dlls/tf2_dll"),
+	}
+	libdirs { src("lib/public") }
+--	ignoredefaultlibraries { "LIBC", "libcp" }
+	staticruntime "On"
+
+--	entrypoint "mainCRTStartup"
+
+	pchheader "cbase.h"
+	pchsource "stdafx.cpp"
+
+	dependson {
+		"tier0",
+		"vstdlib",
+	}
+
+	-- Link a static library instead of adding it to the project
+	links {
+		"tier0.lib",
+		"vstdlib.lib",
+	}
+
+
+
+	dofile("premake_common.lua")
 	files {
 		"hl2_dll/ai_allymanager.cpp",
 		"hl2_dll/env_speaker.cpp",
@@ -815,7 +867,7 @@ local prj = project("server_hl2")
 		"tf2_dll/tf_shield_flat.cpp",
 		"tf2_dll/tf_shieldgrenade.cpp",
 		"tf2_dll/tf_stats.cpp",
-		"tf2_dll/tf_stressentities.cpp", -- exclude from release
+		"tf2_dll/tf_stressentities.cpp",
 		"tf2_dll/tf_team.cpp",
 		"tf2_dll/tf_vehicle_battering_ram.cpp",
 		"tf2_dll/tf_vehicle_flatbed.cpp",
@@ -1077,6 +1129,44 @@ local prj = project("server_hl2")
 		src("game_shared/tf_vehicleshared.h"),
 		src("game_shared/touchlink.h"),
 	}
+	dofile("premake_common_filters.lua")
+
+
+
+	filter { "configurations:Release", "files:**tf2_dll/tf_stressentities.cpp" }
+		flags { "ExcludeFromBuild" }
+	filter {}
+
+
+
+	filter "configurations:Debug"
+		defines { "_DEBUG", "TF2_DLL", "fopen=dont_use_fopen", "GAME_DLL", "sprintf=use_Q_snprintf_instead_of_sprintf", "_WINDOWS", "VECTOR", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
+	filter {}
+
+	filter "configurations:Release"
+		defines { "NDEBUG", "TF2_DLL", "GAME_DLL", "sprintf=use_Q_snprintf_instead_of_sprintf", "_WINDOWS", "VECTOR", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
+	--	linkoptions { "/SAFESEH:NO" }
+	filter {}
+
+	buildcommands {
+		-- Dynamic libs
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
+	}
+
+	buildoutputs {
+		-- Dynamic libs
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
+	}
+
+	buildinputs {
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
+	}
+
+--[[
+
 	-- No precompiled headers:
 --	game_shared/tf_shieldshared.cpp
 --	game_shared/tf2/weapon_arcwelder.cpp
