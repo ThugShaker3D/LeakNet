@@ -179,3 +179,154 @@ local prj = project("client_cstrike")
 
 
 
+local prj = project("client_hl1")
+	prj.build_folders = {"hl1/bin"}
+	language "C++"
+	kind "SharedLib" -- StaticLib, ConsoleApp, WindowedApp
+--	targetname "%{prj.name}"
+	targetname "client"
+	local tdir = "%{cfg.buildcfg}_hl1"
+	targetdir(tdir)
+--	targetdir(buildpath("bin"))
+
+--	flags {
+--		"NoCopyLocal"
+--	}
+
+	includedirs {
+		"hl1_hud",
+		"hl2_dll",
+		"hl2_hud",
+		"hl2_hud/elements",
+		".",
+		src("public"),
+		src("vgui2/include"),
+		src("vgui2/controls"),
+		src("game_shared"),
+		src("game_shared/hl1"),
+		src("game_shared/hl2"),
+	}
+	libdirs { src("lib/public"), src("lib/common") }
+	ignoredefaultlibraries { "LIBC" }
+	staticruntime "On"
+
+--	entrypoint "mainCRTStartup"
+
+	pchheader "cbase.h"
+	pchsource "stdafx.cpp"
+
+	dependson {
+		"vgui_controls",
+		"tier0",
+		"vstdlib",
+		"game_controls",
+	}
+
+	-- Link a static library instead of adding it to the project
+	links {
+		"winmm.lib",
+		"vgui_controls.lib",
+		"s3tc.lib",
+		"tier0.lib",
+		"vstdlib.lib",
+		"game_controls.lib",
+	}
+
+
+
+	dofile("premake_common.lua")
+	files {
+		"hl2_hud/c_antlion_dust.cpp",
+		"hl2_hud/c_ar2_explosion.cpp",
+		"hl2_hud/c_assassin_smoke.cpp",
+		"hl2_hud/c_barnacle.cpp",
+		"hl2_hud/c_barney.cpp",
+		"hl2_hud/c_basehelicopter.cpp",
+		"hl2_hud/c_combineguard.cpp",
+		"hl2_hud/c_corpse.cpp",
+		"hl2_hud/c_energy_wave.cpp",
+		"hl2_hud/c_extinguisher.cpp",
+		"hl2_hud/C_Func_Monitor.cpp",
+		"hl2_hud/c_hl2_playerlocaldata.cpp",
+		"hl2_hud/c_npc_hydra.cpp",
+		"hl2_hud/c_npc_manhack.cpp",
+		"hl2_hud/c_plasma_beam_node.cpp",
+		"hl2_hud/C_Point_Camera.cpp",
+		"hl2_hud/c_rotorwash.cpp",
+		"hl2_hud/c_strider.cpp",
+		"hl2_hud/c_te_concussiveexplosion.cpp",
+		"hl2_hud/c_te_flare.cpp",
+		"hl2_hud/C_WaterLODControl.cpp",
+		"hl2_hud/c_weapon_gravitygun.cpp",
+		"hl2_hud/clientmode_hlnormal.cpp",
+		"hl2_hud/energy_wave_effect.cpp",
+		"hl2_hud/fx_antlion.cpp",
+		"hl2_hud/fx_bugbait.cpp",
+		"hl2_hud/hl_in_main.cpp",
+		"hl2_hud/hl_prediction.cpp",
+		"hl2_hud/hud_ammo.cpp",
+		"hl2_hud/hud_battery.cpp",
+		"hl2_dll/hud_damageindicator.cpp",
+		"hl2_hud/hud_flashlight.cpp",
+		"hl2_hud/hud_health.cpp",
+		"hl2_hud/hud_weaponselection.cpp",
+		"hl2_hud/ShieldProxy.cpp",
+		"hl2_hud/vgui_rootpanel_hl2.cpp",
+		"hl2_hud/WaterLODMaterialProxy.cpp",
+		"hl1/hl1_c_beamfollow.cpp",
+		"hl1/hl1_c_player.cpp",
+		"hl1/hl1_c_rpg_rocket.cpp",
+		"hl1/hl1_c_stickybolt.cpp",
+		"hl1/hl1_c_weapon__stubs.cpp",
+		"hl1/hl1_clientmode.cpp",
+		"hl1/hl1_fx_gibs.cpp",
+		"hl1/hl1_fx_impacts.cpp",
+		"death.cpp",
+		"hud_numericdisplay.cpp",
+
+		src("game_shared/hl1/hl1_basecombatweapon_shared.cpp"),
+		src("game_shared/hl1/hl1_gamemovement.cpp"),
+		src("game_shared/hl1/hl1_gamerules.cpp"),
+		src("game_shared/hl1/hl1_usermessages.cpp"),
+		src("game_shared/weapon_parse_default.cpp"),
+
+		"hl2_hud/c_corpse.h",
+		"hl2_hud/c_hl2_playerlocaldata.h",
+		"hl2_hud/C_Point_Camera.h",
+		"hl2_hud/energy_wave_effect.h",
+		"hl1/hl1_c_player.h",
+
+		src("game_shared/hl1/hl1_basecombatweapon_shared.h"),
+		src("game_shared/hl1/hl1_gamemovement.h"),
+		src("game_shared/hl1/hl1_player_shared.h"),
+		src("game_shared/hl2_shareddefs.h"),
+	}
+	dofile("premake_common_filters.lua")
+
+
+
+	filter "configurations:Debug"
+		defines { "HL1_CLIENT_DLL", "_DEBUG", "fopen=dont_use_fopen", "NO_STRING_T", "CLIENT_DLL", "_WINDOWS", "VECTOR", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
+	filter {}
+
+	filter "configurations:Release"
+		defines { "HL1_CLIENT_DLL", "NDEBUG", "NO_STRING_T", "CLIENT_DLL", "_WINDOWS", "VECTOR", "strncpy=use_Q_strncpy_instead", "_snprintf=use_Q_snprintf_instead", "PROTECTED_THINGS_ENABLE" }
+		linkoptions { "/SAFESEH:NO" }
+	filter {}
+
+	buildcommands {
+		-- Dynamic libs
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.dll " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.dll",
+		"{COPYFILE} %{prj.location}" .. tdir .. "/%{prj.targetname}.pdb " .. buildpath2(prj.build_folders[1]) .. "%{prj.targetname}.pdb",
+	}
+
+	buildoutputs {
+		-- Dynamic libs
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.dll",
+		buildpath(prj.build_folders[1]) .. "/%{prj.targetname}.pdb",
+	}
+
+	buildinputs {
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.dll",
+		"%{prj.location}/" .. tdir .. "/%{prj.targetname}.pdb",
+	}
