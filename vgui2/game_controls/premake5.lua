@@ -23,33 +23,33 @@ local prj = project("game_controls")
 	files {
 		"classmenu.cpp",
 		"clientmotd.cpp",
-		"ClientScoreBoardDialog.cpp",
-		"CommandMenu.cpp",
-		"MapOverview.cpp",
-		"SpectatorGUI.cpp",
+		"clientscoreboarddialog.cpp",
+		"commandmenu.cpp",
+		"mapoverview.cpp",
+		"spectatorgui.cpp",
 		"teammenu.cpp",
 		"vguitextwindow.cpp",
-		"vgui_TeamFortressViewport.cpp",
-		"vgui_TeamFortressViewport_msgs.cpp", -- FIXME: AdditionalIncludeDirectories for Debug: ..\..\cl_dll
+		"vgui_teamfortressviewport.cpp",
+		"vgui_teamfortressviewport_msgs.cpp", -- FIXME: AdditionalIncludeDirectories for Debug: ..\..\cl_dll
 
-		"MiniMap.h",
+		"minimap.h",
 
-		src("public/cl_dll/IVGuiClientDll.h"),
+		src("public/cl_dll/ivguiclientdll.h"),
 		src("public/game_controls/classmenu.h"),
 		src("public/game_controls/clientmotd.h"),
-		src("public/game_controls/ClientScoreBoardDialog.h"),
+		src("public/game_controls/clientscoreboarddialog.h"),
 		src("public/game_controls/iscoreboardinterface.h"),
 		src("public/game_controls/ispectatorinterface.h"),
 		src("public/game_controls/iviewport.h"),
 		src("public/game_controls/iviewportmsgs.h"),
-		src("public/game_controls/MapOverview.h"),
+		src("public/game_controls/mapoverview.h"),
 		src("public/game_controls/mouseoverhtmlbutton.h"),
 		src("public/game_controls/mouseoverpanelbutton.h"),
-		src("public/game_controls/SpectatorGUI.h"),
+		src("public/game_controls/spectatorgui.h"),
 		src("public/game_controls/teammenu.h"),
 		src("public/game_controls/utlqueue.h"),
 		src("public/game_controls/vguitextwindow.h"),
-		src("public/game_controls/vgui_TeamFortressViewport.h"),
+		src("public/game_controls/vgui_teamfortressviewport.h"),
 	}
 
 	filter "configurations:Debug"
