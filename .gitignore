@@ -70,3 +70,6 @@ lib/
 *.vcxproj.filters
 *.sln
 symlink.data
+
+# VSCode
+.vscode/
