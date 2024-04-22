@@ -253,3 +253,6 @@ workspace "everything"
 	include "dlls"
 	include "cl_dll"
 
+	group "Common"
+	include "launcher"
+
