@@ -312,8 +312,14 @@ void CInput::AccumulateMouse( void )
 
 		GetMousePos(current_posx, current_posy);
 
-		m_nXAccum += current_posx - engine->GetWindowCenterX();
-		m_nYAccum += current_posy - engine->GetWindowCenterY();
+		int screenWidth, screenHeight;
+		engine->GetScreenSize(screenWidth, screenHeight);
+
+		if (current_posx < screenWidth && current_posy < screenHeight)
+		{
+			m_nXAccum += current_posx - engine->GetWindowCenterX();
+			m_nYAccum += current_posy - engine->GetWindowCenterY();
+		}
 
 		// force the mouse to the center, so there's room to move
 		ResetMouse();
