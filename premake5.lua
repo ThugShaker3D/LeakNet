@@ -255,4 +255,5 @@ workspace "everything"
 
 	group "Common"
 	include "launcher"
+	include "launcher_main"
 
