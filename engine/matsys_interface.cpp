@@ -23,6 +23,7 @@
 #include "vstdlib/random.h"
 #include "gl_texture.h"
 #include "vstdlib/icommandline.h"
+#include "staticpropmgr.h"
 
 // Start the frame count at one so stuff gets updated the first frame
 int                     r_framecount = 1;               // used for dlight + lightstyle push checking
@@ -439,6 +440,8 @@ void ShutdownMaterialSystem( void )
 void ReleaseMaterialSystemObjects()
 {
 #ifndef SWDS
+	StaticPropMgr()->LevelShutdown();
+	StaticPropMgr()->LevelShutdownClient();
 	DispInfo_ReleaseMaterialSystemObjects( host_state.worldmodel );
 #endif
 	modelloader->Studio_ReleaseModels();
@@ -465,6 +468,8 @@ void RestoreMaterialSystemObjects()
 
 		// Need to re-figure out the env_cubemaps, so blow away the lightcache.
 		R_StudioInitLightingCache();
+		StaticPropMgr()->LevelInit();
+		StaticPropMgr()->LevelInitClient();
 #endif
 	}
 }
