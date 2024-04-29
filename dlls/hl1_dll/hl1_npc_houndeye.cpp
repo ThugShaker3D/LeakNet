@@ -137,7 +137,7 @@ void CNPC_Houndeye::Spawn()
 //=========================================================
 void CNPC_Houndeye::Precache()
 {
-	engine->PrecacheModel("models/houndeye.mdl");
+	PrecacheModel("models/houndeye.mdl");
 
 	enginesound->PrecacheSound("houndeye/he_alert1.wav");
 	enginesound->PrecacheSound("houndeye/he_alert2.wav");
@@ -167,7 +167,7 @@ void CNPC_Houndeye::Precache()
 	enginesound->PrecacheSound("houndeye/he_blast2.wav");
 	enginesound->PrecacheSound("houndeye/he_blast3.wav");
 
-	m_iSpriteTexture = engine->PrecacheModel( "sprites/shockwave.vmt" );
+	m_iSpriteTexture = PrecacheModel( "sprites/shockwave.vmt" );
 
 	BaseClass::Precache();
 }	

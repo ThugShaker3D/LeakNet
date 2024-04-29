@@ -268,15 +268,15 @@ void CNPC_Stalker::Spawn( void )
 //-----------------------------------------------------------------------------
 void CNPC_Stalker::Precache( void )
 {
-	engine->PrecacheModel("models/stalker.mdl");
-	engine->PrecacheModel("models/w_stalker.mdl");
-	engine->PrecacheModel("sprites/laser.vmt");	
+	PrecacheModel("models/stalker.mdl");
+	PrecacheModel("models/w_stalker.mdl");
+	PrecacheModel("sprites/laser.vmt");	
 
 	enginesound->PrecacheSound("npc/stalker/laser_start.wav");			// Beam start
 
-	engine->PrecacheModel("sprites/redglow1.vmt");
-	engine->PrecacheModel("sprites/orangeglow1.vmt");
-	engine->PrecacheModel("sprites/yellowglow1.vmt");
+	PrecacheModel("sprites/redglow1.vmt");
+	PrecacheModel("sprites/orangeglow1.vmt");
+	PrecacheModel("sprites/yellowglow1.vmt");
 
 	BaseClass::Precache();
 }

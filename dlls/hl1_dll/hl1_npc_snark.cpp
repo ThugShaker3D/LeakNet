@@ -63,7 +63,7 @@ void CSnark::Precache( void )
 {
 	BaseClass::Precache();
 
-	engine->PrecacheModel( "models/w_squeak.mdl" );
+	PrecacheModel( "models/w_squeak.mdl" );
 
 	enginesound->PrecacheSound( "squeek/sqk_blast1.wav" );
 	enginesound->PrecacheSound( "common/bodysplat.wav" );

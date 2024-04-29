@@ -180,7 +180,7 @@ void CNPC_HAssassin::Precache()
 {
 	m_iAmmoType = GetAmmoDef()->Index("9mmRound");
 
-	engine->PrecacheModel("models/hassassin.mdl");
+	PrecacheModel("models/hassassin.mdl");
 
 	enginesound->PrecacheSound("weapons/pl_gun1.wav");
 	enginesound->PrecacheSound("weapons/pl_gun2.wav");

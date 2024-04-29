@@ -1581,8 +1581,8 @@ void CNPC_Manhack::Precache(void)
 	//
 	// Model.
 	//
-	engine->PrecacheModel("models/manhack.mdl");
-	engine->PrecacheModel( MANHACK_GLOW_SPRITE );
+	PrecacheModel("models/manhack.mdl");
+	PrecacheModel( MANHACK_GLOW_SPRITE );
 	PropBreakablePrecacheAll( MAKE_STRING("models/manhack.mdl") );
 	
 	BaseClass::Precache();

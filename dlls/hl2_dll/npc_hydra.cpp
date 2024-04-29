@@ -199,7 +199,7 @@ static ConVar	sv_hydraTestSpike( "sv_hydraTestSpike", "1", FCVAR_SERVER, "Hydra 
 
 void CNPC_Hydra::Precache()
 {
-	engine->PrecacheModel( "models/Hydra.mdl" );
+	PrecacheModel( "models/Hydra.mdl" );
 	UTIL_PrecacheOther( "hydra_impale" );
 
 	BaseClass::Precache();

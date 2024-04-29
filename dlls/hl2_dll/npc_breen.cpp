@@ -103,7 +103,7 @@ void CNPC_Breen :: Spawn()
 //-----------------------------------------------------------------------------
 void CNPC_Breen :: Precache()
 {
-	engine->PrecacheModel( "models/breen.mdl" );
+	PrecacheModel( "models/breen.mdl" );
 	
 	BaseClass::Precache();
 }	

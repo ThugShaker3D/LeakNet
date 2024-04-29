@@ -54,7 +54,7 @@ CVehicleSiegeTower::CVehicleSiegeTower()
 //-----------------------------------------------------------------------------
 void CVehicleSiegeTower::Precache()
 {
-	engine->PrecacheModel( SIEGE_TOWER_MODEL );
+	PrecacheModel( SIEGE_TOWER_MODEL );
 	enginesound->PrecacheSound( SIEGE_TOWER_START_SOUND );
 	enginesound->PrecacheSound( SIEGE_TOWER_RUNNING_SOUND );
 
@@ -235,7 +235,7 @@ void CObjectSiegeLadder::Spawn()
 //-----------------------------------------------------------------------------
 void CObjectSiegeLadder::Precache()
 {
-	engine->PrecacheModel( SIEGE_TOWER_LADDER_MODEL );
+	PrecacheModel( SIEGE_TOWER_LADDER_MODEL );
 }
 
 //-----------------------------------------------------------------------------
@@ -317,7 +317,7 @@ void CObjectSiegePlatform::Spawn()
 //-----------------------------------------------------------------------------
 void CObjectSiegePlatform::Precache()
 {
-	engine->PrecacheModel( SIEGE_TOWER_PLATFORM_MODEL );
+	PrecacheModel( SIEGE_TOWER_PLATFORM_MODEL );
 }
 
 //-----------------------------------------------------------------------------

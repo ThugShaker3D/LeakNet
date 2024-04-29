@@ -54,7 +54,7 @@ void CWeaponLaserRifle::Precache( void )
 {
 	BaseClass::Precache();
 
-	m_iSpriteTexture = engine->PrecacheModel( "sprites/physbeam.vmt" );
+	m_iSpriteTexture = PrecacheModel( "sprites/physbeam.vmt" );
 }
 
 //-----------------------------------------------------------------------------

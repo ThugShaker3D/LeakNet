@@ -46,7 +46,7 @@ CObjectBarbedWire::CObjectBarbedWire()
 //-----------------------------------------------------------------------------
 void CObjectBarbedWire::Precache()
 {
-	engine->PrecacheModel( BARBED_WIRE_MODEL );
+	PrecacheModel( BARBED_WIRE_MODEL );
 	BaseClass::Precache();
 }
 

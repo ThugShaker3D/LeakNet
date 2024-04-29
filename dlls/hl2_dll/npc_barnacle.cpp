@@ -920,7 +920,7 @@ void CNPC_Barnacle::WaitTillDead ( void )
 //=========================================================
 void CNPC_Barnacle::Precache()
 {
-	engine->PrecacheModel("models/barnacle.mdl");
+	PrecacheModel("models/barnacle.mdl");
 	BaseClass::Precache();
 }	
 

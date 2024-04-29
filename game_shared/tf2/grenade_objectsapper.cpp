@@ -62,7 +62,7 @@ void CGrenadeObjectSapper::Spawn( void )
 //-----------------------------------------------------------------------------
 void CGrenadeObjectSapper::Precache( void )
 {
-	engine->PrecacheModel( "models/sapper.mdl" );
+	PrecacheModel( "models/sapper.mdl" );
 }
 
 //-----------------------------------------------------------------------------

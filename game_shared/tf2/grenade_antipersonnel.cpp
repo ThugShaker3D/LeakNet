@@ -45,8 +45,8 @@ void CGrenadeAntiPersonnel::Precache( void )
 {
 	BaseClass::Precache( );
 
-	engine->PrecacheModel( "models/weapons/w_grenade.mdl" );
-	engine->PrecacheModel( "sprites/redglow1.vmt" );
+	PrecacheModel( "models/weapons/w_grenade.mdl" );
+	PrecacheModel( "sprites/redglow1.vmt" );
 }
 
 //-----------------------------------------------------------------------------

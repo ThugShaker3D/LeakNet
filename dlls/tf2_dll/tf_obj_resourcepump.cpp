@@ -169,8 +169,8 @@ void CObjectResourcePump::SetupPump( void )
 //-----------------------------------------------------------------------------
 void CObjectResourcePump::Precache()
 {
-	engine->PrecacheModel( HUMAN_RESOURCEPUMP_MODEL );
-	engine->PrecacheModel( ALIEN_RESOURCEPUMP_MODEL );
+	PrecacheModel( HUMAN_RESOURCEPUMP_MODEL );
+	PrecacheModel( ALIEN_RESOURCEPUMP_MODEL );
 	PrecacheVGuiScreen( "screen_obj_resourcepump" );
 }
 

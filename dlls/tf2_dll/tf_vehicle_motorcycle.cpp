@@ -64,7 +64,7 @@ CVehicleMotorcycle::CVehicleMotorcycle()
 //-----------------------------------------------------------------------------
 void CVehicleMotorcycle::Precache()
 {
-	engine->PrecacheModel( MOTORCYCLE_MODEL );
+	PrecacheModel( MOTORCYCLE_MODEL );
 	enginesound->PrecacheSound( MOTORCYCLE_START_SOUND );
 	enginesound->PrecacheSound( MOTORCYCLE_RUNNING_SOUND );
 	enginesound->PrecacheSound( MOTORCYCLE_TURBO_SOUND );

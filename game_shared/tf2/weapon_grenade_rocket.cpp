@@ -166,7 +166,7 @@ CBasePlayer *CWeaponGrenadeRocket::GetScorer( void )
 //-----------------------------------------------------------------------------
 void CWeaponGrenadeRocket::Precache( void )
 {
-	engine->PrecacheModel( "models/weapons/w_missile.mdl" );
+	PrecacheModel( "models/weapons/w_missile.mdl" );
 	enginesound->PrecacheSound( "weapons/rocket_flyloop1.wav" );
 }
 

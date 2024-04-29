@@ -19,7 +19,7 @@ public:
 	
 	void Precache( void )
 	{
-		engine->PrecacheModel( "models/w_kevlar.mdl" );
+		PrecacheModel( "models/w_kevlar.mdl" );
 	}
 	
 	bool MyTouch( CBasePlayer *pBasePlayer )

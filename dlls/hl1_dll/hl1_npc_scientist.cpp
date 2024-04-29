@@ -86,7 +86,7 @@ END_DATADESC()
 //-----------------------------------------------------------------------------
 void CNPC_Scientist::Precache( void )
 {
-	engine->PrecacheModel( "models/scientist.mdl" );
+	PrecacheModel( "models/scientist.mdl" );
 
 	enginesound->PrecacheSound("scientist/sci_pain1.wav");
 	enginesound->PrecacheSound("scientist/sci_pain2.wav");
@@ -836,7 +836,7 @@ LINK_ENTITY_TO_CLASS( monster_scientist_dead, CNPC_DeadScientist );
 //
 void CNPC_DeadScientist::Spawn( void )
 {
-	engine->PrecacheModel("models/scientist.mdl");
+	PrecacheModel("models/scientist.mdl");
 	SetModel( "models/scientist.mdl" );
 	
 	m_fEffects			= 0;
@@ -909,7 +909,7 @@ SITTING_ANIM_sitting3
 //
 void CNPC_SittingScientist :: Spawn( )
 {
-	engine->PrecacheModel("models/scientist.mdl");
+	PrecacheModel("models/scientist.mdl");
 	SetModel("models/scientist.mdl");
 	Precache();
 

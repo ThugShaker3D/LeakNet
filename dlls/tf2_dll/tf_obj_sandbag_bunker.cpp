@@ -61,7 +61,7 @@ void CObjectSandbagBunker::Spawn( void )
 //-----------------------------------------------------------------------------
 void CObjectSandbagBunker::Precache( void )
 {
-	engine->PrecacheModel( SANDBAGBUNKER_MODEL );
+	PrecacheModel( SANDBAGBUNKER_MODEL );
 }
 
 //-----------------------------------------------------------------------------

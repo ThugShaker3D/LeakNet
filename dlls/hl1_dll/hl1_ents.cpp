@@ -676,7 +676,7 @@ void CFuncMortarField :: Precache( void )
 {
 	enginesound->PrecacheSound ("weapons/mortar.wav");
 	enginesound->PrecacheSound ("weapons/mortarhit.wav");
-	engine->PrecacheModel( "sprites/lgtning.vmt" );
+	PrecacheModel( "sprites/lgtning.vmt" );
 }
 
 void CFuncMortarField::InputTrigger( inputdata_t &inputdata )
@@ -799,7 +799,7 @@ void CMortar::Spawn( )
 
 void CMortar::Precache( )
 {
-	m_spriteTexture = engine->PrecacheModel( "sprites/lgtning.vmt" );
+	m_spriteTexture = PrecacheModel( "sprites/lgtning.vmt" );
 }
 
 void CMortar::MortarExplode( void )
@@ -850,7 +850,7 @@ void CNPC_Furniture :: Die ( void )
 //=========================================================
 void CNPC_Furniture::Spawn( )
 {
-	engine->PrecacheModel((char *)STRING(GetModelName()));
+	PrecacheModel((char *)STRING(GetModelName()));
 	SetModel( STRING(GetModelName()) );
 
 	SetMoveType( MOVETYPE_NONE );
@@ -914,7 +914,7 @@ LINK_ENTITY_TO_CLASS( monster_hevsuit_dead, CNPC_DeadHEV );
 //=========================================================
 void CNPC_DeadHEV::Spawn( void )
 {
-	engine->PrecacheModel("models/player.mdl");
+	PrecacheModel("models/player.mdl");
 	SetModel( "models/player.mdl" );
 
 	m_fEffects			= 0;
@@ -1071,8 +1071,8 @@ void CXenPLight::Spawn( void )
 
 void CXenPLight::Precache( void )
 {
-	engine->PrecacheModel( "models/light.mdl" );
-	engine->PrecacheModel( XEN_PLANT_GLOW_SPRITE );
+	PrecacheModel( "models/light.mdl" );
+	PrecacheModel( XEN_PLANT_GLOW_SPRITE );
 }
 
 
@@ -1185,7 +1185,7 @@ void CXenHair::Think( void )
 
 void CXenHair::Precache( void )
 {
-	engine->PrecacheModel( "models/hair.mdl" );
+	PrecacheModel( "models/hair.mdl" );
 }
 
 class CXenTreeTrigger : public CBaseEntity
@@ -1290,8 +1290,8 @@ const char *CXenTree::pAttackMissSounds[] =
 
 void CXenTree::Precache( void )
 {
-	engine->PrecacheModel( "models/tree.mdl" );
-	engine->PrecacheModel( XEN_PLANT_GLOW_SPRITE );
+	PrecacheModel( "models/tree.mdl" );
+	PrecacheModel( XEN_PLANT_GLOW_SPRITE );
 	PRECACHE_SOUND_ARRAY( pAttackHitSounds );
 	PRECACHE_SOUND_ARRAY( pAttackMissSounds );
 }
@@ -1516,7 +1516,7 @@ const char *CXenSpore::pModelNames[] =
 
 void CXenSpore::Precache( void )
 {
-	engine->PrecacheModel( (char *)pModelNames[m_nSkin] );
+	PrecacheModel( (char *)pModelNames[m_nSkin] );
 }
 
 

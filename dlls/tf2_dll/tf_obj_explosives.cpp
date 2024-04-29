@@ -87,7 +87,7 @@ void CObjectExplosives::Spawn()
 //-----------------------------------------------------------------------------
 void CObjectExplosives::Precache()
 {
-	engine->PrecacheModel( EXPLOSIVE_MODEL );
+	PrecacheModel( EXPLOSIVE_MODEL );
 }
 
 //-----------------------------------------------------------------------------

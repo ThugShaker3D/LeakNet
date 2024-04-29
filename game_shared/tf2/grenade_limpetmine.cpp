@@ -94,7 +94,7 @@ CLimpetMine::~CLimpetMine( void )
 //-----------------------------------------------------------------------------
 void CLimpetMine::Precache( void )
 {
-	engine->PrecacheModel( "models/projectiles/grenade_limpet.mdl" );
+	PrecacheModel( "models/projectiles/grenade_limpet.mdl" );
 }
 
 //-----------------------------------------------------------------------------

@@ -31,7 +31,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel( AMMO_CROSSBOW_MODEL );
+		PrecacheModel( AMMO_CROSSBOW_MODEL );
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -66,7 +66,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ( AMMO_EGON_MODEL );
+		PrecacheModel ( AMMO_EGON_MODEL );
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -101,7 +101,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ( AMMO_GAUSS_MODEL );
+		PrecacheModel ( AMMO_GAUSS_MODEL );
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -136,7 +136,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ( AMMO_GLOCK_MODEL );
+		PrecacheModel ( AMMO_GLOCK_MODEL );
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -173,7 +173,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ( AMMO_MP5_MODEL );
+		PrecacheModel ( AMMO_MP5_MODEL );
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -210,7 +210,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ( AMMO_MP5CHAIN_MODEL );
+		PrecacheModel ( AMMO_MP5CHAIN_MODEL );
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -245,7 +245,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ( AMMO_MP5GRENADE_MODEL );
+		PrecacheModel ( AMMO_MP5GRENADE_MODEL );
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -282,7 +282,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ( AMMO_357_MODEL );
+		PrecacheModel ( AMMO_357_MODEL );
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -317,7 +317,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ( AMMO_RPG_MODEL );
+		PrecacheModel ( AMMO_RPG_MODEL );
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -364,7 +364,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ( AMMO_SHOTGUN_MODEL );
+		PrecacheModel ( AMMO_SHOTGUN_MODEL );
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{

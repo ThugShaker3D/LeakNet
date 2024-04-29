@@ -204,7 +204,7 @@ void CObjectShieldWall::Spawn()
 //-----------------------------------------------------------------------------
 void CObjectShieldWall::Precache()
 {
-	engine->PrecacheModel( "models/objects/obj_shieldwall.mdl" );
+	PrecacheModel( "models/objects/obj_shieldwall.mdl" );
 	PrecacheVGuiScreen( "screen_obj_shieldwall" );
 }
 

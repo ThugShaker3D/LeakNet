@@ -112,7 +112,7 @@ END_DATADESC()
 
 void CCrabSynth::Precache( void )
 {
-	engine->PrecacheModel( "models/synth.mdl" );
+	PrecacheModel( "models/synth.mdl" );
 	BaseClass::Precache();
 }
 

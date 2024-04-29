@@ -39,7 +39,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/hevsuit.mdl");
+		PrecacheModel ("models/items/hevsuit.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{

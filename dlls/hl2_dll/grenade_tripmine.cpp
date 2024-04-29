@@ -91,7 +91,7 @@ void CTripmineGrenade::Spawn( void )
 
 void CTripmineGrenade::Precache( void )
 {
-	engine->PrecacheModel("models/Weapons/w_slam.mdl"); 
+	PrecacheModel("models/Weapons/w_slam.mdl"); 
 }
 
 

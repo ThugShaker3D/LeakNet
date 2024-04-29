@@ -47,7 +47,7 @@ CMortarRound::CMortarRound()
 //-----------------------------------------------------------------------------
 void CMortarRound::Precache( void )
 {
-	engine->PrecacheModel( "models/weapons/w_grenade.mdl" );
+	PrecacheModel( "models/weapons/w_grenade.mdl" );
 }
 
 //-----------------------------------------------------------------------------

@@ -47,7 +47,7 @@ CVehicleBatteringRam::CVehicleBatteringRam()
 //-----------------------------------------------------------------------------
 void CVehicleBatteringRam::Precache()
 {
-	engine->PrecacheModel( BATTERING_RAM_MODEL );
+	PrecacheModel( BATTERING_RAM_MODEL );
 	enginesound->PrecacheSound( BATTERING_RAM_START_SOUND );
 	enginesound->PrecacheSound( BATTERING_RAM_RUNNING_SOUND );
 	enginesound->PrecacheSound( BATTERING_RAM_TURBO_SOUND );

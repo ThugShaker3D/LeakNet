@@ -47,7 +47,7 @@ CAI_TestHull*	CAI_TestHull::pTestHull			= NULL;
 void CAI_TestHull::Precache()
 {
 	BaseClass::Precache();
-	engine->PrecacheModel( "models/player.mdl" );
+	PrecacheModel( "models/player.mdl" );
 }
 
 //=========================================================

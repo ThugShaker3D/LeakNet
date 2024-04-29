@@ -94,8 +94,8 @@ CWeaponGauss::CWeaponGauss( void )
 //-----------------------------------------------------------------------------
 void CWeaponGauss::Precache( void )
 {
-	m_iBeam = engine->PrecacheModel( "sprites/smoke.vmt" );
-	m_iGlow = engine->PrecacheModel( "sprites/hotglow.vmt" );
+	m_iBeam = PrecacheModel( "sprites/smoke.vmt" );
+	m_iGlow = PrecacheModel( "sprites/hotglow.vmt" );
 
 	enginesound->PrecacheSound( "weapons/gauss2.wav" );
 

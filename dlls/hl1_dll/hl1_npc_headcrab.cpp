@@ -142,9 +142,9 @@ void CNPC_Headcrab::Precache( void )
 	PRECACHE_SOUND_ARRAY( pDeathSounds );
 	PRECACHE_SOUND_ARRAY( pBiteSounds );
 
-	engine->PrecacheModel( "models/headcrab.mdl" );
-//	engine->PrecacheModel( "models/hc_squashed01.mdl" );
-//	engine->PrecacheModel( "models/gibs/hc_gibs.mdl" );
+	PrecacheModel( "models/headcrab.mdl" );
+//	PrecacheModel( "models/hc_squashed01.mdl" );
+//	PrecacheModel( "models/gibs/hc_gibs.mdl" );
 
 	BaseClass::Precache();
 }
@@ -665,7 +665,7 @@ void CNPC_BabyCrab :: Spawn( void )
 
 void CNPC_BabyCrab :: Precache( void )
 {
-	engine->PrecacheModel( "models/baby_headcrab.mdl" );
+	PrecacheModel( "models/baby_headcrab.mdl" );
 	CNPC_Headcrab::Precache();
 }
 

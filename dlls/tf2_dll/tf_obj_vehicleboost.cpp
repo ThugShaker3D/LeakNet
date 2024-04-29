@@ -58,7 +58,7 @@ void CObjectVehicleBoost::Spawn( void )
 //-----------------------------------------------------------------------------
 void CObjectVehicleBoost::Precache( void )
 {
-	engine->PrecacheModel( VEHICLE_BOOST_MODEL );
+	PrecacheModel( VEHICLE_BOOST_MODEL );
 }
 
 //-----------------------------------------------------------------------------

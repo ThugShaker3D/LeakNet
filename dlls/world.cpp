@@ -451,11 +451,11 @@ void CWorld::Precache( void )
 	g_Language = language ? language->GetInt() : LANGUAGE_ENGLISH;
 	if ( g_Language == LANGUAGE_GERMAN )
 	{
-		engine->PrecacheModel( "models/germangibs.mdl" );
+		PrecacheModel( "models/germangibs.mdl" );
 	}
 	else
 	{
-		engine->PrecacheModel( "models/gibs/hgibs.mdl" );
+		PrecacheModel( "models/gibs/hgibs.mdl" );
 	}
 
 //

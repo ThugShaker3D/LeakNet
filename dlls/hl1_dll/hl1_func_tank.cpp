@@ -616,9 +616,9 @@ void CFuncTank::Precache( void )
 	m_iLargeAmmoType	= GetAmmoDef()->Index("12mmRound");
 
 	if ( m_iszSpriteSmoke != NULL_STRING )
-		engine->PrecacheModel( STRING(m_iszSpriteSmoke) );
+		PrecacheModel( STRING(m_iszSpriteSmoke) );
 	if ( m_iszSpriteFlash != NULL_STRING )
-		engine->PrecacheModel( STRING(m_iszSpriteFlash) );
+		PrecacheModel( STRING(m_iszSpriteFlash) );
 
 	if ( m_soundStartRotate != NULL_STRING )
 		enginesound->PrecacheSound( STRING(m_soundStartRotate) );

@@ -126,8 +126,8 @@ void CNPC_RollerTurret::InitCustomSchedules(void)
 //-----------------------------------------------------------------------------
 void CNPC_RollerTurret::Precache( void )
 {
-	engine->PrecacheModel( "models/roller.mdl" );
-	engine->PrecacheModel( "sprites/muzzleflash2.vmt" );
+	PrecacheModel( "models/roller.mdl" );
+	PrecacheModel( "sprites/muzzleflash2.vmt" );
 	BaseClass::Precache();
 }
 

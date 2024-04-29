@@ -56,7 +56,8 @@ void CHEGrenadeProjectile::Spawn()
 
 void CHEGrenadeProjectile::Precache()
 {
-	engine->PrecacheModel( GRENADE_MODEL );
+	PrecacheModel( GRENADE_MODEL );
+
 	BaseClass::Precache();
 }
 

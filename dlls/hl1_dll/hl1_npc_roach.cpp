@@ -120,7 +120,7 @@ void CNPC_Roach::Spawn()
 //=========================================================
 void CNPC_Roach::Precache()
 {
-	engine->PrecacheModel("models/roach.mdl");
+	PrecacheModel("models/roach.mdl");
 
 	enginesound->PrecacheSound("roach/rch_die.wav");
 	enginesound->PrecacheSound("roach/rch_walk.wav");

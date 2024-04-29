@@ -231,7 +231,7 @@ UTIL_Remove( this );
 
 void CGrenadeAR2::Precache( void )
 {
-	engine->PrecacheModel("models/Weapons/ar2_grenade.mdl"); 
+	PrecacheModel("models/Weapons/ar2_grenade.mdl"); 
 }
 
 

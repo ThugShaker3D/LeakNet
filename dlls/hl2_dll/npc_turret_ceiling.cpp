@@ -230,8 +230,8 @@ CNPC_CeilingTurret::~CNPC_CeilingTurret( void )
 //-----------------------------------------------------------------------------
 void CNPC_CeilingTurret::Precache( void )
 {
-	engine->PrecacheModel( CEILING_TURRET_MODEL );	
-	engine->PrecacheModel( CEILING_TURRET_GLOW_SPRITE );
+	PrecacheModel( CEILING_TURRET_MODEL );	
+	PrecacheModel( CEILING_TURRET_GLOW_SPRITE );
 
 	BaseClass::Precache();
 }

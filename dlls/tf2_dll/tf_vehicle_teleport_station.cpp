@@ -89,7 +89,7 @@ void CVehicleTeleportStation::Spawn()
 //-----------------------------------------------------------------------------
 void CVehicleTeleportStation::Precache()
 {
-	engine->PrecacheModel( TELEPORT_STATION_MODEL );
+	PrecacheModel( TELEPORT_STATION_MODEL );
 	enginesound->PrecacheSound( TELEPORT_STATION_START_SOUND );
 	enginesound->PrecacheSound( TELEPORT_STATION_RUNNING_SOUND );
 

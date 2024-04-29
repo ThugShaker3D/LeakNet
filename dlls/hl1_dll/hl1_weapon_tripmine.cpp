@@ -353,8 +353,8 @@ void CTripmineGrenade :: Spawn( void )
 
 void CTripmineGrenade :: Precache( void )
 {
-	engine->PrecacheModel( TRIPMINE_MODEL ); 
-	m_iLaserModel = engine->PrecacheModel( TRIPMINE_BEAM_SPRITE );
+	PrecacheModel( TRIPMINE_MODEL ); 
+	m_iLaserModel = PrecacheModel( TRIPMINE_BEAM_SPRITE );
 }
 
 

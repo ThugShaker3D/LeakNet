@@ -113,7 +113,7 @@ public:
 	//-----------------------------------------------------------------------------
 	void Precache( void )
 	{
-		m_spriteTexture = engine->PrecacheModel( "sprites/lgtning.vmt" );
+		m_spriteTexture = PrecacheModel( "sprites/lgtning.vmt" );
 
 		BaseClass::Precache();
 	}
@@ -258,8 +258,8 @@ void CWeaponCGuard::Precache( void )
 {
 	UTIL_PrecacheOther( "concussiveblast" );
 
-	m_beamIndex = engine->PrecacheModel( "sprites/bluelaser1.vmt" );
-	m_haloIndex = engine->PrecacheModel( "sprites/blueshaft1.vmt" );
+	m_beamIndex = PrecacheModel( "sprites/bluelaser1.vmt" );
+	m_haloIndex = PrecacheModel( "sprites/blueshaft1.vmt" );
 
 	BaseClass::Precache();
 }

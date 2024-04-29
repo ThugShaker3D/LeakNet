@@ -1232,10 +1232,10 @@ void CNPC_Turret::Spawn()
 void CNPC_Turret::Precache()
 {
 	CNPC_BaseTurret::Precache( );
-	engine->PrecacheModel ("models/turret.mdl");	
-	engine->PrecacheModel (TURRET_GLOW_SPRITE);
+	PrecacheModel ("models/turret.mdl");	
+	PrecacheModel (TURRET_GLOW_SPRITE);
 
-	engine->PrecacheModel( "sprites/xspark4.vmt" );
+	PrecacheModel( "sprites/xspark4.vmt" );
 
 	//precache sounds
 }
@@ -1347,7 +1347,7 @@ void CNPC_MiniTurret::Precache()
 
 	m_iAmmoType = GetAmmoDef()->Index("9mmRound");
 
-	engine->PrecacheModel ("models/miniturret.mdl");	
+	PrecacheModel ("models/miniturret.mdl");	
 	enginesound->PrecacheSound("weapons/hks1.wav");
 	enginesound->PrecacheSound("weapons/hks2.wav");
 	enginesound->PrecacheSound("weapons/hks3.wav");
@@ -1396,7 +1396,7 @@ void CNPC_Sentry::Precache()
 
 	m_iAmmoType = GetAmmoDef()->Index("9mmRound");
 
-	engine->PrecacheModel ("models/sentry.mdl");
+	PrecacheModel ("models/sentry.mdl");
 	enginesound->PrecacheSound("weapons/hks1.wav");
 	enginesound->PrecacheSound("weapons/hks2.wav");
 	enginesound->PrecacheSound("weapons/hks3.wav");

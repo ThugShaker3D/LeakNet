@@ -43,7 +43,7 @@ CVehicleFlatbed::CVehicleFlatbed()
 //-----------------------------------------------------------------------------
 void CVehicleFlatbed::Precache()
 {
-	engine->PrecacheModel( FLATBED_MODEL );
+	PrecacheModel( FLATBED_MODEL );
 	enginesound->PrecacheSound( FLATBED_START_SOUND );
 	enginesound->PrecacheSound( FLATBED_RUNNING_SOUND );
 

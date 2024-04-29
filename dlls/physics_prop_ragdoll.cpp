@@ -159,7 +159,7 @@ CRagdollProp::~CRagdollProp( void )
 
 void CRagdollProp::Precache( void )
 {
-	engine->PrecacheModel( STRING( GetModelName() ) );
+	PrecacheModel( STRING( GetModelName() ) );
 	BaseClass::Precache();
 }
 

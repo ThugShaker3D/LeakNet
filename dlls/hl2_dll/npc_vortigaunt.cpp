@@ -1096,17 +1096,17 @@ void CNPC_Vortigaunt::Spawn()
 void CNPC_Vortigaunt::Precache()
 {
 
-	engine->PrecacheModel("models/vortigaunt.mdl");
+	PrecacheModel("models/vortigaunt.mdl");
 
-	m_nLightningSprite = engine->PrecacheModel("sprites/lgtning.vmt");
+	m_nLightningSprite = PrecacheModel("sprites/lgtning.vmt");
 
 	enginesound->PrecacheSound("npc/vort/attack_charge.wav");
 	enginesound->PrecacheSound("npc/vort/attack_shoot.wav");
 	enginesound->PrecacheSound("npc/vort/health_charge.wav");
 	enginesound->PrecacheSound("items/suitcharge1.wav");
 
-	engine->PrecacheModel("sprites/blueglow1.vmt");
-	engine->PrecacheModel("sprites/greenglow1.vmt");
+	PrecacheModel("sprites/blueglow1.vmt");
+	PrecacheModel("sprites/greenglow1.vmt");
 
 	// every new barney must call this, otherwise
 	// when a level is loaded, nobody will talk (time is reset to 0)

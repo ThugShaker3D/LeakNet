@@ -150,5 +150,5 @@ void CGrenadeEnergy::Detonate(void)
 
 void CGrenadeEnergy::Precache( void )
 {
-	engine->PrecacheModel("Models/weapons/w_energy_grenade.mdl");
+	PrecacheModel("Models/weapons/w_energy_grenade.mdl");
 }

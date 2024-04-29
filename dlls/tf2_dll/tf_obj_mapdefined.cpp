@@ -137,7 +137,7 @@ void CObjectMapDefined::SetObjectCollisionBox( void )
 //-----------------------------------------------------------------------------
 void CObjectMapDefined::Precache()
 {
-	engine->PrecacheModel( STRING( GetModelName() ) );
+	PrecacheModel( STRING( GetModelName() ) );
 	BaseClass::Precache();
 }
 

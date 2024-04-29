@@ -96,11 +96,11 @@ CBaseEntity* FindEntity( edict_t *pEdict, char *classname)
 //-----------------------------------------------------------------------------
 void ClientGamePrecache( void )
 {
+	// TODO: Fix
 	engine->PrecacheModel("models/player.mdl");
 	engine->PrecacheModel( "models/gibs/metalgibs.mdl");
 	engine->PrecacheModel( "models/gibs/agibs.mdl" );
 }
-
 
 // called by ClientKill and DeadThink
 void respawn( CBaseEntity *pEdict, bool fCopyCorpse )

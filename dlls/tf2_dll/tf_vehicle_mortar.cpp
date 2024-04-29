@@ -67,7 +67,7 @@ CVehicleMortar::CVehicleMortar()
 //-----------------------------------------------------------------------------
 void CVehicleMortar::Precache()
 {
-	engine->PrecacheModel( MORTAR_MODEL );
+	PrecacheModel( MORTAR_MODEL );
 	enginesound->PrecacheSound( MORTAR_START_SOUND );
 	enginesound->PrecacheSound( MORTAR_RUNNING_SOUND );
 

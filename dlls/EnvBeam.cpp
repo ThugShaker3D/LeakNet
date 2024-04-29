@@ -166,7 +166,7 @@ void CEnvBeam::Spawn( void )
 //-----------------------------------------------------------------------------
 void CEnvBeam::Precache( void )
 {
-	m_spriteTexture = engine->PrecacheModel( STRING(m_iszSpriteName) );
+	m_spriteTexture = PrecacheModel( STRING(m_iszSpriteName) );
 	BaseClass::Precache();
 }
 

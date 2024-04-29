@@ -76,7 +76,7 @@ void CWindowPane::Spawn( void )
 
 void CWindowPane::Precache( void )
 {
-	engine->PrecacheModel( "models/brokenglass_piece.mdl" );
+	PrecacheModel( "models/brokenglass_piece.mdl" );
 }
 
 //-----------------------------------------------------------------------------

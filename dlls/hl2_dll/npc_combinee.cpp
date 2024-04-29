@@ -50,7 +50,7 @@ void CNPC_CombineE::Spawn( void )
 //-----------------------------------------------------------------------------
 void CNPC_CombineE::Precache()
 {
-	engine->PrecacheModel("models/combine_elite.mdl");
+	PrecacheModel("models/combine_elite.mdl");
 
 	BaseClass::Precache();
 }

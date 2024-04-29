@@ -298,7 +298,7 @@ void CBaseProp::Spawn( void )
 //-----------------------------------------------------------------------------
 void CBaseProp::Precache( void )
 {
-	engine->PrecacheModel( STRING( GetModelName() ) );
+	PrecacheModel( STRING( GetModelName() ) );
 	BaseClass::Precache();
 }
 

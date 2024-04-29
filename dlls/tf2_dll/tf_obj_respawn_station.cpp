@@ -41,8 +41,8 @@ CObjectRespawnStation::CObjectRespawnStation()
 //-----------------------------------------------------------------------------
 void CObjectRespawnStation::Precache()
 {
-	engine->PrecacheModel( "models/objects/obj_respawn_station.mdl" );
-	m_iSpriteTexture = engine->PrecacheModel( "sprites/laserbeam.vmt" );
+	PrecacheModel( "models/objects/obj_respawn_station.mdl" );
+	m_iSpriteTexture = PrecacheModel( "sprites/laserbeam.vmt" );
 }
 
 //-----------------------------------------------------------------------------

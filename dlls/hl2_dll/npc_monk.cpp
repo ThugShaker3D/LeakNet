@@ -144,7 +144,7 @@ Activity CNPC_Monk::NPC_TranslateActivity( Activity eNewActivity )
 //-----------------------------------------------------------------------------
 void CNPC_Monk::Precache()
 {
-	engine->PrecacheModel( "models/Monk.mdl" );
+	PrecacheModel( "models/Monk.mdl" );
 	
 	BaseClass::Precache();
 }

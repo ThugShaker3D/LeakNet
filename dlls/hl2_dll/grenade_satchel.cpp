@@ -334,7 +334,7 @@ void CSatchelCharge::SatchelThink( void )
 
 void CSatchelCharge::Precache( void )
 {
-	engine->PrecacheModel("models/Weapons/w_slam.mdl");
+	PrecacheModel("models/Weapons/w_slam.mdl");
 	// FIXME:  Are these used?
 	enginesound->PrecacheSound("weapons/slam/slide.wav");
 }

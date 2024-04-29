@@ -127,7 +127,7 @@ void CNewNPC::InitCustomSchedules(void)
 //-----------------------------------------------------------------------------
 void CNewNPC::Precache( void )
 {
-	engine->PrecacheModel( "models/mymodel.mdl" );
+	PrecacheModel( "models/mymodel.mdl" );
 
 	BaseClass::Precache();
 }

@@ -88,11 +88,11 @@ void CTripwireGrenade::Spawn( void )
 
 void CTripwireGrenade::Precache( void )
 {
-	engine->PrecacheModel("models/Weapons/w_slam.mdl"); 
+	PrecacheModel("models/Weapons/w_slam.mdl"); 
 
 	//<<CHECK>>
 	enginesound->PrecacheSound(GRENADETRIPWIRE_FLYSOUND);
-	engine->PrecacheModel(GRENADETRIPWIRE_MISSILEMDL);
+	PrecacheModel(GRENADETRIPWIRE_MISSILEMDL);
 }
 
 
@@ -367,7 +367,7 @@ bool CTripwireHook::CreateVPhysics()
 
 void CTripwireHook::Precache( void )
 {
-	engine->PrecacheModel("models/Weapons/w_grenade.mdl"); //<<CHECK>>
+	PrecacheModel("models/Weapons/w_grenade.mdl"); //<<CHECK>>
 }
 
 void CTripwireHook::EndTouch( CBaseEntity *pOther )

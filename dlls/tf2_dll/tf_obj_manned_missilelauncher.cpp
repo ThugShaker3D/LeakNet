@@ -63,8 +63,8 @@ CObjectMannedMissileLauncher::CObjectMannedMissileLauncher()
 //-----------------------------------------------------------------------------
 void CObjectMannedMissileLauncher::Precache()
 {
-	engine->PrecacheModel( MANNED_MISSILELAUNCHER_ALIEN_MODEL );
-	engine->PrecacheModel( MANNED_MISSILELAUNCHER_HUMAN_MODEL );
+	PrecacheModel( MANNED_MISSILELAUNCHER_ALIEN_MODEL );
+	PrecacheModel( MANNED_MISSILELAUNCHER_HUMAN_MODEL );
 }
 
 

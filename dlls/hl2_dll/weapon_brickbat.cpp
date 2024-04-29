@@ -87,8 +87,8 @@ void CWeaponBrickbat::Precache( void )
 {
 	for (int i=0;i<ARRAYSIZE(BrickBatAmmoArray);i++)
 	{
-		engine->PrecacheModel(BrickBatAmmoArray[i].m_sWorldModel);
-		engine->PrecacheModel(BrickBatAmmoArray[i].m_sViewModel);
+		PrecacheModel(BrickBatAmmoArray[i].m_sWorldModel);
+		PrecacheModel(BrickBatAmmoArray[i].m_sViewModel);
 	}
 
 	UTIL_PrecacheOther("grenade_molotov");

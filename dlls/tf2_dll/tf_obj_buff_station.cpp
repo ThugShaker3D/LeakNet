@@ -125,12 +125,12 @@ void CObjectBuffStation::Spawn()
 void CObjectBuffStation::Precache()
 {
 	// Models
-	engine->PrecacheModel( BUFF_STATION_HUMAN_MODEL );
-	engine->PrecacheModel( BUFF_STATION_ALIEN_MODEL );
+	PrecacheModel( BUFF_STATION_HUMAN_MODEL );
+	PrecacheModel( BUFF_STATION_ALIEN_MODEL );
 	
 	// Build models
-	engine->PrecacheModel( BUFF_STATION_HUMAN_ASSEMBLING_MODEL );
-	engine->PrecacheModel( BUFF_STATION_ALIEN_ASSEMBLING_MODEL );
+	PrecacheModel( BUFF_STATION_HUMAN_ASSEMBLING_MODEL );
+	PrecacheModel( BUFF_STATION_ALIEN_ASSEMBLING_MODEL );
 	
 	// VGUI Screen
 	PrecacheVGuiScreen( BUFF_STATION_VGUI_SCREEN );

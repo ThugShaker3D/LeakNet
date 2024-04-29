@@ -2420,7 +2420,7 @@ int CBaseEntity::Restore( IRestore &restore )
 			maxs = EntitySpaceMaxs();
 		}
 
-		engine->PrecacheModel( STRING( GetModelName() ) );
+		PrecacheModel( STRING( GetModelName() ) );
 		SetModel( STRING( GetModelName() ) );
 		UTIL_SetSize(this, mins, maxs);	// Reset them
 	}

@@ -254,7 +254,7 @@ void CEnvMeteorSpawner::Precache( void )
 	// Precache the meteor models!
 	for ( int iType = 0; iType < 2; iType++ )
 	{
-		engine->PrecacheModel( strResourceMeteorModels[iType] );
+		PrecacheModel( strResourceMeteorModels[iType] );
 	}
 }
 

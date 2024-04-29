@@ -150,7 +150,7 @@ void CNPC_Apache::Precache( void )
 {
 	m_iAmmoType = GetAmmoDef()->Index("9mmRound"); 
 
-	engine->PrecacheModel("models/apache.mdl");
+	PrecacheModel("models/apache.mdl");
 
 	enginesound->PrecacheSound("apache/ap_rotor1.wav");
 	enginesound->PrecacheSound("apache/ap_rotor2.wav");
@@ -163,15 +163,15 @@ void CNPC_Apache::Precache( void )
 
 	enginesound->PrecacheSound("turret/tu_fire1.wav");
 
-	engine->PrecacheModel("sprites/lgtning.spr");
+	PrecacheModel("sprites/lgtning.spr");
 
 //	m_iExplode	= PRECACHE_MODEL( "sprites/fexplo.spr" );
 //	m_iBodyGibs = PRECACHE_MODEL( "models/metalplategibs_green.mdl" );
 
 //	UTIL_PrecacheOther( "hvr_rocket" );
 
-	engine->PrecacheModel( "models/weapons/w_missile.mdl" );
-	m_nDebrisModel = engine->PrecacheModel( "models/gibs/rock_gibs.mdl" );
+	PrecacheModel( "models/weapons/w_missile.mdl" );
+	m_nDebrisModel = PrecacheModel( "models/gibs/rock_gibs.mdl" );
 
 	BaseClass::Precache();
 }
@@ -725,8 +725,8 @@ void CApacheHVR :: Spawn( void )
 
 void CApacheHVR :: Precache( void )
 {
-	engine->PrecacheModel( "models/HVR.mdl" );
-	m_iTrail = engine->PrecacheModel( "sprites/smoke.spr" );
+	PrecacheModel( "models/HVR.mdl" );
+	m_iTrail = PrecacheModel( "sprites/smoke.spr" );
 	enginesound->PrecacheSound ( "weapons/rocket1.wav" );
 }
 

@@ -237,7 +237,7 @@ IMPLEMENT_CUSTOM_AI( npc_ichthyosaur, CNPC_Ichthyosaur );
 //-----------------------------------------------------------------------------
 void CNPC_Ichthyosaur::Precache( void )
 {
-	engine->PrecacheModel( ICHTHYOSAUR_MODEL );
+	PrecacheModel( ICHTHYOSAUR_MODEL );
 
 	BaseClass::Precache();
 }

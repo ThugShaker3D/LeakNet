@@ -69,8 +69,8 @@ void CObjectTower::Spawn( void )
 //-----------------------------------------------------------------------------
 void CObjectTower::Precache( void )
 {
-	engine->PrecacheModel( TOWER_MODEL );
-	engine->PrecacheModel( TOWER_LADDER_MODEL );
+	PrecacheModel( TOWER_MODEL );
+	PrecacheModel( TOWER_LADDER_MODEL );
 }
 
 //-----------------------------------------------------------------------------
@@ -182,7 +182,7 @@ void CObjectTowerLadder::Spawn()
 //-----------------------------------------------------------------------------
 void CObjectTowerLadder::Precache()
 {
-	engine->PrecacheModel( TOWER_LADDER_MODEL );
+	PrecacheModel( TOWER_LADDER_MODEL );
 }
 
 //-----------------------------------------------------------------------------

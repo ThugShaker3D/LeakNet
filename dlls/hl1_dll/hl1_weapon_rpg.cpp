@@ -63,9 +63,9 @@ CRpgRocket::CRpgRocket()
 //-----------------------------------------------------------------------------
 void CRpgRocket::Precache( void )
 {
-	engine->PrecacheModel( "models/rpgrocket.mdl" );
-	engine->PrecacheModel( "sprites/animglow01.vmt" );
-	m_iTrail = engine->PrecacheModel("sprites/smoke.vmt");
+	PrecacheModel( "models/rpgrocket.mdl" );
+	PrecacheModel( "sprites/animglow01.vmt" );
+	m_iTrail = PrecacheModel("sprites/smoke.vmt");
 }
 
 //-----------------------------------------------------------------------------
@@ -278,7 +278,7 @@ CLaserDot::CLaserDot( void )
 
 void CLaserDot::Precache( void )
 {
-	engine->PrecacheModel( "sprites/laserdot.vmt" );
+	PrecacheModel( "sprites/laserdot.vmt" );
 }
 
 //-----------------------------------------------------------------------------

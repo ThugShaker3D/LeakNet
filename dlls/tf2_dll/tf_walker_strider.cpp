@@ -61,7 +61,7 @@ CWalkerStrider::CWalkerStrider()
 
 void CWalkerStrider::Precache()
 {
-	engine->PrecacheModel( WALKER_STRIDER_MODEL );
+	PrecacheModel( WALKER_STRIDER_MODEL );
 	BaseClass::Precache();
 }
 

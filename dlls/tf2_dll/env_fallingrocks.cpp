@@ -171,7 +171,7 @@ void CEnv_FallingRocks::Precache( void )
 {
 	for (int i = 0; i < MAX_ROCK_MODELS; i++ )
 	{
-		engine->PrecacheModel( sRockModels[i] );
+		PrecacheModel( sRockModels[i] );
 	}
 }
 

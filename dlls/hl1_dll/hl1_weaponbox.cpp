@@ -74,7 +74,7 @@ void CWeaponBox::Spawn( void )
 
 void CWeaponBox::Precache( void )
 {
-	engine->PrecacheModel( WEAPONBOX_MODEL );
+	PrecacheModel( WEAPONBOX_MODEL );
 }
 
 

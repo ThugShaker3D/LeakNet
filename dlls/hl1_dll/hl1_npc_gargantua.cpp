@@ -380,12 +380,12 @@ void CNPC_Gargantua::Spawn()
 //=========================================================
 void CNPC_Gargantua::Precache()
 {
-	engine->PrecacheModel("models/garg.mdl");
-	engine->PrecacheModel( GARG_EYE_SPRITE_NAME );
-	engine->PrecacheModel( GARG_BEAM_SPRITE_NAME );
-	engine->PrecacheModel( GARG_BEAM_SPRITE2 );
+	PrecacheModel("models/garg.mdl");
+	PrecacheModel( GARG_EYE_SPRITE_NAME );
+	PrecacheModel( GARG_BEAM_SPRITE_NAME );
+	PrecacheModel( GARG_BEAM_SPRITE2 );
 	//gStompSprite = PRECACHE_MODEL( GARG_STOMP_SPRITE_NAME );
-	gGargGibModel = engine->PrecacheModel( GARG_GIB_MODEL );
+	gGargGibModel = PrecacheModel( GARG_GIB_MODEL );
 	enginesound->PrecacheSound( GARG_STOMP_BUZZ_SOUND );
 
 	PRECACHE_SOUND_ARRAY(pAttackHitSounds);

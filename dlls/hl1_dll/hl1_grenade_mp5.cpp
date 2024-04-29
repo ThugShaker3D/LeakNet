@@ -156,5 +156,5 @@ void CGrenadeMP5::Detonate(void)
 
 void CGrenadeMP5::Precache( void )
 {
-	engine->PrecacheModel( "models/grenade.mdl" ); 
+	PrecacheModel( "models/grenade.mdl" ); 
 }

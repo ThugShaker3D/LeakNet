@@ -290,7 +290,7 @@ void CNPC_AlienGrunt::Precache()
 {
 	int i;
 
-	engine->PrecacheModel("models/agrunt.mdl");
+	PrecacheModel("models/agrunt.mdl");
 
 	for ( i = 0; i < ARRAYSIZE( pAttackHitSounds ); i++ )
 		enginesound->PrecacheSound((char *)pAttackHitSounds[i]);
@@ -320,7 +320,7 @@ void CNPC_AlienGrunt::Precache()
 
 	enginesound->PrecacheSound( "hassault/hw_shoot1.wav" );
 
-	iAgruntMuzzleFlash = engine->PrecacheModel( "sprites/muz4.vmt" );
+	iAgruntMuzzleFlash = PrecacheModel( "sprites/muz4.vmt" );
 
 	UTIL_PrecacheOther( "hornet" );
 }	

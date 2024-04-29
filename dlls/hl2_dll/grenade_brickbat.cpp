@@ -217,7 +217,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel("models/props_junk/Rock001a.mdl");
+		PrecacheModel("models/props_junk/Rock001a.mdl");
 		BaseClass::Precache();
 	}
 };
@@ -246,7 +246,7 @@ public:
 
 void CGrenadeBottle::Precache( void )
 {
-	engine->PrecacheModel("models/weapons/w_bb_bottle.mdl");
+	PrecacheModel("models/weapons/w_bb_bottle.mdl");
 
 	BaseClass::Precache();
 }
@@ -308,7 +308,7 @@ void CGrenadeCrematorHead::Spawn(void)
 
 void CGrenadeCrematorHead::Precache( void )
 {
-	engine->PrecacheModel("models/cremator_head.mdl");
+	PrecacheModel("models/cremator_head.mdl");
 	BaseClass::Precache();
 }
 

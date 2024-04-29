@@ -53,8 +53,8 @@ CMissile::CMissile()
 //-----------------------------------------------------------------------------
 void CMissile::Precache( void )
 {
-	engine->PrecacheModel( "models/weapons/w_missile.mdl" );
-	engine->PrecacheModel( "models/weapons/w_missile_closed.mdl" );
+	PrecacheModel( "models/weapons/w_missile.mdl" );
+	PrecacheModel( "models/weapons/w_missile_closed.mdl" );
 }
 
 //-----------------------------------------------------------------------------

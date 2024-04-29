@@ -149,7 +149,7 @@ void CGrenadeBugBait::Spawn( void )
 //-----------------------------------------------------------------------------
 void CGrenadeBugBait::Precache( void )
 {
-	engine->PrecacheModel( GRENADE_MODEL );
+	PrecacheModel( GRENADE_MODEL );
 
 	BaseClass::Precache();
 }

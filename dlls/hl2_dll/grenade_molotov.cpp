@@ -240,7 +240,7 @@ void CGrenade_Molotov::Precache( void )
 {
 	BaseClass::Precache();
 
-	engine->PrecacheModel("models/weapons/w_bb_bottle.mdl");
+	PrecacheModel("models/weapons/w_bb_bottle.mdl");
 
 	UTIL_PrecacheOther("_firesmoke");
 }

@@ -323,7 +323,7 @@ void CNPC_HGrunt::Precache()
 {
 	m_iAmmoType = GetAmmoDef()->Index("9mmRound");
 
-	engine->PrecacheModel("models/hgrunt.mdl");
+	PrecacheModel("models/hgrunt.mdl");
 
 	enginesound->PrecacheSound( "hgrunt/gr_mgun1.wav" );
 	enginesound->PrecacheSound( "hgrunt/gr_mgun2.wav" );
@@ -352,8 +352,8 @@ void CNPC_HGrunt::Precache()
 	else
 		m_voicePitch = 100;
 
-	m_iBrassShell = engine->PrecacheModel ("models/shell.mdl");// brass shell
-	m_iShotgunShell = engine->PrecacheModel ("models/shotgunshell.mdl");
+	m_iBrassShell = PrecacheModel ("models/shell.mdl");// brass shell
+	m_iShotgunShell = PrecacheModel ("models/shotgunshell.mdl");
 
 	BaseClass::Precache();
 
@@ -1928,7 +1928,7 @@ void CNPC_HGruntRepel::Spawn( void )
 void CNPC_HGruntRepel::Precache( void )
 {
 	UTIL_PrecacheOther( "monster_human_grunt" );
-	m_iSpriteTexture = engine->PrecacheModel( "sprites/rope.vmt" );
+	m_iSpriteTexture = PrecacheModel( "sprites/rope.vmt" );
 }
 
 void CNPC_HGruntRepel::RepelUse ( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value )
@@ -2604,7 +2604,7 @@ LINK_ENTITY_TO_CLASS( monster_hgrunt_dead, CNPC_DeadHGrunt );
 //=========================================================
 void CNPC_DeadHGrunt::Spawn( void )
 {
-	engine->PrecacheModel("models/hgrunt.mdl");
+	PrecacheModel("models/hgrunt.mdl");
 	SetModel( "models/hgrunt.mdl" );
 
 	m_fEffects			= 0;

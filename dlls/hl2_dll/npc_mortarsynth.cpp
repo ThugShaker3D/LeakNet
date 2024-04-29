@@ -559,13 +559,13 @@ void CNPC_MSynth::Precache(void)
 	//
 	// Model.
 	//
-	engine->PrecacheModel("models/mortarsynth.mdl");
-	engine->PrecacheModel("models/gibs/mortarsynth_gibs.mdl");
+	PrecacheModel("models/mortarsynth.mdl");
+	PrecacheModel("models/gibs/mortarsynth_gibs.mdl");
 	
-	engine->PrecacheModel("sprites/physbeam.vmt");	
-	engine->PrecacheModel("sprites/glow01.vmt");
+	PrecacheModel("sprites/physbeam.vmt");	
+	PrecacheModel("sprites/glow01.vmt");
 
-	engine->PrecacheModel("sprites/physring1.vmt");
+	PrecacheModel("sprites/physring1.vmt");
 
 	UTIL_PrecacheOther("grenade_energy");
 

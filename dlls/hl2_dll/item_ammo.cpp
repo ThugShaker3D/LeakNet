@@ -28,7 +28,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/boxsrounds.mdl");
+		PrecacheModel ("models/items/boxsrounds.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -60,7 +60,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/largeboxsrounds.mdl");
+		PrecacheModel ("models/items/largeboxsrounds.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -92,7 +92,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/boxmrounds.mdl");
+		PrecacheModel ("models/items/boxmrounds.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -124,7 +124,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/largeboxmrounds.mdl");
+		PrecacheModel ("models/items/largeboxmrounds.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -156,7 +156,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/boxbrounds.mdl");
+		PrecacheModel ("models/items/boxbrounds.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -188,7 +188,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/largeboxbrounds.mdl");
+		PrecacheModel ("models/items/largeboxbrounds.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -218,7 +218,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/flare.mdl");
+		PrecacheModel ("models/items/flare.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -250,7 +250,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/boxflares.mdl");
+		PrecacheModel ("models/items/boxflares.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -280,7 +280,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/ml_grenade.mdl");
+		PrecacheModel ("models/items/ml_grenade.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -310,7 +310,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/ar2_grenade.mdl");
+		PrecacheModel ("models/items/ar2_grenade.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -342,7 +342,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/boxsniperrounds.mdl");
+		PrecacheModel ("models/items/boxsniperrounds.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
@@ -375,7 +375,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/boxbuckshot.mdl");
+		PrecacheModel ("models/items/boxbuckshot.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{

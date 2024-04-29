@@ -233,8 +233,8 @@ void CNPC_RollerBull::InitCustomSchedules(void)
 //-----------------------------------------------------------------------------
 void CNPC_RollerBull::Precache( void )
 {
-	engine->PrecacheModel( "models/roller.mdl" );
-	engine->PrecacheModel( "models/roller_spikes.mdl" );
+	PrecacheModel( "models/roller.mdl" );
+	PrecacheModel( "models/roller_spikes.mdl" );
 
 	enginesound->PrecacheSound( ROLLERBULL_SOUND_MOVE );
 	enginesound->PrecacheSound( ROLLERBULL_SOUND_MOVEFAST );

@@ -264,11 +264,11 @@ END_DATADESC()
 //-----------------------------------------------------------------------------
 void CNPC_PoisonZombie::Precache( void )
 {
-	engine->PrecacheModel("models/zombie/poison.mdl");
+	PrecacheModel("models/zombie/poison.mdl");
 
 	// This zombie uses the classic zombie for pieces that aren't done yet.
-	engine->PrecacheModel( "models/zombie/classic_torso.mdl" );
-	engine->PrecacheModel( "models/zombie/classic_legs.mdl" );
+	PrecacheModel( "models/zombie/classic_torso.mdl" );
+	PrecacheModel( "models/zombie/classic_legs.mdl" );
 
 	PRECACHE_SOUND_ARRAY( pMoanSounds );
 	PRECACHE_SOUND_ARRAY( pFastBreathSounds );

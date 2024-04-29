@@ -310,7 +310,7 @@ const char *CNPC_Controller::pDeathSounds[] =
 //=========================================================
 void CNPC_Controller::Precache()
 {
-	engine->PrecacheModel("models/controller.mdl");
+	PrecacheModel("models/controller.mdl");
 
 	PRECACHE_SOUND_ARRAY( pAttackSounds );
 	PRECACHE_SOUND_ARRAY( pIdleSounds );
@@ -318,7 +318,7 @@ void CNPC_Controller::Precache()
 	PRECACHE_SOUND_ARRAY( pPainSounds );
 	PRECACHE_SOUND_ARRAY( pDeathSounds );
 
-	engine->PrecacheModel( "sprites/xspark4.vmt");
+	PrecacheModel( "sprites/xspark4.vmt");
 
 	UTIL_PrecacheOther( "controller_energy_ball" );	
 	UTIL_PrecacheOther( "controller_head_ball" );
@@ -1108,7 +1108,7 @@ void CNPC_ControllerHeadBall::Spawn( void )
 
 void CNPC_ControllerHeadBall :: Precache( void )
 {
-	engine->PrecacheModel( "sprites/xspark4.vmt");
+	PrecacheModel( "sprites/xspark4.vmt");
 	enginesound->PrecacheSound("debris/zap4.wav");
 	enginesound->PrecacheSound("weapons/electro4.wav");
 }
@@ -1260,7 +1260,7 @@ void CNPC_ControllerZapBall::Spawn( void )
 
 void CNPC_ControllerZapBall :: Precache( void )
 {
-	engine->PrecacheModel( "sprites/xspark4.vmt");
+	PrecacheModel( "sprites/xspark4.vmt");
 }
 
 

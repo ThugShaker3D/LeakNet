@@ -340,11 +340,11 @@ static const char *s_pLegsModel = "models/zombie/classic_legs.mdl";
 //-----------------------------------------------------------------------------
 void CFastZombie::Precache( void )
 {
-	engine->PrecacheModel("models/zombie/fast.mdl");
+	PrecacheModel("models/zombie/fast.mdl");
 
 	// This zombie uses the classic zombie for pieces that aren't done yet.
-	engine->PrecacheModel( "models/zombie/classic_torso.mdl" );
-	engine->PrecacheModel( "models/zombie/classic_legs.mdl" );
+	PrecacheModel( "models/zombie/classic_torso.mdl" );
+	PrecacheModel( "models/zombie/classic_legs.mdl" );
 	
 	enginesound->PrecacheSound( FASTZOMBIE_GURGLE_SOUND );
 

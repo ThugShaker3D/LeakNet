@@ -175,7 +175,7 @@ void CObjectMannedShield::ShieldRotationThink( void )
 //-----------------------------------------------------------------------------
 void CObjectMannedShield::Precache( void )
 {
-	engine->PrecacheModel( MANNED_SHIELD_MODEL );
+	PrecacheModel( MANNED_SHIELD_MODEL );
 }
 
 //-----------------------------------------------------------------------------

@@ -77,7 +77,7 @@ CFlare::CFlare( void )
 //-----------------------------------------------------------------------------
 void CFlare::Precache( void )
 {
-	engine->PrecacheModel("models/weapons/flare.mdl" );
+	PrecacheModel("models/weapons/flare.mdl" );
 
   	// FIXME: needed to precache the fire model.  Shouldn't have to do this.
   	UTIL_PrecacheOther( "_firesmoke" );

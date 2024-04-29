@@ -114,7 +114,7 @@ void CHarpoon::Spawn( void )
 //-----------------------------------------------------------------------------
 void CHarpoon::Precache( void )
 {
-	engine->PrecacheModel( "models/weapons/w_harpoon.mdl" );
+	PrecacheModel( "models/weapons/w_harpoon.mdl" );
 }
 
 //-----------------------------------------------------------------------------

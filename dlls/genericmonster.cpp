@@ -189,7 +189,7 @@ void CGenericNPC :: Spawn()
 //=========================================================
 void CGenericNPC :: Precache()
 {
-	engine->PrecacheModel( STRING( GetModelName() ) );
+	PrecacheModel( STRING( GetModelName() ) );
 }	
 
 //=========================================================

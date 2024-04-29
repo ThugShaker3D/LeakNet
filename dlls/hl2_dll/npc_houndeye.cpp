@@ -441,7 +441,7 @@ void CNPC_Houndeye::Spawn()
 //=========================================================
 void CNPC_Houndeye::Precache()
 {
-	engine->PrecacheModel("models/houndeye.mdl");
+	PrecacheModel("models/houndeye.mdl");
 
 	UTIL_PrecacheOther("grenade_energy");
 	BaseClass::Precache();

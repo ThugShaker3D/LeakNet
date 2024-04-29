@@ -291,8 +291,8 @@ CNPC_RollerMine::~CNPC_RollerMine( void )
 //-----------------------------------------------------------------------------
 void CNPC_RollerMine::Precache( void )
 {
-	engine->PrecacheModel( "models/roller.mdl" );
-	engine->PrecacheModel( "models/roller_spikes.mdl" );
+	PrecacheModel( "models/roller.mdl" );
+	PrecacheModel( "models/roller_spikes.mdl" );
 
 	BaseClass::Precache();
 }

@@ -43,7 +43,7 @@ public:
 	void Precache()
 	{
 		SetModelName( MAKE_STRING( "models/weapons/glueblob.mdl" ) );
-		engine->PrecacheModel( STRING( GetModelName() ) );
+		PrecacheModel( STRING( GetModelName() ) );
 		BaseClass::Precache();
 	}
 	void Spawn()
@@ -670,7 +670,7 @@ void CWeaponGravityGun::Precache( void )
 	enginesound->PrecacheSound(pReloadSound);
 	PRECACHE_SOUND_ARRAY( pShootSounds );
 
-	g_physgunBeam = engine->PrecacheModel(PHYSGUN_BEAM_SPRITE);
+	g_physgunBeam = PrecacheModel(PHYSGUN_BEAM_SPRITE);
 }
 
 void CWeaponGravityGun::EffectCreate( void )

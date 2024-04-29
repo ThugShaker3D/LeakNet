@@ -178,9 +178,9 @@ void CZombie::Precache( void )
 {
 	BaseClass::Precache();
 
-	engine->PrecacheModel( "models/zombie/classic.mdl" );
-	engine->PrecacheModel( "models/zombie/classic_torso.mdl" );
-	engine->PrecacheModel( "models/zombie/classic_legs.mdl" );
+	PrecacheModel( "models/zombie/classic.mdl" );
+	PrecacheModel( "models/zombie/classic_torso.mdl" );
+	PrecacheModel( "models/zombie/classic_legs.mdl" );
 
 	PRECACHE_SOUND_ARRAY( pMoanSounds );
 }

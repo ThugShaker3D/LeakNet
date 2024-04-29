@@ -79,7 +79,7 @@ void CHandGrenade::Precache( void )
 {
 	BaseClass::Precache( );
 
-	engine->PrecacheModel( HANDGRENADE_MODEL );
+	PrecacheModel( HANDGRENADE_MODEL );
 }
 
 

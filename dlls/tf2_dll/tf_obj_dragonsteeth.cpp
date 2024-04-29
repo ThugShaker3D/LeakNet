@@ -55,8 +55,8 @@ void CObjectDragonsTeeth::Spawn( void )
 void CObjectDragonsTeeth::Precache()
 {
 	BaseClass::Precache();
-	engine->PrecacheModel( DRAGONSTEETH_MODEL );
-	engine->PrecacheModel( DRAGONSTEETH_ASSEMBLING_MODEL );
+	PrecacheModel( DRAGONSTEETH_MODEL );
+	PrecacheModel( DRAGONSTEETH_ASSEMBLING_MODEL );
 }
 
 //-----------------------------------------------------------------------------

@@ -104,7 +104,7 @@ void CNPC_Mossman :: Spawn()
 //-----------------------------------------------------------------------------
 void CNPC_Mossman :: Precache()
 {
-	engine->PrecacheModel( "models/mossman.mdl" );
+	PrecacheModel( "models/mossman.mdl" );
 	
 	BaseClass::Precache();
 }	

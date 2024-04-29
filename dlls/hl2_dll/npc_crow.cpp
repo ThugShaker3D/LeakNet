@@ -1023,7 +1023,7 @@ void CNPC_Crow::Precache( void )
 {
 	BaseClass::Precache();
 
-	engine->PrecacheModel( "models/crow.mdl" );
+	PrecacheModel( "models/crow.mdl" );
 }
 
 

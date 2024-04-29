@@ -118,6 +118,6 @@ void CBaseGrenadeConcussion::Precache( void )
 {
 	BaseClass::Precache( );
 
-	engine->PrecacheModel("models/weapons/w_grenade.mdl");
-	m_nTrailSprite = engine->PrecacheModel("sprites/twinkle01.vmt");
+	PrecacheModel("models/weapons/w_grenade.mdl");
+	m_nTrailSprite = PrecacheModel("sprites/twinkle01.vmt");
 }

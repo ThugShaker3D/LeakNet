@@ -588,7 +588,7 @@ void CResourceSpawner::Spawn( void )
 //-----------------------------------------------------------------------------
 void CResourceSpawner::Precache( void )
 {
-	engine->PrecacheModel( sResourceSpawnerModel );
+	PrecacheModel( sResourceSpawnerModel );
 }
 
 //-----------------------------------------------------------------------------

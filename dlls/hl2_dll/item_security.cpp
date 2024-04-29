@@ -38,7 +38,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/w_security.mdl");
+		PrecacheModel ("models/w_security.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{

@@ -59,7 +59,7 @@ CGrenadeStickyBomb::CGrenadeStickyBomb()
 //-----------------------------------------------------------------------------
 void CGrenadeStickyBomb::Precache( void )
 {
-	engine->PrecacheModel( "models/weapons/w_grenade.mdl" );
+	PrecacheModel( "models/weapons/w_grenade.mdl" );
 }
 
 //-----------------------------------------------------------------------------

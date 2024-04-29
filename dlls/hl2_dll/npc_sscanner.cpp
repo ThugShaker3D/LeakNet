@@ -915,17 +915,17 @@ void CNPC_SScanner::Precache(void)
 	//
 	// Model.
 	//
-	engine->PrecacheModel("models/shield_scanner.mdl");
-	engine->PrecacheModel("models/scanner_shield.mdl");
-	engine->PrecacheModel("models/gibs/mortarsynth_gibs.mdl");
+	PrecacheModel("models/shield_scanner.mdl");
+	PrecacheModel("models/scanner_shield.mdl");
+	PrecacheModel("models/gibs/mortarsynth_gibs.mdl");
 	
 	enginesound->PrecacheSound( "npc/waste_scanner/grenade_fire.wav");
 	enginesound->PrecacheSound( "npc/waste_scanner/hover.wav");
 
-	engine->PrecacheModel("sprites/physbeam.vmt");	
-	engine->PrecacheModel("sprites/glow01.vmt");
+	PrecacheModel("sprites/physbeam.vmt");	
+	PrecacheModel("sprites/glow01.vmt");
 
-	engine->PrecacheModel("sprites/physring1.vmt");
+	PrecacheModel("sprites/physring1.vmt");
 
 	BaseClass::Precache();
 }

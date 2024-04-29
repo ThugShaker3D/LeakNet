@@ -180,9 +180,9 @@ AI_END_CUSTOM_NPC()
 //=========================================================
 void CNPC_Ichthyosaur::Precache()
 {
-	engine->PrecacheModel("models/icky.mdl");
+	PrecacheModel("models/icky.mdl");
 
-	engine->PrecacheModel("sprites/lgtning.vmt");
+	PrecacheModel("sprites/lgtning.vmt");
 
 	PRECACHE_SOUND_ARRAY( pIdleSounds );
 	PRECACHE_SOUND_ARRAY( pAlertSounds );

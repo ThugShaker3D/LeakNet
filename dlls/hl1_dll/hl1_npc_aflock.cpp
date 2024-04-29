@@ -178,7 +178,7 @@ void CNPC_FlockingFlyerFlock::Spawn( void )
 void CNPC_FlockingFlyerFlock::Precache( void )
 {
 	//PRECACHE_MODEL("models/aflock.mdl");		
-	engine->PrecacheModel("models/boid.mdl");		
+	PrecacheModel("models/boid.mdl");		
 
 	PrecacheFlockSounds();
 }
@@ -278,7 +278,7 @@ void CNPC_FlockingFlyer::SpawnCommonCode( )
 void CNPC_FlockingFlyer::Precache( )
 {
 	//PRECACHE_MODEL("models/aflock.mdl");
-	engine->PrecacheModel("models/boid.mdl");
+	PrecacheModel("models/boid.mdl");
 	CNPC_FlockingFlyerFlock::PrecacheFlockSounds();
 }
 

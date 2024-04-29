@@ -42,7 +42,7 @@ CGrenadeRocket::CGrenadeRocket()
 //-----------------------------------------------------------------------------
 void CGrenadeRocket::Precache( void )
 {
-	engine->PrecacheModel( "models/weapons/w_missile.mdl" );
+	PrecacheModel( "models/weapons/w_missile.mdl" );
 }
 
 //-----------------------------------------------------------------------------

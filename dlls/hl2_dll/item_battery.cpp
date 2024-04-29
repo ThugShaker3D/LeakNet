@@ -27,7 +27,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/items/battery.mdl");
+		PrecacheModel ("models/items/battery.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{
