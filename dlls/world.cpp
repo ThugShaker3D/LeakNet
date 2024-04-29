@@ -417,6 +417,8 @@ void CWorld::Precache( void )
 
 	CSoundEnt::InitSoundEnt();
 
+	// Only allow precaching between LevelInitPreEntity and PostEntity
+	CBaseEntity::SetAllowPrecache( true );
 	IGameSystem::LevelInitPreEntityAllSystems( STRING( GetModelName() ) );
 
 	// UNDONE: Make most of these things server systems or precache_registers

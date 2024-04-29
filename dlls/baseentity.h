@@ -1217,6 +1217,9 @@ public:
 
 	void					SetPredictionEligible( bool canpredict );
 
+	static					bool IsPrecacheAllowed();
+	static					void SetAllowPrecache( bool allow );
+
 protected:
 	int						PhysicsClipVelocity (const Vector& in, const Vector& normal, Vector& out, float overbounce );
 
@@ -1291,6 +1294,8 @@ private:
 	void SetLastThink( int nContextIndex, float thinkTime );
 	float GetNextThink( int nContextIndex ) const;
 	int	GetNextThinkTick( int nContextIndex ) const;
+
+	static bool m_bAllowPrecache;
 
 	// Damage modifiers
 	friend class CDamageModifier;

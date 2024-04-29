@@ -3502,6 +3502,16 @@ void CBaseEntity::SetSize( const Vector &vecMin, const Vector &vecMax )
 
 int CBaseEntity::PrecacheModel( const char *name )
 {
+	// Warn on out of order precache
+	if( !CBaseEntity::IsPrecacheAllowed() )
+	{
+		if( !engine->IsModelPrecached( name ) )
+		{
+			Assert( !"CBaseEntity::PrecacheModel: too late" );
+			Warning( "Late precache of %s\n", name );
+		}
+	}
+
 	return engine->PrecacheModel( name );
 }
 
@@ -4003,6 +4013,9 @@ void CC_Ent_Create(void)
 		ClientPrint(pPlayer, HUD_PRINTCONSOLE, "Usage:\n   ent_create <entity name> <param 1 name> <param name 2> ...\n");
 	}
 
+	bool allowPrecache = CBaseEntity::IsPrecacheAllowed();
+	CBaseEntity::SetAllowPrecache( true );
+
 	// Try to create entity
 	CBaseEntity* entity = dynamic_cast<CBaseEntity*>(CreateEntityByName( engine->Cmd_Argv( 1 ) ) );
 	if (entity)
@@ -4036,6 +4049,7 @@ void CC_Ent_Create(void)
 
 		entity->Activate();
 	}
+	CBaseEntity::SetAllowPrecache( allowPrecache );
 }
 static ConCommand ent_create("ent_create", CC_Ent_Create, "Creates an entity of the given type where the player is looking.  Additional parameters can be passed in in the form: ent_create <entity name> <param 1 name> <param 1> <param 2 name> <param 2>...<param N name> <param N>", FCVAR_CHEAT);
 

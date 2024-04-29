@@ -1078,6 +1078,9 @@ public:
 
 	float							GetShadowCastDistance( void )	const;
 
+	static							bool IsPrecacheAllowed();
+	static							void SetAllowPrecache( bool allow );
+
 protected:
 	// Interpolation says don't draw yet
 	bool							m_bReadyToDraw;
@@ -1190,6 +1193,8 @@ private:
 	void SetLastThink( int nContextIndex, float thinkTime );
 	float GetNextThink( int nContextIndex ) const;
 	int	GetNextThinkTick( int nContextIndex ) const;
+
+	static bool m_bAllowPrecache;
 
 	// Object velocity
 	Vector							m_vecVelocity;
