@@ -13,6 +13,7 @@
 #include "mathlib.h"
 #include "model_types.h"
 #include "physics.h"
+#include "EntityFlame.h"
 #include "ndebugoverlay.h"
 #include "vstdlib/strtools.h"
 #include "npcevent.h"
@@ -69,6 +70,7 @@ BEGIN_DATADESC( CBaseAnimating )
 	DEFINE_FIELD( CBaseAnimating, m_nNewSequenceParity, FIELD_INTEGER ),
 	DEFINE_FIELD( CBaseAnimating, m_nResetEventsParity, FIELD_INTEGER ),
 
+	DEFINE_INPUTFUNC( CBaseAnimating, FIELD_VOID, "Ignite", InputIgnite ),
 END_DATADESC()
 
 // Sendtable for fields we don't want to send to clientside animating entities
@@ -1987,6 +1989,30 @@ void CBaseAnimating::ModifyOrAppendCriteria( AI_CriteriaSet& set )
 
 	// TODO
 	// Append any animation state parameters here
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Catch fire! The flames will burn for the given lifetime (in seconds).
+//-----------------------------------------------------------------------------
+void CBaseAnimating::Ignite( float flFlameLifetime )
+{
+	// We're already on fire!
+	if( IsOnFire() )
+		return;
+
+	CEntityFlame *pFlame = CEntityFlame::Create( this );
+	if( pFlame )
+	{
+		pFlame->SetLifetime( flFlameLifetime );
+		m_bOnFire = true;
+	}
+}
+
+//-----------------------------------------------------------------------------
+//-----------------------------------------------------------------------------
+void CBaseAnimating::InputIgnite( inputdata_t &inputdata )
+{
+	Ignite( 30 );
 }
 
 BEGIN_PREDICTION_DATA_NO_BASE( CBaseAnimating )
