@@ -1562,14 +1562,18 @@ bool CBaseAnimating::TestHitboxes( const Ray_t &ray, unsigned int fContentsMask,
 
 void CBaseAnimating::InitBoneControllers ( void ) // FIXME: rename
 {
+	studiohdr_t *pStudioHdr = GetModelPtr();
+	if (!pStudioHdr)
+		return;
+
 	int i;
 
-	for (i = 0; i < NUM_BONECTRLS; i++)
+	for (i = 0; i < pStudioHdr->numbonecontrollers; i++)
 	{
 		SetBoneController( i, 0.0 );
 	}
 
-	for (i = 0; i < NUM_POSEPAREMETERS; i++)
+	for (i = 0; i < pStudioHdr->numposeparameters; i++)
 	{
 		SetPoseParameter( i, 0.0 );
 	}
