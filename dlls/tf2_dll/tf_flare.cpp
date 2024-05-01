@@ -57,7 +57,7 @@ void CSignalFlare::Precache( void )
 {
 	// Precache model(s).
 	// bug: this model no longer exists:
-	//engine->PrecacheModel("models/flare.mdl" );
+	//PrecacheModel("models/flare.mdl" );
 
 	// Precache sound(s).
 	// VXP: FIXME: Use soundscript names here

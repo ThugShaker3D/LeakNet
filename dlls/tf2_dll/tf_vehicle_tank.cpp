@@ -86,7 +86,7 @@ CVehicleTank::~CVehicleTank()
 //-----------------------------------------------------------------------------
 void CVehicleTank::Precache()
 {
-	engine->PrecacheModel( TANK_MODEL );
+	PrecacheModel( TANK_MODEL );
 	enginesound->PrecacheSound( TANK_START_SOUND );
 	enginesound->PrecacheSound( TANK_RUNNING_SOUND );
 	enginesound->PrecacheSound( TANK_TURBO_SOUND );

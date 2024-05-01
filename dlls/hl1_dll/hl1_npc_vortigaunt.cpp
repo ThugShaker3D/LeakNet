@@ -131,8 +131,8 @@ void CNPC_Vortigaunt::Precache()
 {
 	BaseClass::Precache();
 
-	engine->PrecacheModel("models/islave.mdl");
-	engine->PrecacheModel("sprites/lgtning.vmt");
+	PrecacheModel("models/islave.mdl");
+	PrecacheModel("sprites/lgtning.vmt");
 	enginesound->PrecacheSound("debris/zap1.wav");
 	enginesound->PrecacheSound("debris/zap4.wav");
 	enginesound->PrecacheSound("weapons/electro4.wav");

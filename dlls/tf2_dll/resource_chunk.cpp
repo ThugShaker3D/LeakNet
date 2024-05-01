@@ -84,9 +84,9 @@ void CResourceChunk::Spawn( )
 //-----------------------------------------------------------------------------
 void CResourceChunk::Precache( void )
 {
-	engine->PrecacheModel( sResourceChunkModel );
-	engine->PrecacheModel( sProcessedResourceChunkModel );
-	engine->PrecacheModel( "sprites/redglow1.vmt" );
+	PrecacheModel( sResourceChunkModel );
+	PrecacheModel( sProcessedResourceChunkModel );
+	PrecacheModel( "sprites/redglow1.vmt" );
 }
 
 //------------------------------------------------------------------------------

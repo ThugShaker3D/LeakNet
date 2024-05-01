@@ -54,7 +54,7 @@ bool CGrenadeFrag::CreateVPhysics()
 
 void CGrenadeFrag::Precache( void )
 {
-	engine->PrecacheModel( GRENADE_MODEL );
+	PrecacheModel( GRENADE_MODEL );
 	BaseClass::Precache();
 }
 

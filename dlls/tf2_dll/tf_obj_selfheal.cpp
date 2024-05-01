@@ -69,7 +69,7 @@ void CObjectSelfHeal::Spawn()
 //-----------------------------------------------------------------------------
 void CObjectSelfHeal::Precache()
 {
-	engine->PrecacheModel( SELFHEAL_MODEL );
+	PrecacheModel( SELFHEAL_MODEL );
 }
 
 //-----------------------------------------------------------------------------

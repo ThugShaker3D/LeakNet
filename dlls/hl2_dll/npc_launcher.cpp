@@ -189,8 +189,8 @@ void CNPC_Launcher::InputFireOnce( inputdata_t &inputdata )
 void CNPC_Launcher::Precache( void )
 {
 	// This is a dummy model that is never used!
-	engine->PrecacheModel("models/player.mdl");
-	engine->PrecacheModel(STRING(m_sMissileModel));
+	PrecacheModel("models/player.mdl");
+	PrecacheModel(STRING(m_sMissileModel));
 	enginesound->PrecacheSound( STRING(m_sLaunchSound));
 	enginesound->PrecacheSound( STRING(m_sFlySound));
 	

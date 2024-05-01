@@ -439,7 +439,7 @@ void CNPC_Barnacle::WaitTillDead ( void )
 //=========================================================
 void CNPC_Barnacle::Precache()
 {
-	engine->PrecacheModel("models/barnacle.mdl");
+	PrecacheModel("models/barnacle.mdl");
 
 	enginesound->PrecacheSound("barnacle/bcl_alert2.wav");//happy, lifting food up
 	enginesound->PrecacheSound("barnacle/bcl_bite3.wav");//just got food to mouth

@@ -427,21 +427,21 @@ void CNPC_Antlion::Spawn( void )
 //-----------------------------------------------------------------------------
 void CNPC_Antlion::Precache( void )
 {
-	engine->PrecacheModel( ANTLION_MODEL );
+	PrecacheModel( ANTLION_MODEL );
 
 	for ( int i = 0; i < NUM_ANTLION_GIBS_SMALL; i++ )
 	{
-		engine->PrecacheModel( m_AntlionGibsSmall[i] );
+		PrecacheModel( m_AntlionGibsSmall[i] );
 	}
 
 	for ( int i = 0; i < NUM_ANTLION_GIBS_MEDIUM; i++ )
 	{
-		engine->PrecacheModel( m_AntlionGibsMedium[i] );
+		PrecacheModel( m_AntlionGibsMedium[i] );
 	}
 
 	for ( int i = 0; i < NUM_ANTLION_GIBS_LARGE; i++ )
 	{
-		engine->PrecacheModel( m_AntlionGibsLarge[i] );
+		PrecacheModel( m_AntlionGibsLarge[i] );
 	}
 
 	BaseClass::Precache();

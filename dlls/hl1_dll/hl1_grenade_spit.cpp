@@ -151,11 +151,11 @@ void CGrenadeSpit::Detonate(void)
 
 void CGrenadeSpit::Precache( void )
 {
-	m_nSquidSpitSprite = engine->PrecacheModel("sprites/bigspit.vmt");// client side spittle.
+	m_nSquidSpitSprite = PrecacheModel("sprites/bigspit.vmt");// client side spittle.
 
-	engine->PrecacheModel("models/spitball_large.mdl"); 
-	engine->PrecacheModel("models/spitball_medium.mdl"); 
-	engine->PrecacheModel("models/spitball_small.mdl"); 
+	PrecacheModel("models/spitball_large.mdl"); 
+	PrecacheModel("models/spitball_medium.mdl"); 
+	PrecacheModel("models/spitball_small.mdl"); 
 }
 
 

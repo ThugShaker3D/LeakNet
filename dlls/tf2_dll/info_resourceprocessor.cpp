@@ -46,7 +46,7 @@ void CResourceProcessor::Spawn( void )
 //-----------------------------------------------------------------------------
 void CResourceProcessor::Precache( void )
 {
-	engine->PrecacheModel( "models/objects/obj_resourceprocessor.mdl" );
+	PrecacheModel( "models/objects/obj_resourceprocessor.mdl" );
 
 	UTIL_PrecacheOther( "npc_minicarrier" );
 }

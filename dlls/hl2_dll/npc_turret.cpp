@@ -933,8 +933,8 @@ void CCeilingTurret::Spawn()
 
 void CCeilingTurret::Precache()
 {
-	engine->PrecacheModel( "models/combine_turrets/ceiling_turret.mdl");	
-	engine->PrecacheModel( TURRET_GLOW_SPRITE );
+	PrecacheModel( "models/combine_turrets/ceiling_turret.mdl");	
+	PrecacheModel( TURRET_GLOW_SPRITE );
 	BaseClass::Precache();
 }
 
@@ -989,7 +989,7 @@ void CMiniTurret::Spawn()
 
 void CMiniTurret::Precache()
 {
-	engine->PrecacheModel ("models/miniturret.mdl");	
+	PrecacheModel ("models/miniturret.mdl");	
 
 	BaseClass::Precache();
 }
@@ -1043,7 +1043,7 @@ LINK_ENTITY_TO_CLASS( NPC_sentry, CSentry );
 
 void CSentry::Precache()
 {
-	engine->PrecacheModel ("models/sentry.mdl");	
+	PrecacheModel ("models/sentry.mdl");	
 	BaseClass::Precache();
 }
 

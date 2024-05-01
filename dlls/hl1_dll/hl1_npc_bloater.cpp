@@ -73,5 +73,5 @@ void CNPC_Bloater::Spawn()
 //=========================================================
 void CNPC_Bloater::Precache()
 {
-	engine->PrecacheModel("models/floater.mdl");
+	PrecacheModel("models/floater.mdl");
 }	

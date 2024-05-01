@@ -176,7 +176,8 @@ void CFlashbangProjectile::Spawn()
 
 void CFlashbangProjectile::Precache()
 {
-	engine->PrecacheModel( GRENADE_MODEL );
+	PrecacheModel( GRENADE_MODEL );
+
 	BaseClass::Precache();
 }
 

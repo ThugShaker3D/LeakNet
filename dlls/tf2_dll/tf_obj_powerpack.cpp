@@ -104,8 +104,8 @@ void CObjectPowerPack::FinishedBuilding( void )
 void CObjectPowerPack::Precache()
 {
 	BaseClass::Precache();
-	engine->PrecacheModel( POWERPACK_MODEL );
-	engine->PrecacheModel( POWERPACK_ASSEMBLING_MODEL );
+	PrecacheModel( POWERPACK_MODEL );
+	PrecacheModel( POWERPACK_ASSEMBLING_MODEL );
 	PrecacheVGuiScreen( "screen_obj_power_pack" );
 }
 

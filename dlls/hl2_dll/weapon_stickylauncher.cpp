@@ -288,7 +288,7 @@ CStickyBomb::~CStickyBomb()
 
 void CStickyBomb::Precache()
 {
-	engine->PrecacheModel( STICKY_BOMB_MODEL );
+	PrecacheModel( STICKY_BOMB_MODEL );
 	BaseClass::Precache();
 	Assert( (1<<MAXSTUDIOBONEBITS) >= MAXSTUDIOBONES );
 }

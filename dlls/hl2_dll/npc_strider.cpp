@@ -1020,7 +1020,7 @@ void CNPC_Strider::Activate( void )
 
 void CNPC_Strider::Precache( void )
 {
-	engine->PrecacheModel( "models/combine_strider.mdl" );
+	PrecacheModel( "models/combine_strider.mdl" );
 	BaseClass::Precache();
 }
 

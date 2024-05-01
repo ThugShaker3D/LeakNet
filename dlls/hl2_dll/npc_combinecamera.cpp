@@ -281,8 +281,8 @@ CNPC_CombineCamera::~CNPC_CombineCamera()
 //-----------------------------------------------------------------------------
 void CNPC_CombineCamera::Precache()
 {
-	engine->PrecacheModel(COMBINE_CAMERA_MODEL);
-	engine->PrecacheModel(COMBINE_CAMERA_GLOW_SPRITE);
+	PrecacheModel(COMBINE_CAMERA_MODEL);
+	PrecacheModel(COMBINE_CAMERA_GLOW_SPRITE);
 
 	BaseClass::Precache();
 }

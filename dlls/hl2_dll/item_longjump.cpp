@@ -38,7 +38,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/w_longjump.mdl");
+		PrecacheModel ("models/w_longjump.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{

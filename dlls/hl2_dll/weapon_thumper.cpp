@@ -53,7 +53,7 @@ LINK_ENTITY_TO_CLASS( portable_thumper, CPortableThumper );
 
 void CPortableThumper::Precache( void )
 {
-	engine->PrecacheModel( "models/fire_equipment/w_firehydrant.mdl" );
+	PrecacheModel( "models/fire_equipment/w_firehydrant.mdl" );
 }
 
 void CPortableThumper::Spawn( void )

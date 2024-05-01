@@ -66,7 +66,7 @@ bool CNPC_Odell::CreateBehaviors()
 
 void CNPC_Odell::Precache( void )
 {
-	engine->PrecacheModel( "models/odell.mdl" );
+	PrecacheModel( "models/odell.mdl" );
 	
 	BaseClass::Precache();
 }

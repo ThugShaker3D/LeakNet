@@ -189,7 +189,7 @@ END_DATADESC()
 //-----------------------------------------------------------------------------
 void CNPC_Barney::Precache( void )
 {
-	engine->PrecacheModel( "models/barney.mdl" );
+	PrecacheModel( "models/barney.mdl" );
 
 	enginesound->PrecacheSound("weapons/punch_block1.wav");
 

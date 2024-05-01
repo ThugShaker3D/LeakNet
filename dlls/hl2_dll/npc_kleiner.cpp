@@ -104,7 +104,7 @@ void CNPC_Kleiner :: Spawn()
 //-----------------------------------------------------------------------------
 void CNPC_Kleiner :: Precache()
 {
-	engine->PrecacheModel( "models/kleiner.mdl" );
+	PrecacheModel( "models/kleiner.mdl" );
 	
 	BaseClass::Precache();
 }	

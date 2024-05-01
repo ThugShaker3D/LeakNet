@@ -78,7 +78,8 @@ struct	client_textmessage_t;
 //-----------------------------------------------------------------------------
 // Interface the engine exposes to the game DLL
 //-----------------------------------------------------------------------------
-#define INTERFACEVERSION_VENGINESERVER	"VEngineServer015"
+// tyabus: 016 - Added IsModelPrecached,IsDecalPrecached,IsGenericPrecached
+#define INTERFACEVERSION_VENGINESERVER	"VEngineServer016"
 class IVEngineServer
 {
 public:
@@ -106,6 +107,11 @@ public:
 	virtual int			PrecacheSentenceFile( const char *s, bool preload = false ) = 0;
 	virtual int			PrecacheDecal( const char *name, bool preload = false ) = 0;
 	
+	// Check's if the name is precached, but doesn't actually precache the name if not...
+	virtual bool        IsModelPrecached( char const *s ) const = 0;
+	virtual bool        IsDecalPrecached( char const *s ) const = 0;
+	virtual bool        IsGenericPrecached( char const *s ) const = 0;
+
 	virtual void		RelinkEntity( edict_t *e, bool bFireTriggers = false, const Vector *pPrevAbsOrigin = 0 ) = 0;
 	virtual int			FastUnlink( edict_t *e ) = 0;
 	virtual void		FastRelink( edict_t *e, int tempHandle ) = 0;

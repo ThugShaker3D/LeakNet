@@ -387,14 +387,14 @@ void CNPC_Spotlight::Precache(void)
 	//
 	// Model.
 	//
-	engine->PrecacheModel("models/combot.mdl");
-	engine->PrecacheModel("models/gibs/combot_gibs.mdl");
+	PrecacheModel("models/combot.mdl");
+	PrecacheModel("models/gibs/combot_gibs.mdl");
 
 	//
 	// Sprites.
 	//
-	engine->PrecacheModel("sprites/spotlight.vmt");
-	m_nHaloSprite		= engine->PrecacheModel("sprites/blueflare1.vmt");
+	PrecacheModel("sprites/spotlight.vmt");
+	m_nHaloSprite		= PrecacheModel("sprites/blueflare1.vmt");
 	
 	BaseClass::Precache();
 }

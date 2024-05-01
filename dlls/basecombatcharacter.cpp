@@ -20,7 +20,6 @@
 #include "engine/IEngineSound.h"
 #include "vstdlib/strtools.h"
 #include "sendproxy.h"
-#include "EntityFlame.h"
 #include "CRagdollMagnet.h"
 #include "iservervehicle.h"
 #include "igamesystem.h"
@@ -58,7 +57,6 @@ BEGIN_DATADESC( CBaseCombatCharacter )
 	DEFINE_FIELD( CBaseCombatCharacter, m_flNextAttack, FIELD_TIME ),
 	DEFINE_FIELD( CBaseCombatCharacter, m_eHull, FIELD_INTEGER ),
 	DEFINE_FIELD( CBaseCombatCharacter, m_bloodColor, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseCombatCharacter, m_bOnFire, FIELD_BOOLEAN ),
 	
 	DEFINE_FIELD( CBaseCombatCharacter, m_flFieldOfView, FIELD_FLOAT ),
 	DEFINE_FIELD( CBaseCombatCharacter, m_HackedGunPos, FIELD_VECTOR ),
@@ -1347,20 +1345,6 @@ int CBaseCombatCharacter::OnTakeDamage_Dead( const CTakeDamageInfo &info )
 	}
 
 	return 1;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Catch fire! The flames will burn for the given lifetime (in seconds).
-//-----------------------------------------------------------------------------
-void CBaseCombatCharacter::Ignite( float flFlameLifetime )
-{
-	CEntityFlame *pFlame = CEntityFlame::Create( this );
-	if (pFlame)
-	{
-		pFlame->SetLifetime( flFlameLifetime );
-		m_bOnFire = true;
-	}
 }
 
 

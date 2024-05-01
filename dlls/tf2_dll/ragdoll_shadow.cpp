@@ -83,7 +83,7 @@ bool CRagdollShadow::ShouldTransmit( const edict_t *recipient,
 //-----------------------------------------------------------------------------
 void CRagdollShadow::Precache( void )
 {
-	engine->PrecacheModel( sRagdollShadowModel );
+	PrecacheModel( sRagdollShadowModel );
 }
 
 //-----------------------------------------------------------------------------

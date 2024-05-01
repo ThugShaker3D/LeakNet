@@ -78,10 +78,10 @@ void CObjectResupply::GetControlPanelInfo( int nPanelIndex, const char *&pPanelN
 void CObjectResupply::Precache()
 {
 	BaseClass::Precache();
-	engine->PrecacheModel( RESUPPLY_WALL_MODEL );
-	engine->PrecacheModel( RESUPPLY_WALL_MODEL_ALIEN );
-	engine->PrecacheModel( RESUPPLY_GROUND_MODEL );
-	engine->PrecacheModel( RESUPPLY_GROUND_MODEL_HUMAN );
+	PrecacheModel( RESUPPLY_WALL_MODEL );
+	PrecacheModel( RESUPPLY_WALL_MODEL_ALIEN );
+	PrecacheModel( RESUPPLY_GROUND_MODEL );
+	PrecacheModel( RESUPPLY_GROUND_MODEL_HUMAN );
 	PrecacheVGuiScreen( "screen_obj_resupply" );
 }
 

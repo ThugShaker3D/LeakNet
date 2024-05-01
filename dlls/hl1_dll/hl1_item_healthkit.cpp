@@ -50,7 +50,7 @@ void CHealthKit :: Spawn( void )
 //-----------------------------------------------------------------------------
 void CHealthKit::Precache( void )
 {
-	engine->PrecacheModel("models/items/healthkit.mdl");
+	PrecacheModel("models/items/healthkit.mdl");
 }
 
 
@@ -107,7 +107,7 @@ public:
 
 	void Precache( void )
 	{
-		engine->PrecacheModel("models/healthvial.mdl");
+		PrecacheModel("models/healthvial.mdl");
 	}
 
 	bool MyTouch( CBasePlayer *pPlayer )

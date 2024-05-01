@@ -138,7 +138,7 @@ void CNPC_Barney::Precache()
 {
 	m_iAmmoType = GetAmmoDef()->Index("9mmRound");
 
-	engine->PrecacheModel("models/barney.mdl");
+	PrecacheModel("models/barney.mdl");
 
 	enginesound->PrecacheSound("barney/ba_attack1.wav" );
 	enginesound->PrecacheSound("barney/ba_attack2.wav" );
@@ -836,7 +836,7 @@ END_DATADESC()
 //=========================================================
 void CNPC_DeadBarney :: Spawn( void )
 {
-	engine->PrecacheModel("models/barney.mdl");
+	PrecacheModel("models/barney.mdl");
 	SetModel( "models/barney.mdl");
 
 	m_fEffects			= 0;

@@ -73,5 +73,5 @@ void CBaseGrenadeTimed::Precache( void )
 {
 	BaseClass::Precache( );
 
-	engine->PrecacheModel("models/weapons/w_grenade.mdl");
+	PrecacheModel("models/weapons/w_grenade.mdl");
 }

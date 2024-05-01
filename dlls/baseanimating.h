@@ -215,12 +215,23 @@ public:
 
 	virtual void	ModifyOrAppendCriteria( AI_CriteriaSet& set );
 
+	//
+	// Catching on fire.
+	//
+	virtual bool			IsOnFire( void ) { return m_bOnFire; }
+	virtual void			Ignite( float flFlameLifetime );
+
+	// Input handlers
+	void InputIgnite( inputdata_t &inputdata );
+
 	// animation needs
 	float				m_flGroundSpeed;	// computed linear movement rate for current sequence
 	float				m_flLastEventCheck;	// cycle index of when events were last checked
 private:
 	bool				m_bSequenceFinished;// flag set when StudioAdvanceFrame moves across a frame boundry
 	bool				m_bSequenceLoops;	// true if the sequence loops
+
+	bool		m_bOnFire;				// am I burning?
 
 public:
 	CNetworkVar( int, m_nForceBone );

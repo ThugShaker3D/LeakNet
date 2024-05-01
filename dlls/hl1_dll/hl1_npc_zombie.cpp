@@ -103,7 +103,7 @@ void CNPC_Zombie::Spawn()
 //=========================================================
 void CNPC_Zombie::Precache()
 {
-	engine->PrecacheModel( "models/zombie.mdl" );
+	PrecacheModel( "models/zombie.mdl" );
 
 	PRECACHE_SOUND_ARRAY( pAttackHitSounds );
 	PRECACHE_SOUND_ARRAY( pAttackMissSounds );

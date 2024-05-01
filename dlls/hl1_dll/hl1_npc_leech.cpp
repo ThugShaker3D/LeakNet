@@ -299,7 +299,7 @@ void CNPC_Leech::HandleAnimEvent( animevent_t *pEvent )
 
 void CNPC_Leech::Precache( void )
 {
-	engine->PrecacheModel("models/leech.mdl");
+	PrecacheModel("models/leech.mdl");
 
     PRECACHE_SOUND_ARRAY(pAttackSounds);
 	PRECACHE_SOUND_ARRAY(pAlertSounds);

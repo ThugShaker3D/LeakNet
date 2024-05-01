@@ -97,7 +97,7 @@ void CMaker_BugHole::Precache( void )
 {
 	BaseClass::Precache();
 
-	engine->PrecacheModel( "models/npcs/bugs/bug_hole.mdl" );
+	PrecacheModel( "models/npcs/bugs/bug_hole.mdl" );
 }
 
 //-----------------------------------------------------------------------------

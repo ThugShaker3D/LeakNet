@@ -101,7 +101,7 @@ void CObjMCVSelectionPanel::Spawn()
 
 void CObjMCVSelectionPanel::Precache()
 {
-	engine->PrecacheModel( MCV_SELECTION_MODEL );
+	PrecacheModel( MCV_SELECTION_MODEL );
 	PrecacheVGuiScreen( MCV_SELECTION_SCREEN_NAME );
 
 	BaseClass::Precache();

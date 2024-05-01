@@ -286,7 +286,7 @@ void CBreakable::Precache( void )
 		pGibName = STRING(m_iszGibModel);
 	}
 
-	m_idShard = engine->PrecacheModel( pGibName );
+	m_idShard = PrecacheModel( pGibName );
 
 	// Precache the spawn item's data
 	if ( m_iszSpawnObject != NULL_STRING )

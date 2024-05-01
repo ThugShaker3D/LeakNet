@@ -208,12 +208,6 @@ public:
 	virtual bool		Weapon_SlotOccupied( CBaseCombatWeapon *pWeapon );
 	virtual CBaseCombatWeapon *Weapon_GetSlot( int slot );
 
-	//
-	// Catching on fire.
-	//
-	virtual bool			IsOnFire( void ) { return m_bOnFire; }
-	virtual void			Ignite( float flFlameLifetime );
-
 	virtual bool			AddPlayerItem( CBaseCombatWeapon *pItem ) { return false; }
 	virtual bool			RemovePlayerItem( CBaseCombatWeapon *pItem ) { return false; }
 
@@ -383,8 +377,6 @@ public:
 
 private:
 	static Relationship_t**		m_DefaultRelationship;
-
-	bool		m_bOnFire;				// am I burning?
 
 
 	// attack/damage

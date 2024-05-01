@@ -53,7 +53,7 @@ void CCycler :: GenericCyclerSpawn(char *szModel, Vector vecMin, Vector vecMax)
 		return;
 	}
 
-	engine->PrecacheModel( szModel );
+	PrecacheModel( szModel );
 	SetModel( szModel );
 
 	m_bloodColor = DONT_BLEED;
@@ -232,7 +232,7 @@ void CWeaponCycler::Spawn( )
 	AddSolidFlags( FSOLID_NOT_STANDABLE );
 	SetMoveType( MOVETYPE_NONE );
 
-	engine->PrecacheModel( STRING( GetModelName() ) );
+	PrecacheModel( STRING( GetModelName() ) );
 	SetModel( STRING( GetModelName() ) );
 	m_iszModel = GetModelName();
 	m_iModel = GetModelIndex();
@@ -341,7 +341,7 @@ void CWreckage::Spawn( void )
 
 	if (GetModelName() != NULL_STRING)
 	{
-		engine->PrecacheModel( STRING( GetModelName() ) );
+		PrecacheModel( STRING( GetModelName() ) );
 		SetModel( STRING( GetModelName() ) );
 	}
 
@@ -351,7 +351,7 @@ void CWreckage::Spawn( void )
 void CWreckage::Precache( )
 {
 	if ( GetModelName() != NULL_STRING )
-		engine->PrecacheModel( STRING( GetModelName() ) );
+		PrecacheModel( STRING( GetModelName() ) );
 }
 
 void CWreckage::Think( void )

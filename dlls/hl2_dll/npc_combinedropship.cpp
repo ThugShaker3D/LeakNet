@@ -349,8 +349,8 @@ void CNPC_CombineDropship::Spawn( void )
 void CNPC_CombineDropship::Precache( void )
 {
 	// Models
-	engine->PrecacheModel("models/combine_dropship.mdl");
-	engine->PrecacheModel("models/props_junk/trashdumpster02.mdl");
+	PrecacheModel("models/combine_dropship.mdl");
+	PrecacheModel("models/props_junk/trashdumpster02.mdl");
 
 	// Sounds
 	enginesound->PrecacheSound("npc/combine_gunship/engine_whine.wav");

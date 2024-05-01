@@ -64,7 +64,7 @@ void CObjectRallyFlag::Spawn()
 //-----------------------------------------------------------------------------
 void CObjectRallyFlag::Precache()
 {
-	engine->PrecacheModel( RALLYFLAG_MODEL );
+	PrecacheModel( RALLYFLAG_MODEL );
 }
 
 

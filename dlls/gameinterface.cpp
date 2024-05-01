@@ -417,6 +417,8 @@ void EndRestoreEntities()
 	IGameSystem::OnRestoreAllSystems();
 
 	g_InRestore = false;
+
+	CBaseEntity::SetAllowPrecache( false );
 }
 
 void BeginRestoreEntities()
@@ -429,6 +431,8 @@ void BeginRestoreEntities()
 	Assert(g_RestoredEntities.Count()==0);
 	g_RestoredEntities.Purge();
 	g_InRestore = true;
+
+	CBaseEntity::SetAllowPrecache( true );
 }
 
 
@@ -517,6 +521,8 @@ void CServerGameDLL::ServerActivate( edict_t *pEdictList, int edictCount, int cl
 	}
 
 	IGameSystem::LevelInitPostEntityAllSystems();
+	// No more precaching after PostEntityAllSystems!!!
+	CBaseEntity::SetAllowPrecache( false );
 
 	// Tell the game rules to activate
 	g_pGameRules->Activate();
@@ -603,6 +609,9 @@ void CServerGameDLL::LevelShutdown( void )
 	gEntList.Clear();
 
 	IGameSystem::LevelShutdownPostEntityAllSystems();
+
+	// In case we quit out during initial load
+	CBaseEntity::SetAllowPrecache( false );
 }
 
 //-----------------------------------------------------------------------------

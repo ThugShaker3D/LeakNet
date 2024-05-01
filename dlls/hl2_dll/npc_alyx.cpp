@@ -103,7 +103,7 @@ void CNPC_Alyx :: Spawn()
 //=========================================================
 void CNPC_Alyx :: Precache()
 {
-	engine->PrecacheModel( "models/alyx.mdl" );
+	PrecacheModel( "models/alyx.mdl" );
 }	
 
 

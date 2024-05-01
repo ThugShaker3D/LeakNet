@@ -17,6 +17,8 @@
 #include "te_effect_dispatch.h"
 #endif
 
+bool CBaseEntity::m_bAllowPrecache = false;
+
 // The player drives simulation of this entity
 void CBaseEntity::SetPlayerSimulated( CBasePlayer *pOwner )
 {
@@ -895,4 +897,22 @@ void CBaseEntity::SetAnimTime( float at )
 void CBaseEntity::SetSimulationTime( float st )
 {
 	m_flSimulationTime = st;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: static method
+// Output : Returns true on success, false on failure.
+//-----------------------------------------------------------------------------
+bool CBaseEntity::IsPrecacheAllowed()
+{
+	return m_bAllowPrecache;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: static method
+// Input  : allow -
+//-----------------------------------------------------------------------------
+void CBaseEntity::SetAllowPrecache( bool allow )
+{
+	m_bAllowPrecache = allow;
 }

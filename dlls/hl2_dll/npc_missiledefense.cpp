@@ -80,8 +80,8 @@ END_DATADESC()
 //---------------------------------------------------------
 void CNPC_MissileDefense::Precache( void )
 {
-	engine->PrecacheModel("models/missile_defense.mdl");
-	engine->PrecacheModel(MD_GIB_MODEL);
+	PrecacheModel("models/missile_defense.mdl");
+	PrecacheModel(MD_GIB_MODEL);
 }
 
 

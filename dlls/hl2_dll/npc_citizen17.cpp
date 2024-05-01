@@ -113,7 +113,7 @@ void CNPC_Citizen::Precache( void )
 		SetModelName( MAKE_STRING( "models/Humans/male_01.mdl" ) );
 	}
 
-	engine->PrecacheModel( STRING( GetModelName() ) );
+	PrecacheModel( STRING( GetModelName() ) );
 
 	BaseClass::Precache();
 }

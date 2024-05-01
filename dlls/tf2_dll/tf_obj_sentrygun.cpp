@@ -115,8 +115,8 @@ void CObjectSentrygun::Spawn( void )
 //-----------------------------------------------------------------------------
 void CObjectSentrygun::Precache()
 {
-	engine->PrecacheModel( SG_PLASMA_MODEL );
-	engine->PrecacheModel( SG_ROCKETLAUNCHER_MODEL );
+	PrecacheModel( SG_PLASMA_MODEL );
+	PrecacheModel( SG_ROCKETLAUNCHER_MODEL );
 	PrecacheVGuiScreen( "screen_obj_sentrygun" );
 }
 

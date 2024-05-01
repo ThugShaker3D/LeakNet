@@ -33,7 +33,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel( SUIT_MODEL );
+		PrecacheModel( SUIT_MODEL );
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{

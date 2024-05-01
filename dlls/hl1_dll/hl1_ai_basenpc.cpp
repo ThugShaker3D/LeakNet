@@ -156,8 +156,8 @@ bool CHL1BaseNPC::HasAlienGibs( void )
 
 void CHL1BaseNPC::Precache( void )
 {
-	engine->PrecacheModel( "models/agibs.mdl" );
-	engine->PrecacheModel( "models/hgibs.mdl" );
+	PrecacheModel( "models/agibs.mdl" );
+	PrecacheModel( "models/hgibs.mdl" );
 
 	BaseClass::Precache();
 }

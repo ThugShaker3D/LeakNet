@@ -108,8 +108,8 @@ LINK_ENTITY_TO_CLASS( player_missile, CPlayer_Missile );
 //------------------------------------------------------------------------------
 void CPlayer_Missile::Precache( void )
 {
-	engine->PrecacheModel("models/manhack_sphere.mdl");
-	engine->PrecacheModel( PMISSILE_MISSILE_MODEL );
+	PrecacheModel("models/manhack_sphere.mdl");
+	PrecacheModel( PMISSILE_MISSILE_MODEL );
 }
 
 //------------------------------------------------------------------------------

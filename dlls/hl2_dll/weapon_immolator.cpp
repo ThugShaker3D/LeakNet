@@ -118,7 +118,7 @@ void CWeaponImmolator::StopImmolating()
 //-----------------------------------------------------------------------------
 void CWeaponImmolator::Precache( void )
 {
-	m_beamIndex = engine->PrecacheModel( "sprites/bluelaser1.vmt" );
+	m_beamIndex = PrecacheModel( "sprites/bluelaser1.vmt" );
 
 	BaseClass::Precache();
 }

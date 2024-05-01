@@ -38,7 +38,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel ("models/w_antidote.mdl");
+		PrecacheModel ("models/w_antidote.mdl");
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{

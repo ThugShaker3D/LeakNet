@@ -92,7 +92,7 @@ void CCrossbowBolt::Spawn( )
 
 void CCrossbowBolt::Precache( )
 {
-	engine->PrecacheModel( BOLT_MODEL );
+	PrecacheModel( BOLT_MODEL );
 }
 
 void TE_StickyBolt( IRecipientFilter& filter, float delay,	int iIndex, Vector vecDirection, const Vector * origin );

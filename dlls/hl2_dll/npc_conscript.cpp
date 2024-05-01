@@ -322,7 +322,7 @@ void CNPC_Conscript::Spawn()
 //=========================================================
 void CNPC_Conscript::Precache()
 {
-	engine->PrecacheModel("models/conscript.mdl");
+	PrecacheModel("models/conscript.mdl");
 
 	enginesound->PrecacheSound("barney/ba_pain1.wav");
 	enginesound->PrecacheSound("barney/ba_pain2.wav");

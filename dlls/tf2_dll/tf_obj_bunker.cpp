@@ -68,8 +68,8 @@ void CObjectBunker::Spawn( void )
 //-----------------------------------------------------------------------------
 void CObjectBunker::Precache( void )
 {
-	engine->PrecacheModel( BUNKER_MODEL );
-	engine->PrecacheModel( BUNKER_LADDER_MODEL );
+	PrecacheModel( BUNKER_MODEL );
+	PrecacheModel( BUNKER_LADDER_MODEL );
 }
 
 //-----------------------------------------------------------------------------
@@ -180,7 +180,7 @@ void CObjectBunkerLadder::Spawn()
 //-----------------------------------------------------------------------------
 void CObjectBunkerLadder::Precache()
 {
-	engine->PrecacheModel( BUNKER_LADDER_MODEL );
+	PrecacheModel( BUNKER_LADDER_MODEL );
 }
 
 //-----------------------------------------------------------------------------

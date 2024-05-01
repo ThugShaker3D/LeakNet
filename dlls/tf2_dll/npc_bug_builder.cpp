@@ -159,7 +159,7 @@ void CNPC_Bug_Builder::Spawn( void )
 //-----------------------------------------------------------------------------
 void CNPC_Bug_Builder::Precache( void )
 {
-	engine->PrecacheModel( BUG_BUILDER_MODEL );
+	PrecacheModel( BUG_BUILDER_MODEL );
 
 	BaseClass::Precache();
 }

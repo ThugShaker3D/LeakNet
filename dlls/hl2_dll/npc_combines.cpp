@@ -59,7 +59,7 @@ void CNPC_CombineS::Spawn( void )
 //-----------------------------------------------------------------------------
 void CNPC_CombineS::Precache()
 {
-	engine->PrecacheModel("models/combine_soldier.mdl");
+	PrecacheModel("models/combine_soldier.mdl");
 
 	UTIL_PrecacheOther( "item_healthvial" );
 	UTIL_PrecacheOther( "weapon_frag" );
@@ -414,7 +414,7 @@ END_DATADESC()
 //---------------------------------------------------------
 void CNPC_BounceBomb::Precache()
 {
-	engine->PrecacheModel("models/props_c17/pipe03_connector01.mdl");
+	PrecacheModel("models/props_c17/pipe03_connector01.mdl");
 }
 
 //---------------------------------------------------------

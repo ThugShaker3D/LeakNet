@@ -735,12 +735,12 @@ void CNPC_WScanner::Precache(void)
 	//
 	// Model.
 	//
-	engine->PrecacheModel("models/wscanner_single.mdl");
-	engine->PrecacheModel("models/wscanner_pair.mdl");
-	engine->PrecacheModel("models/wscanner_tri.mdl");
+	PrecacheModel("models/wscanner_single.mdl");
+	PrecacheModel("models/wscanner_pair.mdl");
+	PrecacheModel("models/wscanner_tri.mdl");
 	
-	engine->PrecacheModel("sprites/lgtning.vmt");	
-	engine->PrecacheModel("sprites/glow01.vmt");
+	PrecacheModel("sprites/lgtning.vmt");	
+	PrecacheModel("sprites/glow01.vmt");
 
 	UTIL_PrecacheOther("grenade_scanner");
 

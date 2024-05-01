@@ -183,7 +183,7 @@ void CNPC_Bug_Warrior::Spawn( void )
 //-----------------------------------------------------------------------------
 void CNPC_Bug_Warrior::Precache( void )
 {
-	engine->PrecacheModel( BUG_WARRIOR_MODEL );
+	PrecacheModel( BUG_WARRIOR_MODEL );
 
 	BaseClass::Precache();
 }

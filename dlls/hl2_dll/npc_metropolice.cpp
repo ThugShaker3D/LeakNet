@@ -179,7 +179,7 @@ void CNPC_MetroPolice::PrescheduleThink( void )
 //-----------------------------------------------------------------------------
 void CNPC_MetroPolice::Precache( void )
 {
-	engine->PrecacheModel("models/Police.mdl");
+	PrecacheModel("models/Police.mdl");
 
 	UTIL_PrecacheOther( "npc_manhack" );
 

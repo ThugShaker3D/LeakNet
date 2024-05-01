@@ -129,7 +129,7 @@ END_DATADESC()
 
 void CSquidSpit::Precache( void )
 {
-	m_nSquidSpitSprite = engine->PrecacheModel("sprites/bigspit.vmt");// client side spittle.
+	m_nSquidSpitSprite = PrecacheModel("sprites/bigspit.vmt");// client side spittle.
 }
 
 void CSquidSpit:: Spawn( void )
@@ -281,9 +281,9 @@ void CNPC_Bullsquid::Precache()
 {
 	BaseClass::Precache();
 	
-	engine->PrecacheModel("models/bullsquid.mdl");
+	PrecacheModel("models/bullsquid.mdl");
 	
-	engine->PrecacheModel("sprites/bigspit.vmt");// spit projectile.
+	PrecacheModel("sprites/bigspit.vmt");// spit projectile.
 	
 	enginesound->PrecacheSound("zombie/claw_miss2.wav");// because we use the basemonster SWIPE animation event
 

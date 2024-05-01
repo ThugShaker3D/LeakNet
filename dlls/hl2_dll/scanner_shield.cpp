@@ -32,7 +32,7 @@ END_DATADESC()
 //------------------------------------------------------------------------------
 void CScannerShield::Precache( void )
 {
-	engine->PrecacheModel( "models/Scanner_Shield.mdl" );
+	PrecacheModel( "models/Scanner_Shield.mdl" );
 }
 
 //------------------------------------------------------------------------------

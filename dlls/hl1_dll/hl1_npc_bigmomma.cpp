@@ -496,7 +496,7 @@ void CNPC_BigMomma::Spawn()
 //=========================================================
 void CNPC_BigMomma::Precache()
 {
-	engine->PrecacheModel("models/big_mom.mdl");
+	PrecacheModel("models/big_mom.mdl");
 
 	PRECACHE_SOUND_ARRAY( pChildDieSounds );
 	PRECACHE_SOUND_ARRAY( pSackSounds );
@@ -511,9 +511,9 @@ void CNPC_BigMomma::Precache()
 	UTIL_PrecacheOther( BIG_CHILDCLASS );
 
 	// TEMP: Squid
-	engine->PrecacheModel("sprites/mommaspit.vmt");// spit projectile.
-	gSpitSprite = engine->PrecacheModel("sprites/mommaspout.vmt");// client side spittle.
-	gSpitDebrisSprite = engine->PrecacheModel("sprites/mommablob.vmt" );
+	PrecacheModel("sprites/mommaspit.vmt");// spit projectile.
+	gSpitSprite = PrecacheModel("sprites/mommaspout.vmt");// client side spittle.
+	gSpitDebrisSprite = PrecacheModel("sprites/mommablob.vmt" );
 
 	enginesound->PrecacheSound( "bullchicken/bc_acid1.wav" );
 	enginesound->PrecacheSound( "bullchicken/bc_spithit1.wav" );

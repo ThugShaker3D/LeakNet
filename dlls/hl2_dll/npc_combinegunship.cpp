@@ -527,14 +527,14 @@ void CNPC_CombineGunship::Spawn( void )
 //------------------------------------------------------------------------------
 void CNPC_CombineGunship::Precache( void )
 {
-	engine->PrecacheModel("models/gunship.mdl");
+	PrecacheModel("models/gunship.mdl");
 
-	m_iTracerTexture = engine->PrecacheModel( "sprites/laser.vmt" );
-	m_iSpriteTexture = engine->PrecacheModel( "sprites/white.vmt" );
+	m_iTracerTexture = PrecacheModel( "sprites/laser.vmt" );
+	m_iSpriteTexture = PrecacheModel( "sprites/white.vmt" );
 
-	engine->PrecacheModel("sprites/lgtning.vmt");
+	PrecacheModel("sprites/lgtning.vmt");
 
-	m_nDebrisModel = engine->PrecacheModel( "models/gibs/rock_gibs.mdl" );
+	m_nDebrisModel = PrecacheModel( "models/gibs/rock_gibs.mdl" );
 
 	BaseClass::Precache();
 }

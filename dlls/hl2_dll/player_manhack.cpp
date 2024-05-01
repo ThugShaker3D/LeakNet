@@ -68,8 +68,8 @@ LINK_ENTITY_TO_CLASS( player_manhack, CPlayer_Manhack );
 //------------------------------------------------------------------------------
 void CPlayer_Manhack::Precache( void )
 {
-	engine->PrecacheModel("models/manhack.mdl");
-	engine->PrecacheModel("models/manhack_sphere.mdl");
+	PrecacheModel("models/manhack.mdl");
+	PrecacheModel("models/manhack_sphere.mdl");
 
 	enginesound->PrecacheSound( "npc/manhack/grind1.wav");
 	enginesound->PrecacheSound( "npc/manhack/grind2.wav");

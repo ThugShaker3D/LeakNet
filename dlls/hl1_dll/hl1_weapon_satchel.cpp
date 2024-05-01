@@ -539,7 +539,7 @@ void CSatchelCharge::SatchelThink( void )
 
 void CSatchelCharge::Precache( void )
 {
-	engine->PrecacheModel( SATCHEL_CHARGE_MODEL );
+	PrecacheModel( SATCHEL_CHARGE_MODEL );
 }
 
 void CSatchelCharge::BounceSound( void )

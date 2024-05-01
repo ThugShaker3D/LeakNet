@@ -148,8 +148,8 @@ CNPC_AttackHelicopter::~CNPC_AttackHelicopter(void)
 //------------------------------------------------------------------------------
 void CNPC_AttackHelicopter::Precache( void )
 {
-	engine->PrecacheModel("models/attack_helicopter.mdl");
-	engine->PrecacheModel("models/combine_soldier.mdl");
+	PrecacheModel("models/attack_helicopter.mdl");
+	PrecacheModel("models/combine_soldier.mdl");
 
 	BaseClass::Precache();
 }

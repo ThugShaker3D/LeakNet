@@ -1044,7 +1044,7 @@ void CFlexCycler :: GenericCyclerSpawn(char *szModel, Vector vecMin, Vector vecM
 		return;
 	}
 
-	engine->PrecacheModel( szModel );
+	PrecacheModel( szModel );
 	SetModel( szModel );
 
 	CFlexCycler::Spawn( );

@@ -164,7 +164,7 @@ void CNPC_Combine::InputLookOn( inputdata_t &inputdata )
 //-----------------------------------------------------------------------------
 void CNPC_Combine::Precache()
 {
-	engine->PrecacheModel("models/Weapons/w_grenade.mdl");
+	PrecacheModel("models/Weapons/w_grenade.mdl");
 	UTIL_PrecacheOther( "npc_handgrenade" );
 
 	// get voice pitch

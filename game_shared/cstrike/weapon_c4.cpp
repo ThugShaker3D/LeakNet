@@ -58,8 +58,8 @@ int g_sModelIndexC4Glow = -1;
 
 	void CPlantedC4::Precache()
 	{
-		g_sModelIndexC4Glow = engine->PrecacheModel( "sprites/ledglow.vmt" );
-		engine->PrecacheModel( PLANTED_C4_MODEL );
+		g_sModelIndexC4Glow = PrecacheModel( "sprites/ledglow.vmt" );
+		PrecacheModel( PLANTED_C4_MODEL );
 	}
 
 

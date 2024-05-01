@@ -150,7 +150,7 @@ void CNPC_Roller::InitCustomSchedules(void)
 //-----------------------------------------------------------------------------
 void CNPC_Roller::Precache( void )
 {
-	engine->PrecacheModel( "models/roller.mdl" );
+	PrecacheModel( "models/roller.mdl" );
 
 	PRECACHE_SOUND_ARRAY( pCodeSounds );
 

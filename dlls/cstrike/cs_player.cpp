@@ -194,8 +194,8 @@ CCSPlayer *CCSPlayer::CreatePlayer( const char *className, edict_t *ed )
 
 void CCSPlayer::Precache()
 {
-	engine->PrecacheModel( CS_PLAYER_MODEL );
-	engine->PrecacheModel( CS_TERRORIST_MODEL );
+	PrecacheModel( CS_PLAYER_MODEL );
+	PrecacheModel( CS_TERRORIST_MODEL );
 	BaseClass::Precache();
 }
 

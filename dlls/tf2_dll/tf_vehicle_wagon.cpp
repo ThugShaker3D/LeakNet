@@ -43,7 +43,7 @@ CVehicleWagon::CVehicleWagon()
 //-----------------------------------------------------------------------------
 void CVehicleWagon::Precache()
 {
-	engine->PrecacheModel( WAGON_MODEL );
+	PrecacheModel( WAGON_MODEL );
 	enginesound->PrecacheSound( WAGON_START_SOUND );
 	enginesound->PrecacheSound( WAGON_RUNNING_SOUND );
 	enginesound->PrecacheSound( WAGON_TURBO_SOUND );

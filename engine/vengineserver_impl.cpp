@@ -279,6 +279,24 @@ public:
 		return 0;
 	}
 
+	virtual bool IsModelPrecached( char const *s ) const
+	{
+		int idx = SV_ModelIndex( s );
+		return idx != -1 ? true : false;
+	}
+
+	virtual bool IsDecalPrecached( char const *s ) const
+	{
+		int idx = SV_DecalIndex( s );
+		return idx != -1 ? true : false;
+	}
+
+	virtual bool IsGenericPrecached( char const *s ) const
+	{
+		int idx = SV_GenericIndex( s );
+		return idx != -1 ? true : false;
+	}
+
 	virtual int PrecacheModel( const char *s, bool preload /*= false*/ )
 	{
 		PR_CheckEmptyString (s);

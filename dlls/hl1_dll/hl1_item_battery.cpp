@@ -31,7 +31,7 @@ public:
 	}
 	void Precache( void )
 	{
-		engine->PrecacheModel( BATTERY_MODEL );
+		PrecacheModel( BATTERY_MODEL );
 	}
 	bool MyTouch( CBasePlayer *pPlayer )
 	{

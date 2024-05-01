@@ -111,7 +111,7 @@ END_DATADESC()
 //-----------------------------------------------------------------------------
 void CNPC_Assassin::Precache( void )
 {
-	engine->PrecacheModel( "models/fassassin.mdl" );
+	PrecacheModel( "models/fassassin.mdl" );
 
 	enginesound->PrecacheSound( "player/pl_step1.wav" );
 	enginesound->PrecacheSound( "player/pl_step2.wav" );

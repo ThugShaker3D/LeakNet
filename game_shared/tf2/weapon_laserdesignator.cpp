@@ -65,7 +65,7 @@ PRECACHE_WEAPON_REGISTER(weapon_laserdesignator);
 void CWeaponLaserDesignator::Precache( void )
 {
 	BaseClass::Precache();
-	engine->PrecacheModel( "sprites/laserbeam.vmt" );
+	PrecacheModel( "sprites/laserbeam.vmt" );
 }
 
 //-----------------------------------------------------------------------------

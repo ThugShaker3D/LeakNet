@@ -220,10 +220,10 @@ IMPLEMENT_CUSTOM_AI( npc_antliongrub, CNPC_AntlionGrub );
 //-----------------------------------------------------------------------------
 void CNPC_AntlionGrub::Precache( void )
 {
-	engine->PrecacheModel( ANTLIONGRUB_MODEL );
-	engine->PrecacheModel( ANTLIONGRUB_SQUASHED_MODEL );
+	PrecacheModel( ANTLIONGRUB_MODEL );
+	PrecacheModel( ANTLIONGRUB_SQUASHED_MODEL );
 
-	m_nGlowSpriteHandle = engine->PrecacheModel("sprites/blueflare1.vmt");
+	m_nGlowSpriteHandle = PrecacheModel("sprites/blueflare1.vmt");
 
 	enginesound->PrecacheSound( "npc/antlion_grub/movement.wav" );
 	enginesound->PrecacheSound( "npc/antlion_grub/voice2.wav" );

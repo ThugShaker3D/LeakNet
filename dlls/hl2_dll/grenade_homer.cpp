@@ -93,7 +93,7 @@ CGrenadeHomer* CGrenadeHomer::CreateGrenadeHomer( string_t sModelName, string_t 
 
 void CGrenadeHomer::Precache( void )
 {
-	m_spriteTexture = engine->PrecacheModel( "sprites/lgtning.vmt" );
+	m_spriteTexture = PrecacheModel( "sprites/lgtning.vmt" );
 }
 
 

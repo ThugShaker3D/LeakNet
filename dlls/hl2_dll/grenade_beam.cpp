@@ -429,10 +429,10 @@ void CGrenadeBeam::UpdateBeams(void)
 //------------------------------------------------------------------------------
 void CGrenadeBeam::Precache( void )
 {
-	engine->PrecacheModel("sprites/laser.vmt");
+	PrecacheModel("sprites/laser.vmt");
 
 	//UNDONE/HACK: this model is never used but one is needed
-	engine->PrecacheModel("Models/weapons/flare.mdl");
+	PrecacheModel("Models/weapons/flare.mdl");
 }
 
 //------------------------------------------------------------------------------

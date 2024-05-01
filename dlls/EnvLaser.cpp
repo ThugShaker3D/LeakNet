@@ -83,9 +83,9 @@ void CEnvLaser::Spawn( void )
 //-----------------------------------------------------------------------------
 void CEnvLaser::Precache( void )
 {
-	SetModelIndex( engine->PrecacheModel( STRING( GetModelName() ) ) );
+	SetModelIndex( PrecacheModel( STRING( GetModelName() ) ) );
 	if ( m_iszSpriteName != NULL_STRING )
-		engine->PrecacheModel( STRING(m_iszSpriteName) );
+		PrecacheModel( STRING(m_iszSpriteName) );
 }
 
 

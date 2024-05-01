@@ -726,10 +726,10 @@ const char *pProtoSniperSounds[] =
 void CProtoSniper::Precache( void )
 {
 	PRECACHE_SOUND_ARRAY(pProtoSniperSounds);
-	engine->PrecacheModel("models/combine_soldier.mdl");
-	sHaloSprite = engine->PrecacheModel("sprites/blueflare1.vmt");
-	sFlashSprite = engine->PrecacheModel( "sprites/muzzleflash1.vmt" );
-	engine->PrecacheModel("sprites/laserbeam.vmt");	
+	PrecacheModel("models/combine_soldier.mdl");
+	sHaloSprite = PrecacheModel("sprites/blueflare1.vmt");
+	sFlashSprite = PrecacheModel( "sprites/muzzleflash1.vmt" );
+	PrecacheModel("sprites/laserbeam.vmt");	
 
 	UTIL_PrecacheOther( "sniperbullet" );
 

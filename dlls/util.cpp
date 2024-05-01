@@ -199,6 +199,17 @@ IterationRetval_t CFlaggedEntitiesEnum::EnumElement( IHandleEntity *pHandleEntit
 //-----------------------------------------------------------------------------
 int UTIL_PrecacheDecal( const char *name, bool preload )
 {
+	// If this is out of order, make sure to warn.
+	if( !CBaseEntity::IsPrecacheAllowed() )
+	{
+		if( !engine->IsDecalPrecached( name ) )
+		{
+			Assert( !"UTIL_PrecacheDecal: too late" );
+
+			Warning( "Late precache of %s\n", name );
+		}
+	}
+
 	return engine->PrecacheDecal( name, preload );
 }
 

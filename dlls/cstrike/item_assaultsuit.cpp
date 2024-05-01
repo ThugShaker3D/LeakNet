@@ -15,7 +15,7 @@ class CItemAssaultSuit : public CItem
 	
 	void Precache( void )
 	{
-		engine->PrecacheModel( "models/w_assault.mdl" );
+		PrecacheModel( "models/w_assault.mdl" );
 	}
 	
 	bool MyTouch( CBasePlayer *pBasePlayer )

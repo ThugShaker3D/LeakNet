@@ -336,8 +336,8 @@ void CNPC_FloorTurret::UpdateOnRemove( void )
 //-----------------------------------------------------------------------------
 void CNPC_FloorTurret::Precache( void )
 {
-	engine->PrecacheModel( FLOOR_TURRET_MODEL );	
-	engine->PrecacheModel( FLOOR_TURRET_GLOW_SPRITE );
+	PrecacheModel( FLOOR_TURRET_MODEL );	
+	PrecacheModel( FLOOR_TURRET_GLOW_SPRITE );
 
 	BaseClass::Precache();
 }

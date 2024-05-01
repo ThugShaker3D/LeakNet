@@ -64,7 +64,7 @@ void CObjectEMPGenerator::Spawn()
 //-----------------------------------------------------------------------------
 void CObjectEMPGenerator::Precache()
 {
-	engine->PrecacheModel( EMPGENERATOR_MODEL );
+	PrecacheModel( EMPGENERATOR_MODEL );
 }
 
 //-----------------------------------------------------------------------------

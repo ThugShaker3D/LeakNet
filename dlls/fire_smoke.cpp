@@ -128,7 +128,7 @@ CFireSmoke::~CFireSmoke( void )
 void CFireSmoke::Precache()
 {
 	BaseClass::Precache();
-	m_nFlameModelIndex	= engine->PrecacheModel( "sprites/fire1.vmt" );
+	m_nFlameModelIndex	= PrecacheModel( "sprites/fire1.vmt" );
 }
 
 void CFireSmoke::Spawn()

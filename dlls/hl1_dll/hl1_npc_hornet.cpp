@@ -100,7 +100,7 @@ void CNPC_Hornet::Spawn( void )
 
 void CNPC_Hornet::Precache()
 {
-	engine->PrecacheModel("models/hornet.mdl");
+	PrecacheModel("models/hornet.mdl");
 
 	enginesound->PrecacheSound( "hornet/ag_buzz1.wav" );
 	enginesound->PrecacheSound( "hornet/ag_buzz2.wav" );
@@ -110,8 +110,8 @@ void CNPC_Hornet::Precache()
 	enginesound->PrecacheSound( "hornet/ag_hornethit2.wav" );
 	enginesound->PrecacheSound( "hornet/ag_hornethit3.wav" );
 
-	iHornetPuff = engine->PrecacheModel( "sprites/muz1.vmt" );
-	iHornetTrail = engine->PrecacheModel("sprites/laserbeam.vmt");
+	iHornetPuff = PrecacheModel( "sprites/muz1.vmt" );
+	iHornetTrail = PrecacheModel("sprites/laserbeam.vmt");
 }	
 
 //=========================================================

@@ -202,10 +202,10 @@ void Host_Say( edict_t *pEdict, int teamonly )
 void ClientPrecache( void )
 {
 	// Precache cable textures.
-	engine->PrecacheModel( "cable/cable.vmt" );	
-	engine->PrecacheModel( "cable/cable_lit.vmt" );	
-	engine->PrecacheModel( "cable/chain.vmt" );	
-	engine->PrecacheModel( "cable/rope.vmt" );	
+	engine->PrecacheModel( "cable/cable.vmt" );
+	engine->PrecacheModel( "cable/cable_lit.vmt" );
+	engine->PrecacheModel( "cable/chain.vmt" );
+	engine->PrecacheModel( "cable/rope.vmt" );
 	
 	ClientGamePrecache();
 }

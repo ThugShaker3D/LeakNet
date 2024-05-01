@@ -294,7 +294,7 @@ void CRopeKeyframe::Activate()
 
 	// Legacy support..
 	if ( m_iRopeMaterialModel == -1 )
-		m_iRopeMaterialModel = engine->PrecacheModel( "cable/cable.vmt" );
+		m_iRopeMaterialModel = PrecacheModel( "cable/cable.vmt" );
 
 	// Find the next entity in our chain.
 	CBaseEntity *pEnt = gEntList.FindEntityByName( NULL, m_iNextLinkName, NULL );
@@ -644,15 +644,15 @@ bool CRopeKeyframe::KeyValue( const char *szKeyName, const char *szValue )
 		int iShader = atoi( szValue );
 		if ( iShader == 0 )
 		{
-			m_iRopeMaterialModel = engine->PrecacheModel( "cable/cable.vmt" );
+			m_iRopeMaterialModel = PrecacheModel( "cable/cable.vmt" );
 		}
 		else if ( iShader == 1 )
 		{
-			m_iRopeMaterialModel = engine->PrecacheModel( "cable/rope.vmt" );
+			m_iRopeMaterialModel = PrecacheModel( "cable/rope.vmt" );
 		}
 		else
 		{
-			m_iRopeMaterialModel = engine->PrecacheModel( "cable/chain.vmt" );
+			m_iRopeMaterialModel = PrecacheModel( "cable/chain.vmt" );
 		}
 	}
 	else if ( _stricmp( szKeyName, "RopeMaterial" ) == 0 )
@@ -686,6 +686,6 @@ void CRopeKeyframe::InputSetScrollSpeed( inputdata_t &inputdata )
 void CRopeKeyframe::SetMaterial( const char *pName )
 {
 	string_t stringHandle = AllocPooledString( pName );
-	m_iRopeMaterialModel = engine->PrecacheModel( STRING( stringHandle ) );
+	m_iRopeMaterialModel = PrecacheModel( STRING( stringHandle ) );
 }
 

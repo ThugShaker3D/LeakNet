@@ -969,9 +969,9 @@ bool CBaseHeadcrab::HandleInteraction(int interactionType, void *data, CBaseComb
 //-----------------------------------------------------------------------------
 void CHeadcrab::Precache( void )
 {
-	engine->PrecacheModel( "models/headcrabclassic.mdl" );
-	engine->PrecacheModel( "models/hc_squashed01.mdl" );
-	engine->PrecacheModel( "models/gibs/hc_gibs.mdl" );
+	PrecacheModel( "models/headcrabclassic.mdl" );
+	PrecacheModel( "models/hc_squashed01.mdl" );
+	PrecacheModel( "models/gibs/hc_gibs.mdl" );
 
 	BaseClass::Precache();
 }
@@ -1041,9 +1041,9 @@ END_DATADESC()
 //-----------------------------------------------------------------------------
 void CFastHeadcrab::Precache( void )
 {
-	engine->PrecacheModel( "models/headcrab.mdl" );
-	engine->PrecacheModel( "models/hc_squashed01.mdl" );
-	engine->PrecacheModel( "models/gibs/hc_gibs.mdl" );
+	PrecacheModel( "models/headcrab.mdl" );
+	PrecacheModel( "models/hc_squashed01.mdl" );
+	PrecacheModel( "models/gibs/hc_gibs.mdl" );
 
 	BaseClass::Precache();
 }
@@ -1547,9 +1547,9 @@ void CBlackHeadcrab::Spawn( void )
 //-----------------------------------------------------------------------------
 void CBlackHeadcrab::Precache( void )
 {
-	engine->PrecacheModel( "models/headcrabblack.mdl" );
-	engine->PrecacheModel( "models/hc_squashed01.mdl" );
-	engine->PrecacheModel( "models/gibs/hc_gibs.mdl" );
+	PrecacheModel( "models/headcrabblack.mdl" );
+	PrecacheModel( "models/hc_squashed01.mdl" );
+	PrecacheModel( "models/gibs/hc_gibs.mdl" );
 
 	BaseClass::Precache();
 }

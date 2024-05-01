@@ -147,8 +147,8 @@ void CNPC_Bullsquid::Spawn()
 //=========================================================
 void CNPC_Bullsquid::Precache()
 {
-	engine->PrecacheModel( "models/bullsquid.mdl" );
-	m_nSquidSpitSprite = engine->PrecacheModel("sprites/greenspit1.vmt");// client side spittle.
+	PrecacheModel( "models/bullsquid.mdl" );
+	m_nSquidSpitSprite = PrecacheModel("sprites/greenspit1.vmt");// client side spittle.
 
 	UTIL_PrecacheOther( "grenade_spit" );
 

@@ -40,8 +40,8 @@ END_DATADESC()
 //------------------------------------------------------------------------------
 void CNPC_LightStalk::Precache( void )
 {
-	engine->PrecacheModel( LIGHTSTALK_MODEL );
-	engine->PrecacheModel( LIGHTSTALK_GLOW_SPRITE );
+	PrecacheModel( LIGHTSTALK_MODEL );
+	PrecacheModel( LIGHTSTALK_GLOW_SPRITE );
 }
 
 //------------------------------------------------------------------------------

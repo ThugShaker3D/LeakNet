@@ -135,7 +135,7 @@ void CNPC_VehicleDriver::Spawn( void )
 //-----------------------------------------------------------------------------
 void CNPC_VehicleDriver::Precache( void )
 {
-	engine->PrecacheModel( "models/roller.mdl" );
+	PrecacheModel( "models/roller.mdl" );
 }
 
 //-----------------------------------------------------------------------------

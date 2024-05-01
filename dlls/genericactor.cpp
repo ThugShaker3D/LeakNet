@@ -138,7 +138,7 @@ void CGenericActor :: Spawn()
 //=========================================================
 void CGenericActor :: Precache()
 {
-	engine->PrecacheModel( STRING( GetModelName() ) );
+	PrecacheModel( STRING( GetModelName() ) );
 }	
 
 //=========================================================

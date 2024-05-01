@@ -132,7 +132,7 @@ void CNPC_GMan::Spawn()
 //=========================================================
 void CNPC_GMan :: Precache()
 {
-	engine->PrecacheModel( "models/gman.mdl" );
+	PrecacheModel( "models/gman.mdl" );
 }	
 
 

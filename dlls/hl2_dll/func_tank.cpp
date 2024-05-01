@@ -637,9 +637,9 @@ bool CFuncTank::CreateVPhysics()
 void CFuncTank::Precache( void )
 {
 	if ( m_iszSpriteSmoke != NULL_STRING )
-		engine->PrecacheModel( STRING(m_iszSpriteSmoke) );
+		PrecacheModel( STRING(m_iszSpriteSmoke) );
 	if ( m_iszSpriteFlash != NULL_STRING )
-		engine->PrecacheModel( STRING(m_iszSpriteFlash) );
+		PrecacheModel( STRING(m_iszSpriteFlash) );
 
 	if ( m_soundStartRotate != NULL_STRING )
 		enginesound->PrecacheSound( STRING(m_soundStartRotate) );
@@ -1529,7 +1529,7 @@ CMortarShell *CMortarShell::Create( const Vector &vecStart, const Vector &vecTar
 //---------------------------------------------------------
 void CMortarShell::Precache()
 {
-	m_iSpriteTexture = engine->PrecacheModel( "sprites/physbeam.vmt" );
+	m_iSpriteTexture = PrecacheModel( "sprites/physbeam.vmt" );
 }
 
 //---------------------------------------------------------

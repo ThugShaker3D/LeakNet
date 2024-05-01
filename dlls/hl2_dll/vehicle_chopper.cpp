@@ -273,8 +273,8 @@ void CNPC_Helicopter::Spawn( void )
 
 void CNPC_Helicopter::Precache( void )
 {
-	engine->PrecacheModel("models/attack_helicopter.mdl");
-	engine->PrecacheModel("models/combine_soldier.mdl");
+	PrecacheModel("models/attack_helicopter.mdl");
+	PrecacheModel("models/combine_soldier.mdl");
 
 	engine->PrecacheSound("vehicles/chopper_rotor1.wav");
 	engine->PrecacheSound("vehicles/chopper_rotor2.wav");
@@ -283,19 +283,19 @@ void CNPC_Helicopter::Precache( void )
 
 	engine->PrecacheSound("weapons/mortarhit.wav");
 
-	m_iSpriteTexture = engine->PrecacheModel( "sprites/white.vmt" );
+	m_iSpriteTexture = PrecacheModel( "sprites/white.vmt" );
 
 	engine->PrecacheSound("weapons/ar2/ar2_fire2.wav");//<<TEMP>>temp sound
 
-	engine->PrecacheModel("sprites/lgtning.vmt");
+	PrecacheModel("sprites/lgtning.vmt");
 
 	// Missile
 	engine->PrecacheSound("weapons/stinger_fire1.wav");
-	engine->PrecacheModel("models/weapons/w_missile.mdl");
+	PrecacheModel("models/weapons/w_missile.mdl");
 
 #if 0 // These don't port yet
-	m_iExplode	= engine->PrecacheModel( "sprites/fexplo.vmt" );
-	m_iBodyGibs = engine->PrecacheModel( "models/metalplategibs_green.mdl" );
+	m_iExplode	= PrecacheModel( "sprites/fexplo.vmt" );
+	m_iBodyGibs = PrecacheModel( "models/metalplategibs_green.mdl" );
 	UTIL_PrecacheOther( "hvr_rocket" );
 #endif
 }

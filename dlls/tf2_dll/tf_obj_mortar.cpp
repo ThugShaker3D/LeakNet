@@ -80,7 +80,7 @@ void CObjectMortar::Spawn()
 //-----------------------------------------------------------------------------
 void CObjectMortar::Precache()
 {
-	engine->PrecacheModel( "models/objects/obj_mortar.mdl" );
+	PrecacheModel( "models/objects/obj_mortar.mdl" );
 	PrecacheVGuiScreen( "screen_obj_mortar" );
 }
 

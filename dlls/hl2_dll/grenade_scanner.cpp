@@ -156,7 +156,7 @@ void CGrenadeScanner::AimThink( void )
 
 void CGrenadeScanner::Precache( void )
 {
-	engine->PrecacheModel("models/Weapons/wscanner_grenade.mdl"); 
+	PrecacheModel("models/Weapons/wscanner_grenade.mdl"); 
 }
 
 

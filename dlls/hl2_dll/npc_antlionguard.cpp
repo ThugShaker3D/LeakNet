@@ -498,7 +498,7 @@ LINK_ENTITY_TO_CLASS( npc_antlionguard, CNPC_AntlionGuard );
 //-----------------------------------------------------------------------------
 void CNPC_AntlionGuard::Precache( void )
 {
-	engine->PrecacheModel( ANTLIONGUARD_MODEL );
+	PrecacheModel( ANTLIONGUARD_MODEL );
 
 	//Additive sounds
 	enginesound->PrecacheSound( "npc/antlion_guard/growl_high.wav" );

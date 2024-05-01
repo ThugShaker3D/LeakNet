@@ -104,7 +104,7 @@ void CNPC_Eli :: Spawn()
 //-----------------------------------------------------------------------------
 void CNPC_Eli :: Precache()
 {
-	engine->PrecacheModel( "models/eli.mdl" );
+	PrecacheModel( "models/eli.mdl" );
 	
 	BaseClass::Precache();
 }	

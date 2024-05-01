@@ -266,13 +266,13 @@ LINK_ENTITY_TO_CLASS( npc_combineguard, CNPC_CombineGuard );
 //-----------------------------------------------------------------------------
 void CNPC_CombineGuard::Precache( void )
 {
-	engine->PrecacheModel( COMBINEGUARD_MODEL );
+	PrecacheModel( COMBINEGUARD_MODEL );
 
-	engine->PrecacheModel("sprites/blueflare1.vmt");
+	PrecacheModel("sprites/blueflare1.vmt");
 
 	BaseClass::Precache();
 
-//	m_nGibModel = engine->PrecacheModel( "models/gibs/metalgibs.mdl" );
+//	m_nGibModel = PrecacheModel( "models/gibs/metalgibs.mdl" );
 }
 
 //-----------------------------------------------------------------------------

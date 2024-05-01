@@ -362,7 +362,7 @@ void CNPC_Tentacle::UpdateOnRemove( void )
 
 void CNPC_Tentacle::Precache( )
 {
-	engine->PrecacheModel("models/tentacle2.mdl");
+	PrecacheModel("models/tentacle2.mdl");
 
 	enginesound->PrecacheSound("ambience/flies.wav");
 	enginesound->PrecacheSound("ambience/squirm2.wav");
