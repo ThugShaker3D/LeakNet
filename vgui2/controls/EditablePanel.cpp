@@ -37,6 +37,7 @@
 #include <vgui_controls/Divider.h>
 #include <vgui_controls/URLLabel.h>
 #include <vgui_controls/RichText.h>
+#include <vgui_controls/HTML.h>
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
@@ -901,6 +902,10 @@ Panel *EditablePanel::CreateControlByName(const char *controlName)
 	else if (!strcmp(controlName, "EditablePanel"))
 	{
 		return new EditablePanel(NULL, NULL);
+	}
+	else if (!strcmp(controlName, "HTML"))
+	{
+		return new HTML(NULL, NULL);
 	}
 
 
