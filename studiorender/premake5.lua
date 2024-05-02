@@ -15,6 +15,10 @@ local prj = project("studiorender")
 	libdirs { src("lib/common"), src("lib/public") }
 	staticruntime "On"
 
+	filter "system:windows"
+		linkoptions { "/DYNAMICBASE:NO", "/BASE:0x2C000000", "/FIXED" }
+	filter {}
+
 	dependson {
 		"tier0",
 		"vstdlib",

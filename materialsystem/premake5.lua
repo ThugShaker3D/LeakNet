@@ -16,6 +16,10 @@ local prj = project("materialsystem")
 	ignoredefaultlibraries { "LIBC" }
 	staticruntime "On"
 
+	filter "system:windows"
+		linkoptions { "/DYNAMICBASE:NO", "/BASE:0x28000000", "/FIXED" }
+	filter {}
+
 	dependson {
 		"tier0",
 		"vstdlib",

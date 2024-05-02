@@ -24,6 +24,10 @@ local prj = project("engine")
 
 --	entrypoint "mainCRTStartup"
 
+	filter "system:windows"
+		linkoptions { "/DYNAMICBASE:NO", "/BASE:0x20000000", "/FIXED" }
+	filter {}
+
 	dependson {
 		"tier0",
 		"vstdlib",

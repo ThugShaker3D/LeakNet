@@ -27,6 +27,10 @@ local prj = project("vphysics")
 	ignoredefaultlibraries { "LIBC", "libcp" }
 	staticruntime "On"
 
+	filter "system:windows"
+		linkoptions { "/DYNAMICBASE:NO", "/BASE:0x26000000", "/FIXED" }
+	filter {}
+
 	dependson {
 		"havana_constraints",
 		"hk_base",

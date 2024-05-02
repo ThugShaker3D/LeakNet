@@ -16,6 +16,10 @@ local prj = project("shaderdx8")
 	libdirs { src("lib/common"), src("lib/public"), src("dx9sdk/lib") }
 	staticruntime "On"
 
+	filter "system:windows"
+		linkoptions { "/DYNAMICBASE:NO", "/BASE:0x2A000000", "/FIXED" }
+	filter {}
+
 	dependson {
 		"tier0",
 		"vstdlib",

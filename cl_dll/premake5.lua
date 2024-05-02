@@ -28,6 +28,10 @@ local prj = project("client_cstrike")
 
 --	entrypoint "mainCRTStartup"
 
+	filter "system:windows"
+		linkoptions { "/DYNAMICBASE:NO", "/BASE:0x24000000", "/FIXED" }
+	filter {}
+
 	pchheader "cbase.h"
 	pchsource "stdafx.cpp"
 
@@ -212,6 +216,10 @@ local prj = project("client_hl1")
 
 --	entrypoint "mainCRTStartup"
 
+	filter "system:windows"
+		linkoptions { "/DYNAMICBASE:NO", "/BASE:0x24000000", "/FIXED" }
+	filter {}
+
 	pchheader "cbase.h"
 	pchsource "stdafx.cpp"
 
@@ -363,6 +371,10 @@ local prj = project("client_hl2")
 	staticruntime "On"
 
 --	entrypoint "mainCRTStartup"
+
+	filter "system:windows"
+		linkoptions { "/DYNAMICBASE:NO", "/BASE:0x24000000", "/FIXED" }
+	filter {}
 
 	pchheader "cbase.h"
 	pchsource "stdafx.cpp"
@@ -527,6 +539,10 @@ local prj = project("client_tf2")
 	staticruntime "On"
 
 --	entrypoint "mainCRTStartup"
+
+	filter "system:windows"
+		linkoptions { "/DYNAMICBASE:NO", "/BASE:0x24000000", "/FIXED" }
+	filter {}
 
 	pchheader "cbase.h"
 	pchsource "stdafx.cpp"
