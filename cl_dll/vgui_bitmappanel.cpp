@@ -14,8 +14,13 @@
 #pragma warning (disable: 4514)
 #include "vgui_bitmappanel.h"
 #include <KeyValues.h>
+#include "panelmetaclassmgr.h"
+
+#ifdef TF2_CLIENT_DLL
 #include "CommanderOverlay.h"
 #include "hud_commander_statuspanel.h"
+#endif // TF2_CLIENT_DLL
+
 #include "vgui_BitmapImage.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -152,10 +157,12 @@ void CBitmapPanel::Paint( void )
 //-----------------------------------------------------------------------------
 void CBitmapPanel::OnCursorEntered()
 {
+#ifdef TF2_CLIENT_DLL
 	if ( m_szMouseOverText[ 0 ] )
 	{
 		StatusPrint( TYPE_HINT, "%s", m_szMouseOverText );
 	}
+#endif // TF2_CLIENT_DLL
 }
 
 
@@ -164,10 +171,12 @@ void CBitmapPanel::OnCursorEntered()
 //-----------------------------------------------------------------------------
 void CBitmapPanel::OnCursorExited()
 {
+#ifdef TF2_CLIENT_DLL
 	if ( m_szMouseOverText[ 0 ] )
 	{
 		StatusClear();
 	}
+#endif // TF2_CLIENT_DLL
 }
 
 

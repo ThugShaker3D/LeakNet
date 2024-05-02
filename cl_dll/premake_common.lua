@@ -222,6 +222,7 @@
 		"weapon_selection.cpp",
 		"weapons_resource.cpp",
 		"WorldDimsProxy.cpp",
+		"vgui_bitmappanel.cpp",
 
 		src("game_shared/activitylist.cpp"),
 		src("game_shared/ammodef.cpp"),

@@ -25,10 +25,7 @@
 #include "C_VGuiScreen.h"
 #include "IClientMode.h"
 #include "vgui_bitmapbutton.h"
-
-#ifdef TF2_CLIENT_DLL
 #include "vgui_bitmappanel.h"
-#endif
 
 #include <vgui/IInputInternal.h>
 extern vgui::IInputInternal *g_InputInternal;
@@ -775,13 +772,11 @@ bool CVGuiScreenPanel::Init( KeyValues* pKeyValues, VGuiScreenInitData_t* pInitD
 
 vgui::Panel *CVGuiScreenPanel::CreateControlByName(const char *controlName)
 {
-#ifdef TF2_CLIENT_DLL
 	// Check the panel metaclass manager to make these controls...
 	if (!Q_strncmp(controlName, "MaterialImage", 20))
 	{
 		return new CBitmapPanel(NULL, "BitmapPanel");
 	}
-#endif
 
 	if (!Q_strncmp(controlName, "MaterialButton", 20))
 	{

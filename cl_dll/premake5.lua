@@ -711,7 +711,6 @@ local prj = project("client_tf2")
 		"tf2_hud/vgui_rotation_slider.cpp",
 		"tf2_hud/vguiscreenvehiclebay.cpp",
 		"thermalmaterialproxy.cpp",
-		"vgui_bitmappanel.cpp",
 		"vgui_entityimagepanel.cpp",
 		"vgui_entitypanel.cpp",
 		"vgui_imagehealthpanel.cpp",
