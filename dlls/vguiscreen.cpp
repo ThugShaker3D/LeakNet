@@ -28,7 +28,7 @@ PRECACHE_REGISTER( vgui_screen );
 
 BEGIN_DATADESC( CVGuiScreen )
 
-	DEFINE_FIELD( CVGuiScreen, m_nPanelName, FIELD_INTEGER ),
+	DEFINE_CUSTOM_FIELD( CVGuiScreen, m_nPanelName, &g_VguiScreenStringOps ),
 	DEFINE_FIELD( CVGuiScreen, m_nAttachmentIndex, FIELD_INTEGER ),
 	DEFINE_FIELD( CVGuiScreen, m_nOverlayMaterial, FIELD_INTEGER ),
 	DEFINE_FIELD( CVGuiScreen, m_fScreenFlags, FIELD_INTEGER ),
