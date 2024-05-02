@@ -1,5 +1,3 @@
-;	"TEXKILL"			"0..1"
-
 ps.1.1
 
 ;------------------------------------------------------------------------------
@@ -12,9 +10,6 @@ ps.1.1
 
 ; Get the color from the texture
 tex t0
-#if TEXKILL
-texkill t3
-#endif
 
 mul r0, t0, c3
 mul r0.rgb, v0, r0		; Apply lighting
