@@ -475,6 +475,15 @@ print "$numCombos combos\n";
 
 push @outputHeader, "#ifdef DEFINE_SHADERS\n";
 
+# VXP: Should be enough I think
+local( $tmpshader );
+$tmpshader .= "tmpshader";
+$tmpshader .= "_";
+$tmpshader .= $fxctmp;
+$tmpshader .= "_";
+$tmpshader .= &GetShaderType( $fxc_filename );
+$tmpshader .= ".h";
+
 for( $i = 0; $i < $numCombos; $i++ )
 {
 	&SetPerlVarsForCombo( $i );
@@ -503,15 +512,8 @@ for( $i = 0; $i < $numCombos; $i++ )
 	else
 	{
 		local( $cmd );
-		if( $fxc_filename =~ /_vs/i )
-		{
-			#$cmd = "..\\..\\devtools\\bin\\oldfxc.exe ";
-			$cmd = "..\\..\\devtools\\bin\\fxc.exe ";
-		}
-		else
-		{
-			$cmd = "..\\..\\devtools\\bin\\fxc.exe ";
-		}
+		$cmd = "..\\..\\devtools\\bin\\fxc.exe ";
+
 		$cmd .= &BuildDefineOptions( $i );
 		$cmd .= &RenameMain( $fxc_filename, $i );
 		$cmd .= "/T" . &GetShaderType( $fxc_filename ) . " ";
@@ -526,7 +528,7 @@ for( $i = 0; $i < $numCombos; $i++ )
 		{
 			$cmd .= "/Gpp "; # use half everywhere
 		}
-		$cmd .= "/Fhtmpshader.h ";
+		$cmd .= "/Fh$tmpshader ";
 		$cmd .= "$fxc_filename";
 		print $i . "/" . $numCombos . " " . $cmd . "\n";
 
@@ -537,7 +539,7 @@ for( $i = 0; $i < $numCombos; $i++ )
 		print @out;
 		
 		local( *FILE );
-		if( !open FILE, "<tmpshader.h" )
+		if( !open FILE, "<$tmpshader" )
 		{
 			$compileFailed = 1;
 			die "compile failed\n";
@@ -548,7 +550,7 @@ for( $i = 0; $i < $numCombos; $i++ )
 
 			@header = <FILE>;
 			close FILE;
-			unlink "tmpshader.h";
+			unlink "$tmpshader";
 		}
 	}
 

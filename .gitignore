@@ -58,6 +58,8 @@ materialsystem/stdshaders/shit.txt
 materialsystem/stdshaders/tmpshader.h
 utils/hlmviewer/src/hlmv.exe
 utils/hlmviewer/src/hlmv.lib
+shit.txt
+tmpshader*.h
 
 # libs better stay in it's original state, because they're rebuildable
 lib/
