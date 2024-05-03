@@ -475,6 +475,8 @@ print "$numCombos combos\n";
 
 push @outputHeader, "#ifdef DEFINE_SHADERS\n";
 
+$lower_limit = 1;
+$upper_limit = 65535;
 for( $i = 0; $i < $numCombos; $i++ )
 {
 	&SetPerlVarsForCombo( $i );
@@ -502,9 +504,7 @@ for( $i = 0; $i < $numCombos; $i++ )
 	}
 	else
 	{
-		$lower_limit = 1;
-		$upper_limit = 65535;
-		$random_number = int(rand($upper_limit-$lower_limit)) + $lower_limit;
+		local( $random_number ) = int(rand($upper_limit-$lower_limit)) + $lower_limit;
 
 		# $tmpshader .= "_";
 		# $tmpshader .= $fxctmp;
@@ -513,8 +513,10 @@ for( $i = 0; $i < $numCombos; $i++ )
 		# $tmpshader .= ".h";
 
 		# VXP: Should be randomized enough I think
+		local( $tmpshader, $shittxt ) = "out_";
+
 		# Generate tmpshader.h replacement
-		$tmpshader = "out_";
+
 		$tmpshader .= $fxctmp;	# Temp folder name
 		$tmpshader .= "_";
 		$tmpshader .= $i;		# Combo number
@@ -524,7 +526,6 @@ for( $i = 0; $i < $numCombos; $i++ )
 		# out_blabla_1_22222.h
 
 		# Generate shit.txt replacement
-		$shittxt = "out_";
 		$shittxt .= $fxctmp;	# Temp folder name
 		$shittxt .= "_";
 		$shittxt .= $i;			# Combo number
