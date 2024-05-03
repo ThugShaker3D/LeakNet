@@ -164,10 +164,6 @@ local prj = project("stdshader_dx6")
 		"shaderlib",
 		"tier0",
 		"vstdlib",
-
-		-- VXP: For a proper compilation, shaders should not be built in parallel.
-		-- Cause perl scripts, you know... tmpshader.h stuff
-		"stdshader_dbg",
 	}
 
 	-- Link a static library instead of adding it to the project
@@ -251,12 +247,6 @@ local prj = project("stdshader_dx7")
 		"shaderlib",
 		"tier0",
 		"vstdlib",
-
-		
-
-		-- VXP: For a proper compilation, shaders should not be built in parallel.
-		-- Cause perl scripts, you know... tmpshader.h stuff
-		"stdshader_dx6",
 	}
 
 	-- Link a static library instead of adding it to the project
@@ -319,10 +309,6 @@ local prj = project("stdshader_dx8")
 		"shaderlib",
 		"tier0",
 		"vstdlib",
-
-		-- VXP: For a proper compilation, shaders should not be built in parallel.
-		-- Cause perl scripts, you know... tmpshader.h stuff
-		"stdshader_dx7",
 	}
 
 	-- Link a static library instead of adding it to the project
@@ -635,10 +621,6 @@ local prj = project("stdshader_dx9")
 		"shaderlib",
 		"tier0",
 		"vstdlib",
-
-		-- VXP: For a proper compilation, shaders should not be built in parallel.
-		-- Cause perl scripts, you know... tmpshader.h stuff
-		"stdshader_dx8",
 	}
 
 	-- Link a static library instead of adding it to the project
@@ -760,10 +742,6 @@ local prj = project("stdshader_hdr_dx9")
 		"shaderlib",
 		"tier0",
 		"vstdlib",
-
-		-- VXP: For a proper compilation, shaders should not be built in parallel.
-		-- Cause perl scripts, you know... tmpshader.h stuff
-		"stdshader_dx9",
 	}
 
 	-- Link a static library instead of adding it to the project
@@ -897,10 +875,6 @@ local prj = project("shader_nvfx")
 		"shaderlib",
 		"tier0",
 		"vstdlib",
-
-		-- VXP: For a proper compilation, shaders should not be built in parallel.
-		-- Cause perl scripts, you know... tmpshader.h stuff
-		"stdshader_hdr_dx9",
 	}
 
 	-- Link a static library instead of adding it to the project
@@ -1022,10 +996,6 @@ local prj = project("shader_nvfx_ps20")
 		"shaderlib",
 		"tier0",
 		"vstdlib",
-
-		-- VXP: For a proper compilation, shaders should not be built in parallel.
-		-- Cause perl scripts, you know... tmpshader.h stuff
-		"shader_nvfx",
 	}
 
 	-- Link a static library instead of adding it to the project

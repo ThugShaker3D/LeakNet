@@ -475,15 +475,6 @@ print "$numCombos combos\n";
 
 push @outputHeader, "#ifdef DEFINE_SHADERS\n";
 
-# VXP: Should be enough I think
-local( $tmpshader );
-$tmpshader .= "tmpshader";
-$tmpshader .= "_";
-$tmpshader .= $fxctmp;
-$tmpshader .= "_";
-$tmpshader .= &GetShaderType( $fxc_filename );
-$tmpshader .= ".h";
-
 for( $i = 0; $i < $numCombos; $i++ )
 {
 	&SetPerlVarsForCombo( $i );
@@ -511,6 +502,39 @@ for( $i = 0; $i < $numCombos; $i++ )
 	}
 	else
 	{
+		$lower_limit = 1;
+		$upper_limit = 65535;
+		$random_number = int(rand($upper_limit-$lower_limit)) + $lower_limit;
+
+		# $tmpshader .= "_";
+		# $tmpshader .= $fxctmp;
+		# $tmpshader .= "_";
+		# $tmpshader .= $fxc_filename;
+		# $tmpshader .= ".h";
+
+		# VXP: Should be randomized enough I think
+		# Generate tmpshader.h replacement
+		$tmpshader = "out_";
+		$tmpshader .= $fxctmp;	# Temp folder name
+		$tmpshader .= "_";
+		$tmpshader .= $i;		# Combo number
+		$tmpshader .= "_";
+		$tmpshader .= $random_number;
+		$tmpshader .= ".h";
+		# out_blabla_1_22222.h
+
+		# Generate shit.txt replacement
+		$shittxt = "out_";
+		$shittxt .= $fxctmp;	# Temp folder name
+		$shittxt .= "_";
+		$shittxt .= $i;			# Combo number
+		$shittxt .= "_";
+		$shittxt .= $random_number;
+		$shittxt .= ".txt";
+		# out_blabla_1_22222.txt
+
+
+
 		local( $cmd );
 		$cmd = "..\\..\\devtools\\bin\\fxc.exe ";
 
@@ -534,9 +558,10 @@ for( $i = 0; $i < $numCombos; $i++ )
 
 		# GROSS!!  Have to suppress stderr output by redirecting to a file. . has to be a better way.
 	#	@out = `$cmd 1<&2`;
-		system "$cmd > shit.txt 2>&1";
-		@out = `type shit.txt`;
+		system "$cmd > $shittxt 2>&1";
+		@out = `type $shittxt`;
 		print @out;
+		unlink $shittxt;
 		
 		local( *FILE );
 		if( !open FILE, "<$tmpshader" )
@@ -550,7 +575,7 @@ for( $i = 0; $i < $numCombos; $i++ )
 
 			@header = <FILE>;
 			close FILE;
-			unlink "$tmpshader";
+			unlink $tmpshader;
 		}
 	}
 
