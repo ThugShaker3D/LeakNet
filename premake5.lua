@@ -33,6 +33,11 @@ workspace "everything"
 		buildpath2 = function(p) return "%{wks.location}build/%{cfg.buildcfg}/"..p.."/" end -- Welp
 	end
 
+	src = function(p) return "%{wks.location}/"..p.."/" end
+	src2 = function(p) return "%{wks.location}"..p.."/" end -- Welp
+
+
+
 	-- This will be handy for fast-switching build configurations,
 	-- and faster build deployment.
 	PROJECTS = {}
@@ -110,6 +115,32 @@ workspace "everything"
 		return t
 	end
 
+	-- VXP: NOTE: This is bad
+--	function isAdmin()
+--		local _, errorCode = os.outputof("fsutil dirty query %systemdrive% 1>nul 2>nul")
+--		return errorCode == 0
+--	end
+
+	function makeDeploy(src, dest, default_cwd)
+		default_cwd = default_cwd or "%{wks.location}"
+
+		-- VXP: This is bad. It depends on as who do we run "compile /premake"
+		-- Better use separate batch
+	--[[
+		local cmd = ""
+		if isAdmin() then -- Running as an Administrator
+			-- Run mklink
+			cmd = "mklink \"" .. dest .. "\" \"" .. src .. "\""
+		else
+			-- Run copy/RoboCopy
+			cmd = "copy /Y /B \"" .. src .. "\" " .. dest .. "\""
+		end
+		return cmd
+	]]
+
+		return default_cwd .. "\\deploy.bat \"" .. src .. "\" \"" .. dest .. "\""
+	end
+
 	newaction {
 		trigger = "switch",
 		shortname = "Switch builds",
@@ -154,6 +185,7 @@ workspace "everything"
 				if sl_exist then os.remove(dest_file) end
 
 
+			--[[
 			--	print(src)
 			--	print(path.getrelative(dest_path, src))
 				local cmd = "mklink \"" .. dest_file .. "\" \"" .. cwd .. "\\" .. build_dir .. "\\" .. src .. "\""
@@ -162,6 +194,9 @@ workspace "everything"
 				-- print(result, errorCode)
 				local result = os.executef(cmd)
 			--	print(result)
+			]]
+
+				os.executef(makeDeploy(cwd .. "\\" .. build_dir .. "\\" .. src, dest_file, cwd))
 
 				::continue::
 			end
@@ -169,9 +204,6 @@ workspace "everything"
 	}
 
 
-
-	src = function(p) return "%{wks.location}/"..p.."/" end
-	src2 = function(p) return "%{wks.location}"..p.."/" end -- Welp
 
 	characterset "MBCS"
 	symbols "On"

@@ -63,9 +63,9 @@ local prj = project("hk_base")
 		-- Symlink a library to src_main's lib folder
 		"{MKDIR} " .. path.translate(src2(prj.build_folders[1])),
 		"if exist " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.lib {DELETE} " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.lib",
-		"mklink " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.lib " .. path.translate(buildpath2(prj.build_folders[1])) .. "%{prj.targetname}.lib",
+		makeDeploy(path.translate(buildpath2(prj.build_folders[1])) .. "%{prj.targetname}.lib", path.translate(src2(prj.build_folders[1])).. "%{prj.targetname}.lib"),
 		"if exist " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.pdb {DELETE} " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.pdb",
-		"mklink " .. path.translate(src2(prj.build_folders[1])) .. "%{prj.targetname}.pdb " .. path.translate(buildpath2(prj.build_folders[1])) .. "%{prj.targetname}.pdb",
+		makeDeploy(path.translate(buildpath2(prj.build_folders[1])) .. "%{prj.targetname}.pdb", path.translate(src2(prj.build_folders[1])).. "%{prj.targetname}.pdb"),
 	}
 
 	buildoutputs {
