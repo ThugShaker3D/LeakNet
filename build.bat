@@ -2,9 +2,8 @@
 setlocal enabledelayedexpansion
 
 set build_config=%1
+set msbuild_params=-maxCpuCount -v:m -noLogo -clp:Summary;NoItemAndPropertyList
 
-if "!build_config!"=="" (
-    msbuild everything.sln /p:configuration=Debug /maxCpuCount
-) else (
-    msbuild everything.sln /p:configuration=!build_config! /maxCpuCount
-)
+if "!build_config!"=="" set build_config=Debug
+
+msbuild everything.sln -p:configuration=!build_config! !msbuild_params!
