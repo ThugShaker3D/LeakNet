@@ -23,6 +23,8 @@ local prj = project("materialsystem")
 	dependson {
 		"tier0",
 		"vstdlib",
+		"shaderlib",
+		"vtf",
 	}
 
 	-- Link a static library instead of adding it to the project
