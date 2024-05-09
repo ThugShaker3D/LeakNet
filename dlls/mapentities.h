@@ -24,6 +24,16 @@ public:
 void MapEntity_ParseAllEntities( const char *pMapData, IMapEntityFilter *pFilter=NULL, bool bActivateEntities=false );
 
 const char *MapEntity_ParseEntity( CBaseEntity *&pEntity, const char *pEntData, IMapEntityFilter *pFilter );
+void MapEntity_PrecacheEntity( const char *pEntData );
 
+struct HierarchicalSpawn_t
+{
+	CBaseEntity *m_pEntity;
+	int			m_nDepth;
+	const char	*m_pMapData;
+	int			m_iMapDataLength;
+};
+
+void SpawnHierarchicalList( int nEntities, HierarchicalSpawn_t *pSpawnList, bool bActivateEntities );
 
 #endif // MAPENTITIES_H

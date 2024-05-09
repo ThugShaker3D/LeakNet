@@ -21,14 +21,6 @@
 const char *MapEntity_ParseToken( const char *data, char *newToken, const char *braceChars );
 const char *MapEntity_SkipToNextEntity( const char *pMapData );
 
-struct HierarchicalSpawn_t
-{
-	CBaseEntity *m_pEntity;
-	int			m_nDepth;
-	const char	*m_pMapData;
-	int			m_iMapDataLength;
-};
-
 
 static const char *g_BraceChars = "{}()\'";
 
@@ -108,6 +100,52 @@ static void ComputeSpawnHierarchyDepth( int nEntities, HierarchicalSpawn_t *pSpa
 		else
 		{
 			pSpawnList[nEntity].m_nDepth = 1;
+		}
+	}
+}
+
+void SetupParentsForSpawnList( int nEntities, HierarchicalSpawn_t *pSpawnList )
+{
+	int nEntity;
+	for (nEntity = nEntities - 1; nEntity >= 0; nEntity--)
+	{
+		CBaseEntity *pEntity = pSpawnList[nEntity].m_pEntity;
+		if (pEntity)
+		{
+			CBaseEntity *pParent = gEntList.FindEntityByName(NULL, pEntity->m_iParent, NULL);
+			if ((pParent != NULL) && (pParent->edict() != NULL))
+			{
+				pEntity->SetParent(pParent);
+			}
+		}
+	}
+}
+
+void SpawnAllEntities(int nEntities, HierarchicalSpawn_t *pSpawnList, bool bActivateEntities)
+{
+	int nEntity;
+	for (nEntity = 0; nEntity < nEntities; nEntity++)
+	{
+		CBaseEntity *pEntity = pSpawnList[nEntity].m_pEntity;
+
+		if (pEntity)
+		{
+			if (DispatchSpawn(pEntity) < 0)
+			{
+				// Spawn failed.
+				gEntList.CleanupDeleteList();
+			}
+		}
+	}
+
+	if (bActivateEntities)
+	{
+		for (nEntity = 0; nEntity < nEntities; nEntity++)
+		{
+			CBaseEntity *pEntity = pSpawnList[nEntity].m_pEntity;
+
+			if (pEntity)
+				pEntity->Activate();
 		}
 	}
 }
@@ -282,6 +320,11 @@ void MapEntity_ParseAllEntities(const char *pMapData, IMapEntityFilter *pFilter,
 		pPointTemplate->FinishBuildingTemplates();
 	}
 
+	SpawnHierarchicalList( nEntities, pSpawnList, bActivateEntities );
+}
+
+void SpawnHierarchicalList( int nEntities, HierarchicalSpawn_t *pSpawnList, bool bActivateEntities )
+{
 	// Compute the hierarchical depth of all entities hierarchically attached
 	ComputeSpawnHierarchyDepth( nEntities, pSpawnList );
 
@@ -296,45 +339,10 @@ void MapEntity_ParseAllEntities(const char *pMapData, IMapEntityFilter *pFilter,
 
 	// Set up entity movement hierarchy in reverse hierarchy depth order. This allows each entity
 	// to use its parent's world spawn origin to calculate its local origin.
-	int nEntity;
-	for (nEntity = nEntities - 1; nEntity >= 0; nEntity--)
-	{
-		CBaseEntity *pEntity = pSpawnList[nEntity].m_pEntity;
-		if ( pEntity )
-		{
-			CBaseEntity *pParent = gEntList.FindEntityByName(NULL, pEntity->m_iParent, NULL);
-			if ((pParent != NULL) && (pParent->edict() != NULL))
-			{
-				pEntity->SetParent( pParent ); 
-			}
-		}
-	}
+	SetupParentsForSpawnList( nEntities, pSpawnList );
 
 	// Spawn all the entities in hierarchy depth order so that parents spawn before their children.
-	for (nEntity = 0; nEntity < nEntities; nEntity++)
-	{
-		CBaseEntity *pEntity = pSpawnList[nEntity].m_pEntity;
-
-		if ( pEntity )
-		{
-			if (DispatchSpawn(pEntity) < 0)
-			{
-				// Spawn failed.
-				gEntList.CleanupDeleteList();
-			}
-		}
-	}
-
-	if ( bActivateEntities )
-	{
-		for (nEntity = 0; nEntity < nEntities; nEntity++)
-		{
-			CBaseEntity *pEntity = pSpawnList[nEntity].m_pEntity;
-
-			if ( pEntity )
-				pEntity->Activate();
-		}
-	}
+	SpawnAllEntities( nEntities, pSpawnList, bActivateEntities );
 }
 
 
@@ -381,6 +389,34 @@ int MapEntity_GetNumKeysInEntity( const char *pEntData )
 	}
 
 	return iNumKeys;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+// Input  : *pEntData - 
+//-----------------------------------------------------------------------------
+void MapEntity_PrecacheEntity( const char *pEntData )
+{
+	CEntityMapData entData( (char*)pEntData );
+	char className[MAPKEY_MAXLENGTH];
+	
+	if (!entData.ExtractValue("classname", className))
+	{
+		Error( "classname missing from entity!\n" );
+	}
+
+	// Construct via the LINK_ENTITY_TO_CLASS factory.
+	CBaseEntity *pEntity = CreateEntityByName(className);
+
+	//
+	// Set up keyvalues, which can set the model name, which is why we don't just do UTIL_PrecacheOther here...
+	//
+	if ( pEntity != NULL )
+	{
+		pEntity->ParseMapData(&entData);
+		pEntity->Precache();
+		UTIL_RemoveImmediate( pEntity );
+	}
 }
 
 //-----------------------------------------------------------------------------
