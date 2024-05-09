@@ -484,7 +484,7 @@ LayoutType_t CObjectProperties::GetLayout(bool &bEntity, bool &bGroups, bool &bF
 		{
 			CMapClass *pObject = m_DstObjects.GetNext(pos);
 			MAPCLASSTYPE ThisType = pObject->GetType();
-			MAPCLASSTYPE PrevType;
+			MAPCLASSTYPE PrevType = MAPCLASS_TYPE(CMapEntity);
 			
 			if (bFirst)
 			{
