@@ -89,6 +89,9 @@ edict_t *g_pDebugEdictBase = 0;
 static int		g_nCommandClientIndex = 0;
 
 static ConVar sv_showhitboxes( "sv_showhitboxes", "-1", FCVAR_CHEAT | FCVAR_SERVER, "Send server-side hitboxes for specified entity to client (NOTE:  this uses lots of bandwidth, use on listen server only)." );
+
+void PrecachePointTemplates();
+
 //-----------------------------------------------------------------------------
 // Purpose: 
 // Output : int
@@ -481,6 +484,10 @@ bool CServerGameDLL::LevelInit( const char *pMapName, char const *pMapEntities, 
 		// This calls serversystem::LevelInitPreEntityAllSystems()
 		MapEntity_ParseAllEntities( pMapEntities );
 	}
+
+	// Now that all of the active entities have been loaded in, precache any entities who need point_template parameters
+	//  to be parsed (the above code has loaded all point_template entities)
+	PrecachePointTemplates();
 
 	// Sometimes an ent will Remove() itself during its precache, so RemoveImmediate won't happen.
 	// This makes sure those ents get cleaned up.

@@ -30,6 +30,7 @@ public:
 	DECLARE_DATADESC();
 
 	virtual void	Spawn( void );
+	virtual void	Precache();
 	virtual void	Activate( void );
 
 	// Template initialization
@@ -51,6 +52,8 @@ public:
 
 	// Inputs
 	void			InputForceSpawn( inputdata_t &inputdata );
+
+	virtual void	PerformPrecache();
 
 private:
 	string_t						m_iszTemplateEntityNames[MAX_NUM_TEMPLATES];

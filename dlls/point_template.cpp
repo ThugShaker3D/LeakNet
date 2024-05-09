@@ -11,6 +11,7 @@
 #include "point_template.h"
 #include "saverestore_utlvector.h"
 #include "mapentities.h"
+#include "igamesystem.h"
 
 
 #define SF_POINTTEMPLATE_DONTREMOVETEMPLATEENTITIES		0x0001
@@ -57,10 +58,69 @@ BEGIN_DATADESC( CPointTemplate )
 END_DATADESC()
 
 //-----------------------------------------------------------------------------
+// Purpose: A simple system to help precache point_template entities ... ywb
+//-----------------------------------------------------------------------------
+class CPointTemplatePrecacher : public CAutoGameSystem
+{
+public:
+
+	void AddToPrecache( CBaseEntity *ent )
+	{
+		m_Ents.AddToTail( EHANDLE( ent ) );
+	}
+
+	virtual void LevelInitPreEntity()
+	{
+		m_Ents.RemoveAll();
+	}
+
+	virtual void Shutdown()
+	{
+		m_Ents.RemoveAll();
+	}
+
+	void Precache()
+	{
+		int c = m_Ents.Count();
+		for ( int i = 0 ; i < c; ++i )
+		{
+			CPointTemplate *ent = m_Ents[ i ].Get();
+			if ( ent )
+			{
+				ent->PerformPrecache();
+			}
+		}
+
+		m_Ents.RemoveAll();
+	}
+private:
+
+	CUtlVector< CHandle< CPointTemplate > >	m_Ents;
+};
+
+CPointTemplatePrecacher g_PointTemplatePrecacher;
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void PrecachePointTemplates()
+{
+	g_PointTemplatePrecacher.Precache();
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
 void CPointTemplate::Spawn( void )
 {
+	Precache();
+}
+
+void CPointTemplate::Precache()
+{
+	// We can't call precache right when we instance the template, we need to defer it until after all map entities have 
+	//  been loaded, so add this template to a list which is cleared after map entity parsing is completed.
+	g_PointTemplatePrecacher.AddToPrecache( this );
 }
 
 //-----------------------------------------------------------------------------
@@ -184,6 +244,51 @@ CBaseEntity	*CPointTemplate::GetTemplateEntity( int iTemplateNumber )
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CPointTemplate::PerformPrecache()
+{
+	// Go through all our templated map data and precache all the entities in it
+	int iTemplates = m_hTemplates.Count();
+	if ( !iTemplates )
+	{
+		Msg("Precache called on a point_template that has no templates: %s\n", STRING(GetEntityName()) );
+		return;
+	}
+
+	// Tell the template system we're about to start a new template
+	Templates_StartUniqueInstance();
+
+	//HierarchicalSpawn_t *pSpawnList = (HierarchicalSpawn_t*)stackalloc( iTemplates * sizeof(HierarchicalSpawn_t) );
+
+	int i;
+	for ( i = 0; i < iTemplates; i++ )
+	{
+		//CBaseEntity *pEntity = NULL;
+		char *pMapData;
+		int iTemplateIndex = m_hTemplates[i].iTemplateIndex;
+
+		// Some templates have Entity I/O connecting the entities within the template.
+		// Unique versions of these templates need to be created whenever they're instanced.
+		if ( Templates_IndexRequiresEntityIOFixup( iTemplateIndex ) )
+		{
+			// This template requires instancing. 
+			// Create a new mapdata block and ask the template system to fill it in with
+			// a unique version (with fixed Entity I/O connections).
+			pMapData = Templates_GetEntityIOFixedMapData( iTemplateIndex );
+		}
+		else
+		{
+			// Use the unmodified mapdata
+			pMapData = (char*)STRING( Templates_FindByIndex( iTemplateIndex ) );
+		}
+
+		// Create the entity from the mapdata
+		MapEntity_PrecacheEntity( pMapData );
+	}
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: Spawn the entities I contain
 // Input  : &vecOrigin - 
 //			&vecAngles - 
@@ -202,6 +307,8 @@ bool CPointTemplate::CreateInstance( const Vector &vecOrigin, const QAngle &vecA
 
 	// Tell the template system we're about to start a new template
 	Templates_StartUniqueInstance();
+
+	HierarchicalSpawn_t *pSpawnList = (HierarchicalSpawn_t*)stackalloc( iTemplates * sizeof(HierarchicalSpawn_t) );
 
 	int i;
 	for ( i = 0; i < iTemplates; i++ )
@@ -247,26 +354,21 @@ bool CPointTemplate::CreateInstance( const Vector &vecOrigin, const QAngle &vecA
 		// Set its origin & angles
 		pEntity->SetAbsOrigin( vecNewOrigin );
 		pEntity->SetAbsAngles( vecNewAngles );
-		if ( DispatchSpawn( pEntity ) >= 0 )
+
+		pSpawnList[i].m_pEntity = pEntity;
+		pSpawnList[i].m_nDepth = 0;
+	}
+
+	SpawnHierarchicalList( iTemplates, pSpawnList, true );
+
+	for ( i = 0; i < iTemplates; ++i )
+	{
+		if ( pSpawnList[i].m_pEntity )
 		{
-			pEntities->AddToTail( pEntity );
+			pEntities->AddToTail( pSpawnList[i].m_pEntity );
 		}
 	}
 
-	// Now hookup entity heirarchy within the template
-	int iCount = pEntities->Count();
-	for ( i = 0; i < iCount; i++ )
-	{
-		CBaseEntity *pEntity = (*pEntities)[i];
-		if ( pEntity && pEntity->m_iParent != NULL_STRING )
-		{
-			CBaseEntity *pParent = gEntList.FindEntityByName(NULL, pEntity->m_iParent, NULL);
-			if ( pParent && (pParent->edict() != NULL) )
-			{
-				pEntity->SetParent( pParent ); 
-			}
-		}
-	}
 	return true;
 }
 
