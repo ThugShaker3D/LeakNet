@@ -21,9 +21,15 @@ set( BUILD_GROUP "game" CACHE STRING "Build Group" )
 set_property( CACHE BUILD_GROUP PROPERTY STRINGS "game" "linux_dedicated" "everything" ) # should be same as in //cmake/groups.cmake
 
 
-include( "cmake/platform_dirs.cmake" )
+set( SRCDIR "${CMAKE_CURRENT_LIST_DIR}" )
+set( GAMEDIR "${CMAKE_CURRENT_LIST_DIR}/leaknet-install" )
+
+set( LIBPUBLIC "${SRCDIR}/lib/public" )
+set( LIBCOMMON "${SRCDIR}/lib/common" )
+link_directories( ${LIBPUBLIC} ${LIBCOMMON} )
 
 include( "cmake/base.cmake" )
+include( "cmake/platform_dirs.cmake" )
 include( "cmake/video_base.cmake" )
 include( "cmake/postbuild.cmake" )
 include( "cmake/misc/install_lib.cmake" )

@@ -25,10 +25,3 @@ if( WIN32 )
 	set( PLATFORM_SUBDIR "win${PLATFORM_ARCH}" )
 endif()
 
-set( LIBPUBLIC "${SRCDIR}/lib/public" )
-set( LIBCOMMON "${SRCDIR}/lib/common" )
-
-link_directories( ${LIBPUBLIC} ${LIBCOMMON} )
-
-set( SRCDIR "${CMAKE_CURRENT_LIST_DIR}" )
-set( GAMEDIR "${CMAKE_CURRENT_LIST_DIR}/leaknet-install" )
