@@ -247,7 +247,7 @@ void CWeaponSMG1::SecondaryAttack( void )
 	}
 
 	// MUST call sound before removing a round from the clip of a CMachineGun
-	BaseClass::WeaponSound( DOUBLE );
+	BaseClass::WeaponSound( WPN_DOUBLE );
 
 	Vector vecSrc = pPlayer->Weapon_ShootPosition();
 	Vector vecThrow = pPlayer->GetAutoaimVector( AUTOAIM_5DEGREES ) * 1000.0f;

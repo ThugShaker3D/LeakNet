@@ -223,7 +223,7 @@ void CWeaponLimpetmine::PrimaryAttack( void )
 	float flSpeed = 600 + (300 * flThrowTime);
 	vecAiming *= flSpeed;
 
-	WeaponSound( DOUBLE );
+	WeaponSound( WPN_DOUBLE );
 #ifndef CLIENT_DLL
 	ThrowLimpet( pPlayer, vecSrc, vecAiming );
 #endif

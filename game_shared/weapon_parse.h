@@ -26,7 +26,7 @@ typedef enum {
 	EMPTY,
 	SINGLE,
 	SINGLE_NPC,
-	DOUBLE,
+	WPN_DOUBLE, // Can't be "DOUBLE" because windows.h uses it.
 	DOUBLE_NPC,
 	BURST,
 	RELOAD,
