@@ -8,11 +8,11 @@
 
 #ifndef LAUNCHERONLY
 #ifndef NET_H
-#include "net.h"
+#include "../engine/net.h"
 #endif
 #endif
 
-#include "packed_entity.h"
+#include "../engine/packed_entity.h"
 
 // Used to classify entity update types in DeltaPacketEntities.
 enum UpdateType

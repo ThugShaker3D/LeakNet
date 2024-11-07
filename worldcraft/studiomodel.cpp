@@ -15,7 +15,7 @@
 #include "Render3D.h"
 #include "StudioModel.h"
 #include "ViewerSettings.h"
-#include "cache.h"
+#include "../engine/cache.h"
 #include "materialsystem/IMesh.h"
 #include "TextureSystem.h"
 #include "bone_setup.h"
