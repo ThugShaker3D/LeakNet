@@ -910,7 +910,7 @@ void BOPS_Error (void)
 #endif
 
 
-#if	!id386 && !_LINUX
+#if	0 // !id386 && !_LINUX
 
 /*
 ==================
@@ -4009,7 +4009,6 @@ float CalcDistanceToLineSegment2D( Vector2D const &P, Vector2D const &vLineA, Ve
 #pragma optimize( "", off )
 
 // stuff from windows.h
-typedef unsigned int DWORD;
 #ifndef EXCEPTION_EXECUTE_HANDLER
 #define EXCEPTION_EXECUTE_HANDLER       1
 #endif

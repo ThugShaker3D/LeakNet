@@ -149,11 +149,11 @@ typedef void * HINSTANCE;
 	#endif
 #endif
 
-#if defined __i386__ && !defined __linux__
-	#define id386	1
-#else
-	#define id386	0
-#endif  // __i386__
+//#if defined __i386__ && !defined __linux__
+//	#define id386	1
+//#else
+//	#define id386	0
+//#endif  // __i386__
 
 #ifdef _WIN32
 // Used for dll exporting and importing
