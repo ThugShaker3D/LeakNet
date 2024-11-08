@@ -304,7 +304,19 @@ void CPropVehicleDriveable::DestroyServerVehicle()
 void CPropVehicleDriveable::Precache( void )
 {
 	BaseClass::Precache();
-	m_pServerVehicle->Precache( );
+
+	// This step is needed because if we're precaching from a templated instance, we'll miss our vehicle
+	// script sounds unless we do the parse below.  This instance of the vehicle will be nuked when we're actually created.
+	if( !m_pServerVehicle )
+	{
+		CreateServerVehicle();
+	}
+
+	// Load the script file and precache our assets
+	if( m_pServerVehicle )
+	{
+		m_pServerVehicle->Initialize( STRING( m_vehicleScript ) );
+	}
 }
 
 
@@ -316,7 +328,16 @@ void CPropVehicleDriveable::Spawn( void )
 	// Has to be created before Spawn is called (since that causes Precache to be called)
 	DestroyServerVehicle();
 	CreateServerVehicle();
-	m_pServerVehicle->Initialize( STRING(m_vehicleScript) );
+
+	// Initialize our vehicle via script
+	if( !m_pServerVehicle->Initialize( STRING( m_vehicleScript ) ) )
+	{
+		Warning( "Vehicle (%s) unable to properly initialize due to script error in (%s)!\n", STRING( GetEntityName() ), STRING( m_vehicleScript ) );
+		SetThink( &CBaseEntity::SUB_Remove );
+		SetNextThink( gpGlobals->curtime + 0.1f );
+		return;
+	}
+
 
 	BaseClass::Spawn();
 
@@ -335,6 +356,7 @@ int CPropVehicleDriveable::Restore( IRestore &restore )
 	// overridden by a derived class.
 	DestroyServerVehicle();
 	CreateServerVehicle();
+
 	return BaseClass::Restore( restore );
 }
 
@@ -389,7 +411,7 @@ void CPropVehicleDriveable::Use( CBaseEntity *pActivator, CBaseEntity *pCaller, 
 	ResetUseKey( pPlayer );
 
 	// Find out which hitbox the player's eyepoint is within
-	int iEntryAnim = m_pServerVehicle->GetEntryAnimForPoint( pPlayer->EyePosition() );
+	int iEntryAnim = m_pServerVehicle ? m_pServerVehicle->GetEntryAnimForPoint( pPlayer->EyePosition() ) : ACTIVITY_NOT_AVAILABLE;
 
 	// Are we in an entrypoint zone? 
 	if ( iEntryAnim != ACTIVITY_NOT_AVAILABLE )
@@ -477,7 +499,7 @@ void CPropVehicleDriveable::ExitVehicle( int iRole )
 //-----------------------------------------------------------------------------
 bool CPropVehicleDriveable::PlayExitAnimation( void )
 {
-	int iSequence = m_pServerVehicle->GetExitAnimToUse();
+	int iSequence = m_pServerVehicle ? m_pServerVehicle->GetExitAnimToUse() : ACTIVITY_NOT_AVAILABLE;
 
 	// Skip if no animation present
 	if ( iSequence > ACTIVITY_NOT_AVAILABLE )
