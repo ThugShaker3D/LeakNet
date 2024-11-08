@@ -20,6 +20,9 @@
 #error
 #endif
 
+// SanyaSho: For DLL_EXT_STRING (tier0/basetypes.h in Source2013)
+#include "tier0/platform.h"
+
 #ifdef _WIN32
 typedef int (*LauncherMain_t)( HINSTANCE hInstance, HINSTANCE hPrevInstance, 
 							  LPSTR lpCmdLine, int nCmdShow );
