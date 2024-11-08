@@ -15,7 +15,6 @@ function( add_compile_definitions_filtered target definitions exclude_list )
 
 		# Exclude the compile definition if target defines an exclude list
 		foreach( exclude IN LISTS exclude_list )
-			message( "EXCLUDE_COMPILE_DEFINITIONS ${target}: ${exclude}" )
 			if( ${additional_definition} STREQUAL ${exclude} )
 				set( SHOULD_EXCLUDE 1 )
 				break()
@@ -34,7 +33,6 @@ function( add_compile_options_filtered target options exclude_list )
 
 		# Exclude the compile options if target defines an exclude list
 		foreach( exclude IN LISTS exclude_list )
-			message( "EXCLUDE_COMPILE_OPTIONS ${target}: ${exclude}" )
 			if( ${additional_option} STREQUAL ${exclude} )
 				set( SHOULD_EXCLUDE 1 )
 				break()
@@ -53,7 +51,6 @@ function( add_sources_filtered target sources exclude_list )
 
 		# Exclude the source if target defines an exclude list
 		foreach( exclude IN LISTS exclude_list )
-			message( "EXCLUDE_SOURCE ${target}: ${exclude}" )
 			if( ${additional_source} STREQUAL ${exclude} )
 				set( SHOULD_EXCLUDE 1 )
 				break()
@@ -72,7 +69,6 @@ function( add_include_dirs_filtered target includes exclude_list )
 
 		# Exclude the source if target defines an exclude list
 		foreach( exclude IN LISTS exclude_list )
-			message( "EXCLUDE_INCLUDE_DIRS ${target}: ${exclude}" )
 			if( ${additional_include_dir} STREQUAL ${exclude} )
 				set( SHOULD_EXCLUDE 1 )
 				break()
@@ -91,7 +87,6 @@ function( add_libraries_filtered target libraries exclude_list )
 
 		# Exclude the lib if target defines an exclude list
 		foreach( exclude IN LISTS exclude_list )
-			message( "EXCLUDE_LIB ${target}: ${exclude}" )
 			if( ${additional_lib} STREQUAL ${exclude} )
 				set( SHOULD_EXCLUDE 1 )
 				break()
