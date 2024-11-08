@@ -4,6 +4,17 @@ set( CMAKE_CONFIGURATION_TYPES "Debug;Release" CACHE STRING "" FORCE )
 
 set( CMAKE_POSITION_INDEPENDENT_CODE ON )
 
+if( UNIX )
+	set( CMAKE_SKIP_BUILD_RPATH FALSE )
+	set( CMAKE_BUILD_WITH_INSTALL_RPATH TRUE )
+	if( APPLE )
+		set( CMAKE_MACOSX_RPATH ON )
+		set( CMAKE_INSTALL_RPATH "@loader_path" )
+	else()
+		set( CMAKE_INSTALL_RPATH "$\{ORIGIN\}" )
+	endif()
+endif()
+
 project( LeakNet CXX C )
 
 # For some reason, checking if CMAKE_BUILD_TYPE is defined is unreliable
