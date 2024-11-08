@@ -1002,7 +1002,7 @@ void CBaseHelicopter::Flight( void )
 	else if ( (m_angleVelocity < -20) || (m_angleVelocity < 0 && flDist < 128) )
 	{
 		// ALERT( at_console, "f " );
-		if ( abs(m_angleVelocity) < 5 )
+		if ( fabs(m_angleVelocity) < 5.f )
 		{
 			angleX += 1.0;
 		}
@@ -1014,7 +1014,7 @@ void CBaseHelicopter::Flight( void )
 	else if ( (m_angleVelocity > 20) || (m_angleVelocity > 0 && flDist < 128) )
 	{
 		// ALERT( at_console, "b " );
-		if ( abs(m_angleVelocity) < 5 )
+		if ( fabs(m_angleVelocity) < 5.f )
 		{
 			angleX -= 1.0;
 		}
