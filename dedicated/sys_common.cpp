@@ -34,7 +34,7 @@ void Load3rdParty( void )
 	// ( In case of malicious code, too )
 	if ( CommandLine()->CheckParm( "-usegh" ) )   
 	{
-		hDLLThirdParty = sys->LoadLibrary( "ghostinj.dll" );
+		hDLLThirdParty = sys->LoadLibrary( "ghostinj" DLL_EXT_STRING );
 	}
 }
 

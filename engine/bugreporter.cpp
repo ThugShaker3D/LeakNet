@@ -47,7 +47,7 @@
 #define BUG_REPOSITORY_URL "\\\\ftknox\\pub\\scratch\\bugs"
 #define REPOSITORY_VALIDATION_FILE "info.txt"
 
-#define BUG_REPORTER_DLLNAME "bugreporter.dll" 
+#define BUG_REPORTER_DLLNAME "bugreporter" DLL_EXT_STRING
 
 using namespace vgui;
 

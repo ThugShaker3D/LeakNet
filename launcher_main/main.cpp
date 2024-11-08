@@ -89,7 +89,7 @@ int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdL
 	assert( len < 4096 );
 	_putenv( szBuffer );
 
-	HINSTANCE launcher = LoadLibrary("launcher.dll"); // STEAM OK ... filesystem not mounted yet
+	HINSTANCE launcher = LoadLibrary("launcher" DLL_EXT_STRING); // STEAM OK ... filesystem not mounted yet
 	if (!launcher)
 	{
 		char *pszError;
@@ -110,7 +110,7 @@ int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdL
 
 int main( int argc, char *argv[] )
 {
-	void *launcher = dlopen("bin/launcher.so", RTLD_NOW );
+	void *launcher = dlopen("bin/launcher" DLL_EXT_STRING, RTLD_NOW );
 	if ( !launcher )
 	{
 		fprintf( stderr, "Failed to load the launcher\n" );

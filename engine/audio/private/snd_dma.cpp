@@ -252,7 +252,7 @@ void S_Init (void)
 
 	TRACEINIT( VOX_Init(), VOX_Shutdown() );	
 
-	g_pVAudioModule = FileSystem_LoadModule( "vaudio_minimp3.dll" );
+	g_pVAudioModule = FileSystem_LoadModule( "vaudio_minimp3" DLL_EXT_STRING );
 
 	CreateInterfaceFn vaudioFactory = Sys_GetFactory( g_pVAudioModule );
 	vaudio = (IVAudio *)vaudioFactory( VAUDIO_INTERFACE_VERSION, NULL );

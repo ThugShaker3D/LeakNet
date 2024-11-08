@@ -150,8 +150,8 @@ void CBaseUI::Initialize( CreateInterfaceFn *factories, int count )
 
 	// load the VGUI library
 	IFileSystem *fs = ( IFileSystem * )engineFactory( FILESYSTEM_INTERFACE_VERSION, NULL );
-	fs->GetLocalCopy("vgui2.dll");
-	m_hVGuiModule = Sys_LoadModule("vgui2.dll");
+	fs->GetLocalCopy("vgui2" DLL_EXT_STRING);
+	m_hVGuiModule = Sys_LoadModule("vgui2" DLL_EXT_STRING);
 
 	CreateInterfaceFn vguiFactory = Sys_GetFactory(m_hVGuiModule);
 
@@ -164,7 +164,7 @@ void CBaseUI::Initialize( CreateInterfaceFn *factories, int count )
 	//-----------------------------------------------------------------------------
 	// load the GameUI dll
 	char szDllName[512];
-	_snprintf(szDllName, sizeof(szDllName), "bin\\gameui.dll" );
+	Q_snprintf(szDllName, sizeof(szDllName), "bin\\gameui" DLL_EXT_STRING );
 	COM_ExpandFilename(szDllName);
 	COM_FixSlashes(szDllName);
 

@@ -343,7 +343,7 @@ bool Voice_Init(const char *pCodecName)
 
 	// Get the codec.
 	char dllName[256];
-	Q_snprintf( dllName, sizeof( dllName ), "%s.dll", pCodecName );
+	Q_snprintf( dllName, sizeof( dllName ), "%s" DLL_EXT_STRING, pCodecName );
 	CreateInterfaceFn createCodecFn;
 	g_hVoiceCodecDLL = FileSystem_LoadModule(dllName);
 

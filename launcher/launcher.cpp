@@ -208,10 +208,10 @@ static bool LoadAppSystems( )
 		return false;
 
 	// Load up the material system
-	s_hMatSystemModule = FileSystem_LoadModule("materialsystem.dll");
+	s_hMatSystemModule = FileSystem_LoadModule("materialsystem" DLL_EXT_STRING);
 	if (!s_hMatSystemModule)
 	{
-		Error( "Unable to load materialsystem.dll" );
+		Error( "Unable to load materialsystem" DLL_EXT_STRING "\n" );
 		return false;
 	}
 
@@ -223,10 +223,10 @@ static bool LoadAppSystems( )
 	}
 
 	// Load up the engine
-	s_hEngineModule = FileSystem_LoadModule( "engine.dll" );
+	s_hEngineModule = FileSystem_LoadModule( "engine" DLL_EXT_STRING );
 	if ( !s_hEngineModule )
 	{
-		Error( "Unable to load engine.dll" );
+		Error( "Unable to load engine" DLL_EXT_STRING "\n" );
 		return false;
 	}
 
@@ -238,10 +238,10 @@ static bool LoadAppSystems( )
 	}
 
 	// Load up vgui2
-	s_hVGuiModule = FileSystem_LoadModule( "vgui2.dll" );
+	s_hVGuiModule = FileSystem_LoadModule( "vgui2" DLL_EXT_STRING );
 	if ( !s_hVGuiModule )
 	{
-		Error( "Unable to load vgui2.dll" );
+		Error( "Unable to load vgui2" DLL_EXT_STRING "\n" );
 		return false;
 	}
 
@@ -253,10 +253,10 @@ static bool LoadAppSystems( )
 	}
 
 	// Load up the mat system surface
-	s_hVguiMatSurfaceModule = FileSystem_LoadModule("vguimatsurface.dll");
+	s_hVguiMatSurfaceModule = FileSystem_LoadModule("vguimatsurface" DLL_EXT_STRING);
 	if (!s_hVguiMatSurfaceModule)
 	{
-		Error( "Unable to load vguimatsurface.dll" );
+		Error( "Unable to load vguimatsurface" DLL_EXT_STRING "\n" );
 		return false;
 	}
 
@@ -330,7 +330,7 @@ static void ShutdownAppSystems()
 	FileSystem_Shutdown();
 }
 
-#define HARDWARE_ENGINE "engine.dll"
+#define HARDWARE_ENGINE "engine" DLL_EXT_STRING
 
 // This is a big chunk of uninitialized memory that we reserve for loading blobs into.
 // For more information, see LoadBlob.cpp in the engine

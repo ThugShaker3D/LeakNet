@@ -526,7 +526,7 @@ void Sys_InitMemory( void )
 void Sys_LoadPhysicsDLL( void )
 {
 	// Load the dependent components
-	g_PhysicsDLL = FileSystem_LoadModule( "vphysics" );
+	g_PhysicsDLL = FileSystem_LoadModule( "vphysics" DLL_EXT_STRING );
 	physicsFactory = Sys_GetFactory( g_PhysicsDLL );
 	if ( !physicsFactory )
 	{
@@ -977,9 +977,9 @@ void LoadEntityDLLs( char *szBaseDir )
 		char *testdirectory = dirs[i];
 		// Load the game .dll
 #ifdef _WIN32
-		Q_snprintf(szDllFilename, sizeof(szDllFilename), "%s\\%s\\bin\\server.dll", szBaseDir, testdirectory);
+		Q_snprintf(szDllFilename, sizeof(szDllFilename), "%s\\%s\\bin\\server" DLL_EXT_STRING, szBaseDir, testdirectory);
 #elif _LINUX
-		Q_snprintf( szDllFilename, sizeof( szDllFilename ), "%s/bin/server", testdirectory );
+		Q_snprintf( szDllFilename, sizeof( szDllFilename ), "%s/bin/server" DLL_EXT_STRING, testdirectory );
 #else
 #error "define server.dll type"
 #endif

@@ -4439,8 +4439,9 @@ int SV_SpawnServer( char *mapname, char *startspot )
 			return 0;
 		}
 
+#if !defined( SWDS )
 		// DLL CRC check.
-		Q_snprintf( szDllName, sizeof( szDllName ), "bin\\client.dll");
+		Q_snprintf( szDllName, sizeof( szDllName ), "bin\\client" DLL_EXT_STRING );
 		COM_FixSlashes( szDllName );
 
 		if ( !CRC_File( &sv.clientSideDllCRC, szDllName ) )
@@ -4449,6 +4450,7 @@ int SV_SpawnServer( char *mapname, char *startspot )
 			sv.active = false;
 			return 0;
 		}
+#endif
 	}
 	else
 	{

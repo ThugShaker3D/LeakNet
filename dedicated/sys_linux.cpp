@@ -37,7 +37,7 @@ bool InitInstance( );
 void ProcessConsoleInput( void );
 
 
-static const char *g_pszengine = "engine_i486.so";
+static const char *g_pszengine = "engine" DLL_EXT_STRING;
 IDedicatedServerAPI *engine = NULL;
 
 static char g_szEXEName[ 256 ];
@@ -316,8 +316,8 @@ GameInit
 */
 bool CSys::GameInit( CreateInterfaceFn dedicatedFactory )
 {
-       // Load up the material system
-        s_hMatSystemModule = FileSystem_LoadModule("materialsystem_i486.so");
+	// Load up the material system
+        s_hMatSystemModule = FileSystem_LoadModule("materialsystem" DLL_EXT_STRING);
         if (!s_hMatSystemModule)
                 return false;
 

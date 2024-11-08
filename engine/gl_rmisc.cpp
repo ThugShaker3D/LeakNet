@@ -483,7 +483,7 @@ void R_BuildCubemapSamples( int numIterations )
 
 		// load the vtex dll
 		IVTex *ivt = NULL;
-		CSysModule *pmodule = FileSystem_LoadModule( "vtex_dll.dll" );
+		CSysModule *pmodule = FileSystem_LoadModule( "vtex_dll" DLL_EXT_STRING );
 		if ( pmodule )
 		{
 			CreateInterfaceFn factory = Sys_GetFactory( pmodule );
@@ -602,7 +602,7 @@ void R_BuildCubemapSamples( int numIterations )
 
 		// load the bsppack dll
 		IBSPPack *iBSPPack = NULL;
-		pmodule = FileSystem_LoadModule( "bsppack.dll" );
+		pmodule = FileSystem_LoadModule( "bsppack" DLL_EXT_STRING );
 		if ( pmodule )
 		{
 			CreateInterfaceFn factory = Sys_GetFactory( pmodule );

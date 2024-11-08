@@ -38,14 +38,14 @@ CreateInterfaceFn GetFileSystemFactory()
 //-----------------------------------------------------------------------------
 bool FileSystem_LoadFileSystemModule( void )
 {
-	char *sFileSystemModuleName = "filesystem_stdio.dll";
+	char *sFileSystemModuleName = "filesystem_stdio" DLL_EXT_STRING;
 
 	// There are two command line parameters for Steam:
 	//		1) -steam (runs Steam in remote filesystem mode; requires Steam backend)
 	//		2) -steamlocal (runs Steam in local filesystem mode (all content off HDD)
 	if ( CommandLine()->CheckParm("-steam") || CommandLine()->CheckParm("-steamlocal") )
 	{
-		sFileSystemModuleName = "filesystem_steam.dll";
+		sFileSystemModuleName = "filesystem_steam" DLL_EXT_STRING;
 	}
 
 	g_pFileSystemModule = Sys_LoadModule( sFileSystemModuleName );

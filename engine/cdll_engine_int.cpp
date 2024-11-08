@@ -1097,7 +1097,7 @@ void ClientDLL_Init( void )
 
 	Assert ( !g_ClientDLLModule );
 
-	Q_snprintf( szDllName, sizeof( szDllName ), "bin\\client.dll" );
+	Q_snprintf( szDllName, sizeof( szDllName ), "bin\\client" DLL_EXT_STRING );
 
 	COM_ExpandFilename( szDllName );
 	COM_FixSlashes(szDllName);  // Otherwise Sys_GetFactory() fails sometimes(on net drives for instance)

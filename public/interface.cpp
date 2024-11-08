@@ -78,10 +78,9 @@ void* CreateInterface( const char *pName, int *pReturnCode )
 //
 // Linux doesn't have this function so this emulates its functionality
 //
-void *GetModuleHandle(const char *name)
+void *GetModuleHandle( const char *name )
 {
         void *handle;
-
 
         if( name == NULL )
         {
@@ -89,34 +88,26 @@ void *GetModuleHandle(const char *name)
                 // is it even needed?
                 return NULL;
         }
-        
+
         char szCwd[1024] = { 0 };
         char szAbsoluteModuleName[1024] = { 0 };
 
         getcwd( szCwd, sizeof( szCwd ) );
         if ( szCwd[ strlen( szCwd ) - 1 ] == '/' )
-			szCwd[ strlen( szCwd ) - 1 ] = 0;
+		szCwd[ strlen( szCwd ) - 1 ] = 0;
 
         _snprintf( szAbsoluteModuleName, sizeof(szAbsoluteModuleName),"%s/%s", szCwd, name );
-		
-		handle = dlopen( szAbsoluteModuleName, RTLD_NOW ); // VXP: Try to load library with unedited name
+
+	handle = dlopen( szAbsoluteModuleName, RTLD_NOW ); // VXP: Try to load library with unedited name
 
         if( !handle )
         {
-			char str[512];
-			_snprintf( str, sizeof(str), "%s_i486.so", szAbsoluteModuleName );
-
-			handle = dlopen(str, RTLD_NOW); // VXP: Add "_i486.so" ending
-			
-			if ( !handle )
-			{
-				const char *pError = dlerror();
-				if ( pError )
-				{
-					printf( "dlerror(): %s\n", pError );
-				}
-			}
-        }
+		const char *pError = dlerror();
+		if ( pError )
+		{
+			printf( "dlerror(): %s\n", pError );
+		}
+	}
 
         // read "man dlopen" for details
         // in short dlopen() inc a ref count
@@ -210,10 +201,10 @@ CSysModule *Sys_LoadModule( const char *pModuleName )
 
 		char str[512];
 #if defined( _WIN32 )
-		Q_snprintf( str, sizeof(str), "%s.dll", pModuleName );
+		Q_snprintf( str, sizeof(str), "%s", pModuleName );
 		hDLL = LoadLibrary( str );
 #elif defined( _LINUX )
-		_snprintf( str, sizeof(str), "%s_i486.so", szAbsoluteModuleName );
+		Q_snprintf( str, sizeof(str), "%s", szAbsoluteModuleName );
 		hDLL = dlopen(str, RTLD_NOW);
 #endif // _LINUX
 
