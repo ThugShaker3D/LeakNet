@@ -13,6 +13,8 @@ BEGIN_SRC( FILESYSTEM_STEAM_SOURCE_FILES "Source Files" )
 
 			"${FILESYSTEM_STEAM_DIR}/BaseFileSystem.cpp"
 			"${FILESYSTEM_STEAM_DIR}/filesystem_steam.cpp"
+
+			"$<${IS_LINUX}:${FILESYSTEM_STDIO_DIR}/linux_support.cpp>"
 		#}
 	)
 END_SRC( FILESYSTEM_STEAM_SOURCE_FILES "Source Files" )
@@ -27,21 +29,21 @@ BEGIN_SRC( FILESYSTEM_STEAM_HEADER_FILES "Header Files" )
 			"${SRCDIR}/common/Steamlib.h"
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basetypes.h"
-			"${SRCDIR}/public/BSPFILE.H"
+			"${SRCDIR}/public/bspfile.h"
 			"${SRCDIR}/public/bspflags.h"
 			"${SRCDIR}/public/bumpvects.h"
 			"${SRCDIR}/public/characterset.h"
 			"${SRCDIR}/public/tier0/dbg.h"
-			"${SRCDIR}/public/FileSystem.h"
+			"${SRCDIR}/public/filesystem.h"
 			"${SRCDIR}/public/interface.h"
-			"${SRCDIR}/public/MATHLIB.H"
+			"${SRCDIR}/public/mathlib.h"
 			"${SRCDIR}/public/plane.h"
 			"${SRCDIR}/public/tier0/fasttimer.h"
 			"${SRCDIR}/public/tier0/platform.h"
-			"${SRCDIR}/public/UtlMemory.h"
+			"${SRCDIR}/public/utlmemory.h"
 			"${SRCDIR}/public/utlrbtree.h"
 			"${SRCDIR}/public/utlsymbol.h"
-			"${SRCDIR}/public/UtlVector.h"
+			"${SRCDIR}/public/utlvector.h"
 			"${SRCDIR}/public/vector.h"
 			"${SRCDIR}/public/vector2d.h"
 			"${SRCDIR}/public/vector4d.h"

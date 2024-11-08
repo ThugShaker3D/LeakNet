@@ -8,10 +8,10 @@ BEGIN_SRC( SERVER_HL2_SOURCE_FILES "Source Files" )
 		SUBGROUP "HL2 DLL"
 		SOURCES
 		#{
-			"BaseBludgeonWeapon.cpp" # !CSTRIKE && !TF2 && !HL1 # SanyaSho: moved from server_base.cmake
-			"BaseBludgeonWeapon.h" # !CSTRIKE && !HL1
+			"basebludgeonweapon.cpp" # !CSTRIKE && !TF2 && !HL1 # SanyaSho: moved from server_base.cmake
+			"basebludgeonweapon.h" # !CSTRIKE && !HL1
 
-			"hl2_dll/AI_Interactions.h" # !CSTRIKE && !TF2
+			"hl2_dll/ai_interactions.h" # !CSTRIKE && !TF2
 
 			"hl2_dll/ai_allymanager.cpp" # !CSTRIKE
 			"hl2_dll/ar2_explosion.cpp" # !CSTRIKE && !TF2 && !HL1
@@ -20,10 +20,10 @@ BEGIN_SRC( SERVER_HL2_SOURCE_FILES "Source Files" )
 			"hl2_dll/basehlcombatweapon.h" # !CSTRIKE && !HL1
 			"${SRCDIR}/game_shared/hl2/basehlcombatweapon_shared.cpp" # !CSTRIKE && !TF2 && !HL1
 			"${SRCDIR}/game_shared/hl2/basehlcombatweapon_shared.h" # !CSTRIKE && !HL1
-			"hl2_dll/CBaseHelicopter.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/CBaseHelicopter.h" # !CSTRIKE && !TF2
-			"hl2_dll/CBaseSpriteProjectile.cpp" # !CSTRIKE && !TF2
-			"hl2_dll/CBaseSpriteProjectile.h" # !CSTRIKE && !TF2
+			"hl2_dll/cbasehelicopter.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/cbasehelicopter.h" # !CSTRIKE && !TF2
+			"hl2_dll/cbasespriteprojectile.cpp" # !CSTRIKE && !TF2
+			"hl2_dll/cbasespriteprojectile.h" # !CSTRIKE && !TF2
 			"hl2_dll/energy_wave.cpp" # !CSTRIKE && !TF2
 			"hl2_dll/energy_wave.h" # !CSTRIKE && !TF2
 			"hl2_dll/env_speaker.cpp" # !HL1
@@ -67,8 +67,8 @@ BEGIN_SRC( SERVER_HL2_SOURCE_FILES "Source Files" )
 			"hl2_dll/hl2_eventlog.cpp" # !CSTRIKE && !TF2 && !HL1
 			"${SRCDIR}/game_shared/hl2/hl2_gamerules.cpp" # !CSTRIKE && !TF2 && !HL1
 			"${SRCDIR}/game_shared/hl2/hl2_gamerules.h" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/HL2_Player.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/HL2_Player.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/hl2_player.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/hl2_player.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/hl2_playerlocaldata.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/hl2_playerlocaldata.h" # !CSTRIKE && !TF2 && !HL1
 			"${SRCDIR}/game_shared/hl2/hl2_usermessages.cpp" # !CSTRIKE && !TF2 && !HL1
@@ -89,51 +89,51 @@ BEGIN_SRC( SERVER_HL2_SOURCE_FILES "Source Files" )
 			"hl2_dll/npc_assassin.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_assassin.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_attackchopper.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Barnacle.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Barnacle.h" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Barney.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_barnacle.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_barnacle.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_barney.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_BaseZombie.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_BaseZombie.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_breen.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_bullseye.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Bullseye.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_bullseye.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_bullsquid.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Bullsquid.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_bullsquid.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_citizen17.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_citizen17.h" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Combine.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Combine.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_combine.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_combine.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_combinecamera.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_combinedropship.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_CombineE.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_CombineE.h" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_CombineGuard.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_combinee.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_combinee.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_combineguard.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_combinegunship.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_CombineS.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_CombineS.h" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Conscript.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Conscript.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_combines.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_combines.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_conscript.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_conscript.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_crabsynth.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_cranedriver.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_crow.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_eli.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_EnemyFinder.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_enemyfinder.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_fastzombie.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Headcrab.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Headcrab.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_headcrab.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_headcrab.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_houndeye.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Houndeye.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_houndeye.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_hydra.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_hydra.h" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/NPC_Ichthyosaur.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_ichthyosaur.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_kleiner.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_launcher.cpp" # !CSTRIKE && !TF2 && !HL1
-			"npc_Leader.cpp" # !CSTRIKE && !TF2 && !HL1 # SanyaSho: moved from server_base.cmake
-			"npc_Leader.h" # !CSTRIKE && !TF2 && !HL1
+			"npc_leader.cpp" # !CSTRIKE && !TF2 && !HL1 # SanyaSho: moved from server_base.cmake
+			"npc_leader.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_lightstalk.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_lightstalk.h" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Manhack.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Manhack.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_manhack.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_manhack.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_metropolice.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_metropolice.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_missiledefense.cpp" # !CSTRIKE && !TF2 && !HL1
@@ -144,20 +144,20 @@ BEGIN_SRC( SERVER_HL2_SOURCE_FILES "Source Files" )
 			"hl2_dll/npc_odell.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_odell.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_PoisonZombie.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/NPC_Roller.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/NPC_Roller.h" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/NPC_RollerBuddy.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_roller.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_roller.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_rollerbuddy.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_rollerbuddy.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_rollerbull.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/NPC_RollerDozer.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_rollerdozer.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_rollermine.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/NPC_RollerTurret.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Scanner.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Spotlight.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_SScanner.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_SScanner.h" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_SScanner_Beam.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_SScanner_Beam.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_rollerturret.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_scanner.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_spotlight.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_sscanner.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_sscanner.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_sscanner_beam.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_sscanner_beam.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_stalker.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_stalker.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_strider.cpp" # !CSTRIKE && !TF2 && !HL1
@@ -165,10 +165,10 @@ BEGIN_SRC( SERVER_HL2_SOURCE_FILES "Source Files" )
 			"hl2_dll/npc_turret_floor.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_vehicledriver.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_vehicledriver.h"
-			"hl2_dll/npc_Vortigaunt.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_Vortigaunt.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_vortigaunt.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_vortigaunt.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_wscanner.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/npc_WScanner.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/npc_wscanner.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/npc_zombie.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/player_control.cpp" # !CSTRIKE && !TF2
 			"hl2_dll/player_control.h" # !CSTRIKE && !TF2
@@ -178,16 +178,16 @@ BEGIN_SRC( SERVER_HL2_SOURCE_FILES "Source Files" )
 			"hl2_dll/Point_Camera.cpp" # !CSTRIKE && !TF2
 			"hl2_dll/Point_Camera.h"
 			"hl2_dll/proto_sniper.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/Scanner_Shield.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/Scanner_Shield.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/scanner_shield.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/scanner_shield.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/hl2_ents.cpp"
-			"hl2_dll/SpotlightEnd.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/SpotlightEnd.h" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/spotlightend.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/spotlightend.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/vehicle_airboat.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/vehicle_apc.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/vehicle_base.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/vehicle_baseserver.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/Vehicle_Chopper.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/vehicle_chopper.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/vehicle_crane.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/vehicle_crane.h"
 			"hl2_dll/vehicle_jeep.cpp" # !CSTRIKE && !TF2 && !HL1
@@ -195,7 +195,7 @@ BEGIN_SRC( SERVER_HL2_SOURCE_FILES "Source Files" )
 			"hl2_dll/weapon_ar1.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/weapon_ar2.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/weapon_ar2.h" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/weapon_Binoculars.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/weapon_binoculars.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/weapon_brickbat.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/weapon_brickbat.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/weapon_bugbait.cpp" # !CSTRIKE && !TF2 && !HL1
@@ -227,7 +227,7 @@ BEGIN_SRC( SERVER_HL2_SOURCE_FILES "Source Files" )
 			"hl2_dll/weapon_slam.h" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/weapon_smg1.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/weapon_smg2.cpp" # !CSTRIKE && !TF2 && !HL1
-			"hl2_dll/weapon_SniperRifle.cpp" # !CSTRIKE && !TF2 && !HL1
+			"hl2_dll/weapon_sniperrifle.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/weapon_stickylauncher.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/weapon_stunstick.cpp" # !CSTRIKE && !TF2 && !HL1
 			"hl2_dll/weapon_thumper.cpp" # !CSTRIKE && !TF2 && !HL1

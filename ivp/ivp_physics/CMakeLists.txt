@@ -217,7 +217,7 @@ BEGIN_SRC( IVP_PHYSICS_HEADER_FILES "Header Files" )
 			"${SRCDIR}/ivp/ivp_utility/ivu_linear.hxx"
 			"${SRCDIR}/ivp/ivp_utility/ivu_linear_double.hxx"
 			"${SRCDIR}/ivp/ivp_utility/ivu_linear_macros.hxx"
-			"${SRCDIR}/ivp/ivp_utility/ivu_linear_PIII.hxx"
+			"${SRCDIR}/ivp/ivp_utility/ivu_linear_piii.hxx"
 			"${SRCDIR}/ivp/ivp_utility/ivu_linear_ps2.hxx"
 			"${SRCDIR}/ivp/ivp_utility/ivu_linear_software.hxx"
 			"${SRCDIR}/ivp/ivp_utility/ivu_linear_willamette.hxx"

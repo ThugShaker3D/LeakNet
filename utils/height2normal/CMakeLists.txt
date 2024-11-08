@@ -8,12 +8,12 @@ BEGIN_SRC( HEIGHT2NORMAL_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
-			"${SRCDIR}/public/ImageLoader.cpp"
+			"${SRCDIR}/public/imageloader.cpp"
 			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/Mathlib.cpp"
+			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/TGALoader.cpp"
-			"${SRCDIR}/public/TGAWriter.cpp"
-			"${SRCDIR}/public/UtlBuffer.cpp"
+			"${SRCDIR}/public/tgawriter.cpp"
+			"${SRCDIR}/public/utlbuffer.cpp"
 
 			"${SRCDIR}/utils/common/cmdlib.cpp"
 
@@ -33,11 +33,11 @@ BEGIN_SRC( HEIGHT2NORMAL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/characterset.h"
 			"${SRCDIR}/public/filesystem_helpers.h"
 			"${SRCDIR}/public/filesystem_tools.h"
-			"${SRCDIR}/public/ImageLoader.h"
+			"${SRCDIR}/public/imageloader.h"
 			"${SRCDIR}/public/interface.h"
-			"${SRCDIR}/public/TGALoader.h"
-			"${SRCDIR}/public/TGAWriter.h"
-			"${SRCDIR}/public/UtlBuffer.h"
+			"${SRCDIR}/public/tgaloader.h"
+			"${SRCDIR}/public/tgawriter.h"
+			"${SRCDIR}/public/utlbuffer.h"
 
 			"resource.h"
 		#}

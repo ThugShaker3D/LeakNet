@@ -10,8 +10,8 @@ BEGIN_SRC( BSPZIP_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
 			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/Mathlib.cpp"
-			"${SRCDIR}/public/UtlBuffer.cpp"
+			"${SRCDIR}/public/mathlib.cpp"
+			"${SRCDIR}/public/utlbuffer.cpp"
 			"${SRCDIR}/public/utlsymbol.cpp"
 
 			"${SRCDIR}/utils/common/bsplib.cpp"

@@ -14,7 +14,7 @@ endif()
 
 set( CMAKE_CXX_STANDARD 14 )
 set( CMAKE_CXX_STANDARD_REQUIRED ON )
-set( CMAKE_CXX_VISIBILITY_PRESET hidden )
+set( CMAKE_CXX_VISIBILITY_PRESET default ) #hidden # @TODO(SanyaSho): Linux support
 set_property( GLOBAL PROPERTY USE_FOLDERS ON )
 
 set( BUILD_GROUP "game" CACHE STRING "Build Group" )

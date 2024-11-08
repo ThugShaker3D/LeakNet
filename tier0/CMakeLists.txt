@@ -6,16 +6,20 @@ BEGIN_SRC( TIER0_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			"cpu.cpp"
+			"$<${IS_LINUX}:cpu_linux.cpp>"
 			"dbg.cpp"
 			"fasttimer.cpp"
 			"mem.cpp"
 			"memdbg.cpp"
 			"memstd.cpp"
 			"memvalidate.cpp"
-			"platform.cpp"
-			"security.cpp"
-			"thread.cpp"
-			"vcrmode.cpp"
+			"$<${IS_WINDOWS}:platform.cpp>"
+			"$<${IS_LINUX}:platform_linux.cpp>"
+			"$<${IS_WINDOWS}:security.cpp>"
+			"$<${IS_LINUX}:security_linux.cpp>"
+			"$<${IS_WINDOWS}:thread.cpp>"
+			"$<${IS_WINDOWS}:vcrmode.cpp>"
+			"$<${IS_LINUX}:vcrmode_linux.cpp>"
 			"vprof.cpp"
 		#}
 	)
@@ -56,7 +60,7 @@ add_object(
 	TARGET tier0
 	SHARED
 	INSTALL_DEST "${GAMEDIR}/bin"
-	EXCLUDE_LIB tier0 tier1 vstdlib
+	EXCLUDE_LIB tier0 vstdlib
 	EXCLUDE_SOURCE "${SRCDIR}/public/tier0/memoverride.cpp"
 	SOURCES ${TIER0_SOURCE_FILES} ${TIER0_HEADER_FILES}
 )

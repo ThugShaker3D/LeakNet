@@ -6,7 +6,7 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "VGuiScreen.h"
+#include "vguiscreen.h"
 #include "networkstringtable_gamedll.h"
 
 //-----------------------------------------------------------------------------

@@ -7,9 +7,11 @@
 // $NoKeywords: $
 //=============================================================================
 
+#if defined( WIN32 )
 #include <windows.h>
+#endif
 #include <stdio.h>
-#include "Editor_SendCommand.h"
+#include "editor_sendcommand.h"
 #include "vstdlib/strtools.h"
 
 //-----------------------------------------------------------------------------
@@ -155,6 +157,7 @@ EditorSendResult_t Editor_EndSession(bool bShowUI)
 //-----------------------------------------------------------------------------
 EditorSendResult_t Editor_SendCommand(const char *pszCommand, bool bShowUI)
 {
+#if defined( WIN32 )
 	HWND hwnd = FindWindow("Worldcraft_ShellMessageWnd", "Worldcraft_ShellMessageWnd");
 	if (hwnd != NULL)
 	{
@@ -192,5 +195,8 @@ EditorSendResult_t Editor_SendCommand(const char *pszCommand, bool bShowUI)
 	}
 
 	return(Editor_OK);
+#else
+	return Editor_NotRunning;
+#endif
 }
 

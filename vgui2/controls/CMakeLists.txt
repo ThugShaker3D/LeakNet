@@ -7,8 +7,8 @@ BEGIN_SRC( VGUI_CONTROLS_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
-			"${SRCDIR}/public/KeyValues.cpp"
-			"${SRCDIR}/public/MemPool.cpp"
+			"${SRCDIR}/public/keyvalues.cpp"
+			"${SRCDIR}/public/mempool.cpp"
 			"${SRCDIR}/public/utlsymbol.cpp"
 
 			"AnimatingImagePanel.cpp"
@@ -56,7 +56,7 @@ BEGIN_SRC( VGUI_CONTROLS_SOURCE_FILES "Source Files" )
 			"TextImage.cpp"
 			"ToggleButton.cpp"
 			"Tooltip.cpp"
-			"TreeView.cpp"
+			"Treeview.cpp"
 			"URLLabel.cpp"
 			"WizardPanel.cpp"
 			"WizardSubPanel.cpp"
@@ -69,16 +69,16 @@ BEGIN_SRC( VGUI_CONTROLS_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/FileSystem.h"
+			"${SRCDIR}/public/filesystem.h"
 			"${SRCDIR}/public/filesystem_helpers.h"
 			"${SRCDIR}/public/interface.h"
-			"${SRCDIR}/public/KeyValues.h"
-			"${SRCDIR}/public/MemPool.h"
+			"${SRCDIR}/public/keyvalues.h"
+			"${SRCDIR}/public/mempool.h"
 			"${SRCDIR}/public/tier0/memdbgoff.h"
 			"${SRCDIR}/public/tier0/memdbgon.h"
-			"${SRCDIR}/public/UtlMemory.h"
+			"${SRCDIR}/public/utlmemory.h"
 			"${SRCDIR}/public/utlrbtree.h"
-			"${SRCDIR}/public/UtlVector.h"
+			"${SRCDIR}/public/utlvector.h"
 
 			"${SRCDIR}/public/vgui_controls/AnimatingImagePanel.h"
 			"${SRCDIR}/public/vgui_controls/AnimationController.h"

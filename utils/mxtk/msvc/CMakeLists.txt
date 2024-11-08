@@ -35,7 +35,7 @@ BEGIN_SRC( MXTK_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/utils/mxtk/src/win32/mxSlider.cpp" # Debug: BrowseInformation TRUE
 			"${SRCDIR}/utils/mxtk/src/win32/mxTab.cpp" # Debug: BrowseInformation TRUE
 			"${SRCDIR}/utils/mxtk/src/win32/mxToolTip.cpp" # Debug: BrowseInformation TRUE
-			"${SRCDIR}/utils/mxtk/src/win32/mxTreeView.cpp" # Debug: BrowseInformation TRUE
+			"${SRCDIR}/utils/mxtk/src/win32/mxTreeview.cpp" # Debug: BrowseInformation TRUE
 			"${SRCDIR}/utils/mxtk/src/win32/mxWidget.cpp" # Debug: BrowseInformation TRUE
 			"${SRCDIR}/utils/mxtk/src/win32/mxWindow.cpp" # Debug: BrowseInformation TRUE
 		#}

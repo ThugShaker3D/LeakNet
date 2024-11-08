@@ -9,7 +9,7 @@ BEGIN_SRC( SHADERAPIDX8_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/Public/imageloader.cpp"
 			"${SRCDIR}/Public/interface.cpp"
-			"${SRCDIR}/public/KeyValues.cpp"
+			"${SRCDIR}/public/keyvalues.cpp"
 			"${SRCDIR}/Public/mathlib.cpp"
 			"${SRCDIR}/public/mempool.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"

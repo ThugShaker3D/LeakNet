@@ -48,6 +48,7 @@ elseif( ${BUILD_GROUP} STREQUAL "linux_dedicated" ) # linux-only dedicated serve
 	add_subdirectory( "materialsystem" )
 	add_subdirectory( "materialsystem/shaderempty" )
 	add_subdirectory( "studiorender" )
+	add_subdirectory( "shaderlib" )
 	add_subdirectory( "tier0" )
 	add_subdirectory( "unitlib" )
 	add_subdirectory( "vphysics" )

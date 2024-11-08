@@ -16,7 +16,7 @@ BEGIN_SRC( SCENEMANAGER_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/filesystem_helpers.cpp" # Noprecomp?
 			"${SRCDIR}/public/filesystem_tools.cpp" # Noprecomp?
 			"${SRCDIR}/public/interface.cpp" # Noprecomp?
-			"${SRCDIR}/public/KeyValues.cpp" # Noprecomp?
+			"${SRCDIR}/public/keyvalues.cpp" # Noprecomp?
 			"${SRCDIR}/public/mathlib.cpp" # Noprecomp?
 			"${SRCDIR}/public/mempool.cpp" # Noprecomp?
 			"${SRCDIR}/public/sentence.cpp" # Noprecomp?
@@ -86,7 +86,7 @@ BEGIN_SRC( SCENEMANAGER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/game_shared/choreochannel.h"
 			"${SRCDIR}/game_shared/choreoevent.h"
 			"${SRCDIR}/game_shared/choreoscene.h"
-			"${SRCDIR}/game_shared/ExpressionSample.h"
+			"${SRCDIR}/game_shared/expressionsample.h"
 			"${SRCDIR}/game_shared/ichoreoeventcallback.h"
 			"${SRCDIR}/game_shared/interval.h"
 			"${SRCDIR}/game_shared/iscenetokenprocessor.h"
@@ -99,14 +99,14 @@ BEGIN_SRC( SCENEMANAGER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/Public/commonmacros.h"
 			"${SRCDIR}/Public/convar.h"
 			"${SRCDIR}/Public/engine/IEngineSound.h"
-			"${SRCDIR}/Public/FileSystem.h"
+			"${SRCDIR}/Public/filesystem.h"
 			"${SRCDIR}/public/filesystem_helpers.h"
 			"${SRCDIR}/public/filesystem_tools.h"
 			"${SRCDIR}/Public/interface.h"
 			"${SRCDIR}/public/irecipientfilter.h"
-			"${SRCDIR}/public/KeyValues.h"
-			"${SRCDIR}/Public/MATHLIB.H"
-			"${SRCDIR}/Public/MemPool.h"
+			"${SRCDIR}/public/keyvalues.h"
+			"${SRCDIR}/Public/mathlib.h"
+			"${SRCDIR}/Public/mempool.h"
 			"${SRCDIR}/public/networkvar.h"
 			"${SRCDIR}/public/processor_detect.h"
 			"${SRCDIR}/public/protected_things.h"
@@ -119,13 +119,13 @@ BEGIN_SRC( SCENEMANAGER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier0/memdbgoff.h"
 			"${SRCDIR}/public/tier0/memdbgon.h"
 			"${SRCDIR}/public/tier0/platform.h"
-			"${SRCDIR}/Public/UtlBuffer.h"
+			"${SRCDIR}/Public/utlbuffer.h"
 			"${SRCDIR}/Public/utldict.h"
 			"${SRCDIR}/public/utllinkedlist.h"
-			"${SRCDIR}/Public/UtlMemory.h"
+			"${SRCDIR}/Public/utlmemory.h"
 			"${SRCDIR}/Public/utlrbtree.h"
 			"${SRCDIR}/Public/utlsymbol.h"
-			"${SRCDIR}/Public/UtlVector.h"
+			"${SRCDIR}/Public/utlvector.h"
 			"${SRCDIR}/Public/vector.h"
 			"${SRCDIR}/Public/vector2d.h"
 			"${SRCDIR}/public/vstdlib/random.h"

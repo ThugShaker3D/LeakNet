@@ -1,7 +1,7 @@
 cmake_minimum_required( VERSION 3.20 FATAL_ERROR )
 
-set( TRACKERNET_SOURCE_FILES )
-BEGIN_SRC( TRACKERNET_SOURCE_FILES "Source Files" )
+set( ADMINSERVER_SOURCE_FILES )
+BEGIN_SRC( ADMINSERVER_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
@@ -23,7 +23,7 @@ BEGIN_SRC( TRACKERNET_SOURCE_FILES "Source Files" )
 			"../common/Socket.cpp"
 			#"../../shared/TokenLine.cpp"
 			"../common/util.cpp"
-			"../../public/UtlBuffer.cpp"
+			"../../public/utlbuffer.cpp"
 		#}
 	)
 
@@ -114,10 +114,10 @@ BEGIN_SRC( TRACKERNET_SOURCE_FILES "Source Files" )
 			"serverping.cpp"
 		#}
 	)
-END_SRC( TRACKERNET_SOURCE_FILES "Source Files" )
+END_SRC( ADMINSERVER_SOURCE_FILES "Source Files" )
 
-set( TRACKERNET_HEADER_FILES )
-BEGIN_SRC( TRACKERNET_HEADER_FILES "Header Files" )
+set( ADMINSERVER_HEADER_FILES )
+BEGIN_SRC( ADMINSERVER_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
@@ -126,7 +126,7 @@ BEGIN_SRC( TRACKERNET_HEADER_FILES "Header Files" )
 			#"../../common/info.h"
 			"../../common/ServerBrowser/IServerBrowser.h"
 			"../../public/interface.h"
-			"../../public/UtlBuffer.h"
+			"../../public/utlbuffer.h"
 			"../../public/utllinkedlist.h"
 			#"../../shared/TokenLine.h"
 			"../common/IGameList.h"
@@ -187,14 +187,14 @@ BEGIN_SRC( TRACKERNET_HEADER_FILES "Header Files" )
 			"serverpingmsghandler.h"
 		#}
 	)
-END_SRC( TRACKERNET_HEADER_FILES "Header Files" )
+END_SRC( ADMINSERVER_HEADER_FILES "Header Files" )
 
 add_object(
 	TARGET AdminServer
 	MODULE
 	PROPERTY_FOLDER "Tracker//Shared Libs"
 	INSTALL_DEST "${GAMEDIR}/platform/admin"
-	SOURCES ${TRACKERNET_SOURCE_FILES} ${TRACKERNET_HEADER_FILES}
+	SOURCES ${ADMINSERVER_SOURCE_FILES} ${ADMINSERVER_HEADER_FILES}
 )
 
 target_include_directories(

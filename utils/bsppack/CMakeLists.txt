@@ -10,8 +10,8 @@ BEGIN_SRC( BSPPACK_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
 			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/Mathlib.cpp"
-			"${SRCDIR}/public/UtlBuffer.cpp"
+			"${SRCDIR}/public/mathlib.cpp"
+			"${SRCDIR}/public/utlbuffer.cpp"
 			"${SRCDIR}/public/utlsymbol.cpp"
 
 			"${SRCDIR}/utils/common/bsplib.cpp"
@@ -33,11 +33,11 @@ BEGIN_SRC( BSPPACK_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/filesystem_tools.h"
 			"${SRCDIR}/public/ibsppack.h"
 			"${SRCDIR}/public/interface.h"
-			"${SRCDIR}/public/UtlBuffer.h"
-			"${SRCDIR}/public/UtlMemory.h"
+			"${SRCDIR}/public/utlbuffer.h"
+			"${SRCDIR}/public/utlmemory.h"
 			"${SRCDIR}/public/utlrbtree.h"
 			"${SRCDIR}/public/utlsymbol.h"
-			"${SRCDIR}/public/UtlVector.h"
+			"${SRCDIR}/public/utlvector.h"
 		#}
 	)
 END_SRC( BSPPACK_HEADER_FILES "Header Files" )

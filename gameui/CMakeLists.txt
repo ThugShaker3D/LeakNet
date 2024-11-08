@@ -10,7 +10,7 @@ BEGIN_SRC( GAMEUI_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/checksum_md5.cpp"
 			"${SRCDIR}/public/convar.cpp"
 			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/UtlBuffer.cpp"
+			"${SRCDIR}/public/utlbuffer.cpp"
 			"${SRCDIR}/public/utlsymbol.cpp"
 			"${SRCDIR}/Tracker/common/msgbuffer.cpp"
 			"${SRCDIR}/Tracker/common/netapi.cpp"

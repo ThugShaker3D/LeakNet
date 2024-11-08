@@ -9,7 +9,7 @@ BEGIN_SRC( MATERIALSYSTEM_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/imageloader.cpp"
 			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/KeyValues.cpp"
+			"${SRCDIR}/public/keyvalues.cpp"
 			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/mempool.cpp"
 			"${SRCDIR}/public/tgaloader.cpp"
@@ -51,10 +51,10 @@ BEGIN_SRC( MATERIALSYSTEM_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/const.h"
 			"${SRCDIR}/public/convar.h"
 			"${SRCDIR}/public/crtmemdebug.h"
-			"${SRCDIR}/public/FileSystem.h"
-			"${SRCDIR}/public/ImageLoader.h"
+			"${SRCDIR}/public/filesystem.h"
+			"${SRCDIR}/public/imageloader.h"
 			"${SRCDIR}/public/interface.h"
-			"${SRCDIR}/public/KeyValues.h"
+			"${SRCDIR}/public/keyvalues.h"
 			"${SRCDIR}/public/materialsystem/imaterial.h"
 			"${SRCDIR}/public/materialsystem/imaterialproxy.h"
 			"${SRCDIR}/public/materialsystem/imaterialproxyfactory.h"
@@ -66,17 +66,17 @@ BEGIN_SRC( MATERIALSYSTEM_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/materialsystem/ishaderapi.h"
 			"${SRCDIR}/public/materialsystem/itexture.h"
 			"${SRCDIR}/public/materialsystem/materialsystem_config.h"
-			"${SRCDIR}/public/MATHLIB.H"
-			"${SRCDIR}/public/MemPool.h"
-			"${SRCDIR}/public/PixelWriter.h"
+			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mempool.h"
+			"${SRCDIR}/public/pixelwriter.h"
 			"${SRCDIR}/public/s3_intrf.h"
-			"${SRCDIR}/public/TGALoader.h"
-			"${SRCDIR}/public/TGAWriter.h"
-			"${SRCDIR}/public/UtlBuffer.h"
-			"${SRCDIR}/public/UtlMemory.h"
+			"${SRCDIR}/public/tgaloader.h"
+			"${SRCDIR}/public/tgawriter.h"
+			"${SRCDIR}/public/utlbuffer.h"
+			"${SRCDIR}/public/utlmemory.h"
 			"${SRCDIR}/public/utlrbtree.h"
 			"${SRCDIR}/public/utlsymbol.h"
-			"${SRCDIR}/public/UtlVector.h"
+			"${SRCDIR}/public/utlvector.h"
 			"${SRCDIR}/public/vector.h"
 			"${SRCDIR}/public/vector2d.h"
 			"${SRCDIR}/public/vector4d.h"
@@ -87,7 +87,7 @@ BEGIN_SRC( MATERIALSYSTEM_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/vtf/vtf.h"
 
 			"colorspace.h"
-			"ihardwareconfiginternal.h"
+			"IHardwareConfigInternal.h"
 			"imagepacker.h"
 			"imaterialinternal.h"
 			"imaterialsysteminternal.h"
@@ -121,6 +121,8 @@ target_compile_definitions(
 	strncpy=use_Q_strncpy_instead
 	_snprintf=use_Q_snprintf_instead
 	PROTECTED_THINGS_ENABLE
+
+	"$<${IS_LINUX}:IMAGE_LOADER_NO_DXTC>" # @TODO(SanyaSho): Linux support
 )
 
 target_link_libraries(

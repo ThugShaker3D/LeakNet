@@ -8,15 +8,15 @@ BEGIN_SRC( SERVER_HL1_SOURCE_FILES "Source Files" )
 		SUBGROUP "HL2 DLL"
 		SOURCES
 		#{
-			"hl2_dll/AI_Interactions.h" # !CSTRIKE && !TF2
+			"hl2_dll/ai_interactions.h" # !CSTRIKE && !TF2
 
 			"hl2_dll/ai_allymanager.cpp" # !CSTRIKE
 			#"hl2_dll/antlion_dust.cpp" # !CSTRIKE && !TF2
 			#"hl2_dll/antlion_dust.h"
 			#"hl2_dll/assassin_smoke.cpp" # !CSTRIKE && !TF2
 			#"hl2_dll/assassin_smoke.h" # !TF2
-			"hl2_dll/CBaseSpriteProjectile.cpp" # !CSTRIKE && !TF2
-			"hl2_dll/CBaseSpriteProjectile.h" # !CSTRIKE && !TF2
+			"hl2_dll/cbasespriteprojectile.cpp" # !CSTRIKE && !TF2
+			"hl2_dll/cbasespriteprojectile.h" # !CSTRIKE && !TF2
 			"hl2_dll/energy_wave.cpp" # !CSTRIKE && !TF2
 			"hl2_dll/energy_wave.h" # !CSTRIKE && !TF2
 			"hl2_dll/Func_Monitor.cpp" # !CSTRIKE && !TF2
@@ -35,7 +35,7 @@ BEGIN_SRC( SERVER_HL1_SOURCE_FILES "Source Files" )
 			#"hl2_dll/rotorwash.h" # !CSTRIKE && !TF2
 			"hl2_dll/WaterLODControl.cpp" # !CSTRIKE && !TF2
 
-			"hl2_dll/CBaseHelicopter.h" # !CSTRIKE && !TF2
+			"hl2_dll/cbasehelicopter.h" # !CSTRIKE && !TF2
 			"hl2_dll/grenade_hopwire.h"
 			"hl2_dll/npc_vehicledriver.h"
 			"hl2_dll/vehicle_crane.h"
@@ -57,7 +57,7 @@ BEGIN_SRC( SERVER_HL1_SOURCE_FILES "Source Files" )
 
 			"${SRCDIR}/game_shared/hl1/hl1_player_shared.h" # !CSTRIKE && !TF2 && !HL2
 
-			"hl1_CBaseHelicopter.h" # !CSTRIKE && !TF2 && !HL2
+			"hl1_cbasehelicopter.h" # !CSTRIKE && !TF2 && !HL2
 
 			"hl1_dll/hl1_ai_basenpc.cpp" # !CSTRIKE && !TF2 && !HL2
 			"hl1_dll/hl1_ai_basenpc.h" # !CSTRIKE && !TF2 && !HL2

@@ -15,10 +15,6 @@
 #ifndef HL1TALKNPC_H
 #define HL1TALKNPC_H
 
-#pragma warning(push)
-#include <set>
-#pragma warning(pop)
-
 #ifdef _WIN32
 #pragma once
 #endif
@@ -28,10 +24,10 @@
 #include "ai_task.h"
 #include "ai_schedule.h"
 #include "ai_default.h"
-#include "AI_Speech.h"
+#include "ai_speech.h"
 #include "ai_basenpc.h"
-#include "AI_Behavior.h"
-#include "AI_Behavior_Follow.h"
+#include "ai_behavior.h"
+#include "ai_behavior_follow.h"
 #include "npc_talker.h"
 
 

@@ -6,42 +6,43 @@ BEGIN_SRC( ENGINE_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/common/builddisp.cpp"
-			"${SRCDIR}/common/DispColl_Common.cpp"
+			"${SRCDIR}/common/dispcoll_common.cpp"
 			"${SRCDIR}/common/disp_common.cpp"
 			"${SRCDIR}/common/disp_powerinfo.cpp"
 			"${SRCDIR}/common/vstring.cpp"
 			"${SRCDIR}/public/bitbuf.cpp"
-			"${SRCDIR}/public/BSPTreeData.cpp"
+			"${SRCDIR}/public/bsptreedata.cpp"
 			"${SRCDIR}/public/bumpvects.cpp"
 			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/checksum_crc.cpp"
 			"${SRCDIR}/public/checksum_md5.cpp"
-			"${SRCDIR}/public/CollisionUtils.cpp"
+			"${SRCDIR}/public/collisionutils.cpp"
 			"${SRCDIR}/public/convar.cpp"
 			"${SRCDIR}/public/crtmemdebug.cpp"
 			"${SRCDIR}/public/dt_recv.cpp"
 			"${SRCDIR}/public/dt_send.cpp"
-			"$<$<NOT:${IS_DEDICATED}>:${SRCDIR}/public/Editor_SendCommand.cpp>" # !DEDICATED
+			"$<$<NOT:${IS_DEDICATED}>:${SRCDIR}/public/editor_sendcommand.cpp>" # !DEDICATED
 			"${SRCDIR}/public/filesystem_helpers.cpp"
-			"${SRCDIR}/public/ImageLoader.cpp"
+			"${SRCDIR}/public/imageloader.cpp"
 			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/Mathlib.cpp"
+			"$<${IS_DEDICATED}:${SRCDIR}/public/keyvalues.cpp>"
+			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/measure_section.cpp"
-			"${SRCDIR}/public/MemPool.cpp"
+			"${SRCDIR}/public/mempool.cpp"
 			"${SRCDIR}/public/mem_fgets.cpp"
 			"${SRCDIR}/public/networkvar.cpp"
-			"${SRCDIR}/public/registry.cpp"
-			"$<$<NOT:${IS_DEDICATED}>:${SRCDIR}/public/ScratchPad3D.cpp>" # !DEDICATED
-			"${SRCDIR}/public/sentence.cpp"
-			"${SRCDIR}/public/TGAWriter.cpp"
+			"$<$<NOT:${IS_DEDICATED}>:${SRCDIR}/public/registry.cpp>"
+			"$<$<NOT:${IS_DEDICATED}>:${SRCDIR}/public/scratchpad3d.cpp>" # !DEDICATED
+			"$<$<NOT:${IS_DEDICATED}>:${SRCDIR}/public/sentence.cpp>"
+			"${SRCDIR}/public/tgawriter.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/UtlBuffer.cpp"
+			"${SRCDIR}/public/utlbuffer.cpp"
 			"${SRCDIR}/public/utlsymbol.cpp"
 			"${SRCDIR}/public/vallocator.cpp"
 			"${SRCDIR}/public/vmatrix.cpp"
 			"baseautocompletefilelist.cpp"
 			"bitbuf_errorhandler.cpp"
-			"bugreporter.cpp"
+			"$<$<NOT:${IS_DEDICATED}>:bugreporter.cpp>"
 			"buildnum.cpp"
 			"$<$<NOT:${IS_DEDICATED}>:cd.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:cdll_engine_int.cpp>" # !DEDICATED # Precomp: glquake.h
@@ -49,7 +50,7 @@ BEGIN_SRC( ENGINE_SOURCE_FILES "Source Files" )
 			"changeframelist.cpp"
 			"checksum_engine.cpp"
 			"client.cpp"
-			"$<$<NOT:${IS_DEDICATED}>:Cl_demo.cpp>" # !DEDICATED
+			"$<$<NOT:${IS_DEDICATED}>:cl_demo.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:cl_demoaction.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:cl_demoactioneditors.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:cl_demoactionmanager.cpp>" # !DEDICATED
@@ -61,30 +62,30 @@ BEGIN_SRC( ENGINE_SOURCE_FILES "Source Files" )
 			"$<$<NOT:${IS_DEDICATED}>:cl_ents.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:cl_ents_parse.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:cl_localnetworkbackdoor.cpp>" # !DEDICATED
-			"$<$<NOT:${IS_DEDICATED}>:Cl_main.cpp>" # !DEDICATED
+			"$<$<NOT:${IS_DEDICATED}>:cl_main.cpp>" # !DEDICATED
 			"cl_null.cpp"
-			"$<$<NOT:${IS_DEDICATED}>:Cl_parse.cpp>" # !DEDICATED
+			"$<$<NOT:${IS_DEDICATED}>:cl_parse.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:cl_parse_event.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:cl_pred.cpp>" # !DEDICATED
-			"Cmd.cpp"
+			"cmd.cpp"
 			"cmodel.cpp"
 			"cmodel_bsp.cpp"
 			"cmodel_disp.cpp"
-			"Common.cpp" # NoPrecomp?
+			"common.cpp" # NoPrecomp?
 			"$<$<NOT:${IS_DEDICATED}>:conproc.cpp>" # !DEDICATED # NoPrecomp?
-			"Console.cpp"
+			"console.cpp"
 			"CSharedModelLoader.cpp"
-			"CSpatialPartition.cpp"
-			"Cvar.cpp"
-			"$<$<NOT:${IS_DEDICATED}>:DebugOverlay.cpp>" # !DEDICATED
+			"cspatialpartition.cpp"
+			"cvar.cpp"
+			"$<$<NOT:${IS_DEDICATED}>:debugoverlay.cpp>" # !DEDICATED
 			"debug_leafvis.cpp" # Precomp: glquake.h
 			"decals.cpp"
 			"decal_clip.cpp"
 			"$<$<NOT:${IS_DEDICATED}>:dinput.cpp>" # !DEDICATED
 			"disp.cpp" # Precomp: glquake.h
-			"$<$<NOT:${IS_DEDICATED}>:DispBuild.cpp>" # !DEDICATED
-			"DispChain.cpp" # Precomp: glquake.h
-			"$<$<NOT:${IS_DEDICATED}>:DisplayStats.cpp>" # !DEDICATED # Precomp: glquake.h
+			"$<$<NOT:${IS_DEDICATED}>:dispbuild.cpp>" # !DEDICATED
+			"dispchain.cpp" # Precomp: glquake.h
+			"$<$<NOT:${IS_DEDICATED}>:displaystats.cpp>" # !DEDICATED # Precomp: glquake.h
 			"disp_defs.cpp"
 			"disp_helpers.cpp"
 			"disp_interface.cpp" # Precomp: glquake.h
@@ -102,46 +103,46 @@ BEGIN_SRC( ENGINE_SOURCE_FILES "Source Files" )
 			"dt_stack.cpp"
 			"dt_test.cpp"
 			"enginesingleuserfilter.cpp"
-			"EngineStats.cpp"
+			"enginestats.cpp"
 			"enginetrace.cpp"
-			"FileSystem_Engine.cpp"
+			"filesystem_engine.cpp"
 			"GameEventManager.cpp"
 			"gametrace_engine.cpp"
 			"glquake.cpp" # Create precomp: glquake.h
-			"Gl_draw.cpp" # DEDICATED: Noprecomp? CLIENT: Precomp: glquake.h
+			"gl_draw.cpp" # DEDICATED: Noprecomp? CLIENT: Precomp: glquake.h
 			"$<$<NOT:${IS_DEDICATED}>:gl_drawlights.cpp>" # !DEDICATED # Precomp: glquake.h
 			"$<$<NOT:${IS_DEDICATED}>:gl_lightmap.cpp>" # !DEDICATED # Precomp: glquake.h
 			"$<$<NOT:${IS_DEDICATED}>:gl_matsysiface.cpp>" # !DEDICATED # NoPrecomp?
 			"$<$<NOT:${IS_DEDICATED}>:gl_rlight.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:gl_rmain.cpp>" # !DEDICATED # Precomp: glquake.h
-			"$<$<NOT:${IS_DEDICATED}>:Gl_rmisc.cpp>" # !DEDICATED # NoPrecomp?
+			"$<$<NOT:${IS_DEDICATED}>:gl_rmisc.cpp>" # !DEDICATED # NoPrecomp?
 			"gl_rsurf.cpp" # DEDICATED: Noprecomp? CLIENT: Precomp: glquake.h
 			"$<$<NOT:${IS_DEDICATED}>:gl_screen.cpp>" # !DEDICATED # Precomp: glquake.h
 			"gl_shader.cpp" # Precomp: glquake.h
-			"$<$<NOT:${IS_DEDICATED}>:Gl_test.cpp>" # !DEDICATED
-			"$<$<NOT:${IS_DEDICATED}>:Gl_vidnt.cpp>" # !DEDICATED # Precomp: glquake.h
-			"$<$<NOT:${IS_DEDICATED}>:Gl_warp.cpp>" # !DEDICATED # Precomp: glquake.h
-			"Host.cpp" # NoPrecomp?
-			"Host_cmd.cpp" # Precomp: glquake.h
+			"$<$<NOT:${IS_DEDICATED}>:gl_test.cpp>" # !DEDICATED
+			"$<$<NOT:${IS_DEDICATED}>:gl_vidnt.cpp>" # !DEDICATED # Precomp: glquake.h
+			"$<$<NOT:${IS_DEDICATED}>:gl_warp.cpp>" # !DEDICATED # Precomp: glquake.h
+			"host.cpp" # NoPrecomp?
+			"host_cmd.cpp" # Precomp: glquake.h
 			"host_listmaps.cpp"
 			"$<$<NOT:${IS_DEDICATED}>:host_saverestore.cpp>" # !DEDICATED # Precomp: glquake.h
 			"host_state.cpp"
 			"info.cpp"
 			"initmathlib.cpp"
-			"$<$<NOT:${IS_DEDICATED}>:Keys.cpp>" # !DEDICATED # NoPrecomp?
+			"$<$<NOT:${IS_DEDICATED}>:keys.cpp>" # !DEDICATED # NoPrecomp?
 			"$<$<NOT:${IS_DEDICATED}>:lightcache.cpp>" # !DEDICATED
 			"LocalNetworkBackdoor.cpp"
 			"l_studio.cpp"
-			"MaterialProxyFactory.cpp" # Precomp: glquake.h
+			"materialproxyfactory.cpp" # Precomp: glquake.h
 			"matsys_interface.cpp"
 			"ModelInfo.cpp"
 			"modelloader.cpp" # Precomp: glquake.h
 			"mod_vis.cpp"
 			"$<$<NOT:${IS_DEDICATED}>:netgraph.cpp>" # !DEDICATED
-			"NetworkStringTable.cpp"
-			"$<$<NOT:${IS_DEDICATED}>:NetworkStringTableClient.cpp>" # !DEDICATED
+			"networkstringtable.cpp"
+			"$<$<NOT:${IS_DEDICATED}>:networkstringtableclient.cpp>" # !DEDICATED
 			"NetworkStringTableItem.cpp"
-			"NetworkStringTableServer.cpp"
+			"networkstringtableserver.cpp"
 			"net_chan.cpp"
 			"net_synctags.cpp"
 			"net_ws.cpp" # NoPrecomp?
@@ -149,47 +150,48 @@ BEGIN_SRC( ENGINE_SOURCE_FILES "Source Files" )
 			"$<$<NOT:${IS_DEDICATED}>:Overlay.cpp>" # !DEDICATED
 			"packed_entity.cpp"
 			"precache.cpp"
-			"Pr_edict.cpp"
+			"pr_edict.cpp"
 			"quakedef.cpp"
 			"randomstream.cpp"
 			"recventlist.cpp"
 			"$<$<NOT:${IS_DEDICATED}>:r_areaportal.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:r_efx.cpp>" # !DEDICATED
-			"r_linefile.cpp" # !DEDICATED # Precomp: glquake.h
-			"$<$<NOT:${IS_DEDICATED}>:ShadowMgr.cpp>" # !DEDICATED
-			"StaticPropMgr.cpp"
+			"$<$<NOT:${IS_DEDICATED}>:r_linefile.cpp>" # !DEDICATED # Precomp: glquake.h
+			"$<$<NOT:${IS_DEDICATED}>:shadowmgr.cpp>" # !DEDICATED
+			"staticpropmgr.cpp"
 			"sv_ents_write.cpp"
 			"sv_filter.cpp"
 			"sv_framesnapshot.cpp"
 			"sv_log.cpp"
-			"Sv_main.cpp"
+			"sv_main.cpp"
 			"sv_master.cpp"
 			"sv_packedentities.cpp"
-			"Sv_phys.cpp"
+			"sv_phys.cpp"
 			"sv_precache.cpp"
 			"sv_rcom.cpp"
 			"sv_redirect.cpp"
-			"Sv_user.cpp"
+			"sv_user.cpp"
 			"sys_dll.cpp" # NoPrecomp?
 			"sys_dll2.cpp"
 			"sys_engine.cpp"
 			"$<$<NOT:${IS_DEDICATED}>:sys_getmodes.cpp>" # !DEDICATED
-			"sys_mainwind.cpp"
+			"$<$<NOT:${IS_DEDICATED}>:sys_mainwind.cpp>"
+			"$<${IS_DEDICATED}:sys_linuxwind.cpp>"
 			"terrainmod_functions.cpp"
 			"testscriptmgr.cpp"
 			"$<$<NOT:${IS_DEDICATED}>:thread.cpp>" # !DEDICATED
 			"tmessage.cpp"
 			"traceinit.cpp" # NoPrecomp?
 			"vengineserver_impl.cpp"
-			"$<$<NOT:${IS_DEDICATED}>:vgui_BasePanel.cpp>" # !DEDICATED
+			"$<$<NOT:${IS_DEDICATED}>:vgui_basepanel.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:vgui_baseui_interface.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:vgui_DebugSystemPanel.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:vgui_int.cpp>" # !DEDICATED # NoPrecomp?
-			"$<$<NOT:${IS_DEDICATED}>:View.cpp>" # !DEDICATED
+			"$<$<NOT:${IS_DEDICATED}>:view.cpp>" # !DEDICATED
 			"voiceserver_impl.cpp"
 			"vprof_engine.cpp"
-			"World.cpp"
-			"Zone.cpp"
+			"world.cpp"
+			"zone.cpp"
 
 			"halflife.rc"
 			"valve.ico"
@@ -202,7 +204,7 @@ BEGIN_SRC( ENGINE_SOURCE_FILES "Source Files" )
 		#{
 			"$<$<NOT:${IS_DEDICATED}>:EngineSoundClient.cpp>" # !DEDICATED
 			"EngineSoundServer.cpp"
-			"$<$<NOT:${IS_DEDICATED}>:EngSoundService.cpp>" # !DEDICATED
+			"$<$<NOT:${IS_DEDICATED}>:engsoundservice.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:${SRCDIR}/public/riff.cpp>" # !DEDICATED # Include: ${SRCDIR}/audio/private
 			"$<$<NOT:${IS_DEDICATED}>:snd_io.cpp>" # !DEDICATED # Include: ${SRCDIR}/audio/private
 		#}
@@ -214,7 +216,7 @@ BEGIN_SRC( ENGINE_SOURCE_FILES "Audio Private" )
 		SUBGROUP "Audio Private: Source"
 		SOURCES
 		#{
-			"$<$<NOT:${IS_DEDICATED}>:audio/private/CircularBuffer.cpp>" # !DEDICATED
+			"$<$<NOT:${IS_DEDICATED}>:audio/private/circularbuffer.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:audio/private/snd_audio_source.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:audio/private/snd_dev_direct.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:audio/private/snd_dev_wave.cpp>" # !DEDICATED
@@ -248,8 +250,8 @@ BEGIN_SRC( ENGINE_SOURCE_FILES "Audio Private" )
 		SUBGROUP "Audio Private: Headers"
 		SOURCES
 		#{
-			"audio/private/CircularBuffer.h"
-			"audio/private/EAX.H"
+			"audio/private/circularbuffer.h"
+			"audio/private/eax.h"
 			"audio/private/snd_asm_i386.h"
 			"audio/private/snd_channels.h"
 			"audio/private/snd_convars.h"
@@ -287,8 +289,8 @@ BEGIN_SRC( ENGINE_SOURCE_FILES "Audio Public" )
 			"audio/public/snd_device.h"
 			"audio/public/snd_io.h"
 			"audio/public/sound.h"
-			"audio/public/SoundService.h"
-			"audio/public/Voice.h"
+			"audio/public/soundservice.h"
+			"audio/public/voice.h"
 			"audio/public/vox.h"
 		#}
 	)
@@ -301,9 +303,9 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 		#{
 			#"${SRCDIR}/common/authchallenge.h"
 			"${SRCDIR}/common/builddisp.h"
-			"${SRCDIR}/common/COMMON.H"
+			"${SRCDIR}/common/common.h"
 			"${SRCDIR}/common/con_nprint.h"
-			"${SRCDIR}/common/DispColl_Common.h"
+			"${SRCDIR}/common/dispcoll_common.h"
 			"${SRCDIR}/common/disp_common.h"
 			"${SRCDIR}/common/disp_powerinfo.h"
 			"${SRCDIR}/common/event_system.h"
@@ -313,19 +315,19 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/common/proto_oob.h"
 			"${SRCDIR}/common/proto_version.h"
 			"${SRCDIR}/common/qlimits.h"
-			"${SRCDIR}/common/QUAKEDEF.H"
+			"${SRCDIR}/common/quakedef.h"
 			"${SRCDIR}/common/vmodes.h"
 			"${SRCDIR}/common/vstring.h"
 			"${SRCDIR}/gameui/GameUI_Interface.h"
 			"${SRCDIR}/public/amd3dx.h"
-			"${SRCDIR}/public/ANORMS.H"
+			"${SRCDIR}/public/anorms.h"
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basetypes.h"
 			"${SRCDIR}/public/bitbuf.h"
 			"${SRCDIR}/public/bitvec.h"
-			"${SRCDIR}/public/BSPFILE.H"
+			"${SRCDIR}/public/bspfile.h"
 			"${SRCDIR}/public/bspflags.h"
-			"${SRCDIR}/public/BSPTreeData.h"
+			"${SRCDIR}/public/bsptreedata.h"
 			"${SRCDIR}/public/bumpvects.h"
 			"${SRCDIR}/public/cache_user.h"
 			"${SRCDIR}/public/cdll_int.h"
@@ -336,7 +338,7 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/client_class.h"
 			"${SRCDIR}/public/client_command.h"
 			"${SRCDIR}/public/cmodel.h"
-			"${SRCDIR}/public/CollisionUtils.h"
+			"${SRCDIR}/public/collisionutils.h"
 			"${SRCDIR}/public/commonmacros.h"
 			"${SRCDIR}/public/const.h"
 			"${SRCDIR}/public/convar.h"
@@ -351,21 +353,21 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/dt_recv.h"
 			"${SRCDIR}/public/dt_send.h"
 			"${SRCDIR}/public/edict.h"
-			"${SRCDIR}/public/Editor_SendCommand.h"
+			"${SRCDIR}/public/editor_sendcommand.h"
 			"${SRCDIR}/public/eiface.h"
-			"${SRCDIR}/public/engine/ICollideable.h"
+			"${SRCDIR}/public/engine/icollideable.h"
 			"${SRCDIR}/public/engine/IEngineSound.h"
 			"${SRCDIR}/public/engine/IEngineTrace.h"
 			#"${SRCDIR}/public/engine/iprops.h"
-			"${SRCDIR}/public/engine/IShadowMgr.h"
+			"${SRCDIR}/public/engine/ishadowmgr.h"
 			"${SRCDIR}/public/engine/ivdebugoverlay.h"
-			"${SRCDIR}/public/engine/IVModelRender.h"
+			"${SRCDIR}/public/engine/ivmodelrender.h"
 			"${SRCDIR}/public/engine_hlds_api.h"
 			"${SRCDIR}/public/engine_launcher_api.h"
 			"${SRCDIR}/public/event_flags.h"
 			"${SRCDIR}/public/exefuncs.h"
-			"${SRCDIR}/public/FileSystem.h"
-			"${SRCDIR}/public/GameBSPFile.h"
+			"${SRCDIR}/public/filesystem.h"
+			"${SRCDIR}/public/gamebspfile.h"
 			"${SRCDIR}/public/ibsppack.h"
 			#"${SRCDIR}/public/iclientcollideable.h"
 			"${SRCDIR}/public/icliententity.h"
@@ -380,18 +382,18 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/iefx.h"
 			"${SRCDIR}/public/ienginevgui.h"
 			"${SRCDIR}/public/IGameUIFuncs.h"
-			"${SRCDIR}/public/ImageLoader.h"
+			"${SRCDIR}/public/imageloader.h"
 			"${SRCDIR}/public/inetgraph.h"
-			"${SRCDIR}/public/INetworkStringTableClient.h"
-			"${SRCDIR}/public/INetworkStringTableServer.h"
+			"${SRCDIR}/public/inetworkstringtableclient.h"
+			"${SRCDIR}/public/inetworkstringtableserver.h"
 			"${SRCDIR}/public/interface.h"
 			"${SRCDIR}/public/iprediction.h"
 			"${SRCDIR}/public/iregistry.h"
-			"${SRCDIR}/public/IScratchPad3D.h"
+			"${SRCDIR}/public/iscratchpad3d.h"
 			"${SRCDIR}/public/iserverentity.h"
 			"${SRCDIR}/public/iservernetworkable.h"
-			"${SRCDIR}/public/ISpatialPartition.h"
-			"${SRCDIR}/public/IStudioRender.h"
+			"${SRCDIR}/public/ispatialpartition.h"
+			"${SRCDIR}/public/istudiorender.h"
 			"${SRCDIR}/public/ivguicenterprint.h"
 			"${SRCDIR}/public/ivoiceserver.h"
 			"${SRCDIR}/public/ivoicetweak.h"
@@ -410,15 +412,15 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/materialsystem/imesh.h"
 			"${SRCDIR}/public/materialsystem/itexture.h"
 			"${SRCDIR}/public/materialsystem/materialsystem_config.h"
-			"${SRCDIR}/public/MATHLIB.H"
+			"${SRCDIR}/public/mathlib.h"
 			"${SRCDIR}/public/measure_section.h"
-			"${SRCDIR}/public/MemPool.h"
+			"${SRCDIR}/public/mempool.h"
 			"${SRCDIR}/public/mem_fgets.h"
 			"${SRCDIR}/public/model_types.h"
 			"${SRCDIR}/public/modes.h"
 			"${SRCDIR}/public/mouthinfo.h"
 			"${SRCDIR}/public/netadr.h"
-			"${SRCDIR}/public/NetworkStringTableDefs.h"
+			"${SRCDIR}/public/networkstringtabledefs.h"
 			"${SRCDIR}/public/nmatrix.h"
 			"${SRCDIR}/public/nvector.h"
 			"${SRCDIR}/public/overlaytext.h"
@@ -433,7 +435,7 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/r_efx.h"
 			"${SRCDIR}/public/s3_intrf.h"
 			"${SRCDIR}/public/savegame_version.h"
-			"${SRCDIR}/public/ScratchPad3D.h"
+			"${SRCDIR}/public/scratchpad3d.h"
 			"${SRCDIR}/public/sentence.h"
 			"${SRCDIR}/public/server_class.h"
 			"${SRCDIR}/public/shake.h"
@@ -443,21 +445,21 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/studio.h"
 			"${SRCDIR}/public/surfinfo.h"
 			"${SRCDIR}/public/terrainmod.h"
-			"${SRCDIR}/public/TGALoader.h"
-			"${SRCDIR}/public/TGAWriter.h"
+			"${SRCDIR}/public/tgaloader.h"
+			"${SRCDIR}/public/tgawriter.h"
 			"${SRCDIR}/public/trace.h"
 			"${SRCDIR}/public/usercmd.h"
 			"${SRCDIR}/public/utlbidirectionalset.h"
-			"${SRCDIR}/public/UtlBuffer.h"
+			"${SRCDIR}/public/utlbuffer.h"
 			"${SRCDIR}/public/utldict.h"
 			"${SRCDIR}/public/utlfixedlinkedlist.h"
 			"${SRCDIR}/public/utlfixedmemory.h"
 			"${SRCDIR}/public/utllinkedlist.h"
-			"${SRCDIR}/public/UtlMemory.h"
+			"${SRCDIR}/public/utlmemory.h"
 			"${SRCDIR}/public/utlrbtree.h"
 			"${SRCDIR}/public/UtlSortVector.h"
 			"${SRCDIR}/public/utlsymbol.h"
-			"${SRCDIR}/public/UtlVector.h"
+			"${SRCDIR}/public/utlvector.h"
 			"${SRCDIR}/public/vallocator.h"
 			"${SRCDIR}/public/vcollide.h"
 			"${SRCDIR}/public/vector.h"
@@ -468,7 +470,7 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/vmatrix.h"
 			"${SRCDIR}/public/vphysics_interface.h"
 			"${SRCDIR}/public/vplane.h"
-			"${SRCDIR}/public/vstdlib/ICommandLine.h"
+			"${SRCDIR}/public/vstdlib/icommandline.h"
 			"${SRCDIR}/public/vstdlib/random.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
@@ -493,7 +495,7 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			#"${SRCDIR}/vgui2/include/VGUI_ISurface.h"
 			#"${SRCDIR}/vgui2/include/VGUI_IVGui.h"
 			#"${SRCDIR}/vgui2/include/VGUI_KeyCode.h"
-			#"${SRCDIR}/vgui2/include/VGUI_KeyValues.h"
+			#"${SRCDIR}/vgui2/include/VGUI_keyvalues.h"
 			#"${SRCDIR}/vgui2/include/VGUI_MessageMap.h"
 			#"${SRCDIR}/vgui2/include/VGUI_MouseCode.h"
 
@@ -507,7 +509,7 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"cd_internal.h"
 			"changeframelist.h"
 			"checksum_engine.h"
-			"CLIENT.H"
+			"client.h"
 			"$<$<NOT:${IS_DEDICATED}>:cl_demoaction.h>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:cl_demoactioneditors.h>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:cl_demoactionmanager.h>" # !DEDICATED
@@ -525,17 +527,17 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"cl_parse_event.h"
 			"cl_pred.h"
 			"cl_servercache.h"
-			"CMD.H"
+			"cmd.h"
 			"cmodel_engine.h"
 			"cmodel_private.h"
 			"color.h"
-			"ColorQuant.h"
+			"colorquant.h"
 			"conprint.h"
 			"conproc.h"
-			"CONSOLE.H"
+			"console.h"
 			"CSharedModelLoader.h"
-			"CVAR.H"
-			"DebugOverlay.h"
+			"cvar.h"
+			"debugoverlay.h"
 			"debug_leafvis.h"
 			"decal.h"
 			"decal_clip.h"
@@ -543,14 +545,14 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"demo.h"
 			"dinput.h"
 			"disp.h"
-			"DispBuild.h"
-			"DispChain.h"
-			"DisplayStats.h"
-			"DispNode.h"
+			"dispbuild.h"
+			"dispchain.h"
+			"displaystats.h"
+			"dispnode.h"
 			"disp_defs.h"
 			"disp_helpers.h"
 			"disp_leaflink.h"
-			"DRAW.H"
+			"draw.h"
 			"dt.h"
 			"dt_common_eng.h"
 			"dt_encode.h"
@@ -565,22 +567,22 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"enginebugreporter.h"
 			"enginesingleuserfilter.h"
 			"EngineSoundInternal.h"
-			"EngineStats.h"
+			"enginestats.h"
 			"enginetrace.h"
-			"FileSystem_Engine.h"
+			"filesystem_engine.h"
 			"filter.h"
 			"frame.h"
 			"framesnapshot.h"
-			"GameEventManager.h"
+			"gameeventmanager.h"
 			"game_interface.h"
 			"getintersectingsurfaces_struct.h"
-			"GLQUAKE.H"
+			"glquake.h"
 			"gl_cvars.h"
 			"gl_drawlights.h"
 			"gl_hw.h"
 			"gl_lightmap.h"
 			"gl_matsysiface.h"
-			"GL_MODEL.H"
+			"gl_model.h"
 			"gl_model_private.h"
 			"gl_rmain.h"
 			"gl_rsurf.h"
@@ -595,33 +597,33 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"host_saverestore.h"
 			"host_state.h"
 			"hud_handlers.h"
-			"IDispInfo.h"
+			"idispinfo.h"
 			"iengine.h"
 			"igame.h"
 			"info.h"
 			"IOcclusionSystem.h"
-			"ISpatialPartitionInternal.h"
+			"ispatialpartitioninternal.h"
 			"ithread.h"
 			"ivideomode.h"
-			"KEYS.H"
+			"keys.h"
 			"lightcache.h"
-			"LLIST.HPP"
+			"llist.hpp"
 			"LocalNetworkBackdoor.h"
 			"lowpassstream.h"
 			"l_studio.h"
 			"master.h"
-			"MaterialProxyFactory.h"
+			"materialproxyfactory.h"
 			"mem.h"
-			"MODELGEN.H"
+			"modelgen.h"
 			"ModelInfo.h"
 			"modelloader.h"
-			"NET.H"
-			"NetworkStringTable.h"
-			"NetworkStringTableClient.h"
+			"net.h"
+			"networkstringtable.h"
+			"networkstringtableclient.h"
 			"networkstringtablecontainerclient.h"
 			"networkstringtablecontainerserver.h"
 			"networkstringtableitem.h"
-			"NetworkStringTableServer.h"
+			"networkstringtableserver.h"
 			"net_synctags.h"
 			"Overlay.h"
 			"packedentityarray.h"
@@ -630,19 +632,19 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"procinfo.h"
 			"profile.h"
 			"profiling.h"
-			"PROGS.H"
+			"progs.h"
 			"pr_edict.h"
 			"recventlist.h"
-			"RENDER.H"
+			"render.h"
 			"r_areaportal.h"
 			"r_efxextern.h"
-			"R_LOCAL.H"
-			"SBAR.H"
-			"SCREEN.H"
-			"SERVER.H"
-			"ShadowMgr.h"
-			"SPRITEGN.H"
-			"StaticPropMgr.h"
+			"r_local.h"
+			"sbar.h"
+			"screen.h"
+			"server.h"
+			"shadowmgr.h"
+			"spritegn.h"
+			"staticpropmgr.h"
 			"studio_internal.h"
 			"sv_ents_write.h"
 			"sv_filter.h"
@@ -650,7 +652,7 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"sv_main.h"
 			"sv_packedentities.h"
 			"sv_precache.h"
-			"SYS.H"
+			"sys.h"
 			"sysexternal.h"
 			"sys_dll.h"
 			"sys_mainwind.h"
@@ -661,16 +663,16 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"traceinit.h"
 			#"usermsg.h"
 			"vengineserver_impl.h"
-			"vgui_BasePanel.h"
+			"vgui_basepanel.h"
 			"$<$<NOT:${IS_DEDICATED}>:vgui_baseui_interface.h>" # !DEDICATED
 			"vgui_DebugSystemPanel.h"
 			"vgui_int.h"
-			"VID.H"
-			"VIEW.H"
+			"vid.h"
+			"view.h"
 			"vprof_engine.h"
-			"WINQUAKE.H"
-			"WORLD.H"
-			"ZONE.H"
+			"winquake.h"
+			"world.h"
+			"zone.h"
 		#}
 	)
 
@@ -698,6 +700,7 @@ target_precompile_headers(
 target_include_directories(
 	engine PRIVATE
 
+	"."
 	"audio/public"
 	"audio/private"
 )

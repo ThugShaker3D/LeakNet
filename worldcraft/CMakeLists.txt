@@ -8,18 +8,18 @@ BEGIN_SRC( WORLDCRAFT_SOURCE_FILES "Source Files" )
 			"../common/builddisp.cpp" # Noprecomp?
 			"../common/disp_common.cpp" # Noprecomp?
 			"../common/disp_powerinfo.cpp" # Noprecomp?
-			"../common/KeyFrame/keyframe.cpp" # Noprecomp?
+			"../common/keyframe/keyframe.cpp" # Noprecomp?
 			"../game_shared/bone_setup.cpp" # Noprecomp?
 			"../public/ChunkFile.cpp" # Noprecomp?
-			"../public/CollisionUtils.cpp" # Noprecomp?
-			"../public/ImageLoader.cpp" # Noprecomp?
+			"../public/collisionutils.cpp" # Noprecomp?
+			"../public/imageloader.cpp" # Noprecomp?
 			"../public/interface.cpp" # Noprecomp?
-			"../public/Mathlib.cpp" # Noprecomp?
+			"../public/mathlib.cpp" # Noprecomp?
 			"../public/rope_physics.cpp" # Noprecomp?
 			"../public/simple_physics.cpp" # Noprecomp?
 			"../public/TGALoader.cpp" # Noprecomp?
 			"../public/TokenReader.cpp" # Noprecomp?
-			"../public/UtlBuffer.cpp" # Noprecomp?
+			"../public/utlbuffer.cpp" # Noprecomp?
 			"../public/vmatrix.cpp" # Noprecomp?
 			"AngleBox.cpp"
 			"ArchDlg.cpp"
@@ -71,7 +71,7 @@ BEGIN_SRC( WORLDCRAFT_SOURCE_FILES "Source Files" )
 			"IconComboBox.cpp"
 			"InputOutput.cpp"
 			"Keyboard.cpp"
-			"KeyValues.cpp"
+			"keyvalues.cpp"
 			"ListBoxEx.cpp"
 			"LoadSave_MAP.cpp"
 			"LoadSave_RMF.cpp"
@@ -92,7 +92,7 @@ BEGIN_SRC( WORLDCRAFT_SOURCE_FILES "Source Files" )
 			"MapGroup.cpp"
 			"MapHelper.cpp"
 			"MapInfoDlg.cpp"
-			"MapKeyFrame.cpp"
+			"Mapkeyframe.cpp"
 			"MapLight.cpp"
 			"MapLightCone.cpp"
 			"MapLine.cpp"
@@ -104,12 +104,12 @@ BEGIN_SRC( WORLDCRAFT_SOURCE_FILES "Source Files" )
 			"MapSideList.cpp"
 			"MapSolid.cpp"
 			"MapSphere.cpp"
-			"MapSprite.cpp"
+			"Mapsprite.cpp"
 			"MapStudioModel.cpp"
-			"MapView.cpp"
+			"Mapview.cpp"
 			"MapView2D.cpp"
 			"MapView3D.cpp"
-			"MapWorld.cpp"
+			"Mapworld.cpp"
 			"Material.cpp"
 			"materialdlg.cpp"
 			"materialproxyfactory_wc.cpp"
@@ -160,7 +160,7 @@ BEGIN_SRC( WORLDCRAFT_SOURCE_FILES "Source Files" )
 			"Shell.cpp"
 			"ShellMessageWnd.cpp"
 			"Splash.cpp"
-			"Sprite.cpp"
+			"sprite.cpp"
 			"SSolid.cpp"
 			"StartupDlg.cpp"
 			"StdAfx.cpp" # Create precomp: stdafx.h
@@ -219,35 +219,35 @@ BEGIN_SRC( WORLDCRAFT_HEADER_FILES "Header Files" )
 			"../common/builddisp.h"
 			"../common/disp_common.h"
 			"../common/ivraddll.h"
-			"../common/KeyFrame/keyframe.h"
+			"../common/keyframe/keyframe.h"
 			"../engine/cache.h"
 			"../game_shared/bone_setup.h"
 			"../public/amd3dx.h"
 			"../public/arraystack.h"
 			"../public/basetypes.h"
-			"../public/BSPFILE.H"
+			"../public/bspfile.h"
 			"../public/bspflags.h"
 			"../public/bumpvects.h"
 			"../public/cache_user.h"
 			"../public/ChunkFile.h"
 			"../public/cmodel.h"
-			"../public/CollisionUtils.h"
+			"../public/collisionutils.h"
 			"../public/const.h"
-			"../public/FileSystem.h"
-			"../public/ImageLoader.h"
+			"../public/filesystem.h"
+			"../public/imageloader.h"
 			"../public/interface.h"
-			"../public/MATHLIB.H"
+			"../public/mathlib.h"
 			"../public/NTree.h"
 			"../public/plane.h"
 			"../public/s3_intrf.h"
 			"../public/studio.h"
-			"../public/TGALoader.h"
+			"../public/tgaloader.h"
 			"../public/TokenReader.h"
-			"../public/UtlBuffer.h"
+			"../public/utlbuffer.h"
 			"../public/utllinkedlist.h"
-			"../public/UtlMemory.h"
+			"../public/utlmemory.h"
 			"../public/utlrbtree.h"
-			"../public/UtlVector.h"
+			"../public/utlvector.h"
 			"../public/vector.h"
 			"../public/vector2d.h"
 			"../public/vector4d.h"
@@ -314,7 +314,7 @@ BEGIN_SRC( WORLDCRAFT_HEADER_FILES "Header Files" )
 			"IEditorTexture.h"
 			"InputOutput.h"
 			"Keyboard.h"
-			"KeyValues.h"
+			"keyvalues.h"
 			"ListBoxEx.h"
 			"MainFrm.h"
 			"MapAlignedBox.h"
@@ -333,7 +333,7 @@ BEGIN_SRC( WORLDCRAFT_HEADER_FILES "Header Files" )
 			"MapFace.h"
 			"MapGroup.h"
 			"MapInfoDlg.h"
-			"MapKeyFrame.h"
+			"Mapkeyframe.h"
 			"MapLight.h"
 			"MapLightCone.h"
 			"MapLine.h"
@@ -345,7 +345,7 @@ BEGIN_SRC( WORLDCRAFT_HEADER_FILES "Header Files" )
 			"MapSideList.h"
 			"MapSolid.h"
 			"MapSphere.h"
-			"MapSprite.h"
+			"Mapsprite.h"
 			"MapStudioModel.h"
 			"MapView.h"
 			"MapView2D.h"
@@ -408,7 +408,7 @@ BEGIN_SRC( WORLDCRAFT_HEADER_FILES "Header Files" )
 			"Shell.h"
 			"ShellMessageWnd.h"
 			"Splash.h"
-			"Sprite.h"
+			"sprite.h"
 			"SSolid.h"
 			"StartupDlg.h"
 			"StatusBarIDs.h"

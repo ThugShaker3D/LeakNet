@@ -24,7 +24,7 @@
 #include	"ai_node.h"
 #include	"ai_hull.h"
 #include	"ai_hint.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"ai_navigator.h"
 //#include	"hl1_npc_controller.h"
 #include	"ai_basenpc_flyer.h"
@@ -40,7 +40,7 @@
 #include	"engine/IEngineSound.h"
 #include	"ammodef.h"
 #include	"sprite.h"
-#include	"AI_MoveProbe.h"
+#include	"ai_moveprobe.h"
 
 
 //=========================================================

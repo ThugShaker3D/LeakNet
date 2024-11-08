@@ -5,9 +5,9 @@ BEGIN_SRC( VTF2TGA_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/ImageLoader.cpp"
-			"${SRCDIR}/public/Mathlib.cpp"
-			"${SRCDIR}/public/TGAWriter.cpp"
+			"${SRCDIR}/public/imageloader.cpp"
+			"${SRCDIR}/public/mathlib.cpp"
+			"${SRCDIR}/public/tgawriter.cpp"
 			"${SRCDIR}/public/utlbuffer.cpp"
 
 			"vtf2tga.cpp"
@@ -20,8 +20,8 @@ BEGIN_SRC( VTF2TGA_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/ImageLoader.h"
-			"${SRCDIR}/public/TGAWriter.h"
+			"${SRCDIR}/public/imageloader.h"
+			"${SRCDIR}/public/tgawriter.h"
 		#}
 	)
 END_SRC( VTF2TGA_HEADER_FILES "Header Files" )

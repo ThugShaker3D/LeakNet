@@ -60,16 +60,16 @@ BEGIN_SRC( CLIENT_BASE_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/characterset.cpp" # Noprecomp?
 			"${SRCDIR}/public/checksum_crc.cpp" # Noprecomp?
 			"${SRCDIR}/public/client_class.cpp" # Noprecomp?
-			"${SRCDIR}/public/CollisionUtils.cpp" # Noprecomp?
+			"${SRCDIR}/public/collisionutils.cpp" # Noprecomp?
 			"${SRCDIR}/public/convar.cpp" # Noprecomp?
 			"${SRCDIR}/public/crtmemdebug.cpp" # Noprecomp?
 			"${SRCDIR}/public/dt_recv.cpp" # Noprecomp?
 			"${SRCDIR}/public/filesystem_helpers.cpp" # Noprecomp?
-			"${SRCDIR}/public/ImageLoader.cpp" # Noprecomp?
+			"${SRCDIR}/public/imageloader.cpp" # Noprecomp?
 			"${SRCDIR}/public/interface.cpp" # Noprecomp?
-			"${SRCDIR}/public/Mathlib.cpp" # Noprecomp?
+			"${SRCDIR}/public/mathlib.cpp" # Noprecomp?
 			"${SRCDIR}/public/measure_section.cpp" # Noprecomp?
-			"${SRCDIR}/public/MemPool.cpp" # Noprecomp?
+			"${SRCDIR}/public/mempool.cpp" # Noprecomp?
 			"${SRCDIR}/public/mem_fgets.cpp" # Noprecomp?
 			"${SRCDIR}/public/networkvar.cpp" # Noprecomp?
 			"${SRCDIR}/public/rope_physics.cpp" # Noprecomp?
@@ -80,7 +80,7 @@ BEGIN_SRC( CLIENT_BASE_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/TGALoader.cpp" # Noprecomp?
 			"${SRCDIR}/public/tier0/memoverride.cpp" # Noprecomp?
 			"${SRCDIR}/public/UserCmd.cpp"
-			"${SRCDIR}/public/UtlBuffer.cpp" # Noprecomp?
+			"${SRCDIR}/public/utlbuffer.cpp" # Noprecomp?
 			"${SRCDIR}/public/utlsymbol.cpp" # Noprecomp?
 			"${SRCDIR}/public/vallocator.cpp" # Noprecomp?
 			"${SRCDIR}/public/vmatrix.cpp" # Noprecomp?
@@ -99,12 +99,12 @@ BEGIN_SRC( CLIENT_BASE_SOURCE_FILES "Source Files" )
 			"cliententitylist.cpp"
 			"ClientLeafSystem.cpp"
 			"clientmode_shared.cpp"
-			"ClientShadowMgr.cpp"
+			"Clientshadowmgr.cpp"
 			"clientsideeffects.cpp"
 			"clientsideeffects_test.cpp"
 			"client_thinklist.cpp"
-			"c_AI_BaseHumanoid.cpp"
-			"c_AI_BaseNPC.cpp"
+			"c_ai_basehumanoid.cpp"
+			"c_ai_basenpc.cpp"
 			"c_baseanimating.cpp"
 			"c_baseanimatingoverlay.cpp"
 			"c_basecombatcharacter.cpp"
@@ -144,7 +144,7 @@ BEGIN_SRC( CLIENT_BASE_SOURCE_FILES "Source Files" )
 			"c_sun.cpp"
 			"c_team.cpp"
 			"c_terrainmodmgr.cpp"
-			"C_TestTraceline.cpp"
+			"C_testtraceline.cpp"
 			"c_test_proxytoggle.cpp"
 			"c_user_message_register.cpp"
 			"c_vguiscreen.cpp"
@@ -219,7 +219,7 @@ BEGIN_SRC( CLIENT_BASE_SOURCE_FILES "Source Files" )
 			"TimeMaterialProxy.cpp"
 			"toggletextureproxy.cpp"
 			"train.cpp"
-			"vgui_BasePanel.cpp"
+			"vgui_basepanel.cpp"
 			"vgui_bitmapbutton.cpp"
 			"vgui_bitmapimage.cpp"
 			"vgui_BudgetBarGraphPanel.cpp"
@@ -273,7 +273,7 @@ BEGIN_SRC( CLIENT_BASE_SOURCE_FILES "Source Files" )
 			"c_particle_fire.cpp"
 			"c_particle_smokegrenade.cpp"
 			"c_smoke_trail.cpp"
-			"c_SmokeStack.cpp"
+			"c_smokestack.cpp"
 			"c_splash.cpp"
 			"c_steamjet.cpp"
 			"c_te.cpp"
@@ -316,7 +316,7 @@ BEGIN_SRC( CLIENT_BASE_SOURCE_FILES "Source Files" )
 			"c_te_spritespray.cpp"
 			"c_te_textmessage.cpp"
 			"c_te_worlddecal.cpp"
-			"C_TestTraceline.cpp"
+			"C_testtraceline.cpp"
 			"c_tracer.cpp"
 			"fx.cpp"
 			"fx_discreetline.cpp"
@@ -349,7 +349,7 @@ BEGIN_SRC( CLIENT_BASE_SOURCE_FILES "Source Files" )
 	)
 
 	SRC_GRP(
-		SUBGROUP "TF2 DLL//TF2 Movement"
+		SUBGROUP "TF2 DLL//TF2 movement"
 		SOURCES
 		#{
 			"${SRCDIR}/game_shared/tf2/tf_gamemovement_sapper.h"
@@ -446,9 +446,9 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/basetypes.h"
 			"${SRCDIR}/public/bitbuf.h"
 			"${SRCDIR}/public/bitvec.h"
-			"${SRCDIR}/public/BSPFILE.H"
+			"${SRCDIR}/public/bspfile.h"
 			"${SRCDIR}/public/bspflags.h"
-			"${SRCDIR}/public/BSPTreeData.h"
+			"${SRCDIR}/public/bsptreedata.h"
 			"${SRCDIR}/public/bumpvects.h"
 			"${SRCDIR}/public/cache_user.h"
 			"${SRCDIR}/public/cdll_int.h"
@@ -459,7 +459,7 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/client_command.h"
 			"${SRCDIR}/public/client_textmessage.h"
 			"${SRCDIR}/public/cmodel.h"
-			"${SRCDIR}/public/CollisionUtils.h"
+			"${SRCDIR}/public/collisionutils.h"
 			"${SRCDIR}/public/Color.h"
 			"${SRCDIR}/public/commonmacros.h"
 			"${SRCDIR}/public/const.h"
@@ -474,18 +474,18 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/dt_send.h"
 			"${SRCDIR}/public/edict.h"
 			"${SRCDIR}/public/engine/IClientLeafSystem.h"
-			"${SRCDIR}/public/engine/ICollideable.h"
+			"${SRCDIR}/public/engine/icollideable.h"
 			"${SRCDIR}/public/engine/IEngineSound.h"
 			"${SRCDIR}/public/engine/IEngineTrace.h"
-			"${SRCDIR}/public/engine/IShadowMgr.h"
+			"${SRCDIR}/public/engine/ishadowmgr.h"
 			"${SRCDIR}/public/engine/IStaticPropMgr.h"
 			"${SRCDIR}/public/engine/ivdebugoverlay.h"
 			"${SRCDIR}/public/engine/ivmodelinfo.h"
-			"${SRCDIR}/public/engine/IVModelRender.h"
-			"${SRCDIR}/public/FileSystem.h"
+			"${SRCDIR}/public/engine/ivmodelrender.h"
+			"${SRCDIR}/public/filesystem.h"
 			"${SRCDIR}/public/filesystem_helpers.h"
 			"${SRCDIR}/public/fmtstr.h"
-			"${SRCDIR}/public/GameBSPFile.h"
+			"${SRCDIR}/public/gamebspfile.h"
 			"${SRCDIR}/public/gametrace.h"
 			"${SRCDIR}/public/globalvars_base.h"
 			"${SRCDIR}/public/icliententity.h"
@@ -500,22 +500,22 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/igamemovement.h"
 			"${SRCDIR}/public/IGameUIFuncs.h"
 			"${SRCDIR}/public/ihandleentity.h"
-			"${SRCDIR}/public/ImageLoader.h"
+			"${SRCDIR}/public/imageloader.h"
 			"${SRCDIR}/public/inetgraph.h"
-			"${SRCDIR}/public/INetworkStringTableClient.h"
+			"${SRCDIR}/public/inetworkstringtableclient.h"
 			"${SRCDIR}/public/interface.h"
 			"${SRCDIR}/public/iprediction.h"
 			"${SRCDIR}/public/irecipientfilter.h"
 			"${SRCDIR}/public/isaverestore.h"
 			"${SRCDIR}/public/iserverentity.h"
 			"${SRCDIR}/public/iservernetworkable.h"
-			"${SRCDIR}/public/ISpatialPartition.h"
-			"${SRCDIR}/public/IStudioRender.h"
+			"${SRCDIR}/public/ispatialpartition.h"
+			"${SRCDIR}/public/istudiorender.h"
 			"${SRCDIR}/public/ivguicenterprint.h"
 			"${SRCDIR}/public/ivrenderview.h"
 			"${SRCDIR}/public/kbutton.h"
 			"${SRCDIR}/public/keydefs.h"
-			"${SRCDIR}/public/KeyValues.h"
+			"${SRCDIR}/public/keyvalues.h"
 			"${SRCDIR}/public/materialsystem/imaterial.h"
 			"${SRCDIR}/public/materialsystem/imaterialproxy.h"
 			"${SRCDIR}/public/materialsystem/imaterialsystem.h"
@@ -523,17 +523,17 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/materialsystem/imaterialvar.h"
 			"${SRCDIR}/public/materialsystem/imesh.h"
 			"${SRCDIR}/public/materialsystem/itexture.h"
-			"${SRCDIR}/public/MATHLIB.H"
+			"${SRCDIR}/public/mathlib.h"
 			"${SRCDIR}/public/measure_section.h"
-			"${SRCDIR}/public/MemPool.h"
+			"${SRCDIR}/public/mempool.h"
 			"${SRCDIR}/public/mem_fgets.h"
 			"${SRCDIR}/public/model_types.h"
 			"${SRCDIR}/public/mouthinfo.h"
-			"${SRCDIR}/public/NetworkStringTableDefs.h"
+			"${SRCDIR}/public/networkstringtabledefs.h"
 			"${SRCDIR}/public/networkvar.h"
 			"${SRCDIR}/public/overlaytext.h"
 			"${SRCDIR}/public/physdll.h"
-			"${SRCDIR}/public/PixelWriter.h"
+			"${SRCDIR}/public/pixelwriter.h"
 			"${SRCDIR}/public/plane.h"
 			"${SRCDIR}/public/PlayerState.h"
 			"${SRCDIR}/public/processor_detect.h"
@@ -551,13 +551,13 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/smartptr.h"
 			"${SRCDIR}/public/soundflags.h"
 			"${SRCDIR}/public/soundinfo.h"
-			"${SRCDIR}/public/StringPool.h"
-			"${SRCDIR}/public/StringRegistry.h"
+			"${SRCDIR}/public/stringpool.h"
+			"${SRCDIR}/public/stringregistry.h"
 			"${SRCDIR}/public/string_t.h"
 			"${SRCDIR}/public/studio.h"
 			"${SRCDIR}/public/surfinfo.h"
 			"${SRCDIR}/public/terrainmod.h"
-			"${SRCDIR}/public/TGALoader.h"
+			"${SRCDIR}/public/tgaloader.h"
 			"${SRCDIR}/public/tier0/dbg.h"
 			"${SRCDIR}/public/tier0/fasttimer.h"
 			"${SRCDIR}/public/tier0/mem.h"
@@ -569,18 +569,18 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/touchlist.h"
 			"${SRCDIR}/public/usercmd.h"
 			"${SRCDIR}/public/utlbidirectionalset.h"
-			"${SRCDIR}/public/UtlBuffer.h"
+			"${SRCDIR}/public/utlbuffer.h"
 			"${SRCDIR}/public/utldict.h"
 			"${SRCDIR}/public/utlfixedlinkedlist.h"
 			"${SRCDIR}/public/utlfixedmemory.h"
 			"${SRCDIR}/public/utllinkedlist.h"
 			"${SRCDIR}/public/utlmap.h"
-			"${SRCDIR}/public/UtlMemory.h"
+			"${SRCDIR}/public/utlmemory.h"
 			"${SRCDIR}/public/utlmultilist.h"
 			"${SRCDIR}/public/utlpriorityqueue.h"
 			"${SRCDIR}/public/utlrbtree.h"
 			"${SRCDIR}/public/utlsymbol.h"
-			"${SRCDIR}/public/UtlVector.h"
+			"${SRCDIR}/public/utlvector.h"
 			"${SRCDIR}/public/vallocator.h"
 			"${SRCDIR}/public/vcollide.h"
 			"${SRCDIR}/public/vcollide_parse.h"
@@ -649,7 +649,7 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"clientsideeffects.h"
 			"client_thinklist.h"
 			"cl_animevent.h"
-			"c_AI_BaseNPC.h"
+			"c_ai_basenpc.h"
 			"c_baseanimating.h"
 			"c_baseanimatingoverlay.h"
 			"c_basecombatcharacter.h"
@@ -720,7 +720,7 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"iclassmap.h"
 			"IClientEntityInternal.h"
 			"iclientmode.h"
-			"IClientShadowMgr.h"
+			"IClientshadowmgr.h"
 			"iclientvehicle.h"
 			"iconnectmsg.h"
 			"iconsole.h"
@@ -772,7 +772,7 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"text_message.h"
 			"toggletextureproxy.h"
 			"vguicenterprint.h"
-			"vgui_BasePanel.h"
+			"vgui_basepanel.h"
 			"vgui_bitmapbutton.h"
 			"vgui_BitmapImage.h"
 			"vgui_BitmapPanel.h"

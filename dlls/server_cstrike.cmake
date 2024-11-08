@@ -102,8 +102,8 @@ set(
 	"basegrenade_contact.cpp"
 	"basegrenade_timed.cpp"
 
-	"GrenadeThrown.cpp"
-	"GrenadeThrown.h"
+	"grenadethrown.cpp"
+	"grenadethrown.h"
 
 	"h_cycler.cpp"
 	"h_cycler.h"

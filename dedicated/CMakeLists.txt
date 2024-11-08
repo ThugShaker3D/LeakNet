@@ -6,16 +6,17 @@ BEGIN_SRC( DEDICATED_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/Mathlib.cpp"
-			"conproc.cpp"
+			"${SRCDIR}/public/mathlib.cpp"
+
+			"$<${IS_WINDOWS}:conproc.cpp>"
 			"filesystem.cpp"
 			"launcher_int.cpp"
 			"sys_common.cpp"
 			"$<${IS_LINUX}:sys_linux.cpp>"
-			"sys_windows.cpp"
+			"$<${IS_WINDOWS}:sys_windows.cpp>"
 
 			"dedicated.rc"
-			"NetGame.ico"
+			"netgame.ico"
 		#}
 	)
 END_SRC( DEDICATED_SOURCE_FILES "Source Files" )
@@ -31,11 +32,12 @@ BEGIN_SRC( DEDICATED_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/dll_state.h"
 			"${SRCDIR}/public/engine_launcher_api.h"
 			"${SRCDIR}/public/exefuncs.h"
-			"${SRCDIR}/public/FileSystem.h"
+			"${SRCDIR}/public/filesystem.h"
 			"${SRCDIR}/public/icvar.h"
 			"${SRCDIR}/public/interface.h"
 			"${SRCDIR}/public/launcher_int.h"
 			"${SRCDIR}/public/tier0/vcrmode.h"
+
 			"callbacks.h"
 			"conproc.h"
 			"dedicated.h"
@@ -75,4 +77,7 @@ target_link_libraries(
 	"$<${IS_WINDOWS}:odbc32>"
 	"$<${IS_WINDOWS}:odbccp32>"
 	"$<${IS_WINDOWS}:winmm>"
+
+	"$<${IS_LINUX}:tier0>"
+	"$<${IS_LINUX}:vstdlib>"
 )

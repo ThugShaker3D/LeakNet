@@ -25,7 +25,7 @@
 #include	"ai_hull.h"
 #include	"ai_hint.h"
 #include	"ai_memory.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"ai_motor.h"
 #include	"hl1_npc_barney.h"
 #include	"soundent.h"
@@ -39,7 +39,7 @@
 #include	"vstdlib/random.h"
 #include	"engine/IEngineSound.h"
 #include	"ammodef.h"
-#include	"AI_Behavior_Follow.h"
+#include	"ai_behavior_follow.h"
 #include	"AI_Criteria.h"
 
 #define BA_ATTACK	"BA_ATTACK"

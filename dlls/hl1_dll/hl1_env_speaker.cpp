@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include "player.h"
 #include "mathlib.h"
-#include "AI_Speech.h"
+#include "ai_speech.h"
 #include "stringregistry.h"
 #include "gamerules.h"
 #include "game.h"

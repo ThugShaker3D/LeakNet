@@ -5,7 +5,7 @@ BEGIN_SRC( TRACKERNET_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"../../public/MemPool.cpp"
+			"../../public/mempool.cpp"
 			"../../common/GameUI/Random.cpp"
 			"../../public/interface.cpp"
 			"../common/CompletionEvent.cpp"
@@ -28,7 +28,7 @@ BEGIN_SRC( TRACKERNET_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"../../public/MemPool.h"
+			"../../public/mempool.h"
 			"../../common/GameUI/Random.h"
 			"../../public/interface.h"
 			"../common/IceKey.H"

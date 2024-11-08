@@ -5,12 +5,12 @@ BEGIN_SRC( TRACKERTEST_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			#"${SRCDIR}/common/MemPool.cpp"
+			#"${SRCDIR}/common/mempool.cpp"
 			#"${SRCDIR}/common/Random.cpp"
 			"${SRCDIR}/public/interface.cpp"
 
 			"DebugTimer.cpp"
-			"KeyValues.cpp"
+			"keyvalues.cpp"
 			"LoadTestApp.cpp"
 			"main.cpp"
 			"User.cpp"
@@ -24,12 +24,12 @@ BEGIN_SRC( TRACKERTEST_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			#"${SRCDIR}/common/MemPool.h"
+			#"${SRCDIR}/common/mempool.h"
 			#"${SRCDIR}/common/Random.h"
 			"${SRCDIR}/public/interface.h"
 			"${SRCDIR}/Tracker/common/DebugTimer.h"
 
-			"KeyValues.h"
+			"keyvalues.h"
 			"LoadTestApp.h"
 			"User.h"
 			"UserDatabase.h"

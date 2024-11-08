@@ -10,7 +10,7 @@ BEGIN_SRC( SERVERBROWSER_SOURCE_FILES "Source Files" )
 
 			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/UtlBuffer.cpp"
+			"${SRCDIR}/public/utlbuffer.cpp"
 			"${SRCDIR}/public/utlsymbol.cpp"
 
 			"${SRCDIR}/Tracker/common/msgbuffer.cpp"
@@ -49,7 +49,7 @@ BEGIN_SRC( SERVERBROWSER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/common/ServerBrowser/IServerBrowser.h"
 
 			"${SRCDIR}/public/interface.h"
-			"${SRCDIR}/public/UtlBuffer.h"
+			"${SRCDIR}/public/utlbuffer.h"
 			"${SRCDIR}/public/utllinkedlist.h"
 
 			"${SRCDIR}/Tracker/common/IGameList.h"

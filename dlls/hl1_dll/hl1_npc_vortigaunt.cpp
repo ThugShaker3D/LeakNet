@@ -11,7 +11,7 @@
 #include "ai_default.h"
 #include "ai_schedule.h"
 #include "ai_hull.h"
-#include "AI_Route.h"
+#include "ai_route.h"
 #include "ai_squad.h"
 #include "npcevent.h"
 #include "gib.h"

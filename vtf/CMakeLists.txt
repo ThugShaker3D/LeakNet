@@ -32,10 +32,12 @@ target_compile_definitions(
 	vtf PRIVATE
 
 	fopen=dont_use_fopen
+
+	"$<${IS_LINUX}:IMAGE_LOADER_NO_DXTC>" # @TODO(SanyaSho): Linux support
 )
 
 target_link_libraries(
 	vtf PRIVATE
 
-	"${LIBCOMMON}/s3tc.lib"
+	"$<${IS_WINDOWS}:${LIBCOMMON}/s3tc.lib>"
 )

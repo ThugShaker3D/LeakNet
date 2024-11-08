@@ -6,7 +6,7 @@
 #include	"ai_hull.h"
 #include	"ai_hint.h"
 #include	"ai_memory.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"ai_senses.h"
 #include	"soundent.h"
 #include	"game.h"

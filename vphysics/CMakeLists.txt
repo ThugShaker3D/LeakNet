@@ -8,7 +8,7 @@ BEGIN_SRC( VPHYSICS_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/Mathlib.cpp"
+			"${SRCDIR}/public/mathlib.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
 			"${SRCDIR}/public/utlsymbol.cpp"
 
@@ -93,7 +93,7 @@ target_compile_definitions(
 	vphysics PRIVATE
 
 	VPHYSICS_EXPORTS
-	ENABLE_IVP_MOPP
+	"$<${IS_WINDOWS}:ENABLE_IVP_MOPP>"
 	strncpy=use_Q_strncpy_instead
 	_snprintf=use_Q_snprintf_instead
 	HAVANA_CONSTRAINTS
@@ -103,11 +103,11 @@ target_compile_definitions(
 target_link_libraries(
 	vphysics PRIVATE
 
-    havana_constraints
-    havok_mopp
-    hk_base
-    hk_math
-    ivp_compact_builder
-    ivp_physics
+	havana_constraints
+	"$<${IS_WINDOWS}:havok_mopp>"
+	hk_math
+	hk_base
+	ivp_compact_builder
+	ivp_physics
 )
 

@@ -24,7 +24,7 @@
 #include	"ai_node.h"
 #include	"ai_hull.h"
 #include	"ai_hint.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"hl1_npc_scientist.h"
 #include	"soundent.h"
 #include	"game.h"
@@ -34,7 +34,7 @@
 #include	"animation.h"
 #include	"engine/IEngineSound.h"
 #include	"ai_navigator.h"
-#include	"AI_Behavior_Follow.h"
+#include	"ai_behavior_follow.h"
 #include	"AI_Criteria.h"
 #include	"doors.h"
 

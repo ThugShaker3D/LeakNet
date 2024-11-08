@@ -26,7 +26,7 @@
 #include	"ai_node.h"
 #include	"ai_hull.h"
 #include	"ai_hint.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"hl1_npc_gargantua.h"
 #include	"soundent.h"
 #include	"game.h"

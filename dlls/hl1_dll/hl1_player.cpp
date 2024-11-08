@@ -15,7 +15,7 @@
 #include "igamemovement.h"
 #include "ai_hull.h"
 #include "hl2_shareddefs.h"
-#include "func_monitor.h"
+#include "Func_Monitor.h"
 #include "Point_Camera.h"
 #include "ndebugoverlay.h"
 #include "globals.h"

@@ -15,17 +15,13 @@
 #ifndef HL1_AI_BASENPC_H
 #define HL1_AI_BASENPC_H
 
-#pragma warning(push)
-#include <set>
-#pragma warning(pop)
-
 #ifdef _WIN32
 #pragma once
 #endif
 
-
 #include "ai_basenpc.h"
 #include "ai_motor.h"
+
 //=============================================================================
 // >> CHL1NPCTalker
 //=============================================================================
@@ -34,7 +30,7 @@ class CHL1BaseNPC : public CAI_BaseNPC
 {
 public:
 	DECLARE_CLASS( CHL1BaseNPC, CAI_BaseNPC );
-	
+
 	CHL1BaseNPC( void )
 	{
 

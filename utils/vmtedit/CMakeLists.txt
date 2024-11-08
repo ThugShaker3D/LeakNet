@@ -19,7 +19,7 @@ BEGIN_SRC( VMTEDIT_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/FileSystem.h"
+			"${SRCDIR}/public/filesystem.h"
 			"${SRCDIR}/public/interface.h"
 
 			"${SRCDIR}/utils/common/cmdlib.h"

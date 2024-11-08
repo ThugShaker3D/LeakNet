@@ -6,7 +6,7 @@
 #include	"ai_node.h"
 #include	"ai_hull.h"
 #include	"ai_hint.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"ai_senses.h"
 #include	"hl1_npc_hgrunt.h"
 #include	"soundent.h"

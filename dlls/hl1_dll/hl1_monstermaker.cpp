@@ -8,7 +8,7 @@
 
 #include "cbase.h"
 #include "entityapi.h"
-#include "EntityOutput.h"
+#include "entityoutput.h"
 #include "ai_basenpc.h"
 #include "hl1_monstermaker.h"
 #include "TemplateEntities.h"

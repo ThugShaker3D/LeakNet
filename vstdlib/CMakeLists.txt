@@ -24,7 +24,7 @@ BEGIN_SRC( VSTDLIB_HEADER_FILES "Public Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/vstdlib/ICommandLine.h"
+			"${SRCDIR}/public/vstdlib/icommandline.h"
 			"${SRCDIR}/public/vstdlib/IKeyValuesSystem.h"
 			"${SRCDIR}/public/vstdlib/random.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
@@ -45,12 +45,4 @@ target_compile_definitions(
 	vstdlib PRIVATE
 
 	VSTDLIB_DLL_EXPORT
-)
-
-target_link_libraries(
-	vstdlib PRIVATE
-)
-
-target_link_libraries(
-	vstdlib PRIVATE
 )
