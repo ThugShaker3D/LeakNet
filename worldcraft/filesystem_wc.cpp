@@ -50,14 +50,14 @@ static bool StripLastDir( char *dirName )
 static bool FileSystem_LoadDLL( const char *basegamedir )
 {
 	CSysModule *pModule;
-	pModule = Sys_LoadModule( "filesystem_stdio" );
+	pModule = Sys_LoadModule( "filesystem_stdio" DLL_EXT_STRING );
 	Assert( pModule );
 	if( !pModule )
 	{
 		return false;
 	}
 
-	g_pFileSystemFactory = Sys_GetFactory( "filesystem_stdio" );
+	g_pFileSystemFactory = Sys_GetFactory( "filesystem_stdio" DLL_EXT_STRING );
 	if( !g_pFileSystemFactory )
 	{
 		return false;

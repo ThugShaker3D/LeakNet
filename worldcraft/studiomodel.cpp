@@ -251,14 +251,14 @@ bool StudioModel::Initialize()
 	}
 
 	CSysModule *studioRenderDLL = NULL;
-	studioRenderDLL = Sys_LoadModule( "StudioRender.dll" );
+	studioRenderDLL = Sys_LoadModule( "studiorender" DLL_EXT_STRING );
 	if( !studioRenderDLL )
 	{
-		Msg( mwWarning, "Can't load StudioRender.dll" );
+		Msg( mwWarning, "Can't load studiorender%s", DLL_EXT_STRING );
 		return false;
 	}
 
-	CreateInterfaceFn studioRenderFactory = Sys_GetFactory( "StudioRender.dll" );
+	CreateInterfaceFn studioRenderFactory = Sys_GetFactory( "studiorender" DLL_EXT_STRING );
 	if (!studioRenderFactory )
 	{
 		Msg( mwWarning, "Can't get studio render factory" );
@@ -268,38 +268,38 @@ bool StudioModel::Initialize()
 	m_pStudioRender = ( IStudioRender * )studioRenderFactory( STUDIO_RENDER_INTERFACE_VERSION, NULL );
 	if (!m_pStudioRender)
 	{
-		Msg( mwWarning, "Can't get version %s of StudioRender.dll", STUDIO_RENDER_INTERFACE_VERSION );
+		Msg( mwWarning, "Can't get version %s of studiorender%s", STUDIO_RENDER_INTERFACE_VERSION, DLL_EXT_STRING );
 		return false;
 	}
 
 	if( !m_pStudioRender->Init( g_MaterialSystemFactory, g_MaterialSystemClientFactory ) )
 	{
-		Msg( mwWarning, "Can't initialize StudioRender.dll" );
+		Msg( mwWarning, "Can't initialize studiorender%s", DLL_EXT_STRING );
 		m_pStudioRender = NULL;
 	}
 	UpdateStudioRenderConfig( false, false );
 
 	// VXP: Shared anim group routine
-	CSysModule *filesystemDLL = Sys_LoadModule( "filesystem_stdio.dll" );
+	CSysModule *filesystemDLL = Sys_LoadModule( "filesystem_stdio" DLL_EXT_STRING );
 	if( !filesystemDLL )
 	{
-		Msg( mwWarning, "Can't load filesystem_stdio.dll" );
+		Msg( mwWarning, "Can't load filesystem_stdio%s", DLL_EXT_STRING );
 		return false;
 	}
-	CSysModule *engineDLL = Sys_LoadModule( "engine.dll" );
+	CSysModule *engineDLL = Sys_LoadModule( "engine" DLL_EXT_STRING );
 	if( !engineDLL )
 	{
-		Msg( mwWarning, "Can't load engine.dll" );
+		Msg( mwWarning, "Can't load engine%s", DLL_EXT_STRING );
 		return false;
 	}
 
-	CreateInterfaceFn filesystemFactory = Sys_GetFactory( "filesystem_stdio.dll" );
+	CreateInterfaceFn filesystemFactory = Sys_GetFactory( "filesystem_stdio" DLL_EXT_STRING );
 	if ( !filesystemFactory )
 	{
 		Msg( mwWarning, "Can't get filesystem factory" );
 		return false;
 	}
-	CreateInterfaceFn engineFactory = Sys_GetFactory( "engine.dll" );
+	CreateInterfaceFn engineFactory = Sys_GetFactory( "engine" DLL_EXT_STRING );
 	if ( !engineFactory )
 	{
 		Msg( mwWarning, "Can't get engine factory" );
@@ -309,9 +309,10 @@ bool StudioModel::Initialize()
 	filesystem = ( IBaseFileSystem * )filesystemFactory( BASEFILESYSTEM_INTERFACE_VERSION, NULL );
 	if ( !filesystem )
 	{
-		Msg( mwWarning, "Can't get version %s of filesystem_stdio.dll", BASEFILESYSTEM_INTERFACE_VERSION );
+		Msg( mwWarning, "Can't get version %s of filesystem_stdio%s", BASEFILESYSTEM_INTERFACE_VERSION, DLL_EXT_STRING );
 		return false;
 	}
+
 	sharedmodelloader = ( ISharedModelLoader * )engineFactory( ISHAREDMODELLOADER_INTERFACE_VERSION, NULL );
 	if ( !sharedmodelloader )
 	{

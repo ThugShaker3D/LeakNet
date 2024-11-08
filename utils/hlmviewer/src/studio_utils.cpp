@@ -67,14 +67,14 @@ void StudioModel::Init()
 	// If they didn't specify -game on the command line, use VPROJECT.
 	CmdLib_InitFileSystem( workingdir, true );
 
-	studioRenderDLL = Sys_LoadModule( "StudioRender.dll" );
+	studioRenderDLL = Sys_LoadModule( "studiorender" DLL_EXT_STRING );
 	if( !studioRenderDLL )
 	{
 //		Msg( mwWarning, "Can't load StudioRender.dll\n" );
 		assert( 0 ); // garymcthack
 		return;
 	}
-	CreateInterfaceFn studioRenderFactory = Sys_GetFactory( "StudioRender.dll" );
+	CreateInterfaceFn studioRenderFactory = Sys_GetFactory( "studiorender" DLL_EXT_STRING );
 	if (!studioRenderFactory )
 	{
 //		Msg( mwWarning, "Can't get studio render factory\n" );
@@ -104,14 +104,14 @@ void StudioModel::Init()
 
 	// VXP: Shared anim group routine
 	// VXP: TODO: Refactor a little bit
-	filesystemDLL = Sys_LoadModule( "filesystem_stdio.dll" );
+	filesystemDLL = Sys_LoadModule( "filesystem_stdio" DLL_EXT_STRING );
 	if( !filesystemDLL )
 	{
 //		Msg( mwWarning, "Can't load filesystem_stdio.dll\n" );
 		assert( 0 ); // garymcthack
 		return;
 	}
-	engineDLL = Sys_LoadModule( "engine.dll" );
+	engineDLL = Sys_LoadModule( "engine" DLL_EXT_STRING );
 	if( !engineDLL )
 	{
 //		Msg( mwWarning, "Can't load engine.dll\n" );
@@ -119,14 +119,14 @@ void StudioModel::Init()
 		return;
 	}
 
-	CreateInterfaceFn filesystemFactory = Sys_GetFactory( "filesystem_stdio.dll" );
+	CreateInterfaceFn filesystemFactory = Sys_GetFactory( "filesystem_stdio" DLL_EXT_STRING );
 	if ( !filesystemFactory )
 	{
 //		Msg( mwWarning, "Can't get filesystem factory\n" );
 		assert( 0 ); // garymcthack
 		return;
 	}
-	CreateInterfaceFn engineFactory = Sys_GetFactory( "engine.dll" );
+	CreateInterfaceFn engineFactory = Sys_GetFactory( "engine" DLL_EXT_STRING );
 	if ( !engineFactory )
 	{
 //		Msg( mwWarning, "Can't get engine factory\n" );

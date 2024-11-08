@@ -833,10 +833,10 @@ bool GenerateQCFile2836(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_
 	//	IStudioRender	*StudioModel::m_pStudioRender = NULL;
 	/*	IStudioRender	*m_pStudioRender = NULL;
 		CSysModule *studioRenderDLL = NULL;
-		studioRenderDLL = Sys_LoadModule( "StudioRender.dll" );
+		studioRenderDLL = Sys_LoadModule( "studiorender" DLL_EXT_STRING );
 		if ( !studioRenderDLL )
 			Msg("Error loading module\n");
-		CreateInterfaceFn studioRenderFactory = Sys_GetFactory( "StudioRender.dll" );
+		CreateInterfaceFn studioRenderFactory = Sys_GetFactory( "studiorender" DLL_EXT_STRING );
 		if ( !studioRenderFactory )
 			Msg("Error loading interface\n");
 		m_pStudioRender = ( IStudioRender * )studioRenderFactory( STUDIO_RENDER_INTERFACE_VERSION, NULL );
@@ -2712,23 +2712,23 @@ int main( int argc, char **argv )
 	MathLib_Init(2.2f, 2.2f, 0.0f, 2.0f, false, false, false, false);
 
 
-	CSysModule *filesystemDLL = Sys_LoadModule( "filesystem_stdio.dll" );
+	CSysModule *filesystemDLL = Sys_LoadModule( "filesystem_stdio" DLL_EXT_STRING );
 	if ( !filesystemDLL )
 	{
 		return 1;
 	}
-	CSysModule *engineDLL = Sys_LoadModule( "engine.dll" );
+	CSysModule *engineDLL = Sys_LoadModule( "engine" DLL_EXT_STRING );
 	if ( !engineDLL )
 	{
 		return 1;
 	}
 
-	CreateInterfaceFn filesystemFactory = Sys_GetFactory( "filesystem_stdio.dll" );
+	CreateInterfaceFn filesystemFactory = Sys_GetFactory( "filesystem_stdio" DLL_EXT_STRING );
 	if ( !filesystemFactory )
 	{
 		return 1;
 	}
-	CreateInterfaceFn engineFactory = Sys_GetFactory( "engine.dll" );
+	CreateInterfaceFn engineFactory = Sys_GetFactory( "engine" DLL_EXT_STRING );
 	if ( !engineFactory )
 	{
 		return 1;

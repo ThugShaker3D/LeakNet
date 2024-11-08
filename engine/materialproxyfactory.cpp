@@ -16,7 +16,7 @@ IMaterialProxy *CMaterialProxyFactory::CreateProxy( const char *proxyName )
 {
 #if !defined( SWDS )
 	// assumes that the client.dll is already LoadLibraried
-	CreateInterfaceFn clientFactory = Sys_GetFactory( "client.dll" );
+	CreateInterfaceFn clientFactory = Sys_GetFactory( "client" DLL_EXT_STRING );
 	if( !clientFactory )
 	{
 		return NULL;

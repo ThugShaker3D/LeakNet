@@ -619,14 +619,14 @@ bool MaterialSystemApp::InitMaterialSystem()
 	char defaultShaderDLL[256];
 	if(!pShaderDLL)
 	{
-		strcpy(defaultShaderDLL, "shaderapidx9.dll");
+		strcpy(defaultShaderDLL, "shaderapidx9" DLL_EXT_STRING);
 		pShaderDLL = defaultShaderDLL;
 	}
 
-	m_pFileSystemDLL = Sys_LoadModule( "filesystem_stdio.dll" );
+	m_pFileSystemDLL = Sys_LoadModule( "filesystem_stdio" DLL_EXT_STRING );
 	if( !m_pFileSystemDLL )
 	{
-		return Sys_Error( "Can't load file system DLL (filesystem_stdio.dll)" );
+		return Sys_Error( "Can't load file system DLL (filesystem_stdio%s)", DLL_EXT_STRING );
 	}
 
 	if ( !strlen( modDir ) )

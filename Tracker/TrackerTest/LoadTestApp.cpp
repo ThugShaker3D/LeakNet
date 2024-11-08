@@ -75,8 +75,8 @@ void CLoadTestApp::Run()
 void CLoadTestApp::Initialize()
 {
 	// load interfaces
-	m_hTrackerDBG = Sys_LoadModule("TrackerDBG.dll");
-	m_hTrackerNET = Sys_LoadModule("TrackerNET.dll");
+	m_hTrackerDBG = Sys_LoadModule("TrackerDBG" DLL_EXT_STRING);
+	m_hTrackerNET = Sys_LoadModule("TrackerNET" DLL_EXT_STRING);
 
 	CreateInterfaceFn factory = Sys_GetFactory(m_hTrackerDBG);
 	g_pConsole = (IDebugConsole *)factory(DEBUGCONSOLE_INTERFACE_VERSION, NULL);

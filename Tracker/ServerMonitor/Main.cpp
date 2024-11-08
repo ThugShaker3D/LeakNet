@@ -38,20 +38,20 @@ CServerList *g_pServerList = NULL;
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
 	// load vgui
-	CSysModule *vguiModule = Sys_LoadModule("vgui2.dll");
-	CSysModule *fileSystemModule = Sys_LoadModule("filesystem_stdio.dll");
-	CSysModule *netModule = Sys_LoadModule("../friends/trackerNET.dll");
+	CSysModule *vguiModule = Sys_LoadModule("vgui2" DLL_EXT_STRING);
+	CSysModule *fileSystemModule = Sys_LoadModule("filesystem_stdio" DLL_EXT_STRING);
+	CSysModule *netModule = Sys_LoadModule("../Friends/TrackerNET" DLL_EXT_STRING);
 	CreateInterfaceFn vguiFactory = Sys_GetFactory(vguiModule);
 	CreateInterfaceFn netFactory = Sys_GetFactory(netModule);
 	CreateInterfaceFn fileSystemFactory = Sys_GetFactory(fileSystemModule);
 	if (!vguiFactory)
 	{
-		printf("Fatal error: Could not load vgui2.dll\n");
+		printf("Fatal error: Could not load vgui2%s\n", DLL_EXT_STRING);
 		return 2;
 	}
 	if (!netFactory)
 	{
-		printf("Fatal error: Could not load trackerNET.dll\n");
+		printf("Fatal error: Could not load TrackerNET%s\n", DLL_EXT_STRING);
 		return 3;
 	}
 

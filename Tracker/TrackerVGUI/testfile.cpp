@@ -31,29 +31,29 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	int nReturnCode = ::WSAStartup(MAKEWORD(2, 0), &wsaData);
 
 	// Load vgui
-	CSysModule *vguiModule = Sys_LoadModule("bin/vgui2.dll");
+	CSysModule *vguiModule = Sys_LoadModule("bin/vgui2" DLL_EXT_STRING);
 	if (!vguiModule)
 	{
-		vguiModule = Sys_LoadModule("vgui2.dll");
+		vguiModule = Sys_LoadModule("vgui2" DLL_EXT_STRING);
 	}
 
 	CreateInterfaceFn vguiFactory = Sys_GetFactory(vguiModule);
 	if (!vguiFactory)
 	{
-		printf("Fatal error: Could not load vgui2.dll\n");
+		printf("Fatal error: Could not load vgui2%s\n", DLL_EXT_STRING);
 		return 2;
 	}	  
 
-	CSysModule *filesystemModule = Sys_LoadModule("bin/filesystem_stdio.dll");
+	CSysModule *filesystemModule = Sys_LoadModule("bin/filesystem_stdio" DLL_EXT_STRING);
 	if (!filesystemModule)
 	{
-		filesystemModule = Sys_LoadModule("filesystem_stdio.dll");
+		filesystemModule = Sys_LoadModule("filesystem_stdio" DLL_EXT_STRING);
 	}
 
 	CreateInterfaceFn filesystemFactory = Sys_GetFactory(filesystemModule);
 	if (!filesystemFactory)
 	{
-		printf("Fatal error: Could not load bin/filesystem_stdio.dll\n");
+		printf("Fatal error: Could not load bin/filesystem_stdio%s\n", DLL_EXT_STRING);
 		return 2;
 	}	  
 

@@ -24,15 +24,15 @@ void InitStudioRender( void )
 		return;
 	Assert( g_MatSysFactory );
 
-	g_pStudioRenderModule = Sys_LoadModule( "StudioRender.dll" );
+	g_pStudioRenderModule = Sys_LoadModule( "studiorender" DLL_EXT_STRING );
 	if( !g_pStudioRenderModule )
 	{
-		Error( "Can't load StudioRender.dll\n" );
+		Error( "Can't load studiorender%s\n", DLL_EXT_STRING );
 	}
 	CreateInterfaceFn studioRenderFactory = Sys_GetFactory( g_pStudioRenderModule );
 	if (!studioRenderFactory )
 	{
-		Error( "Can't get factory for StudioRender.dll\n" );
+		Error( "Can't get factory for studiorender%s\n", DLL_EXT_STRING );
 	}
 	g_pStudioRender = ( IStudioRender * )studioRenderFactory( STUDIO_RENDER_INTERFACE_VERSION, NULL );
 	if (!g_pStudioRender)
