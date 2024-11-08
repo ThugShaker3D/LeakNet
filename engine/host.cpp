@@ -1373,10 +1373,10 @@ void _Host_RunFrame (float time)
 	float time_since_last_tick = host_remainder;
 #ifndef SWDS
 	if ( !demo->IsPlaybackPaused() )
+#endif
 	{
 		time_since_last_tick += host_frametime;
 	}
-#endif
 	float extramousetime = 0.0f;
 
 	int numticks = 0;
