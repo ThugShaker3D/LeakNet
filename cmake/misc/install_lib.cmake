@@ -149,29 +149,6 @@ function( add_object )
 		message( FATAL_ERROR "Missing TARGET!" )
 	endif()
 
-	# This is an incredible hack, but it allows for targets to specify exclude lists
-	# This allows us to emulate -$File and such from VPC
-
-	if( SHARED_ARGS_EXCLUDE_COMPILE_DEFINITIONS )
-		message( STATUS "DEBUG: SHARED_ARGS_EXCLUDE_COMPILE_DEFINITIONS: ${SHARED_ARGS_EXCLUDE_COMPILE_DEFINITIONS}" )
-	endif()
-
-	if( SHARED_ARGS_EXCLUDE_COMPILE_OPTIONS )
-		message( STATUS "DEBUG: SHARED_ARGS_EXCLUDE_COMPILE_OPTIONS: ${SHARED_ARGS_EXCLUDE_COMPILE_OPTIONS}" )
-	endif()
-
-	if( SHARED_ARGS_EXCLUDE_SOURCE )
-		message( STATUS "DEBUG: SHARED_ARGS_EXCLUDE_SOURCE: ${SHARED_ARGS_EXCLUDE_SOURCE}" )
-	endif()
-
-	if( SHARED_ARGS_EXCLUDE_INCLUDE_DIRS )
-		message( STATUS "DEBUG: SHARED_ARGS_EXCLUDE_INCLUDE_DIRS: ${SHARED_ARGS_EXCLUDE_INCLUDE_DIRS}" )
-	endif()
-
-	if( SHARED_ARGS_EXCLUDE_LIB )
-		message( STATUS "DEBUG: SHARED_ARGS_EXCLUDE_LIB: ${SHARED_ARGS_EXCLUDE_LIB}" )
-	endif()
-
 	if( SHARED_ARGS_EXECUTABLE )
 		# add_executable
 		cmake_parse_arguments(
@@ -256,7 +233,7 @@ function( add_object )
 			set( NEW_PROPERTY_FOLDER "Static Libs" )
 		endif()
 
-		if( NOT SHARED_ARGS_NO_STRIP AND NOT SHADER_ARGS_STATIC )
+		if( NOT SHARED_ARGS_NO_STRIP AND NOT SHARED_ARGS_STATIC )
 			# Only applies to Linux and OSX
 			target_strip_symbols( ${SHARED_ARGS_TARGET} )
 		endif()
@@ -301,7 +278,7 @@ function( add_object )
 					    WORLD_READ WORLD_EXECUTE			#
 			)
 
-			if( NOT SHARED_ARGS_NO_STRIP )
+			if( NOT SHARED_ARGS_NO_STRIP AND NOT SHARED_ARGS_STATIC )
 				# DBG
 				install(
 					FILES "$<TARGET_FILE:${SHARED_ARGS_TARGET}>.dbg"
