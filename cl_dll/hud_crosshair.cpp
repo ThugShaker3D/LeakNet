@@ -64,22 +64,28 @@ void CHudCrosshair::Paint( void )
 	m_curViewOrigin = CurrentViewOrigin();
 
 	float x, y;
-	QAngle angles;
-	Vector forward;
-	Vector point, screen;
-
 	x = ScreenWidth()/2;
 	y = ScreenHeight()/2;
 
-	// this code is wrong
-	angles = m_curViewAngles + m_vecCrossHairOffsetAngle;
-	AngleVectors( angles, &forward );
-	VectorAdd( m_curViewOrigin, forward, point );
-	ScreenTransform( point, screen );
+	// MattB - m_vecCrossHairOffsetAngle is the autoaim angle.
+	// if we're not using autoaim, just draw in the middle of the 
+	// screen
+	if ( m_vecCrossHairOffsetAngle != vec3_angle )
+	{
+		QAngle angles;
+		Vector forward;
+		Vector point, screen;
 
-	x += 0.5f * screen[0] * ScreenWidth() + 0.5f;
-	y += 0.5f * screen[1] * ScreenHeight() + 0.5f;
-	
+		// this code is wrong
+		angles = m_curViewAngles + m_vecCrossHairOffsetAngle;
+		AngleVectors( angles, &forward );
+		VectorAdd( m_curViewOrigin, forward, point );
+		ScreenTransform( point, screen );
+
+		x += 0.5f * screen[0] * ScreenWidth() + 0.5f;
+		y += 0.5f * screen[1] * ScreenHeight() + 0.5f;
+	}
+
 	m_pCrosshair->DrawSelf( 
 		x - 0.5f * m_pCrosshair->Width(), 
 		y - 0.5f * m_pCrosshair->Height(),
