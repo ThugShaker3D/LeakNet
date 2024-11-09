@@ -63,7 +63,7 @@ if( ${IS_WINDOWS} )
 	)
 endif()
 
-parse_shaders( stdshader_hdr_dx9 "${STDSHADER_HDR_DX9_DIR}" "stdshader_hdr_dx9.txt" )
+parse_shaders( TARGET stdshader_hdr_dx9 WORKING_DIRECTORY "${STDSHADER_HDR_DX9_DIR}" FILE "stdshader_hdr_dx9.txt" )
 
 target_include_directories(
 	stdshader_hdr_dx9 PRIVATE

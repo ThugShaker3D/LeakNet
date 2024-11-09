@@ -51,7 +51,7 @@ add_object(
 	SOURCES ${STDSHADER_DX9_SOURCE_FILES} ${STDSHADER_DX9_HEADER_FILES}
 )
 
-parse_shaders( stdshader_dx9 "${STDSHADER_DX9_DIR}" "stdshader_dx9.txt" )
+parse_shaders( TARGET stdshader_dx9 WORKING_DIRECTORY "${STDSHADER_DX9_DIR}" FILE "stdshader_dx9.txt" )
 
 target_include_directories(
 	stdshader_dx9 PRIVATE

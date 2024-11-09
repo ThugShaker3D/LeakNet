@@ -48,7 +48,7 @@ add_object(
 	SOURCES ${STDSHADER_DBG_SOURCE_FILES} ${STDSHADER_DBG_HEADER_FILES}
 )
 
-parse_shaders( stdshader_dbg "${STDSHADER_DBG_DIR}" "stdshader_dbg.txt" )
+parse_shaders( TARGET stdshader_dbg WORKING_DIRECTORY "${STDSHADER_DBG_DIR}" FILE "stdshader_dbg.txt" )
 
 target_compile_definitions(
 	stdshader_dbg PRIVATE

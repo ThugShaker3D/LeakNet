@@ -62,7 +62,7 @@ add_object(
 	SOURCES ${STDSHADER_DX8_SOURCE_FILES} ${STDSHADER_DX8_HEADER_FILES}
 )
 
-parse_shaders( stdshader_dx8 "${STDSHADER_DX8_DIR}" "stdshader_dx8.txt" )
+parse_shaders( TARGET stdshader_dx8 WORKING_DIRECTORY "${STDSHADER_DX8_DIR}" FILE "stdshader_dx8.txt" )
 
 target_compile_definitions(
 	stdshader_dx8 PRIVATE
