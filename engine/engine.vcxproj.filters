@@ -1921,18 +1921,4 @@
     <Library Include="..\lib\public\tier0.lib" />
     <Library Include="..\lib\public\vtf.lib" />
   </ItemGroup>
-  <ItemGroup>
-    <CustomBuild Include="math.s">
-      <Filter>Source Files</Filter>
-    </CustomBuild>
-    <CustomBuild Include="sys_wina.s">
-      <Filter>Source Files</Filter>
-    </CustomBuild>
-    <CustomBuild Include="worlda.s">
-      <Filter>Source Files</Filter>
-    </CustomBuild>
-    <CustomBuild Include="audio\private\snd_mixa.s">
-      <Filter>.%255cAudio%255cPrivate\.%255cAudio%255cPrivate: Source</Filter>
-    </CustomBuild>
-  </ItemGroup>
 </Project>
