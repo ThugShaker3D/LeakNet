@@ -1,10 +1,10 @@
 // Vertex shaders
 
-BaseTimesLightmapWet.vsh
+basetimeslightmapwet.vsh
 BumpmappedEnvmap.vsh
 Cable.vsh
 //colorstreamtest.vsh
-Eyes.vsh
+eyes.vsh
 glowwarp.vsh
 HotSpotGlow.vsh
 JellyFish.vsh
@@ -104,7 +104,7 @@ Refract_ps11.psh
 WaterCheap_ps11.psh
 WaterCheap_ps14.psh
 
-BaseTimesLightmapWet.psh
+basetimeslightmapwet.psh
 BumpmappedEnvmap.psh
 BumpmappedLightmap_OverBright1.psh
 BumpmappedLightmap_OverBright2.psh

@@ -74,9 +74,11 @@ target_include_directories(
 target_compile_definitions(
 	stdshader_hdr_dx9 PRIVATE
 
+	HDR
+
 	fopen=dont_use_fopen
 
-	STDSHADER_DX9_DLL_EXPORT
+	stdshader_hdr_dx9_DLL_EXPORT
 )
 
 target_link_libraries(
