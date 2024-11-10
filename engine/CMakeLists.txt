@@ -187,6 +187,7 @@ BEGIN_SRC( ENGINE_SOURCE_FILES "Source Files" )
 			"$<$<NOT:${IS_DEDICATED}>:vgui_baseui_interface.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:vgui_DebugSystemPanel.cpp>" # !DEDICATED
 			"$<$<NOT:${IS_DEDICATED}>:vgui_int.cpp>" # !DEDICATED # NoPrecomp?
+			"vgui_intwrap2.cpp"
 			"$<$<NOT:${IS_DEDICATED}>:view.cpp>" # !DEDICATED
 			"voiceserver_impl.cpp"
 			"vprof_engine.cpp"
@@ -667,6 +668,7 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"$<$<NOT:${IS_DEDICATED}>:vgui_baseui_interface.h>" # !DEDICATED
 			"vgui_DebugSystemPanel.h"
 			"vgui_int.h"
+			"vgui_intwrap2.h"
 			"vid.h"
 			"view.h"
 			"vprof_engine.h"

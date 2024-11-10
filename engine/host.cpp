@@ -77,6 +77,7 @@
 #include "glquake.h"
 #include "staticpropmgr.h"
 #include "gameeventmanager.h"
+#include "vgui_intwrap2.h"
 
 
 int host_frameticks = 0;
@@ -2118,6 +2119,8 @@ bool Host_NewGame( char *mapName, bool loadGame, bool bBackgroundLevel )
 
 	if ( !SV_SpawnServer ( mapName, NULL ) )
 		return false;
+
+	ContinueLoadingProgressBar( "Server", 7, 0.f );
 
 	sv.m_bIsLevelMainMenuBackground = bBackgroundLevel;
 

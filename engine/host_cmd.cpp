@@ -34,6 +34,7 @@
 #include "profile.h"
 #include "proto_version.h"
 #include "cmd.h"
+#include "vgui_intwrap2.h"
 
 #ifdef _WIN32
 #include "sound.h"
@@ -358,11 +359,17 @@ void Host_Map_Helper( bool editmode, bool bBackground )
 		name[i-4] = 0;
 	}
 
+	VGuiWrap2_LoadingStarted( "level", name );
+
 	if ( !g_pVEngineServer->IsMapValid( name ) )
 	{
 		Warning( "map load failed: %s not found or invalid\n", name );
 		return;
 	}
+
+	StartLoadingProgressBar( "Server", 24 );
+	SetLoadingProgressBarStatusText( "#GameUI_StartingServer" );
+	ContinueLoadingProgressBar( "Server", 1, 0.f );
 
 	// Update whether we have a valid authentication cert
 	if ( ( svs.maxclients > 1 ) && !sv_lan.GetInt() )
@@ -375,6 +382,8 @@ void Host_Map_Helper( bool editmode, bool bBackground )
 
 	// If any test scripts are running, make them wait until the map is loaded.
 	GetTestScriptMgr()->SetWaitCheckPoint( "FinishedMapLoad" );
+
+	ContinueLoadingProgressBar( "Server", 11, 0.f );
 }
 
 /*

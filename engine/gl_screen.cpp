@@ -14,6 +14,7 @@
 #include "gl_matsysiface.h"
 #include "cdll_engine_int.h"
 #include "demo.h"
+#include "vgui_intwrap2.h"
 
 
 // In other C files.
@@ -98,11 +99,16 @@ void SCR_BeginLoadingPlaque (void)
 	SCR_CenterStringOff();
 
 	scr_drawloading = true;
-	SCR_UpdateScreen ();
-	SCR_UpdateScreen ();
+
+	StartLoadingProgressBar( "Connecting", 12 );
+	SetLoadingProgressBarStatusText( "#GameUI_EstablishingConnection" );
+
+	SCR_UpdateScreen();
 
 	scr_disabled_for_loading = true;
 	scr_disabled_time = realtime;
+
+	VGuiWrap2_LoadingStarted( "transition", "" );
 }
 
 //-----------------------------------------------------------------------------
@@ -112,6 +118,10 @@ void SCR_EndLoadingPlaque (void)
 {
 	scr_disabled_for_loading = false;
 	scr_drawloading = false;
+
+	//Con_ClearNotify();
+
+	VGuiWrap2_LoadingFinished( "transition", "" );
 }
 
 //-----------------------------------------------------------------------------

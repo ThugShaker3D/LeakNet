@@ -53,6 +53,9 @@ public:
 	virtual void StopProgressBar(bool bError, const char *failureReasonIfAny, const char *extendedReason) = 0;
 	virtual int  SetProgressBarStatusText(const char *statusText) = 0;
  
+	virtual void SetSecondaryProgressBar( float progress ) = 0;
+	virtual void SetSecondaryProgressBarText( const char *statusText ) = 0;
+
 	virtual void GetSteamPassword( const char *szAccountName, const char *szUserName ) = 0;
 
 	virtual void ValidateCDKey(bool force, bool inConnect) = 0;
@@ -61,7 +64,11 @@ public:
 	virtual bool IsInBackgroundLevel() = 0;
 };
 
+// SanyaSho: Interface change description
+// GameUI007 (GoldSRC) - No GetSteamPassword;IsInLevel;IsInBackgroundLevel
+// GameUI007 (LeakNet) - SetSecondaryProgressBar;SetSecondaryProgressBarText
+
 // the interface version is the number to call GameUI_GetInterface(int interfaceNumber) with
-#define GAMEUI_INTERFACE_VERSION "GameUI006"
+#define GAMEUI_INTERFACE_VERSION "GameUI007"
 
 #endif // IGAMEUI_H

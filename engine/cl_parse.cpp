@@ -55,6 +55,7 @@
 #include "dt_common_eng.h"
 #include "decal_private.h"
 #include "gameeventmanager.h"
+#include "vgui_intwrap2.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -651,6 +652,9 @@ qboolean CL_CheckCRCs( const char *pszMap )
 	CRC32_t clientDllCRC;  // Also, make sure client DLL is not hacked.
 	char szDllName[MAX_QPATH];    // Client side DLL being used.
 
+	ContinueLoadingProgressBar( "ClientConnect", 4, 0.f );
+	SetLoadingProgressBarStatusText( "#GameUI_CheckCRCs" );
+
 	// Don't verify CRC if we are running a local server (i.e., we are playing single player, or we are the server in multiplay
 	if ( sv.active ) // Single player
 		return true;
@@ -690,11 +694,11 @@ qboolean CL_CheckCRCs( const char *pszMap )
 
 	// Check to see that our copy of the client side dll matches the server's.
 	// Client side DLL  CRC check.
-	Q_snprintf( szDllName, sizeof( szDllName ), "bin\\client.dll");
+	Q_snprintf( szDllName, sizeof( szDllName ), "bin\\client" DLL_EXT_STRING );
 
 	if (!CRC_File( &clientDllCRC, szDllName) && !demo->IsPlayingBack() )
 	{
-		COM_ExplainDisconnection( true, "Couldn't CRC client side dll %s.\n", szDllName);
+		COM_ExplainDisconnection( true, "Couldn't CRC client side dll %s.\n", szDllName );
 		Host_Error( "Disconnected" );
 		return false;
 	}
@@ -726,6 +730,8 @@ Clean up and move to next part of sequence.
 */
 void CL_RegisterResources ( void )
 {
+	ContinueLoadingProgressBar( "ClientConnect", 8, 0.f );
+
 	// All done precaching.
 	host_state.worldmodel = cl.GetModel( 1 );
 	if ( !host_state.worldmodel )
@@ -800,6 +806,9 @@ void CL_ParseServerInfo (void)
 	int		i;
 
 	Con_DPrintf ("Serverinfo packet received.\n");
+
+	ContinueLoadingProgressBar( "ClientConnect", 3, 0.f );
+	SetLoadingProgressBarStatusText( "#GameUI_ParseServerInfo" );
 
 	// Reset client state
 	CL_ClearState();
@@ -880,6 +889,14 @@ void CL_ParseServerInfo (void)
 		skyname->SetValue( str );
 	}
 
+	if( cl.maxclients > 1 )
+	{
+		char lvl[ 256 ];
+		COM_FileBase( cl.levelname, lvl );
+
+		VGuiWrap2_LoadingStarted( "level", lvl );
+	}
+
 	// read server game event system CRC, 0 if no system used
 	CRC32_t	serverGameEventsCRC = MSG_ReadLong();
 
@@ -896,7 +913,8 @@ void CL_ParseServerInfo (void)
 		}
 	}
 
-	
+	ContinueLoadingProgressBar( "ClientConnect", 4, 0.f );
+	SetLoadingProgressBarStatusText( "#GameUI_CheckCRCs" );
 
 	// Verify the map and player .mdl crc's before requesting rest of signon
 	if ( !CL_CheckCRCs( cl.levelname ) )
@@ -910,6 +928,9 @@ void CL_ParseServerInfo (void)
 	// During a level transition the client remained active which could cause problems.
 	// knock it back down to 'connected'
 	cls.state = ca_connected;
+
+	// TODO: There's no "sendres" message anymore
+	//SetSecondaryProgressBar( 100.f );
 }
 
 //-----------------------------------------------------------------------------

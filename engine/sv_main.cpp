@@ -50,6 +50,7 @@
 #include "vstdlib/icommandline.h"
 #include "gameeventmanager.h"
 #include "enginebugreporter.h"
+#include "vgui_intwrap2.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -4170,12 +4171,18 @@ void SV_ActivateServer()
 {
 	int i;
 
+	ContinueLoadingProgressBar( "Server", 8, 0.f );
+
 	// Activate the DLL server code
 	serverGameDLL->ServerActivate( sv.edicts, sv.num_edicts, svs.maxclients );
+
+	ContinueLoadingProgressBar( "Server", 9, 0.f );
 
 	sv.active = true;
 	// all setup is completed, any further precache statements are errors
 	sv.state = ss_active;
+
+	ContinueLoadingProgressBar( "Server", 10, 0.f );
 	
 	// create a baseline for more efficient communications
 	SV_CreateBaseline();
@@ -4327,6 +4334,8 @@ int SV_SpawnServer( char *mapname, char *startspot )
 
 	skill.SetValue( (float)current_skill );
 
+	ContinueLoadingProgressBar( "Server", 2, 0.f );
+
 	//
 	// set up the new server
 	//
@@ -4412,6 +4421,8 @@ int SV_SpawnServer( char *mapname, char *startspot )
 	g_ServerGlobalVariables.tickcount = sv.tickcount;
 	g_ServerGlobalVariables.curtime = sv.gettime();
 
+	ContinueLoadingProgressBar( "Server", 3, 0.f );
+
 	// Load the world model.
 	Q_snprintf (sv.modelname,sizeof( sv.modelname ), "maps/%s.bsp", mapname );
 
@@ -4427,6 +4438,8 @@ int SV_SpawnServer( char *mapname, char *startspot )
 		sv.active = false;
 		return 0;
 	}
+
+	ContinueLoadingProgressBar( "Server", 4, 0.f );
 
 	if ( svs.maxclients > 1 )
 	{
@@ -4457,6 +4470,8 @@ int SV_SpawnServer( char *mapname, char *startspot )
 		host_state.worldmapCRC	= 0;
 		sv.clientSideDllCRC = 0;
 	}
+
+	ContinueLoadingProgressBar( "Server", 6, 0.f );
 
 	// Create network string tables ( including precache tables )
 	SV_CreateNetworkStringTables();

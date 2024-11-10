@@ -88,6 +88,8 @@ class CBaseUI;
 CBaseUI *g_pBaseUI = NULL;
 static CBaseUI g_BaseUI;
 
+bool m_bConsoleShowing;
+
 extern CreateInterfaceFn g_AppSystemFactory;
 
 
@@ -125,6 +127,8 @@ CBaseUI::CBaseUI()
 	g_pBaseUI = this;
 	m_hVGuiModule = NULL;
 	m_hStaticGameUIModule = NULL;
+
+	m_bConsoleShowing = false;
 }
 
 //-----------------------------------------------------------------------------
@@ -384,15 +388,13 @@ void CBaseUI::Start(struct cl_enginefuncs_s *engineFuncs, int interfaceVersion)
 		staticGameConsole->SetParent(staticGameUIPanel->GetVPanel());
 	}
 
+	// show the game UI
+	staticGameUIFuncs->ActivateGameUI();
+
 	if ( CommandLine()->FindParm( "-toconsole" ) || CommandLine()->FindParm( "-console" ) )
 	{
-		staticGameUIFuncs->ActivateGameUI();
 		staticGameConsole->Activate();
-	}
-	else
-	{
-		// show the game UI
-		staticGameUIFuncs->ActivateGameUI();
+		m_bConsoleShowing = true;
 	}
 }
 
@@ -458,7 +460,6 @@ void CBaseUI::CallEngineSurfaceProc(void *hwnd, unsigned int msg, unsigned int w
 //-----------------------------------------------------------------------------
 void CBaseUI::HideGameUI()
 {
-
 	staticGameUIFuncs->HideGameUI();
 //	staticGameConsole->Hide();
 	const char *levelName = engineClient->GetLevelName();
@@ -495,6 +496,9 @@ void CBaseUI::ActivateGameUI()
 
 	staticClientDLLPanel->SetVisible(false);
 	staticClientDLLPanel->SetMouseInputEnabled(false);
+
+	if( m_bConsoleShowing )
+		staticGameConsole->Activate();
 }
 
 //-----------------------------------------------------------------------------
@@ -502,12 +506,14 @@ void CBaseUI::ActivateGameUI()
 //-----------------------------------------------------------------------------
 void CBaseUI::HideConsole()
 {
+	m_bConsoleShowing = false;
 	staticGameConsole->Hide();
 }
 
 
 void CBaseUI::ShowConsole()
 {
+	m_bConsoleShowing = true;
 	staticGameConsole->Activate();
 
 	staticClientDLLPanel->SetVisible(false);

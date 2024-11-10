@@ -30,6 +30,7 @@
 #include "igame.h"
 #include "dinput.h"
 #include "con_nprint.h"
+#include "vgui_intwrap2.h"
 
 
 
@@ -719,6 +720,11 @@ void VGui_NotifyOfServerConnect(const char *game, int IP, int port)
 	if (!staticGameUIFuncs)
 		return;
 
+	gfExtendedError = false;
+	gszDisconnectReason[0] = 0;
+	//gszExtendedDisconnectReason[0] = 0;
+	StopLoadingProgressBar();
+
 	staticGameUIFuncs->ConnectToServer(game, IP, port);
 }
 
@@ -893,4 +899,3 @@ bool VGui_IsInBackgroundLevel()
 {
 	return staticUIFuncs && staticUIFuncs->IsInBackgroundLevel();
 }
-
