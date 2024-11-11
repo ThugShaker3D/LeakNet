@@ -8,6 +8,9 @@ local prj = project("worldcraft")
 	targetdir(tdir)
 --	targetdir(buildpath("bin"))
 
+	-- Added in rewrite 2f1c9faba9decd68b17263aad565e995df8f7740
+	largeaddressaware "on"
+
 --	flags {
 --		"NoCopyLocal"
 --	}
