@@ -253,7 +253,6 @@ BEGIN_SRC( ENGINE_SOURCE_FILES "Audio Private" )
 		#{
 			"audio/private/circularbuffer.h"
 			"audio/private/eax.h"
-			"audio/private/snd_asm_i386.h"
 			"audio/private/snd_channels.h"
 			"audio/private/snd_convars.h"
 			"audio/private/snd_dev_direct.h"
