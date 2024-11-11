@@ -20,6 +20,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "vstdlib/strtools.h"
 
 
 #define WM_MOUSEWHEEL                   0x020A

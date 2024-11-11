@@ -26,11 +26,11 @@ interval_t ReadInterval( const char *pString )
 	char *token = strtok( tempString, "," );
 	if ( token )
 	{
-		tmp.start = atof( token );
+		tmp.start = Q_atof( token );
 		token = strtok( NULL, "," );
 		if ( token )
 		{
-			tmp.range = atof( token ) - tmp.start;
+			tmp.range = Q_atof( token ) - tmp.start;
 		}
 	}
 

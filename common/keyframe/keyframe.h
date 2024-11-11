@@ -30,7 +30,7 @@ public:
 
 // Time modifiers.
 int Motion_GetNumberOfTimeModifiers( void );
-bool Motion_GetTimeModifierDetails( int timeInterpNum, char **outName );
+bool Motion_GetTimeModifierDetails( int timeInterpNum, const char **outName );
 bool Motion_CalculateModifiedTime( float time, int timeModifierFuncNum, float *outNewTime );
 
 // Position interpolators.

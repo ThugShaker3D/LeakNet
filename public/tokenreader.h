@@ -14,6 +14,8 @@
 
 #include <fstream>
 
+#include "vstdlib/strtools.h"
+
 
 typedef enum
 {

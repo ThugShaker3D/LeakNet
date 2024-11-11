@@ -111,7 +111,7 @@ Cbuf_AddText
 Adds command text at the end of the buffer
 ============
 */
-void Cbuf_AddText( char *text )
+void Cbuf_AddText( const char *text )
 {
 	int		l;
 	
@@ -137,7 +137,7 @@ FIXME: actually change the command buffer to do less copying
 HACKHACK -- copy of this below
 ============
 */
-void Cbuf_InsertText( char *text )
+void Cbuf_InsertText( const char *text )
 {
 	char	*temp;
 	int		templen;

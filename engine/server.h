@@ -137,7 +137,7 @@ public:
 
 	CRC32_t		clientSideDllCRC; // The dll that this server is expecting clients to be using.
 
-	char		*lightstyles[MAX_LIGHTSTYLES];
+	const char		*lightstyles[MAX_LIGHTSTYLES];
 	int			num_edicts;
 	int			max_edicts;
 	edict_t		*edicts;			// Can array index now, edict_t is fixed

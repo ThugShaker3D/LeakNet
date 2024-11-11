@@ -509,7 +509,7 @@ class CEngineClient : public IVEngineClient
 		DebugOutStraight( (char *)str );
 	}
 
-	void Con_NPrintf( int pos, char *fmt, ... )
+	void Con_NPrintf( int pos, const char *fmt, ... )
 	{
 		va_list		argptr;
 		char		text[4096];
@@ -520,7 +520,7 @@ class CEngineClient : public IVEngineClient
 		::Con_NPrintf( pos, text );
 	}
 
-	void Con_NXPrintf( struct con_nprint_s *info, char *fmt, ... )
+	void Con_NXPrintf( struct con_nprint_s *info, const char *fmt, ... )
 	{
 		va_list		argptr;
 		char		text[4096];

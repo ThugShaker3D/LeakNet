@@ -13,14 +13,13 @@
 
 #if defined( WIN32 )
 #include "../../Tracker/common/winlite.h"
+#undef GetCurrentDirectory
 #else
 #define INVALID_HANDLE_VALUE (void*)-1
 #define _wcsnicmp wcsncmp
 #include "../filesystem/filesystem_stdio/linux_support.h"
 #endif
 #include "filesystem.h"
-
-#undef GetCurrentDirectory
 
 #include <vgui/IScheme.h>
 #include <vgui/ISurface.h>

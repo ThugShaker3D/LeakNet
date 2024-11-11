@@ -800,7 +800,7 @@ public:
 	localcmd (string)
 	=================
 	*/
-	virtual void ServerCommand( char *str )
+	virtual void ServerCommand( const char *str )
 	{
 		if ( ValidCmd( str ) )
 			Cbuf_AddText(str);
@@ -833,7 +833,7 @@ public:
 	stuffcmd (clientent, value)
 	=================
 	*/
-	virtual void ClientCommand(edict_t* pEdict, char* szFmt, ...)
+	virtual void ClientCommand(edict_t* pEdict, const char* szFmt, ...)
 	{
 		int entnum = NUM_FOR_EDICT(pEdict);
 		client_t	*old;
@@ -871,7 +871,7 @@ public:
 	void(float style, string value) lightstyle
 	===============
 	*/
-	virtual void LightStyle(int style, char* val)
+	virtual void LightStyle(int style, const char* val)
 	{
 		client_t	*client;
 		int			j;

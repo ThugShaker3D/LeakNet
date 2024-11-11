@@ -157,10 +157,10 @@ public:
 	virtual float		SentenceLength( int sentenceIndex ) = 0;
 	
 
-	virtual void		ServerCommand( char *str ) = 0;
+	virtual void		ServerCommand( const char *str ) = 0;
 	virtual void		ServerExecute( void ) = 0;
-	virtual void		ClientCommand( edict_t *pEdict, char *szFmt, ... ) = 0;
-	virtual void		LightStyle( int style, char *val ) = 0;
+	virtual void		ClientCommand( edict_t *pEdict, const char *szFmt, ... ) = 0;
+	virtual void		LightStyle( int style, const char *val ) = 0;
 	virtual void		StaticDecal( const Vector &originInEntitySpace, int decalIndex, int entityIndex, int modelIndex ) = 0;
 	
 	virtual void		Message_DetermineMulticastRecipients( bool usepas, const Vector& origin, unsigned int& playerbits ) = 0;

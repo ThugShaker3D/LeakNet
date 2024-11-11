@@ -33,7 +33,7 @@ CVEfx *g_pEfx = &efx;
 // Input  : *name - 
 // Output : int
 //-----------------------------------------------------------------------------
-int CVEfx::Draw_DecalIndexFromName( char *name )
+int CVEfx::Draw_DecalIndexFromName( const char *name )
 {
 	return ::Draw_DecalIndexFromName( name );
 }
