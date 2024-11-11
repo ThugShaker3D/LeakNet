@@ -1682,7 +1682,6 @@ void MIX_ScaleChannelVolume( paintbuffer_t *ppaint, channel_t *pChannel, int vol
 // Low level mixing routines
 //===============================================================================
 
-#if	!id386
 void Snd_WriteLinearBlastStereo16 (void)
 {
 	int		i;
@@ -1707,8 +1706,6 @@ void Snd_WriteLinearBlastStereo16 (void)
 			snd_out[i+1] = val;
 	}
 }
-#endif
-
 
 void SND_InitScaletable (void)
 {
@@ -1719,7 +1716,6 @@ void SND_InitScaletable (void)
 			snd_scaletable[i][j] = ((signed char)j) * i * (1<<SND_SCALE_SHIFT);
 }
 
-#if	!id386
 void SND_PaintChannelFrom8( int *volume, byte *pData8, int count )
 {
 	int 	data;
@@ -1737,8 +1733,6 @@ void SND_PaintChannelFrom8( int *volume, byte *pData8, int count )
 		paintbuffer[i].right += rscale[data];
 	}
 }
-
-#endif	// !id386
 
 
 //===============================================================================
@@ -2093,8 +2087,6 @@ void SW_Mix8Stereo( portable_samplepair_t *pOutput, int *volume, byte *pData, in
 	}
 }
 
-#if 0
-
 void SW_Mix16Mono( portable_samplepair_t *pOutput, int *volume, short *pData, int inputOffset, fixedint rateScaleFix, int outCount )
 {
 	int sampleIndex = 0;
@@ -2109,87 +2101,6 @@ void SW_Mix16Mono( portable_samplepair_t *pOutput, int *volume, short *pData, in
 		sampleFrac = FIX_FRACPART(sampleFrac);
 	}
 }
-
-#else  
-
-void SW_Mix16Mono( portable_samplepair_t *pOutput, int *volume, short *pData, int inputOffset, fixedint rateScaleFix, int outCount )
-{
-	int vol0 = volume[0];
-	int vol1 = volume[1];
-
-	__asm
-	{
-		mov eax, volume					;
-		movq mm0, DWORD PTR [eax]		; vol1, vol0 (32-bits each)
-		packssdw mm0, mm0				; pack and replicate... vol1, vol0, vol1, vol0 (16-bits each)
-		//pxor mm7, mm7					; mm7 is my zero register...
-
-		xor esi, esi
-		mov	eax, DWORD PTR [pOutput]	; store initial output ptr
-		mov edx, DWORD PTR [pData]		; store initial input ptr
-		mov ebx, inputOffset;
-		mov ecx, outCount;
-		
-BEGINLOAD:
-		movd mm2, WORD PTR [edx+2*esi]	; load first piece o' data from pData
-		punpcklwd mm2, mm2				; 0, 0, pData_1st, pData_1st
-
-		add ebx, rateScaleFix			; do the crazy fixed integer math
-		mov edi, ebx					; store a copy of sampleFrac
-		sar ebx, 01Ch					; compute the increment-by value for sampleIndex
-		add esi, ebx					; increment sampleIndex
-		and edi, FIX_MASK				; adjust sampleFrac
-		mov ebx, edi					;
-
-		movd mm3, WORD PTR [edx+2*esi]	; load second piece o' data from pData
-		punpcklwd mm3, mm3				; 0, 0, pData_2nd, pData_2nd
-		punpckldq mm2, mm3				; pData_2nd, pData_2nd, pData_2nd, pData_2nd
-
-		add ebx, rateScaleFix			; do the crazy fixed integer math
-		mov edi, ebx					; store a copy of sampleFrac
-		sar ebx, 01Ch					; compute the increment-by value for sampleIndex
-		add esi, ebx					; increment sampleIndex
-		and edi, FIX_MASK				; adjust sampleFrac
-		mov ebx, edi					;
-	
-        movq mm3, mm2					; copy the goods
-		pmullw mm2, mm0					; pData_2nd*vol1, pData_2nd*vol0, pData_1st*vol1, pData_1st*vol0 (bits 0-15)
-		pmulhw mm3, mm0					; pData_2nd*vol1, pData_2nd*vol0, pData_1st*vol1, pData_1st*vol0 (bits 16-31)
-
-		movq mm4, mm2					; copy
-		movq mm5, mm3					; copy
-
-		punpcklwd mm2, mm3				; pData_1st*vol1, pData_1st*vol0 (bits 0-31)
-		punpckhwd mm4, mm5				; pData_2nd*vol1, pData_2nd*vol0 (bits 0-31)
-		psrad mm2, 8					; shift right by 8
-		psrad mm4, 8					; shift right by 8
-
-		add ecx, -2                     ; decrement i-value
-		paddd mm2, QWORD PTR [eax]		; add to existing vals
-		paddd mm4, QWORD PTR [eax+8]	;
-
-		movq QWORD PTR [eax], mm2		; store back
-		movq QWORD PTR [eax+8], mm4		;
-
-		add eax, 10h					;
-		cmp ecx, 01h                    ; see if we can quit
-		jg BEGINLOAD                    ; Kipp Owens is a doof...
-		jl END							; Nick Shaffner is killing me...
-
-		movsx edi, WORD PTR [edx+2*esi] ; load first 16 bit val and zero-extend
-		imul  edi, vol0					; multiply pData[sampleIndex] by volume[0]
-		sar   edi, 08h                  ; divide by 256
-		add DWORD PTR [eax], edi        ; add to pOutput[i].left
-		
-		movsx edi, WORD PTR [edx+2*esi] ; load same 16 bit val and zero-extend ('cuz I thrashed the reg)
-		imul  edi, vol1					; multiply pData[sampleIndex] by volume[1]
-		sar   edi, 08h                  ; divide by 256
-		add DWORD PTR [eax+04h], edi    ; add to pOutput[i].right
-END:
-		emms;
-	}
-}
-#endif
 
 void SW_Mix16Stereo( portable_samplepair_t *pOutput, int *volume, short *pData, int inputOffset, fixedint rateScaleFix, int outCount )
 {

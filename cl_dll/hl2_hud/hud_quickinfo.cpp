@@ -228,7 +228,10 @@ void CHUDQuickInfo::Paint()
 		m_fFade		= QINFO_FADE_TIME;
 		m_lastAmmo	= ammo;
 
-		if ( ( (float) ammo / (float) pWeapon->GetMaxClip1() ) <= ( 1.0f - CLIP_PERC_THRESHOLD ) )
+		// Find how far through the current clip we are
+		float ammoPerc = (float)ammo / (float)pWeapon->GetMaxClip1();
+
+		if( ( pWeapon->GetMaxClip1() > 1 ) && ( ammoPerc <= ( 1.0f - CLIP_PERC_THRESHOLD ) ) )
 		{
 			if ( m_warnAmmo == false )
 			{
@@ -305,7 +308,17 @@ void CHUDQuickInfo::Paint()
 	}
 	else
 	{
-		float ammoPerc = 1.0f - ( (float) ammo / (float) pWeapon->GetMaxClip1() );
+		float ammoPerc;
+
+		if( pWeapon->GetMaxClip1() <= 0 )
+		{
+			ammoPerc = 0.0f;
+		}
+		else
+		{
+			ammoPerc = 1.0f - ( (float) ammo / (float) pWeapon->GetMaxClip1() );
+			ammoPerc = clamp( ammoPerc, 0.0f, 1.0f );
+		}
 
 		Color ammoColor = m_warnAmmo ? gHUD.m_clrCaution : gHUD.m_clrNormal;
 		
