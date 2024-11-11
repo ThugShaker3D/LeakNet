@@ -13,7 +13,7 @@
 
 #include <vgui_controls/WizardSubPanel.h>
 #include <vgui_controls/Button.h>
-#include <UtlVector.h>
+#include <utlvector.h>
 
 class BuyMouseOverPanelButton;
 class CBuyMenu;
@@ -67,7 +67,7 @@ private:
 
 	typedef struct
 	{
-		char filename[_MAX_PATH];
+		char filename[MAX_PATH];
 		CBuySubMenu *panel;
 	} SubMenuEntry_t;
 

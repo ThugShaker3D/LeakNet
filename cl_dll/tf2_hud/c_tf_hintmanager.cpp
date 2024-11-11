@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include "c_tf_hintmanager.h"
 #include "c_tf_basehint.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "filesystem.h"
 
 // memdbgon must be the last include file in a .cpp file!!!

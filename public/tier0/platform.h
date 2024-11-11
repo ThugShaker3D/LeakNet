@@ -30,11 +30,15 @@
 #include <malloc.h>
 
 #if defined( _LINUX )
+#include <signal.h> // for SIGTRAP
 #include <new>
+#include <wchar.h>
 #endif // _LINUX
 
 // need this for memset
 #include <string.h>
+
+#include <stdarg.h>
 
 // for when we care about how many bits we use
 typedef signed char      int8;
@@ -132,24 +136,26 @@ typedef void * HINSTANCE;
 #define _MAX_PATH PATH_MAX
 #endif // defined(_WIN32) && !defined(WINDED)
 
- 
+
 // Defines MAX_PATH
 #ifndef MAX_PATH
 #define MAX_PATH  260
 #endif
 
+
 // Used to step into the debugger
 #if defined( _WIN32 )
-#define  DebuggerBreak()  __asm { int 3 }
+#define  DebuggerBreak()  __debugbreak() //__asm { int 3 }
 #elif defined( _LINUX )
-#define  DebuggerBreak()  __asm__ __volatile__( "int $3;" );
+#define  DebuggerBreak()  raise( SIGTRAP ) //__asm__ __volatile__( "int $3;" );
 #endif // _LINUX
+
 
 // C functions for external declarations that call the appropriate C++ methods
 #ifndef EXPORT
 	#ifdef _WIN32
 		#define EXPORT	_declspec( dllexport )
-	#else 
+	#else
 		#define EXPORT	/* */
 	#endif
 #endif
@@ -162,43 +168,77 @@ typedef void * HINSTANCE;
 
 #ifdef _WIN32
 // Used for dll exporting and importing
-#define  DLL_EXPORT   extern "C" __declspec( dllexport ) 
-#define  DLL_IMPORT   extern "C" __declspec( dllimport )
+#define  DLL_EXPORT extern "C" __declspec( dllexport )
+#define  DLL_IMPORT extern "C" __declspec( dllimport )
 
 // Can't use extern "C" when DLL exporting a class
-#define  DLL_CLASS_EXPORT   __declspec( dllexport ) 
-#define  DLL_CLASS_IMPORT   __declspec( dllimport )
+#define  DLL_CLASS_EXPORT __declspec( dllexport )
+#define  DLL_CLASS_IMPORT __declspec( dllimport )
 
 // Can't use extern "C" when DLL exporting a global
-#define  DLL_GLOBAL_EXPORT   extern __declspec( dllexport ) 
-#define  DLL_GLOBAL_IMPORT   extern __declspec( dllimport )
+#define DLL_GLOBAL_EXPORT extern __declspec( dllexport )
+#define DLL_GLOBAL_IMPORT extern __declspec( dllimport )
+
 #elif defined _LINUX
 
 // Used for dll exporting and importing
-#define  DLL_EXPORT   extern "C" 
-#define  DLL_IMPORT   extern "C" 
+#define  DLL_EXPORT extern "C" __attribute__ ((visibility("default")))
+#define  DLL_IMPORT extern "C"
 
 // Can't use extern "C" when DLL exporting a class
-#define  DLL_CLASS_EXPORT   
-#define  DLL_CLASS_IMPORT  
+#define  DLL_CLASS_EXPORT __attribute__ ((visibility("default")))
+#define  DLL_CLASS_IMPORT
 
 // Can't use extern "C" when DLL exporting a global
-#define  DLL_GLOBAL_EXPORT   extern
-#define  DLL_GLOBAL_IMPORT   extern 
+#define  DLL_GLOBAL_EXPORT extern __attribute ((visibility("default")))
+#define  DLL_GLOBAL_IMPORT extern
 
 #else
 #error "Unsupported Platform."
 #endif
 
+#ifdef POSIX
+#define _stricmp stricmp
+#define strcmpi stricmp
+#define stricmp strcasecmp
+#define _vsnprintf vsnprintf
+#define _alloca alloca
+#ifdef _snprintf
+#undef _snprintf
+#endif
+#define _snprintf snprintf
+#define GetProcAddress dlsym
+#define _chdir chdir
+#define _strnicmp strnicmp
+#define strnicmp strncasecmp
+#define _getcwd getcwd
+#define _snwprintf swprintf
+#define swprintf_s swprintf
+#define wcsicmp _wcsicmp
+#define _wcsicmp wcscmp
+#define _finite finite
+#define _tempnam tempnam
+#define _unlink unlink
+#define _access access
+#define _mkdir(dir) mkdir( dir, S_IRWXU | S_IRWXG | S_IRWXO )
+#define _wtoi(arg) wcstol(arg, NULL, 10)
+#define _wtoi64(arg) wcstoll(arg, NULL, 10)
+
+typedef void *HANDLE;
+typedef HANDLE HMODULE;
+
+typedef void *HWND;
+#endif
+
 // Used for standard calling conventions
 #ifdef _WIN32
-	#define  STDCALL				__stdcall
-	#define  FASTCALL			   __fastcall
-	#define  FORCEINLINE		   __forceinline	
+	#define  STDCALL		__stdcall
+	#define  FASTCALL		__fastcall
+	#define  FORCEINLINE		__forceinline
 #else
 	#define  STDCALL
-	#define  FASTCALL			   
-	#define  FORCEINLINE		   inline
+	#define  FASTCALL
+	#define  FORCEINLINE		inline
 #endif
 
 // Force a function call site -not- to inlined. (useful for profiling)
@@ -226,15 +266,18 @@ typedef void * HINSTANCE;
 // as little code as possible, and throw an assertion in debug.
 #define NO_DEFAULT default: UNREACHABLE();
 
-#ifdef _WIN32
-// Alloca defined for this platform
-#define  stackalloc( _size ) _alloca( _size )
-#define  stackfree( _p )   0
-#elif _LINUX
-// Alloca defined for this platform
-#define  stackalloc( _size ) alloca( _size )
-#define  stackfree( _p )   0
+//-----------------------------------------------------------------------------
+// Stack-based allocation related helpers
+//-----------------------------------------------------------------------------
+#if defined( GNUC )
+	#define stackalloc( _size )		alloca( /*ALIGN_VALUE( _size, 16 )*/ _size )
+	#define mallocsize( _p )		( malloc_usable_size( _p ) )
+#elif defined ( _WIN32 )
+	#define stackalloc( _size )		_alloca( /*ALIGN_VALUE( _size, 16 )*/ _size )
+	#define mallocsize( _p )		( _msize( _p ) )
 #endif
+
+#define  stackfree( _p )			0
 
 #ifdef _WIN32
 // Remove warnings from warning level 4.
@@ -393,7 +436,6 @@ inline uint32 LittleDWord( uint32 val )	{ int test = 1; return ( *(char *)&test 
 inline float LittleFloat( float val )	{ int test = 1; return ( *(char *)&test == 1 ) ? val : DWordSwap( val ); }
 
 #endif
-
 
 
 #ifdef TIER0_DLL_EXPORT

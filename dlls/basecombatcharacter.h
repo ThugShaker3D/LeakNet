@@ -45,8 +45,8 @@ typedef CHandle<CBaseCombatWeapon> CBaseCombatWeaponHandle;
 
 struct proficiencyinfo_t
 {
-	float	value;
-	char	*pszName;
+	float		value;
+	const char	*pszName;
 };
 
 enum WeaponProficiency_t

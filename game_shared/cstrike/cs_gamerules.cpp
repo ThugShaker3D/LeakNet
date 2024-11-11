@@ -106,7 +106,7 @@ ConVar ammo_flashbang_max( "ammo_flashbang_max", "1", FCVAR_REPLICATED );
 	// --------------------------------------------------------------------------------------------------- //
 
 	// NOTE: the indices here must match TEAM_TERRORIST, TEAM_CT, TEAM_SPECTATOR, etc.
-	char *sTeamNames[] =
+	const char *sTeamNames[] =
 	{
 		"",				// This one gets skipped over to account for the iTeam-1 shift in GetGlobalTeam..
 		"Unassigned",
@@ -2143,7 +2143,7 @@ ConVar ammo_flashbang_max( "ammo_flashbang_max", "1", FCVAR_REPLICATED );
 
 	void CCSGameRules::EndRoundMessage( const char* sentence, int event )
 	{
-		char * team = NULL;
+		const char * team = NULL;
 		const char * message = &(sentence[1]);
 		int teamTriggered = 1;
 			

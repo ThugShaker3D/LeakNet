@@ -3945,7 +3945,7 @@ bool CAI_BaseNPC::IsActivityMovementPhased( Activity activity )
 //=========================================================
 // SetSequenceByName
 //=========================================================
-void CAI_BaseNPC::SetSequenceByName ( char *szSequence )
+void CAI_BaseNPC::SetSequenceByName ( const char *szSequence )
 {
 	int	iSequence;
 
@@ -6510,7 +6510,7 @@ bool CAI_BaseNPC::ChooseEnemy ( void )
 //=========================================================
 // DropItem - dead npc drops named item
 //=========================================================
-CBaseEntity *CAI_BaseNPC::DropItem ( char *pszItemName, Vector vecPos, QAngle vecAng )
+CBaseEntity *CAI_BaseNPC::DropItem ( const char *pszItemName, Vector vecPos, QAngle vecAng )
 {
 	if ( !pszItemName )
 	{

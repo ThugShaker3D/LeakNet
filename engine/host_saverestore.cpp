@@ -1578,7 +1578,7 @@ void CSaveRestore::LoadAdjacentEnts( const char *pOldLevel, const char *pLandmar
 	{
 		// make sure the previous level is in the connection list so we can
 		// bring over the player.
-		if ( !_strcmpi( currentLevelData.levelInfo.levelList[i].mapName, pOldLevel ) )
+		if ( !Q_stricmp( currentLevelData.levelInfo.levelList[i].mapName, pOldLevel ) )
 		{
 			foundprevious = true;
 		}

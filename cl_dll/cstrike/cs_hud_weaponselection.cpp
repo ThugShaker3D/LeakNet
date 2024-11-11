@@ -8,7 +8,7 @@
 #include "weapon_selection.h"
 #include "iclientmode.h"
 
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/IScheme.h>
 #include <vgui/ISurface.h>
 #include <vgui/ISystem.h>

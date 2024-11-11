@@ -13,8 +13,8 @@
 //=============================================================================
 #include "cbase.h"
 #include "iconnectmsg.h"
-#include <vgui/IVgui.h>
-#include "vguimatsurface/imatsystemsurface.h"
+#include <vgui/IVGui.h>
+#include "VGuiMatSurface/IMatSystemSurface.h"
 #include <vgui_controls/Panel.h>
 #include <vgui_controls/Controls.h>
 #include <vgui/ISurface.h>

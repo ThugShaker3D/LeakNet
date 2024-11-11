@@ -11,7 +11,7 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "FX_Fleck.h"
+#include "fx_fleck.h"
 
 //
 // CFleckParticles

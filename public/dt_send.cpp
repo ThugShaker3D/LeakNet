@@ -106,7 +106,7 @@ static void SendProxy_Empty( const void *pStruct, const void *pData, DVariant *p
 // Prop setup functions (for building tables).
 // ---------------------------------------------------------------------- //
 SendProp SendPropFloat(
-	char *pVarName,		
+	const char *pVarName,
 	// Variable name.
 	int offset,			// Offset into container structure.
 	int sizeofVar,
@@ -148,7 +148,7 @@ SendProp SendPropFloat(
 }
 
 SendProp SendPropVector(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar,
 	int nBits,					// Number of bits to use when encoding.
@@ -182,7 +182,7 @@ SendProp SendPropVector(
 
 
 SendProp SendPropAngle(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar,
 	int nBits,
@@ -211,7 +211,7 @@ SendProp SendPropAngle(
 }
 
 SendProp SendPropQAngles(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar,
 	int nBits,
@@ -240,7 +240,7 @@ SendProp SendPropQAngles(
 }
 
 SendProp SendPropInt(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar,
 	int nBits,
@@ -304,7 +304,7 @@ SendProp SendPropInt(
 }
 
 SendProp SendPropString(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int bufferLen,
 	int flags,
@@ -325,7 +325,7 @@ SendProp SendPropString(
 }
 
 SendProp SendPropDataTable(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	SendTable *pTable,
 	SendTableProxyFn varProxy
@@ -352,7 +352,7 @@ SendProp SendPropDataTable(
 SendProp InternalSendPropArray(
 	const int elementCount,
 	const int elementStride,
-	char *pName,
+	const char *pName,
 	ArrayLengthSendProxyFn arrayLengthFn
 	)
 {
@@ -372,8 +372,8 @@ SendProp InternalSendPropArray(
 
 
 SendProp SendPropExclude(
-	char *pDataTableName,	// Data table name (given to BEGIN_SEND_TABLE and BEGIN_RECV_TABLE).
-	char *pPropName		// Name of the property to exclude.
+	const char *pDataTableName,	// Data table name (given to BEGIN_SEND_TABLE and BEGIN_RECV_TABLE).
+	const char *pPropName		// Name of the property to exclude.
 	)
 {
 	SendProp ret;
@@ -433,7 +433,7 @@ SendTable::SendTable()
 }
 
 
-SendTable::SendTable(SendProp *pProps, int nProps, char *pNetTableName)
+SendTable::SendTable(SendProp *pProps, int nProps, const char *pNetTableName)
 {
 	Construct( pProps, nProps, pNetTableName );
 }
@@ -445,7 +445,7 @@ SendTable::~SendTable()
 }
 
 
-void SendTable::Construct( SendProp *pProps, int nProps, char *pNetTableName )
+void SendTable::Construct( SendProp *pProps, int nProps, const char *pNetTableName )
 {
 	m_pProps = pProps;
 	m_nProps = nProps;

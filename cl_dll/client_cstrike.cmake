@@ -145,7 +145,7 @@ target_include_directories(
 	client_cstrike PRIVATE
 
 	"cstrike"
-	"cstrike/vgui"
+	"cstrike/VGUI"
 	"${SRCDIR}/game_shared/cstrike"
 )
 

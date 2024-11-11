@@ -66,7 +66,7 @@ void CLight::Spawn( void )
 		if (FBitSet(m_spawnflags, SF_LIGHT_START_OFF))
 			engine->LightStyle(m_iStyle, "a");
 		else if (m_iszPattern != NULL_STRING)
-			engine->LightStyle(m_iStyle, (char *)STRING( m_iszPattern ));
+			engine->LightStyle(m_iStyle, STRING( m_iszPattern ));
 		else
 			engine->LightStyle(m_iStyle, "m");
 	}

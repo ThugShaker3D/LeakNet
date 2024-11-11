@@ -18,23 +18,23 @@ void SendProxy_Color32ToInt( const void *pStruct, const void *pData, DVariant *p
 void SendProxy_EHandleToInt( const void *pStruct, const void *pVarData, DVariant *pOut, int iElement, int objectID );
 
 SendProp SendPropBool(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar );
 
 SendProp SendPropEHandle(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar=SIZEOF_IGNORE,
 	SendVarProxyFn proxyFn=SendProxy_EHandleToInt );
 
 SendProp SendPropTime(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar=SIZEOF_IGNORE );
 
 SendProp SendPropPredictableId(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar=SIZEOF_IGNORE	);
 

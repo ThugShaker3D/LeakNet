@@ -44,8 +44,8 @@ enum vehiclesound_gear
 	VS_NUM_GEAR_SOUNDS,
 };
 
-extern char *vehiclesound_parsenames[VS_NUM_SOUNDS];
-extern char *vehiclesound_gear_parsenames[VS_NUM_GEAR_SOUNDS];
+extern const char *vehiclesound_parsenames[VS_NUM_SOUNDS];
+extern const char *vehiclesound_gear_parsenames[VS_NUM_GEAR_SOUNDS];
 
 // This is a list of vehiclesounds to automatically stop when the vehicle's driver exits the vehicle
 #define NUM_SOUNDS_TO_STOP_ON_EXIT	4

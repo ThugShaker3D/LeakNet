@@ -16,7 +16,7 @@
 #include "particledraw.h"
 #include "materialsystem/imesh.h"
 #include "mempool.h"
-#include "IClientMode.h"
+#include "iclientmode.h"
 #include "view_scene.h"
 #include "tier0/vprof.h"
 

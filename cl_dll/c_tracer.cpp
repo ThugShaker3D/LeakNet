@@ -13,7 +13,7 @@
 #include "cbase.h"
 #include "c_clientstats.h"
 #include "particledraw.h"
-#include "materialsystem/IMesh.h"
+#include "materialsystem/imesh.h"
 
 //-----------------------------------------------------------------------------
 // Sees if the tracer is behind the camera or should be culled

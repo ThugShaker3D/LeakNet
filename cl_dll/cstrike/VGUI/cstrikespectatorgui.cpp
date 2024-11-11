@@ -6,13 +6,13 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "CstrikeSpectatorGUI.h"
+#include "cstrikespectatorgui.h"
 #include "hud.h"
 #include "cs_shareddefs.h"
 
 #include <vgui/ILocalize.h>
 #include <cl_dll/IVGuiClientDll.h>
-#include <game_controls/IViewPort.h>
+#include <game_controls/iviewport.h>
 #include "cs_gamerules.h"
 
 using namespace vgui;

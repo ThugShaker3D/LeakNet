@@ -11,8 +11,8 @@
 #pragma once
 #endif
 
-#include <vgui/KeyValues.h>
-#include <FileSystem.h>
+#include <vgui/keyvalues.h>
+#include <filesystem.h>
 #include "MouseOverHTMLButton.h"
 #include "hud.h"
 

@@ -11,9 +11,9 @@
 #pragma once
 #endif
 
-#include <game_controls/ClassMenu.h>
+#include <game_controls/classmenu.h>
 #include <vgui_controls/EditablePanel.h>
-#include <FileSystem.h>
+#include <filesystem.h>
 
 //-----------------------------------------------------------------------------
 // Purpose: Draws the class menu

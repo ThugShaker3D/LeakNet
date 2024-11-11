@@ -5,7 +5,7 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "materialsystem/IMesh.h"
+#include "materialsystem/imesh.h"
 #include "mat_stub.h"
 #include "imageloader.h"
 

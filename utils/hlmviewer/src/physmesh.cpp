@@ -178,19 +178,19 @@ public:
 	virtual void ParseKeyValue( void *pCustom, const char *pKey, const char *pValue )
 	{
 		editparams_t *pEdit = (editparams_t *)pCustom;
-		if ( !_strcmpi( pKey, "rootname" ) )
+		if ( !Q_stricmp( pKey, "rootname" ) )
 		{
 			strncpy( pEdit->rootName, pValue, sizeof(pEdit->rootName) );
 		}
-		else if ( !_strcmpi( pKey, "totalmass" ) )
+		else if ( !Q_stricmp( pKey, "totalmass" ) )
 		{
 			pEdit->totalMass = atof( pValue );
 		}
-		else if ( !_strcmpi( pKey, "concave" ) )
+		else if ( !Q_stricmp( pKey, "concave" ) )
 		{
 			pEdit->concave = atoi( pValue );
 		}
-		else if ( !_strcmpi( pKey, "jointmerge" ) )
+		else if ( !Q_stricmp( pKey, "jointmerge" ) )
 		{
 			char tmp[1024];
 			char parentName[512], childName[512];
@@ -221,7 +221,7 @@ public:
 	virtual void ParseKeyValue( void *pCustom, const char *pKey, const char *pValue )
 	{
 		hlmvsolid_t *pSolid = (hlmvsolid_t *)pCustom;
-		if ( !_strcmpi( pKey, "massbias" ) )
+		if ( !Q_stricmp( pKey, "massbias" ) )
 		{
 			pSolid->massBias = atof( pValue );
 		}
@@ -289,7 +289,7 @@ int FindPhysprop( const char *pPropname )
 		int count = physprop->SurfacePropCount();
 		for ( int i = 0; i < count; i++ )
 		{
-			if ( !_strcmpi( pPropname, physprop->GetPropName(i) ) )
+			if ( !Q_stricmp( pPropname, physprop->GetPropName(i) ) )
 				return i;
 		}
 	}

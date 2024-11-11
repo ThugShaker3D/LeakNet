@@ -25,21 +25,21 @@
 #include "mat_stub.h"
 #include "vgui_int.h"
 #include "tier0/vprof.h"
-#include "IClientVehicle.h"
+#include "iclientvehicle.h"
 #include "engine/IEngineTrace.h"
 #include "vmatrix.h"
 #include "rendertexture.h"
 #include "c_world.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "igameevents.h"
 
 #include <vgui_controls/Controls.h>
 #include <vgui/ISurface.h>
 
 #if defined( HL2_CLIENT_DLL )
-#include "materialsystem/IMaterialSystem.h"
-#include "materialsystem/IMaterialSystemHardwareConfig.h"
-#include "c_point_camera.h"
+#include "materialsystem/imaterialsystem.h"
+#include "materialsystem/imaterialsystemhardwareconfig.h"
+#include "C_Point_Camera.h"
 #endif
 			    
 extern ConVar default_fov;

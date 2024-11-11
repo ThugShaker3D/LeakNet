@@ -17,7 +17,7 @@ class C_Gib : public C_BaseAnimating
 	typedef C_BaseAnimating BaseClass;
 public:
 
-	C_Gib::~C_Gib( void );
+	virtual ~C_Gib( void );
 
 	static C_Gib	*CreateClientsideGib( const char *pszModelName, Vector vecOrigin, Vector vecForceDir, AngularImpulse vecAngularImp );
 	

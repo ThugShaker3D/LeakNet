@@ -187,7 +187,8 @@ bool CSphereTrails::SimulateAndRender( Particle *pInParticle, ParticleDraw *pDra
 	color[3] = pParticle->m_flColor[3]*ramp;
 
 	//See if we should fade
-	Tracer_Draw( pDraw, start, (delta*scale), pParticle->m_flWidth, color );
+	Vector vecScaledDelta = delta * scale;
+	Tracer_Draw( pDraw, start, vecScaledDelta, pParticle->m_flWidth, color );
 
 	Vector orgDir = m_boneOrigin - pParticle->m_Pos;
 	VectorNormalize(orgDir);

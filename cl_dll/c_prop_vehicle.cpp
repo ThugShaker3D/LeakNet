@@ -11,7 +11,7 @@
 #include <vgui_controls/Controls.h>
 #include <Color.h>
 #if 0
-#include "engine/IVDebugOverlay.h"
+#include "engine/ivdebugoverlay.h"
 #endif
 
 int ScreenTransform( const Vector& point, Vector& screen );

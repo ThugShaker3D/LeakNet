@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include "c_basehelicopter.h"
 #include "fx_impact.h"
-#include "ieffects.h"
+#include "IEffects.h"
 #include "parsemsg.h"
 #include "simple_keys.h"
 #include "fx_envelope.h"

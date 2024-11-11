@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#include "INetworkStringTableClient.h"
+#include "inetworkstringtableclient.h"
 extern INetworkStringTableClient *networkstringtable;
 
 // String tables used by the client DLL	

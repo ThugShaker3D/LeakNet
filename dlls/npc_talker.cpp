@@ -88,7 +88,7 @@ void CAI_PlayerAlly::PlayerSelect( bool select )
 
 
 // array of friend names
-char *CAI_PlayerAlly::m_szFriends[TLK_CFRIENDS] = 
+const char *CAI_PlayerAlly::m_szFriends[TLK_CFRIENDS] =
 {
 	"NPC_barney",
 	"NPC_scientist",
@@ -313,7 +313,7 @@ void CAI_PlayerAlly::Event_Killed( const CTakeDamageInfo &info )
 CBaseEntity	*CAI_PlayerAlly::EnumFriends( CBaseEntity *pPrevious, int listNumber, bool bTrace )
 {
 	CBaseEntity *pFriend = pPrevious;
-	char *pszFriend;
+	const char *pszFriend;
 	trace_t tr;
 	Vector vecCheck;
 

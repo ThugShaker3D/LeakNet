@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#include "UtlVector.h"
+#include "utlvector.h"
 #include "hudelement.h"
 #include <vgui_controls/Panel.h>
 

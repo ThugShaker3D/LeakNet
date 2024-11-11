@@ -25,7 +25,7 @@ public:
 	float MaxYawSpeed ( void );
 
 	void Event_Killed( const CTakeDamageInfo &info );
-	void CallForHelp( char *szClassname, float flDist, CBaseEntity * pEnemy, Vector &vecLocation );
+	void CallForHelp( const char *szClassname, float flDist, CBaseEntity * pEnemy, Vector &vecLocation );
 
 	int  RangeAttack1Conditions( float flDot, float flDist );
 

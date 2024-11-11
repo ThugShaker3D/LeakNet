@@ -17,9 +17,9 @@
 #pragma once
 #endif
 
-#include "IGameSystem.h"
-#include "IClientEntityInternal.h"
-#include "engine/IVModelRender.h"
+#include "igamesystem.h"
+#include "icliententityinternal.h"
+#include "engine/ivmodelrender.h"
 #include "vector.h"
 
 struct model_t;

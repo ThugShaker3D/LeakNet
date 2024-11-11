@@ -12,7 +12,7 @@
 #include <vgui/ISurface.h>
 #include <vgui/IScheme.h>
 #include <vgui/ILocalize.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "PanelEffect.h"
 
 //-----------------------------------------------------------------------------

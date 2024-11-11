@@ -10,7 +10,7 @@
 #include <vgui_controls/Label.h>
 #include "VGUI_BitmapButton.h"
 #include <vgui/ISurface.h>
-#include <vgui/IVGUI.h>
+#include <vgui/IVGui.h>
 #include "C_BaseTFPlayer.h"
 #include "clientmode_tfbase.h"
 #include <vgui/IScheme.h>

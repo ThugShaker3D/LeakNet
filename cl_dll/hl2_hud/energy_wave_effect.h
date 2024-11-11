@@ -12,9 +12,9 @@
 #endif
 
 #include "mathlib.h"
-#include "Vector.h"
-#include "UtlVector.h"
-#include "SheetSimulator.h"
+#include "vector.h"
+#include "utlvector.h"
+#include "sheetsimulator.h"
 
 // --------------------------------------
 //  Energy wave defs

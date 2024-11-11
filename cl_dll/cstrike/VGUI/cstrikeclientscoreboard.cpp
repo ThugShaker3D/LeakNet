@@ -7,15 +7,15 @@
 
 #include "cbase.h"
 #include "hud.h"
-#include "CstrikeClientScoreBoard.h"
+#include "cstrikeclientscoreboard.h"
 
 
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #include <vgui/IScheme.h>
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>
-#include <vgui/IVgui.h>
+#include <vgui/IVGui.h>
 #include <vgui_controls/SectionedListPanel.h>
 
 #include "voice_status.h"
@@ -23,7 +23,7 @@
 #include <gameeventdefs.h>
 //#include "player_info.h"
 
-#include <game_controls/IViewPort.h>
+#include <game_controls/iviewport.h>
 
 using namespace vgui;
 

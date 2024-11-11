@@ -13,7 +13,7 @@
 
 #include "mathlib.h"
 #include "Vector.h"
-#include "VMatrix.h"
+#include "vmatrix.h"
 #include "UtlVector.h"
 #include "SheetSimulator.h"
 #include "predictable_entity.h"

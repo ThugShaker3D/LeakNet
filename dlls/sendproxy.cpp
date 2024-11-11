@@ -35,7 +35,7 @@ void SendProxy_EHandleToInt( const void *pStruct, const void *pVarData, DVariant
 }
 
 SendProp SendPropBool(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar )
 {
@@ -45,7 +45,7 @@ SendProp SendPropBool(
 
 
 SendProp SendPropEHandle(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar,
 	SendVarProxyFn proxyFn )
@@ -106,7 +106,7 @@ static void SendProxy_Time( const void *pStruct, const void *pVarData, DVariant 
 // Output : SendProp
 //-----------------------------------------------------------------------------
 SendProp SendPropTime(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar )
 {
@@ -147,7 +147,7 @@ static void SendProxy_PredictableIdToInt( const void *pStruct, const void *pVarD
 // Output : SendProp
 //-----------------------------------------------------------------------------
 SendProp SendPropPredictableId(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar )
 {

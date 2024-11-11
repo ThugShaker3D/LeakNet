@@ -1380,4 +1380,3 @@ AI_BEGIN_CUSTOM_NPC( monster_bigmomma, CNPC_BigMomma )
 
 AI_END_CUSTOM_NPC()
 
-	

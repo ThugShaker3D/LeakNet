@@ -5,7 +5,7 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "ClientEffectPrecacheSystem.h"
+#include "clienteffectprecachesystem.h"
 #include "c_te_effect_dispatch.h"
 #include "hud.h"
 

@@ -5,7 +5,7 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "FunctionProxy.h"
+#include "functionproxy.h"
 
 //-----------------------------------------------------------------------------
 // Returns the player health (from 0 to 1)

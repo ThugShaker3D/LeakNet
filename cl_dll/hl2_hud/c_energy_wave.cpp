@@ -16,10 +16,10 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "materialsystem/IMaterialSystem.h"
-#include "materialsystem/IMesh.h"
+#include "materialsystem/imaterialsystem.h"
+#include "materialsystem/imesh.h"
 #include "energy_wave_effect.h"
-#include "VMatrix.h"
+#include "vmatrix.h"
 
 //-----------------------------------------------------------------------------
 // Energy Wave: 

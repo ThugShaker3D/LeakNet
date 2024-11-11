@@ -14,7 +14,7 @@
 #include "mapdata.h"
 #include "hud.h"
 #include "hud_macros.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "playeroverlay.h"
 #include "iclientmode.h"
 #include "hud_technologytreedoc.h"
@@ -23,7 +23,7 @@
 #include "c_team.h"
 #include "c_tfteam.h"
 #include "c_func_resource.h"
-#include "vgui_BitmapImage.h"
+#include "vgui_bitmapimage.h"
 #include "C_Shield.h"
 #include "c_obj_respawn_station.h"
 

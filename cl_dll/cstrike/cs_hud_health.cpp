@@ -27,7 +27,7 @@
 
 #define PAIN_NAME "sprites/%d_pain.vmt"
 
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/ISurface.h>
 #include <vgui/ISystem.h>
 #include <vgui_controls/AnimationController.h>
@@ -39,7 +39,7 @@ using namespace vgui;
 #include "hudelement.h"
 #include "hud_numericdisplay.h"
 
-#include "ConVar.h"
+#include "convar.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: Health panel

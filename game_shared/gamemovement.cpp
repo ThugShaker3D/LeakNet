@@ -21,12 +21,12 @@
 
 extern IFileSystem *filesystem;
 
-void COM_Log( char *pszFile, char *fmt, ...)
+void COM_Log( const char *pszFile, const char *fmt, ...)
 {
 	va_list		argptr;
 	char		string[1024];
 	FileHandle_t fp;
-	char *pfilename;
+	const char *pfilename;
 	
 	if ( !pszFile )
 	{

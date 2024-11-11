@@ -24,7 +24,7 @@
 #include "iclientmode.h"
 #include "weapon_selection.h"
 
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui_controls/AnimationController.h>
 
 #define MAX_MENU_STRING	512
@@ -33,7 +33,7 @@ char g_szPrelocalisedMenuString[MAX_MENU_STRING];
 
 
 #include "menu.h"
-#include "vgui_ScorePanel.h"
+#include "vgui_scorepanel.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

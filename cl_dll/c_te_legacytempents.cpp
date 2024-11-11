@@ -23,7 +23,7 @@
 #include "iefx.h"
 #include "engine/IEngineSound.h"
 #include "env_wind_shared.h"
-#include "ClientEffectPrecacheSystem.h"
+#include "clienteffectprecachesystem.h"
 #include "fx_sparks.h"
 #include "fx.h"
 #include "movevars_shared.h"

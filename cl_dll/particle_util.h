@@ -14,7 +14,7 @@
 #ifndef PARTICLE_UTIL_H
 #define PARTICLE_UTIL_H
 
-#include "materialsystem/IMesh.h"
+#include "materialsystem/imesh.h"
 #include "particledraw.h"
 
 extern IVEngineClient *engine;

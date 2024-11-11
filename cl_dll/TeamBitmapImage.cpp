@@ -12,10 +12,10 @@
 //=============================================================================
 #include "cbase.h"
 #include "teambitmapimage.h"
-#include <KeyValues.h>
-#include "vgui_BitmapImage.h"
-#include "PanelMetaClassMgr.h"
-#include "vguimatsurface/IMatSystemSurface.h"
+#include <keyvalues.h>
+#include "vgui_bitmapimage.h"
+#include "panelmetaclassmgr.h"
+#include "VGuiMatSurface/IMatSystemSurface.h"
 #include <vgui_controls/Panel.h>
 
 // memdbgon must be the last include file in a .cpp file!!!

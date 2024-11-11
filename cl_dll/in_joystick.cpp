@@ -11,7 +11,10 @@
 // $Date:         $
 // $NoKeywords: $
 //=============================================================================
+
+#if defined( WIN32 )
 #include <windows.h>
+#endif
 #include "cdll_int.h"
 #include "cdll_util.h"
 #include "kbutton.h"
@@ -27,8 +30,11 @@
 // Control like a mouse, spinner, trackball
 #define JOY_RELATIVE_AXIS	0x00000010		
 
+
+#if defined( WIN32 )
 // Joystick info from windows multimedia system.
 static JOYINFOEX ji;
+#endif
 
 static ConVar joy_name( "joyname", "joystick", 0 );
 static ConVar joy_advanced( "joyadvanced", "0", 0 );
@@ -67,6 +73,7 @@ Init_Joystick
 */  
 void CInput::Init_Joystick( void ) 
 { 
+#if defined( WIN32 )
 	int			numdevs;
 	JOYCAPS		jc;
 	MMRESULT	mmr;
@@ -132,6 +139,7 @@ void CInput::Init_Joystick( void )
 	Msg ("joystick found\n\n", mmr); 
 	m_fJoystickAvailable = 1; 
 	m_fJoystickAdvancedInit = 0;
+#endif
 }
 
 
@@ -142,6 +150,7 @@ RawValuePointer
 */
 unsigned long *CInput::RawValuePointer( int axis )
 {
+#if defined( WIN32 )
 	switch (axis)
 	{
 	case JOY_AXIS_X:
@@ -159,6 +168,9 @@ unsigned long *CInput::RawValuePointer( int axis )
 	}
 	// FIX: need to do some kind of error
 	return &ji.dwXpos;
+#else
+	return 0;
+#endif
 }
 
 
@@ -169,7 +181,7 @@ Joystick_Advanced
 */
 void CInput::Joystick_Advanced(void)
 {
-
+#if defined( WIN32 )
 	// called once by IN_ReadJoystick and by user whenever an update is needed
 	// cvars are now available
 	int	i;
@@ -229,6 +241,7 @@ void CInput::Joystick_Advanced(void)
 			m_nJoystickFlags |= m_rgAxes[i].AxisFlags;
 		}
 	}
+#endif
 }
 
 
@@ -239,6 +252,7 @@ ControllerCommands
 */
 void CInput::ControllerCommands( void )
 {
+#if defined( WIN32 )
 	int		i, key_index;
 	DWORD	buttonstate, povstate;
 
@@ -298,6 +312,7 @@ void CInput::ControllerCommands( void )
 		}
 		m_nJoystickOldPOVState = (unsigned int)povstate;
 	}
+#endif
 }
 
 
@@ -308,6 +323,7 @@ ReadJoystick
 */  
 int CInput::ReadJoystick (void)
 {
+#if defined( WIN32 )
 	memset (&ji, 0, sizeof(ji));
 	ji.dwSize = sizeof(ji);
 	ji.dwFlags = (DWORD)m_nJoystickFlags;
@@ -331,6 +347,9 @@ int CInput::ReadJoystick (void)
 		// Warning ("IN_ReadJoystick: no response\n");
 		return 0;
 	}
+#else
+	return 0;
+#endif
 }
 
 

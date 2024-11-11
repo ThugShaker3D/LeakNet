@@ -11,7 +11,7 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "particle_simple3D.h"
+#include "particle_simple3d.h"
 #include "view.h"
 
 // Defined in pm_math.c

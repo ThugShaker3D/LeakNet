@@ -192,8 +192,8 @@ public:
 	virtual bool				IsDrawingLoadingImage( void ) = 0;
 
 	// Printing functions
-	virtual void				Con_NPrintf( int pos, char *fmt, ... ) = 0;
-	virtual void				Con_NXPrintf( struct con_nprint_s *info, char *fmt, ... ) = 0;
+	virtual void				Con_NPrintf( int pos, const char *fmt, ... ) = 0;
+	virtual void				Con_NXPrintf( struct con_nprint_s *info, const char *fmt, ... ) = 0;
 
 	virtual int					Cmd_Argc( void ) = 0;	
 	virtual char				*Cmd_Argv( int arg ) = 0;

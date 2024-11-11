@@ -24,7 +24,6 @@
 #elif _LINUX
 #include <unistd.h> // unlink
 #include "linux_support.h"
-#define HANDLE int
 #define INVALID_HANDLE_VALUE -1
 
 // undo the prepended "_" 's
@@ -98,7 +97,7 @@ public:
 	virtual int					Read( void *pOutput, int size, FileHandle_t file );
 	virtual int					Write( void const* pInput, int size, FileHandle_t file );
 	virtual char				*ReadLine( char *pOutput, int maxChars, FileHandle_t file );
-	virtual int					FPrintf( FileHandle_t file, char *pFormat, ... );
+	virtual int					FPrintf( FileHandle_t file, const char *pFormat, ... );
 
 	// Gets the current working directory
 	virtual bool				GetCurrentDirectory( char* pDirectory, int maxlen );

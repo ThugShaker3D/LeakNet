@@ -22,7 +22,7 @@
 
 bool StrLess( const char * const &pszLeft, const char * const &pszRight )
 {
-	return ( _strcmpi( pszLeft, pszRight) < 0 );
+	return ( Q_stricmp( pszLeft, pszRight) < 0 );
 }
 
 //-----------------------------------------------------------------------------

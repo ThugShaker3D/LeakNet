@@ -6,7 +6,7 @@
 //=============================================================================
 #include "cbase.h"
 #include <stdarg.h>
-#include "engine/ienginesound.h"
+#include "engine/IEngineSound.h"
 #include "filesystem.h"
 #include "igamemovement.h"
 #include "engine/IEngineTrace.h"

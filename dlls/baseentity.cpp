@@ -2519,7 +2519,7 @@ void CBaseEntity::operator delete( void *pMem )
 
 
 #ifdef _DEBUG
-void CBaseEntity::FunctionCheck( void *pFunction, char *name )
+void CBaseEntity::FunctionCheck( void *pFunction, const char *name )
 { 
 #ifdef USES_SAVERESTORE
 	// Note, if you crash here and your class is using multiple inheritance, it is

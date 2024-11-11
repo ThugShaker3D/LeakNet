@@ -20,7 +20,7 @@
 #define SPLINEPATCH_H
 #pragma once
 
-#include "vector4D.h"
+#include "vector4d.h"
 
 //-----------------------------------------------------------------------------
 // Spline patch: 

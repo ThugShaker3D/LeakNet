@@ -26,10 +26,10 @@
 #include "in_buttons.h"
 #include <vgui_controls/Controls.h>
 #include <vgui/ISurface.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "itextmessage.h"
 #include "mempool.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "filesystem.h"
 #include <vgui_controls/AnimationController.h>
 
@@ -45,7 +45,7 @@ ConVar hud_autoreloadscript("hud_autoreloadscript", "0", FCVAR_ARCHIVE, "Automat
 //-----------------------------------------------------------------------------
 // Purpose: Parses the weapon txt files to get the sprites needed.
 //-----------------------------------------------------------------------------
-void LoadHudTextures( CUtlDict< CHudTexture *, int >& list, char *psz )
+void LoadHudTextures( CUtlDict< CHudTexture *, int >& list, const char *psz )
 {
 	KeyValues *pTemp, *pTextureSection;
 
@@ -105,7 +105,7 @@ vgui::HFont g_hFontTrebuchet40 = vgui::INVALID_FONT;
 //=======================================================================================================================
 typedef struct hudelement_hidden_s
 {
-	char	*sElementName;
+	const char	*sElementName;
 	int		iHiddenBits;	// Bits in which this hud element is hidden
 } hudelement_hidden_t;
 
@@ -280,7 +280,7 @@ void CHud::Init( void )
 				vgui::Panel *pPanel = dynamic_cast<vgui::Panel*>(m_HudList[i]);
 				if ( !pPanel )
 				{
-					Msg( "Non-vgui hud element %s\n", m_HudList[i]->GetName() );
+					Msg( "Non-VGUI.hud element %s\n", m_HudList[i]->GetName() );
 					continue;
 				}
 
@@ -307,8 +307,8 @@ void CHud::Init( void )
 	CUtlDict< CHudTexture *, int >	textureList;
 
 	// check to see if we have sprites for this res; if not, step down
-	LoadHudTextures( textureList, VarArgs("scripts/hud_textures.txt" ) );
-	LoadHudTextures( textureList, VarArgs("scripts/mod_textures.txt" ) );
+	LoadHudTextures( textureList, "scripts/hud_textures.txt" );
+	LoadHudTextures( textureList, "scripts/mod_textures.txt" );
 
 	int c = textureList.Count();
 	for ( int index = 0; index < c; index++ )
@@ -398,12 +398,12 @@ CHud::~CHud()
 	m_Icons.Purge();
 }
 
-void CHudTexture::DrawSelf( int x, int y, Color& clr ) const
+void CHudTexture::DrawSelf( int x, int y, const Color& clr ) const
 {
 	DrawSelf( x, y, Width(), Height(), clr );
 }
 
-void CHudTexture::DrawSelf( int x, int y, int w, int h, Color& clr ) const
+void CHudTexture::DrawSelf( int x, int y, int w, int h, const Color& clr ) const
 {
 	if ( textureId == -1 )
 		return;
@@ -414,7 +414,7 @@ void CHudTexture::DrawSelf( int x, int y, int w, int h, Color& clr ) const
 		texCoords[ 0 ], texCoords[ 1 ], texCoords[ 2 ], texCoords[ 3 ] );
 }
 
-void CHudTexture::DrawSelfCropped( int x, int y, int cropx, int cropy, int cropw, int croph, Color& clr ) const
+void CHudTexture::DrawSelfCropped( int x, int y, int cropx, int cropy, int cropw, int croph, const Color& clr ) const
 {
 	if ( textureId == -1 )
 		return;
@@ -535,8 +535,8 @@ void CHud::RefreshHudTextures()
 	CUtlDict< CHudTexture *, int >	textureList;
 
 	// check to see if we have sprites for this res; if not, step down
-	LoadHudTextures( textureList, VarArgs("scripts/hud_textures.txt" ) );
-	LoadHudTextures( textureList, VarArgs("scripts/mod_textures.txt" ) );
+	LoadHudTextures( textureList, "scripts/hud_textures.txt" );
+	LoadHudTextures( textureList, "scripts/mod_textures.txt" );
 
 	int c = textureList.Count();
 	for ( int index = 0; index < c; index++ )

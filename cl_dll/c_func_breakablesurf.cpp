@@ -12,10 +12,10 @@
 //=============================================================================
 #include "cbase.h"
 #include "particles_simple.h"
-#include "IViewRender.h"
-#include "ProxyEntity.h"
+#include "iviewrender.h"
+#include "proxyentity.h"
 #include "parsemsg.h"
-#include "materialsystem/IMaterialVar.h"
+#include "materialsystem/imaterialvar.h"
 #include "model_types.h"
 #include "engine/ivmodelinfo.h"
 
@@ -40,9 +40,9 @@ enum WinSide_t
 enum WinEdge_t 
 {
 	EDGE_NOT	= -1,		// No edge
-	EDGE_NONE,				// No edge on both sides	/##\  
+	EDGE_NONE,				/* No edge on both sides	/##\ */
 	EDGE_FULL,				// Edge on both sides		|##|
-	EDGE_LEFT,				// Edge is on left only		|##\ 
+	EDGE_LEFT,				/* Edge is on left only		|##\ */
 	EDGE_RIGHT,				// Edge is on right only	/##|
 };
 
@@ -51,7 +51,7 @@ enum WinEdge_t
 #define NUM_EDGE_TYPES		4
 #define NUM_EDGE_STYLES		3
 
-#include "ClientEffectPrecacheSystem.h"
+#include "clienteffectprecachesystem.h"
 
 CLIENTEFFECT_REGISTER_BEGIN( PrecacheEffectBreakableSurface )
 CLIENTEFFECT_MATERIAL( "models/brokenglass/glassbroken_solid" )

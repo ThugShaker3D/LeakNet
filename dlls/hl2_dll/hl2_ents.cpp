@@ -99,7 +99,7 @@ void CSpeakerOld::Precache( void )
 }
 void CSpeakerOld::SpeakerThink( void )
 {
-	char* szSoundFile = NULL;
+	const char* szSoundFile = NULL;
 	float flvolume = m_iHealth * 0.1;
 	int flags = 0;
 	int pitch = 100;

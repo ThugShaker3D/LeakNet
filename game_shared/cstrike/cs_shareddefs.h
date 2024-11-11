@@ -92,7 +92,7 @@ enum
 class CCSClassInfo
 {
 public:
-	char		*m_pClassName;
+	const char		*m_pClassName;
 };
 
 const CCSClassInfo* GetCSClassInfo( int i );

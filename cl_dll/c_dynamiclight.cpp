@@ -14,7 +14,7 @@
 #include "cbase.h"
 #include "dlight.h"
 #include "iefx.h"
-#include "IViewRender.h"
+#include "iviewrender.h"
 
 
 //-----------------------------------------------------------------------------

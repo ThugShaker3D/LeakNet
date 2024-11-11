@@ -16,9 +16,9 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "SplinePatch.h"
+#include "splinepatch.h"
 
-#include "VMatrix.h"
+#include "vmatrix.h"
 
 
 //-----------------------------------------------------------------------------

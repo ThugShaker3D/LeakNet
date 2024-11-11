@@ -23,11 +23,6 @@
 #ifdef _LINUX
 #include <dlfcn.h> // dlopen,dlclose, et al
 #include <unistd.h>
-
-#define HMODULE void *
-#define GetProcAddress dlsym
-
-#define _snprintf snprintf
 #endif
 
 // TODO: move interface.cpp into tier0 library.

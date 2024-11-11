@@ -5,7 +5,7 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "FunctionProxy.h"
+#include "functionproxy.h"
 
 class CTimeMaterialProxy : public CResultProxy
 {

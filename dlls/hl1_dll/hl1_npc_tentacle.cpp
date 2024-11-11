@@ -584,7 +584,7 @@ void CNPC_Tentacle::Cycle( void )
 		if (m_flSoundTime < gpGlobals->curtime)
 		{
 			// play "I hear new something" sound
-			char *sound = NULL;	
+			const char *sound = NULL;
 
 			switch( random->RandomInt( 0, 1 ) )
 			{
@@ -754,7 +754,7 @@ void CNPC_Tentacle::Cycle( void )
 				if (m_flNextSong < gpGlobals->curtime)
 				{
 					// play "I hear new something" sound
-					char *sound = NULL;	
+					const char *sound = NULL;
 
 					switch( random->RandomInt( 0,1 ) )
 					{
@@ -896,7 +896,7 @@ void CNPC_Tentacle::Cycle( void )
 
 void CNPC_Tentacle::HandleAnimEvent( animevent_t *pEvent )
 {
-	char *sound = NULL;
+	const char *sound = NULL;
 
 	switch( pEvent->event )
 	{

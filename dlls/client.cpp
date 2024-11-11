@@ -350,7 +350,7 @@ static ConCommand drawcross("drawcross", CC_DrawCross, "Draws a cross at the giv
 
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------
-void CC_Player_Kill( void )
+CON_COMMAND( kill, "kills the player" )
 {
 	CBasePlayer *pPlayer = UTIL_GetCommandClient();
 	if (pPlayer)
@@ -376,7 +376,6 @@ void CC_Player_Kill( void )
 		}
 	}
 }
-static ConCommand kill("kill", CC_Player_Kill, "kills the player");
 
 //------------------------------------------------------------------------------
 //------------------------------------------------------------------------------

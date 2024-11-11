@@ -29,14 +29,14 @@ END_DATADESC()
 
 //---------------------------------------------------------
 //---------------------------------------------------------
-void CBaseSpriteProjectile::Spawn(	char *pszModel,
-								const Vector &vecOrigin,
-								const Vector &vecVelocity,
-								edict_t *pOwner,
-								MoveType_t	iMovetype,
-								MoveCollide_t nMoveCollide,
-								int	iDamage,
-								int iDamageType )
+void CBaseSpriteProjectile::Spawn( const char *pszModel,
+					const Vector &vecOrigin,
+					const Vector &vecVelocity,
+					edict_t *pOwner,
+					MoveType_t	iMovetype,
+					MoveCollide_t nMoveCollide,
+					int	iDamage,
+					int iDamageType )
 {
 	Precache();
 

@@ -33,7 +33,7 @@ extern ServerClass *g_pServerClassHead;
 class ServerClass
 {
 public:
-				ServerClass( char *pNetworkName, SendTable *pTable )
+				ServerClass( const char *pNetworkName, SendTable *pTable )
 				{
 					m_pNetworkName = pNetworkName;
 					m_pTable = pTable;
@@ -46,9 +46,9 @@ public:
 
 
 public:
-	char						*m_pNetworkName;
-	SendTable					*m_pTable;
-	ServerClass					*m_pNext;
+	const char						*m_pNetworkName;
+	SendTable						*m_pTable;
+	ServerClass						*m_pNext;
 	int							m_ClassID;	// Managed by the engine.
 
 	// This is an index into the network string table (sv.GetInstanceBaselineTable()).

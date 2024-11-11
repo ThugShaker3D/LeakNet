@@ -13,7 +13,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "iloadingdisc.h"
-#include "vgui_BasePanel.h"
+#include "vgui_basepanel.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

@@ -29,7 +29,7 @@ public:
 	CHudCrosshair( const char *pElementName );
 
 	void				SetCrosshairAngle( const QAngle& angle );
-	void				SetCrosshair( CHudTexture *texture, Color& clr );
+	void				SetCrosshair( CHudTexture *texture, const Color& clr );
 	void				DrawCrosshair( void );
 	bool				HasCrosshair( void )		{ return ( m_pCrosshair != NULL ); }
 

@@ -11,7 +11,7 @@
 #include "particles_simple.h"
 #include "c_baseentity.h"
 #include "baseparticleentity.h"
-#include "engine/IVDebugOverlay.h"
+#include "engine/ivdebugoverlay.h"
 
 //==================================================
 // SporeSmokeEffect

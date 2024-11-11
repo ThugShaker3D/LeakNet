@@ -10,7 +10,7 @@
 #include <vgui/ISurface.h>
 #include <vgui_controls/Panel.h>
 #include "panelmetaclassmgr.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/IPanel.h>
 
 
@@ -186,7 +186,7 @@ void BitmapImage::Paint()
 	DoPaint( m_pPanelSize );
 }
 
-void BitmapImage::SetColor( Color& clr )
+void BitmapImage::SetColor( const Color& clr )
 {
 	m_clr = clr;
 }

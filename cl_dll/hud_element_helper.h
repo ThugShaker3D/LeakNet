@@ -44,15 +44,15 @@ private:
 // It them hooks that function up to the helper list so that the CHud objects can create
 //  the elements by name, with no header file dependency, etc.
 #define DECLARE_HUDELEMENT( className )											\
-	static CHudElement *Create_##className##( void )							\
+	static CHudElement *Create_##className( void )							\
 		{																		\
 			return new className( #className );									\
 		};																		\
-	static CHudElementHelper g_##className##_Helper( Create_##className## );
+	static CHudElementHelper g_##className##_Helper( Create_##className );
 
 // This macro can be used to get a pointer to a specific hud element
 #define GET_HUDELEMENT( className )												\
-	(##className##*)gHUD.FindElement( #className )
+	( className *)gHUD.FindElement( #className )
 
 // Things that inherit from vgui::Panel, too, will have ambiguous new operators
 //  so this should disambiguate them

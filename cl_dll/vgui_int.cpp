@@ -17,13 +17,13 @@
 #include "imessagechars.h"
 #include "inetgraphpanel.h"
 #include "idebugoverlaypanel.h"
-#include <vgui/isurface.h>
+#include <vgui/ISurface.h>
 #include <vgui/IVGui.h>
 #include <vgui/IInput.h>
 #include "tier0/vprof.h"
 #include <vgui_controls/PanelAnimationVar.h>
 #include <vgui_controls/Panel.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #include "iviewrender.h"
 

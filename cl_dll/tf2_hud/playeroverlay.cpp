@@ -23,7 +23,7 @@
 #include "c_playerresource.h"
 #include "c_team.h"
 #include "commanderoverlay.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/IVGui.h>
 
 // memdbgon must be the last include file in a .cpp file!!!

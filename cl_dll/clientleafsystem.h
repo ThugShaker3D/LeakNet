@@ -20,7 +20,7 @@
 #pragma once
 #endif
 
-#include "IGameSystem.h"
+#include "igamesystem.h"
 #include "engine/IClientLeafSystem.h"
 #include "cdll_int.h"
 

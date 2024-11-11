@@ -76,7 +76,7 @@ typedef float (*TimeModifierFunc_t)(float);
 
 typedef struct 
 {
-	char *szName;
+	const char *szName;
 	TimeModifierFunc_t pFunc;
 
 } TimeModifier_t;

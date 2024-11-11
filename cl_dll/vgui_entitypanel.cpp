@@ -16,7 +16,7 @@
 #include "c_BaseTFPlayer.h"
 #include "clientmode_commander.h"
 #include "hud_commander_statuspanel.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "commanderoverlaypanel.h"
 #include <vgui/IVGui.h>
 #include "cdll_util.h"

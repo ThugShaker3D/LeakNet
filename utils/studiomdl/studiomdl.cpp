@@ -3419,11 +3419,11 @@ void Cmd_ScreenAlign ( void )
 
 		if( GetToken( false ) )
 		{
-			if( !_strcmpi( "sphere", token )  )
+			if( !Q_stricmp( "sphere", token )  )
 			{
 				g_screenalignedbone[g_numscreenalignedbones].flags = BONE_SCREEN_ALIGN_SPHERE;				
 			}
-			else if( !_strcmpi( "cylinder", token ) )
+			else if( !Q_stricmp( "cylinder", token ) )
 			{
 				g_screenalignedbone[g_numscreenalignedbones].flags = BONE_SCREEN_ALIGN_CYLINDER;				
 			}

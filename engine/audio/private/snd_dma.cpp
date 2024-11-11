@@ -26,13 +26,13 @@
 #include "../../traceinit.h"
 #include "../../cmd.h"
 
-#include "SoundService.h"
+#include "soundservice.h"
 #include "vaudio/ivaudio.h"
 #include "../../client.h"
-#include "UtlDict.h"
+#include "utldict.h"
 
 #include "filesystem.h"
-#include "../../FileSystem_Engine.h"
+#include "../../filesystem_engine.h"
 #include "../../enginetrace.h"			// for traceline
 #include "../../public/bspflags.h"		// for traceline
 #include "../../public/gametrace.h"		// for traceline
@@ -2658,7 +2658,7 @@ void S_Play( const char *pszName, bool flush = false )
 
 void S_Play(void)
 {
-	bool flush = !_strcmpi( Cmd_Argv(0), "playflush" );
+	bool flush = !Q_stricmp( Cmd_Argv(0), "playflush" );
 	int  i = 1;
 	
 	i = 1;

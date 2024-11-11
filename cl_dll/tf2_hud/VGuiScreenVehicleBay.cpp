@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include "C_VGuiScreen.h"
 #include "clientmode_tfbase.h"
-#include <vgui/IVGUI.h>
+#include <vgui/IVGui.h>
 #include <vgui_controls/Controls.h>
 #include <vgui_controls/Label.h>
 #include "VGUI_BitmapButton.h"

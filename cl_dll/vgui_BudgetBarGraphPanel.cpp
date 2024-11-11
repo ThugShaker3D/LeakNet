@@ -5,7 +5,7 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "vgui_BudgetBarGraphPanel.H"
+#include "vgui_BudgetBarGraphPanel.h"
 #include "vgui_BudgetPanel.h"
 #include <vgui/ISurface.h>
 #include "tier0/vprof.h"

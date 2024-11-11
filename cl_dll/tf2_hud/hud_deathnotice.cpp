@@ -10,9 +10,9 @@
 #include "c_playerresource.h"
 #include "parsemsg.h"
 #include "iclientmode.h"
-#include <vgui_controls/controls.h>
+#include <vgui_controls/Controls.h>
 #include <vgui/ISurface.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "c_baseplayer.h"
 #include "c_team.h"
 

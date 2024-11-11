@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#include "Sprite.h"
+#include "sprite.h"
 
 float GlowSightDistance( const Vector &glowOrigin );
 

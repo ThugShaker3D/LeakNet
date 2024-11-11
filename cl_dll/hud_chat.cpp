@@ -19,8 +19,8 @@
 #include "text_message.h"
 #include <vgui/ILocalize.h>
 #include "vguicenterprint.h"
-#include "vgui/keycode.h"
-#include <KeyValues.h>
+#include "vgui/KeyCode.h"
+#include <keyvalues.h>
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

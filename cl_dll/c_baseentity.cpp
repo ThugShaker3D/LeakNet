@@ -18,13 +18,17 @@
 #include "c_clientstats.h"
 #include "usercmd.h"
 #include "engine/IEngineSound.h"
+#if defined( WIN32 )
 #include "crtdbg.h"
+#else
+#define _malloc_dbg(s, t, f, l)         malloc(s)
+#endif
 #include "engine/IEngineTrace.h"
 #include "engine/ivmodelinfo.h"
 #include "tier0/vprof.h"
 #include "fx_line.h"
 #include "interface.h"
-#include "materialsystem/IMaterialSystem.h"
+#include "materialsystem/imaterialsystem.h"
 #include "parsemsg.h"
 #include "soundinfo.h"
 #include "vmatrix.h"
@@ -33,11 +37,6 @@
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
-
-template<class Type>
-CUtlFixedLinkedList< typename CInterpolatedVar<Type>::CInterpolatedVarEntry >	CInterpolatedVar<Type>::m_VarHistory;
-template<class Type, int COUNT>
-CUtlFixedLinkedList< typename CInterpolatedVarArray<Type,COUNT>::CInterpolatedVarEntry >	CInterpolatedVarArray<Type,COUNT>::m_VarHistory;
 
 static ConVar  cl_interpolate( "cl_interpolate", "1.0", 0, "Interpolate entities on the client." );
 

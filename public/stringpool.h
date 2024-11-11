@@ -31,7 +31,7 @@ public:
 	void FreeAll();
 
 	// searches for a string already in the pool
-	const char * CStringPool::Find( const char *pszValue );
+	const char *Find( const char *pszValue );
 
 private:
 	typedef CUtlRBTree<const char *, unsigned short> CStrSet;

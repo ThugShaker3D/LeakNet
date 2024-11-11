@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include "c_gasoline_blob.h"
 #include "gasoline_shared.h"
-#include "engine/ienginesound.h"
+#include "engine/IEngineSound.h"
 
 
 static CUtlLinkedList<C_GasolineBlob*, int> g_GasolineBlobs;

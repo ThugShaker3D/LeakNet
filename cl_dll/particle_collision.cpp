@@ -6,7 +6,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "particle_collision.h"
-#include "engine/IVDebugOverlay.h"
+#include "engine/ivdebugoverlay.h"
 
 #define	__DEBUG_PARTICLE_COLLISION_RETEST			1
 

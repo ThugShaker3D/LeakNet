@@ -6,7 +6,7 @@
 
 #include "cbase.h"
 #include "particles_ez.h"
-#include "IGameSystem.h"
+#include "igamesystem.h"
 
 
 // Singletons for each type of particle system.

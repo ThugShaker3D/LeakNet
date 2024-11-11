@@ -6,7 +6,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "hintitemobjectbase.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "c_obj_resourcepump.h"
 #include "c_func_resource.h"
 

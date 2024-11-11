@@ -21,7 +21,7 @@
 #include "c_playerresource.h"
 #include "iclientvehicle.h"
 #include "view_shared.h"
-#include "C_VguiScreen.h"
+#include "c_vguiscreen.h"
 #include "movevars_shared.h"
 #include "prediction.h"
 #include "tier0/vprof.h"
@@ -1127,7 +1127,7 @@ void C_BasePlayer::FireBullets( int cShots, const Vector &vecSrc, const Vector &
 
 
 // Stuff for prediction
-void C_BasePlayer::SetSuitUpdate(char *name, int fgroup, int iNoRepeat)
+void C_BasePlayer::SetSuitUpdate(const char *name, int fgroup, int iNoRepeat)
 {
 	// FIXME:  Do something here?
 }

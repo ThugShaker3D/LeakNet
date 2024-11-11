@@ -77,7 +77,7 @@ void C_PlayerResource::OnDataChanged( DataUpdateType_t updateType )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-char *C_PlayerResource::Get_Name( int iIndex )
+const char *C_PlayerResource::Get_Name( int iIndex )
 {
 	if ( !Get_Connected( iIndex ) )
 		return "unconnected";

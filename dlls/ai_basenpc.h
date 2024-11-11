@@ -570,7 +570,7 @@ public:
 	Activity			GetIdealActivity( void ) { return m_IdealActivity; }
 	void				SetIdealActivity( Activity NewActivity );
 	void				ResetIdealActivity( Activity newIdealActivity );
-	void				SetSequenceByName( char *szSequence );
+	void				SetSequenceByName( const char *szSequence );
 	Activity			GetScriptCustomMoveActivity( void );
 	Activity			GetStoppedActivity( void );
 	bool				HaveSequenceForActivity( Activity activity )				{ return ( SelectWeightedSequence( activity ) != ACTIVITY_NOT_AVAILABLE ); }
@@ -1151,7 +1151,7 @@ public:
 
 	//---------------------------------
 
-	CBaseEntity*		DropItem( char *pszItemName, Vector vecPos, QAngle vecAng );// drop an item.
+	CBaseEntity*		DropItem( const char *pszItemName, Vector vecPos, QAngle vecAng );// drop an item.
 
 	//---------------------------------
 	// Inputs
@@ -1387,7 +1387,7 @@ typedef CHandle<CAI_BaseNPC> AIHANDLE;
 
 #define DEFINE_SCHEDULE( id, text ) \
 	scheduleIds.PushBack( #id, id ); \
-	char * g_psz##id = \
+	const char * g_psz##id = \
 		"\n	Schedule" \
 		"\n		" #id \
 		text \

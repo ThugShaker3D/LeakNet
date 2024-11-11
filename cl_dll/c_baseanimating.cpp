@@ -6,7 +6,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "c_baseanimating.h"
-#include "c_Sprite.h"
+#include "c_sprite.h"
 #include "model_types.h"
 #include "bone_setup.h"
 #include "ivrenderview.h"
@@ -20,12 +20,12 @@
 #include "activitylist.h"
 #include "animation.h"
 #include "tier0/vprof.h"
-#include "ClientEffectPrecacheSystem.h"
-#include "ieffects.h"
+#include "clienteffectprecachesystem.h"
+#include "IEffects.h"
 #include "engine/ivmodelinfo.h"
-#include "engine/IVDebugOverlay.h"
+#include "engine/ivdebugoverlay.h"
 #include "c_te_effect_dispatch.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "c_rope.h"
 #include "isaverestore.h"
 

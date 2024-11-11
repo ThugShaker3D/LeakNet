@@ -9,11 +9,11 @@
 #ifndef FUNCTIONPROXY_H
 #define FUNCTIONPROXY_H
 
-#include "materialsystem/IMaterialProxy.h"
+#include "materialsystem/imaterialproxy.h"
+#include "materialsystem/imaterialvar.h"
 
 
 class IMaterialVar;
-enum MaterialVarType_t;
 class C_BaseEntity;
 
 

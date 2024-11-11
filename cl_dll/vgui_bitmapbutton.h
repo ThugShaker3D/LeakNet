@@ -19,7 +19,7 @@
 #endif
 
 #include <vgui_controls/Button.h>
-#include "VGui_BitmapImage.h"
+#include "vgui_bitmapimage.h"
 
 //-----------------------------------------------------------------------------
 // forward declarations

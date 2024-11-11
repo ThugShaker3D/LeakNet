@@ -11,7 +11,7 @@
 #include "hud.h"
 #include "iclientmode.h"
 #include <vgui_controls/AnimationController.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 //-----------------------------------------------------------------------------
 // Singleton

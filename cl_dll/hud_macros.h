@@ -25,7 +25,7 @@
 		CHudElement *pElement = gHUD.FindElement( #y );				\
 		if ( pElement )												\
 		{															\
-			((##y##*)pElement)->MsgFunc_##x(pszName, iSize, pbuf );	\
+			((y *)pElement)->MsgFunc_##x(pszName, iSize, pbuf );	\
 		}															\
 	}
 
@@ -41,7 +41,7 @@
 	{																\
 		CHudElement *pElement = gHUD.FindElement( #y );				\
 		{															\
-			((##y##*)pElement)->UserCmd_##x( );						\
+			((y *)pElement)->UserCmd_##x( );						\
 		}															\
 	}
 
@@ -49,7 +49,7 @@
 	{																\
 		CHudElement *pElement = gHUD.FindElement( name );			\
 		{															\
-			((##y##*)pElement)->UserCmd_##x( );						\
+			((y *)pElement)->UserCmd_##x( );						\
 		}															\
 	}
 

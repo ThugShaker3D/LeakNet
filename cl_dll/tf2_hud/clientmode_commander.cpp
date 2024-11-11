@@ -22,7 +22,7 @@
 #include "view_shared.h"
 #include "in_main.h"
 #include "commanderoverlaypanel.h"
-#include "IViewRender.h"
+#include "iviewrender.h"
 #include "keydefs.h"
 #include <vgui/IInput.h>
 #include <vgui/IPanel.h>

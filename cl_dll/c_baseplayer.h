@@ -22,7 +22,7 @@
 
 #include "c_playerlocaldata.h"
 #include "c_basecombatcharacter.h"
-#include "playerstate.h"
+#include "PlayerState.h"
 #include "usercmd.h"
 
 typedef struct dlight_s dlight_t;
@@ -89,7 +89,7 @@ public:
 
 	Vector					GetAutoaimVector( float flDelta  );
 	virtual void			FireBullets( int cShots, const Vector &vecSrc, const Vector &vecDirShooting, const Vector &vecSpread, float flDistance, int iBulletType, int iTracerFreq = 4, int firingEntID = -1, int attachmentID = -1,int iDamage = 0, C_BaseEntity *pAttacker = NULL );
-	void					SetSuitUpdate(char *name, int fgroup, int iNoRepeat);
+	void					SetSuitUpdate(const char *name, int fgroup, int iNoRepeat);
 
 	// Input handling
 	virtual void	CreateMove( float flFrameTime, float flInputSampleTime, CUserCmd *pCmd );

@@ -8,12 +8,12 @@
 // identifier was truncated to '255' characters in the debug information
 #pragma warning(disable: 4786)
 
-#include "ProxyEntity.h"
-#include "materialsystem/IMaterialVar.h"
-#include "materialsystem/ITexture.h"
-#include "TGALoader.h"
+#include "proxyentity.h"
+#include "materialsystem/imaterialvar.h"
+#include "materialsystem/itexture.h"
+#include "tgaloader.h"
 #include "view.h"
-#include "materialsystem/IMaterial.h"
+#include "materialsystem/imaterial.h"
 #include "cache_user.h"
 #include "vtf/vtf.h"
 

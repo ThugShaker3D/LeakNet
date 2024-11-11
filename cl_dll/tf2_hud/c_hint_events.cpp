@@ -8,7 +8,7 @@
 #include "c_hint_events.h"
 #include "c_tf_hints.h"
 #include "c_tf_hintmanager.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "c_baseobject.h"
 
 

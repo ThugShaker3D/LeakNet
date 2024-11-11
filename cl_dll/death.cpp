@@ -6,11 +6,11 @@
 //=============================================================================
 #include "cbase.h"
 #include "hud_macros.h"
-#include "vgui_ScorePanel.h"
+#include "vgui_scorepanel.h"
 #include "c_playerresource.h"
 #include "parsemsg.h"
 #include "iclientmode.h"
-#include <vgui_controls/controls.h>
+#include <vgui_controls/Controls.h>
 #include <vgui/ISurface.h>
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -236,8 +236,8 @@ void CHudDeathNotice::MsgFunc_DeathMsg( const char *pszName, int iSize, void *pb
 	}
 
 	// Get the names of the players
-	char *killer_name = g_PR->Get_Name( killer );
-	char *victim_name = g_PR->Get_Name( victim );
+	const char *killer_name = g_PR->Get_Name( killer );
+	const char *victim_name = g_PR->Get_Name( victim );
 	if ( !killer_name )
 		killer_name = "";
 	if ( !victim_name )

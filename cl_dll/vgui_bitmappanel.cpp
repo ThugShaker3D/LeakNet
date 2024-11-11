@@ -13,10 +13,10 @@
 #include "cbase.h"
 #pragma warning (disable: 4514)
 #include "vgui_bitmappanel.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "CommanderOverlay.h"
 #include "hud_commander_statuspanel.h"
-#include "vgui_BitmapImage.h"
+#include "vgui_bitmapimage.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

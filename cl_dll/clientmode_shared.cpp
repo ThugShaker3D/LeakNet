@@ -19,7 +19,7 @@
 #include "iviewrender.h"
 #include "hud_chat.h"
 #include "weapon_selection.h"
-#include <vgui/IVGUI.h>
+#include <vgui/IVGui.h>
 
 CHudChat	*ClientModeShared::m_pChatElement = NULL;
 class CHudWeaponSelection;

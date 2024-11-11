@@ -12,7 +12,11 @@
 
 #include "hud.h"
 #include "hud_element_helper.h"
+#if defined( WIN32 )
 #include "crtdbg.h"
+#else
+#define _malloc_dbg( s, t, f, l ) malloc( s )
+#endif
 #include "networkvar.h"
 
 //-----------------------------------------------------------------------------
@@ -61,7 +65,7 @@ public:
 	virtual bool				GetGameRestored() const { return m_bGameRestored; }	
 
 	// memory handling, uses calloc so members are zero'd out on instantiation
-    void *operator new( size_t stAllocateBlock )	
+	void *operator new( size_t stAllocateBlock )
 	{												
 		Assert( stAllocateBlock != 0 );				
 		void *pMem = malloc( stAllocateBlock );
@@ -80,7 +84,7 @@ public:
 	void operator delete( void *pMem )				
 	{												
 #if defined( _DEBUG )
-		int size = _msize( pMem );					
+		int size = mallocsize( pMem );
 		memset( pMem, 0xcd, size );					
 #endif
 		free( pMem );								

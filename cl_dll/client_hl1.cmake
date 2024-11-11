@@ -51,7 +51,7 @@ BEGIN_SRC( CLIENT_HL1_SOURCE_FILES "Source Files" )
 			"hl2_hud/hud_flashlight.cpp" # !CSTRIKE
 			"hl2_hud/hud_health.cpp" # !CSTRIKE && !TF2
 			"hl2_hud/hud_weaponselection.cpp" # !CSTRIKE && !TF2
-			"hl2_hud/ShieldProxy.cpp" # !CSTRIKE && !TF2
+			"hl2_hud/shieldproxy.cpp" # !CSTRIKE && !TF2
 			"hl2_hud/vgui_rootpanel_hl2.cpp" # !CSTRIKE && !TF2
 			"hl2_hud/WaterLODMaterialProxy.cpp" # !CSTRIKE && !TF2
 

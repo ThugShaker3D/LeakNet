@@ -22,7 +22,7 @@
 #pragma once
 #endif
 
-#include "FX_StaticLine.h"
+#include "fx_staticline.h"
 
 class CFXLine : public CFXStaticLine
 {

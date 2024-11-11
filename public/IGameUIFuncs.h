@@ -12,7 +12,7 @@
 #endif
 
 #include "interface.h"
-#include "vgui/keycode.h"
+#include "vgui/KeyCode.h"
 
 class IGameUIFuncs
 {

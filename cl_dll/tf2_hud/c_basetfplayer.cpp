@@ -22,7 +22,7 @@
 #include "weapon_twohandedcontainer.h"
 #include "particles_simple.h"
 #include "playerandobjectenumerator.h"
-#include "IClientVehicle.h"
+#include "iclientvehicle.h"
 #include "input.h"
 #include "basetfvehicle.h"
 #include "c_vehicle_teleport_station.h"

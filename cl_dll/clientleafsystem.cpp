@@ -14,13 +14,13 @@
 //
 //=============================================================================
 #include "cbase.h"
-#include "ClientLeafSystem.h"
-#include "UtlBidirectionalSet.h"
-#include "BSPTreeData.h"
+#include "clientleafsystem.h"
+#include "utlbidirectionalset.h"
+#include "bsptreedata.h"
 #include "model_types.h"
-#include "IVRenderView.h"
+#include "ivrenderview.h"
 #include "tier0/vprof.h"
-#include "DetailObjectSystem.h"
+#include "detailobjectsystem.h"
 #include "engine/IStaticPropMgr.h"
 
 

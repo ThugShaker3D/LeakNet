@@ -5,12 +5,12 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "materialsystem/IMaterial.h"
-#include "materialsystem/IMaterialSystem.h"
-#include <KeyValues.h>
-#include "materialsystem/IMaterialVar.h"
+#include "materialsystem/imaterial.h"
+#include "materialsystem/imaterialsystem.h"
+#include <keyvalues.h>
+#include "materialsystem/imaterialvar.h"
 #include "C_BaseTFPlayer.h"
-#include "FunctionProxy.h"
+#include "functionproxy.h"
 #include "C_PlayerResource.h"
 
 

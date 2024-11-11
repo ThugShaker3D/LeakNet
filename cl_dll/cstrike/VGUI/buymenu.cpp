@@ -6,12 +6,12 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "BuyMenu.h"
+#include "buymenu.h"
 
-#include "BuySubMenu.h"
+#include "buysubmenu.h"
 using namespace vgui;
 
-#include "BuyMouseOverPanelButton.h"
+#include "buymouseoverpanelbutton.h"
 #include "cs_shareddefs.h"
 #include "cs_gamerules.h"
 

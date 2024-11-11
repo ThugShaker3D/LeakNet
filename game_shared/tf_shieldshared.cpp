@@ -15,7 +15,7 @@
 
 #include "tf_shieldshared.h"
 #include "edict.h"
-#include "VMatrix.h"
+#include "vmatrix.h"
 #include "engine/IEngineTrace.h"
 
 #ifdef CLIENT_DLL

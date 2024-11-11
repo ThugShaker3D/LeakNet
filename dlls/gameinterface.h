@@ -12,10 +12,6 @@
 #pragma once
 #endif
 
-#if defined( _LINUX )
-#define random random_valve // stdlib.h defined random(), and so does vstdlib/random.h
-#endif // _LINUX
-
 class IFileSystem;				// include FileSystem.h
 class IUniformRandomStream;		// include vstdlib/random.h
 class IEngineSound;				// include engine/IEngineSound.h
@@ -33,7 +29,6 @@ extern IFileSystem				*filesystem;
 extern IStaticPropMgrServer		*staticpropmgr;
 extern ISpatialPartition		*partition;
 extern IEngineSound				*enginesound;
-extern IUniformRandomStream		*random;
 extern IVModelInfo				*modelinfo;
 extern IEngineTrace				*enginetrace;
 extern IGameEventManager		*gameeventmanager;

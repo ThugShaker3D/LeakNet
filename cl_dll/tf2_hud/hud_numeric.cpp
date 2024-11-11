@@ -2,7 +2,7 @@
 #include "hud.h"
 #include "hud_numeric.h"
 #include "iclientmode.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/ISurface.h>
 #include <vgui/IScheme.h>
 #include <vgui_controls/AnimationController.h>

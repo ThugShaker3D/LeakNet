@@ -10,7 +10,7 @@
 #include "particles_simple.h"
 #include "c_baseentity.h"
 #include "baseparticleentity.h"
-#include "ParticleSphereRenderer.h"
+#include "particlesphererenderer.h"
 
 class C_ParticleStorm : public C_BaseParticleEntity, public IPrototypeAppEffect
 {

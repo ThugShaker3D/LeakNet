@@ -200,8 +200,8 @@ public:
 	int				m_nElements;		// Number of elements in the array (or 1 if it's not an array).
 	int				m_ElementStride;	// Pointer distance between array elements.
 
-	char			*m_pVarName;
-	char			*m_pExcludeDTName;		// If this is an exclude prop, then this is the name of the datatable to exclude a prop from.
+	const char			*m_pVarName;
+	const char			*m_pExcludeDTName;		// If this is an exclude prop, then this is the name of the datatable to exclude a prop from.
 	float			m_fHighLowMul;
 
 	
@@ -368,10 +368,10 @@ public:
 	typedef SendProp PropType;
 
 				SendTable();
-				SendTable( SendProp *pProps, int nProps, char *pNetTableName );
+				SendTable( SendProp *pProps, int nProps, const char *pNetTableName );
 				~SendTable();
 
-	void		Construct( SendProp *pProps, int nProps, char *pNetTableName );
+	void		Construct( SendProp *pProps, int nProps, const char *pNetTableName );
 
 	const char*	GetName() const;
 	
@@ -395,7 +395,7 @@ public:
 	SendProp	*m_pProps;
 	int			m_nProps;
 
-	char		*m_pNetTableName;	// The name matched between client and server.
+	const char		*m_pNetTableName;	// The name matched between client and server.
 
 	// The engine hooks the SendTable here.
 	CSendTablePrecalc	*m_pPrecalc;
@@ -500,7 +500,7 @@ inline void SendTable::SetNumDataTableProxies( int count )
 	template <> int ServerClassInit<tableName::ignored>(tableName::ignored *) \
 	{ \
 		typedef className currentSendDTClass; \
-		static char *g_pSendTableName = #tableName; \
+		static const char *g_pSendTableName = #tableName; \
 		SendTable &sendTable = tableName::g_SendTable; \
 		static SendProp g_SendProps[] = { \
 			SendPropInt("should_never_see_this", 0, sizeof(int)),		// It adds a dummy property at the start so you can define "empty" SendTables.
@@ -556,7 +556,7 @@ void* SendProxy_DataTablePtrToDataTable( const void *pStructBase, const void *pD
 // Use these functions to setup your data tables.
 // ------------------------------------------------------------------------ //
 SendProp SendPropFloat(
-	char *pVarName,		// Variable name.
+	const char *pVarName,		// Variable name.
 	int offset,					// Offset into container structure.
 	int sizeofVar=SIZEOF_IGNORE,
 	int nBits=32,				// Number of bits to use when encoding.
@@ -567,7 +567,7 @@ SendProp SendPropFloat(
 	);
 
 SendProp SendPropVector(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar=SIZEOF_IGNORE,
 	int nBits=32,					// Number of bits (for each floating-point component) to use when encoding.
@@ -578,7 +578,7 @@ SendProp SendPropVector(
 	);
 
 SendProp SendPropAngle(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar=SIZEOF_IGNORE,
 	int nBits=32,
@@ -587,7 +587,7 @@ SendProp SendPropAngle(
 	);
 
 SendProp SendPropQAngles(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar=SIZEOF_IGNORE,
 	int nBits=32,
@@ -596,7 +596,7 @@ SendProp SendPropQAngles(
 	);
 
 SendProp SendPropInt(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int sizeofVar=SIZEOF_IGNORE,	// Handled by SENDINFO macro.
 	int nBits=-1,					// Set to -1 to automatically pick (max) number of bits based on size of element.
@@ -614,7 +614,7 @@ inline SendProp SendPropModelIndex( const char *pVarName, int offset, int sizeof
 }
 
 SendProp SendPropString(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int bufferLen,
 	int flags=0,
@@ -622,7 +622,7 @@ SendProp SendPropString(
 
 // The data table encoder looks at DVariant::m_pData.
 SendProp SendPropDataTable(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	SendTable *pTable, 
 	SendTableProxyFn varProxy=SendProxy_DataTableToDataTable
@@ -636,7 +636,7 @@ SendProp SendPropDataTable(
 SendProp InternalSendPropArray(
 	const int elementCount,
 	const int elementStride,
-	char *pName,
+	const char *pName,
 	ArrayLengthSendProxyFn proxy
 	);
 
@@ -687,8 +687,8 @@ SendProp InternalSendPropArray(
 // Use these to create properties that exclude other properties. This is useful if you want to use most of 
 // a base class's datatable data, but you want to override some of its variables.
 SendProp SendPropExclude(
-	char *pDataTableName,	// Data table name (given to BEGIN_SEND_TABLE and BEGIN_RECV_TABLE).
-	char *pPropName		// Name of the property to exclude.
+	const char *pDataTableName,	// Data table name (given to BEGIN_SEND_TABLE and BEGIN_RECV_TABLE).
+	const char *pPropName		// Name of the property to exclude.
 	);
 
 

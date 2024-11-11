@@ -13,8 +13,8 @@
 #include "clientmode_tfnormal.h"
 #include <vgui/IVGui.h>
 #include "VGui_BitmapImage.h"
-#include <KeyValues.h>
-#include "vguimatsurface/IMatSystemSurface.h"
+#include <keyvalues.h>
+#include "VGuiMatSurface/IMatSystemSurface.h"
 #include "shareddefs.h"
 #include "engine/ivmodelinfo.h"
 

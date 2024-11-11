@@ -37,7 +37,7 @@ IClientMode *GetClientModeNormal()
 //-----------------------------------------------------------------------------
 class CHudViewport : public vgui::EditablePanel
 {
-	typedef vgui::EditablePanel BaseClass;
+	DECLARE_CLASS_SIMPLE( CHudViewport, vgui::EditablePanel );
 public:
 	CHudViewport(vgui::Panel *parent, const char *name);
 
@@ -56,7 +56,6 @@ protected:
 	}
 
 private:
-	typedef vgui::EditablePanel BaseClass;
 	vgui::HCursor m_hCursorNone;
 	vgui::AnimationController *m_pAnimController;
 };

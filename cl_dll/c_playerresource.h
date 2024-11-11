@@ -27,18 +27,18 @@ public:
 	virtual void	OnDataChanged( DataUpdateType_t updateType );
 
 	// Player data access
-	virtual char	*Get_Name( int iIndex );
+	virtual const char	*Get_Name( int iIndex );
 	virtual int		Get_Ping( int iIndex );
 	virtual int		Get_Packetloss( int iIndex );
 	virtual int		Get_Score( int iIndex );
 	virtual int		Get_Deaths( int iIndex );
-	virtual bool	Get_Connected( int iIndex );
+	virtual bool		Get_Connected( int iIndex );
 
 	// TF specific data access
-	virtual int		Get_XPos( int iIndex )	{ return 0; };
-	virtual int		Get_YPos( int iIndex )  { return 0; };
-	virtual float	Get_KillTime( int iIndex )  { return 0.0; };
-	virtual void	Clear_KillTime( int iIndex ) { return; };
+	virtual int		Get_XPos( int iIndex )	{ return 0; }
+	virtual int		Get_YPos( int iIndex )  { return 0; }
+	virtual float	Get_KillTime( int iIndex )  { return 0.0; }
+	virtual void	Clear_KillTime( int iIndex ) { return; }
 
 public:
 	// Data for each player that's propagated to all clients

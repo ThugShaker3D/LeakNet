@@ -34,7 +34,7 @@ public:
 	void InputSetColor(inputdata_t &data);
 	void InputSetColorSecondary(inputdata_t &data);
 
-	int CFogController::DrawDebugTextOverlays(void);
+	int DrawDebugTextOverlays(void);
 
 	DECLARE_DATADESC();
 
