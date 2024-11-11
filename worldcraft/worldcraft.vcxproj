@@ -260,6 +260,7 @@ if exist "$(TargetDir)$(TargetName).pdb" copy "$(TargetDir)$(TargetName).pdb" ".
       <AdditionalDependencies>winmm.lib;opengl32.lib;glu32.lib;rpcrt4.lib;nafxcw.lib;Libcmt.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <IgnoreSpecificDefaultLibraries>nafxcw.lib;Libcmt.lib</IgnoreSpecificDefaultLibraries>
       <StackReserveSize>10485760</StackReserveSize>
+      <LargeAddressAware>true</LargeAddressAware>
     </Link>
     <CustomBuildStep>
       <Command>if exist ..\..\bin\wc.exe attrib -r ..\..\bin\wc.exe 
