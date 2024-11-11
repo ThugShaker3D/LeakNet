@@ -15,12 +15,12 @@
 #include <vgui/IVGui.h>
 #include <vstdlib/IKeyValuesSystem.h>
 
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui_controls/ImageList.h>
 #include <vgui_controls/Label.h>
 #include <vgui_controls/SectionedListPanel.h>
 
-#include <game_controls/IViewPort.h>
+#include <game_controls/iviewport.h>
 
 //#include "voice_status.h"
 //#include "Friends/IFriendsUser.h"
@@ -371,7 +371,7 @@ void CClientScoreBoardDialog::AddSection(int teamType, VGuiLibraryTeamInfo_t *te
 		wchar_t name[64];
 		wchar_t string1[1024];
 		wchar_t wNumPlayers[6];
-		_snwprintf(wNumPlayers, 6, L"%i", team_info->players);
+		Q_swprintf_safe(wNumPlayers, L"%i", team_info->players);
 
 		if (!teamName)
 		{

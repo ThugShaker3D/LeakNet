@@ -53,7 +53,7 @@ private:
 	vgui::HTML *m_pMessage;
 
 	bool m_bFileWritten;
-	char m_szTempFileName[ _MAX_PATH ];
+	char m_szTempFileName[ MAX_PATH ];
 
 	int m_iScoreBoardKey;
 };

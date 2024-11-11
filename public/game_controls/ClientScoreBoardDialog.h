@@ -13,7 +13,7 @@
 
 #include <vgui_controls/Frame.h>
 #include <cl_dll/IVGuiClientDll.h>
-#include "IScoreBoardInterface.h"
+#include "iscoreboardinterface.h"
 
 #define TEAM_NO				0 // TEAM_NO must be zero :)
 #define TEAM_YES			1

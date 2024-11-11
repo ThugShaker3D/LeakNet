@@ -9,17 +9,17 @@
 #define TEAMFORTRESSVIEWPORT_H
 
 // viewport interface for the rest of the dll
-#include "IViewPort.h"
-#include "IViewPortMsgs.h"
+#include "iviewport.h"
+#include "iviewportmsgs.h"
 //#include <IClientVGUI.h>
-#include "ISpectatorInterface.h"
-#include "IScoreBoardInterface.h"
+#include "ispectatorinterface.h"
+#include "iscoreboardinterface.h"
 #include <cl_dll/IVGuiClientDll.h>
 
-#include "UtlQueue.h" // a vector based queue template to manage our VGUI menu queue
+#include "utlqueue.h" // a vector based queue template to manage our VGUI menu queue
 #include <vgui_controls/Frame.h>
 #include "vguitextwindow.h"
-#include "vgui/isurface.h"
+#include "vgui/ISurface.h"
 #include <game_controls/commandmenu.h>
 
 using namespace vgui;

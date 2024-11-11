@@ -5,9 +5,9 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include <game_controls/CommandMenu.h>
+#include <game_controls/commandmenu.h>
 #include <vgui_controls/MenuItem.h>
-#include "ConVar.h"
+#include "convar.h"
 
 CommandMenu::CommandMenu( Panel *parent, const char *panelName, IViewPort * viewport) : Menu( parent, panelName )
 { 

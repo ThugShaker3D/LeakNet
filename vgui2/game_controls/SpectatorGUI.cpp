@@ -10,7 +10,7 @@
 #include <vgui/IScheme.h>
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui_controls/ImageList.h>
 #include <vgui_controls/MenuItem.h>
 
@@ -18,8 +18,8 @@
 #include <stdio.h> // _snprintf define
 // #include <game_controls/CreateCommandMenu.h>
 
-#include <game_controls/IViewPort.h>
-#include <game_controls/CommandMenu.h>
+#include <game_controls/iviewport.h>
+#include <game_controls/commandmenu.h>
 
 #include <vgui_controls/TextEntry.h>
 #include <vgui_controls/Button.h>
@@ -234,11 +234,11 @@ void CBottomBar::OnTextChanged(KeyValues *data)
 
 void CBottomBar::OnCommand( const char *command )
 {
-	if (!_stricmp(command, "specnext") )
+	if (!Q_stricmp(command, "specnext") )
 	{
 		gViewPortInterface->GetClientDllInterface()->FindNextPlayer( false );
 	}
-	else if (!_stricmp(command, "specprev") )
+	else if (!Q_stricmp(command, "specprev") )
 	{
 		gViewPortInterface->GetClientDllInterface()->FindNextPlayer( true );
 	}
@@ -390,8 +390,8 @@ CSpectatorGUI::~CSpectatorGUI()
 
 void CSpectatorGUI::OnCommand( const char *command)
 {
-    if (!_stricmp(command, "okay"))
-    {
+	if (!Q_stricmp(command, "okay"))
+	{
 		m_pPlayerLabel->SetVisible( true );
 		m_pPlayerLabel->MoveToFront();
 		m_pBottomBar->SetVisible( false );
@@ -599,7 +599,7 @@ void CSpectatorGUI::Update()
 	localize()->ConvertANSIToUnicode( playerInfo.name , playerName, sizeof( playerName ) );
 	if ( playerInfo.health > 0  )
 	{
-		_snwprintf( health, sizeof( health ), L"%i", playerInfo.health );
+		Q_swprintf_safe( health, L"%i", playerInfo.health );
 		localize()->ConstructString( playerText, sizeof( playerText ), localize()->Find( "#Spec_PlayerItem_Team" ), 2, playerName,  health );
 	}
 	else
@@ -618,7 +618,7 @@ void CSpectatorGUI::Update()
 		char numplayers[6];
 		wchar_t wNumPlayers[6];
 
-		_snprintf(numplayers,6,"%i",spec_num);
+		Q_snprintf(numplayers,6,"%i",spec_num);
 		localize()->ConvertANSIToUnicode(numplayers,wNumPlayers,sizeof(wNumPlayers));
 		localize()->ConstructString( string1,sizeof( string1 ), localize()->Find("#Spectators" ),1, wNumPlayers );
 	}
@@ -696,7 +696,7 @@ void CSpectatorGUI::UpdateTimer()
 
 	int timer = 0;
 
-	_snwprintf ( szText, sizeof( szText ), L"%d:%02d\n", (timer / 60), (timer % 60) );
+	Q_swprintf_safe( szText, L"%d:%02d\n", (timer / 60), (timer % 60) );
 
 	szText[63] = 0;
 

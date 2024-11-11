@@ -8,7 +8,7 @@ BEGIN_SRC( GAME_CONTROLS_SOURCE_FILES "Source Files" )
 			"classmenu.cpp"
 			"clientmotd.cpp"
 			"ClientScoreBoardDialog.cpp"
-			"CommandMenu.cpp"
+			"commandmenu.cpp"
 			"MapOverview.cpp"
 			"SpectatorGUI.cpp"
 			"teammenu.cpp"

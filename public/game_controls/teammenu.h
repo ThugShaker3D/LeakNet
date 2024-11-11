@@ -14,7 +14,7 @@
 #include <vgui_controls/Frame.h>
 #include <vgui_controls/Button.h>
 #include <vgui/KeyCode.h>
-#include <UtlVector.h>
+#include <utlvector.h>
 
 namespace vgui
 {

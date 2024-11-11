@@ -7,14 +7,14 @@
 
 #include <stdio.h>
 
-#include <game_controls/ClassMenu.h>
+#include <game_controls/classmenu.h>
 
 #include <vgui/IScheme.h>
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui_controls/ImageList.h>
-#include <FileSystem.h>
+#include <filesystem.h>
 
 #include <vgui_controls/TextEntry.h>
 #include <vgui_controls/Button.h>
@@ -23,7 +23,7 @@
 
 #include "IGameUIFuncs.h" // for key bindings
 extern IGameUIFuncs *gameuifuncs; // for key binding details
-#include <game_controls/IViewPort.h>
+#include <game_controls/iviewport.h>
 
 #include <stdlib.h> // MAX_PATH define
 
@@ -68,7 +68,7 @@ CClassMenu::~CClassMenu()
 
 Panel *CClassMenu::CreateControlByName(const char *controlName)
 {
-	if( !_stricmp( "MouseOverPanelButton", controlName ) )
+	if( !Q_stricmp( "MouseOverPanelButton", controlName ) )
 	{
 		ClassHelperPanel *classPanel = new ClassHelperPanel( this, NULL );
 		classPanel->SetVisible( false );
@@ -100,7 +100,7 @@ Panel *CClassMenu::CreateControlByName(const char *controlName)
 //-----------------------------------------------------------------------------
 void CClassMenu::OnCommand( const char *command)
 {
-	if ( _stricmp( command, "vguicancel" ) )
+	if ( Q_stricmp( command, "vguicancel" ) )
 	{
 		gViewPortInterface->GetClientDllInterface()->ClientCmd( const_cast<char *>( command ));
 	}
@@ -142,7 +142,7 @@ void CClassMenu::Update( int *validClasses, int numClasses)
 	{
 		for( i = 0; i < m_pClassButtons.Count(); i++ )
 		{
-			if( !_stricmp(m_pClassButtons[i]->GetName(), "civilian") )
+			if( !Q_stricmp(m_pClassButtons[i]->GetName(), "civilian") )
 			{
 				m_pClassButtons[i]->SetEnabled(true);
 			}
@@ -229,43 +229,43 @@ void CClassMenu::ClassHelperPanel::ApplySchemeSettings(IScheme *pScheme)
 	if ( m_pButton )
 	{
 			// map string names to illegal class ints, used in Update()
-		if ( !_stricmp("scout", name ) )
+		if ( !Q_stricmp("scout", name ) )
 		{
 			m_pButton->SetClass( TF_ILL_SCOUT, -1 );
 		}
-		else if ( !_stricmp("sniper", name ) )
+		else if ( !Q_stricmp("sniper", name ) )
 		{
 			m_pButton->SetClass( TF_ILL_SNIPER, -1 );
 		}
-		else if ( !_stricmp("soldier", name ) )
+		else if ( !Q_stricmp("soldier", name ) )
 		{
 			m_pButton->SetClass( TF_ILL_SOLDIER, -1 );
 		}
-		else if ( !_stricmp("demoman", name ) )
+		else if ( !Q_stricmp("demoman", name ) )
 		{
 			m_pButton->SetClass( TF_ILL_DEMOMAN, -1 );
 		}
-		else if ( !_stricmp("medic", name ) )
+		else if ( !Q_stricmp("medic", name ) )
 		{
 			m_pButton->SetClass( TF_ILL_MEDIC, -1 );
 		}
-		else if ( !_stricmp("hwguy", name ) )
+		else if ( !Q_stricmp("hwguy", name ) )
 		{
 			m_pButton->SetClass( TF_ILL_HVYWEP, -1 );
 		}
-		else if ( !_stricmp("pyro", name ) )
+		else if ( !Q_stricmp("pyro", name ) )
 		{
 			m_pButton->SetClass( TF_ILL_PYRO, -1 );
 		}
-		else if ( !_stricmp("spy", name ) )
+		else if ( !Q_stricmp("spy", name ) )
 		{
 			m_pButton->SetClass( TF_ILL_SPY, -1 );
 		}
-		else if ( !_stricmp("engineer", name) )
+		else if ( !Q_stricmp("engineer", name) )
 		{
 			m_pButton->SetClass( TF_ILL_ENGINEER, -1 );
 		}
-		else if ( !_stricmp("randompc", name ) )
+		else if ( !Q_stricmp("randompc", name ) )
 		{
 			m_pButton->SetClass( TF_ILL_RANDOMPC, -1 );// this is the 11th entry...
 		}
@@ -285,15 +285,15 @@ void CClassMenu::ClassHelperPanel::ApplySchemeSettings(IScheme *pScheme)
 //-----------------------------------------------------------------------------
 const char *CClassMenu::ClassHelperPanel::GetClassPage( const char *className )
 {
-	static char classPanel[ _MAX_PATH ];
-	_snprintf( classPanel, sizeof( classPanel ), "classes/short_%s.res", className);
+	static char classPanel[ MAX_PATH ];
+	Q_snprintf( classPanel, sizeof( classPanel ), "classes/short_%s.res", className);
 
 	if ( vgui::filesystem()->FileExists( classPanel ) )
 	{
 	}
 	else if (vgui::filesystem()->FileExists( "classes/default.res" ) )
 	{
-		_snprintf ( classPanel, sizeof( classPanel ), "classes/default.res" );
+		Q_snprintf( classPanel, sizeof( classPanel ), "classes/default.res" );
 	}
 	else
 	{

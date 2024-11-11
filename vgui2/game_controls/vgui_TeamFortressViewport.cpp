@@ -21,7 +21,7 @@
 // VGUI panel includes
 #include <vgui_controls/Panel.h>
 #include <vgui/ISurface.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/IScheme.h>
 #include <vgui/IVGui.h>
 #include <vgui/ILocalize.h>
@@ -34,14 +34,14 @@
 
 // sub dialogs
 #include <game_controls/ClientScoreBoardDialog.h>
-#include <game_controls/ClientMOTD.h>
+#include <game_controls/clientmotd.h>
 #include <game_controls/SpectatorGUI.h>
-#include <game_controls/TeamMenu.h>
-#include <game_controls/ClassMenu.h>
-#include <game_controls/VGUITextWindow.h>
+#include <game_controls/teammenu.h>
+#include <game_controls/classmenu.h>
+#include <game_controls/vguitextwindow.h>
 #include "IGameUIFuncs.h"
 #include <game_controls/commandmenu.h>
-#include <game_controls/mapoverview.h>
+#include <game_controls/MapOverview.h>
 
 // our definition
 #include <game_controls/vgui_TeamFortressViewport.h>
