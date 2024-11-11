@@ -24,10 +24,6 @@
 #include <stdio.h>
 #include <stdarg.h>
 
-#if defined( POSIX )
-#define __cdecl
-#endif
-
 
 //-----------------------------------------------------------------------------
 // dll export stuff

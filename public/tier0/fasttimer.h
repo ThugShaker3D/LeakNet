@@ -14,7 +14,7 @@
 #include "tier0/platform.h"
 
 
-PLATFORM_INTERFACE __int64 g_ClockSpeed;
+PLATFORM_INTERFACE int64 g_ClockSpeed;
 PLATFORM_INTERFACE unsigned long g_dwClockSpeed;
 
 PLATFORM_INTERFACE double g_ClockSpeedMicrosecondsMultiplier;
@@ -58,7 +58,7 @@ public:
 	static void		Sub( CCycleCount const &rSrc1, CCycleCount const &rSrc2, CCycleCount &dest );	// Add two samples together.
 
 
-	__int64	m_Int64;
+	int64	m_Int64;
 };
 
 class CClockSpeedInit

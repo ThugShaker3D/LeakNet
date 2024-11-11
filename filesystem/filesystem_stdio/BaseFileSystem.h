@@ -24,7 +24,6 @@
 #elif _LINUX
 #include <unistd.h> // unlink
 #include "linux_support.h"
-#define INVALID_HANDLE_VALUE -1
 
 // undo the prepended "_" 's
 #define _stat stat

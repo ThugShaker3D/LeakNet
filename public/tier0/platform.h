@@ -40,32 +40,50 @@
 
 #include <stdarg.h>
 
+typedef signed char int8;
+typedef unsigned char uint8;
+
 // for when we care about how many bits we use
-typedef signed char      int8;
-typedef signed short     int16;
-typedef signed long      int32;
+#if defined( WIN32 )
+	// WIN32 Types
+	typedef __int16 int16;
+	typedef unsigned __int16 uint16;
+	typedef __int32 int32;
+	typedef unsigned __int32 uint32;
+	typedef __int64 int64;
+	typedef unsigned __int64 uint64;
 
-#ifdef _WIN32
-#ifdef _MSC_VER
-typedef signed __int64   int64;
-#endif
-#elif defined _LINUX
-typedef long long	int64;
-typedef int64 __int64; // VXP
-#endif
+	#if defined( _M_AMD64 )
+		// 64Bit
+		typedef __int64 intp;
+		typedef unsigned __int64 uintp;
+	#else
+		// 32bit
+		typedef __int32 intp;
+		typedef unsigned __int32 uintp;
+	#endif
+#else
+	// POSIX Types
+	typedef short int16;
+	typedef unsigned uint16;
+	typedef int int32;
+	typedef unsigned int uint32;
+	typedef long long int64;
+	typedef unsigned long long uint64;
 
-typedef unsigned char      uint8;
-typedef unsigned short     uint16;
-typedef unsigned long      uint32;
-#ifdef _WIN32
-#ifdef _MSC_VER
-typedef unsigned __int64   uint64;
-#endif
-#elif defined _LINUX
-typedef unsigned long long uint64;
-typedef uint64 __uint64; // VXP
-#endif
+	#if defined( __x86_64__ )
+		// 64Bit
+		typedef long long intp;
+		typedef unsigned long long uintp;
+	#else
+		// 32Bit
+		typedef int intp;
+		typedef unsigned int uintp;
+	#endif
 
+	// WIN32 types for POSIX
+	typedef void *HWND;
+#endif
 
 typedef float  float32;
 typedef double float64;
@@ -126,14 +144,24 @@ FIXME: Enable this when we no longer fear change =)
 #if defined(_WIN32) && !defined(WINDED)
 
 #if defined(_M_IX86)
-#define __i386__	1
+#define __i386__ 1
 #endif
 
-#elif _LINUX
+#if defined(_M_AMD64)
+#define __x86_64__ 1
+#endif
+
+#elif POSIX
+
 typedef unsigned int DWORD;
 typedef unsigned short WORD;
-typedef void * HINSTANCE;
+typedef void *HINSTANCE;
 #define _MAX_PATH PATH_MAX
+
+#define __cdecl
+#define __stdcall
+#define __declspec
+
 #endif // defined(_WIN32) && !defined(WINDED)
 
 
@@ -159,12 +187,6 @@ typedef void * HINSTANCE;
 		#define EXPORT	/* */
 	#endif
 #endif
-
-//#if defined __i386__ && !defined __linux__
-//	#define id386	1
-//#else
-//	#define id386	0
-//#endif  // __i386__
 
 #ifdef _WIN32
 // Used for dll exporting and importing
@@ -226,8 +248,6 @@ typedef void * HINSTANCE;
 
 typedef void *HANDLE;
 typedef HANDLE HMODULE;
-
-typedef void *HWND;
 #endif
 
 // Used for standard calling conventions
