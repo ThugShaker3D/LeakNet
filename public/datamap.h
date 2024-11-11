@@ -106,12 +106,13 @@ DECLARE_FIELD_SIZE( FIELD_INTERVAL,		2 * sizeof( float) )  // NOTE:  Must match 
 #endif
 
 #define ARRAYSIZE2D(p)		(sizeof(p)/sizeof(p[0][0]))
+#define SIZE_OF_ARRAY(p)	_ARRAYSIZE(p)
 
 #define _FIELD(type,name,fieldtype,count,flags,mapname,tolerance)		{ fieldtype, #name, { offsetof(type, name), 0 }, count, flags, mapname, NULL, NULL, NULL, sizeof( ((type *)0)->name ), NULL, 0, tolerance }
 #define DEFINE_FIELD(type,name,fieldtype)			_FIELD(type, name, fieldtype, 1, FTYPEDESC_SAVE, NULL, 0 )
 #define DEFINE_KEYFIELD(type,name,fieldtype,mapname) _FIELD(type, name, fieldtype, 1, FTYPEDESC_KEY | FTYPEDESC_SAVE, mapname, 0 )
 #define DEFINE_KEYFIELD_NOT_SAVED(type,name,fieldtype,mapname)_FIELD(type, name, fieldtype, 1, FTYPEDESC_KEY, mapname, 0 )
-#define DEFINE_AUTO_ARRAY(type,name,fieldtype)		_FIELD(type, name, fieldtype, ARRAYSIZE(((type *)0)->name), FTYPEDESC_SAVE, NULL, 0 )
+#define DEFINE_AUTO_ARRAY(type,name,fieldtype)		_FIELD(type, name, fieldtype, SIZE_OF_ARRAY(((type *)0)->name), FTYPEDESC_SAVE, NULL, 0 )
 #define DEFINE_ARRAY(type,name,fieldtype,count)		_FIELD(type, name, fieldtype, count, FTYPEDESC_SAVE, NULL, 0 )
 #define DEFINE_ENTITY_FIELD(name,fieldtype)			_FIELD(edict_t, name, fieldtype, 1, FTYPEDESC_KEY | FTYPEDESC_SAVE, #name, 0 )
 #define DEFINE_ENTITY_GLOBAL_FIELD(name,fieldtype)	_FIELD(edict_t, name, fieldtype, 1, FTYPEDESC_KEY | FTYPEDESC_SAVE | FTYPEDESC_GLOBAL, #name, 0 )
@@ -134,7 +135,7 @@ DECLARE_FIELD_SIZE( FIELD_INTERVAL,		2 * sizeof( float) )  // NOTE:  Must match 
 	{ FIELD_EMBEDDED, #name, { offsetof(type, name), 0 }, count, FTYPEDESC_SAVE, NULL, NULL, NULL, &(((type *)0)->name->m_DataMap), sizeof( ((type *)0)->name[0] ), NULL, 0, 0.0f  }
 
 #define DEFINE_EMBEDDED_AUTO_ARRAY( type, name )			\
-	{ FIELD_EMBEDDED, #name, { offsetof(type, name), 0 }, ARRAYSIZE( ((type *)0)->name ), FTYPEDESC_SAVE, NULL, NULL, NULL, &(((type *)0)->name->m_DataMap), sizeof( ((type *)0)->name[0] ), NULL, 0, 0.0f  }
+	{ FIELD_EMBEDDED, #name, { offsetof(type, name), 0 }, SIZE_OF_ARRAY( ((type *)0)->name ), FTYPEDESC_SAVE, NULL, NULL, NULL, &(((type *)0)->name->m_DataMap), sizeof( ((type *)0)->name[0] ), NULL, 0, 0.0f  }
 
 #define DEFINE_PRED_TYPEDESCRIPTION( type, name, fieldtype )						\
 	{ FIELD_EMBEDDED, #name, { offsetof(type, name), 0 }, 1, FTYPEDESC_SAVE, NULL, NULL, NULL, &fieldtype::m_PredMap }
@@ -312,7 +313,7 @@ struct datamap_t
 		\
 		if ( sizeof( dataDesc ) > sizeof( dataDesc[0] ) ) \
 		{ \
-			classNameTypedef::m_DataMap.dataNumFields = ARRAYSIZE( dataDesc ) - 1; \
+			classNameTypedef::m_DataMap.dataNumFields = SIZE_OF_ARRAY( dataDesc ) - 1; \
 			classNameTypedef::m_DataMap.dataDesc 	  = &dataDesc[1]; \
 		} \
 		else \
