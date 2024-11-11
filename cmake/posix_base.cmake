@@ -31,17 +31,6 @@ add_compile_options(
 	$<$<AND:$<COMPILE_LANGUAGE:CXX>,$<NOT:$<BOOL:${DISABLE_WARNINGS}>>>:-Wno-invalid-offsetof> # Mr0maks: suppress invalid offsetof because of non standart classes. (All project work on it).
 	$<$<AND:$<COMPILE_LANGUAGE:CXX>,$<NOT:$<BOOL:${DISABLE_WARNINGS}>>>:-Wno-ignored-attributes> # Mr0maks: suppress ignored attributes because of useing int128 in templates.
 	#$<$<AND:${IS_LINUX},$<COMPILE_LANGUAGE:CXX>>:-fabi-compat-version=2> # FIXME(SanyaSho): I think we've don't need it anymore, because we're using GCC 10 from Sniper Steam Runtime
-
-	# @TODO(SanyaSho): Get rid of all of this
-	-Dstricmp=strcasecmp
-	-D_strnicmp=strncasecmp
-	-Dstrnicmp=strncasecmp
-	-D_snprintf=snprintf
-	-D_vsnprintf=vsnprintf
-	-D_stricmp=stricmp
-	-D_strcmpi=strcasecmp #strcmpi
-	-D_malloca=_alloca
-	-D_alloca=alloca
 )
 
 if( ${IS_64BIT} )
