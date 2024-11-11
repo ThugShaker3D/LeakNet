@@ -123,6 +123,7 @@ CWeaponGaussGun::CWeaponGaussGun( void )
 void CWeaponGaussGun::Precache( void )
 {
 	enginesound->PrecacheSound( "weapons/gauss/chargeloop.wav" );
+	PrecacheModel( GAUSS_BEAM_SPRITE );
 
 	BaseClass::Precache();
 }
