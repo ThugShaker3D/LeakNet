@@ -6,7 +6,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "shaderlib/CShader.h"
+#include "shaderlib/cshader.h"
 
 DEFINE_FALLBACK_SHADER( LightmappedGeneric, LightmappedGeneric_DX6 )
  

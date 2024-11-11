@@ -14,7 +14,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "shaderlib/CShader.h"
+#include "shaderlib/cshader.h"
 
 BEGIN_SHADER( DebugModifyVertex, 
 			  "Help for DebugModifyVertex" )

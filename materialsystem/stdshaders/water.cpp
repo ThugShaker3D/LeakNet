@@ -6,7 +6,7 @@
 //=============================================================================
 
 #include "BaseVSShader.h"
-#include "VMatrix.h"
+#include "vmatrix.h"
 #include "common_hlsl_cpp_consts.h" // hack hack hack!
 
 BEGIN_VS_SHADER( Water, 

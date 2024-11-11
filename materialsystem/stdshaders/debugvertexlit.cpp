@@ -6,7 +6,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "basevsshader.h"
+#include "BaseVSShader.h"
 
 BEGIN_VS_SHADER( DebugVertexLit, 
 			  "Help for DebugVertexLit" )

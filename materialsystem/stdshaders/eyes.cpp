@@ -7,7 +7,7 @@
 //=============================================================================
 
 #include "BaseVSShader.h"
-#include "VMatrix.h"
+#include "vmatrix.h"
 
 BEGIN_VS_SHADER( Eyes, 
 			  "Help for Eyes" )

@@ -6,7 +6,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "shaderlib/CShader.h"
+#include "shaderlib/cshader.h"
 
 BEGIN_SHADER( VolumetricFog, "Help for VolumetricFog" )
 	BEGIN_SHADER_PARAMS

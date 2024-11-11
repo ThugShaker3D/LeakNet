@@ -14,7 +14,7 @@
 #endif
 
 #include "shaderlib/cshader.h"
-#include "shaderlib/baseshader.h"
+#include "shaderlib/BaseShader.h"
 
 
 //-----------------------------------------------------------------------------

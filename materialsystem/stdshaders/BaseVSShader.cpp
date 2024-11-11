@@ -6,11 +6,11 @@
 // This is what all vs/ps (dx8+) shaders inherit from.
 //=============================================================================
 
-#include "basevsshader.h"
+#include "BaseVSShader.h"
 #include "vmatrix.h"
 #include "bumpvects.h"
 
-#include "ConVar.h"
+#include "convar.h"
 
 #ifdef HDR
 #include "vertexlit_and_unlit_generic_hdr_ps20.inc"

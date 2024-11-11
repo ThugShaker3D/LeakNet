@@ -7,7 +7,7 @@
 //=============================================================================
 
 #include "BaseVSShader.h"
-#include "VMatrix.h"
+#include "vmatrix.h"
 
 BEGIN_VS_SHADER( ShadowBuild,
 			  "Help for ShadowBuild" )

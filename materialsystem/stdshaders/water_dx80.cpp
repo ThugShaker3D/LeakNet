@@ -6,7 +6,7 @@
 //=============================================================================
 
 #include "BaseVSShader.h"
-#include "VMatrix.h"
+#include "vmatrix.h"
 
 BEGIN_VS_SHADER( Water_DX80, 
 			  "Help for Water_DX80" )
