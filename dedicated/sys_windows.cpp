@@ -8,7 +8,6 @@
 #include "launcher_int.h"
 #include "dll_state.h"
 #include "engine_hlds_api.h"
-#include "checksum_md5.h"
 #include "ifilesystem.h"
 #include "mathlib.h"
 #include "tier0/vcrmode.h"

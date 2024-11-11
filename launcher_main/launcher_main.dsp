@@ -68,11 +68,6 @@ BuildCmds= \
 	copy $(TargetPath) ..\..\tf2.exe \
 	if exist $(TargetDir)\launcher_main.map copy $(TargetDir)\launcher_main.map ..\..\tf2.map \
 	if exist $(TargetDir)\launcher_main.map copy $(TargetDir)\launcher_main.map ..\..\hl2.map \
-	attrib -r ..\..\tf2.dat \
-	attrib -r ..\..\hl2.dat \
-	..\..\bin\newdat ..\..\tf2.exe \
-	..\..\bin\newdat ..\..\hl2.exe \
-	
 
 "..\..\hl2.exe" : $(SOURCE) "$(INTDIR)" "$(OUTDIR)"
    $(BuildCmds)
@@ -118,12 +113,7 @@ BuildCmds= \
 	if exist ..\..\tf2.exe attrib -r ..\..\tf2.exe \
 	copy $(TargetPath) ..\..\tf2.exe \
 	if exist $(TargetDir)\launcher_main.map copy $(TargetDir)\launcher_main.map ..\..\tf2.map \
-	if exist $(TargetDir)\launcher_main.map copy $(TargetDir)\launcher_main.map ..\..\hl2.map \
-	attrib -r ..\..\tf2.dat \
-	attrib -r ..\..\hl2.dat \
-	..\..\bin\newdat ..\..\tf2.exe \
-	..\..\bin\newdat ..\..\hl2.exe \
-	
+	if exist $(TargetDir)\launcher_main.map copy $(TargetDir)\launcher_main.map ..\..\hl2.map \	
 
 "..\..\hl2.exe" : $(SOURCE) "$(INTDIR)" "$(OUTDIR)"
    $(BuildCmds)

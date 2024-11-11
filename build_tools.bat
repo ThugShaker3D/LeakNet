@@ -66,9 +66,6 @@ if errorlevel 1 set BUILD_ERROR=1
 @REM Add them when they are in sourcesafe
 @REM %MSDEV% utils/smdlexp/smdlexp.dsw %CONFIG%"smdlexp - Win32 Release" %build_target%
 
-%MSDEV% utils/newdat/newdat.dsp %CONFIG%"newdat - Win32 Release" %build_target%
-if errorlevel 1 set BUILD_ERROR=1
-
 %MSDEV% utils/vtex/vtex.dsp %CONFIG%"vtex - Win32 Release" %build_target%
 if errorlevel 1 set BUILD_ERROR=1
 
@@ -147,9 +144,6 @@ if errorlevel 1 set BUILD_ERROR=1
 @REM This doesn't need to be built, but the MRM versions do
 @REM Add them when they are in sourcesafe
 @REM %MSDEV% utils/smdlexp/smdlexp.dsw %CONFIG%"smdlexp - Win32 Debug" %build_target%
-
-%MSDEV% utils/newdat/newdat.dsp %CONFIG%"newdat - Win32 Debug" %build_target%
-if errorlevel 1 set BUILD_ERROR=1
 
 %MSDEV% utils/vtex/vtex.dsp %CONFIG%"vtex - Win32 Debug" %build_target%
 if errorlevel 1 set BUILD_ERROR=1

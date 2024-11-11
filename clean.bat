@@ -62,7 +62,6 @@ del /f ..\bin\scratchpad3dviewer.exe
 del /f ..\bin\studiomdl.exe
 del /f ..\bin\hlmv.exe
 del /f ..\bin\hlfaceposer.exe
-del /f ..\bin\newdat.exe
 del /f ..\bin\vtex.exe
 del /f ..\bin\vtex.dll
 del /f ..\bin\unittest.*

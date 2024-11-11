@@ -23,7 +23,6 @@
 #include "launcher_int.h"
 #include "dll_state.h"
 #include "engine_hlds_api.h"
-#include "checksum_md5.h"
 #include "idedicatedexports.h"
 #include "tier0/vcrmode.h"
 #include "tier0/dbg.h"

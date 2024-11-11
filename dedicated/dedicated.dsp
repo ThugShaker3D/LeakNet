@@ -55,7 +55,7 @@ BSC32=bscmake.exe
 LINK32=link.exe
 # ADD BASE LINK32 kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /nologo /subsystem:windows /machine:I386
 # ADD LINK32 wsock32.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib winmm.lib /nologo /subsystem:windows /map /debug /machine:I386 /libpath:"..\lib\common" /libpath:"..\lib\public"
-# Begin Custom Build - Copying to root & building .DAT file
+# Begin Custom Build - Copying to root
 TargetDir=.\Release
 TargetPath=.\Release\dedicated.exe
 InputPath=.\Release\dedicated.exe
@@ -63,10 +63,8 @@ SOURCE="$(InputPath)"
 
 "..\..\bin\hlds.exe" : $(SOURCE) "$(INTDIR)" "$(OUTDIR)"
 	if exist ..\..\bin\hlds.exe attrib -r ..\..\bin\hlds.exe 
-	if exist ..\..\bin\hlds.dat attrib -r ..\..\bin\hlds.dat 
 	copy $(TargetPath) ..\..\bin\hlds.exe 
 	if exist $(TargetDir)\hlds.map copy $(TargetDir)\hlds.map ..\..\bin\hlds.map 
-	..\..\bin\newdat ..\..\bin\hlds.exe 
 	
 # End Custom Build
 
@@ -104,10 +102,8 @@ SOURCE="$(InputPath)"
 
 "..\..\bin\hlds.exe" : $(SOURCE) "$(INTDIR)" "$(OUTDIR)"
 	if exist ..\..\bin\hlds.exe attrib -r ..\..\bin\hlds.exe 
-	if exist ..\..\bin\hlds.dat attrib -r ..\..\bin\hlds.dat 
 	copy $(TargetPath) ..\..\bin\hlds.exe 
 	if exist $(TargetDir)\hlds.map copy $(TargetDir)\hlds.map ..\..\bin\hlds.map 
-	..\..\bin\newdat ..\..\bin\hlds.exe 
 	
 # End Custom Build
 
@@ -120,10 +116,6 @@ SOURCE="$(InputPath)"
 # Begin Group "Source Files"
 
 # PROP Default_Filter "cpp;c;cxx;rc;def;r;odl;idl;hpj;bat;for;f90"
-# Begin Source File
-
-SOURCE=..\Public\checksum_md5.cpp
-# End Source File
 # Begin Source File
 
 SOURCE=.\conproc.cpp
@@ -172,10 +164,6 @@ SOURCE=..\Public\basetypes.h
 # Begin Source File
 
 SOURCE=.\callbacks.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\Public\checksum_md5.h
 # End Source File
 # Begin Source File
 
