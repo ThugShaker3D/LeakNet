@@ -57,6 +57,8 @@ function( compile_shader )
 		set( OUT_FILE "${ARGS_WORKING_DIRECTORY}/pshtmp9/${FILE_WLE}.inc" )
 	endif()
 
+	if( NOT ${IS_LINUX} )
+
 	# HACK!
 	string( REPLACE " " ";" ARGS_COMPILE_FLAGS "${ARGS_COMPILE_FLAGS}" )
 
@@ -76,6 +78,8 @@ function( compile_shader )
 		VERBATIM
 		USES_TERMINAL
 	)
+
+	endif()
 
 	target_sources( ${ARGS_TARGET} PRIVATE ${OUT_FILE} )
 	source_group( "Shaders//Compiled" FILES ${OUT_FILE} )
