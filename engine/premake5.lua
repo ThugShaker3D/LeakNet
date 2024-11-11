@@ -671,7 +671,9 @@ local prj = project("engine")
 		src("vgui2/include/vgui_messagemap.h"),
 		src("vgui2/include/vgui_mousecode.h"),
 
-		"audio/private/snd_mixa.s",
+		-- Removed in rewrite ce9e18034095fb163fd1a768a88c5674313e9403#9690c88f6f189040e20adbcc5e2fb02891b5f118
+	--	"audio/private/snd_mixa.s",
+
 		"halflife.rc",
 		"icon1.ico",
 		"icon3.ico",
