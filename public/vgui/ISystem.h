@@ -19,7 +19,7 @@
 
 #include "interface.h"
 #include <vgui/VGUI.h>
-#include <vgui/keycode.h>
+#include <vgui/KeyCode.h>
 
 #ifdef PlaySound
 #undef PlaySound

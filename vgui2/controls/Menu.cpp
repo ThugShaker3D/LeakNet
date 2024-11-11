@@ -18,7 +18,7 @@
 #include <vgui/IBorder.h>
 #include <vgui/ISurface.h>
 #include <vgui/IVGui.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/KeyCode.h>
 
 #include <vgui_controls/Controls.h>

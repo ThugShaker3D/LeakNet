@@ -11,14 +11,21 @@
 //=============================================================================
 #define PROTECTED_THINGS_DISABLE
 
-#include "..\..\tracker\common\winlite.h"
-#undef GetCurrentDirectory
+#if defined( WIN32 )
+#include "../../Tracker/common/winlite.h"
+#else
+#define INVALID_HANDLE_VALUE (void*)-1
+#define _wcsnicmp wcsncmp
+#include "../filesystem/filesystem_stdio/linux_support.h"
+#endif
 #include "filesystem.h"
+
+#undef GetCurrentDirectory
 
 #include <vgui/IScheme.h>
 #include <vgui/ISurface.h>
 #include <vgui/ISystem.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/IVGui.h>
 #include <vgui/ILocalize.h>
 
@@ -38,11 +45,6 @@ using namespace vgui;
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
-
-#ifndef _WIN32
-#error "This class is WIN32 specific, please port me"
-
-#else
 
 static bool __cdecl ListViewFileSortFunc(KeyValues *kv1, KeyValues *kv2)
 {
@@ -86,12 +88,12 @@ public:
 		m_pDropDown->AddActionSignalTarget(this);
 	}
 
-    ~FileCompletionEdit()
+	virtual ~FileCompletionEdit()
 	{
 		delete m_pDropDown;
 	}
 
-    int AddItem(const char *itemText, KeyValues *userData)
+	int AddItem(const char *itemText, KeyValues *userData)
 	{
 		// when the menu item is selected it will send the custom message "SetText"
 		return m_pDropDown->AddMenuItem(itemText, new KeyValues("SetText", "text", itemText), this, userData);
@@ -636,12 +638,12 @@ void FileOpenDialog::ValidatePath()
 		{
 			*pos = 0;
 		}
-		strncpy(m_szLastPath, pData, sizeof(m_szLastPath));
+		Q_strncpy( m_szLastPath, pData, sizeof( m_szLastPath ) );
 	}
 	else
 	{
 		// failed to load file, use the previously successful path
-		strcpy(pData, m_szLastPath);
+		Q_strncpy( pData, m_szLastPath, sizeof( pData ) );
 	}
 
 	m_pFullPathEdit->SetText(pData);
@@ -883,5 +885,3 @@ MessageMapItem_t FileOpenDialog::m_MessageMap[] =
 	MAP_MESSAGE_PARAMS( FileOpenDialog, "TextChanged", OnTextChanged ),
 };
 IMPLEMENT_PANELMAP( FileOpenDialog, BaseClass );
-
-#endif // ifndef _WIN32

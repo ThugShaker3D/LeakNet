@@ -10,7 +10,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include <FileSystem.h>
+#include <filesystem.h>
 
 #include <stdio.h>
 #include <string.h>
@@ -107,7 +107,7 @@ static char g_szControlsModuleName[256];
 //-----------------------------------------------------------------------------
 bool VGui_InitInterfacesList( const char *moduleName, CreateInterfaceFn *factoryList, int numFactories )
 {
-	strncpy(g_szControlsModuleName, moduleName, sizeof(g_szControlsModuleName));
+	Q_strncpy(g_szControlsModuleName, moduleName, sizeof(g_szControlsModuleName));
 	g_szControlsModuleName[sizeof(g_szControlsModuleName) - 1] = 0;
 
 	g_pVGuiInterface = (IVGui *)InitializeInterface( VGUI_IVGUI_INTERFACE_VERSION, factoryList, numFactories );

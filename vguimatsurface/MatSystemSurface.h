@@ -224,12 +224,12 @@ public:
 
 	// Some drawing methods that cannot be accomplished under Win32
 	virtual void DrawColoredCircle( int centerx, int centery, float radius, int r, int g, int b, int a );
-	virtual int	DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, char *fmt, ... );
-	virtual void DrawColoredTextRect( vgui::HFont font, int x, int y, int w, int h, int r, int g, int b, int a, char *fmt, ... );
-	virtual void DrawTextHeight( vgui::HFont font, int w, int& h, char *fmt, ... );
+	virtual int	DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, const char *fmt, ... );
+	virtual void DrawColoredTextRect( vgui::HFont font, int x, int y, int w, int h, int r, int g, int b, int a, const char *fmt, ... );
+	virtual void DrawTextHeight( vgui::HFont font, int w, int& h, const char *fmt, ... );
 
 	// Returns the length in pixels of the text
-	virtual int	DrawTextLen( vgui::HFont font, char *fmt, ... );
+	virtual int	DrawTextLen( vgui::HFont font, const char *fmt, ... );
 
 	// Draws a panel in 3D space. 
 	virtual void DrawPanelIn3DSpace( vgui::VPANEL pRootPanel, const VMatrix &panelCenterToWorld, int pw, int ph, float sw, float sh ); 

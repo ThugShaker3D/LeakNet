@@ -14,7 +14,7 @@
 #define PROTECTED_THINGS_DISABLE
 
 #include <vgui/MouseCode.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/IBorder.h>
 #include <vgui/IInput.h>
 #include <vgui/ISystem.h>
@@ -255,7 +255,7 @@ void Slider::ApplySettings(KeyValues *inResourceData)
 const char *Slider::GetDescription()
 {
 	static char buf[1024];
-	_snprintf(buf, sizeof(buf), "%s, string leftText, string rightText", BaseClass::GetDescription());
+	Q_sprintf_safe(buf, "%s, string leftText, string rightText", BaseClass::GetDescription());
 	return buf;
 }
 

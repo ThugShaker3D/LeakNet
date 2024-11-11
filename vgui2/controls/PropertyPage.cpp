@@ -13,7 +13,7 @@
 #include <vgui/IBorder.h>
 #include <vgui/IScheme.h>
 #include <vgui/KeyCode.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #include <vgui_controls/PropertyPage.h>
 #include <vgui_controls/Controls.h>

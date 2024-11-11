@@ -12,7 +12,7 @@
 
 #include <stdio.h>
 #include <assert.h>
-#include <UtlVector.h>
+#include <utlvector.h>
 #include <vstdlib/IKeyValuesSystem.h>
 
 #include <vgui/IBorder.h>
@@ -22,7 +22,7 @@
 #include <vgui/ISurface.h>
 #include <vgui/ISystem.h>
 #include <vgui/IVGui.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/MouseCode.h>
 
 #include <vgui_controls/Panel.h>
@@ -33,7 +33,7 @@
 
 #include "tier0/vprof.h"
 
-#include "UtlDict.h"
+#include "utldict.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
@@ -1964,14 +1964,14 @@ void Panel::GetSettings( KeyValues *outResourceData )
 	{
 		x = screenWide - x;
 		char xstr[32];
-		sprintf(xstr, "r%d", x);
+		Q_sprintf_safe(xstr, "r%d", x);
 		outResourceData->SetString( "xpos", xstr );
 	}
 	else if (_buildModeFlags & BUILDMODE_SAVE_XPOS_CENTERALIGNED)
 	{
 		x = (screenWide / 2) + x;
 		char xstr[32];
-		sprintf(xstr, "c%d", x);
+		Q_sprintf_safe(xstr, "c%d", x);
 		outResourceData->SetString( "xpos", xstr );
 	}
 	else
@@ -1982,14 +1982,14 @@ void Panel::GetSettings( KeyValues *outResourceData )
 	{
 		y = screenTall - y;
 		char ystr[32];
-		sprintf(ystr, "r%d", y);
+		Q_sprintf_safe(ystr, "r%d", y);
 		outResourceData->SetString( "ypos", ystr );
 	}
 	else if (_buildModeFlags & BUILDMODE_SAVE_YPOS_CENTERALIGNED)
 	{
 		y = (screenTall / 2) + y;
 		char ystr[32];
-		sprintf(ystr, "c%d", y);
+		Q_sprintf_safe(ystr, "c%d", y);
 		outResourceData->SetString( "ypos", ystr );
 	}
 	else
@@ -2409,9 +2409,13 @@ void Panel::PreparePanelMap( PanelMap_t *panelMap )
 //-----------------------------------------------------------------------------
 void Panel::OnDelete()
 {
+#if defined( WIN32 )
 	Assert(_heapchk() == _HEAPOK);
+#endif
 	delete this;
+#if defined( WIN32 )
 	Assert(_heapchk() == _HEAPOK);
+#endif
 }
 
 //-----------------------------------------------------------------------------

@@ -11,10 +11,10 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include <vgui/isurface.h>
+#include <vgui/ISurface.h>
 #include "Clip2D.h"
 #include "tier0/dbg.h"
-#include "UtlVector.h"
+#include "utlvector.h"
 
 //-----------------------------------------------------------------------------
 // Stretch texture to fit window ( before scissoring )

@@ -11,7 +11,7 @@
 //=============================================================================
 
 #include <stdio.h>
-#include <UtlSymbol.h>
+#include <utlsymbol.h>
 
 #include <vgui/IBorder.h>
 #include <vgui/IInput.h>
@@ -20,7 +20,7 @@
 #include <vgui/IVGui.h>
 #include <vgui/MouseCode.h>
 #include <vgui/KeyCode.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #include <vgui_controls/Button.h>
 #include <vgui_controls/FocusNavGroup.h>
@@ -691,7 +691,7 @@ void Button::ApplySettings( KeyValues *inResourceData )
 const char *Button::GetDescription( void )
 {
 	static char buf[1024];
-	_snprintf(buf, sizeof(buf), "%s, string command, int default", BaseClass::GetDescription());
+	Q_sprintf_safe(buf, "%s, string command, int default", BaseClass::GetDescription());
 	return buf;
 }
 

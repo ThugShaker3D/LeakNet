@@ -12,25 +12,28 @@
 // $NoKeywords: $
 //=============================================================================
 
+#if defined( WIN32 )
 #include <windows.h>
+#endif
+
 #include "vstdlib/strtools.h"
 #include "tier0/dbg.h"
-#include "FileSystem.h"
-#include <vgui/vgui.h>
+#include "filesystem.h"
+#include <vgui/VGUI.h>
 #include <Color.h>
-#include "UtlVector.h"
+#include "utlvector.h"
 #include "Clip2D.h"
 #include <vgui_controls/Panel.h>
 #include <vgui/IInput.h>
 #include <vgui/Point.h>
 #include "TextureDictionary.h"
 #include "Cursor.h"
-#include "input.h"
+#include "Input.h"
 #include <vgui/IHTML.h>
 #include <vgui/IVGui.h>
 #include "vgui_surfacelib/FontManager.h"
 #include "FontTextureCache.h"
-#include "vgui/htmlwindow.h"
+#include "vgui/HtmlWindow.h"
 #include "MatSystemSurface.h"
 #include <vgui_controls/Controls.h>
 #include <vgui/ISystem.h>
@@ -38,7 +41,7 @@
 #include "vguimatsurfacestats.h"
 #include "mathlib.h"
 #include <vgui/ILocalize.h>
-#include "VMatrix.h"
+#include "vmatrix.h"
 #include <tier0/vprof.h>
 
 #include "../vgui2/src/VPanel.h"
@@ -2236,7 +2239,7 @@ int CMatSystemSurface::DrawColoredText( vgui::HFont font, int x, int y, int r, i
 	return x + totalLength;
 }
 
-int CMatSystemSurface::DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, char *fmt, ... )
+int CMatSystemSurface::DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, const char *fmt, ... )
 {
 	va_list argptr;
 	va_start( argptr, fmt );
@@ -2276,7 +2279,7 @@ void CMatSystemSurface::SearchForWordBreak( vgui::HFont font, char *text, int& c
 //-----------------------------------------------------------------------------
 // Purpose: If text width is specified, reterns height of text at that width
 //-----------------------------------------------------------------------------
-void CMatSystemSurface::DrawTextHeight( vgui::HFont font, int w, int& h, char *fmt, ... )
+void CMatSystemSurface::DrawTextHeight( vgui::HFont font, int w, int& h, const char *fmt, ... )
 {
 	if ( !font )
 		return;
@@ -2342,7 +2345,7 @@ void CMatSystemSurface::DrawTextHeight( vgui::HFont font, int w, int& h, char *f
 //-----------------------------------------------------------------------------
 // Draws text with current font at position and wordwrapped to the rect using color values specified
 //-----------------------------------------------------------------------------
-void CMatSystemSurface::DrawColoredTextRect( vgui::HFont font, int x, int y, int w, int h, int r, int g, int b, int a, char *fmt, ... )
+void CMatSystemSurface::DrawColoredTextRect( vgui::HFont font, int x, int y, int w, int h, int r, int g, int b, int a, const char *fmt, ... )
 {
 	Assert( g_bInDrawing );
 	if ( !font )
@@ -2427,7 +2430,7 @@ void CMatSystemSurface::DrawColoredTextRect( vgui::HFont font, int x, int y, int
 //-----------------------------------------------------------------------------
 // Purpose: Determine length of text string
 //-----------------------------------------------------------------------------
-int	CMatSystemSurface::DrawTextLen( vgui::HFont font, char *fmt, ... )
+int	CMatSystemSurface::DrawTextLen( vgui::HFont font, const char *fmt, ... )
 {
 	va_list argptr;
 	char data[ 1024 ];

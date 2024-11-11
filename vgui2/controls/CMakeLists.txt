@@ -11,6 +11,8 @@ BEGIN_SRC( VGUI_CONTROLS_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/mempool.cpp"
 			"${SRCDIR}/public/utlsymbol.cpp"
 
+			"$<${IS_LINUX}:${SRCDIR}/filesystem/filesystem_stdio/linux_support.cpp>"
+
 			"AnimatingImagePanel.cpp"
 			"AnimationController.cpp"
 			"BuildGroup.cpp"
@@ -56,7 +58,7 @@ BEGIN_SRC( VGUI_CONTROLS_SOURCE_FILES "Source Files" )
 			"TextImage.cpp"
 			"ToggleButton.cpp"
 			"Tooltip.cpp"
-			"Treeview.cpp"
+			"TreeView.cpp"
 			"URLLabel.cpp"
 			"WizardPanel.cpp"
 			"WizardSubPanel.cpp"
@@ -79,6 +81,8 @@ BEGIN_SRC( VGUI_CONTROLS_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/utlmemory.h"
 			"${SRCDIR}/public/utlrbtree.h"
 			"${SRCDIR}/public/utlvector.h"
+
+			"$<${IS_LINUX}:${SRCDIR}/filesystem/filesystem_stdio/linux_support.h>"
 
 			"${SRCDIR}/public/vgui_controls/AnimatingImagePanel.h"
 			"${SRCDIR}/public/vgui_controls/AnimationController.h"

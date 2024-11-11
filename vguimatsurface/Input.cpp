@@ -15,12 +15,12 @@
 #include <windows.h>
 #include <zmouse.h>
 
-#include "input.h"
-#include "VGuiMatSurface.h"
+#include "Input.h"
+#include "vguimatsurface.h"
 #include "../vgui2/src/VPanel.h"
 
-#include <vgui/keycode.h>
-#include <vgui/mousecode.h>
+#include <vgui/KeyCode.h>
+#include <vgui/MouseCode.h>
 //#include <vgui/IInput.h>
 #include <vgui/IVGui.h>
 #include <vgui/IPanel.h>

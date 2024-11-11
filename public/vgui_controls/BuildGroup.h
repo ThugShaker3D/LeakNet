@@ -17,11 +17,13 @@
 #pragma once
 #endif
 
-#include <UtlVector.h>
+#include <utlvector.h>
 #include <vgui/VGUI.h>
 #include <vgui/Dar.h>
 #include <vgui/Cursor.h>
 #include <vgui/IScheme.h>
+#include <vgui/KeyCode.h>
+#include <vgui/MouseCode.h>
 #include <vgui_controls/PHandle.h>
 
 class KeyValues;
@@ -29,8 +31,6 @@ class KeyValues;
 namespace vgui
 {
 
-enum KeyCode;
-enum MouseCode;
 class Panel;
 class Cursor;
 class BuildModeDialog;

@@ -12,8 +12,9 @@
 
 #include <assert.h>
 #include <ctype.h>
+#include <wctype.h>
 #include <stdio.h>
-#include <UtlVector.h>
+#include <utlvector.h>
 
 #include <vgui/IInput.h>
 #include <vgui/IScheme.h>
@@ -22,7 +23,7 @@
 #include <vgui/ILocalize.h>
 #include <vgui/Cursor.h>
 #include <vgui/KeyCode.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/MouseCode.h>
 
 #include <vgui_controls/RichText.h>
@@ -1931,7 +1932,7 @@ void RichText::GetSettings(KeyValues *outResourceData)
 const char *RichText::GetDescription()
 {
 	static char buf[1024];
-	_snprintf(buf, sizeof(buf), "%s, string text", BaseClass::GetDescription());
+	Q_sprintf_safe(buf, "%s, string text", BaseClass::GetDescription());
 	return buf;
 }
 

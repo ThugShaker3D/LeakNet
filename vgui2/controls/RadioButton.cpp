@@ -19,7 +19,7 @@
 #include <vgui/ISystem.h>
 #include <vgui/IVGui.h>
 #include <vgui/KeyCode.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #include <vgui_controls/FocusNavGroup.h>
 #include <vgui_controls/Image.h>
@@ -284,7 +284,7 @@ void RadioButton::GetSettings(KeyValues *outResourceData)
 const char *RadioButton::GetDescription( void )
 {
 	static char buf[1024];
-	_snprintf(buf, sizeof(buf), "%s, int SubTabPosition", BaseClass::GetDescription());
+	Q_sprintf_safe(buf, "%s, int SubTabPosition", BaseClass::GetDescription());
 	return buf;
 }
 

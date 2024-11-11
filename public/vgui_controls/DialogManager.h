@@ -17,8 +17,8 @@
 #pragma once
 #endif
 
-#include <UtlLinkedList.h>
-#include <KeyValues.h>
+#include <utllinkedlist.h>
+#include <keyvalues.h>
 #include <vgui_controls/PHandle.h>
 
 namespace vgui

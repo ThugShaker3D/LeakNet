@@ -15,7 +15,7 @@
 #include <vgui/IBorder.h>
 #include <vgui/ISurface.h>
 #include <vgui/IScheme.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #include <vgui_controls/ImagePanel.h>
 #include <vgui_controls/Image.h>
@@ -196,7 +196,7 @@ void ImagePanel::ApplySettings(KeyValues *inResourceData)
 const char *ImagePanel::GetDescription()
 {
 	static char buf[1024];
-	_snprintf(buf, sizeof(buf), "%s, string image, string border, string fillcolor, bool scaleImage", BaseClass::GetDescription());
+	Q_sprintf_safe(buf, "%s, string image, string border, string fillcolor, bool scaleImage", BaseClass::GetDescription());
 	return buf;
 }
 

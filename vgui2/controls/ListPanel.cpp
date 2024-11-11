@@ -23,7 +23,7 @@
 #include <vgui/ISurface.h>
 #include <vgui/IVGui.h>
 #include <vgui/KeyCode.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/MouseCode.h>
 
 #include <vgui_controls/Button.h>
@@ -317,8 +317,8 @@ static int __cdecl DefaultSortFunc(const void *elem1, const void *elem2)
 	}
 	else    // its an imagePanel column
 	{
-	   	const ImagePanel *s1 = (ImagePanel *)p1->kv->GetPtr(col, "");
-		const ImagePanel *s2 = (ImagePanel *)p2->kv->GetPtr(col, "");
+		const ImagePanel *s1 = (ImagePanel *)p1->kv->GetPtr(col, NULL);
+		const ImagePanel *s2 = (ImagePanel *)p2->kv->GetPtr(col, NULL);
 
 		return (s1 == s2);
 	}

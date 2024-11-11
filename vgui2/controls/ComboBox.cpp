@@ -18,7 +18,7 @@
 #include <vgui/IScheme.h>
 #include <vgui/ISurface.h>
 #include <vgui/IPanel.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #include <vgui_controls/Button.h>
 #include <vgui_controls/ComboBox.h>

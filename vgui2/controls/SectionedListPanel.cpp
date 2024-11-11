@@ -17,7 +17,7 @@
 #include <vgui/ILocalize.h>
 #include <vgui/IScheme.h>
 #include <vgui/ISurface.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/MouseCode.h>
 
 #include <vgui_controls/SectionedListPanel.h>
@@ -28,7 +28,7 @@
 #include <vgui_controls/TextImage.h>
 #include <vgui_controls/ImageList.h>
 
-#include "UtlVector.h"
+#include "utlvector.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
@@ -983,7 +983,7 @@ bool SectionedListPanel::AddColumnToSection(int sectionID, const char *columnNam
 	index = section.m_Columns.AddToTail();
 	column_t &column = section.m_Columns[index];
 
-	strncpy(column.m_szColumnName, columnName, sizeof(column.m_szColumnName));
+	Q_strncpy(column.m_szColumnName, columnName, sizeof(column.m_szColumnName));
 	column.m_szColumnName[sizeof(column.m_szColumnName) - 1] = 0;
 	wcsncpy(column.m_szColumnText, columnText,  sizeof(column.m_szColumnText) / sizeof(wchar_t));
 	column.m_szColumnText[sizeof(column.m_szColumnText) / sizeof(wchar_t) - 1] = 0;

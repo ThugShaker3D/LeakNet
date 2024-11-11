@@ -10,10 +10,10 @@
 #include <vgui/IVGui.h>
 #include <vgui_controls/Controls.h>
 #include "vguimatsurfacestats.h"
-#include "ImageLoader.h"
+#include "imageloader.h"
 #include "vtf/vtf.h"
-#include "materialsystem/IMaterialVar.h"
-#include "materialsystem/ITexture.h"
+#include "materialsystem/imaterialvar.h"
+#include "materialsystem/itexture.h"
 
 extern CMatSystemSurface g_MatSystemSurface;
 

@@ -16,7 +16,7 @@
 
 #include <vgui/Cursor.h>
 #include <vgui/MouseCode.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/IBorder.h>
 #include <vgui/IInput.h>
 #include <vgui/ILocalize.h>

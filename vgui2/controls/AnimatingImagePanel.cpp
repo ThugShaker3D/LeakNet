@@ -18,7 +18,7 @@
 #include <vgui/ISystem.h>
 #include <vgui/IImage.h>
 #include <vgui/IVGui.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #include <vgui_controls/AnimatingImagePanel.h>
 
@@ -77,7 +77,7 @@ void AnimatingImagePanel::LoadAnimation(const char *baseName, int frameCount)
 	for (int i = 1; i <= frameCount; i++)
 	{
 		char imageName[512];
-		sprintf(imageName, "%s%d", baseName, i);
+		Q_sprintf_safe(imageName, "%s%d", baseName, i);
 		AddImage(scheme()->GetImage(imageName, m_bFiltered));
 	}
 }
@@ -149,7 +149,7 @@ void AnimatingImagePanel::ApplySettings(KeyValues *inResourceData)
 const char *AnimatingImagePanel::GetDescription()
 {
 	static char buf[1024];
-	_snprintf(buf, sizeof(buf), "%s, string image", BaseClass::GetDescription());
+	Q_sprintf_safe(buf, "%s, string image", BaseClass::GetDescription());
 	return buf;
 }
 

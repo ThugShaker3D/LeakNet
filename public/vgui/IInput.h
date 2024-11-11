@@ -19,12 +19,12 @@
 
 #include <vgui/VGUI.h>
 #include "interface.h"
+#include "vgui/MouseCode.h"
+#include "vgui/KeyCode.h"
 
 namespace vgui
 {
 
-enum MouseCode;
-enum KeyCode;
 class Cursor;
 typedef unsigned long HCursor;
 

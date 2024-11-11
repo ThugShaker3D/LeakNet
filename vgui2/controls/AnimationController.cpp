@@ -9,16 +9,16 @@
 #include <vgui/ISurface.h>
 #include <vgui/ISystem.h>
 #include <vgui/IVGui.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui_controls/AnimationController.h>
-#include "FileSystem.h"
-#include "FileSystem_Helpers.h"
+#include "filesystem.h"
+#include "filesystem_helpers.h"
 //#include <mathlib.h>
 
 #include <stdio.h>
 #include <math.h>
 #include "mempool.h"
-#include "UtlDict.h"
+#include "utldict.h"
 #include "mathlib.h"
 #include "characterset.h"
 

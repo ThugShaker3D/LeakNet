@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#include "UtlVector.h"
+#include "utlvector.h"
 
 namespace vgui
 {

@@ -18,7 +18,7 @@
 #endif
 
 #include <vgui/VGUI.h>
-#include <UtlVector.h>
+#include <utlvector.h>
 
 //-----------------------------------------------------------------------------
 // Purpose: Creates A Message box with a question in it and yes/no buttons
