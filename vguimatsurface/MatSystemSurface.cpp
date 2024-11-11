@@ -2216,7 +2216,7 @@ void CMatSystemSurface::DrawColoredCircle( int centerx, int centery, float radiu
 //			... - 
 // Output : int - horizontal # of pixels drawn
 //-----------------------------------------------------------------------------
-int CMatSystemSurface::DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, char *fmt, va_list argptr )
+int CMatSystemSurface::DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, const char *fmt, va_list argptr )
 {
 	Assert( g_bInDrawing );
 	int len;
@@ -2252,7 +2252,7 @@ int CMatSystemSurface::DrawColoredText( vgui::HFont font, int x, int y, int r, i
 //-----------------------------------------------------------------------------
 // Draws text with current font at position and wordwrapped to the rect using color values specified
 //-----------------------------------------------------------------------------
-void CMatSystemSurface::SearchForWordBreak( vgui::HFont font, char *text, int& chars, int& pixels )
+void CMatSystemSurface::SearchForWordBreak( vgui::HFont font, const char *text, int& chars, int& pixels )
 {
 	chars = pixels = 0;
 	while ( 1 )

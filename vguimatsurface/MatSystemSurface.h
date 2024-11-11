@@ -302,8 +302,8 @@ private:
 	void AddPopupsToList( vgui::VPANEL panel );
 
 	// Helper for drawing colored text
-	int DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, char *fmt, va_list argptr );
-	void SearchForWordBreak( vgui::HFont font, char *text, int& chars, int& pixels );
+	int DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, const char *fmt, va_list argptr );
+	void SearchForWordBreak( vgui::HFont font, const char *text, int& chars, int& pixels );
 
 	void InternalThinkTraverse(VPANEL panel);
 	void InternalSolveTraverse(VPANEL panel);

@@ -148,7 +148,7 @@ void CCenterStringPanel::Paint()
 		
 		x = ( ScreenWidth() - l ) / 2;
 		
-		g_pMatSystemSurface->DrawColoredText( m_hFont, x, y, red, green, blue, alpha, line );
+		g_pMatSystemSurface->DrawColoredText( m_hFont, x, y, red, green, blue, alpha, "%s", line );
 
 		remaining -= strlen( line );
 
