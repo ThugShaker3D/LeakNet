@@ -17,10 +17,9 @@
 //=============================================================================
 #if !defined( GAME_H )
 #define GAME_H
+
 #ifdef _WIN32
 #pragma once
-#else
-#define HWND int
 #endif
 
 class IGame

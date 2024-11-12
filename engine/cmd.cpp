@@ -204,7 +204,7 @@ void Cbuf_AdjustCmdText( char *text, int i )
 	{
 		i++;
 		cmd_text.cursize -= i;
-		Q_memcpy( text, text + i, cmd_text.cursize );
+		Q_memmove( text, text + i, cmd_text.cursize );
 	}
 
 	// VXP: FIXME: cmd_text contains all the previous data, corrupted or not.
@@ -651,7 +651,7 @@ Cmd_TokenizeString
 Parses the given string into command line tokens.
 ============
 */
-void Cmd_TokenizeString (char *text)
+void Cmd_TokenizeString (const char *text)
 {
 	int		i;
 	
@@ -706,7 +706,7 @@ A complete command line has been parsed, so try to execute it
 FIXME: lookupnoadd the token to speed search?
 ============
 */
-void	Cmd_ExecuteString (char *text, cmd_source_t src)
+void	Cmd_ExecuteString (const char *text, cmd_source_t src)
 {	
 	cmdalias_t		*a;
 
@@ -864,7 +864,7 @@ where the given parameter apears, or 0 if not present
 ================
 */
 
-int Cmd_CheckParm (char *parm)
+int Cmd_CheckParm (const char *parm)
 {
 	int i;
 	
