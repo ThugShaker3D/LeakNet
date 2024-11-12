@@ -231,7 +231,7 @@ static int TextToChannel( const char *name )
 
 	if ( Q_strncasecmp( name, "chan_", strlen( "chan_" ) ) )
 	{
-		return Q_atoi( name );
+		return atoi( name );
 	}
 
 	int c = ARRAYSIZE( g_pChannelNames );

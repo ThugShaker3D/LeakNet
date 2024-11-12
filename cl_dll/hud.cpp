@@ -280,7 +280,7 @@ void CHud::Init( void )
 				vgui::Panel *pPanel = dynamic_cast<vgui::Panel*>(m_HudList[i]);
 				if ( !pPanel )
 				{
-					Msg( "Non-VGUI.hud element %s\n", m_HudList[i]->GetName() );
+					Msg( "Non-vgui hud element %s\n", m_HudList[i]->GetName() );
 					continue;
 				}
 

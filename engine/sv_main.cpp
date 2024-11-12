@@ -4595,7 +4595,7 @@ void SV_BroadcastPrintf (const char *fmt, ...)
 // Input  : *fmt -
 //			... -
 //-----------------------------------------------------------------------------
-void SV_SendClientCommands (char *fmt, ...)
+void SV_SendClientCommands (const char *fmt, ...)
 {
 	va_list		argptr;
 	char		string[1024];
@@ -4618,7 +4618,7 @@ void SV_SendClientCommands (char *fmt, ...)
 //			*fmt -
 //			... -
 //-----------------------------------------------------------------------------
-void SV_DropClient (client_t *cl, qboolean crash, char *fmt, ... )
+void SV_DropClient (client_t *cl, qboolean crash, const char *fmt, ... )
 {
 	int		i = 0;
 	//client_t *client;

@@ -414,7 +414,7 @@ void SV_Shutdown( void );
 void SV_InitGameDLL( void );
 void SV_ShutdownGameDLL( void );
 
-void SV_SendClientCommands (char *fmt, ...);
+void SV_SendClientCommands (const char *fmt, ...);
 void SV_ReplicateConVarChange( ConVar const *var, char const *newValue );
 void SV_ClearPacketEntities( PackedEntities *frame );
 void SV_ExtractFromUserinfo (client_t *cl);
@@ -427,7 +427,7 @@ class IRecipientFilter;
 void SV_StartSound ( IRecipientFilter& filter, edict_t *pSoundEmittingEntity, int iChannel, const char *pSample, 
 	float flVolume, soundlevel_t iSoundLevel, int iFlags, int iPitch, const Vector *pOrigin = NULL, float soundtime = 0.0f );
 
-void SV_DropClient (client_t *cl, qboolean crash, char *fmt, ... );
+void SV_DropClient (client_t *cl, qboolean crash, const char *fmt, ... );
 void SV_FullClientUpdate(client_t *cl, bf_write *sb);
 
 void SV_CheckTimeouts (void);
