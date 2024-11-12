@@ -123,6 +123,7 @@ target_compile_definitions(
 	PROTECTED_THINGS_ENABLE
 
 	"$<${IS_LINUX}:IMAGE_LOADER_NO_DXTC>" # @TODO(SanyaSho): Linux support
+	"$<${IS_LINUX}:_malloca=alloca>"
 )
 
 target_link_libraries(
