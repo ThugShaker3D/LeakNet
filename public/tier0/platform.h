@@ -170,6 +170,7 @@ typedef void *HINSTANCE;
 #define MAX_PATH  260
 #endif
 
+#define ALIGN_VALUE( val, alignment ) ( ( val + alignment - 1 ) & ~( alignment - 1 ) ) //  need macro for constant expression
 
 // Used to step into the debugger
 #if defined( _WIN32 )
@@ -290,10 +291,10 @@ typedef HANDLE HMODULE;
 // Stack-based allocation related helpers
 //-----------------------------------------------------------------------------
 #if defined( GNUC )
-	#define stackalloc( _size )		alloca( /*ALIGN_VALUE( _size, 16 )*/ _size )
+	#define stackalloc( _size )		alloca( ALIGN_VALUE( _size, 16 ) )
 	#define mallocsize( _p )		( malloc_usable_size( _p ) )
 #elif defined ( _WIN32 )
-	#define stackalloc( _size )		_alloca( /*ALIGN_VALUE( _size, 16 )*/ _size )
+	#define stackalloc( _size )		_alloca( ALIGN_VALUE( _size, 16 ) )
 	#define mallocsize( _p )		( _msize( _p ) )
 #endif
 
