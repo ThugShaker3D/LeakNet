@@ -3529,14 +3529,14 @@ void CBaseEntity::Remove( )
 //   Entity degugging console commands
 // ################################################################################
 extern CBaseEntity *FindPickerEntity( CBasePlayer *pPlayer );
-extern void			SetDebugBits( CBasePlayer* pPlayer, char *name, int bit );
+extern void			SetDebugBits( CBasePlayer* pPlayer, const char *name, int bit );
 
 //------------------------------------------------------------------------------
 // Purpose :
 // Input   :
 // Output  :
 //------------------------------------------------------------------------------
-void ConsoleFireTargets( CBasePlayer *pPlayer, char *name)
+void ConsoleFireTargets( CBasePlayer *pPlayer, const char *name)
 {
 	// If no name was given use the picker
 	if (FStrEq(name,"")) 

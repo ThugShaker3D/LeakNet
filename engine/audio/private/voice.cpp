@@ -10,13 +10,15 @@
  * $NoKeywords:
 ==============================================================================*/
 
+#if defined( WIN32 )
 #include <windows.h>
-#include <math.h>
 #include <mmsystem.h>
+#endif
+#include <math.h>
 #include <stdio.h>
 #include "tier0/dbg.h"
 #include "convar.h"
-#include "CircularBuffer.h"
+#include "circularbuffer.h"
 #include "voice.h"
 #include "voice_wavefile.h"
 #include "voice_sound_engine_interface.h"
@@ -26,12 +28,12 @@
 #include "voice_gain.h"
 #include "voice_mixer_controls.h"
 
-#include "SoundService.h"
+#include "soundservice.h"
 #include "ivoicerecord.h"
 #include "ivoicecodec.h"
 
 #include "filesystem.h"
-#include "../../FileSystem_Engine.h"
+#include "../../filesystem_engine.h"
 
 
 void Voice_EndChannel( int iChannel );

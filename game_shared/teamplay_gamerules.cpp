@@ -124,7 +124,7 @@ void CTeamplayRules :: UpdateGameMode( CBasePlayer *pPlayer )
 const char *CTeamplayRules::SetDefaultPlayerTeam( CBasePlayer *pPlayer )
 {
 	// copy out the team name from the model
-	char *mdls = engine->InfoKeyValue( engine->GetInfoKeyBuffer( pPlayer->edict() ), "model" );
+	const char *mdls = engine->InfoKeyValue( engine->GetInfoKeyBuffer( pPlayer->edict() ), "model" );
 	pPlayer->SetTeamName( mdls );
 
 	RecountTeams();
@@ -159,7 +159,7 @@ void CTeamplayRules::InitHUD( CBasePlayer *pPlayer )
 
 	RecountTeams();
 
-	char *mdls = engine->InfoKeyValue( engine->GetInfoKeyBuffer( pPlayer->edict() ), "model" );
+	const char *mdls = engine->InfoKeyValue( engine->GetInfoKeyBuffer( pPlayer->edict() ), "model" );
 	// update the current player of the team he is joining
 	char text[1024];
 	if ( !strcmp( mdls, pPlayer->TeamName() ) )
@@ -230,9 +230,9 @@ void CTeamplayRules::ClientUserInfoChanged( CBasePlayer *pPlayer, char *infobuff
 	char text[1024];
 
 	// prevent skin/color/model changes
-	char *mdls = engine->InfoKeyValue( infobuffer, "model" );
+	const char *mdls = engine->InfoKeyValue( infobuffer, "model" );
 
-	if ( !_stricmp( mdls, pPlayer->TeamName() ) )
+	if ( !Q_stricmp( mdls, pPlayer->TeamName() ) )
 		return;
 
 	if ( defaultteam.GetFloat() )

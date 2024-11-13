@@ -12,7 +12,7 @@ typedef struct con_nprint_s
 	bool	fixed_width_font;
 } con_nprint_t;
 
-void Con_NPrintf( int idx, char *fmt, ... );
-void Con_NXPrintf( struct con_nprint_s *info, char *fmt, ... );
+void Con_NPrintf( int idx, const char *fmt, ... );
+void Con_NXPrintf( struct con_nprint_s *info, const char *fmt, ... );
 
 #endif

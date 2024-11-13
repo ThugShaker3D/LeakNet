@@ -6,9 +6,9 @@
 //=============================================================================
 
 #include "voice_wavefile.h"
-#include "FileSystem.h"
+#include "filesystem.h"
 
-#include "../../FileSystem_Engine.h"
+#include "../../filesystem_engine.h"
 
 static unsigned long ReadDWord(FileHandle_t fp) 
 {

@@ -13,10 +13,10 @@
 #include <vgui_controls/ComboBox.h>
 #include <vgui_controls/CheckButton.h>
 #include <vgui_controls/FileOpenDialog.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "cl_demoaction.h"
 #include "cl_demoactionmanager.h"
-#include "UtlBuffer.h"
+#include "utlbuffer.h"
 #include "cl_demoactioneditors.h"
 #include "shake.h"
 #include "cdll_engine_int.h"

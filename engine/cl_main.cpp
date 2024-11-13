@@ -37,10 +37,10 @@
 #include "demo.h"
 #include "cdll_engine_int.h"
 #include "voice.h"
-#include "DebugOverlay.h"
-#include "FileSystem.h"
-#include "FileSystem_Engine.h"
-#include "NetworkStringTableContainerClient.h"
+#include "debugoverlay.h"
+#include "filesystem.h"
+#include "filesystem_engine.h"
+#include "networkstringtablecontainerclient.h"
 #include "precache.h"
 #include "icliententity.h"
 #include "decal.h"
@@ -54,7 +54,7 @@
 #include "gl_matsysiface.h"
 #include "cl_ents_parse.h"
 #include "staticpropmgr.h"
-#include "ISpatialPartitionInternal.h"
+#include "ispatialpartitioninternal.h"
 #include "cl_localnetworkbackdoor.h"
 #include "vstdlib/icommandline.h"
 #include "enginebugreporter.h"
@@ -566,7 +566,7 @@ Responses to broadcasts, etc
 void CL_ConnectionlessPacket (void)
 {
 	char	*s;
-	char    *cmd;
+	const char    *cmd;
 	char	*args;
 	unsigned char c = 0;
 	char	data[6];
@@ -587,7 +587,7 @@ void CL_ConnectionlessPacket (void)
 		c = (unsigned char)cmd[0];
 	}
 
-	if ( !_stricmp( cmd, "infostringresponse" ) )
+	if ( !Q_stricmp( cmd, "infostringresponse" ) )
 	{
 		CL_ServiceInfoStringResponse();
 		return;
@@ -1015,7 +1015,7 @@ Connections will now use a hashed cd key value
 A LAN server will know not to allows more then xxx users with the same CD Key
 =======================
 */
-char *CL_GetCDKeyHash( void )
+const char *CL_GetCDKeyHash( void )
 {
 	char szKeyBuffer[256]; // Keys are about 13 chars long.	
 	static char szHashedKeyBuffer[256];

@@ -1419,7 +1419,7 @@ SV_RejectConnection
 Rejects connection request and sends back a message
 ================
 */
-void SV_RejectConnection(netadr_t *adr, char *fmt, ... )
+void SV_RejectConnection(netadr_t *adr, const char *fmt, ... )
 {
 	va_list		argptr;
 	char	text[1024];
@@ -1825,7 +1825,7 @@ void SV_ConnectClient ()
 	int				i;
 	char			userinfo[1024];
 	char			protinfo[1024];
-	char			*s;
+	const char			*s = NULL;
 	char			name[32];
 	char			szRawCertificate[512];
 	int				nAuthProtocol = -1;
@@ -2295,7 +2295,7 @@ void SVC_InfoString ( void )
 	info[0]='\0';
 
 	Info_SetValueForKey( info, "protocol", va( "%i", PROTOCOL_VERSION ), MAX_SINFO );
-	Info_SetValueForKey( info, "address", va( "%i", PROTOCOL_VERSION ), MAX_SINFO );
+	Info_SetValueForKey( info, "address", va( "%s", address ), MAX_SINFO );
 	// Actual players
 	Info_SetValueForKey( info, "players", va( "%i", count ), MAX_SINFO );
 	// Proxy slots occupied
@@ -2310,7 +2310,7 @@ void SVC_InfoString ( void )
 	COM_FileBase( com_gamedir, gd );
 
 	Info_SetValueForKey( info, "gamedir", gd, MAX_SINFO );
-	Info_SetValueForKey( info, "description", (char *)serverGameDLL->GetGameDescription(), MAX_SINFO );
+	Info_SetValueForKey( info, "description", serverGameDLL->GetGameDescription(), MAX_SINFO );
 
 	Info_SetValueForKey( info, "hostname", host_name.GetString(), MAX_SINFO );
 	Info_SetValueForKey( info, "map", sv.name, MAX_SINFO );
@@ -2476,7 +2476,7 @@ void SV_ConnectionlessPacket (void)
 {
 	char    *args;
 	char	*s;
-	char	*c;
+	const char	*c = NULL;
 
 	MSG_BeginReading ();
 	MSG_ReadLong ();		// skip the -1 marker
@@ -4118,7 +4118,7 @@ SV_BroadcastCommand
 Sends text to all active clients
 =================
 */
-void SV_BroadcastCommand (char *fmt, ...)
+void SV_BroadcastCommand (const char *fmt, ...)
 {
 	va_list		argptr;
 	char		string[1024];
@@ -4249,7 +4249,7 @@ SV_SpawnServer
 This is called at the start of each level
 ================
 */
-int SV_SpawnServer( char *mapname, char *startspot )
+int SV_SpawnServer( const char *mapname, const char *startspot )
 {
 	client_t		*cl;
 	edict_t			*ent;

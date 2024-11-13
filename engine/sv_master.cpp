@@ -424,11 +424,11 @@ void CMaster::RespondToHeartbeatChallenge(void)
 void CMaster::SetMaster_f (void)
 {
 	int		i;
-	char   *pMasterAddress; // IP:Port string of master
-	char   *pMasterPort;    // Port of master
+	const char   *pMasterAddress; // IP:Port string of master
+	const char   *pMasterPort;    // Port of master
 	char    szMaster[128];  // Full string
 	int     ipPort;         // Numeric port
-	char    *pszCmd;
+	const char    *pszCmd;
 	char    szMasterPort[20];
 	netadr_t adr;
 	qboolean bfirst = false;
@@ -474,19 +474,19 @@ void CMaster::SetMaster_f (void)
 		return;
 
 	// Check for disabling...
-	if ( !_stricmp( pszCmd, "disable") )
+	if ( !Q_stricmp( pszCmd, "disable") )
 	{
 		m_bNoMasters = true;
 		return;
 	}
-	else if (!_stricmp( pszCmd, "enable") )
+	else if (!Q_stricmp( pszCmd, "enable") )
 	{
 		m_bNoMasters = false;
 		return;
 	}
 
-	if ( _stricmp( pszCmd, "add" ) && 
-		 _stricmp( pszCmd, "remove" ) )
+	if ( Q_stricmp( pszCmd, "add" ) &&
+		 Q_stricmp( pszCmd, "remove" ) )
 	{
 		Con_Printf( "Setmaster:  Unknown command %s\n", pszCmd );
 		return;

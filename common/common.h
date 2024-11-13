@@ -36,7 +36,7 @@
 #define VERSION_STRING "2.0.0.1"
 #endif
 
-extern char *gpszAppName;
+extern const char *gpszAppName;
 extern char gpszVersionString[32];
 
 class Vector;
@@ -244,14 +244,14 @@ extern int COM_FileSize (const char *filename);
 extern int COM_ExpandFilename (char *filename);
 extern byte *COM_LoadFile (const char *path, int usehunk, int *pLength);
 
-extern char *va(char *format, ...);
+extern char *va(const char *format, ...);
 
 extern qboolean NET_StringToSockaddr(const char *s, struct sockaddr *sadr);
 
 typedef struct	qpic_s qpic_t;
 
-char *COM_Parse (char *data);
-int COM_TokenWaiting( char *buffer );
+const char *COM_Parse (const char *data);
+int COM_TokenWaiting( const char *buffer );
 
 enum com_breaksets
 {
@@ -308,11 +308,11 @@ byte *COM_LoadFileForMe(const char *filename, int *pLength);
 void COM_FreeFile (byte *buffer);
 int COM_CompareFileTime(char *filename1, char *filename2, int *iCompare);
 int COM_GetFileTime( const char *pFileName );
-char *COM_ParseFile(char *data, char *token);
+const char *COM_ParseFile(const char *data, char *token);
 
 extern char gszDisconnectReason[256];
 extern qboolean gfExtendedError;
-void COM_ExplainDisconnection( qboolean bPrint, char *fmt, ... );
+void COM_ExplainDisconnection( qboolean bPrint, const char *fmt, ... );
 
 extern qboolean gfUseLANAuthentication;
 void COM_CheckAuthenticationType( void );
@@ -323,9 +323,9 @@ extern qboolean		standard_quake, rogue, hipnotic;
 
 // Additional shared functions
 int COM_EntsForPlayerSlots(int nPlayers);
-char *COM_GetShortName(char *name);
+const char *COM_GetShortName(const char *name);
 
-void COM_Log( char *pszFile, char *fmt, ...); // Log a debug message to specified file ( if pszFile == NULL uses c:\\hllog.txt )
+void COM_Log( const char *pszFile, const char *fmt, ...); // Log a debug message to specified file ( if pszFile == NULL uses c:\\hllog.txt )
 
 // Calls OutputDebugString but it's good to use this so you don't have to include
 // the windows header.

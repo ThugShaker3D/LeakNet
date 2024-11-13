@@ -620,7 +620,7 @@ static int Host_Map_Background_f_CompletionFunc( char const *partial, char comma
 //-----------------------------------------------------------------------------
 static void Host_Maps_f (void)
 {
-	char *pszSubString = NULL;
+	const char *pszSubString = NULL;
 
 	if ( Cmd_Argc() != 2 && Cmd_Argc() != 3 )
 	{

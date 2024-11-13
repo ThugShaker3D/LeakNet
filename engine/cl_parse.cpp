@@ -33,20 +33,20 @@
 #include "cl_ents.h"
 #include "iprediction.h"
 #include "demo.h"
-#include "NetworkStringTableClient.h"
+#include "networkstringtableclient.h"
 #include "cdll_engine_int.h"
-#include "FileSystem.h"
-#include "FileSystem_Engine.h"
+#include "filesystem.h"
+#include "filesystem_engine.h"
 #include "soundflags.h"
 #include "EngineSoundInternal.h"
-#include "NetworkStringTableContainerClient.h"
+#include "networkstringtablecontainerclient.h"
 #include "precache.h"
 #include "const.h"
 #include "icliententity.h"
 #include "dt_recv_eng.h"
 #include "cl_pred.h"
 #include "proto_version.h"
-#include "UtlRBTree.h"
+#include "utlrbtree.h"
 #include "screen.h"
 #include "vid.h"
 #include "cl_parse_event.h"
@@ -1896,7 +1896,7 @@ void CL_Parse_GameEvent( void )
 typedef struct svc_func_s
 {
 	unsigned char opcode;  // Opcode
-	char *pszname;         // Display Name
+	const char *pszname;         // Display Name
 	void ( *pfnParse )( void );    // Parse function
 } svc_func_t;
 

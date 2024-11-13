@@ -8,7 +8,9 @@
 #include <fcntl.h>
 #include "bspfile.h"
 #ifndef SWDS
+#if defined( WIN32 )
 #include "io.h"
+#endif
 #include "keys.h"
 #include "draw.h"
 #endif
@@ -24,8 +26,8 @@
 #include "filesystem_engine.h"
 #ifndef SWDS
 #include "vgui_int.h"
-#include "vgui_BasePanel.h"
-#include <KeyValues.h>
+#include "vgui_basepanel.h"
+#include <keyvalues.h>
 #include <vgui/ISurface.h>
 #include <vgui/IVGui.h>
 #include <vgui/IScheme.h>
@@ -443,7 +445,7 @@ bool GameUI_IsVisible()
 
 
 
-void Con_NPrintf( int idx, char *fmt, ... )
+void Con_NPrintf( int idx, const char *fmt, ... )
 {
 	va_list argptr; 
 	char outtext[ 4096 ];
@@ -456,7 +458,7 @@ void Con_NPrintf( int idx, char *fmt, ... )
 
 }
 
-void Con_NXPrintf( struct con_nprint_s *info, char *fmt, ... )
+void Con_NXPrintf( struct con_nprint_s *info, const char *fmt, ... )
 {
 	va_list argptr; 
 	char outtext[ 4096 ];

@@ -14,7 +14,9 @@
 #include "winquake.h"
 #include "iengine.h"
 #include <stdlib.h>
+#if defined( WIN32 )
 #include <zmouse.h>
+#endif
 #include "engine_launcher_api.h"
 #include "keydefs.h"
 #include "dll_state.h"

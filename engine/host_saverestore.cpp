@@ -1357,7 +1357,7 @@ void CSaveRestore::ParseSaveTables( CSaveRestoreData *pSaveData, SAVE_HEADER *pH
 		if ( updateGlobals )
 		{
 			sv.lightstyles[light.index] = (char *)Hunk_Alloc( strlen(light.style) + 1 );
-			strcpy( (char*)sv.lightstyles[light.index], light.style );
+			Q_strncpy( sv.lightstyles[light.index], light.style, sizeof( sv.lightstyles[light.index] ) );
 		}
 	}
 }

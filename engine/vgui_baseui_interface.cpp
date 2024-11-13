@@ -4,11 +4,14 @@
 //
 // $NoKeywords: $
 //=============================================================================
-#include <windows.h>
 
-#include "FileSystem.h"
+#if defined( WIN32 )
+#include <windows.h>
+#include <io.h>
+#endif
+
+#include "filesystem.h"
 #include "string.h"
-#include <io.h> 
 #include "tier0/dbg.h"
 #include "winquake.h"
 #include "vgui_int.h"
@@ -18,7 +21,7 @@
 #include "console.h"
 #include "gl_matsysiface.h"
 #include "cdll_engine_int.h"
-#include "EngineStats.h"
+#include "enginestats.h"
 #include "demo.h"
 #include "sys_dll.h"
 #include "sound.h"
@@ -40,8 +43,8 @@
 #include <GameUI/IGameConsole.h>
 
 // interface to expose vgui root panels
-#include <IEngineVGUI.h>
-#include "vguimatsurface/IMatSystemSurface.h"
+#include <ienginevgui.h>
+#include "VGuiMatSurface/IMatSystemSurface.h"
 
 #include <common.h> // COM_*
 #include "sysexternal.h" // Sys_Error
@@ -52,7 +55,7 @@
 // note that GameUI project uses ..\public\vgui and ..\public\vgui_controls, not ..\utils\vgui\include
 #include <vgui/VGUI.h>
 #include <vgui/Cursor.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/ILocalize.h>
 #include <vgui/IPanel.h>
 #include <vgui/IScheme.h>
@@ -65,8 +68,8 @@
 #include <vgui_controls/Menu.h>
 #include <vgui_controls/PHandle.h>
 
-#include "IVGuiModule.h"
-#include "vgui_BaseUI_Interface.h"
+#include "IVguiModule.h"
+#include "vgui_baseui_interface.h"
 //#include "BasePanel.h"
 #include "vgui_DebugSystemPanel.h"
 

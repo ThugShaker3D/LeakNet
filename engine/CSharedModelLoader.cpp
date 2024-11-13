@@ -12,7 +12,7 @@ EXPOSE_SINGLE_INTERFACE( CSharedModelLoader, ISharedModelLoader, ISHAREDMODELLOA
 CSharedModelLoader::CSharedModelLoader()
 {
 	cachedata.header = (studioanimgrouphdr_t *)malloc( TYPICAL_SHAREDANIMGROUP_FILESIZE );
-	*cachedata.path = NULL;
+	cachedata.path[0] = '\0';
 
 	memset( cachedata.header, 0, TYPICAL_SHAREDANIMGROUP_FILESIZE );
 }

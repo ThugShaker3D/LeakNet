@@ -62,8 +62,8 @@ typedef void (*CLIENTCMD)( const char *cmd );
 typedef const ConVar * (*FINDCVAR)( const char *cvarname );
 typedef int (*TEAMNUMBER)();
 typedef const char *(*GETLEVELNAME)();
-typedef char * (*COMPARSEFILE)(char *data, char *token);
-typedef void (*COMFILEBASE)( char *in, char *out );
+typedef const char * (*COMPARSEFILE)( const char *data, char *token );
+typedef void (*COMFILEBASE)( const char *in, char *out );
 
 typedef VGuiLibraryPlayer_t (*GETPLAYERINFO)(int index);
 typedef int (*GETMAXPLAYERS)();

@@ -36,7 +36,7 @@
 #include "cmd.h"
 #include "vgui_intwrap2.h"
 
-#ifdef _WIN32
+#if !defined( SWDS )
 #include "sound.h"
 #include "voice.h"
 #endif
@@ -165,7 +165,7 @@ Host_Status_PrintClient
 Print client info to console 
 ==================
 */
-void Host_Status_PrintClient( char *pszStatus, qboolean bShowAddress, void (*print) (const char *fmt, ...), int j, client_t *client )
+void Host_Status_PrintClient( const char *pszStatus, qboolean bShowAddress, void (*print) (const char *fmt, ...), int j, client_t *client )
 {
 	int			seconds;
 	int			minutes;
@@ -583,7 +583,7 @@ void Host_FullInfo_f (void)
 	char	key[512];
 	char	value[512];
 	char	*o;
-	char	*s;
+	const char	*s = NULL;
 
 	if (Cmd_Argc() != 2)
 	{
@@ -667,7 +667,7 @@ void Host_Say(qboolean teamonly)
 	client_t *client;
 	client_t *save;
 	int		j;
-	char	*p;
+	char	*p = NULL;
 	char	text[64];
 
 	if (cls.state != ca_dedicated)
@@ -682,7 +682,7 @@ void Host_Say(qboolean teamonly)
 	if (Cmd_Argc () < 2)
 		return;
 
-	p = Cmd_Args();
+	p = (char*)Cmd_Args();
 	if (!p)
 		return;
 
@@ -752,7 +752,7 @@ void Host_Tell_f(void)
 	Q_strcpy(text, host_client->name);
 	Q_strcat(text, ": ");
 
-	p = Cmd_Args();
+	p = (char*)Cmd_Args();
 	if (!p)
 		return;
 
@@ -1143,8 +1143,8 @@ Kicks a user off of the server
 */
 void Host_Kick_f (void)
 {
-	char		*who;
-	char		*message = NULL;
+	const char		*who = NULL;
+	const char		*message = NULL;
 	client_t	*save;
 	int			i;
 	qboolean	byNumber = false;

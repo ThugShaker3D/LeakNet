@@ -666,7 +666,7 @@ void CEngineStats::PrintLogHeader( void )
 			{
 				if( m_bShouldLogClientStats && CountedStatHasNonZeroValues( statOffset ) )
 				{
-					if( pGroupName != '\0' )
+					if( pGroupName[0] != '\0' )
 					{
 						g_pFileSystem->FPrintf( m_LogFileHandle, "%s::", pGroupName  );
 					}
@@ -701,7 +701,7 @@ void CEngineStats::PrintLogHeader( void )
 			{
 				if( m_bShouldLogClientStats && TimedStatHasNonZeroValues( statOffset ) )
 				{
-					if( pGroupName != '\0' )
+					if( pGroupName[0] != '\0' )
 					{
 						g_pFileSystem->FPrintf( m_LogFileHandle, "%s::", pGroupName  );
 					}

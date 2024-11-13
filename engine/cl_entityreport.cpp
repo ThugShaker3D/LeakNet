@@ -8,7 +8,7 @@
 #include "client_class.h"
 #include "icliententitylist.h"
 #include "vid.h"
-#include "vgui_BasePanel.h"
+#include "vgui_basepanel.h"
 #include <vgui_controls/Controls.h>
 #include <vgui/ISurface.h>
 #include <vgui/IScheme.h>

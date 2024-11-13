@@ -88,7 +88,7 @@ qboolean Filter_ShouldDiscard( netadr_t *adr )
 //			*f - 
 // Output : qboolean Filter_ConvertString
 //-----------------------------------------------------------------------------
-qboolean Filter_ConvertString (char *s, ipfilter_t *f)
+qboolean Filter_ConvertString (const char *s, ipfilter_t *f)
 {
 	char	num[128];
 	int		i, j;

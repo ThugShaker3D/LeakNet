@@ -12,8 +12,8 @@
 #include "cl_demoactionmanager.h"
 #include "cl_demouipanel.h"
 
-#include <KeyValues.h>
-#include "UtlBuffer.h"
+#include <keyvalues.h>
+#include "utlbuffer.h"
 #include "filesystem_engine.h"
 #include "filesystem.h"
 

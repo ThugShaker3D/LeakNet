@@ -216,7 +216,7 @@ void ClientPrecache( void )
 //			Use engine->Cmd_Argv,  engine->Cmd_Argv, and engine->Cmd_Argc to get 
 //			pointers the character string command.
 //-----------------------------------------------------------------------------
-void SetDebugBits( CBasePlayer* pPlayer, char *name, int bit )
+void SetDebugBits( CBasePlayer* pPlayer, const char *name, int bit )
 {
 
 	// If no name was given set bits based on the picked
@@ -274,7 +274,7 @@ void KillTargets( const char *pKillTargetName )
 //------------------------------------------------------------------------------
 // Purpose:
 //------------------------------------------------------------------------------
-void ConsoleKillTarget( CBasePlayer *pPlayer, char *name)
+void ConsoleKillTarget( CBasePlayer *pPlayer, const char *name )
 {
 	// If no name was given use the picker
 	if (FStrEq(name,"")) 

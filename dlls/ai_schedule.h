@@ -84,7 +84,7 @@ public:
 	bool LoadAllSchedules(void);
 
 	bool LoadSchedules( const char* prefix, CAI_ClassScheduleIdSpace *pIdSpace  );
-	bool LoadSchedulesFromBuffer( const char *prefix, char *pfile, CAI_ClassScheduleIdSpace *pIdSpace );
+	bool LoadSchedulesFromBuffer( const char *prefix, const char *pfile, CAI_ClassScheduleIdSpace *pIdSpace );
 
 private:
 	friend class CAI_SystemHook;

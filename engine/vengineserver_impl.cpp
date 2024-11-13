@@ -231,7 +231,7 @@ public:
 	ChangeLevel
 	==============
 	*/
-	virtual void ChangeLevel(char* s1, char* s2)
+	virtual void ChangeLevel(const char* s1, const char* s2)
 	{
 		static	int	last_spawncount;
 
@@ -251,7 +251,7 @@ public:
 	}
 
 
-	virtual int	IsMapValid( char *filename )
+	virtual int	IsMapValid( const char *filename )
 	{
 		return modelloader->Map_IsValid( filename );
 	}
@@ -877,7 +877,7 @@ public:
 		int			j;
 
 	// change the string in sv
-		sv.lightstyles[style] = val;
+		sv.lightstyles[style] = (char*)val;
 		
 	// send message to all clients on this server
 		if (sv.state != ss_active)
@@ -1194,12 +1194,12 @@ public:
 		client->netchan.message.WriteString( (char *)szMsg );
 	}
 
-	virtual char		*Cmd_Args( void )
+	virtual const char		*Cmd_Args( void )
 	{
 		return ::Cmd_Args();
 	}
 
-	virtual char		*Cmd_Argv( int argc )
+	virtual const char		*Cmd_Argv( int argc )
 	{
 		return ::Cmd_Argv(argc);
 	}
@@ -1328,10 +1328,10 @@ public:
 	GetInfoKeyBuffer
 	==============
 	*/
-	virtual char* GetInfoKeyBuffer( edict_t *e )
+	virtual const char* GetInfoKeyBuffer( edict_t *e )
 	{
 		int		e1;
-		char	*value;
+		const char	*value;
 
 		if ( !e )  // Passing in NULL is equivalent a request for the localinfo buffer
 		{
@@ -1355,13 +1355,13 @@ public:
 	}
 
 
-	virtual char* InfoKeyValue( char *infobuffer, const char *key )
+	virtual const char* InfoKeyValue( const char *infobuffer, const char *key )
 	{
-		return (char *)Info_ValueForKey( infobuffer, key );
+		return Info_ValueForKey( infobuffer, key );
 	}
 
 
-	virtual void SetClientKeyValue( int clientIndex, char *infobuffer, const char *key, const char *value )
+	virtual void SetClientKeyValue( int clientIndex, const char *infobuffer, const char *key, const char *value )
 	{
 		client_t	*pClient;
 
@@ -1370,7 +1370,7 @@ public:
 			return;
 		}
 
-		Info_SetValueForKey( infobuffer, key, value, MAX_INFO_STRING );
+		Info_SetValueForKey( (char*)infobuffer, key, value, MAX_INFO_STRING );
 
 		// Make sure this gets updated
 		pClient = svs.clients + clientIndex - 1;
@@ -1378,7 +1378,7 @@ public:
 	}
 
 
-	virtual char *COM_ParseFile(char *data, char *token)
+	virtual const char *COM_ParseFile(const char *data, char *token)
 	{
 		return ::COM_ParseFile(data, token);
 	}

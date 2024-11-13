@@ -348,7 +348,7 @@ KeyDown
 void KeyDown( kbutton_t *b, bool bIgnoreKey = false )
 {
 	int		k = -1;
-	char	*c = NULL;
+	const char	*c = NULL;
 
 	if ( !bIgnoreKey )
 	{
@@ -386,7 +386,7 @@ KeyUp
 void KeyUp( kbutton_t *b, bool bIgnoreKey = false )
 {
 	int		k;
-	char	*c;
+	const char	*c;
 	
 	if ( bIgnoreKey )
 	{

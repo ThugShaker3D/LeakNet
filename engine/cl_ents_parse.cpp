@@ -16,12 +16,12 @@
 #include "cl_entityreport.h"
 #include "host.h"
 #include "demo.h"
-#include "UtlVector.h"
-#include "FileSystem_Engine.h"
+#include "utlvector.h"
+#include "filesystem_engine.h"
 #include "const.h"
 #include "dt_recv_eng.h"
 #include "net_synctags.h"
-#include "ISpatialPartitionInternal.h"
+#include "ispatialpartitioninternal.h"
 #include "LocalNetworkBackdoor.h"
 #include "basehandle.h"
 #include "dt_localtransfer.h"
@@ -175,7 +175,7 @@ void CL_AddInPVSFlag( unsigned char *flags, int entnum )
 // Purpose: Frees the client DLL's binding to the object.
 // Input  : iEnt - 
 //-----------------------------------------------------------------------------
-void CL_DeleteDLLEntity( int iEnt, char *reason )
+void CL_DeleteDLLEntity( int iEnt, const char *reason )
 {
 	IClientNetworkable *pNet = entitylist->GetClientNetworkable( iEnt );
 
@@ -199,7 +199,7 @@ IClientNetworkable* CL_CreateDLLEntity( int iEnt, int iClass, int iSerialNum )
 	if( iClass >= cl.m_nServerClasses )
 	{
 		Host_Error("CL_CreateDLLEntity: invalid class index (%d).\n", iClass);
-		return false;
+		return NULL;
 	}
 
 #if defined( _DEBUG )
@@ -218,7 +218,7 @@ IClientNetworkable* CL_CreateDLLEntity( int iEnt, int iClass, int iSerialNum )
 	}
 
 	Assert(false);
-	return false;
+	return NULL;
 }
 
 static void	SpewBitStream( unsigned char* pMem, int bit, int lastbit )

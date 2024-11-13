@@ -20,7 +20,7 @@
 #include "snd_channels.h"
 #include "snd_audio_source.h"
 #include "snd_convars.h"
-#include "SoundService.h"
+#include "soundservice.h"
 #include "commonmacros.h"
 
 #include "mathlib.h"

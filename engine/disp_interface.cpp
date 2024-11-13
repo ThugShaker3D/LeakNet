@@ -1151,7 +1151,7 @@ int DispInfo_ComputeIndex( HDISPINFOARRAY hArray, IDispInfo* pInfo )
 {
 	CDispArray *pArray = static_cast<CDispArray*>( hArray );
 	if( !pArray )
-		return NULL;
+		return -1;
 
 	int iElement = ((int)pInfo - (int)(pArray->m_pDispInfos)) / sizeof(CDispInfo);
 

@@ -556,7 +556,7 @@ void CCvar::CvarList_f( void )
 	const ConCommandBase	*var;			// Temporary Pointer to cvars
 	int iCvars = 0;			// Number retrieved...
 	int iArgs;				// Argument count
-	char *partial = NULL;	// Partial cvar to search for...
+	const char *partial = NULL;	// Partial cvar to search for...
 							// E.eg
 	int ipLen = 0;			// Length of the partial cvar
 	qboolean bAOnly = false;
@@ -841,7 +841,7 @@ void CCvar::PrintConCommandBaseDescription( const ConCommandBase *pVar )
 //-----------------------------------------------------------------------------
 void CCvar::CvarFind_f( void )
 {
-	char *search;
+	const char *search = NULL;
 	const ConCommandBase *var;
 
 	if ( Cmd_Argc() != 2 )
@@ -869,7 +869,7 @@ void CCvar::CvarFind_f( void )
 //-----------------------------------------------------------------------------
 void CCvar::CvarHelp_f( void )
 {
-	char *search;
+	const char *search = NULL;
 	const ConCommandBase *var;
 
 	if ( Cmd_Argc() != 2 )

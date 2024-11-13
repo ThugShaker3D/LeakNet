@@ -35,10 +35,10 @@ public:
 	virtual			~CBasePanel( void );
 
 	// Draws text with current font at position using color values specified
-	virtual int		DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, char *fmt, ... );
+	virtual int		DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, const char *fmt, ... );
 
 	// Determine how long in pixesl the text would occupy using the specified font
-	virtual int		DrawTextLen( vgui::HFont font, char *fmt, ... );
+	virtual int		DrawTextLen( vgui::HFont font, const char *fmt, ... );
 
 	// should this panel be drawn this frame?
 	virtual bool	ShouldDraw( void ) = 0;
@@ -46,7 +46,7 @@ public:
 
 protected:
 	// Var args version...
-	int DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, char *fmt, va_list args );
+	int DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, const char *fmt, va_list args );
 };
 
 #endif // VGUI_BASEPANEL_H

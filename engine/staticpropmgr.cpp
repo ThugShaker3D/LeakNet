@@ -891,7 +891,7 @@ void CStaticProp::CreateVPhysics( IPhysicsEnvironment *pPhysEnv, IVPhysicsKeyHan
 		while ( !pParse->Finished() )
 		{
 			const char *pBlock = pParse->GetCurrentBlockName();
-			if ( !_strcmpi( pBlock, "solid" ) )
+			if ( !Q_stricmp( pBlock, "solid" ) )
 			{
 				pParse->ParseSolid( &solid, pDefaults );
 				break;

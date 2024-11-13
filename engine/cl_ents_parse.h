@@ -13,7 +13,7 @@
 
 void CL_Parse_PacketEntities( void );
 void CL_Parse_DeltaPacketEntities( void );
-void CL_DeleteDLLEntity( int iEnt, char *reason );
+void CL_DeleteDLLEntity( int iEnt, const char *reason );
 
 
 #endif // CL_ENTS_PARSE_H

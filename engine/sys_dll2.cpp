@@ -16,8 +16,8 @@
 #include "vstdlib/icommandline.h"
 #ifndef SWDS
 #include "sys_mainwind.h"
-#include "vgui/isystem.h"
-#include "vgui_controls/controls.h"
+#include "vgui/ISystem.h"
+#include "vgui_controls/Controls.h"
 #endif
 
 static IDedicatedExports *dedicated = NULL;
@@ -33,18 +33,15 @@ void Sys_InitFloatTime (void);
 void Sys_ShutdownFloatTime(void);
 void SeedRandomNumberGenerator(void);
 const char *Key_BindingForKey( int keynum );
-char *Key_KeynumToString (int keynum);
+const char *Key_KeynumToString (int keynum);
 int			LoadGame(const char *pName);
 BOOL		SaveGame(const char *pszSlot, const char *pszComment);
 void COM_ShutdownFileSystem( void );
 void COM_InitFilesystem( void );
 
-#ifdef _WIN32
+#if !defined( SWDS )
 void VGui_GetMouse();
 void VGui_ReleaseMouse();
-int GL_SetMode (HWND mainwindow, HDC *pmaindc, HGLRC *pbaseRC, int fD3D, const char *pszDriver, const char *pszCmdLine );
-void GL_Shutdown (HWND hwnd, HDC hdc, HGLRC hglrc);
-BOOL  ( WINAPI * qwglSwapBuffers)(HDC);
 #endif
 
 void MaskExceptions (void);
@@ -56,12 +53,11 @@ void	Shader_SetMode( void *mainWindow, bool windowed );
 
 extern int	gD3DMode;
 
-#ifdef _WIN32
+#if !defined( SWDS )
 HWND				*pmainwindow = NULL;
 #endif
 
 #ifndef SWDS
-
 //-----------------------------------------------------------------------------
 // Purpose: exports an interface that can be used by the launcher to run the engine
 //			this is the exported function when compiled as a blob
@@ -71,19 +67,9 @@ void EXPORT F( IEngineAPI **api )
 	*api = ( IEngineAPI * )(Sys_GetFactoryThis()(VENGINE_LAUNCHER_API_VERSION, NULL));
 }
 
-#endif // SWDS
-
-#ifndef SWDS
-HGLRC	baseRC;
-HDC		maindc;
-
 void Sys_VID_FlipScreen( void )
 {
-#if defined( GLQUAKE )
-	qwglSwapBuffers( maindc );
-#else
 	videomode->FlipScreen();
-#endif
 }
 #endif
 
@@ -133,7 +119,7 @@ void Sys_GetCDKey( char *pszCDKey, int *nLength, int *bDedicated )
 extern qboolean cs_initialized;
 extern int			lowshift;
 extern double		pfreq;
-static char	*empty_string = "";
+static const char	*empty_string = "";
 
 
 //-----------------------------------------------------------------------------
@@ -216,7 +202,7 @@ void ClearIOStates( void )
 #ifndef SWDS
 #include "gl_matsysiface.h"
 
-bool RunListenServer( void *instance, char *basedir, CreateInterfaceFn launcherFactory )
+bool RunListenServer( void *instance, const char *basedir, CreateInterfaceFn launcherFactory )
 {
 	// Store off the app system factory...
 	g_AppSystemFactory = launcherFactory;
@@ -307,7 +293,7 @@ bool RunListenServer( void *instance, char *basedir, CreateInterfaceFn launcherF
 class CEngineAPI : public IEngineAPI
 {
 public:
-	bool Run( void *instance, char *basedir, CreateInterfaceFn launcherFactory );
+	bool Run( void *instance, const char *basedir, CreateInterfaceFn launcherFactory );
 };
 
 //-----------------------------------------------------------------------------
@@ -318,7 +304,7 @@ public:
 //			*cmdline - 
 //			launcherFactory - 
 //-----------------------------------------------------------------------------
-bool CEngineAPI::Run( void *instance, char *basedir, CreateInterfaceFn launcherFactory )
+bool CEngineAPI::Run( void *instance, const char *basedir, CreateInterfaceFn launcherFactory )
 {
 	return RunListenServer( instance, basedir, launcherFactory );
 }
@@ -351,15 +337,15 @@ The map cycle message is a text string with CR/CRLF separated lines.
 	-removes comments
 	-removes arguments
 */
-char *szCommonPreloads  = "MP_Preloads";
-char *szReslistsBaseDir = "reslists2";
-char *szReslistsExt     = ".lst";
+const char *szCommonPreloads  = "MP_Preloads";
+const char *szReslistsBaseDir = "reslists2";
+const char *szReslistsExt     = ".lst";
 
 int BuildMapCycleListHints(char **hints)
 {
 	char szMap[ MAX_OSPATH + 2 ]; // room for one path plus <CR><LF>
 	unsigned int length;
-	char *pFileList;
+	const char *pFileList = NULL;
 	char szMod[MAX_OSPATH];
 
 	// Determine the mod directory.
@@ -392,7 +378,7 @@ int BuildMapCycleListHints(char **hints)
 	{
 		pFileList = (char *)malloc(length);
 		if (   pFileList 
-			&& ( 1 == g_pFileSystem->Read(pFileList, length, pFile) )
+			&& ( 1 == g_pFileSystem->Read((void*)pFileList, length, pFile) )
 		   )
 		{
 			while ( 1 )
@@ -539,7 +525,7 @@ void CDedicatedServerAPI::UpdateStatus(float *fps, int *nActive, int *nMaxPlayer
 EXPOSE_SINGLE_INTERFACE( CDedicatedServerAPI, IDedicatedServerAPI, VENGINE_HLDS_API_VERSION );
 
 #ifndef SWDS
-#include "igameuifuncs.h"
+#include "IGameUIFuncs.h"
 #include "kbutton.h"
 
 class CGameUIFuncs : public IGameUIFuncs

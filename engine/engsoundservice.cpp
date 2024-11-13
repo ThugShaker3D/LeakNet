@@ -7,7 +7,7 @@
 
 #include "winquake.h"
 #include "quakedef.h"
-#include "SoundService.h"
+#include "soundservice.h"
 #include "zone.h"
 #include "cdll_engine_int.h"
 #include "gl_model_private.h"
@@ -40,7 +40,11 @@ public:
 
 	virtual bool IsDirectSoundSupported()
 	{
+#if defined( WIN32 )
 		return (Win32AtLeastV4 != 0);
+#else
+		return false;
+#endif
 	}
 
 	virtual bool QuerySetting( const char *pszCvar, bool bDefault )
@@ -48,13 +52,13 @@ public:
 		// parse config.cfg for the cvar and return true or false depending on its
 		// value
 		char szFile[ MAX_OSPATH ];
-		char *pbuffer, *pstart;
+		const char *pbuffer, *pstart;
 		bool bResult = bDefault;
 
 		Q_snprintf( szFile, sizeof( szFile ), "cfg/config.cfg" );
 
 		// Read them in from WONCOMM.LST
-		pbuffer = (char*)COM_LoadFile( szFile, 5, NULL ); // Use malloc
+		pbuffer = (const char *)COM_LoadFile( szFile, 5, NULL ); // Use malloc
 		if ( !pbuffer )
 		{
 			return bDefault;
@@ -66,10 +70,10 @@ public:
 		{
 			pstart = COM_Parse( pstart );
 			
-			if ( strlen(com_token) <= 0)
+			if ( Q_strlen(com_token) <= 0)
 				break;
 
-			if ( !_stricmp( com_token, "bind" ) )
+			if ( !Q_stricmp( com_token, "bind" ) )
 			{
 				// Parse keyname and binding
 				pstart = COM_Parse( pstart );
@@ -82,12 +86,12 @@ public:
 			}
 			else // it's a cvar
 			{
-				if ( !_stricmp( com_token, pszCvar ) )
+				if ( !Q_stricmp( com_token, pszCvar ) )
 				{
 					// Find the value
 					pstart = COM_Parse( pstart );
 
-					bResult = atoi( com_token ) ? true : false;
+					bResult = Q_atoi( com_token ) ? true : false;
 					break;
 				}
 				else
@@ -98,7 +102,7 @@ public:
 			}
 		}
 
-		free( pbuffer );
+		free( (void *)pbuffer );
 		return bResult;
 	}
 

@@ -30,7 +30,7 @@
 #include "snd_audio_source.h"
 #include <vgui_controls/Controls.h>
 #include <vgui/IInput.h>
-#include "IEngine.h"
+#include "iengine.h"
 #include "keys.h"
 #include "con_nprint.h"
 #include "game_interface.h"
@@ -46,11 +46,11 @@
 #include "r_local.h"
 #include "lightcache.h"
 #include "gl_matsysiface.h"
-#include "materialsystem/IMaterialSystemHardwareConfig.h"
-#include "IStudioRender.h"
+#include "materialsystem/imaterialsystemhardwareconfig.h"
+#include "istudiorender.h"
 #include "l_studio.h"
 #include "voice.h"
-#include "EngineStats.h"
+#include "enginestats.h"
 #include "testscriptmgr.h"
 #include "r_areaportal.h"
 #include "host.h"
@@ -63,9 +63,9 @@
 #include <vgui/IVGui.h>
 #include "sys_dll.h"
 #include "vphysics_interface.h"
-#include "materialsystem/IMesh.h"
+#include "materialsystem/imesh.h"
 #include "IOcclusionSystem.h"
-#include "FileSystem_Engine.h"
+#include "filesystem_engine.h"
 #include "vstdlib/icommandline.h"
 #include "client_textmessage.h"
 #include "host_saverestore.h"
@@ -354,7 +354,7 @@ class CEngineClient : public IVEngineClient
 		return R_TestLightForPoint(pos, bClamp);
 	}
 
-	char *COM_ParseFile( char *data, char *token )
+	const char *COM_ParseFile( const char *data, char *token )
 	{
 		return ::COM_ParseFile( data, token );
 	}
@@ -536,7 +536,7 @@ class CEngineClient : public IVEngineClient
 		return ::Cmd_Argc();	
 	}
 
-	char *Cmd_Argv( int arg )
+	const char *Cmd_Argv( int arg )
 	{
 		return ::Cmd_Argv( arg );
 	}

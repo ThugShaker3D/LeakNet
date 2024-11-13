@@ -17,7 +17,7 @@
 #include <assert.h>
 #include <memory.h>
 #include "minmax.h"
-#include "CircularBuffer.h"
+#include "circularbuffer.h"
 
 
 CCircularBuffer::CCircularBuffer(int size)

@@ -137,10 +137,10 @@ public:
 
 	CRC32_t		clientSideDllCRC; // The dll that this server is expecting clients to be using.
 
-	const char		*lightstyles[MAX_LIGHTSTYLES];
+	char			*lightstyles[MAX_LIGHTSTYLES];
 	int			num_edicts;
 	int			max_edicts;
-	edict_t		*edicts;			// Can array index now, edict_t is fixed
+	edict_t			*edicts;			// Can array index now, edict_t is fixed
 	
 	PackedEntities	baselines;		// parallel array to sv.edicts, storing entity baselines
 	
@@ -460,9 +460,9 @@ void SV_ExecuteClientMessage (client_t *cl);
 
 void SV_WriteClientdataToMessage( client_t *ent, bf_write *msg );
 
-void SV_BroadcastCommand (char *fmt, ...);
+void SV_BroadcastCommand (const char *fmt, ...);
 
-int  SV_SpawnServer( char *level, char *startspot );
+int  SV_SpawnServer( const char *level, const char *startspot );
 
 void SV_ActivateServer();
 bool IsSinglePlayerGame( void );

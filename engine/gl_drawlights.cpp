@@ -19,7 +19,7 @@
 #include "enginetrace.h"
 #include "r_local.h"
 #include "gl_model_private.h"
-#include "materialsystem/IMesh.h"
+#include "materialsystem/imesh.h"
 #include "cdll_engine_int.h"
 
 

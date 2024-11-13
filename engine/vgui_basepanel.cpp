@@ -14,13 +14,13 @@
 #include "quakedef.h"
 #include "vgui_int.h"
 #include <vgui_controls/Panel.h>
-#include "vgui_BasePanel.h"
+#include "vgui_basepanel.h"
 #include <vgui/IVGui.h>
 #include <vgui/ISurface.h>
 #include <vgui_controls/Controls.h>
 #include <vgui/IPanel.h>
 #include <vgui/ILocalize.h>
-#include "EngineStats.h"
+#include "enginestats.h"
 
 
 //-----------------------------------------------------------------------------
@@ -53,7 +53,7 @@ CBasePanel::~CBasePanel( void )
 // Output : int - horizontal # of pixels drawn
 //-----------------------------------------------------------------------------
 
-int CBasePanel::DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, char *fmt, va_list argptr )
+int CBasePanel::DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, const char *fmt, va_list argptr )
 {
 	static int count = 0;
 
@@ -84,7 +84,7 @@ int CBasePanel::DrawColoredText( vgui::HFont font, int x, int y, int r, int g, i
 	return x + pixels;
 }
 
-int CBasePanel::DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, char *fmt, ... )
+int CBasePanel::DrawColoredText( vgui::HFont font, int x, int y, int r, int g, int b, int a, const char *fmt, ... )
 {
 	va_list argptr;
 	va_start( argptr, fmt );
@@ -101,7 +101,7 @@ int CBasePanel::DrawColoredText( vgui::HFont font, int x, int y, int r, int g, i
 //			... - 
 // Output : 
 //-----------------------------------------------------------------------------
-int	CBasePanel::DrawTextLen( vgui::HFont font, char *fmt, ... )
+int	CBasePanel::DrawTextLen( vgui::HFont font, const char *fmt, ... )
 {
 	va_list argptr;
 	char data[ 1024 ];

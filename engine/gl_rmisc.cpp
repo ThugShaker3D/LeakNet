@@ -41,7 +41,7 @@
 #include "Overlay.h"
 #include "vmodes.h"
 #include "gl_cvars.h"
-#include "UtlBuffer.h"
+#include "utlbuffer.h"
 #include "vtf/vtf.h"
 #include "imageloader.h"
 
@@ -164,6 +164,7 @@ static void TakeCubemapSnapshot( const Vector &origin, const char *pFileNameBase
 		tgaSize, tgaSize );
 }
 
+#if !defined( SWDS )
 /*
 ===============
 R_Envmap_f
@@ -171,7 +172,6 @@ R_Envmap_f
 Grab six views for environment mapping tests
 ===============
 */
-#ifdef _WIN32
 void R_Envmap_f (void)
 {
 	char	base[ 256 ];
@@ -193,7 +193,6 @@ void R_Envmap_f (void)
 	CViewSetup	view = g_EngineRenderer->ViewGetCurrent();
 	TakeCubemapSnapshot( view.origin, str, mat_envmapsize.GetInt(), mat_envmaptgasize.GetInt() );
 }
-#endif
 
 /*
 ===============
@@ -202,7 +201,6 @@ R_BuildCubemapSamples
 Take a cubemap at each "cubemap" entity in the current map.
 ===============
 */
-#ifdef _WIN32
 static bool LoadSrcVTFFiles( IVTFTexture *pSrcVTFTextures[6], const char *pSkyboxBaseName )
 {
 	const char *facingName[6] = { "rt", "lf", "bk", "ft", "up", "dn" };

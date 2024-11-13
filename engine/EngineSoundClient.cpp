@@ -10,8 +10,8 @@
 #include "sound.h"
 #include "client.h"
 #include "vox.h"
-#include "IClientEntity.h"
-#include "IClientEntityList.h"
+#include "icliententity.h"
+#include "icliententitylist.h"
 #include "enginesingleuserfilter.h"
 //-----------------------------------------------------------------------------
 //

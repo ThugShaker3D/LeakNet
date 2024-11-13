@@ -11,7 +11,7 @@ class IEngineAPI
 {
 // Functions
 public:
-	virtual bool Run( void *instance, char *basedir, CreateInterfaceFn launcherFactory ) = 0;
+	virtual bool Run( void *instance, const char *basedir, CreateInterfaceFn launcherFactory ) = 0;
 };
 
 

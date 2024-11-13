@@ -1464,7 +1464,7 @@ int NET_SendLong( netsrc_t sock, SOCKET s, const char FAR * buf, int len, int fl
 
 			pPacket->packetID = ( packetNumber << 8 ) + packetCount;
 			
-			memcpy( packet + sizeof(SPLITPACKET), buf + (packetNumber * SPLIT_SIZE), size );
+			Q_memcpy( packet + sizeof(SPLITPACKET), buf + (packetNumber * SPLIT_SIZE), size );
 			
 			ret = NET_SendTo( false, s, packet, size + sizeof(SPLITPACKET), flags, to, tolen );
 			if ( ret < 0 )

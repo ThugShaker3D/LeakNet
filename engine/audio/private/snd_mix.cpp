@@ -31,7 +31,7 @@
 #include "snd_sfx.h"
 #include "snd_convars.h"
 #include "icliententity.h"
-#include "SoundService.h"
+#include "soundservice.h"
 #include "commonmacros.h" 
 
 // NOTE: !!!!!! YOU MUST UPDATE SND_MIXA.S IF THIS VALUE IS CHANGED !!!!!

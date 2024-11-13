@@ -139,7 +139,7 @@ void CModInfo::LoadGameInfoFromBuffer(const char *buffer, int bufferSize)
 {
 	char token[ 1024 ];
 	bool done = false;
-	char *p = (char *)buffer;
+	const char *p = buffer;
 	while ( !done && p )
 	{
 		char key[ 256 ];

@@ -27,11 +27,11 @@ void		Key_Init (void);
 void		Key_Shutdown( void );
 void		Key_WriteBindings (FileHandle_t f);
 int			Key_CountBindings ( void );
-void		Key_SetBinding (int keynum, char *binding);
+void		Key_SetBinding (int keynum, const char *binding);
 const char	*Key_BindingForKey( int keynum );
 const char	*Key_NameForBinding( const char *pBinding );
-char		*Key_KeynumToString (int keynum);
-int			Key_StringToKeynum (char *str);
+const char	*Key_KeynumToString (int keynum);
+int			Key_StringToKeynum (const char *str);
 
 
 #endif

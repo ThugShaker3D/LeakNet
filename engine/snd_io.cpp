@@ -2,7 +2,7 @@
 #include "riff.h"
 #include "snd_io.h"
 #include "sys.h"
-#include "FileSystem_Engine.h"
+#include "filesystem_engine.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

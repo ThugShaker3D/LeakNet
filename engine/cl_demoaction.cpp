@@ -6,9 +6,9 @@
 //=============================================================================
 #include "glquake.h"
 #include "cl_demoaction.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "cl_demoactionmanager.h"
-#include "UtlBuffer.h"
+#include "utlbuffer.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -119,7 +119,7 @@ void CBaseDemoAction::operator delete( void *pMem )
 {
 #ifdef _DEBUG
 	// set the memory to a known value
-	int size = _msize( pMem );
+	int size = mallocsize( pMem );
 	Q_memset( pMem, 0xcd, size );
 #endif
 

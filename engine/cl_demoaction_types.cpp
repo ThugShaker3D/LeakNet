@@ -6,7 +6,7 @@
 //=============================================================================
 #include "glquake.h"
 #include "cl_demoaction.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "cl_demoactionmanager.h"
 #include "demo.h"
 #include "shake.h"

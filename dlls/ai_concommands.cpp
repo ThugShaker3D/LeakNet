@@ -15,7 +15,7 @@
 #include "ndebugoverlay.h"
 
 extern CAI_Node*	FindPickerAINode( CBasePlayer* pPlayer, NodeType_e nNodeType );
-extern void			SetDebugBits( CBasePlayer* pPlayer, char *name, int bit );
+extern void			SetDebugBits( CBasePlayer* pPlayer, const char *name, int bit );
 
 //------------------------------------------------------------------------------
 // Purpose: Disables all NPCs
