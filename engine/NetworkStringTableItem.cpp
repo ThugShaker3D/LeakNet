@@ -50,7 +50,7 @@ bool CNetworkStringTableItem::SetUserData( int length, const void *userData )
 	m_nUserDataLength = length;
 
 	int len = max( 1, length );
-	m_pUserData = new unsigned char[ len ];
+	m_pUserData = new unsigned char[ ALIGN_VALUE(len, 4) ];
 	if ( userData )
 	{
 		memcpy( m_pUserData, userData, length );
