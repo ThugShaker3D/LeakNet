@@ -5,6 +5,16 @@ include( "${CMAKE_CURRENT_LIST_DIR}/client_base.cmake" )
 set( CLIENT_TF2_SOURCE_FILES )
 BEGIN_SRC( CLIENT_TF2_SOURCE_FILES "Source Files" )
 	SRC_GRP(
+		SUBGROUP "HL2 DLL"
+		SOURCES
+		#{
+			"hl2_hud/fx_bugbait.cpp" # !CSTRIKE
+			"hl2_hud/hud_blood.cpp" # !CSTRIKE && !HL1
+			"hl2_hud/hud_flashlight.cpp" # !CSTRIKE
+		#}
+	)
+
+	SRC_GRP(
 		SUBGROUP "TF2 DLL"
 		SOURCES
 		#{
@@ -13,7 +23,7 @@ BEGIN_SRC( CLIENT_TF2_SOURCE_FILES "Source Files" )
 
 			"${SRCDIR}/dlls/tf2_dll/c_obj_armor_upgrade.cpp" # !CSTRIKE && !HL1 && !HL2
 
-			"${SRCDIR}/game_shared/tf2/TFClassData_Shared.h" # !CSTRIKE && !HL1 && !HL2
+			"${SRCDIR}/game_shared/tf2/tfclassdata_shared.h" # !CSTRIKE && !HL1 && !HL2
 			"${SRCDIR}/game_shared/tf2/baseobject_shared.cpp" # !CSTRIKE && !HL1 && !HL2
 			"${SRCDIR}/game_shared/tf2/baseobject_shared.h" # !CSTRIKE && !HL1 && !HL2
 			"${SRCDIR}/game_shared/tf2/basetfcombatweapon_shared.cpp" # !CSTRIKE && !HL1 && !HL2
@@ -103,18 +113,18 @@ BEGIN_SRC( CLIENT_TF2_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/game_shared/tf_vehicleshared.h" # !CSTRIKE && !HL1 && !HL2
 
 			"TeamBitmapImage.cpp" # !CSTRIKE && !HL1 && !HL2
-			"ThermalMaterialProxy.cpp" # !CSTRIKE && !HL1 && !HL2
+			"thermalmaterialproxy.cpp" # !CSTRIKE && !HL1 && !HL2
 
 			"tf2_hud/commanderoverlay.cpp" # !CSTRIKE && !HL1 && !HL2
 			"tf2_hud/commanderoverlay.h"
-			"tf2_hud/InfiltratorCamoMaterialProxy.cpp" # !CSTRIKE && !HL1 && !HL2
+			"tf2_hud/infiltratorcamomaterialproxy.cpp" # !CSTRIKE && !HL1 && !HL2
 			"tf2_hud/ObjectBuildAlphaProxy.cpp" # !CSTRIKE && !HL1 && !HL2
 			"tf2_hud/ObjectControlPanel.cpp" # !CSTRIKE && !HL1 && !HL2
 			"tf2_hud/ObjectControlPanel.h" # !CSTRIKE && !HL1 && !HL2
-			"tf2_hud/PanelEffect.cpp" # !CSTRIKE && !HL1 && !HL2
+			"tf2_hud/paneleffect.cpp" # !CSTRIKE && !HL1 && !HL2
 			"tf2_hud/ProxyTFPlayer.cpp" # !CSTRIKE && !HL1 && !HL2
 			"tf2_hud/RespawnWaveVGuiScreen.cpp" # !CSTRIKE && !HL1 && !HL2
-			"tf2_hud/TeamMaterialProxy.cpp" # !CSTRIKE && !HL1 && !HL2
+			"tf2_hud/teammaterialproxy.cpp" # !CSTRIKE && !HL1 && !HL2
 			"tf2_hud/VGuiScreenVehicleBay.cpp" # !CSTRIKE && !HL1 && !HL2
 			"tf2_hud/c_basecombatcharacter_tf2.cpp" # !CSTRIKE && !HL1 && !HL2
 			"tf2_hud/c_basefourwheelvehicle.cpp" # !CSTRIKE && !HL1 && !HL2
@@ -330,12 +340,12 @@ BEGIN_SRC( CLIENT_TF2_SOURCE_FILES "Source Files" )
 
 			"tf2_hud/maxplayers.h"
 
-			"vgui_BitmapPanel.cpp" # !CSTRIKE && !HL1 && !HL2
+			"vgui_bitmappanel.cpp" # !CSTRIKE && !HL1 && !HL2
 
-			"vgui_EntityImagePanel.cpp" # !CSTRIKE && !HL1 && !HL2
-			"vgui_EntityPanel.cpp" # !CSTRIKE && !HL1 && !HL2
+			"vgui_entityimagepanel.cpp" # !CSTRIKE && !HL1 && !HL2
+			"vgui_entitypanel.cpp" # !CSTRIKE && !HL1 && !HL2
 
-			"vgui_ImageHealthPanel.cpp" # !CSTRIKE && !HL1 && !HL2
+			"vgui_imagehealthpanel.cpp" # !CSTRIKE && !HL1 && !HL2
 
 			"${SRCDIR}/game_shared/basecombatweapon_shared.h" # !CSTRIKE && !HL1 && !HL2
 			"${SRCDIR}/game_shared/basetfplayer_shared.h" # !CSTRIKE && !HL1 && !HL2
