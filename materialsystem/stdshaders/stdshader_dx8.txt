@@ -33,7 +33,7 @@ shadow_vs14.vsh
 shadow_ps14.psh
 ShadowModel.vsh
 Teeth.vsh
-//UnlitGeneric.vsh
+UnlitGeneric.vsh
 UnlitGeneric_Detail.vsh
 UnlitGeneric_DetailEnvMap.vsh
 UnlitGeneric_DetailEnvMapCameraSpace.vsh
@@ -143,7 +143,7 @@ ShadowModel.psh
 SpriteRenderNormal.psh
 SpriteRenderTransColor.psh
 SpriteRenderTransAdd.psh
-//UnlitGeneric.psh
+UnlitGeneric.psh
 UnlitGeneric_BaseAlphaMaskedEnvMap.psh
 UnlitGeneric_Detail.psh
 UnlitGeneric_DetailBaseAlphaMaskedEnvMap.psh
