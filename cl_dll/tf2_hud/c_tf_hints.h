@@ -22,7 +22,7 @@ typedef void (*HintEventFn)( CHintData *pData, C_HintEvent_Base *pHint );
 class CHintData
 {
 public:
-	char			*name;
+	const char			*name;
 	int				id;
 	int				timesseen;
 	

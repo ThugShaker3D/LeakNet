@@ -12,7 +12,7 @@
 #include "model_types.h"
 #include "clientmode_tfnormal.h"
 #include <vgui/IVGui.h>
-#include "VGui_BitmapImage.h"
+#include "vgui_bitmapimage.h"
 #include <keyvalues.h>
 #include "VGuiMatSurface/IMatSystemSurface.h"
 #include "shareddefs.h"

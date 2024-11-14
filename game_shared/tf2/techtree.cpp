@@ -13,7 +13,7 @@
 #endif
 #include "techtree.h"
 
-bool ParseTechnologyFile( CUtlVector< CBaseTechnology* > &pTechnologyList, IFileSystem* pFileSystem, int nTeamNumber, char *sFileName );
+bool ParseTechnologyFile( CUtlVector< CBaseTechnology* > &pTechnologyList, IFileSystem* pFileSystem, int nTeamNumber, const char *sFileName );
 
 // Color codes for resources
 rescolor sResourceColor = { 64,	255, 64 };

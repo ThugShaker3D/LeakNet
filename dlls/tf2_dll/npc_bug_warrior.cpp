@@ -319,7 +319,7 @@ void CNPC_Bug_Warrior::StartTask( const Task_t *pTask )
 			// We're fleeing from an enemy.
 			// If I have a squadmate, run to him.
 			CAI_BaseNPC *pSquadMate;
-			if ( m_pSquad && (pSquadMate = m_pSquad->NearestSquadMember(this)) != false )
+			if ( m_pSquad && (pSquadMate = m_pSquad->NearestSquadMember(this)) )
 			{
 				SetTarget( pSquadMate );
 				AI_NavGoal_t goal( GOALTYPE_TARGETENT, vec3_origin, ACT_RUN );
@@ -556,8 +556,12 @@ void CNPC_Bug_Warrior::HandleAnimEvent( animevent_t *pEvent )
 	switch ( pEvent->event )
 	{
 	case BUG_WARRIOR_AE_MELEE_HIT1:
-		MeleeAttack( BUG_WARRIOR_MELEE1_RANGE, npc_bug_warrior_swipe_damage.GetFloat(), QAngle( 20.0f, 0.0f, 0.0f ), Vector( -350.0f, 1.0f, 1.0f ) );
-		return;
+		{
+			QAngle viewPunch = QAngle( 20.0f, 0.0f, 0.0f );
+			Vector shove = Vector( -350.0f, 1.0f, 1.0f );
+			MeleeAttack( BUG_WARRIOR_MELEE1_RANGE, npc_bug_warrior_swipe_damage.GetFloat(), viewPunch, shove );
+			return;
+		}
 		break;
 
 	case BUG_WARRIOR_AE_MELEE_SOUND1:

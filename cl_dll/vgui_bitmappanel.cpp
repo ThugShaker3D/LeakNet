@@ -14,7 +14,7 @@
 #pragma warning (disable: 4514)
 #include "vgui_bitmappanel.h"
 #include <keyvalues.h>
-#include "CommanderOverlay.h"
+#include "commanderoverlay.h"
 #include "hud_commander_statuspanel.h"
 #include "vgui_bitmapimage.h"
 

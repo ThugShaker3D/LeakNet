@@ -8,7 +8,7 @@
 // Purpose: Resource collection area
 //=============================================================================
 #include "cbase.h"
-#include "EntityOutput.h"
+#include "entityoutput.h"
 #include "entitylist.h"
 #include "tf_player.h"
 #include "tf_func_resource.h"
@@ -565,7 +565,7 @@ IMPLEMENT_SERVERCLASS_ST(CResourceSpawner, DT_ResourceSpawner)
 END_SEND_TABLE();
 
 // Resource Spawner Models
-char *sResourceSpawnerModel = "models/resources/resource_spawner_B.mdl";
+const char *sResourceSpawnerModel = "models/resources/resource_spawner_B.mdl";
 
 //-----------------------------------------------------------------------------
 // Purpose: 

@@ -102,7 +102,7 @@ const char *CWeaponTwoHandedContainer::GetViewModel( int viewmodelindex /*=0*/ )
 //-----------------------------------------------------------------------------
 // Purpose: Get the string to print death notices with
 //-----------------------------------------------------------------------------
-char *CWeaponTwoHandedContainer::GetDeathNoticeName( void )
+const char *CWeaponTwoHandedContainer::GetDeathNoticeName( void )
 {
 	// If we have a weapon in our left slot, return it. Otherwise, return this weapon.
 	if ( m_hLeftWeapon )

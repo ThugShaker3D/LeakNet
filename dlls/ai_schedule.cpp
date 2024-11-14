@@ -245,7 +245,7 @@ bool CAI_SchedulesManager::LoadSchedulesFromBuffer( const char *prefix, const ch
 		int	   taskNum = 0;
 
 		pfile = engine->COM_ParseFile(pfile, token);
-		while ((token[0]!=NULL) && (_stricmp("Interrupts",token)))
+		while ((token[0]!='\0') && (Q_stricmp("Interrupts",token)))
 		{
 			// Convert generic ID to sub-class specific enum
 			int taskID = CAI_BaseNPC::GetTaskID(token);

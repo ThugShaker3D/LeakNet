@@ -9,7 +9,7 @@
 #define MAX_ROCK_MODELS		6
 
 // Rock models
-char *sRockModels[ MAX_ROCK_MODELS ] =
+const char *sRockModels[ MAX_ROCK_MODELS ] =
 {
 	"models/props/cliffside/inhibitor_rocks/inhibitor_rock12.mdl",
 	"models/props/cliffside/inhibitor_rocks/inhibitor_rock13.mdl",

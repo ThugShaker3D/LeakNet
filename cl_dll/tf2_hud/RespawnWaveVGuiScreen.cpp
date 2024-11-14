@@ -5,7 +5,7 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "C_VGuiScreen.h"
+#include "c_vguiscreen.h"
 #include "clientmode_tfbase.h"
 #include <vgui/IVGui.h>
 #include <vgui_controls/Controls.h>

@@ -585,7 +585,7 @@ void FX_MetalSpark( const Vector &position, const Vector &normal, int iScale )
 #define	SPARK_GRAVITY	800.0f
 #define	SPARK_DAMPEN	0.3f
 
-void FX_Sparks( const Vector &pos, int nMagnitude, int nTrailLength, const Vector &vecDir, float flWidth, float flMinSpeed, float flMaxSpeed, char *pSparkMaterial )
+void FX_Sparks( const Vector &pos, int nMagnitude, int nTrailLength, const Vector &vecDir, float flWidth, float flMinSpeed, float flMaxSpeed, const char *pSparkMaterial )
 {
 	VPROF_BUDGET( "FX_Sparks", VPROF_BUDGETGROUP_PARTICLE_RENDERING );
 	CSmartPtr<CTrailParticles> pSparkEmitter	= CTrailParticles::Create( "FX_Sparks 1" );

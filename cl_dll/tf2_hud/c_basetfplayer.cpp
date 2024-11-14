@@ -14,7 +14,7 @@
 #include "parsemsg.h"
 #include "c_tfteam.h"
 #include "view.h"
-#include "UserCmd.h"
+#include "usercmd.h"
 #include "ivrenderview.h"
 #include "model_types.h"
 #include "view_shared.h"

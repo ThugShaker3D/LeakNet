@@ -327,34 +327,6 @@ BEGIN_SRC( CLIENT_BASE_SOURCE_FILES "Source Files" )
 			"smoke_fog_overlay.cpp"
 		#}
 	)
-
-	SRC_GRP(
-		SUBGROUP "TF2 DLL"
-		SOURCES
-		#{
-			"tf2_hud/c_baseobject.h"
-			"tf2_hud/c_hint_events.h"
-			"tf2_hud/c_vehicle_teleport_station.h"
-			"tf2_hud/c_walker_base.h"
-			"tf2_hud/c_walker_ministrider.h"
-			"tf2_hud/c_walker_strider.h"
-			"tf2_hud/clientmode_commander.h"
-			"tf2_hud/commanderoverlay.h"
-			"tf2_hud/ground_line.h"
-			"tf2_hud/hintitembase.h"
-			"tf2_hud/mapdata.h"
-			"tf2_hud/maxplayers.h"
-			"${SRCDIR}/game_shared/tf2/weapon_shield.h"
-		#}
-	)
-
-	SRC_GRP(
-		SUBGROUP "TF2 DLL//TF2 movement"
-		SOURCES
-		#{
-			"${SRCDIR}/game_shared/tf2/tf_gamemovement_sapper.h"
-		#}
-	)
 END_SRC( CLIENT_BASE_SOURCE_FILES "Source Files" )
 
 set( CLIENT_BASE_HEADER_FILES )

@@ -8,12 +8,12 @@
 #include "cbase.h"
 
 #include "tf_player.h"
-#include "Env_Meteor.h"
+#include "env_meteor.h"
 #include "entitylist.h"
 #include "vphysics_interface.h"
 #include "vstdlib/strtools.h"
 #include "mapdata_shared.h"
-#include "sharedinterface.h"
+#include "sharedInterface.h"
 #include "skycamera.h"
 #include "ispatialpartition.h"
 #include "gameinterface.h"
@@ -161,7 +161,7 @@ IMPLEMENT_SERVERCLASS_ST_NOBASE( CEnvMeteorSpawner, DT_EnvMeteorSpawner )
 END_SEND_TABLE()
 
 // Meteor Models
-char *strResourceMeteorModels[2] =
+const char *strResourceMeteorModels[2] =
 {
 	"models/props/common/meteorites/meteor04.mdl",
 	"models/props/common/meteorites/meteor05.mdl",

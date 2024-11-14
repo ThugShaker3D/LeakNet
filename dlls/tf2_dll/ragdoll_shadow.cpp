@@ -10,7 +10,7 @@
 #include "sendproxy.h"
 
 // FIXME Hook up a real player standin
-static char *sRagdollShadowModel = "models/player/human_commando.mdl";
+static const char *sRagdollShadowModel = "models/player/human_commando.mdl";
 
 
 IMPLEMENT_SERVERCLASS_ST( CRagdollShadow, DT_RagdollShadow )

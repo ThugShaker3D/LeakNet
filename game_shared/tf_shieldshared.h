@@ -12,10 +12,10 @@
 #endif
 
 #include "mathlib.h"
-#include "Vector.h"
+#include "vector.h"
 #include "vmatrix.h"
-#include "UtlVector.h"
-#include "SheetSimulator.h"
+#include "utlvector.h"
+#include "sheetsimulator.h"
 #include "predictable_entity.h"
 
 

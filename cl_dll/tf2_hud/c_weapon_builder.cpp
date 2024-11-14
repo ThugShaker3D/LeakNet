@@ -222,7 +222,7 @@ bool C_WeaponBuilder::IsBuildingObject( void )
 }
 
 #include "vgui_bitmapimage.h"
-#include "vgui_BitmapPanel.h"
+#include "vgui_bitmappanel.h"
 
 
 //-----------------------------------------------------------------------------

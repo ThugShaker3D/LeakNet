@@ -11,7 +11,7 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include <VGUI_EntityPanel.h>
+#include <vgui_entitypanel.h>
 #include <keyvalues.h>
 #include "commanderoverlay.h"
 #include "clientmode_tfnormal.h"
@@ -20,7 +20,7 @@
 #include "c_func_resource.h"
 #include "techtree.h"
 #include "c_basetfplayer.h"
-#include "vgui_HealthBar.h"
+#include "vgui_healthbar.h"
 #include "vgui_bitmapimage.h"
 
 // memdbgon must be the last include file in a .cpp file!!!

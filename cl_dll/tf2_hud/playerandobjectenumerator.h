@@ -13,7 +13,7 @@
 
 #include "utlvector.h"
 #include "ehandle.h"
-#include "ISpatialPartition.h"
+#include "ispatialpartition.h"
 
 class C_BaseEntity;
 class C_BasePlayer;

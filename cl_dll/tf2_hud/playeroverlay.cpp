@@ -224,7 +224,7 @@ void CHudPlayerOverlay::OnTick( )
 
 	SetVisible( true );
 
-	char *pName = g_PR->Get_Name( m_PlayerNum );
+	const char *pName = g_PR->Get_Name( m_PlayerNum );
 	if ( pName )
 	{
 		m_pName->SetName( pName );

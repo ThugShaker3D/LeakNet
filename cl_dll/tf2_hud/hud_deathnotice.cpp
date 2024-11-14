@@ -6,7 +6,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "hud_macros.h"
-#include "vgui_ScorePanel.h"
+#include "vgui_scorepanel.h"
 #include "c_playerresource.h"
 #include "parsemsg.h"
 #include "iclientmode.h"
@@ -218,9 +218,9 @@ void CHudDeathNotice::Paint()
 			if ( pAssist )
 			{
 				// Draw the conjuction
-				char *sAnd = " and ";
+				const char *sAnd = " and ";
 				surface()->DrawSetTextPos( x, y );
-				char *p = sAnd;
+				const char *p = sAnd;
 				while ( *p )
 				{
 					surface()->DrawUnicodeChar( *p++ );
@@ -320,9 +320,9 @@ void CHudDeathNotice::MsgFunc_DeathMsg( const char *pszName, int iSize, void *pb
 	}
 
 	// Get the names of the players
-	char *killer_name = g_PR->Get_Name( killer );
-	char *assist_name = g_PR->Get_Name( assist );
-	char *victim_name = g_PR->Get_Name( victim );
+	const char *killer_name = g_PR->Get_Name( killer );
+	const char *assist_name = g_PR->Get_Name( assist );
+	const char *victim_name = g_PR->Get_Name( victim );
 	if ( !killer_name )
 		killer_name = "";
 	if ( !assist_name )

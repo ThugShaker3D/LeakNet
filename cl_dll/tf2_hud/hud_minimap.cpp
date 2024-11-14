@@ -858,7 +858,7 @@ void CMinimapPanel::Paint()
 	// Dumb place to do this
 	if ( !shouldDrawDetails && CurrentActIsAWaitingAct() )
 	{
-		char *cmsg = "Wait for game start...";
+		const char *cmsg = "Wait for game start...";
 		int width, height;
 		messagechars->GetStringLength( g_hFontTrebuchet24, &width, &height, cmsg );
 		messagechars->DrawString( g_hFontTrebuchet24, XRES(16), ScreenHeight() - (height * 6), 255, 255, 245, 255, cmsg, IMessageChars::MESSAGESTRINGID_NONE );

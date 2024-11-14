@@ -8,7 +8,7 @@
 #include "basetfplayer_shared.h"
 #include "in_buttons.h"
 #include "weapon_combatshield.h"
-#include "engine/ienginesound.h"
+#include "engine/IEngineSound.h"
 #include "grenade_base_empable.h"
 
 #if defined( CLIENT_DLL )
@@ -34,8 +34,8 @@
 
 #define NUM_DRAINBEAM_PATH_POINTS		8
 
-char *g_pDrainingSound  = "weapons/repair_gun/healing.wav";
-char *g_pNoDrainTargetSound = "weapons/repair_gun/notarget.wav";
+const char *g_pDrainingSound  = "weapons/repair_gun/healing.wav";
+const char *g_pNoDrainTargetSound = "weapons/repair_gun/notarget.wav";
 
 // Buff ranges
 static ConVar weapon_drainbeam_target_range( "weapon_drainbeam_target_range", "900", FCVAR_REPLICATED, "The farthest away you can be for the drain gun to initially lock onto a target." );

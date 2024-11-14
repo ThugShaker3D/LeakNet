@@ -11,10 +11,10 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "C_Shield.h"
+#include "c_shield.h"
 #include "clienteffectprecachesystem.h"
 #include "clientmode.h"
-#include "ParseMsg.h"
+#include "parsemsg.h"
 #include "materialsystem/imesh.h"
 #include "mapdata.h"
 #include "ivrenderview.h"

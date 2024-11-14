@@ -9,7 +9,7 @@
 #define TF_SHIELD_FLAT_H
 
 #include "tf_shield.h"
-#include "Vector.h"
+#include "vector.h"
 
 //-----------------------------------------------------------------------------
 //
@@ -62,4 +62,4 @@ private:
 
 CShieldFlat* CreateFlatShield( CBaseEntity *pOwner, float w, float h, const Vector& relOrigin, const QAngle &relAngles );
 
-#endif TF_SHIELD_FLAT_H
+#endif // TF_SHIELD_FLAT_H

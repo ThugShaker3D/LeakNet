@@ -11,7 +11,7 @@
 #include "engine/IEngineSound.h"
 #include "tf_shareddefs.h"
 #include "IEffects.h"
-#include "Sprite.h"
+#include "sprite.h"
 #include "grenade_antipersonnel.h"
 
 // Damage CVars

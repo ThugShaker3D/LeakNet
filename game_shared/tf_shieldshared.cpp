@@ -86,8 +86,10 @@ void CShieldEffect::ComputeRestPositions()
 	// Compute box for fake volume testing
 	Vector dist = m_pFixedDirection[0] - m_pFixedDirection[1];
 	float l = dist.Length(); // * m_RestLength;
-	SetShieldPanelSize( Vector( -l * 0.25f, -l * 0.25f, -l * 0.25f), 
-		Vector( l * 0.25f, l * 0.25f, l * 0.25f) );
+
+	Vector mins = Vector( -l * 0.25f, -l * 0.25f, -l * 0.25f);
+	Vector maxs = Vector( l * 0.25f, l * 0.25f, l * 0.25f);
+	SetShieldPanelSize( mins, maxs );
 }
 
 

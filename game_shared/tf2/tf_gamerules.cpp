@@ -46,7 +46,7 @@
 	#include "igamesystem.h"
 	#include "filesystem.h"
 	#include "info_vehicle_bay.h"
-	#include "IserverVehicle.h"
+	#include "iservervehicle.h"
 	#include "weapon_builder.h"
 	#include "weapon_objectselection.h"
 
@@ -118,7 +118,7 @@ END_NETWORK_TABLE()
 
 	ConVar    sk_plr_dmg_grenade		( "sk_plr_dmg_grenade","0");
 
-	char *sTeamNames[] =
+	const char *sTeamNames[] =
 	{
 		"",
 		"Human",

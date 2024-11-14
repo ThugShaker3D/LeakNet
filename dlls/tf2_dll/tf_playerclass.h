@@ -21,7 +21,11 @@
 
 
 #include "tier0/fasttimer.h"
+#if defined( WIN32 )
 #include <crtdbg.h>
+#else
+#define _malloc_dbg( s, t, f, l ) malloc( s )
+#endif
 
 class CPlayerClassData;
 class CPlayerClass;
@@ -150,7 +154,7 @@ public:
 	// Respawn ( allow classes to override spawn points )
 	virtual CBaseEntity		*SelectSpawnPoint( void );
 
-    void *operator new( size_t stAllocateBlock )	
+	void *operator new( size_t stAllocateBlock )	
 	{												
 		Assert( stAllocateBlock != 0 );				
 		void *pMem = malloc( stAllocateBlock );

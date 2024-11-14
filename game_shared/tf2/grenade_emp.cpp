@@ -9,7 +9,7 @@
 #include "basegrenade_shared.h"
 #include "engine/IEngineSound.h"
 #include "tf_shareddefs.h"
-#include "Sprite.h"
+#include "sprite.h"
 #include "grenade_emp.h"
 #include "tf_gamerules.h"
 

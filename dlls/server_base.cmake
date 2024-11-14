@@ -368,38 +368,6 @@ BEGIN_SRC( SERVER_BASE_SOURCE_FILES "Source Files" )
 			"te_worlddecal.cpp"
 		#}
 	)
-
-	SRC_GRP(
-		SUBGROUP "TF2 DLL"
-		SOURCES
-		#{
-			"tf2_dll/bot_base.h"
-			"tf2_dll/mortar_round.h"
-			"tf2_dll/tf_func_construction_yard.h" # !CSTRIKE && !HL1
-			"tf2_dll/tf_func_mass_teleport.h" # !CSTRIKE && !HL1
-			"tf2_dll/tf_obj_armor_upgrade.h" # !CSTRIKE && !HL1
-			"tf2_dll/tf_obj_barbed_wire.h" # !CSTRIKE && !HL1
-			"tf2_dll/tf_obj_buff_station.h" # !CSTRIKE && !HL1
-			"tf2_dll/tf_obj_bunker.h" # !CSTRIKE && !HL1
-			"tf2_dll/tf_obj_manned_missilelauncher.h" # !CSTRIKE && !HL1
-			"tf2_dll/tf_obj_mcv_selection_panel.h"
-			"${SRCDIR}/game_shared/tf2/tf_playeranimstate.h"
-			"tf2_dll/tf_obj_sandbag_bunker.h" # !CSTRIKE && !HL1
-			"tf2_dll/tf_vehicle_tank.h" # !CSTRIKE && !HL1
-			"tf2_dll/tf_vehicle_teleport_station.h" # !CSTRIKE && !HL1
-			"tf2_dll/tf_walker_base.h"
-			"tf2_dll/tf_walker_ministrider.h"
-			"tf2_dll/tf_walker_strider.h"
-		#}
-	)
-
-	SRC_GRP(
-		SUBGROUP "TF2 DLL//TF2 movement"
-		SOURCES
-		#{
-			"${SRCDIR}/game_shared/tf2/tf_gamemovement_sapper.h" # !CSTRIKE && !HL1
-		#}
-	)
 END_SRC( SERVER_BASE_SOURCE_FILES "Source Files" )
 
 set( SERVER_BASE_HEADER_FILES )

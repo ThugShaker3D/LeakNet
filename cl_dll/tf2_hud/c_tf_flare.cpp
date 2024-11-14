@@ -12,7 +12,7 @@
 #include "clienteffectprecachesystem.h"
 #include "particles_simple.h"
 #include "particlemgr.h"
-#include "IEFx.h"
+#include "iefx.h"
 
 //Precahce the effects
 CLIENTEFFECT_REGISTER_BEGIN( PrecacheEffectFlares )

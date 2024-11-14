@@ -18,7 +18,7 @@
 #include "cbase.h"
 #include "playeroverlayhealth.h"
 #include "playeroverlay.h"
-#include "CommanderOverlay.h"
+#include "commanderoverlay.h"
 #include "hud_commander_statuspanel.h"
 //-----------------------------------------------------------------------------
 // Purpose: 

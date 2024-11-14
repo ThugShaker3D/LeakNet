@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#include "UtlSymbol.h"
+#include "utlsymbol.h"
 
 // Message IDs
 enum
@@ -73,7 +73,7 @@ public:
 	CTeamMessage_Sound( CTFTeam *pTeam, int iMessageID, CBaseEntity *pEntity, float flTTL );
 
 	// Set my sound
-	virtual void	SetSound( char *sSound );
+	virtual void	SetSound( const char *sSound );
 	// Called when the team manager wants me to fire myself
 	virtual void	FireMessage( void );
 
