@@ -33,7 +33,7 @@ set_property( CACHE BUILD_GROUP PROPERTY STRINGS "game" "linux_dedicated" "every
 
 
 set( SRCDIR "${CMAKE_CURRENT_LIST_DIR}" )
-set( GAMEDIR "${CMAKE_CURRENT_LIST_DIR}/leaknet-install" )
+set( GAMEDIR "${CMAKE_CURRENT_LIST_DIR}/leaknet-install" CACHE STRING "Build output folder" )
 
 set( LIBPUBLIC "${SRCDIR}/lib/public" )
 set( LIBCOMMON "${SRCDIR}/lib/common" )

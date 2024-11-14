@@ -53,7 +53,9 @@ endif()
 
 message( "=============================================================================" )
 
-# Set this to ON to supress all warnings
+message( STATUS "GAMEDIR: ${GAMEDIR}" )
+
+# Set this to ON to supress all warnings (POSIX-only for now)
 option( DISABLE_WARNINGS "Disable warnings" OFF )
 message( STATUS "DISABLE_WARNINGS: ${DISABLE_WARNINGS}" )
 
