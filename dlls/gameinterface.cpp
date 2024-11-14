@@ -81,6 +81,7 @@ ConVar g_UseNetworkVars( "UseNetworkVars", "1", FCVAR_CHEAT, "For profiling, tog
 TABLEID g_StringTableEffectDispatch = INVALID_STRING_TABLE;
 TABLEID g_StringTableVguiScreen = INVALID_STRING_TABLE;
 TABLEID g_StringTableMaterials = INVALID_STRING_TABLE;
+CStringTableSaveRestoreOps g_VguiScreenStringOps;
 
 // Holds global variables shared between engine and game.
 CGlobalVars *gpGlobals;
@@ -648,6 +649,9 @@ void CServerGameDLL::CreateNetworkStringTables( void )
 	// Need this so we have the error material always handy
 	PrecacheMaterial( "debug/debugempty" );
 	Assert( GetMaterialIndex( "debug/debugempty" ) == 0 );
+
+	// Set up save/load utilities for string tables
+	g_VguiScreenStringOps.Init( g_StringTableVguiScreen );
 }
 
 CSaveRestoreData *CServerGameDLL::SaveInit( int size )

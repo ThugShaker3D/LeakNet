@@ -151,8 +151,7 @@ bool CServerList::IsRefreshing()
 unsigned int CServerList::AddNewServer(serveritem_t &server)
 {
 	// make sure the server isn't already here
-	// this is a bug in the master server, sending us servers we already have
-	/*
+	// UAVXP: In case multiple masterservers has the same server - filter it
 	for (int i = 0; i < m_Servers.Count(); i++)
 	{
 		if (m_Servers[i].ip[0] == server.ip[0]
@@ -165,7 +164,6 @@ unsigned int CServerList::AddNewServer(serveritem_t &server)
 			return i;
 		}
 	}
-	*/
 
 	unsigned int serverID = m_Servers.AddToTail(server);
 	m_Servers[serverID].serverID = serverID;
