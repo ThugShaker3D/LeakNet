@@ -122,3 +122,12 @@ target_link_libraries(
 	$<$<CONFIG:Release>:${SRCDIR}/dx9sdk/native/release/lib/x86/d3dx9.lib>
 	$<$<CONFIG:Debug>:${SRCDIR}/dx9sdk/native/debug/lib/x86/d3dx9d.lib>
 )
+
+if( ${IS_WINDOWS} )
+
+# Release
+install( FILES "${SRCDIR}/dx9sdk/native/release/bin/x86/d3dx9_43.dll" DESTINATION "${GAMEDIR}/bin" )
+# Debug
+install( FILES "${SRCDIR}/dx9sdk/native/debug/bin/x86/d3dx9d_43.dll" DESTINATION "${GAMEDIR}/bin" )
+
+endif()
