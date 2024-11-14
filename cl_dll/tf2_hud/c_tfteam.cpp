@@ -208,7 +208,7 @@ void C_TFTeam::ReceiveMessage( const char *msgname, int length, void *data )
 		192, 
 		192, 
 		255, 
-		sResourceString,
-		MESSAGESTRINGID_RESOURCESHARVESTED );
+		MESSAGESTRINGID_RESOURCESHARVESTED,
+		sResourceString );
 }
 

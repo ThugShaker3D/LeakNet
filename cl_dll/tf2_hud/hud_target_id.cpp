@@ -203,7 +203,7 @@ void CTargetID::Paint()
 
 			// Draw the line
 			messagechars->GetStringLength( m_hFont, &width, &height, ch );
-			messagechars->DrawString( m_hFont, (ScreenWidth() - width) / 2, ypos, 255, 255, 245, 255, ch, IMessageChars::MESSAGESTRINGID_NONE );
+			messagechars->DrawString( m_hFont, (ScreenWidth() - width) / 2, ypos, 255, 255, 245, 255, IMessageChars::MESSAGESTRINGID_NONE, ch );
 
 			ypos += height;
 

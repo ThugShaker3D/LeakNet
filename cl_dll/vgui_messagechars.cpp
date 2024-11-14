@@ -61,8 +61,8 @@ public:
 		int g, 
 		int b, 
 		int a, 
-		char *fmt, 
 		int messageID,
+		const char *fmt,
 		... );
 
 	// Determine text side and height
@@ -202,8 +202,8 @@ int CMessageCharsPanel::AddText(
 	int g, 
 	int b, 
 	int a, 
-	char *fmt, 
 	int messageID,
+	const char *fmt,
 	... )
 {
 	va_list argptr;
@@ -370,7 +370,7 @@ public:
 		}
 	}
 
-	int DrawStringForTime( float flTime, vgui::HFont hCustomFont, int x, int y, int r, int g, int b, int a, const char *fmt, int messageID, ... )
+	int DrawStringForTime( float flTime, vgui::HFont hCustomFont, int x, int y, int r, int g, int b, int a, int messageID, const char *fmt, ... )
 	{
 		va_list argptr;
 		char data[ MAX_MESSAGECHARSPANEL_LEN ];
@@ -389,16 +389,16 @@ public:
 		if ( !messageCharsPanel )
 			return x;
 
-		return messageCharsPanel->AddText( flTime, hCustomFont, x, y, r, g, b, a, data, messageID );
+		return messageCharsPanel->AddText( flTime, hCustomFont, x, y, r, g, b, a, messageID, data );
 	}
 
-	int DrawStringForTime( float flTime, vgui::HFont hCustomFont, int x, int y, const char *fmt, int messageID, ... )
+	int DrawStringForTime( float flTime, vgui::HFont hCustomFont, int x, int y, int messageID, const char *fmt, ... )
 	{
 		int r = 192, g = 192, b = 192;
 
 		va_list argptr;
 		va_start( argptr, fmt );
-		int result = DrawString( hCustomFont, x, y, r, g, b, 255, fmt, messageID, argptr );
+		int result = DrawString( hCustomFont, x, y, r, g, b, 255, messageID, fmt, argptr );
 		va_end( argptr );
 		return result;
 	}
@@ -408,20 +408,20 @@ public:
 		messageCharsPanel->RemoveStringsByID( messageID );
 	}
 
-	int DrawString( vgui::HFont hCustomFont, int x, int y, int r, int g, int b, int a, const char *fmt, int messageID, ... )
+	int DrawString( vgui::HFont hCustomFont, int x, int y, int r, int g, int b, int a, int messageID, const char *fmt, ... )
 	{
 		va_list argptr;
 		va_start( argptr, fmt );
-		int result = DrawStringForTime( 0, hCustomFont, x, y, r, g, b, a, fmt, messageID, argptr );
+		int result = DrawStringForTime( 0, hCustomFont, x, y, r, g, b, a, messageID, fmt, argptr );
 		va_end( argptr );
 		return result;
 	}
 
-	int DrawString( vgui::HFont hCustomFont, int x, int y, const char *fmt, int messageID, ... )
+	int DrawString( vgui::HFont hCustomFont, int x, int y, int messageID, const char *fmt, ... )
 	{
 		va_list argptr;
 		va_start( argptr, fmt );
-		int result = DrawStringForTime( 0, hCustomFont, x, y, fmt, messageID, argptr );
+		int result = DrawStringForTime( 0, hCustomFont, x, y, messageID, fmt, argptr );
 		va_end( argptr );
 		return result;
 	}
