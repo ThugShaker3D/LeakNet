@@ -12,9 +12,10 @@ BEGIN_SRC( GAMEUI_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/public/utlbuffer.cpp"
 			"${SRCDIR}/public/utlsymbol.cpp"
-			"${SRCDIR}/Tracker/common/msgbuffer.cpp"
-			"${SRCDIR}/Tracker/common/netapi.cpp"
-			"${SRCDIR}/Tracker/common/Socket.cpp"
+			# SanyaSho: these files are only used with MasterServerVersionCheck code enabled
+			#"${SRCDIR}/Tracker/common/msgbuffer.cpp"
+			#"${SRCDIR}/Tracker/common/netapi.cpp"
+			#"${SRCDIR}/Tracker/common/Socket.cpp"
 
 			"BackgroundMenuButton.cpp"
 			"BasePanel.cpp"
@@ -26,7 +27,7 @@ BEGIN_SRC( GAMEUI_SOURCE_FILES "Source Files" )
 			"GameConsole.cpp"
 			"GameUI_Interface.cpp"
 			"LoadingDialog.cpp"
-			"LogoFile.cpp"
+			"$<${IS_WINDOWS}:LogoFile.cpp>"
 			"ModInfo.cpp"
 			"RunGameEngine.cpp"
 			"ScriptObject.cpp"
@@ -126,7 +127,7 @@ BEGIN_SRC( GAMEUI_HEADER_FILES "Header Files" )
 			"${SRCDIR}/common/GameUI/Random.h"
 			"${SRCDIR}/common/IObjectContainer.h"
 			"${SRCDIR}/common/IRunGameEngine.h"
-			"${SRCDIR}/common/IVGuiModule.h"
+			"${SRCDIR}/common/IVguiModule.h"
 			"${SRCDIR}/common/IVGuiModuleLoader.h"
 			"${SRCDIR}/public/BaseUI/IBaseUI.h"
 			#"${SRCDIR}/public/BaseUI/IGameConsole.h"
@@ -162,15 +163,14 @@ END_SRC( GAMEUI_HEADER_FILES "Header Files" )
 add_object(
 	TARGET GameUI
 	MODULE
-	INSTALL_DEST "${GAMEDIR}/hl2/bin"
+	INSTALL_DEST "${GAMEDIR}/bin" #"${GAMEDIR}/hl2/bin"
 	SOURCES ${GAMEUI_SOURCE_FILES} ${GAMEUI_HEADER_FILES}
 )
 
 target_include_directories(
 	GameUI PRIVATE
 
-	"${SRCDIR}/hltv/common"
-	"${SRCDIR}/tracker/common"
+	"${SRCDIR}/Tracker/common"
 )
 
 target_compile_definitions(
