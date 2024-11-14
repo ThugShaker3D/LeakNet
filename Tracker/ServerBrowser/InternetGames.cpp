@@ -62,6 +62,9 @@ CInternetGames::CInternetGames(vgui::Panel *parent, const char *panelName) : CBa
 	int bytecode = M2A_SERVER_BATCH;
 	m_pMaster->AddMessageHandler(new CMasterMsgHandler(this, CMsgHandler::MSGHANDLER_BYTECODE, &bytecode));
 
+	netadr_t adr;
+	net->StringToAdr("half-life.west.won.net:27010", &adr);
+
 	// load masters from config file
 	KeyValues *kv = new KeyValues("MasterServers");
 	if (kv->LoadFromFile((IBaseFileSystem*)filesystem(), "servers/MasterServers.vdf" ))
@@ -69,7 +72,10 @@ CInternetGames::CInternetGames(vgui::Panel *parent, const char *panelName) : CBa
 		// iterate the list loading all the servers
 		for (KeyValues *srv = kv->GetFirstSubKey(); srv != NULL; srv = srv->GetNextKey())
 		{
-			m_MasterServerNames.AddToTail(srv->GetString("addr"));
+			if (!net->StringToAdr(srv->GetString("addr"), &adr))
+				continue;
+
+			m_MasterAddresses.AddToTail(adr);
 		}
 	}
 	else
@@ -78,15 +84,11 @@ CInternetGames::CInternetGames(vgui::Panel *parent, const char *panelName) : CBa
 	}
 
 	// make sure we have at least one master listed
-	if (m_MasterServerNames.Count() < 1)
+	if (m_MasterAddresses.Count() < 1)
 	{
 		// add the default master
-		m_MasterServerNames.AddToTail("half-life.west.won.net:27010");
+		m_MasterAddresses.AddToTail(adr);
 	}
-
-	// choose a server at random
-	int serverIndex = RandomLong(0, m_MasterServerNames.Count() - 1);
-	net->StringToAdr(m_MasterServerNames[serverIndex].String(), &m_MasterAddress);
 }
 
 //-----------------------------------------------------------------------------
@@ -538,7 +540,11 @@ void CInternetGames::RequestServers(int Start, const char *filterString)
 	// write filter string
 	buffer->WriteString(filterString);
 
-	m_pMaster->SendMessage(&m_MasterAddress);
+	// UAVXP: Send A2M_GET_SERVERS_BATCH2 to all of masterservers
+	for (int serverIndex = 0; serverIndex < m_MasterAddresses.Count(); serverIndex++)
+	{
+		m_pMaster->SendMessage(&m_MasterAddresses[serverIndex]);
+	}
 }
 
 //-----------------------------------------------------------------------------

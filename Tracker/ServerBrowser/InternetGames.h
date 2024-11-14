@@ -98,8 +98,7 @@ private:
 
 	// server query data
 	CSocket				*m_pMaster;	// Master server socket
-	CUtlVector<CUtlSymbol> m_MasterServerNames;	// full names of master servers
-	netadr_t			m_MasterAddress;	// Address of master server
+	CUtlVector<netadr_t>	m_MasterAddresses;	// Master server addresses
 
 	int					m_nStartPoint;	// What element to Start at
 	float				m_fLastSort;	// Time of last re-sort
