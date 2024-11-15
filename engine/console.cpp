@@ -484,6 +484,7 @@ CConPanel::CConPanel( vgui::Panel *parent )
 	m_bDrawDebugAreas = false;
 
 	g_pConPanel = this;
+	memset( da_notify, 0, sizeof( da_notify ) );
 }
 
 //-----------------------------------------------------------------------------
@@ -811,11 +812,14 @@ int CConPanel::ProcessNotifyLines( int &left, int &top, int &right, int &bottom,
 					da_notify[i].szNotify );
 			}
 
-			// Extend the bounds.
-			left = min( left, x );
-			top = min( top, y );
-			right = max( right, x+len );
-			bottom = max( bottom, y+fontTall );
+			if( da_notify[i].szNotify[0] )
+			{
+				// Extend the bounds.
+				left = min( left, x );
+				top = min( top, y );
+				right = max( right, x+len );
+				bottom = max( bottom, y+fontTall );
+			}
 
 			y += fontTall;
 		}
