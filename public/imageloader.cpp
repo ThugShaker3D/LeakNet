@@ -1303,8 +1303,8 @@ bool ConvertImageFormat( unsigned char *src, ImageFormat srcImageFormat,
 			}
 			return true;
 		}
-		
-		unsigned char lineBufRGBA8888[IMAGE_MAX_DIM*4];
+
+		uint8 *lineBufRGBA8888 = (uint8 *)_alloca(width*4);
 		
 		UserFormatToRGBA8888Func_t userFormatToRGBA8888Func;
 		RGBA8888ToUserFormatFunc_t RGBA8888ToUserFormatFunc;
@@ -1312,7 +1312,7 @@ bool ConvertImageFormat( unsigned char *src, ImageFormat srcImageFormat,
 		userFormatToRGBA8888Func = GetUserFormatToRGBA8888Func_t( srcImageFormat );
 		RGBA8888ToUserFormatFunc = GetRGBA8888ToUserFormatFunc_t( dstImageFormat );
 		
-		if( !lineBufRGBA8888 || !userFormatToRGBA8888Func || !RGBA8888ToUserFormatFunc )
+		if( !userFormatToRGBA8888Func || !RGBA8888ToUserFormatFunc )
 		{
 			return false;
 		}
