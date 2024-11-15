@@ -44,7 +44,6 @@ BEGIN_SRC( MATERIALSYSTEM_HEADER_FILES "Header Files" )
 			"${SRCDIR}/common/cstringhash.h"
 			"${SRCDIR}/common/materialsystem/IShaderSystem.h"
 
-			"${SRCDIR}/public/amd3dx.h"
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basetypes.h"
 			"${SRCDIR}/public/bumpvects.h"

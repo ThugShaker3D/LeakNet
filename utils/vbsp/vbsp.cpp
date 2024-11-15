@@ -646,7 +646,7 @@ int main (int argc, char **argv)
 	char		path[1024];
 
 	CommandLine()->CreateCmdLine( argc, argv );
-	MathLib_Init( 2.2f, 2.2f, 0.0f, 1, false, false, false, false );
+	MathLib_Init( 2.2f, 2.2f, 0.0f, 1, false, false, false );
 	InstallSpewFunction();
 
 	Msg( "Valve Software - vbsp.exe (%s)\n", __DATE__ );

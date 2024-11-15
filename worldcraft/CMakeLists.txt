@@ -222,7 +222,6 @@ BEGIN_SRC( WORLDCRAFT_HEADER_FILES "Header Files" )
 			"../common/keyframe/keyframe.h"
 			"../engine/cache.h"
 			"../game_shared/bone_setup.h"
-			"../public/amd3dx.h"
 			"../public/arraystack.h"
 			"../public/basetypes.h"
 			"../public/bspfile.h"

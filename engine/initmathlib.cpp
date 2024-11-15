@@ -12,14 +12,13 @@
 
 
 static bool s_bAllowMMX = true;
-static bool s_bAllow3DNow = true;
 static bool s_bAllowSSE = true;
 static bool s_bAllowSSE2 = true;
 
 void InitMathlib( void )
 {
 	MathLib_Init( v_gamma.GetFloat(), v_texgamma.GetFloat(), 
-		v_brightness.GetFloat(), mat_overbright.GetInt(), s_bAllow3DNow, s_bAllowSSE, s_bAllowSSE2, s_bAllowMMX );
+		v_brightness.GetFloat(), mat_overbright.GetInt(), s_bAllowSSE, s_bAllowSSE2, s_bAllowMMX );
 }
 
 /*
@@ -82,27 +81,6 @@ void R_SSE2(void)
 	Con_Printf( "SSE2 code is %s\n", MathLib_SSE2Enabled() ? "enabled" : "disabled" );
 }
 
-/*
-===============
-R_3DNow
-===============
-*/
-void R_3DNow(void)
-{
-	if (Cmd_Argc() == 1)
-	{
-		s_bAllow3DNow = true;
-	}
-	else
-	{
-		s_bAllow3DNow  = atoi(Cmd_Argv(1)) ? true : false;
-	}
-
-	InitMathlib();
-	Con_Printf( "3DNow code is %s\n", MathLib_3DNowEnabled() ? "enabled" : "disabled" );
-}
-
 static ConCommand r_mmx("r_mmx", R_MMX );
 static ConCommand r_sse("r_sse", R_SSE );
 static ConCommand r_sse2("r_sse2", R_SSE2 );
-static ConCommand r_3dnow("r_3dnow", R_3DNow);

@@ -45,7 +45,6 @@ BEGIN_SRC( STUDIOMDL_HEADER_FILES "Header Files" )
 
 			"${SRCDIR}/game_shared/bone_setup.h"
 
-			"${SRCDIR}/public/amd3dx.h"
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basehandle.h"
 			"${SRCDIR}/public/basetypes.h"

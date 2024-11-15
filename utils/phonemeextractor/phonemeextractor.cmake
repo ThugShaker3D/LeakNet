@@ -30,7 +30,6 @@ BEGIN_SRC( PHONEMEEXTRACTOR_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/amd3dx.h"
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basetypes.h"
 			"${SRCDIR}/public/characterset.h"

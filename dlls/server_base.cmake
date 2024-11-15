@@ -466,7 +466,6 @@ BEGIN_SRC( SERVER_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/game_shared/vphysics_sound.h"
 			"${SRCDIR}/game_shared/weapon_parse.h"
 
-			"${SRCDIR}/public/amd3dx.h"
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basehandle.h"
 			"${SRCDIR}/public/basetypes.h"

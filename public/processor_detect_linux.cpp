@@ -37,16 +37,3 @@ bool CheckSSE2Technology(void)
 
     return edx & 0x04000000;
 }
-
-bool Check3DNowTechnology(void)
-{
-    unsigned long eax, unused;
-    cpuid(0x80000000,eax,unused,unused,unused);
-
-    if ( eax > 0x80000000L )
-    {
-     	cpuid(0x80000001,unused,unused,unused,eax);
-	return ( eax & 1<<31 );
-    }
-    return false;
-}

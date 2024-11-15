@@ -147,7 +147,6 @@ BEGIN_SRC( HLFACEPOSER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/game_shared/sharedInterface.h"
 			"${SRCDIR}/game_shared/SoundEmitterSystemBase.h"
 
-			"${SRCDIR}/public/amd3dx.h"
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basehandle.h"
 			"${SRCDIR}/public/basetypes.h"

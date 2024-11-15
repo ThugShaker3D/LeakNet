@@ -17,7 +17,7 @@ BOOL WINAPI DllMain( HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved )
 {
  	if ( fdwReason == DLL_PROCESS_ATTACH )
     {
-		MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f, false, false, false, false );
+		MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f, false, false, false );
 		// store out module handle
 		gPhysicsDLLHandle = (HMODULE)hinstDLL;
 	}

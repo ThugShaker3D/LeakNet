@@ -2709,7 +2709,7 @@ int main( int argc, char **argv )
 		return 0;
 	}
 
-	MathLib_Init(2.2f, 2.2f, 0.0f, 2.0f, false, false, false, false);
+	MathLib_Init(2.2f, 2.2f, 0.0f, 2.0f, false, false, false);
 
 
 	CSysModule *filesystemDLL = Sys_LoadModule( "filesystem_stdio" DLL_EXT_STRING );

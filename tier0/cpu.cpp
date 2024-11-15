@@ -92,22 +92,6 @@ bool CheckSSE2Technology(void)
     return ( edx & 0x04000000 ) != 0;
 }
 
-bool Check3DNowTechnology(void)
-{
-    unsigned long eax, unused;
-    if( !cpuid(0x80000000,eax,unused,unused,unused) )
-		return false;
-
-    if ( eax > 0x80000000L )
-    {
-     	if( !cpuid(0x80000001,unused,unused,unused,eax) )
-			return false;
-
-		return ( eax & 1<<31 ) != 0;
-    }
-    return false;
-}
-
 bool CheckCMOVTechnology()
 {
     unsigned long eax,ebx,edx,unused;
@@ -287,7 +271,6 @@ const CPUInformation *GetCPUInformation()
 	pi.m_bMMX   = CheckMMXTechnology();
 	pi.m_bSSE   = CheckSSETechnology();
 	pi.m_bSSE2  = CheckSSE2Technology();
-	pi.m_b3DNow = Check3DNowTechnology();
 
 	pi.m_szProcessorID = (char*)GetProcessorVendorId();
 	return &pi;

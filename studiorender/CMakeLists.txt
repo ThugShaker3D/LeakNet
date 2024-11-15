@@ -31,7 +31,6 @@ BEGIN_SRC( STUDIORENDER_HEADER_FILES "Header Files" )
 		#{
 			"${SRCDIR}/common/optimize.h"
 
-			"${SRCDIR}/public/amd3dx.h"
 			"${SRCDIR}/public/basetypes.h"
 			"${SRCDIR}/public/bspflags.h"
 			"${SRCDIR}/public/clientstats.h"

@@ -812,7 +812,7 @@ void CMaterialSystem::SetAdapter( int nAdapter, int nAdapterFlags )
 //-----------------------------------------------------------------------------
 InitReturnVal_t CMaterialSystem::Init()
 {
-	MathLib_Init( 2.2f, 2.2f, 0.0f, 2, true, false, false, true );	// NJS: Why no SSE?
+	MathLib_Init( 2.2f, 2.2f, 0.0f, 2, false, false, true );	// NJS: Why no SSE?
 
 	CreateInterfaceFn clientFactory = CreateShaderAPI( m_pShaderDLL ? m_pShaderDLL : "shaderapidx9" );
 	if (!clientFactory)

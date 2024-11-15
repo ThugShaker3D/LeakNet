@@ -80,7 +80,6 @@ BEGIN_SRC( VRAD_DLL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/common/ivraddll.h"
 			"${SRCDIR}/common/optimize.h"
 
-			"${SRCDIR}/public/amd3dx.h"
 			"${SRCDIR}/public/anorms.h"
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basetypes.h"

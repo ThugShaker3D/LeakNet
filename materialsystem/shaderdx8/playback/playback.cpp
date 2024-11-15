@@ -6138,7 +6138,7 @@ static SpewRetval_t MySpewOutputFunc( SpewType_t spewType, char const *pMsg )
 bool Init( char const* pCommands )
 {
 	SpewOutputFunc( MySpewOutputFunc );
-	MathLib_Init(  2.2f, 2.2f, 0.0f, 2.0f, false, false, false, false );
+	MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f, false, false, false );
 	InitClock();
 
 	// Store off the command line...

@@ -268,7 +268,7 @@ inline float TableSin( float theta )
 }
 
 
-// These globals are initialized in GL_RMISC.C: R_SSE(), R_3DNow(), R_MMX()
+// These globals are initialized in GL_RMISC.C: R_SSE(), R_MMX()
 extern float (*pfInvRSquared)(const float *v);
 extern float (*pfSqrt)(float x);
 extern float (*pfRSqrt)(float x);
@@ -1174,8 +1174,7 @@ void  CalcClosestPointOnLineSegment2D( Vector2D const &P, Vector2D const &vLineA
 float CalcDistanceToLineSegment2D( Vector2D const &P, Vector2D const &vLineA, Vector2D const &vLineB, float *t=0 );
 
 // Init the mathlib
-void MathLib_Init( float gamma, float texGamma, float brightness, int overbright, bool bAllow3DNow = true, bool bAllowSSE = true, bool bAllowSSE2 = true, bool bAllowMMX = true );
-bool MathLib_3DNowEnabled( void );
+void MathLib_Init( float gamma, float texGamma, float brightness, int overbright, bool bAllowSSE = true, bool bAllowSSE2 = true, bool bAllowMMX = true );
 bool MathLib_MMXEnabled( void );
 bool MathLib_SSEEnabled( void );
 bool MathLib_SSE2Enabled( void );

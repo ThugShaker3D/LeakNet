@@ -1423,11 +1423,9 @@ inline void AngularImpulseToQAngle( const AngularImpulse &impulse, QAngle &angle
 
 float FASTCALL _VectorNormalize (Vector& v);
 float FASTCALL _SSE_VectorNormalize (Vector& v);
-float FASTCALL _3DNow_VectorNormalize (Vector& v);
 
 void FASTCALL _VectorNormalizeFast (Vector& v);
 void FASTCALL _SSE_VectorNormalizeFast (Vector& v);
-void FASTCALL _3DNow_VectorNormalizeFast (Vector& v);
 
 extern float (FASTCALL *pfVectorNormalize)(Vector& v);
 extern void (FASTCALL *pfVectorNormalizeFast)(Vector& v);
@@ -1456,7 +1454,6 @@ FORCEINLINE void VectorNormalizeFast( Vector& v )
 
 void _VectorMA ( const Vector &start, float scale, const Vector &direction, Vector &dest );
 void _SSE_VectorMA ( const Vector &start, float scale, const Vector &direction, Vector &dest );
-void _3DNow_VectorMA ( const Vector &start, float scale, const Vector &direction, Vector &dest );
 
 extern void (*pfVectorMA)( const Vector &start, float scale, const Vector &direction, Vector &dest );
 

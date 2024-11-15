@@ -47,7 +47,6 @@ BEGIN_SRC( HLMV_HEADER_FILES "Header Files" )
 			"${SRCDIR}/game_shared/bone_setup.h"
 			"${SRCDIR}/game_shared/tf_shareddefs.h"
 
-			"${SRCDIR}/public/amd3dx.h"
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basehandle.h"
 			"${SRCDIR}/public/basetypes.h"

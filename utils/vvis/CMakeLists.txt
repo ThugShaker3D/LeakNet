@@ -40,7 +40,6 @@ BEGIN_SRC( VVIS_DLL_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/amd3dx.h"
 			"${SRCDIR}/public/basetypes.h"
 			"${SRCDIR}/public/bspfile.h"
 			"${SRCDIR}/public/bspflags.h"

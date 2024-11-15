@@ -319,7 +319,6 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/common/vmodes.h"
 			"${SRCDIR}/common/vstring.h"
 			"${SRCDIR}/gameui/GameUI_Interface.h"
-			"${SRCDIR}/public/amd3dx.h"
 			"${SRCDIR}/public/anorms.h"
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basetypes.h"

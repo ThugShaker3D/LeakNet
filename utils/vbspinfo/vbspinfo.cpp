@@ -13,7 +13,7 @@ void main (int argc, char **argv)
 
 	CommandLine()->CreateCmdLine( argc, argv );
 
-	MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f, false, false, false, false );
+	MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f, false, false, false );
 	if (argc == 1)
 		Error ("usage: vbspinfo bspfile [bspfiles]");
 		

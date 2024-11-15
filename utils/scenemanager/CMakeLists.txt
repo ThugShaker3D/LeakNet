@@ -92,7 +92,6 @@ BEGIN_SRC( SCENEMANAGER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/game_shared/iscenetokenprocessor.h"
 			"${SRCDIR}/game_shared/sharedInterface.h"
 			"${SRCDIR}/game_shared/SoundEmitterSystemBase.h"
-			"${SRCDIR}/Public/amd3dx.h"
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/Public/basetypes.h"
 			"${SRCDIR}/Public/characterset.h"

@@ -531,7 +531,7 @@ static SpewRetval_t WorldcraftDbgOutput( SpewType_t spewType, char const *pMsg )
 BOOL CWorldcraft::InitInstance(void)
 {
 	SpewOutputFunc( WorldcraftDbgOutput );
-	MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f, false, false, false, false );
+	MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f, false, false, false );
 	int nSize = sizeof(CMapClass);
 
 	//

@@ -1772,12 +1772,6 @@ void Host_InitProcessor( void )
 		else					   Q_strcat(szFeatureString, "(MMX) " );
 	}
 
-	if( pi.m_b3DNow )
-	{
-		if( MathLib_3DNowEnabled() ) Q_strcat(szFeatureString, "3DNow " );
-		else					   Q_strcat(szFeatureString, "(3DNow) " );
-	}
-
 	if( pi.m_bRDTSC )	Q_strcat(szFeatureString, "RDTSC " );
 	if( pi.m_bCMOV )	Q_strcat(szFeatureString, "CMOV " );
 	if( pi.m_bFCMOV )	Q_strcat(szFeatureString, "FCMOV " );

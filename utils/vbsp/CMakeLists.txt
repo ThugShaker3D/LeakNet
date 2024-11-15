@@ -78,7 +78,6 @@ BEGIN_SRC( VBSP_HEADER_FILES "Header Files" )
 			"${SRCDIR}/common/disp_powerinfo.h"
 			"${SRCDIR}/common/disp_vertindex.h"
 
-			"${SRCDIR}/public/amd3dx.h"
 			"${SRCDIR}/public/arraystack.h"
 			"${SRCDIR}/public/basetypes.h"
 			"${SRCDIR}/public/bspfile.h"
