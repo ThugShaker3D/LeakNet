@@ -2573,7 +2573,7 @@ int CGameMovement::CheckStuck( void )
 #ifndef SWDS
 	MoveHelper()->Con_NPrintf( player->IsServer() ? 1 : 0, "%s stuck on object %i/%s", 
 		player->IsServer() ? "server" : "client",
-		hitent,
+		hitent.GetEntryIndex(),
 		MoveHelper()->GetName(hitent) );
 #endif
 
