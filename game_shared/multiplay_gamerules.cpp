@@ -385,7 +385,7 @@ END_NETWORK_TABLE()
 		
 		addDefault = true;
 
-		while ( pWeaponEntity = gEntList.FindEntityByClassname( pWeaponEntity, "game_player_equip" ))
+		while ( (pWeaponEntity = gEntList.FindEntityByClassname( pWeaponEntity, "game_player_equip" )) != NULL )
 		{
 			pWeaponEntity->Touch( pPlayer );
 			addDefault = false;
@@ -846,7 +846,7 @@ END_NETWORK_TABLE()
 
 	void CMultiplayRules :: ChangeLevel( void )
 	{
-		char szNextMap[32];
+		char szNextMap[64];
 		char szFirstMapInList[32];
 		Q_strncpy( szFirstMapInList, "hldm1" ,sizeof(szFirstMapInList));  // the absolute default level is hldm1
 
@@ -876,7 +876,7 @@ END_NETWORK_TABLE()
 				if ( !(*pFileList) )
 					break;
 
-				char cBuf[32];
+				char cBuf[64];
 				int ret = sscanf( pFileList, " %32s", cBuf );
 				// Check the map name is valid
 				if ( ret != 1 || *cBuf < 13 )

@@ -318,7 +318,7 @@ CBaseEntity	*CAI_PlayerAlly::EnumFriends( CBaseEntity *pPrevious, int listNumber
 	Vector vecCheck;
 
 	pszFriend = m_szFriends[ FriendNumber(listNumber) ];
-	while (pFriend = gEntList.FindEntityByClassname( pFriend, pszFriend ))
+	while ((pFriend = gEntList.FindEntityByClassname( pFriend, pszFriend )) != NULL)
 	{
 		if (pFriend == this || !pFriend->IsAlive())
 			// don't talk to self or dead people
@@ -351,7 +351,7 @@ void CAI_PlayerAlly::AlertFriends( CBaseEntity *pKiller )
 	// for each friend in this bsp...
 	for ( i = 0; i < TLK_CFRIENDS; i++ )
 	{
-		while (pFriend = EnumFriends( pFriend, i, true ))
+		while ((pFriend = EnumFriends( pFriend, i, true )) != NULL)
 		{
 			CAI_BaseNPC *pNPC = pFriend->MyNPCPointer();
 			if ( pNPC->IsAlive() )
@@ -409,7 +409,7 @@ void CAI_PlayerAlly::ShutUpFriends( void )
 	// for each friend in this bsp...
 	for ( i = 0; i < TLK_CFRIENDS; i++ )
 	{
-		while (pFriend = EnumFriends( pFriend, i, true ))
+		while ((pFriend = EnumFriends( pFriend, i, true )) != NULL)
 		{
 			CAI_BaseNPC *pNPC = pFriend->MyNPCPointer();
 			if ( pNPC )
@@ -432,7 +432,7 @@ void CNPCSimpleTalker::LimitFollowers( CBaseEntity *pPlayer, int maxFollowers )
 	// for each friend in this bsp...
 	for ( i = 0; i < TLK_CFRIENDS; i++ )
 	{
-		while (pFriend = EnumFriends( pFriend, i, false ))
+		while ((pFriend = EnumFriends( pFriend, i, false )) != NULL)
 		{
 			CAI_BaseNPC *pNPC = pFriend->MyNPCPointer();
 			CNPCSimpleTalker *pTalker;
@@ -544,7 +544,7 @@ CBaseEntity *CAI_PlayerAlly::FindNearestFriend(bool fPlayer)
 			continue;
 
 		// for each friend in this bsp...
-		while (pFriend = gEntList.FindEntityByClassname( pFriend, pszFriend ))
+		while ((pFriend = gEntList.FindEntityByClassname( pFriend, pszFriend )) != NULL)
 		{
 			if (pFriend == this || !pFriend->IsAlive())
 				// don't talk to self or dead people

@@ -44,7 +44,7 @@ public:
 
 	int		RangeAttack1Conditions( float flDot, float flDist );
 
-	NPC_STATE CNPC_Barney::SelectIdealState ( void );
+	NPC_STATE SelectIdealState ( void );
 
 	bool	m_fGunDrawn;
 	float	m_flPainTime;

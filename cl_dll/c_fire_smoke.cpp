@@ -518,7 +518,7 @@ void C_FireSmoke::Start( void )
 	if ( m_nFlags & bitsFIRESMOKE_GLOW )
 	{
 		//Create the fire overlay
-		if ( m_pFireOverlay = new CFireOverlay( this ) )
+		if ( (m_pFireOverlay = new CFireOverlay( this )) != NULL )
 		{
 			m_pFireOverlay->m_vPos		= GetAbsOrigin();
 			m_pFireOverlay->m_nSprites	= 1;

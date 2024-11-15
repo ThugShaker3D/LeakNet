@@ -3677,7 +3677,7 @@ void MathLib_Init( float gamma, float texGamma, float brightness, int overbright
 	
 
 	// Grab the processor information:
-	const CPUInformation& pi = GetCPUInformation();
+	const CPUInformation& pi = *GetCPUInformation();
 
 	// Select the default generic routines.
 	pfSqrt = _sqrtf;

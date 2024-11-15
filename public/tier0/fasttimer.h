@@ -71,7 +71,7 @@ public:
 
 	static void Init()
 	{
-		const CPUInformation& pi = GetCPUInformation();
+		const CPUInformation& pi = *GetCPUInformation();
 
 		g_ClockSpeed = pi.m_Speed;
 		g_dwClockSpeed = (unsigned long)g_ClockSpeed;

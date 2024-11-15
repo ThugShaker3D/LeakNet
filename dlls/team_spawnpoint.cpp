@@ -53,7 +53,7 @@ void CTeamSpawnPoint::Activate( void )
 bool CTeamSpawnPoint::IsValid( CBasePlayer *pPlayer )
 {
 	CBaseEntity *ent = NULL;
-	for ( CEntitySphereQuery sphere( GetAbsOrigin(), 128 ); ent = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( GetAbsOrigin(), 128 ); (ent = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		// if ent is a client, don't spawn on 'em
 		CBaseEntity *plent = ent;
@@ -100,7 +100,7 @@ END_DATADESC()
 bool CTeamVehicleSpawnPoint::IsValid( void )
 {
 	CBaseEntity *ent = NULL;
-	for ( CEntitySphereQuery sphere( GetAbsOrigin(), 128 ); ent = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( GetAbsOrigin(), 128 ); (ent = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		// if ent is a client, don't spawn on 'em
 		CBaseEntity *plent = ent;

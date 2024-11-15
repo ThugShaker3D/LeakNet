@@ -533,7 +533,7 @@ ConVar ammo_flashbang_max( "ammo_flashbang_max", "1", FCVAR_REPLICATED );
 		bool addDefault = true;
 
 		CBaseEntity	*pWeaponEntity = NULL;
-		while ( pWeaponEntity = gEntList.FindEntityByClassname( pWeaponEntity, "game_player_equip" ))
+		while ( (pWeaponEntity = gEntList.FindEntityByClassname( pWeaponEntity, "game_player_equip" )) != NULL )
 		{
 			pWeaponEntity->Touch( pPlayer );
 			addDefault = false;
@@ -1023,7 +1023,7 @@ ConVar ammo_flashbang_max( "ammo_flashbang_max", "1", FCVAR_REPLICATED );
 				{
 					CPlantedC4 *C4 = g_PlantedC4s[iGrenade];
 
-					if ( ( C4->m_bJustBlew == false )	)
+					if ( C4 && !C4->m_bJustBlew )
 						nowin = true;
 				}
 
@@ -1909,10 +1909,10 @@ ConVar ammo_flashbang_max( "ammo_flashbang_max", "1", FCVAR_REPLICATED );
 
 			ent = NULL;
 
-			while ( ent = gEntList.FindEntityByClassname( ent, "info_player_deathmatch" ) )
+			while ( (ent = gEntList.FindEntityByClassname( ent, "info_player_deathmatch" )) != NULL )
 				m_iSpawnPointCount_Terrorist++;
 
-			while ( ent = gEntList.FindEntityByClassname( ent, "info_player_start" ) )
+			while ( (ent = gEntList.FindEntityByClassname( ent, "info_player_start" )) != NULL )
 				m_iSpawnPointCount_CT++;
 
 

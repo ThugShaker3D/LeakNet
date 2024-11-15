@@ -191,7 +191,7 @@ void CGrenadeEMP::ApplyRadiusEMPEffect( CBaseEntity *pOwner, const Vector& vecCe
 #if !defined( CLIENT_DLL )
 	CBaseEntity *pEntity = NULL;
 
-	for ( CEntitySphereQuery sphere( vecCenter, weapon_emp_grenade_radius.GetFloat() ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( vecCenter, weapon_emp_grenade_radius.GetFloat() ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		// Ignore team members, and unaligned targets
 		if ( pOwner->InSameTeam( pEntity ) || pEntity->GetTeamNumber() == 0 )

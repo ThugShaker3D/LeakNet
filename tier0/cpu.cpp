@@ -237,13 +237,13 @@ static int64 CalculateClockSpeed()
 #endif // _LINUX
 }
 
-const CPUInformation& GetCPUInformation()
+const CPUInformation *GetCPUInformation()
 {
 	static CPUInformation pi;
 
 	// Has the structure already been initialized and filled out?
 	if( pi.m_Size == sizeof(pi) )
-		return pi;
+		return &pi;
 
 	// Redundant, but just in case the user somehow messes with the size.
 	ZeroMemory(&pi, sizeof(pi));
@@ -290,7 +290,7 @@ const CPUInformation& GetCPUInformation()
 	pi.m_b3DNow = Check3DNowTechnology();
 
 	pi.m_szProcessorID = (char*)GetProcessorVendorId();
-	return pi;
+	return &pi;
 }
 
 

@@ -118,9 +118,9 @@ template <class T>
 int CUtlSortVector<T>::Insert( const T& src )
 {
 	int pos = FindLessOrEqual( src ) + 1;
-	GrowVector();
-	ShiftElementsRight(pos);
-	CopyConstruct<T>( &Element(pos), src );
+	this->GrowVector();
+	this->ShiftElementsRight(pos);
+	CopyConstruct<T>( &this->Element(pos), src );
 	return pos;
 }
 
@@ -131,15 +131,15 @@ int CUtlSortVector<T>::Insert( const T& src )
 template <class T> 
 int CUtlSortVector<T>::Find( const T& src ) const
 {
-	int start = 0, end = Count() - 1;
+	int start = 0, end = this->Count() - 1;
 	while (start <= end)
 	{
 		int mid = (start + end) >> 1;
-		if ( m_Less( Element(mid), src, m_pLessContext ) )
+		if ( m_Less( this->Element(mid), src, m_pLessContext ) )
 		{
 			start = mid + 1;
 		}
-		else if ( m_Less( src, Element(mid), m_pLessContext ) )
+		else if ( m_Less( src, this->Element(mid), m_pLessContext ) )
 		{
 			end = mid - 1;
 		}
@@ -158,15 +158,15 @@ int CUtlSortVector<T>::Find( const T& src ) const
 template <class T> 
 int CUtlSortVector<T>::FindLessOrEqual( const T& src ) const
 {
-	int start = 0, end = Count() - 1;
+	int start = 0, end = this->Count() - 1;
 	while (start <= end)
 	{
 		int mid = (start + end) >> 1;
-		if ( m_Less( Element(mid), src, m_pLessContext ) )
+		if ( m_Less( this->Element(mid), src, m_pLessContext ) )
 		{
 			start = mid + 1;
 		}
-		else if ( m_Less( src, Element(mid), m_pLessContext ) )
+		else if ( m_Less( src, this->Element(mid), m_pLessContext ) )
 		{
 			end = mid - 1;
 		}

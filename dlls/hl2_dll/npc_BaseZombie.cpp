@@ -556,7 +556,7 @@ int CNPC_BaseZombie::OnTakeDamage_Alive( const CTakeDamageInfo &inputInfo )
 
 	// flDamageThreshold is what percentage of the creature's max health
 	// this amount of damage represents. (clips at 1.0)
-	float flDamageThreshold = min( 1, info.GetDamage() / m_iMaxHealth );
+	float flDamageThreshold = min( 1.f, info.GetDamage() / m_iMaxHealth );
 	
 	// Being chopped up by a sharp physics object is a pretty special case
 	// so we handle it with some special code. Mainly for 
@@ -690,7 +690,7 @@ void CNPC_BaseZombie::MoanSound( envelopePoint_t *pEnvelope, int iEnvelopeSize )
 //-----------------------------------------------------------------------------
 bool CNPC_BaseZombie::IsChopped( const CTakeDamageInfo &info )
 {
-	float flDamageThreshold = min( 1, info.GetDamage() / m_iMaxHealth );
+	float flDamageThreshold = min( 1.f, info.GetDamage() / m_iMaxHealth );
 
 	if ( ( m_iHealth <= 0 || flDamageThreshold > 0.5 ) && ( info.GetDamageType() & DMG_SLASH) && ( info.GetDamageType() & DMG_CRUSH) )
 	{
@@ -1143,7 +1143,7 @@ int CNPC_BaseZombie::SelectSchedule ( void )
 
 #ifdef DEBUG_ZOMBIES
 			DevMsg("Wandering\n");
-#endif+
+#endif
 
 			// Just lost track of our enemy. 
 			// Wander around a bit so we don't look like a dingus.

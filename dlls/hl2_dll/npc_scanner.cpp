@@ -961,7 +961,7 @@ CBaseEntity* CNPC_CScanner::BestInspectTarget(void)
 		fSearchDist		= SCANNER_CIT_INSPECT_FLY_DIST;
 	}
 
-	for ( CEntitySphereQuery sphere( vSearchOrigin, fSearchDist ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( vSearchOrigin, fSearchDist ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		CAI_BaseNPC *pNPC = pEntity->MyNPCPointer();
 		if ((pNPC && pNPC->Classify() == CLASS_CITIZEN_PASSIVE) || 
@@ -2617,7 +2617,7 @@ void CNPC_CScanner::SetBanking(float flInterval)
 
 		m_vCurrentBanking.x		= (iRate * m_vCurrentBanking.x) + (1 - iRate)*(vBankDir.x);
 		m_vCurrentBanking.z		= (iRate * m_vCurrentBanking.z) + (1 - iRate)*(vBankDir.z);
-		timeToUse =- 0.1;
+		timeToUse -= 0.1;
 	}
 	SetLocalAngles( QAngle( m_vCurrentBanking.x, 0, m_vCurrentBanking.z ) );
 }

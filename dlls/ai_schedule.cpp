@@ -483,7 +483,7 @@ bool CAI_SchedulesManager::LoadSchedulesFromBuffer( const char *prefix, const ch
 		// Now read in the interrupts
 		// ==========================
 		pfile = engine->COM_ParseFile(pfile, token);
-		while ((token[0]!=NULL) && (_stricmp("Schedule",token)))
+		while ((token[0]!='\0') && (Q_stricmp("Schedule",token)))
 		{
 			// Convert generic ID to sub-class specific enum
 			int condID = CAI_BaseNPC::GetConditionID(token);

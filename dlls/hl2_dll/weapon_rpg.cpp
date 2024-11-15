@@ -279,7 +279,7 @@ void CMissile::IgniteThink( void )
 	}
 
 	// Smoke trail.
-	if( m_pRocketTrail = RocketTrail::CreateRocketTrail())
+	if( (m_pRocketTrail = RocketTrail::CreateRocketTrail()) != NULL )
 	{
 		m_pRocketTrail->m_Opacity = 0.2f;
 		m_pRocketTrail->m_SpawnRate = 100;
@@ -391,7 +391,7 @@ void CMissile::SeekThink( void )
 		while ( flTimeToUse > 0.0f )
 		{
 			vNewVelocity = ( RPG_HOMING_SPEED * vTargetDir ) + ( ( 1 - RPG_HOMING_SPEED ) * vDir );
-			flTimeToUse =- 0.1f;
+			flTimeToUse -= 0.1f;
 		}
 
 		VectorNormalize( vNewVelocity );

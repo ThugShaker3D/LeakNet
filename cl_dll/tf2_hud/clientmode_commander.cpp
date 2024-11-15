@@ -230,7 +230,7 @@ void CClientModeCommander::Enable()
 	vgui::VPANEL pRoot;
 
 	// Add our viewport to the root panel.
-	if(pRoot = VGui_GetClientDLLRootPanel() )
+	if( (pRoot = VGui_GetClientDLLRootPanel()) != NULL )
 	{
 		m_pViewport->SetParent( pRoot );
 	}
@@ -262,7 +262,7 @@ void CClientModeCommander::Disable()
 	m_pViewport->Disable();
 
 	// Remove our viewport from the root panel.
-	if(pRoot = VGui_GetClientDLLRootPanel() )
+	if( (pRoot = VGui_GetClientDLLRootPanel()) != NULL )
 	{
 		m_pViewport->SetParent( (vgui::VPANEL)NULL );
 	}

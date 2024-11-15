@@ -245,7 +245,7 @@ bool C_Splash::SimulateAndRender(Particle *pParticle, ParticleDraw *pDraw, float
 
 	// Calculate color
 	float lifetimePercent = pSimpleParticle->m_flLifetime / m_flParticleLifetime;
-	float color[3];
+	float color[4];
 	color[0] = m_vStartColor[0] + (m_vEndColor[0] - m_vStartColor[0]) * lifetimePercent;
 	color[1] = m_vStartColor[1] + (m_vEndColor[1] - m_vStartColor[1]) * lifetimePercent;
 	color[2] = m_vStartColor[2] + (m_vEndColor[2] - m_vStartColor[2]) * lifetimePercent;

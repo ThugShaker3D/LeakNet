@@ -155,7 +155,7 @@ SpewRetval_t  _SpewMessage( SpewType_t spewType, char const* pMsgFormat, va_list
 	int tempLen = 0;
 
 	/* Printf the file and line for warning + assert only... */
-	if ((spewType == SPEW_ASSERT) )
+	if ( spewType == SPEW_ASSERT )
 	{
 		tempLen = sprintf( pTempBuffer, "%s (%d) : ", s_pFileName, s_Line );
 		if ( tempLen < 0 )
@@ -172,7 +172,7 @@ SpewRetval_t  _SpewMessage( SpewType_t spewType, char const* pMsgFormat, va_list
 	 len += tempLen;
 
 	// Add \n for warning and assert
-	if ((spewType == SPEW_ASSERT) )
+	if ( spewType == SPEW_ASSERT )
 	{
 		tempLen = sprintf( &pTempBuffer[len], "\n" );
 		if ( tempLen < 0 )

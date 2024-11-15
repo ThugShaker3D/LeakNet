@@ -1280,7 +1280,7 @@ void CNPC_ControllerZapBall::AnimateThink( void  )
 
 void CNPC_ControllerZapBall::ExplodeTouch( CBaseEntity *pOther )
 {
-	if (m_takedamage = DAMAGE_YES )
+	if ( m_takedamage == DAMAGE_YES ) // ??
 	{
 		trace_t	tr = GetTouchTrace( );
 

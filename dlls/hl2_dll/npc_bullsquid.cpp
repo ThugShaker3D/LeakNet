@@ -213,7 +213,7 @@ void CNPC_Bullsquid::GrowlSound( void )
 	if (gpGlobals->curtime >= m_nextSquidSoundTime)
 	{
 		EmitSound( "NPC_Bullsquid.Growl" );
-		m_nextSquidSoundTime	= gpGlobals->curtime + random->RandomInt(1.5,3.0);
+		m_nextSquidSoundTime	= gpGlobals->curtime + random->RandomFloat(1.5,3.0);
 	}
 }
 

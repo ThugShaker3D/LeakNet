@@ -150,7 +150,7 @@ public:
 		m_iMonologIndex( 0 ),
 		m_fMonologSuspended( false )
 	{
-		m_szMonologSentence[MONOLOGNAME_LEN] = 0;
+		m_szMonologSentence[MONOLOGNAME_LEN-1] = 0;
 		m_hMonologTalkTarget = NULL;
 	}
 

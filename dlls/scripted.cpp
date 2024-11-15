@@ -1458,7 +1458,7 @@ CAI_BaseNPC *CAI_ScriptedSentence::FindEntity( void )
 	}
 	
 	CBaseEntity *pEntity = NULL;
-	for ( CEntitySphereQuery sphere( GetAbsOrigin(), m_flRadius, FL_NPC ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( GetAbsOrigin(), m_flRadius, FL_NPC ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		if (FClassnameIs( pEntity, STRING(m_iszEntity)))
 		{

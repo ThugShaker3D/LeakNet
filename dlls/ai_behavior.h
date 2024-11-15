@@ -199,28 +199,28 @@ public:
 	{
 		if ( condition >= ID_SPACE_OFFSET && condition < ID_SPACE_OFFSET + 10000 ) // it's local to us
 			condition = GetClassScheduleIdSpace()->ConditionLocalToGlobal( condition );
-		GetOuter()->SetCondition( condition );
+		this->GetOuter()->SetCondition( condition );
 	}
 
 	bool HasCondition( int condition )
 	{
 		if ( condition >= ID_SPACE_OFFSET && condition < ID_SPACE_OFFSET + 10000 ) // it's local to us
 			condition = GetClassScheduleIdSpace()->ConditionLocalToGlobal( condition );
-		return GetOuter()->HasCondition( condition );
+		return this->GetOuter()->HasCondition( condition );
 	}
 
 	bool HasInterruptCondition( int condition )
 	{
 		if ( condition >= ID_SPACE_OFFSET && condition < ID_SPACE_OFFSET + 10000 ) // it's local to us
 			condition = GetClassScheduleIdSpace()->ConditionLocalToGlobal( condition );
-		return GetOuter()->HasInterruptCondition( condition );
+		return this->GetOuter()->HasInterruptCondition( condition );
 	}
 
 	void ClearCondition( int condition )
 	{
 		if ( condition >= ID_SPACE_OFFSET && condition < ID_SPACE_OFFSET + 10000 ) // it's local to us
 			condition = GetClassScheduleIdSpace()->ConditionLocalToGlobal( condition );
-		GetOuter()->ClearCondition( condition );
+		this->GetOuter()->ClearCondition( condition );
 	}
 
 protected:
@@ -235,7 +235,7 @@ protected:
 	}
 	virtual CAI_ClassScheduleIdSpace *GetClassScheduleIdSpace()
 	{
-		return GetOuter()->GetClassScheduleIdSpace();
+		return this->GetOuter()->GetClassScheduleIdSpace();
 	}
 
 	static CAI_ClassScheduleIdSpace &AccessClassScheduleIdSpaceDirect()
@@ -639,7 +639,7 @@ inline CAI_BehaviorBase *CAI_BehaviorHost<BASE_NPC>::DeferSchedulingToBehavior( 
 		if ( pOldBehavior )
 		{
 			pOldBehavior->EndScheduleSelection();
-			VacateStrategySlot();
+			this->VacateStrategySlot();
 		}
 
 		OnChangeRunningBehavior( pOldBehavior, pNewBehavior );

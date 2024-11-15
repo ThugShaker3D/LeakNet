@@ -539,7 +539,7 @@ void CEnvMeteor::MeteorWorldThink( void )
 //				NDebugOverlay::Box( vecImpactPoint, m_vecMin, m_vecMax, 0, 255, 0, 0, 5 );
 
 				//Iterate on all entities in the vicinity.
-				for ( CEntitySphereQuery sphere( vecImpactPoint, m_Meteor.GetDamageRadius() ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+				for ( CEntitySphereQuery sphere( vecImpactPoint, m_Meteor.GetDamageRadius() ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 				{
 					// Get distance to object and use it as a scale value.
 					Vector vecSegment;

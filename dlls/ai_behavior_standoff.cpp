@@ -21,7 +21,7 @@
 
 ConVar DrawBattleLines( "ai_drawbattlelines", "0", FCVAR_CHEAT );
 
-static AI_StandoffParams_t AI_DEFAULT_STANDOFF_PARAMS = { AIHCR_MOVE_ON_COVER, true, 1.5, 2.5, 1, 3, 25 };
+static AI_StandoffParams_t AI_DEFAULT_STANDOFF_PARAMS = { AIHCR_MOVE_ON_COVER, true, true, 2.5, 1, 3, 25 };
 
 Activity ACT_RANGE_AIM_SMG1_LOW;
 Activity ACT_RANGE_AIM_PISTOL_LOW;
@@ -219,7 +219,7 @@ CAI_StandoffBehavior::CAI_StandoffBehavior( CAI_BaseNPC *pOuter )
 	SetPosture( AIP_INDIFFERENT );
 	m_SavedDistTooFar = FLT_MAX;
 	m_fForceNewEnemy = false;
-	m_TimePreventForceNewEnemy.Set( 3.0, 6.0 );
+	m_TimePreventForceNewEnemy.Set( 3.0, true );
 	m_fIgnoreFronts = false;
 
 	SetDefLessFunc( m_ActivityMap );

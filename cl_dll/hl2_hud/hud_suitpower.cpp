@@ -129,7 +129,7 @@ void CHudSuitPower::Paint()
 	surface()->DrawSetTextFont(m_hTextFont);
 	surface()->DrawSetTextColor(m_AuxPowerColor);
 	surface()->DrawSetTextPos(text_xpos, text_ypos);
-	for (wchar_t *wch = L"AUX POWER"; *wch != 0; wch++)
+	for (const wchar_t *wch = L"AUX POWER"; *wch != 0; wch++)
 	{
 		surface()->DrawUnicodeChar(*wch);
 	}

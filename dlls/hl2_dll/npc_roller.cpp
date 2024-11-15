@@ -845,7 +845,7 @@ bool CNPC_Roller::IsBlocked( const Vector &vecCheck )
 
 	NDebugOverlay::Line( GetLocalOrigin() + vecRight * 32, GetLocalOrigin() + vecRight * -32, 0,255,0, true, 0.1 );
 
-#endif ROLLER_DEBUG
+#endif // ROLLER_DEBUG
 
 	AI_TraceLine( GetAbsOrigin(), GetAbsOrigin() + vecCheck, MASK_SHOT, this, COLLISION_GROUP_NONE, &tr );
 	return ( tr.fraction != 1.0 );

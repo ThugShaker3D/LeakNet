@@ -1878,7 +1878,7 @@ void CBasePropDoor::UpdateAreaPortals(bool isOpen)
 		return;
 	
 	CBaseEntity *pPortal = NULL;
-	while (pPortal = gEntList.FindEntityByClassname(pPortal, "func_areaportal"))
+	while ((pPortal = gEntList.FindEntityByClassname(pPortal, "func_areaportal")) != NULL)
 	{
 		if (pPortal->HasTarget(name))
 		{

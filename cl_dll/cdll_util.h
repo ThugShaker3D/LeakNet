@@ -199,6 +199,8 @@ private:
 	C_BaseEntity *m_pList[MAX_SPHERE_QUERY];
 };
 
+C_BaseEntity *CreateEntityByName( const char *className );
+
 // creates an entity by name, and ensure it's correctness
 // does not spawn the entity
 // use the CREATE_ENTITY() macro which wraps this, instead of using it directly

@@ -3768,7 +3768,7 @@ void CC_Ent_Dump( void )
 						}
 
 						// don't print out the duplicate keys
-						if ( !_stricmp("parentname",dmap->dataDesc[i].externalName) || !_stricmp("targetname",dmap->dataDesc[i].externalName) )
+						if ( !Q_stricmp("parentname",dmap->dataDesc[i].externalName) || !Q_stricmp("targetname",dmap->dataDesc[i].externalName) )
 							continue;
 
 						// don't print out empty keys

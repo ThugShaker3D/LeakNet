@@ -656,7 +656,7 @@ void CTempEnts::Bubbles( const Vector &mins, const Vector &maxs, float height, i
 
 		pTemp->x = origin[0];
 		pTemp->y = origin[1];
-		SinCos( random->RandomInt( -M_PI, M_PI ), &sine, &cosine );
+		SinCos( random->RandomFloat( -M_PI, M_PI ), &sine, &cosine );
 		
 		float zspeed = random->RandomInt(80,140);
 		pTemp->SetVelocity( Vector(speed * cosine, speed * sine, zspeed) );
@@ -711,7 +711,7 @@ void CTempEnts::BubbleTrail( const Vector &start, const Vector &end, float heigh
 
 		pTemp->x = origin[0];
 		pTemp->y = origin[1];
-		angle = random->RandomInt( -M_PI, M_PI );
+		angle = random->RandomFloat( -M_PI, M_PI );
 
 		float zspeed = random->RandomInt(80,140);
 		pTemp->SetVelocity( Vector(speed * cos(angle), speed * sin(angle), zspeed) );
@@ -1108,7 +1108,7 @@ void CTempEnts::BloodSprite( const Vector &org, int r, int g, int b, int a, int 
 		color32					impactcolor = { r, g, b, a };
 
 		//Large, single blood sprite is a high-priority tent
-		if ( pTemp = TempEntAllocHigh( org, ( model_t * )model ) )
+		if ( (pTemp = TempEntAllocHigh( org, ( model_t * )model )) != NULL )
 		{
 			pTemp->m_nRenderMode	= kRenderTransTexture;
 			pTemp->m_nRenderFX		= kRenderFxClampMinScale;

@@ -30,7 +30,7 @@ public:
 	virtual void Paint();
 	void MsgFunc_DeathMsg( const char *pszName, int iSize, void *pbuf );
 
-	virtual void CHudDeathNotice::ApplySchemeSettings( vgui::IScheme *scheme );
+	virtual void ApplySchemeSettings( vgui::IScheme *scheme );
 
 private:
 	ScorePanel		*m_pScorePanel;
@@ -309,15 +309,15 @@ if ( strstr( victim_name, "Robin" ) )
 		Msg( rgDeathNoticeList[i].szVictim );
 	}
 
-	if ( killedwith && *killedwith && (*killedwith > 13 ) && strcmp( killedwith, "d_world" ) && !rgDeathNoticeList[i].iTeamKill )
+	if ( killedwith[0] && ( killedwith[0] > 13 ) && Q_strcmp( killedwith, "d_world" ) && !rgDeathNoticeList[i].iTeamKill )
 	{
 		Msg( " with " );
 
 		// replace the code names with the 'real' names
-		if ( !strcmp( killedwith+2, "egon" ) )
-			strcpy( killedwith, "d_gluon gun" );
-		if ( !strcmp( killedwith+2, "gauss" ) )
-			strcpy( killedwith, "d_tau cannon" );
+		if ( !Q_strcmp( killedwith+2, "egon" ) )
+			Q_strncpy( killedwith, "d_gluon gun", sizeof( killedwith ) );
+		if ( !Q_strcmp( killedwith+2, "gauss" ) )
+			Q_strncpy( killedwith, "d_tau cannon", sizeof( killedwith ) );
 
 		Msg( killedwith+2 ); // skip over the "d_" part
 	}

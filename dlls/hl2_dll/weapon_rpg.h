@@ -36,7 +36,7 @@ public:
 	void Event_Killed( const CTakeDamageInfo &info );
 	virtual unsigned int PhysicsSolidMaskForEntity( void ) const;
 
-	static CMissile *CMissile::Create( const Vector &vecOrigin, const QAngle &vecAngles, edict_t *pentOwner );
+	static CMissile *Create( const Vector &vecOrigin, const QAngle &vecAngles, edict_t *pentOwner );
 
 	CHandle<CWeaponRPG>		m_hOwner;
 	RocketTrail				*m_pRocketTrail;

@@ -309,7 +309,7 @@ inline void CUtlHash<Data>::Remove( UtlHashHandle_t handle )
 	int ndxBucket = GetBucketIndex( handle );
 	int ndxKeyData = GetKeyDataIndex( handle );
 
-	if( m_Buckets[ndxBucket].Element( ndxKeyData ) != InvalidHande() )
+	if( m_Buckets[ndxBucket].Element( ndxKeyData ) != InvalidHandle() )
 	{
 		m_Buckets[ndxBucket].Remove( ndxKeyData );
 	}

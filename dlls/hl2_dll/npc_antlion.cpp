@@ -1656,7 +1656,7 @@ void CNPC_Antlion::ClearBurrowPoint( const Vector &origin )
 	UTIL_ScreenShake( origin, 1.0f, 80.0f, 1.0f, 256.0f, SHAKE_START );
 
 	//Iterate on all entities in the vicinity.
-	for ( CEntitySphereQuery sphere( origin, 128 ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( origin, 128 ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		if ( pEntity->m_takedamage != DAMAGE_NO && pEntity->Classify() != CLASS_PLAYER && pEntity->VPhysicsGetObject() )
 		{
@@ -1922,7 +1922,7 @@ bool CNPC_Antlion::CheckAlertRadius( void )
 
 	CBaseEntity *pEntity = NULL;
 
-	for ( CEntitySphereQuery sphere( GetAbsOrigin(), m_flAlertRadius ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( GetAbsOrigin(), m_flAlertRadius ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		//Must be mad at it
 		if ( IRelationType( pEntity ) != D_HT )

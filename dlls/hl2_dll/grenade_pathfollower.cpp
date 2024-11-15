@@ -250,7 +250,7 @@ void CGrenadePathfollower::AimThink( void )
 		while (flTimeToUse > 0)
 		{
 			vecNewVelocity += vTargetDir;
-			flTimeToUse =- 0.1;
+			flTimeToUse -= 0.1;
 		}
 		vecNewVelocity *= m_flFlySpeed;
 		SetAbsVelocity( vecNewVelocity );

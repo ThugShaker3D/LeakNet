@@ -677,7 +677,7 @@ void CBasePlayer::DamageEffect(float flDamage, int fDamageType)
 		UTIL_ScreenFade( this, blue, 0.2, 0.4, FFADE_MODULATE );
 
 		// Very small screen shake
-		ViewPunch(QAngle(random->RandomInt(-0.1,0.1), random->RandomInt(-0.1,0.1), random->RandomInt(-0.1,0.1)));
+		ViewPunch(QAngle(random->RandomFloat(-0.1f,0.1f), random->RandomFloat(-0.1f,0.1f), random->RandomFloat(-0.1f,0.1f)));
 
 		// Burn sound 
 		EmitSound( "Player.PlasmaDamage" );
@@ -1945,7 +1945,7 @@ bool CBasePlayer::IsValidObserverTarget(CBaseEntity * target)
 	
 	// Don't spec observers or players who haven't picked a class yet
 	if ( player->IsObserver() )
-		return NULL;
+		return false;
 
 	if ( player->m_fEffects & EF_NODRAW ) // don't watch invisible players
 		return false;
@@ -2943,7 +2943,7 @@ void CBasePlayer::CheckSuitUpdate()
 		// play a sentence off of the end of the queue
 		for (i = 0; i < CSUITPLAYLIST; i++)
 			{
-			if (isentence = m_rgSuitPlayList[isearch])
+			if (isentence == m_rgSuitPlayList[isearch])
 				break;
 			
 			if (++isearch == CSUITPLAYLIST)
@@ -3384,7 +3384,7 @@ bool IsSpawnPointValid( CBaseEntity *pPlayer, CBaseEntity *pSpot )
 		return false;
 	}
 
-	for ( CEntitySphereQuery sphere( pSpot->GetAbsOrigin(), 128 ); ent = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( pSpot->GetAbsOrigin(), 128 ); (ent = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		// if ent is a client, don't spawn on 'em
 		if ( ent->IsPlayer() && ent != pPlayer )
@@ -3488,7 +3488,7 @@ CBaseEntity *CBasePlayer::EntSelectSpawnPoint()
 		if ( pSpot )
 		{
 			CBaseEntity *ent = NULL;
-			for ( CEntitySphereQuery sphere( pSpot->GetAbsOrigin(), 128 ); ent = sphere.GetCurrentEntity(); sphere.NextEntity() )
+			for ( CEntitySphereQuery sphere( pSpot->GetAbsOrigin(), 128 ); (ent = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 			{
 				// if ent is a client, kill em (unless they are ourselves)
 				if ( ent->IsPlayer() && !(ent->edict() == player) )

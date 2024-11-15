@@ -160,12 +160,14 @@ template< class Type, class Changer >
 class CNetworkVarBase
 {
 public:
-	const Type& operator=( const Type &val ) 
+	template< class C >
+	const Type& operator=( const C &val ) 
 	{ 
-		return Set( val ); 
+		return Set( ( const Type )val ); 
 	}
 	
-	const Type& operator=( const CNetworkVarBase<Type,Changer> &val ) 
+	template< class C >
+	const Type& operator=( const CNetworkVarBase< C, Changer > &val ) 
 	{ 
 		return Set( val.m_Value ); 
 	}
@@ -186,34 +188,40 @@ public:
 		return m_Value;
 	}
 
-	const Type& operator+=( const Type &val ) 
+	template< class C >
+	const Type& operator+=( const C &val ) 
 	{
-		return Set( m_Value + val ); 
+		return Set( m_Value + ( const Type )val ); 
 	}
 
-	const Type& operator-=( const Type &val ) 
+	template< class C >
+	const Type& operator-=( const C &val ) 
 	{
-		return Set( m_Value - val ); 
-	}
-	
-	const Type& operator/=( const Type &val ) 
-	{
-		return Set( m_Value / val ); 
-	}
-	
-	const Type& operator*=( const Type &val ) 
-	{
-		return Set( m_Value * val ); 
-	}
-	
-	const Type& operator^=( const Type &val ) 
-	{
-		return Set( m_Value ^ val ); 
+		return Set( m_Value - ( const Type )val ); 
 	}
 
-	const Type& operator|=( const Type &val ) 
+	template< class C >
+	const Type& operator/=( const C &val ) 
 	{
-		return Set( m_Value | val ); 
+		return Set( m_Value / ( const Type )val ); 
+	}
+
+	template< class C >
+	const Type& operator*=( const C &val ) 
+	{
+		return Set( m_Value * ( const Type )val ); 
+	}
+
+	template< class C >
+	const Type& operator^=( const C &val ) 
+	{
+		return Set( m_Value ^ ( const Type )val ); 
+	}
+
+	template< class C >
+	const Type& operator|=( const C &val ) 
+	{
+		return Set( m_Value | ( const Type )val ); 
 	}
 
 	const Type& operator++()
@@ -249,7 +257,7 @@ public:
 		return Set( m_Value & val ); 
 	}
 
-	operator const Type() const 
+	operator const Type&() const
 	{
 		return m_Value; 
 	}
@@ -294,7 +302,7 @@ public:
 
 	const Type& operator=( const Type &val ) 
 	{ 
-		return Set( val ); 
+		return this->Set( val );
 	}
 
 	const Type& operator=( const CNetworkColor32Base<Type,Changer> &val ) 
@@ -316,7 +324,7 @@ protected:
 	{
 		if ( out != in )
 		{
-			NetworkStateChanged();
+			this->NetworkStateChanged();
 			out = in;
 		}
 	}
@@ -400,7 +408,7 @@ private:
 	{
 		if ( out != in ) 
 		{
-			NetworkStateChanged();
+			this->NetworkStateChanged();
 			out = in;
 		}
 	}
@@ -439,7 +447,7 @@ private:
 		{
 			if ( CNetworkHandleBase<Type, Changer>::m_Value != val )
 			{
-				NetworkStateChanged();
+				this->NetworkStateChanged();
 				CNetworkHandleBase<Type, Changer>::m_Value = val;
 			}
 			return val;

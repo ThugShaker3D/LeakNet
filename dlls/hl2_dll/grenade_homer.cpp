@@ -588,7 +588,7 @@ void CGrenadeHomer::AimThink( void )
 			while (flTimeToUse > 0)
 			{
 				vecNewVelocity = (flCurHomingStrength * vTargetDir) + ((1 - flCurHomingStrength) * vCurDir);
-				flTimeToUse =- 0.1;
+				flTimeToUse -= 0.1;
 			}
 			VectorNormalize(vecNewVelocity);
 			vecNewVelocity *= flTargetSpeed;

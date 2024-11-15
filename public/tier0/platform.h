@@ -497,7 +497,7 @@ struct CPUInformation
 	char* m_szProcessorID;				// Processor vendor Identification.
 };
 
-PLATFORM_INTERFACE const CPUInformation& GetCPUInformation();
+PLATFORM_INTERFACE const CPUInformation *GetCPUInformation();
 
 // ---------------------------------------------------------------------------------- //
 // Memory allocation.

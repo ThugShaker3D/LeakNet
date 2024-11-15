@@ -64,14 +64,14 @@ void CChoreoScene::choreoprintf( int level, const char *fmt, ... )
 
 	if ( m_pfnPrint )
 	{
-		(*m_pfnPrint)( string );
+		(*m_pfnPrint)( "%s", string );
 	}
 	else
 	{
-		printf( string );
+		printf( "%s", string );
 	}
 	
-	Msg( string );
+	Msg( "%s", string );
 }
 
 //-----------------------------------------------------------------------------
