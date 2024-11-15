@@ -6762,7 +6762,7 @@ void SXDLY_DoStereoDelay(int count) {
 					// set up crossfade to new delay value, if we're not already doing an xfade
 					
 					//gdly3.idelayoutputxf = gdly3.idelayoutput + 
-					//		((RandomLong(0,0x7FFF) * gdly3.delaysamples) / (RAND_MAX * 2)); // 100 = ~ 9ms
+					//		((RandomLong(0,0x7FFF) * gdly3.delaysamples) / (VALVE_RAND_MAX * 2)); // 100 = ~ 9ms
 
 					gdly3.idelayoutputxf = gdly3.idelayoutput + 
 							((g_pSoundServices->RandomLong(0,0xFF) * gdly3.delaysamples) >> 9); // 100 = ~ 9ms
@@ -7158,7 +7158,7 @@ void SXRVB_DoReverb(int count)
 					// set up crossfade to new delay value, if we're not already doing an xfade
 				
 					//gdly1.idelayoutputxf = gdly1.idelayoutput + 
-					//		((RandomLong(0,0x7FFF) * gdly1.delaysamples) / (RAND_MAX * 2)); // performance
+					//		((RandomLong(0,0x7FFF) * gdly1.delaysamples) / (VALVE_RAND_MAX * 2)); // performance
 					
 					gdly1.idelayoutputxf = gdly1.idelayoutput + 
 							((g_pSoundServices->RandomLong(0,0xFF) * gdly1.delaysamples) >> 9); // 100 = ~ 9ms
@@ -7259,7 +7259,7 @@ void SXRVB_DoReverb(int count)
 						// set up crossfade to new delay value, if we're not already doing an xfade
 						
 						//gdly2.idelayoutputxf = gdly2.idelayoutput + 
-						//		((RandomLong(0,RAND_MAX) * gdly2.delaysamples) / (RAND_MAX * 2)); // performance
+						//		((RandomLong(0,VALVE_RAND_MAX) * gdly2.delaysamples) / (VALVE_RAND_MAX * 2)); // performance
 						
 						gdly2.idelayoutputxf = gdly2.idelayoutput + 
 								((g_pSoundServices->RandomLong(0,0xFF) * gdly2.delaysamples) >> 9); // 100 = ~ 9ms

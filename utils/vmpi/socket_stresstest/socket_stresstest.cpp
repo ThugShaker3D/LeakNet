@@ -138,7 +138,7 @@ void CSocketInfo::ThreadFn()
 		{
 			// Not initialized.. either listen or connect.
 			int iConnectPort = -1;
-			if ( rand() > RAND_MAX/2 )
+			if ( rand() > VALVE_RAND_MAX/2 )
 			{
 				if ( rand() % 100 < 50 )
 					Sleep( 500 );
@@ -167,7 +167,7 @@ void CSocketInfo::ThreadFn()
 			{
 				for ( int iTry=0; iTry < 32; iTry++ )
 				{
-					m_iListenPort = 100 + rand() % (RAND_MAX/2);
+					m_iListenPort = 100 + rand() % (VALVE_RAND_MAX/2);
 					ITCPListenSocket *pListenSocket = CreateTCPListenSocket( m_iListenPort );
 					if ( pListenSocket )
 					{

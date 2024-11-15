@@ -101,6 +101,11 @@ typedef unsigned int uint;
 #define MULTIPLE_INHERITANCE 
 #endif
 
+// MSVC CRT uses 0x7fff while gcc uses MAX_INT, leading to mismatches between platforms
+// As a result, we pick the least common denominator here.  This should be used anywhere
+// you might typically want to use RAND_MAX
+#define VALVE_RAND_MAX 0x7fff
+
 /*
 FIXME: Enable this when we no longer fear change =)
 

@@ -700,9 +700,9 @@ static void RandomColorFromModeInstanceHandle( ModelInstanceHandle_t in, Vector 
 	srand( in );
 	rand();
 	rand();
-	color[0] = ( float )rand() / ( float )RAND_MAX;
-	color[1] = ( float )rand() / ( float )RAND_MAX;
-	color[2] = ( float )rand() / ( float )RAND_MAX;
+	color[0] = ( float )rand() / ( float )VALVE_RAND_MAX;
+	color[1] = ( float )rand() / ( float )VALVE_RAND_MAX;
+	color[2] = ( float )rand() / ( float )VALVE_RAND_MAX;
 	VectorNormalize( color );
 }
 

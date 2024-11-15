@@ -269,7 +269,7 @@ void C_AR2Explosion::Start(CParticleMgr *pParticleMgr, IPrototypeArgAccess *pArg
 					int iIntersection = rand() % nIntersections;
 
 					Vector velocity;
-					//velocity.Init(-1.0f + ((float)rand()/RAND_MAX) * 2.0f, -1.0f + ((float)rand()/RAND_MAX) * 2.0f, -1.0f + ((float)rand()/RAND_MAX) * 2.0f);
+					//velocity.Init(-1.0f + ((float)rand()/VALVE_RAND_MAX) * 2.0f, -1.0f + ((float)rand()/VALVE_RAND_MAX) * 2.0f, -1.0f + ((float)rand()/VALVE_RAND_MAX) * 2.0f);
 					//velocity = velocity * FRand(m_MinSpeed, m_MaxSpeed);
 					Vector direction = (vIntersections[iIntersection] - vCenter );
 					float dist = VectorNormalize( direction );

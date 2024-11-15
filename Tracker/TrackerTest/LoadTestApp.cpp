@@ -34,10 +34,10 @@ CLoadTestApp::CLoadTestApp()
 
 	// generate our (hopefully) unique ID
 	srand(time(NULL));
-	m_szID[0] = ((rand() * 26) / RAND_MAX) + 'a';
-	m_szID[1] = ((rand() * 26) / RAND_MAX) + 'a';
-	m_szID[2] = ((rand() * 26) / RAND_MAX) + 'a';
-	m_szID[3] = ((rand() * 26) / RAND_MAX) + 'a';
+	m_szID[0] = ((rand() * 26) / VALVE_RAND_MAX) + 'a';
+	m_szID[1] = ((rand() * 26) / VALVE_RAND_MAX) + 'a';
+	m_szID[2] = ((rand() * 26) / VALVE_RAND_MAX) + 'a';
+	m_szID[3] = ((rand() * 26) / VALVE_RAND_MAX) + 'a';
 	m_szID[4] = 0;
 
 	// reseed use a constant seed to make things more deterministic
@@ -118,7 +118,7 @@ void CLoadTestApp::FrameLoop()
 //		return;
 
 	// pick a random Client and perform an random act on them
-	index = (rand() * m_iMaxTest) / RAND_MAX;
+	index = (rand() * m_iMaxTest) / VALVE_RAND_MAX;
 	user = gUserDatabase.GetUser(index);
 	if (user)
 	{

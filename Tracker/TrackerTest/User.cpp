@@ -104,7 +104,7 @@ void CUser::PerformRandomAct()
 		return;
 	}
 
-	float chance = (float)rand() / (float)RAND_MAX;
+	float chance = (float)rand() / (float)VALVE_RAND_MAX;
 
 	// walk through the table and find our slot
 	int arraySize = ARRAYSIZE(g_RandomActDispatch);
@@ -125,7 +125,7 @@ void CUser::PerformRandomAct()
 //-----------------------------------------------------------------------------
 void CUser::Act_ChangeStatus()
 {
-	int newStatus = (int)((((float)rand() / (float)RAND_MAX) * 4) + 1);
+	int newStatus = (int)((((float)rand() / (float)VALVE_RAND_MAX) * 4) + 1);
 
 	if (m_iStatus == newStatus)
 	{
@@ -153,10 +153,10 @@ void CUser::Act_ChangeStatus()
 void CUser::Act_SearchForFriends()
 {
 	// choose search type
-	m_iSearchType = ((rand() * 4) / RAND_MAX) + 1;
+	m_iSearchType = ((rand() * 4) / VALVE_RAND_MAX) + 1;
 
 	// generate an user ID to search for
-	int index = (rand() * gApp.GetNumUsers()) / RAND_MAX;
+	int index = (rand() * gApp.GetNumUsers()) / VALVE_RAND_MAX;
 	char buf[64];
 
 	switch (m_iSearchType)
@@ -718,7 +718,7 @@ void CUser::RecvMsg_UserCreateDenied(KeyValues *msg)
 //-----------------------------------------------------------------------------
 void CUser::RecvMsg_FriendFound(KeyValues *msg)
 {
-	float chance = (float)rand() / (float)RAND_MAX;
+	float chance = (float)rand() / (float)VALVE_RAND_MAX;
 	bool bReqAuth = false;
 
 	if (m_iSearchType == SEARCH_LASTNAME)

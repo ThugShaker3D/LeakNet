@@ -93,7 +93,7 @@ inline float SinDegrees(float angle)
 
 inline float FRand(float a, float b)
 {
-	return a + (b - a) * ((float)rand() / RAND_MAX);
+	return a + (b - a) * ((float)rand() / VALVE_RAND_MAX);
 }
 
 void DrawLine2(const Vector &vFrom, const Vector &vTo, float r1, float g1, float b1, float a1, float r2, float g2, float b2, float a2)

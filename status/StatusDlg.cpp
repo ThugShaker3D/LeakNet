@@ -1891,9 +1891,9 @@ void CStatusDlg::GenerateFakeData( bool fulldataset )
 		{
 			int modnum = rand() % MODCOUNT;
 
-			float frand = (float)rand()/(float)RAND_MAX;
+			float frand = (float)rand()/(float)VALVE_RAND_MAX;
 			frand = 0.6f + 0.4f * frand;
-			float frand2 = (float)rand()/(float)RAND_MAX;
+			float frand2 = (float)rand()/(float)VALVE_RAND_MAX;
 			frand2 = 0.6f + 0.4f * frand2;
 
 			int modp = (int) ( ( np / nummods ) * frand );
@@ -1901,8 +1901,8 @@ void CStatusDlg::GenerateFakeData( bool fulldataset )
 			int modb = (int) ( ( nb / nummods ) * frand2 );
 			int modbs = (int) ( ( nbs / nummods ) * frand2 );
 			
-		//	np += (int)( 2000.0 * (float)rand()/(float)RAND_MAX);
-		//	ns += (int)( 500.0 * (float)rand()/(float)RAND_MAX);
+		//	np += (int)( 2000.0 * (float)rand()/(float)VALVE_RAND_MAX);
+		//	ns += (int)( 500.0 * (float)rand()/(float)VALVE_RAND_MAX);
 
 			pNewMod = new CMod();			
 
