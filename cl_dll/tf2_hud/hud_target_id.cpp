@@ -55,6 +55,8 @@ CTargetID::CTargetID( const char *pElementName ) :
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
 
+	SetHiddenBits( HIDEHUD_MISCSTATUS );
+
 	m_hFont = g_hFontTrebuchet24;
 	m_flLastChangeTime = 0;
 	m_iLastEntIndex = 0;

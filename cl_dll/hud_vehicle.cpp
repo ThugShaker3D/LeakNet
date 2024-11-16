@@ -26,6 +26,8 @@ CHudVehicle::CHudVehicle( const char *pElementName ) :
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+
+	SetHiddenBits( HIDEHUD_PLAYERDEAD );
 }
 
 void CHudVehicle::ApplySchemeSettings( IScheme *scheme )

@@ -55,6 +55,8 @@ CHudMenu::CHudMenu( const char *pElementName ) :
 
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+
+	SetHiddenBits( HIDEHUD_MISCSTATUS );
 }
 
 //-----------------------------------------------------------------------------

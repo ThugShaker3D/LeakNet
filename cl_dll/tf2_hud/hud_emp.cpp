@@ -83,6 +83,7 @@ CHudEMP::CHudEMP( const char *pElementName ) :
 	//SetPaintBackgroundEnabled( false );
 	SetAutoDelete( false );
 	SetName( "emp" );
+	SetHiddenBits( HIDEHUD_HEALTH );
 }
 
 //-----------------------------------------------------------------------------

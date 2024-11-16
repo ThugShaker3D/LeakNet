@@ -138,6 +138,8 @@ CHudOrderList::CHudOrderList( const char *pElementName ) :
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
 
+	SetHiddenBits( HIDEHUD_MISCSTATUS | HIDEHUD_PLAYERDEAD );
+
 	SetPaintBackgroundEnabled( false );
 	for (int i = 0; i < MAX_HUD_ORDERS; i++)
 	{

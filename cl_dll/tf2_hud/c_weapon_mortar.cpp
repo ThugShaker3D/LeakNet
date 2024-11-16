@@ -58,6 +58,7 @@ CHudMortar::CHudMortar( const char *pElementName ) :
 	SetPaintBackgroundEnabled( false );
 	SetAutoDelete( false );
 	SetName( "mortar" );
+	SetHiddenBits( HIDEHUD_PLAYERDEAD );
 }
 
 //-----------------------------------------------------------------------------

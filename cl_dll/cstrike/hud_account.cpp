@@ -32,6 +32,7 @@ DECLARE_HUDELEMENT( CHudAccount );
 CHudAccount::CHudAccount( const char *pName ) :
 	CHudNumericDisplay( NULL, pName ), CHudElement( pName )
 {
+	SetHiddenBits( HIDEHUD_PLAYERDEAD );
 }
 
 

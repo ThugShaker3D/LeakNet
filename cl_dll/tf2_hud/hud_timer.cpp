@@ -37,6 +37,8 @@ CHudTimer::CHudTimer( const char *pElementName ) : CHudNumeric( pElementName, "H
 {
 	SetDrawLabel( false );
 	SetDoPulses( false );
+
+	SetHiddenBits( HIDEHUD_MISCSTATUS );
 }
 
 //-----------------------------------------------------------------------------

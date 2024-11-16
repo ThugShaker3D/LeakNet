@@ -37,6 +37,8 @@ CHudProgressBar::CHudProgressBar( const char *name ) :
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
 
+	SetHiddenBits( HIDEHUD_PLAYERDEAD | HIDEHUD_WEAPONS );
+
 	SetPaintBorderEnabled( false );
 	SetPaintBackgroundEnabled( false );
 }

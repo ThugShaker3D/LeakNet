@@ -57,6 +57,8 @@ CHudDeathNotice::CHudDeathNotice( const char *pElementName ) :
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+
+	SetHiddenBits( HIDEHUD_MISCSTATUS );
 }
 
 void CHudDeathNotice::ApplySchemeSettings( IScheme *scheme )

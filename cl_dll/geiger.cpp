@@ -64,6 +64,8 @@ CHudGeiger::CHudGeiger( const char *pElementName ) :
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+
+	SetHiddenBits( HIDEHUD_HEALTH );
 }
 
 void CHudGeiger::ApplySchemeSettings( IScheme *scheme )

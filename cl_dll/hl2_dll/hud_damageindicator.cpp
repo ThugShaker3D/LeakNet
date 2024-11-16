@@ -75,6 +75,8 @@ CHudDamageIndicator::CHudDamageIndicator( const char *pElementName ) : CHudEleme
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+
+	SetHiddenBits( HIDEHUD_HEALTH );
 }
 
 //-----------------------------------------------------------------------------

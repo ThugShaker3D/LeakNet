@@ -38,6 +38,7 @@ CHudC4::CHudC4( const char *pName ) :
 	vgui::Panel( NULL, pName ), CHudElement( pName )
 {
 	SetParent( g_pClientMode->GetViewport() );
+	SetHiddenBits( HIDEHUD_PLAYERDEAD );
 	m_pIcon = NULL;
 }
 

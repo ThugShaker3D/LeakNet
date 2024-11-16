@@ -42,6 +42,8 @@ CHudWeapon::CHudWeapon( const char *pElementName ) :
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
 
+	SetHiddenBits( HIDEHUD_PLAYERDEAD | HIDEHUD_WEAPONS );
+
 	m_pCrosshair = NULL;
 }
 

@@ -64,6 +64,7 @@ CHudZoom::CHudZoom( const char *pElementName ) : CHudElement(pElementName), Base
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+	SetHiddenBits( HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD | HIDEHUD_NEEDSUIT );
 	m_flPreviousFOV = 360.0f;
 	m_flLowestFOV = 360.0f;
 	m_bFovIncreasing = false;

@@ -25,6 +25,8 @@ CVehicleRoleHudElement::CVehicleRoleHudElement( const char *pElementName ) :
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
 
+	SetHiddenBits( HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD );
+
 	m_iRole = -1;
 }
 

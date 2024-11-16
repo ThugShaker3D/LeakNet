@@ -32,6 +32,7 @@ DECLARE_HUDELEMENT( CHudArmor );
 CHudArmor::CHudArmor( const char *pName ) :
 	CHudNumericDisplay( NULL, pName ), CHudElement( pName )
 {
+	SetHiddenBits( HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD );
 }
 
 
