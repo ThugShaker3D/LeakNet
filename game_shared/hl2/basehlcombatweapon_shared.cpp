@@ -135,9 +135,11 @@ void CBaseHLCombatWeapon::WeaponIdle( void )
 
 #define	HL2_BOB_CYCLE_MIN		1.0f
 #define	HL2_BOB_CYCLE_MAX		0.45f
-#define	HL2_BOB_CYCLE_MAX_OLD	0.8f
-#define	HL2_BOB			0.01f
-#define	HL2_BOB_UP		0.5f
+#define	HL2_BOB					0.002f
+#define	HL2_BOB_UP				0.5f
+
+#define HL2_BOB_CYCLE_MAX_OLD	0.8f
+#define HL2_BOB_OLD				0.01f
 
 float	g_lateralBob;
 float	g_verticalBob;
@@ -176,21 +178,15 @@ float CBaseHLCombatWeapon::CalcViewmodelBob( void )
 		//NOTENOTE: We don't use this return value in our case (need to restructure the calculation function setup!)
 		return 0.0f;// just use old value
 	}
-	
-	//Find the speed of the player
-	float speed = player->GetLocalVelocity().Length2D();
-	
-	//FIXME: This maximum speed value must come from the server.
-	//		 MaxSpeed() is not sufficient for dealing with sprinting - jdw
 
-	speed = clamp( speed, -320, 320 ); // himdeez: clamped the speed to prevent weird movements while having high velocity
+	if (player->GetMoveType() == MOVETYPE_NOCLIP)
+	{
+		return 0.0f;
+	}
 	
 	if ( cl_oldvmbob.GetBool() )
 	{
-		if (player->GetMoveType() == MOVETYPE_NOCLIP)
-		{
-			return 0.0f;
-		}
+		Vector vel;
 
 		lastbobtime = gpGlobals->curtime;
 		bobtime += gpGlobals->frametime;
@@ -207,13 +203,27 @@ float CBaseHLCombatWeapon::CalcViewmodelBob( void )
 			cycle = M_PI + M_PI*(cycle - HL2_BOB_UP)/(1.0 - HL2_BOB_UP);
 		}
 
-		g_lateralBob = speed*HL2_BOB;
+		// bob is proportional to simulated velocity in the xy plane
+		// (don't count Z, or jumping messes it up)
+		VectorCopy( player->GetLocalVelocity(), vel );
+		vel[2] = 0;
+
+		g_lateralBob = sqrt( vel[0] * vel[0] + vel[1] * vel[1] )*HL2_BOB_OLD;
 		g_lateralBob = g_lateralBob*0.3 + g_lateralBob*0.7*sin(cycle);
 		g_lateralBob = clamp(g_lateralBob, -7.0f, 4.0f);
 
 		//NOTENOTE: We don't use this return value in our case (need to restructure the calculation function setup!)
 		return 0.0f;
+
 	}
+
+	//Find the speed of the player
+	float speed = player->GetLocalVelocity().Length2D();
+
+	//FIXME: This maximum speed value must come from the server.
+	//		 MaxSpeed() is not sufficient for dealing with sprinting - jdw
+
+	speed = clamp( speed, -320, 320 ); // himdeez: clamped the speed to prevent weird movements while having high velocity
 
 	float bob_offset = RemapVal( speed, 0, 320, 0.0f, 1.0f );
 	
@@ -277,7 +287,10 @@ void CBaseHLCombatWeapon::AddViewmodelBob( CBaseViewModel *viewmodel, Vector &or
 		// Z bob a bit more
 		origin[2] += (g_lateralBob * 0.1f);
 
-		VectorAdd( origin, g_lateralBob * 0.4 * forward, origin );
+		for( int i = 0; i < 3; i++ )
+		{
+			origin[i] += g_lateralBob * 0.4 * forward[i];
+		}
 
 		// bob the angles
 		angles[ YAW ] -= g_lateralBob * 0.5;
