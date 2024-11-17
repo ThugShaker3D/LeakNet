@@ -59,6 +59,8 @@ elseif( ${BUILD_GROUP} STREQUAL "everything" ) # every single item
 	#add_subdirectory( "Tracker/Browser" )
 	add_subdirectory( "Tracker/ServerBrowser" )
 	#add_subdirectory( "Tracker/ServerMonitor" )
+	#add_subdirectory( "Tracker/sqldb_mysql" )
+	#add_subdirectory( "Tracker/sqldb_sqlite" )
 	add_subdirectory( "Tracker/TrackerDBG" )
 	add_subdirectory( "Tracker/TrackerNET" )
 	add_subdirectory( "Tracker/TrackerSRV" )

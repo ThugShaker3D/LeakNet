@@ -40,25 +40,27 @@ BEGIN_SRC( MYSQLPP_SOURCE_FILES "Source Files" )
 END_SRC( MYSQLPP_SOURCE_FILES "Source Files" )
 
 add_object(
-	TARGET mysql
+	TARGET mysqlpp
 	MODULE
 	PROPERTY_FOLDER "Utils//Shared Libs"
 	INSTALL_DEST "${GAMEDIR}/bin"
+	EXCLUDE_LIB tier0 vstdlib
 	SOURCES ${MYSQLPP_SOURCE_FILES}
 )
 
 target_include_directories(
-	mysql PRIVATE
+	mysqlpp PRIVATE
 
 	"${SRCDIR}/utils/mysqlpp/lib"
 	"${SRCDIR}/utils/mysqlpp/mysql/include"
 )
 
 target_compile_definitions(
-	mysql PRIVATE
+	mysqlpp PRIVATE
 
 	UNICODE
 	_UNICODE
 	MYSQLPP_MAKING_DLL
-	HAVE_MYSQL_SSL_SET
+	"$<$<CONFIG:Release>:HAVE_MYSQL_SSL_SET>"
+	"$<$<CONFIG:Debug>:nnnHAVE_MYSQL_SSL_SETnnn>"
 )
