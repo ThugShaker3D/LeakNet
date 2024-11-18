@@ -1,5 +1,5 @@
 @echo off
 
-cmake -S . -B build -A Win32 -DBUILD_GROUP="everything"
+cmake -S . -B build -A Win32 -DBUILD_GROUP="everything" %*
 
 pause
