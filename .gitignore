@@ -16,6 +16,11 @@ materialsystem_fixed_green_shader
 *.opt
 *.aps
 
+# CMake
+build/
+build_dedicated/
+leaknet-install/
+
 # Some stuff from VS2008 (for MySQL++ project of Tracker)
 *.user
 
