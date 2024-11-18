@@ -165,9 +165,10 @@ void CHudHealth::OnThink()
 			g_pClientMode->GetViewportAnimationController()->StartAnimationSequence("HealthIncreasedAbove20");
 		}
 	}
-	else
+	else if ( m_iHealth > 0 )
 	{
 		g_pClientMode->GetViewportAnimationController()->StartAnimationSequence("HealthIncreasedBelow20");
+		g_pClientMode->GetViewportAnimationController()->StartAnimationSequence("HealthLow");
 	}
 
 	SetDisplayValue(m_iHealth);
@@ -198,12 +199,6 @@ void CHudHealth::MsgFunc_Damage(const char *pszName, int iSize, void *pbuf )
 		{
 			// start the animation
 			g_pClientMode->GetViewportAnimationController()->StartAnimationSequence("HealthDamageTaken");
-
-			// see if our health is low
-			if ( m_iHealth < 20 )
-			{
-				g_pClientMode->GetViewportAnimationController()->StartAnimationSequence("HealthLow");
-			}
 		}
 	}
 
