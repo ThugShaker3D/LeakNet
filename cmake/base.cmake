@@ -96,7 +96,7 @@ if( ${IS_POSIX} )
 
 	if( NOT CCACHE MATCHES "NOTFOUND" )
 		# https://github.com/llvm/llvm-project/blob/main/llvm/CMakeLists.txt#L239-L267
-		set( CCACHE_COMMAND "CCACHE_DIR=\"${SRCDIR}/../.ccache\" ${CCACHE}" )
+		set( CCACHE_COMMAND "CCACHE_DIR=\"${SRCDIR}/.ccache\" ${CCACHE}" )
 
 		set_property(
 			GLOBAL
