@@ -5,6 +5,9 @@ BEGIN_SRC( TIER0_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
+			"assert_dialog.cpp"
+			"assert_dialog.rc"
+			"resource.h"
 			"cpu.cpp"
 			"$<${IS_LINUX}:cpu_linux.cpp>"
 			"dbg.cpp"

@@ -20,7 +20,6 @@
 #include "conproc.h"
 #include "dedicated.h"
 #include "exefuncs.h"
-#include "launcher_int.h"
 #include "dll_state.h"
 #include "engine_hlds_api.h"
 #include "idedicatedexports.h"
@@ -474,15 +473,14 @@ const char *UTIL_GetBaseDir( void )
         return basedir;
 }
 
-int main(int argc, char **argv)
+int main( int argc, char **argv )
 {
 	int iret = -1;
 	int bDone = 0;
 
-	strcpy(g_szEXEName, *argv);
-	// Store off command line for argument searching
-	BuildCmdLine(argc, argv);
+	strcpy( g_szEXEName, argv[0] );
 
+	// Initialize MathLib
         MathLib_Init( 2.2f, 2.2f, 0.0f, 1.0f );
 
         // Hook the debug output stuff.

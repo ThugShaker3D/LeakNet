@@ -184,99 +184,100 @@ DBG_INTERFACE void   _SpewInfo( SpewType_t type, char const* pFile, int line );
 DBG_INTERFACE SpewRetval_t   _SpewMessage( char const* pMsg, ... );
 DBG_INTERFACE SpewRetval_t   _DSpewMessage( char const *pGroupName, int level, char const* pMsg, ... );
 
-/* Used to define macros, never use these directly. */
-#define  _Assert( _exp )			do {															\
-									if (!(_exp)) 													\
-									{ 																\
-										_SpewInfo( SPEW_ASSERT, __FILE__, __LINE__ );				\
-										if (_SpewMessage("Assertion Failed: " #_exp) == SPEW_DEBUGGER)		\
-										{															\
-											DebuggerBreak();										\
-										}															\
-									}																\
-									} while (0)
+DBG_INTERFACE void _ExitOnFatalAssert( const char* pFile, int line );
+DBG_INTERFACE bool ShouldUseNewAssertDialog();
 
-#define  _AssertMsg( _exp, _msg )	do {															\
-									if (!(_exp)) 													\
-									{ 																\
-										_SpewInfo( SPEW_ASSERT, __FILE__, __LINE__ );				\
-										if (_SpewMessage(_msg) == SPEW_DEBUGGER)					\
-										{															\
-											DebuggerBreak();										\
-										}															\
-									}																\
-									} while (0)
+// Returns true if they want to break in the debugger.
+DBG_INTERFACE bool DoNewAssertDialog( const char *pFile, int line, const char *pExpression );
 
-#define  _AssertFunc( _exp, _f )	do {															\
-									if (!(_exp)) 													\
-									{ 																\
-										_SpewInfo( SPEW_ASSERT, __FILE__, __LINE__ );				\
-										SpewRetval_t ret = _SpewMessage("Assertion Failed!" #_exp);	\
-										_f;															\
-										if (ret == SPEW_DEBUGGER)									\
-										{															\
-											DebuggerBreak();										\
-										}															\
-									}																\
-									} while (0)
+// Allows the assert dialogs to be turned off from code
+DBG_INTERFACE bool AreAllAssertsDisabled();
+DBG_INTERFACE void SetAllAssertsDisabled( bool bAssertsEnabled );
 
-#define  _AssertEquals( _exp, _expectedValue ) \
-									do {															\
-									if ((_exp) != (_expectedValue)) 								\
-									{ 																\
-										_SpewInfo( SPEW_ASSERT, __FILE__, __LINE__ );				\
-										SpewRetval_t ret = _SpewMessage("Expected %d but got %d!", (_expectedValue), (_exp));	\
-										if (ret == SPEW_DEBUGGER)									\
-										{															\
-											DebuggerBreak();										\
-										}															\
-									}																\
-									} while (0)
+// Provides a callback that is called on asserts regardless of spew levels
+typedef void (*AssertFailedNotifyFunc_t)( const char *pchFile, int nLine, const char *pchMessage );
+DBG_INTERFACE void SetAssertFailedNotifyFunc( AssertFailedNotifyFunc_t func );
+DBG_INTERFACE void CallAssertFailedNotifyFunc( const char *pchFile, int nLine, const char *pchMessage );
 
-#define  _AssertFloatEquals( _exp, _expectedValue, _tol ) \
-									do {															\
-									if (fabs((_exp) - (_expectedValue)) > (_tol))					\
-									{ 																\
-										_SpewInfo( SPEW_ASSERT, __FILE__, __LINE__ );				\
-										SpewRetval_t ret = _SpewMessage("Expected %f but got %f!", (_expectedValue), (_exp));	\
-										if (ret == SPEW_DEBUGGER)									\
-										{															\
-											DebuggerBreak();										\
-										}															\
-									}																\
-									} while (0)
+#if defined( USE_SDL )
+DBG_INTERFACE void SetAssertDialogParent( struct SDL_Window *window );
+DBG_INTERFACE struct SDL_Window * GetAssertDialogParent();
+#endif
+
+#define _AssertMsg( _exp, _msg, _executeExp, _bFatal )\
+	do {\
+		if (!(_exp))\
+		{\
+			_SpewInfo( SPEW_ASSERT, __FILE__, __LINE__ );\
+			SpewRetval_t ret = _SpewMessage( "%s", static_cast<const char*>( _msg ) );\
+			CallAssertFailedNotifyFunc( __FILE__, __LINE__, _msg );\
+			_executeExp;\
+			if ( ret == SPEW_DEBUGGER )\
+			{\
+				if ( !ShouldUseNewAssertDialog() || DoNewAssertDialog( __FILE__, __LINE__, _msg ) )\
+				{\
+					DebuggerBreak();\
+				}\
+				if ( _bFatal )\
+				{\
+					_ExitOnFatalAssert( __FILE__, __LINE__ );\
+				}\
+			}\
+		}\
+	} while (0)
+
+#define _AssertMsgOnce( _exp, _msg, _bFatal )\
+	do {\
+		static bool fAsserted;\
+		if ( !fAsserted )\
+		{\
+			_AssertMsg( _exp, _msg, (fAsserted = true), _bFatal );\
+		}\
+	} while (0)
 
 /* Spew macros... */
 
 #ifdef _DEBUG
 
-#define  Assert( _exp )           _Assert( _exp )
-#define  AssertMsg( _exp, _msg )  _AssertMsg( _exp, _msg )
-#define  AssertFunc( _exp, _f )   _AssertFunc( _exp, _f )
-#define  AssertEquals( _exp, _expectedValue )              _AssertEquals( _exp, _expectedValue ) 
-#define  AssertFloatEquals( _exp, _expectedValue, _tol )   _AssertFloatEquals( _exp, _expectedValue, _tol )
-#define  Verify( _exp )           _Assert( _exp )
+#define  Assert( _exp )           										_AssertMsg( _exp, "Assertion Failed: " #_exp, ((void)0), false )
+#define  AssertMsg( _exp, _msg, ... )  									_AssertMsg( _exp, CDbgFmtMsg( _msg, ##__VA_ARGS__ ), ((void)0), false )
+#define  AssertOnce( _exp )       										_AssertMsgOnce( _exp, "Assertion Failed: " #_exp, false )
+#define  AssertMsgOnce( _exp, _msg )  									_AssertMsgOnce( _exp, _msg, false )
+#define  AssertFunc( _exp, _f )   										_AssertMsg( _exp, "Assertion Failed: " #_exp, _f, false )
+#define  AssertEquals( _exp, _expectedValue )              				AssertMsg2( (_exp) == (_expectedValue), "Expected %d but got %d!", (_expectedValue), (_exp) )
+#define  AssertFloatEquals( _exp, _expectedValue, _tol )  				AssertMsg2( fabs((_exp) - (_expectedValue)) <= (_tol), "Expected %f but got %f!", (_expectedValue), (_exp) )
+#define  Verify( _exp )           										Assert( _exp )
+#define  VerifyMsg1( _exp, _msg, a1 )									AssertMsg1( _exp, _msg, a1 )
+#define	 VerifyMsg2( _exp, _msg, a1, a2 )								AssertMsg2( _exp, _msg, a1, a2 )
+#define	 VerifyMsg3( _exp, _msg, a1, a2, a3 )							AssertMsg3( _exp, _msg, a1, a2, a3 )
+#define  VerifyEquals( _exp, _expectedValue )           				AssertEquals( _exp, _expectedValue )
+#define  DbgVerify( _exp )           									Assert( _exp )
 
-#define  AssertMsg1( _exp, _msg, a1 )									_AssertMsg( _exp, CDbgFmtMsg( _msg, a1 ) )
-#define  AssertMsg2( _exp, _msg, a1, a2 )								_AssertMsg( _exp, CDbgFmtMsg( _msg, a1, a2 ) )
-#define  AssertMsg3( _exp, _msg, a1, a2, a3 )							_AssertMsg( _exp, CDbgFmtMsg( _msg, a1, a2, a3 ) )
-#define  AssertMsg4( _exp, _msg, a1, a2, a3, a4 )						_AssertMsg( _exp, CDbgFmtMsg( _msg, a1, a2, a3, a4 ) )
-#define  AssertMsg5( _exp, _msg, a1, a2, a3, a4, a5 )					_AssertMsg( _exp, CDbgFmtMsg( _msg, a1, a2, a3, a4, a5 ) )
-#define  AssertMsg6( _exp, _msg, a1, a2, a3, a4, a5, a6 )				_AssertMsg( _exp, CDbgFmtMsg( _msg, a1, a2, a3, a4, a5, a6 ) )
-#define  AssertMsg6( _exp, _msg, a1, a2, a3, a4, a5, a6 )				_AssertMsg( _exp, CDbgFmtMsg( _msg, a1, a2, a3, a4, a5, a6 ) )
-#define  AssertMsg7( _exp, _msg, a1, a2, a3, a4, a5, a6, a7 )			_AssertMsg( _exp, CDbgFmtMsg( _msg, a1, a2, a3, a4, a5, a6, a7 ) )
-#define  AssertMsg8( _exp, _msg, a1, a2, a3, a4, a5, a6, a7, a8 )		_AssertMsg( _exp, CDbgFmtMsg( _msg, a1, a2, a3, a4, a5, a6, a7, a8 ) )
-#define  AssertMsg9( _exp, _msg, a1, a2, a3, a4, a5, a6, a7, a8, a9 )	_AssertMsg( _exp, CDbgFmtMsg( _msg, a1, a2, a3, a4, a5, a6, a7, a8, a9 ) )
+#define  AssertMsg1( _exp, _msg, a1 )									AssertMsg( _exp, _msg, a1 )
+#define  AssertMsg2( _exp, _msg, a1, a2 )								AssertMsg( _exp, _msg, a1, a2 )
+#define  AssertMsg3( _exp, _msg, a1, a2, a3 )							AssertMsg( _exp, _msg, a1, a2, a3 )
+#define  AssertMsg4( _exp, _msg, a1, a2, a3, a4 )						AssertMsg( _exp, _msg, a1, a2, a3, a4 )
+#define  AssertMsg5( _exp, _msg, a1, a2, a3, a4, a5 )					AssertMsg( _exp, _msg, a1, a2, a3, a4, a5 )
+#define  AssertMsg6( _exp, _msg, a1, a2, a3, a4, a5, a6 )				AssertMsg( _exp, _msg, a1, a2, a3, a4, a5, a6 )
+#define  AssertMsg7( _exp, _msg, a1, a2, a3, a4, a5, a6, a7 )			AssertMsg( _exp, _msg, a1, a2, a3, a4, a5, a6, a7 )
+#define  AssertMsg8( _exp, _msg, a1, a2, a3, a4, a5, a6, a7, a8 )		AssertMsg( _exp, _msg, a1, a2, a3, a4, a5, a6, a7, a8 )
+#define  AssertMsg9( _exp, _msg, a1, a2, a3, a4, a5, a6, a7, a8, a9 )	AssertMsg( _exp, _msg, a1, a2, a3, a4, a5, a6, a7, a8, a9 )
 
+#else // _DEBUG
 
-#else /* Not _DEBUG */
-
-#define  Assert( _exp )           ((void)0)
-#define  AssertMsg( _exp, _msg )  ((void)0)
-#define  AssertFunc( _exp, _f )   ((void)0)
-#define  AssertEquals( _exp, _expectedValue )              ((void)0)
-#define  AssertFloatEquals( _exp, _expectedValue, _tol )   ((void)0)
-#define  Verify( _exp )			  (_exp)
+#define  Assert( _exp )													((void)0)
+#define  AssertOnce( _exp )												((void)0)
+#define  AssertMsg( _exp, _msg, ... )									((void)0)
+#define  AssertMsgOnce( _exp, _msg )									((void)0)
+#define  AssertFunc( _exp, _f )											((void)0)
+#define  AssertEquals( _exp, _expectedValue )							((void)0)
+#define  AssertFloatEquals( _exp, _expectedValue, _tol )				((void)0)
+#define  Verify( _exp )													(_exp)
+#define	 VerifyMsg1( _exp, _msg, a1 )									(_exp)
+#define	 VerifyMsg2( _exp, _msg, a1, a2 )								(_exp)
+#define	 VerifyMsg3( _exp, _msg, a1, a2, a3 )							(_exp)
+#define  VerifyEquals( _exp, _expectedValue )           				(_exp)
+#define  DbgVerify( _exp )												(_exp)
 
 #define  AssertMsg1( _exp, _msg, a1 )									((void)0)
 #define  AssertMsg2( _exp, _msg, a1, a2 )								((void)0)
@@ -289,7 +290,7 @@ DBG_INTERFACE SpewRetval_t   _DSpewMessage( char const *pGroupName, int level, c
 #define  AssertMsg8( _exp, _msg, a1, a2, a3, a4, a5, a6, a7, a8 )		((void)0)
 #define  AssertMsg9( _exp, _msg, a1, a2, a3, a4, a5, a6, a7, a8, a9 )	((void)0)
 
-#endif   /* _DEBUG */
+#endif // _DEBUG
 
 
 

@@ -583,7 +583,7 @@ static char* VCR_Hook_GetCommandLine()
 	}
 	else
 	{
-		ret = GetCommandLine();
+		ret = (char *)Plat_GetCommandLine();
 
 		if(g_VCRMode == VCR_Record)
 		{
@@ -592,7 +592,7 @@ static char* VCR_Hook_GetCommandLine()
 			VCR_Write(ret, len);
 		}
 	}
-	
+
 	return ret;
 }
 

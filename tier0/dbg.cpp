@@ -101,6 +101,8 @@ SpewRetval_t DefaultSpewFunc( SpewType_t type, char const *pMsg )
 
 static SpewOutputFunc_t   s_SpewOutputFunc = DefaultSpewFunc;
 
+static AssertFailedNotifyFunc_t s_AssertFailedNotifyFunc = NULL;
+
 static char const*	s_pFileName;
 static int			s_Line;
 static SpewType_t	s_SpewType;
@@ -457,4 +459,21 @@ void* Plat_SimpleLog( const char* file, int line )
 	fclose(f);
 
 	return NULL;
+}
+
+//-----------------------------------------------------------------------------
+// Sets an assert failed notify handler
+//-----------------------------------------------------------------------------
+void SetAssertFailedNotifyFunc( AssertFailedNotifyFunc_t func )
+{
+	s_AssertFailedNotifyFunc = func;
+}
+
+//-----------------------------------------------------------------------------
+// Calls the assert failed notify handler if one has been set
+//-----------------------------------------------------------------------------
+void CallAssertFailedNotifyFunc( const char *pchFile, int nLine, const char *pchMessage )
+{
+	if ( s_AssertFailedNotifyFunc )
+		s_AssertFailedNotifyFunc( pchFile, nLine, pchMessage );
 }

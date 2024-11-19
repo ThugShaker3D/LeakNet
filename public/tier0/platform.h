@@ -577,13 +577,19 @@ PLATFORM_INTERFACE bool Plat_VerifyHardwareKeyPrompt();
 // like much.
 PLATFORM_INTERFACE bool Plat_FastVerifyHardwareKey();
 
-
-
 //-----------------------------------------------------------------------------
 // Include additional dependant header components.
 //-----------------------------------------------------------------------------
 #include "tier0/fasttimer.h"
 
+//-----------------------------------------------------------------------------
+// Process related functions
+//-----------------------------------------------------------------------------
+#ifndef _WIN32
+// helper function for OS's that don't have a ::GetCommandLine() call
+PLATFORM_INTERFACE void Plat_SetCommandLine( const char *cmdLine );
+#endif
+PLATFORM_INTERFACE const char *Plat_GetCommandLine();
 
 //-----------------------------------------------------------------------------
 // Just logs file and line to simple.log
@@ -591,6 +597,9 @@ PLATFORM_INTERFACE bool Plat_FastVerifyHardwareKey();
 PLATFORM_INTERFACE void* Plat_SimpleLog( const char* file, int line );
 
 //#define Plat_dynamic_cast Plat_SimpleLog(__FILE__,__LINE__),dynamic_cast
+
+// Source2013
+PLATFORM_INTERFACE bool Plat_IsInDebugSession();
 
 //-----------------------------------------------------------------------------
 // Methods to invoke the constructor, copy constructor, and destructor
