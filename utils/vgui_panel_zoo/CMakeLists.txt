@@ -82,6 +82,7 @@ add_object(
 	TARGET panel_zoo
 	EXECUTABLE WIN32
 	INSTALL_DEST "${GAMEDIR}/platform/bin"
+	PROPERTY_FOLDER "Utils//Executables"
 	SOURCES ${PANEL_ZOO_SOURCE_FILES} ${PANEL_ZOO_HEADER_FILES}
 )
 
