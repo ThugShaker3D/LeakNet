@@ -548,6 +548,9 @@ static void safestrncat( char *text, int maxlength, char const *add, int addchar
 
 void CConPanel::AddToNotify( Color& clr, char const *msg )
 {
+	if ( !host_initialized )
+		return;
+
 	// This is a game message, and should appear in the notify buffer, even if developer == 0
 	if ( msg[0] == 1 || 
 		 msg[0] == 2 )
