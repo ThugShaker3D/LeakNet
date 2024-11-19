@@ -10,7 +10,6 @@ BEGIN_SRC( DEDICATED_SOURCE_FILES "Source Files" )
 
 			"$<${IS_WINDOWS}:conproc.cpp>"
 			"filesystem.cpp"
-			"launcher_int.cpp"
 			"sys_common.cpp"
 			"$<${IS_LINUX}:sys_linux.cpp>"
 			"$<${IS_WINDOWS}:sys_windows.cpp>"
@@ -35,13 +34,10 @@ BEGIN_SRC( DEDICATED_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/filesystem.h"
 			"${SRCDIR}/public/icvar.h"
 			"${SRCDIR}/public/interface.h"
-			"${SRCDIR}/public/launcher_int.h"
 			"${SRCDIR}/public/tier0/vcrmode.h"
 
-			"callbacks.h"
 			"conproc.h"
 			"dedicated.h"
-			"exports.h"
 			"ifilesystem.h"
 			"isys.h"
 			"resource.h"

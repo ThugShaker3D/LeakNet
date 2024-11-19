@@ -400,7 +400,6 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/ivtex.h"
 			"${SRCDIR}/public/kbutton.h"
 			"${SRCDIR}/public/keydefs.h"
-			"${SRCDIR}/public/launcher_int.h"
 			"${SRCDIR}/public/materialsystem/imaterial.h"
 			"${SRCDIR}/public/materialsystem/imaterialproxy.h"
 			"${SRCDIR}/public/materialsystem/imaterialproxyfactory.h"

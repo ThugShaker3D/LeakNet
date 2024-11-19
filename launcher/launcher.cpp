@@ -1,13 +1,17 @@
+//
 // launcher.cpp : Defines the entry point for the application.
 //
 
+#if defined( WIN32 )
 #include <windows.h>
+#include <direct.h>
+#endif
+
 #include <stdio.h>
 #include "vstdlib/icommandline.h"
 #include "engine_launcher_api.h"
-#include "iengine.h"
 #include "tier0/vcrmode.h"
-#include "IFileSystem.h"
+#include "ifilesystem.h"
 #include "interface.h"
 #include "tier0/dbg.h"
 #include "iregistry.h"
@@ -17,7 +21,6 @@
 #include "tier0/platform.h"
 #include "tier0/memalloc.h"
 #include "filesystem.h"
-#include <direct.h>
 
 
 
@@ -324,17 +327,12 @@ static bool InitAppSystems( void* hInstance )
 	return true;
 }
 
+
 static void ShutdownAppSystems()
 {
 	// Shut down the file system
 	FileSystem_Shutdown();
 }
-
-#define HARDWARE_ENGINE "engine" DLL_EXT_STRING
-
-// This is a big chunk of uninitialized memory that we reserve for loading blobs into.
-// For more information, see LoadBlob.cpp in the engine
-//char g_rgchBlob[0x03800000];
 
 
 //-----------------------------------------------------------------------------
@@ -464,40 +462,19 @@ extern "C" __declspec(dllexport) int LauncherMain( HINSTANCE hInstance, HINSTANC
 
 			if ( InitAppSystems( (void *)hInstance ) )
 			{
-#if 1 // #ifdef LAUNCHER_LOADS_ENGINE_AS_DLL
 				// running in debug mode, load engine via normal interface
 				IEngineAPI *engineAPI = ( IEngineAPI * )LauncherFactory( VENGINE_LAUNCHER_API_VERSION, NULL );
 				if ( engineAPI )
 				{
 					restart = engineAPI->Run( ( void * )hInstance, GetBaseDirectory(), LauncherFactory );
 				}
-#else  
 
-				// blob unload information
-				BlobFootprint_t g_blobfootprintClient;
-
-				// running securely, load blob'd engine
-				IEngineAPI *engineAPI = NULL;
-				
-				NLoadBlobFile(enginedll, &g_blobfootprintClient, &engineAPI, FALSE);
-
-				if (engineAPI)
-				{
-					// Unmount and remount the filesystem as the engine will mount it on its own.
-					restart = engineAPI->Run( ( void * )hInstance, UTIL_GetBaseDir(), (char *)CommandLine()->GetCmdLine(), Sys_GetFactoryThis() );
-				}
-
-				// free the blob
-				FreeBlob(&g_blobfootprintClient);
-
-			
-#endif	// LAUNCHER_LOADS_ENGINE_AS_DLL
 				ShutdownAppSystems();
 			}
 
 			UnloadAppSystems();
 		}
-		
+
 		// Remove any overrides in case settings changed
 		CommandLine()->RemoveParm( "-sw" );
 		CommandLine()->RemoveParm( "-startwindowed" );

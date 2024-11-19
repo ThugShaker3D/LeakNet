@@ -5,7 +5,6 @@
 #include "conproc.h"
 #include "dedicated.h"
 #include "exefuncs.h"
-#include "launcher_int.h"
 #include "dll_state.h"
 #include "engine_hlds_api.h"
 #include "ifilesystem.h"

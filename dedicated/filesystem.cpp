@@ -13,28 +13,24 @@
 //=============================================================================
 
 #include "filesystem.h"
-#include "dedicated.h"
+#include "vstdlib/icommandline.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include "interface.h"
 #include <string.h>
 #include <malloc.h>
-#include "vstdlib/strtools.h"
-#include "vstdlib/icommandline.h"
 #include "tier0/dbg.h"
-
+#include "dedicated.h"
 
 IFileSystem *g_pFileSystem;
 
 static CSysModule *g_pFileSystemModule = 0;
 CreateInterfaceFn g_FileSystemFactory = 0;
 
-
 CreateInterfaceFn GetFileSystemFactory()
 {
 	return g_FileSystemFactory;
 }
-
 
 //-----------------------------------------------------------------------------
 // Loads, unloads the file system DLL
@@ -86,7 +82,6 @@ static void FileSystem_UnloadFileSystemDLL( void )
 	g_pFileSystemModule = 0;
 }
 
-
 //-----------------------------------------------------------------------------
 // Loads, unloads a DLL ... wrapper around Sys_LoadModule() to ensure a local
 //			copy of the DLL is present incase using the Steam FS
@@ -106,7 +101,6 @@ void FileSystem_UnloadModule(CSysModule *pModule)
 	Sys_UnloadModule(pModule);
 }
 
-
 //-----------------------------------------------------------------------------
 // Initialize, shutdown the file system 
 //-----------------------------------------------------------------------------
@@ -120,7 +114,6 @@ bool FileSystem_Init( )
 
 	return true;
 }
-
 
 void FileSystem_Shutdown( void )
 {

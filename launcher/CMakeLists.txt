@@ -38,6 +38,7 @@ BEGIN_SRC( LAUNCHER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/vstdlib/icommandline.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
+
 			"ifilesystem.h"
 		#}
 	)
@@ -68,7 +69,7 @@ target_link_libraries(
 	"$<${IS_WINDOWS}:odbc32.lib>"
 	"$<${IS_WINDOWS}:odbccp32.lib>"
 
-	"$<${IS_WINDOWS}:${SRCDIR}/dx8sdk/lib/dinput8.lib>"
-	"$<${IS_WINDOWS}:${SRCDIR}/dx8sdk/lib/ddraw.lib>"
+	#"$<${IS_WINDOWS}:${SRCDIR}/dx8sdk/lib/dinput8.lib>"
+	#"$<${IS_WINDOWS}:${SRCDIR}/dx8sdk/lib/ddraw.lib>"
 )
 

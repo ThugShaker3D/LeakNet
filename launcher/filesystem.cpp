@@ -11,16 +11,15 @@
 // $Date:         $
 // $NoKeywords: $
 //=============================================================================
-#include <windows.h>
-#include "tier0/dbg.h"
+
+#include "filesystem.h"
+#include "vstdlib/icommandline.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <direct.h>
-#include "FileSystem.h"
-#include "Interface.h"
-#include "vstdlib/icommandline.h"
+#include "interface.h"
 #include <string.h>
 #include <malloc.h>
+#include "tier0/dbg.h"
 
 IFileSystem *g_pFileSystem;
 
@@ -31,7 +30,6 @@ CreateInterfaceFn GetFileSystemFactory()
 {
 	return g_FileSystemFactory;
 }
-
 
 //-----------------------------------------------------------------------------
 // Loads, unloads the file system DLL
@@ -103,7 +101,6 @@ void FileSystem_UnloadModule(CSysModule *pModule)
 	Sys_UnloadModule(pModule);
 }
 
-
 //-----------------------------------------------------------------------------
 // Initialize, shutdown the file system 
 //-----------------------------------------------------------------------------
@@ -114,7 +111,6 @@ bool FileSystem_Init( )
 
 	return true;
 }
-
 
 void FileSystem_Shutdown( void )
 {
