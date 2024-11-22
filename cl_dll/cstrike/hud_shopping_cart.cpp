@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include "hudelement.h"
 #include <vgui_controls/Panel.h>
-#include <vgui/isurface.h>
+#include <vgui/ISurface.h>
 #include "clientmode_csnormal.h"
 #include "cs_gamerules.h"
 #include "hud_numericdisplay.h"
@@ -38,6 +38,7 @@ CHudShoppingCart::CHudShoppingCart( const char *pName ) :
 	vgui::Panel( NULL, pName ), CHudElement( pName )
 {
 	SetParent( g_pClientMode->GetViewport() );
+	SetHiddenBits( HIDEHUD_PLAYERDEAD );
 	m_pCartIcon = NULL;
 }
 

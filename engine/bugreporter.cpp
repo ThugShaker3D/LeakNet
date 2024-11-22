@@ -6,7 +6,9 @@
 #undef PROTECT_FILEIO_FUNCTIONS
 #undef fopen
 
+#if defined( WIN32 )
 #include <windows.h>
+#endif
 #include <time.h>
 
 #include "glquake.h"
@@ -15,8 +17,8 @@
 #include <vgui_controls/Frame.h>
 #include <vgui/ISystem.h>
 #include <vgui/ISurface.h>
-#include <vgui/IVgui.h>
-#include <KeyValues.h>
+#include <vgui/IVGui.h>
+#include <keyvalues.h>
 #include <vgui_controls/BuildGroup.h>
 #include <vgui_controls/Tooltip.h>
 #include <vgui_controls/TextImage.h>
@@ -47,7 +49,7 @@
 #define BUG_REPOSITORY_URL "\\\\ftknox\\pub\\scratch\\bugs"
 #define REPOSITORY_VALIDATION_FILE "info.txt"
 
-#define BUG_REPORTER_DLLNAME "bugreporter.dll" 
+#define BUG_REPORTER_DLLNAME "bugreporter" DLL_EXT_STRING
 
 using namespace vgui;
 

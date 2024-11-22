@@ -14,7 +14,7 @@
 #include <vgui/ISurface.h>
 #include <vgui/ISystem.h>
 #include <vgui/ILocalize.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #include <vgui_controls/BuildGroup.h>
 #include <vgui_controls/BuildModeDialog.h>
@@ -806,12 +806,12 @@ void EditablePanel::GetControlString(const char *controlName, char *buf, int buf
 	KeyValues *data = new KeyValues("GetText");
 	if (control && control->RequestInfo(data))
 	{
-		strncpy(buf, data->GetString("text", defaultString), bufSize - 1);
+		Q_strncpy(buf, data->GetString("text", defaultString), bufSize - 1);
 	}
 	else
 	{
 		// no value found, copy in default text
-		strncpy(buf, defaultString, bufSize - 1);
+		Q_strncpy(buf, defaultString, bufSize - 1);
 	}
 
 	// ensure null termination of string

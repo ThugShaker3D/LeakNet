@@ -5,7 +5,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "shaderlib/CShader.h"
+#include "shaderlib/cshader.h"
 
 SOFTWARE_VERTEX_SHADER( myHappyLittleSoftwareVertexShader )
 {

@@ -14,14 +14,14 @@
 #include "quakedef.h"
 #include "view.h"
 #include "r_local.h"
-#include "materialsystem/IMaterial.h"
-#include "ImageLoader.h"
-#include "TGAWriter.h"
+#include "materialsystem/imaterial.h"
+#include "imageloader.h"
+#include "tgawriter.h"
 #include "gl_matsysiface.h"
-#include "DispChain.h"
-#include "GLQuake.h"
+#include "dispchain.h"
+#include "glquake.h"
 #include <float.h>
-#include "CollisionUtils.h"
+#include "collisionutils.h"
 #include "gl_lightmap.h"
 
 

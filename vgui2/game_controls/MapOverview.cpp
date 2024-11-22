@@ -5,11 +5,11 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include <vgui/isurface.h>
+#include <vgui/ISurface.h>
 #include <vgui/ILocalize.h>
 #include "filesystem.h"
 #include <keyvalues.h>
-#include <game_controls/mapoverview.h>
+#include <game_controls/MapOverview.h>
 #include <mathlib.h>
 
 // memdbgon must be the last include file in a .cpp file!!!

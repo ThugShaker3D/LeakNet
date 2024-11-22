@@ -12,9 +12,9 @@
 //=============================================================================
 #include "cbase.h"
 #include "ViewConeImage.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui_controls/Panel.h>
-#include "vguimatsurface/IMatSystemSurface.h"
+#include "VGuiMatSurface/IMatSystemSurface.h"
 
 //-----------------------------------------------------------------------------
 // initialization

@@ -20,7 +20,7 @@
 #include <vgui/IScheme.h>
 #include <vgui/IInput.h>
 #include <vgui/ILocalize.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #include <vgui_controls/TextImage.h>
 #include <vgui_controls/Controls.h>
@@ -223,7 +223,7 @@ void TextImage::GetUnlocalizedText(char *buffer, int bufferSize)
 	{
 		const char *text = localize()->GetNameByIndex(_unlocalizedTextSymbol);
 		buffer[0] = '#';
-		strncpy(buffer + 1, text, bufferSize - 1);
+		Q_strncpy(buffer + 1, text, bufferSize - 1);
 		buffer[bufferSize-1] = 0;
 	}
 	else

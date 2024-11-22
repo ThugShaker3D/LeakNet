@@ -130,7 +130,7 @@ void SV_ParseSendLogo( client_t *cl )
 
 typedef struct
 {
-	char *command;
+	const char *command;
 } command_t;
 
 static command_t clcommands[] = 
@@ -168,7 +168,7 @@ Determine if passed in user command is valid.
 */
 int	SV_ValidateClientCommand( char *pszCommand )
 {
-	char *p;
+	const char *p;
 	int i = 0;
 
 	COM_Parse( pszCommand );
@@ -340,7 +340,7 @@ typedef struct clc_func_s
 	// Opcode
 	unsigned char opcode;  
 	// Display Name
-	char *pszname;         
+	const char *pszname;
 	// Parse function
 	void ( *pfnParse )(client_t *cl);
 } clc_func_t;

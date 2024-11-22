@@ -21,23 +21,23 @@ void RecvProxy_IntToMoveParent( const CRecvProxyData *pData, void *pStruct, void
 void RecvProxy_IntToColor32( const CRecvProxyData *pData, void *pStruct, void *pOut );
 
 RecvProp RecvPropTime(
-	char *pVarName, 
+	const char *pVarName,
 	int offset, 
 	int sizeofVar=SIZEOF_IGNORE );
 
 RecvProp RecvPropPredictableId(
-	char *pVarName, 
+	const char *pVarName,
 	int offset, 
 	int sizeofVar=SIZEOF_IGNORE );
 
 RecvProp RecvPropEHandle(
-	char *pVarName, 
+	const char *pVarName,
 	int offset, 
 	int sizeofVar=SIZEOF_IGNORE,
 	RecvVarProxyFn proxyFn=RecvProxy_IntToEHandle );
 
 RecvProp RecvPropBool(
-	char *pVarName, 
+	const char *pVarName,
 	int offset, 
 	int sizeofVar );
 

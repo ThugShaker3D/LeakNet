@@ -20,7 +20,6 @@
 #include "conproc.h"
 #include "dedicated.h"
 #include "exefuncs.h"
-#include "launcher_int.h"
 #include "dll_state.h"
 #include "engine_hlds_api.h"
 #include "idedicatedexports.h"
@@ -37,7 +36,7 @@ bool InitInstance( );
 void ProcessConsoleInput( void );
 
 
-static const char *g_pszengine = "engine_i486.so";
+static const char *g_pszengine = "engine" DLL_EXT_STRING;
 IDedicatedServerAPI *engine = NULL;
 
 static char g_szEXEName[ 256 ];
@@ -316,8 +315,8 @@ GameInit
 */
 bool CSys::GameInit( CreateInterfaceFn dedicatedFactory )
 {
-       // Load up the material system
-        s_hMatSystemModule = FileSystem_LoadModule("materialsystem_i486.so");
+	// Load up the material system
+        s_hMatSystemModule = FileSystem_LoadModule("materialsystem" DLL_EXT_STRING);
         if (!s_hMatSystemModule)
                 return false;
 
@@ -474,15 +473,14 @@ const char *UTIL_GetBaseDir( void )
         return basedir;
 }
 
-int main(int argc, char **argv)
+int main( int argc, char **argv )
 {
 	int iret = -1;
 	int bDone = 0;
 
-	strcpy(g_szEXEName, *argv);
-	// Store off command line for argument searching
-	BuildCmdLine(argc, argv);
+	strcpy( g_szEXEName, argv[0] );
 
+	// Initialize MathLib
         MathLib_Init( 2.2f, 2.2f, 0.0f, 1.0f );
 
         // Hook the debug output stuff.

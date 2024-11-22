@@ -64,7 +64,7 @@ CON_COMMAND( log_addaddress, "Set address and port for remote host <ip:port>." )
 		return;
 	}
 
-	char * szAdr = Cmd_Argv(1);
+	const char *szAdr = Cmd_Argv(1);
 
 	if ( !szAdr || !szAdr[0] )
 	{

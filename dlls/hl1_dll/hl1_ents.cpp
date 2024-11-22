@@ -892,10 +892,10 @@ public:
 	bool KeyValue( const char *szKeyName, const char *szValue );
 
 	int	m_iPose;// which sequence to display	-- temporary, don't need to save
-	static char *m_szPoses[4];
+	static const char *m_szPoses[4];
 };
 
-char *CNPC_DeadHEV::m_szPoses[] = { "deadback", "deadsitting", "deadstomach", "deadtable" };
+const char *CNPC_DeadHEV::m_szPoses[] = { "deadback", "deadsitting", "deadstomach", "deadtable" };
 
 bool CNPC_DeadHEV::KeyValue( const char *szKeyName, const char *szValue )
 {

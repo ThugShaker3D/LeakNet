@@ -17,7 +17,7 @@
 #include <vgui/ISurface.h>
 #include <vgui/IScheme.h>
 #include "hud.h"
-#include "IClientVehicle.h"
+#include "iclientvehicle.h"
 #include "in_buttons.h"
 #include "../common/con_nprint.h"
 #include "hud_pdump.h"

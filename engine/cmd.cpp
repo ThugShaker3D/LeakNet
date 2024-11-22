@@ -111,7 +111,7 @@ Cbuf_AddText
 Adds command text at the end of the buffer
 ============
 */
-void Cbuf_AddText( char *text )
+void Cbuf_AddText( const char *text )
 {
 	int		l;
 	
@@ -137,7 +137,7 @@ FIXME: actually change the command buffer to do less copying
 HACKHACK -- copy of this below
 ============
 */
-void Cbuf_InsertText( char *text )
+void Cbuf_InsertText( const char *text )
 {
 	char	*temp;
 	int		templen;
@@ -204,7 +204,7 @@ void Cbuf_AdjustCmdText( char *text, int i )
 	{
 		i++;
 		cmd_text.cursize -= i;
-		Q_memcpy( text, text + i, cmd_text.cursize );
+		Q_memmove( text, text + i, cmd_text.cursize );
 	}
 
 	// VXP: FIXME: cmd_text contains all the previous data, corrupted or not.
@@ -414,7 +414,7 @@ void Cmd_Exec_f (void)
 {
 	char	*f;
 	int		mark;
-	char *s;
+	const char *s = NULL;
 	char	fileName[MAX_OSPATH];
 
 	if (Cmd_Argc () < 2)
@@ -500,7 +500,7 @@ void Cmd_Alias_f (void)
 	cmdalias_t	*a;
 	char		cmd[1024];
 	int			i, c;
-	char		*s;
+	const char		*s = NULL;
 
 	if (Cmd_Argc() == 1)
 	{
@@ -564,8 +564,8 @@ void Cmd_Alias_f (void)
 
 static	int			cmd_argc;
 static	char		*cmd_argv[MAX_ARGS];
-static	char		*cmd_null_string = "";
-static	char		*cmd_args = NULL;
+static	const char		*cmd_null_string = "";
+static	const char		*cmd_args = NULL;
 
 cmd_source_t	cmd_source;
 
@@ -626,7 +626,7 @@ int	Cmd_Argc (void)
 Cmd_Argv
 ============
 */
-char *Cmd_Argv (int arg)
+const char *Cmd_Argv (int arg)
 {
 	if ( (unsigned)arg >= (unsigned)cmd_argc )
 		return cmd_null_string;
@@ -638,7 +638,7 @@ char *Cmd_Argv (int arg)
 Cmd_Args
 ============
 */
-char *Cmd_Args (void)
+const char *Cmd_Args (void)
 {
 	return cmd_args;
 }
@@ -651,14 +651,15 @@ Cmd_TokenizeString
 Parses the given string into command line tokens.
 ============
 */
-void Cmd_TokenizeString (char *text)
+void Cmd_TokenizeString (const char *text)
 {
-	int		i;
+	int		i, j;
 	
 // clear the args from the last string
 	for (i=0 ; i<cmd_argc ; i++)
 	{
 		delete[] cmd_argv[i];
+		cmd_argv[i] = NULL;
 	}
 		
 	cmd_argc = 0;
@@ -690,8 +691,9 @@ void Cmd_TokenizeString (char *text)
 
 		if (cmd_argc < MAX_ARGS)
 		{
-			cmd_argv[cmd_argc] = (char *)new char[ Q_strlen(com_token)+1 ];
-			Q_strcpy (cmd_argv[cmd_argc], com_token);
+			j = Q_strlen( com_token );
+			cmd_argv[cmd_argc] = (char *)new char[ j+1 ];
+			Q_strncpy( cmd_argv[cmd_argc], com_token, j+1 );
 			cmd_argc++;
 		}
 	}
@@ -706,7 +708,7 @@ A complete command line has been parsed, so try to execute it
 FIXME: lookupnoadd the token to speed search?
 ============
 */
-void	Cmd_ExecuteString (char *text, cmd_source_t src)
+void	Cmd_ExecuteString (const char *text, cmd_source_t src)
 {	
 	cmdalias_t		*a;
 
@@ -864,7 +866,7 @@ where the given parameter apears, or 0 if not present
 ================
 */
 
-int Cmd_CheckParm (char *parm)
+int Cmd_CheckParm (const char *parm)
 {
 	int i;
 	

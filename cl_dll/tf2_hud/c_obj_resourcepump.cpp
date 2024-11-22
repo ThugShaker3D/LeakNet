@@ -11,8 +11,8 @@
 #include "vgui_healthbar.h"
 #include "ObjectControlPanel.h"
 #include "tf_shareddefs.h"
-#include "VGUI_BitmapButton.h"
-#include "C_Func_Resource.h"
+#include "vgui_bitmapbutton.h"
+#include "c_func_resource.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

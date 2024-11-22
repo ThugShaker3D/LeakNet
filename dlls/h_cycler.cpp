@@ -44,7 +44,7 @@ LINK_ENTITY_TO_CLASS( model_studio, CGenericCycler ); // For now model_studios b
 
 // Cycler member functions
 
-void CCycler :: GenericCyclerSpawn(char *szModel, Vector vecMin, Vector vecMax)
+void CCycler :: GenericCyclerSpawn(const char *szModel, Vector vecMin, Vector vecMax)
 {
 	if (!szModel || !*szModel)
 	{

@@ -88,7 +88,7 @@ void TE_Decal( IRecipientFilter& filter, float delay,
 		// Only decal the world + brush models
 		// Here we deal with decals on entities.
 		C_BaseEntity* ent;
-		if ( ( ent = cl_entitylist->GetEnt( entity ) ) == false )
+		if ( !( ent = cl_entitylist->GetEnt( entity ) ) )
 			return;
 
 		ent->AddDecal( *start, *pos, *pos, hitbox, 

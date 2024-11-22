@@ -17,7 +17,7 @@
 #include "utlbuffer.h"
 #include "cache_user.h"
 
-#include "SoundService.h"
+#include "soundservice.h"
 #include "snd_io.h"
 #include "../../cache.h"
 #include "vstdlib/strtools.h"

@@ -612,7 +612,7 @@ void CNPC_WScanner::AdjustAntenna(float flInterval)
 		while (timeToUse > 0)
 		{
 			m_fAntennaPos = (iRate * m_fAntennaPos) + (1-iRate)*m_fAntennaTarget;
-			timeToUse =- 0.1;
+			timeToUse -= 0.1;
 		}
 		SetBoneController( 1, m_fAntennaPos );
 	}
@@ -677,7 +677,7 @@ void CNPC_WScanner::SetBanking(float flInterval)
 
 		m_vCurrentBanking.x		= (iRate * m_vCurrentBanking.x) + (1 - iRate)*(vBankDir.x);
 		m_vCurrentBanking.z		= (iRate * m_vCurrentBanking.z) + (1 - iRate)*(vBankDir.z);
-		timeToUse =- 0.1;
+		timeToUse -= 0.1;
 	}
 	SetLocalAngles( QAngle( m_vCurrentBanking.x, 0, m_vCurrentBanking.z ) );
 }

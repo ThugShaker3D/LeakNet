@@ -13,69 +13,59 @@
 //=============================================================================
 
 #include "filesystem.h"
-#include "dedicated.h"
+#include "vstdlib/icommandline.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include "interface.h"
 #include <string.h>
 #include <malloc.h>
-#include "vstdlib/strtools.h"
-#include "vstdlib/icommandline.h"
 #include "tier0/dbg.h"
-
+#include "dedicated.h"
 
 IFileSystem *g_pFileSystem;
 
 static CSysModule *g_pFileSystemModule = 0;
 CreateInterfaceFn g_FileSystemFactory = 0;
 
-
 CreateInterfaceFn GetFileSystemFactory()
 {
 	return g_FileSystemFactory;
 }
-
 
 //-----------------------------------------------------------------------------
 // Loads, unloads the file system DLL
 //-----------------------------------------------------------------------------
 static bool FileSystem_LoadFileSystemDLL( void )
 {
-#ifdef _WIN32
-	char *sFileSystemModuleName = "filesystem_stdio.dll";
-#elif _LINUX
-	char *sFileSystemModuleName = "filesystem_i486.so";
-#else
-#error "define a filesystem dll name"
-#endif
+	const char *sFileSystemModuleName = "filesystem_stdio" DLL_EXT_STRING;
 
 	// There are two command line parameters for Steam:
 	//		1) -steam (runs Steam in remote filesystem mode; requires Steam backend)
 	//		2) -steamlocal (runs Steam in local filesystem mode (all content off HDD)
 	if ( CommandLine()->CheckParm("-steam") || CommandLine()->CheckParm("-steamlocal") )
 	{
-		sFileSystemModuleName = "filesystem_steam.dll";
+		sFileSystemModuleName = "filesystem_steam" DLL_EXT_STRING;
 	}
 
 	g_pFileSystemModule = Sys_LoadModule( sFileSystemModuleName );
 	Assert( g_pFileSystemModule );
 	if( !g_pFileSystemModule )
 	{
-		Error( "Unable to load %s", sFileSystemModuleName );
+		Error( "Unable to load %s\n", sFileSystemModuleName );
 		return false;
 	}
 
 	g_FileSystemFactory = Sys_GetFactory( g_pFileSystemModule );
 	if( !g_FileSystemFactory )
 	{
-		Error( "Unable to get filesystem factory" );
+		Error( "Unable to get filesystem factory\n" );
 		return false;
 	}
 	g_pFileSystem = ( IFileSystem * )g_FileSystemFactory( FILESYSTEM_INTERFACE_VERSION, NULL );
 	Assert( g_pFileSystem );
 	if( !g_pFileSystem )
 	{
-		Error( "Unable to get IFileSystem interface from filesystem factory" );
+		Error( "Unable to get IFileSystem interface from filesystem factory\n" );
 		return false;
 	}
 	return true;
@@ -91,7 +81,6 @@ static void FileSystem_UnloadFileSystemDLL( void )
 	Sys_UnloadModule( g_pFileSystemModule );
 	g_pFileSystemModule = 0;
 }
-
 
 //-----------------------------------------------------------------------------
 // Loads, unloads a DLL ... wrapper around Sys_LoadModule() to ensure a local
@@ -112,7 +101,6 @@ void FileSystem_UnloadModule(CSysModule *pModule)
 	Sys_UnloadModule(pModule);
 }
 
-
 //-----------------------------------------------------------------------------
 // Initialize, shutdown the file system 
 //-----------------------------------------------------------------------------
@@ -126,7 +114,6 @@ bool FileSystem_Init( )
 
 	return true;
 }
-
 
 void FileSystem_Shutdown( void )
 {

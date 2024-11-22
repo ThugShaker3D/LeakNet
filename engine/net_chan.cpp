@@ -68,7 +68,7 @@ void Netchan_UnlinkFragment( fragbuf_t *buf, fragbuf_t **list )
 		*list = buf->next;
 		
 		// Destroy remnant
-		delete[] buf;
+		delete buf;
 		return;
 	}
 
@@ -79,7 +79,7 @@ void Netchan_UnlinkFragment( fragbuf_t *buf, fragbuf_t **list )
 		{
 			search->next = buf->next;
 			// Detroy remnant
-			delete[] buf;
+			delete buf;
 			return;
 		}
 
@@ -123,7 +123,7 @@ Netchan_OutOfBandPrint
 Sends a text message in an out-of-band datagram
 ================
 */
-void Netchan_OutOfBandPrint (netsrc_t sock, netadr_t adr, char *format, ...)
+void Netchan_OutOfBandPrint (netsrc_t sock, netadr_t adr, const char *format, ...)
 {
 	va_list		argptr;
 	static char		string[8192];		// ??? why static?
@@ -1175,7 +1175,7 @@ Netchan_CreateFileFragmentsFromBuffer
 
 ==============================
 */
-void Netchan_CreateFileFragmentsFromBuffer ( qboolean server, netchan_t *chan, char *filename, unsigned char *pbuf, int size )
+void Netchan_CreateFileFragmentsFromBuffer ( qboolean server, netchan_t *chan, const char *filename, unsigned char *pbuf, int size )
 {
 	fragbuf_t *buf;
 	int chunksize;
@@ -1270,7 +1270,7 @@ Netchan_CreateFileFragments
 
 ==============================
 */
-int Netchan_CreateFileFragments( qboolean server, netchan_t *chan, char *filename )
+int Netchan_CreateFileFragments( qboolean server, netchan_t *chan, const char *filename )
 {
 	fragbuf_t *buf;
 	int chunksize;

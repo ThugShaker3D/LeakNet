@@ -53,7 +53,7 @@ public:
 	CScriptObject( void );
 	~CScriptObject();
 
-	bool ReadFromBuffer( char **pBuffer );
+	bool ReadFromBuffer( const char **pBuffer );
 	void WriteToConfig();
 	void WriteToFile( FileHandle_t fp );
 	void WriteToScriptFile( FileHandle_t fp );
@@ -88,8 +88,8 @@ public:
 	CDescription( CPanelListPanel *panel );
 	~CDescription();
 
-	bool ReadFromBuffer( char **pBuffer );
-	bool InitFromFile( char *pszFileName );
+	bool ReadFromBuffer( const char **pBuffer );
+	bool InitFromFile( const char *pszFileName );
 	void TransferCurrentValues( const char *pszConfigFile );
 
 	void AddObject( CScriptObject *pItem );

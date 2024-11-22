@@ -264,7 +264,7 @@ IVP_Environment::~IVP_Environment(){
     P_DELETE(short_term_mem);
     P_DELETE(sim_unit_mem);
     P_DELETE(cache_object_manager);
-    P_DELETE(auth_costumer_name);
+    P_FREE(auth_costumer_name);
     
     environment_manager->environments.remove(this);
     this->delete_draw_vector_debug();

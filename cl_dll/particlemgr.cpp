@@ -16,7 +16,7 @@
 #include "particledraw.h"
 #include "materialsystem/imesh.h"
 #include "mempool.h"
-#include "IClientMode.h"
+#include "iclientmode.h"
 #include "view_scene.h"
 #include "tier0/vprof.h"
 
@@ -1113,7 +1113,7 @@ float Helper_GetTime()
 float Helper_RandomFloat( float minVal, float maxVal )
 {
 	#if defined( PARTICLEPROTOTYPE_APP )
-		return Lerp( (float)rand() / RAND_MAX, minVal, maxVal );
+		return Lerp( (float)rand() / VALVE_RAND_MAX, minVal, maxVal );
 	#else
 		return random->RandomFloat( minVal, maxVal );
 	#endif
@@ -1123,7 +1123,7 @@ float Helper_RandomFloat( float minVal, float maxVal )
 int Helper_RandomInt( int minVal, int maxVal )
 {
 	#if defined( PARTICLEPROTOTYPE_APP )
-		return minVal + (rand() * (maxVal - minVal)) / RAND_MAX;
+		return minVal + (rand() * (maxVal - minVal)) / VALVE_RAND_MAX;
 	#else
 		return random->RandomInt( minVal, maxVal );
 	#endif

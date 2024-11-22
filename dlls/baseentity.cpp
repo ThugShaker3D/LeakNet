@@ -2519,7 +2519,7 @@ void CBaseEntity::operator delete( void *pMem )
 
 
 #ifdef _DEBUG
-void CBaseEntity::FunctionCheck( void *pFunction, char *name )
+void CBaseEntity::FunctionCheck( void *pFunction, const char *name )
 { 
 #ifdef USES_SAVERESTORE
 	// Note, if you crash here and your class is using multiple inheritance, it is
@@ -3529,14 +3529,14 @@ void CBaseEntity::Remove( )
 //   Entity degugging console commands
 // ################################################################################
 extern CBaseEntity *FindPickerEntity( CBasePlayer *pPlayer );
-extern void			SetDebugBits( CBasePlayer* pPlayer, char *name, int bit );
+extern void			SetDebugBits( CBasePlayer* pPlayer, const char *name, int bit );
 
 //------------------------------------------------------------------------------
 // Purpose :
 // Input   :
 // Output  :
 //------------------------------------------------------------------------------
-void ConsoleFireTargets( CBasePlayer *pPlayer, char *name)
+void ConsoleFireTargets( CBasePlayer *pPlayer, const char *name)
 {
 	// If no name was given use the picker
 	if (FStrEq(name,"")) 
@@ -3768,7 +3768,7 @@ void CC_Ent_Dump( void )
 						}
 
 						// don't print out the duplicate keys
-						if ( !_stricmp("parentname",dmap->dataDesc[i].externalName) || !_stricmp("targetname",dmap->dataDesc[i].externalName) )
+						if ( !Q_stricmp("parentname",dmap->dataDesc[i].externalName) || !Q_stricmp("targetname",dmap->dataDesc[i].externalName) )
 							continue;
 
 						// don't print out empty keys

@@ -32,7 +32,7 @@
 #include "vid.h"
 #include "glquake.h"
 
-#if defined _WIN32 && !defined SWDS
+#if !defined( SWDS )
 #include "voice.h"
 #include "sound.h"
 #include "vgui_int.h"
@@ -77,6 +77,7 @@
 #include "glquake.h"
 #include "staticpropmgr.h"
 #include "gameeventmanager.h"
+#include "vgui_intwrap2.h"
 
 
 int host_frameticks = 0;
@@ -253,7 +254,7 @@ double GetRealTime()
 Host_EndGame
 ================
 */
-void Host_EndGame (char *message, ...)
+void Host_EndGame (const char *message, ...)
 {
 	int oldn;
 	va_list		argptr;
@@ -311,7 +312,7 @@ Host_Error
 This shuts down both the client and server
 ================
 */
-void Host_Error (char *error, ...)
+void Host_Error (const char *error, ...)
 {
 	va_list		argptr;
 	char		string[1024];
@@ -381,10 +382,11 @@ void UseDefaultBindings( void )
 
 	// read file into memory
 	int size = g_pFileSystem->Size(f);
-	char *buf = new char[ size ];
-	g_pFileSystem->Read( buf, size, f );
+	char *startbuf = new char[ size ];
+	g_pFileSystem->Read( startbuf, size, f );
 	g_pFileSystem->Close( f );
 
+	const char *buf = startbuf;
 	while ( 1 )
 	{
 		buf = COM_ParseFile( buf, token );
@@ -748,7 +750,7 @@ void Host_GetHostInfo(float *fps, int *nActive, int *nMaxPlayers, char *pszMap)
 void SV_ParseRcom( void )
 {
 	char	*s;
-	char	*c;
+	const char	*c = NULL;
 
 	MSG_BeginReading ();
 	MSG_ReadLong ();		// skip the -1 marker
@@ -1373,10 +1375,10 @@ void _Host_RunFrame (float time)
 	float time_since_last_tick = host_remainder;
 #ifndef SWDS
 	if ( !demo->IsPlaybackPaused() )
+#endif
 	{
 		time_since_last_tick += host_frametime;
 	}
-#endif
 	float extramousetime = 0.0f;
 
 	int numticks = 0;
@@ -1735,10 +1737,10 @@ void Host_CheckGore( void )
 
 void Host_InitProcessor( void )
 {
-	const CPUInformation& pi = GetCPUInformation();
+	const CPUInformation& pi = *GetCPUInformation();
 
 	// Compute Frequency in Mhz: 
-	char* szFrequencyDenomination = "Mhz";
+	const char* szFrequencyDenomination = "Mhz";
 	double fFrequency = pi.m_Speed / 1000000.0;
 
 	// Adjust to Ghz if nessecary:
@@ -1768,12 +1770,6 @@ void Host_InitProcessor( void )
 	{
 		if( MathLib_MMXEnabled() ) Q_strcat(szFeatureString, "MMX " );
 		else					   Q_strcat(szFeatureString, "(MMX) " );
-	}
-
-	if( pi.m_b3DNow )
-	{
-		if( MathLib_3DNowEnabled() ) Q_strcat(szFeatureString, "3DNow " );
-		else					   Q_strcat(szFeatureString, "(3DNow) " );
 	}
 
 	if( pi.m_bRDTSC )	Q_strcat(szFeatureString, "RDTSC " );
@@ -1862,8 +1858,8 @@ void Host_Init( void )
 	TRACEINIT( g_Log.Init(), g_Log.Shutdown() );
 	
 	Con_DPrintf( "Heap:  %5.2f Mb\n", host_parms.memsize/ (1024*1024.0) );
-	
-#if defined _WIN32 && !defined SWDS
+
+#if !defined( SWDS )
 	if ( cls.state != ca_dedicated )
 	{
 		TRACEINIT( VID_Init(), VID_Shutdown() );
@@ -1963,7 +1959,7 @@ void Host_Init( void )
 	// Initialize datatable instrumentation.
 	if( CommandLine()->FindParm("-dti" ) )
 	{
-		char *pDataTraceFilename = 0;
+		const char *pDataTraceFilename = 0;
 		if ( CommandLine()->FindParm( "-dti_datatrace" ) )
 		{
 			pDataTraceFilename = "dti.datatrace";
@@ -2119,6 +2115,8 @@ bool Host_NewGame( char *mapName, bool loadGame, bool bBackgroundLevel )
 	if ( !SV_SpawnServer ( mapName, NULL ) )
 		return false;
 
+	ContinueLoadingProgressBar( "Server", 7, 0.f );
+
 	sv.m_bIsLevelMainMenuBackground = bBackgroundLevel;
 
 	// make sure the time is set
@@ -2238,7 +2236,7 @@ void Host_Shutdown(void)
 
 	host_initialized = false;
 
-#if defined _WIN32 && !defined SWDS
+#if !defined( SWDS )
 	if ( cls.state != ca_dedicated )
 	{
 		TRACESHUTDOWN( CL_Shutdown() );

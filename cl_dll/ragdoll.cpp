@@ -192,10 +192,6 @@ IRagdoll *CreateRagdoll( C_BaseEntity *ent, studiohdr_t *pstudiohdr, const Vecto
 	return pRagdoll;
 }
 
-template<class Type, int COUNT>
-CUtlFixedLinkedList< typename CInterpolatedVarArray<Type,COUNT>::CInterpolatedVarEntry >	CInterpolatedVarArray<Type,COUNT>::m_VarHistory;
-
-
 class C_ServerRagdoll : public C_BaseAnimating
 {
 public:

@@ -1893,7 +1893,7 @@ void CFuncTrackTrain::NearestPath( void )
 
 	closest = 1024;
 
-	for ( CEntitySphereQuery sphere( GetAbsOrigin(), 1024 ); pTrack = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( GetAbsOrigin(), 1024 ); (pTrack = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		// filter out non-tracks
 		if ( !(pTrack->GetFlags() & (FL_CLIENT|FL_NPC)) && FClassnameIs( pTrack, "path_track" ) )

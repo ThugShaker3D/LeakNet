@@ -7,15 +7,15 @@
 
 #include "cbase.h"
 #include "hud.h"
-#include "CstrikeClientScoreBoard.h"
+#include "cstrikeclientscoreboard.h"
 
 
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #include <vgui/IScheme.h>
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>
-#include <vgui/IVgui.h>
+#include <vgui/IVGui.h>
 #include <vgui_controls/SectionedListPanel.h>
 
 #include "voice_status.h"
@@ -23,7 +23,7 @@
 #include <gameeventdefs.h>
 //#include "player_info.h"
 
-#include <game_controls/IViewPort.h>
+#include <game_controls/iviewport.h>
 
 using namespace vgui;
 
@@ -181,7 +181,7 @@ void CCSClientScoreBoardDialog::UpdateTeamInfo()
 
 		// update stats
 		wchar_t val[6];
-		swprintf(val, L"%d", m_TeamInfo[i].frags);
+		swprintf(val, 6, L"%d", m_TeamInfo[i].frags);
 		m_pPlayerList->ModifyColumn(sectionID, "frags", val);
 		if (m_TeamInfo[i].ping < 1)
 		{
@@ -189,7 +189,7 @@ void CCSClientScoreBoardDialog::UpdateTeamInfo()
 		}
 		else
 		{
-			swprintf(val, L"%d", m_TeamInfo[i].ping);
+			swprintf(val, 6, L"%d", m_TeamInfo[i].ping);
 			m_pPlayerList->ModifyColumn(sectionID, "ping", val);
 		}
 	}

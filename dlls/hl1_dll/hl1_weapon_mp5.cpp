@@ -125,7 +125,7 @@ void CWeaponMP5::SecondaryAttack( void )
 		return;
 	}
 
-	WeaponSound(DOUBLE);
+	WeaponSound(WPN_DOUBLE);
 
 	pPlayer->m_fEffects |= EF_MUZZLEFLASH;
 

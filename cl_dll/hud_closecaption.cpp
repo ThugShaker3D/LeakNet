@@ -9,7 +9,7 @@
 #include "hud_closecaption.h"
 #include "vstdlib/strtools.h"
 #include <vgui_controls/Controls.h>
-#include <vgui/IVgui.h>
+#include <vgui/IVGui.h>
 #include <vgui/ISurface.h>
 #include <vgui/IScheme.h>
 #include <vgui/ILocalize.h>
@@ -494,7 +494,7 @@ void CHudCloseCaption::ComputeStreamSize( int available_width, const CCloseCapti
 		vgui::HFont useF = FindFont( bold | italic );
 		
 		wchar_t sz[ 1024 ];
-		swprintf( sz, L"%s ", token );
+		swprintf( sz, 1024, L"%s ", token );
 
 		vgui::surface()->GetTextSize( useF, sz, w, h );
 
@@ -606,7 +606,7 @@ void CHudCloseCaption::DrawStream( wrect_t &rcText, const CCloseCaptionPhrase *p
 		vgui::HFont useF = FindFont( bold | italic );
 		
 		wchar_t sz[ 1024 ];
-		swprintf( sz, L"%s ", token );
+		swprintf( sz, 1024, L"%s ", token );
 
 		vgui::surface()->GetTextSize( useF, sz, w, h );
 

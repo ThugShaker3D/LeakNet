@@ -44,7 +44,7 @@
 
 
 #ifndef SWDS
-#include "overlay.h"
+#include "Overlay.h"
 #endif
 
 // UNDONE: Get this from the material system instead !!!!

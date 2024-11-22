@@ -391,7 +391,13 @@ void C_BaseEntity::PhysicsDispatchThink( BASEPTR thinkFunc )
 			else
 #endif
 			{
-				Msg( "CLIENT:  %s(%s) thinking for %.02f ms!!!\n", GetClassname(), typeid(this).raw_name(), time );
+				Msg( "CLIENT:  %s(%s) thinking for %.02f ms!!!\n", GetClassname(),
+#if defined( WIN32 )
+				     typeid(this).raw_name(),
+#else
+				     typeid(this).name(),
+#endif
+				     time );
 			}
 		}
 	}

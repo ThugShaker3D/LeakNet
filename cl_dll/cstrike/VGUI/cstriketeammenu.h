@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#include <game_controls/TeamMenu.h>
+#include <game_controls/teammenu.h>
 
 //-----------------------------------------------------------------------------
 // Purpose: Displays the team menu

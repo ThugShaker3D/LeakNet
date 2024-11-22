@@ -172,7 +172,6 @@ CBaseEntity *CNPC_RollerDozer::FindDebris( void )
 			Vector vecHintNodeOrigin;
 			
 			// Get hint node position
-			vecHintNodeOrigin;
 			pHintNode->GetPosition(this,&vecHintNodeOrigin);
 
 			CBaseEntity *pList[ 16 ];

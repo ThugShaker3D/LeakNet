@@ -10,7 +10,7 @@
 #include "c_basetfplayer.h"
 #include "basetfvehicle.h"
 #include <vgui_controls/AnimationController.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "iclientmode.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -130,6 +130,8 @@ DECLARE_HUDELEMENT( CHudVehicleHealth );
 CHudVehicleHealth::CHudVehicleHealth( const char *pElementName ) :
 	CHudNumeric( pElementName, "HudVehicleHealth" )
 {
+	SetHiddenBits( HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD );
+
 	m_bPrevHealth = false;
 	m_flLingerFinish = 0.0f;
 	m_flLingerTime = 2.0f;

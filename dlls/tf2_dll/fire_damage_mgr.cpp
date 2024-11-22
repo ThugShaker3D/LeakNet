@@ -257,7 +257,7 @@ int FindBurnableEntsInSphere(
 	int nOutEnts = 0;
 
 	CBaseEntity *pEntity;
-	for ( CEntitySphereQuery sphere( vecCenter, flSearchRadius ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( vecCenter, flSearchRadius ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		if ( !IsBurnableEnt( pEntity, pOwner->GetTeamNumber() ) )
 			continue;

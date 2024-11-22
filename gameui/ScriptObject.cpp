@@ -359,7 +359,7 @@ objtype_t CScriptObject::GetType( char *pszType )
 	return O_BADTYPE;
 }
 
-bool CScriptObject::ReadFromBuffer( char **pBuffer )
+bool CScriptObject::ReadFromBuffer( const char **pBuffer )
 {
 	// Get the first token.
 	// The cvar we are setting
@@ -609,7 +609,7 @@ void CDescription::AddObject( CScriptObject *pObj )
 	}
 }
 
-bool CDescription::ReadFromBuffer( char **pBuffer )
+bool CDescription::ReadFromBuffer( const char **pBuffer )
 {
 
 	// Get the first token.
@@ -679,7 +679,7 @@ bool CDescription::ReadFromBuffer( char **pBuffer )
 		return false;
 	}
 
-	char *pStart;
+	const char *pStart;
 	CScriptObject *pObj;
 	// Now read in the objects and link them in
 	while ( 1 )
@@ -722,7 +722,7 @@ bool CDescription::ReadFromBuffer( char **pBuffer )
 	return true;
 }
 
-bool CDescription::InitFromFile( char *pszFileName )
+bool CDescription::InitFromFile( const char *pszFileName )
 {
 
 	// Load file into memory
@@ -738,7 +738,7 @@ bool CDescription::InitFromFile( char *pszFileName )
 	vgui::filesystem()->Read( buffer, len, file );
 	vgui::filesystem()->Close( file );
 
-	char *pBuffer = (char *)buffer;
+	const char *pBuffer = (const char *)buffer;
 	
 	ReadFromBuffer( &pBuffer );
 

@@ -164,5 +164,13 @@ void Plat_SetAllocErrorFn( Plat_AllocErrorFn fn )
 	g_AllocError = fn;
 }
 
+// Source2013
+bool Plat_IsInDebugSession()
+{
+	return (IsDebuggerPresent() != 0);
+}
 
-
+const char *Plat_GetCommandLine()
+{
+	return GetCommandLine();
+}

@@ -1343,20 +1343,20 @@ public:
 				Q_strncpy( pModel->modelName, tmp ,sizeof(pModel->modelName));
 			}
 			int len = strlen(pModel->modelName);
-			if ( len < 4 || _strcmpi( pModel->modelName + (len-4), ".mdl" ) )
+			if ( len < 4 || Q_stricmp( pModel->modelName + (len-4), ".mdl" ) )
 			{
 				Q_strncat( pModel->modelName, ".mdl", sizeof(pModel->modelName) );
 			}
 		}
-		else if ( !_strcmpi( pKey, "offset" ) )
+		else if ( !Q_stricmp( pKey, "offset" ) )
 		{
 			UTIL_StringToVector( pModel->offset.Base(), pValue );
 		}
-		else if ( !_strcmpi( pKey, "health" ) )
+		else if ( !Q_stricmp( pKey, "health" ) )
 		{
 			pModel->health = atof(pValue);
 		}
-		else if ( !_strcmpi( pKey, "fadetime" ) )
+		else if ( !Q_stricmp( pKey, "fadetime" ) )
 		{
 			pModel->fadeTime = atof(pValue);
 			if ( !m_wroteCollisionGroup )
@@ -1364,12 +1364,12 @@ public:
 				pModel->collisionGroup = COLLISION_GROUP_DEBRIS;
 			}
 		}
-		else if ( !_strcmpi( pKey, "debris" ) )
+		else if ( !Q_stricmp( pKey, "debris" ) )
 		{
 			pModel->collisionGroup = atoi(pValue) > 0 ? COLLISION_GROUP_DEBRIS : COLLISION_GROUP_INTERACTIVE;
 			m_wroteCollisionGroup = true;
 		}
-		else if ( !_strcmpi( pKey, "burst" ) )
+		else if ( !Q_stricmp( pKey, "burst" ) )
 		{
 			pModel->burstScale = atof( pValue );
 		}
@@ -1404,7 +1404,7 @@ static void BreakModelList( CUtlVector<breakmodel_t> &list, int modelindex, floa
 		CBreakParser breakParser( defBurstScale, defCollisionGroup );
 		
 		const char *pBlock = pParse->GetCurrentBlockName();
-		if ( !_strcmpi( pBlock, "break" ) )
+		if ( !Q_stricmp( pBlock, "break" ) )
 		{
 			int index = list.AddToTail();
 			breakmodel_t &breakModel = list[index];
@@ -1635,7 +1635,7 @@ const char *GetMassEquivalent(float flMass)
 	static struct
 	{
 		float flMass;
-		char *sz;
+		const char *sz;
 	} masstext[] =
 	{
 		{ 5e-6,		"snowflake" },
@@ -1878,7 +1878,7 @@ void CBasePropDoor::UpdateAreaPortals(bool isOpen)
 		return;
 	
 	CBaseEntity *pPortal = NULL;
-	while (pPortal = gEntList.FindEntityByClassname(pPortal, "func_areaportal"))
+	while ((pPortal = gEntList.FindEntityByClassname(pPortal, "func_areaportal")) != NULL)
 	{
 		if (pPortal->HasTarget(name))
 		{

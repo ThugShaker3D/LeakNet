@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include "hudelement.h"
 #include <vgui_controls/Panel.h>
-#include <vgui/isurface.h>
+#include <vgui/ISurface.h>
 #include "clientmode_csnormal.h"
 #include "cs_gamerules.h"
 #include "hud_numericdisplay.h"
@@ -32,6 +32,7 @@ DECLARE_HUDELEMENT( CHudAccount );
 CHudAccount::CHudAccount( const char *pName ) :
 	CHudNumericDisplay( NULL, pName ), CHudElement( pName )
 {
+	SetHiddenBits( HIDEHUD_PLAYERDEAD );
 }
 
 

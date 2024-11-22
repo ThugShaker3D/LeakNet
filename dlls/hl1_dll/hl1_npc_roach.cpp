@@ -7,7 +7,7 @@
 #include	"ai_hull.h"
 #include	"ai_hint.h"
 #include	"ai_memory.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"ai_motor.h"
 #include	"ai_senses.h"
 #include	"soundent.h"
@@ -21,7 +21,7 @@
 #include	"vstdlib/random.h"
 #include	"engine/IEngineSound.h"
 #include	"ammodef.h"
-#include	"AI_Behavior_Follow.h"
+#include	"ai_behavior_follow.h"
 #include	"ai_navigator.h"
 #include	"decals.h"
 
@@ -228,7 +228,7 @@ void CNPC_Roach :: NPCThink( void  )
 					CSound *pSound = GetLoudestSoundOfType( ALL_SOUNDS );
 
 					// roach smells food and is just standing around. Go to food unless food isn't on same z-plane.
-					if ( pSound && abs( pSound->GetSoundOrigin().z - GetAbsOrigin().z ) <= 3 )
+					if ( pSound && ( fabs( pSound->GetSoundOrigin().z - GetAbsOrigin().z ) <= 3.f ) )
 					{
 						PickNewDest( ROACH_SMELL_FOOD );
 						SetActivity ( ACT_WALK );
@@ -330,7 +330,7 @@ void CNPC_Roach::Look ( int iDistance )
 	// Examine all entities within a reasonable radius
 	// !!!PERFORMANCE - let's trivially reject the ent list before radius searching!
 
-	for ( CEntitySphereQuery sphere( GetAbsOrigin(), iDistance ); pSightEnt = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( GetAbsOrigin(), iDistance ); (pSightEnt = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		// only consider ents that can be damaged. !!!temporarily only considering other monsters and clients
 		if (  pSightEnt->IsPlayer() || FBitSet ( pSightEnt->GetFlags(), FL_NPC ) )

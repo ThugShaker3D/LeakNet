@@ -12,13 +12,13 @@
 
 #include <ctype.h>
 #include <stdio.h>
-#include <UtlVector.h>
+#include <utlvector.h>
 
 #include <vgui/IInput.h>
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>
 #include <vgui/KeyCode.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/MouseCode.h>
 
 #include <vgui_controls/BuildModeDialog.h>
@@ -66,7 +66,7 @@ public:
 		PanelItem_t item;
 		item.m_EditLabel = label;
 		item.m_EditPanel = edit;
-		strncpy(item.m_szName, name, sizeof(item.m_szName) - 1);
+		Q_strncpy(item.m_szName, name, sizeof(item.m_szName) - 1);
 		item.m_szName[sizeof(item.m_szName) - 1] = 0;
 		item.m_iType = type;
 		item.m_pCombo = combo;
@@ -575,7 +575,7 @@ void BuildModeDialog::UpdateControlData(Panel *control)
 	}
 
 	char statusText[512];
-	_snprintf(statusText, sizeof(statusText) - 1, "%s: \'%s\'", control->GetClassName(), control->GetName());
+	Q_sprintf_safe(statusText, "%s: \'%s\'", control->GetClassName(), control->GetName());
 	m_pStatusLabel->SetText(statusText);
 	m_pStatusLabel->SetTextColorState(Label::CS_NORMAL);
 }
@@ -704,8 +704,8 @@ bool BuildModeDialog::ApplyDataToControls()
 		if (panel != m_pCurrentPanel)// make sure name is taken by some other panel not this one
 		{
 			char messageString[255];
-			sprintf(messageString, "Fieldname is not unique: %s\nRename it and try again.", fieldName);
-			MessageBox *errorBox = new MessageBox("Cannot Apply", messageString , false);
+			Q_sprintf_safe(messageString, "Fieldname is not unique: %s\nRename it and try again.", fieldName);
+			MessageBox *errorBox = new MessageBox("Cannot Apply", messageString, NULL);
 			errorBox->DoModal();
 			UpdateControlData(m_pCurrentPanel);
 			m_pApplyButton->SetEnabled(false);

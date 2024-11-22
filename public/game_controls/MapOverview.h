@@ -21,19 +21,15 @@
 
 class CMapOverview : public vgui::Panel, public IGameEventListener, public IMapOverview
 {
-
 	DECLARE_CLASS_SIMPLE( CMapOverview, vgui::Panel );
 
 public:	
-
 	CMapOverview(vgui::Panel *parent, IGameEventManager * gameeventmanager);
 	virtual ~CMapOverview();
 
 private:	// private structures & types
-	
-	typedef vgui::Panel BaseClass;
 
-	// list of game events the hLTV takes care of
+	// list of game events the HLTV takes care of
 
 	enum HLTVEvent_e {
 		PLAYER_KILLED = 0,	// data1 = attacker, data2 = victim, data3 weapon

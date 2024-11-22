@@ -9,7 +9,7 @@
 #include "hud.h"
 #include "c_basetfplayer.h"
 #include "clientmode_tfnormal.h"
-#include "VGUI_BasePanel.h"
+#include "vgui_basepanel.h"
 #include <vgui/IScheme.h>
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -137,6 +137,8 @@ CHudOrderList::CHudOrderList( const char *pElementName ) :
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+
+	SetHiddenBits( HIDEHUD_MISCSTATUS | HIDEHUD_PLAYERDEAD );
 
 	SetPaintBackgroundEnabled( false );
 	for (int i = 0; i < MAX_HUD_ORDERS; i++)

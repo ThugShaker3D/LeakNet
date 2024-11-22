@@ -6,7 +6,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "shaderlib/CShader.h"
+#include "shaderlib/cshader.h"
 
 BEGIN_SHADER( BaseTimesMod2xEnvMap, 
 			  "help for BaseTimesMod2xEnvMap" )

@@ -385,23 +385,24 @@ void COptionsSubKeyboard::OnCommand( const char *command )
 }
 
 static char token[ 1024 ];
-static char *UTIL_Parse( char *data )
+static const char *UTIL_Parse( const char *data )
 {
 	data = engine->COM_ParseFile( data, token );
 	return data;
 }
-static char *UTIL_GetToken( void )
+static const char *UTIL_GetToken( void )
 {
 	return token;
 }
-static char *UTIL_CopyString( char const *in )
+static const char *UTIL_CopyString( char const *in )
 {
-	char *out = new char[ strlen( in ) + 1 ];
-	strcpy( out, in );
+	int len = Q_strlen( in ) + 1;
+	char *out = new char[ len ];
+	Q_strncpy( out, in, len );
 	return out;
 }
 
-char *UTIL_va(char *format, ...)
+const char *UTIL_va(const char *format, ...)
 {
 	va_list         argptr;
 	static char             string[4][1024];
@@ -427,7 +428,7 @@ void COptionsSubKeyboard::ParseActionDescriptions( void )
 	char szDescription[256];
 
 	char *buffer = NULL;
-	char *data;
+	const char *data;
 
 	KeyValues *item;
 
@@ -444,7 +445,6 @@ void COptionsSubKeyboard::ParseActionDescriptions( void )
 	vgui::filesystem()->Close(fh);
 	
 	data = (char *)buf.Base();
-	data[size] = 0;
 
 	int sectionIndex = 0;
 	while ( 1 )
@@ -785,7 +785,7 @@ void COptionsSubKeyboard::FillInDefaultBindings( void )
 {
 	char szFileName[_MAX_PATH];
 	char *buffer = NULL;
-	char *data;
+	const char *data;
 	char szKeyName[256];
 	char szBinding[256];
 	

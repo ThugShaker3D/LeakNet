@@ -6,8 +6,8 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "CStrikeTeamMenu.h"
-#include <game_controls/IViewPort.h>
+#include "cstriketeammenu.h"
+#include <game_controls/iviewport.h>
 #include "hud.h" // for gEngfuncs
 #include "c_cs_player.h"
 #include "cs_gamerules.h"

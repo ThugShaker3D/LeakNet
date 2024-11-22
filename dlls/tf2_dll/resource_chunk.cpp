@@ -18,8 +18,8 @@ ConVar	resource_chunk_value( "resource_chunk_value","20", FCVAR_NONE, "Resource 
 ConVar	resource_chunk_processed_value( "resource_chunk_processed_value","80", FCVAR_NONE, "Resource value of a single processed resource chunk." );
 
 // Resource Chunk Models
-char *sResourceChunkModel = "models/resources/resource_chunk_B.mdl";
-char *sProcessedResourceChunkModel = "models/resources/processed_resource_chunk_B.mdl";
+const char *sResourceChunkModel = "models/resources/resource_chunk_B.mdl";
+const char *sProcessedResourceChunkModel = "models/resources/processed_resource_chunk_B.mdl";
 
 BEGIN_DATADESC( CResourceChunk )
 

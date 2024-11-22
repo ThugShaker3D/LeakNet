@@ -13,8 +13,8 @@
 //=============================================================================
 #include "cbase.h"
 #include "iconnectmsg.h"
-#include <vgui/IVgui.h>
-#include "vguimatsurface/imatsystemsurface.h"
+#include <vgui/IVGui.h>
+#include "VGuiMatSurface/IMatSystemSurface.h"
 #include <vgui_controls/Panel.h>
 #include <vgui_controls/Controls.h>
 #include <vgui/ISurface.h>
@@ -151,20 +151,20 @@ void CConnectMessagePanel::Paint()
 	g = 192;
 	b = 192;
 
-	g_pMatSystemSurface->DrawColoredText( m_hFont, x, y, r, g, b, 255, (char *)scr_connectmsg->GetString() );
+	g_pMatSystemSurface->DrawColoredText( m_hFont, x, y, r, g, b, 255, "%s", scr_connectmsg->GetString() );
 
 	if (scr_connectmsg1->GetString()[0] != '0')
 	{
 		y += vgui::surface()->GetFontTall( m_hFont );
 	
-		g_pMatSystemSurface->DrawColoredText( m_hFont, x, y, r, g, b, 255, (char *)scr_connectmsg1->GetString() );
+		g_pMatSystemSurface->DrawColoredText( m_hFont, x, y, r, g, b, 255, "%s", scr_connectmsg1->GetString() );
 	}
 
 	if (scr_connectmsg2->GetString()[0] != '0')
 	{
 		y += vgui::surface()->GetFontTall( m_hFont );
 
-		g_pMatSystemSurface->DrawColoredText( m_hFont, x, y, r, g, b, 255, (char *)scr_connectmsg2->GetString() );
+		g_pMatSystemSurface->DrawColoredText( m_hFont, x, y, r, g, b, 255, "%s", scr_connectmsg2->GetString() );
 	}
 }
 

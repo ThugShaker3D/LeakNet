@@ -11,7 +11,7 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "ClientEffectPrecacheSystem.h"
+#include "clienteffectprecachesystem.h"
 
 //Global singelton accessor
 CClientEffectPrecacheSystem	*ClientEffectPrecacheSystem( void )

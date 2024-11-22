@@ -5,11 +5,11 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "ProxyEntity.h"
-#include "materialsystem/IMaterial.h"
-#include "materialsystem/IMaterialVar.h"
-#include "materialsystem/IMaterialSystem.h"
-#include <KeyValues.h>
+#include "proxyentity.h"
+#include "materialsystem/imaterial.h"
+#include "materialsystem/imaterialvar.h"
+#include "materialsystem/imaterialsystem.h"
+#include <keyvalues.h>
 
 // $sineVar : name of variable that controls the alpha level (float)
 class CShieldProxy : public CEntityMaterialProxy

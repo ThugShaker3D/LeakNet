@@ -5,7 +5,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "shaderlib/CShader.h"
+#include "shaderlib/cshader.h"
 
 BEGIN_SHADER( HSV, "Help for HSV" )
 	BEGIN_SHADER_PARAMS

@@ -14,7 +14,7 @@
 #ifndef PARTICLE_UTIL_H
 #define PARTICLE_UTIL_H
 
-#include "materialsystem/IMesh.h"
+#include "materialsystem/imesh.h"
 #include "particledraw.h"
 
 extern IVEngineClient *engine;
@@ -33,7 +33,7 @@ inline Vector VecLerp(const Vector &minVal, const Vector &maxVal, float t)
 // Get a random floating point number between the two specified numbers.
 inline float FRand(float minVal, float maxVal)
 {
-	return minVal + ((float)rand() / RAND_MAX) * (maxVal - minVal);
+	return minVal + ((float)rand() / VALVE_RAND_MAX) * (maxVal - minVal);
 }
 
 // Apply velocity and acceleration to position and acceleration to velocity.

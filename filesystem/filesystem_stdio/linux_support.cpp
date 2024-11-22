@@ -91,11 +91,11 @@ int FillDataStruct(FIND_DATA *dat)
 }
 
 
-int FindFirstFile(char *fileName, FIND_DATA *dat)
+HANDLE FindFirstFile(char *fileName, FIND_DATA *dat)
 {
 	char nameStore[PATH_MAX];
 	char *dir=NULL;
-	int n,iret=-1;
+	intp iret = -1;
 	
 	strcpy(nameStore,fileName);
 
@@ -122,18 +122,18 @@ int FindFirstFile(char *fileName, FIND_DATA *dat)
 	else
 	{
 		// couldn't find a dir seperator...
-		return -1;
+		return INVALID_HANDLE_VALUE;
 	}
 
 	if( strlen(dir)>0 )
 	{
 		strcpy(selectBuf,fileName+strlen(dir)+1);
 
-		n = scandir(dir, &dat->namelist, FileSelect, alphasort);
+		int n = scandir(dir, &dat->namelist, FileSelect, alphasort);
            	if (n < 0)
 		{
-		    printf("scandir failed:%s\n", dir );
-           	    //perror("scandir");
+			printf("scandir failed:%s\n", dir );
+			//perror("scandir");
 		}
           	else 
 		{
@@ -148,10 +148,10 @@ int FindFirstFile(char *fileName, FIND_DATA *dat)
 	}
 
 //	printf("Returning: %i \n",iret);
-	return iret;
+	return (HANDLE)iret;
 }
 
-bool FindNextFile(int handle, FIND_DATA *dat)
+bool FindNextFile(HANDLE handle, FIND_DATA *dat)
 {
 	if(dat->numMatches<0)
 	{	
@@ -163,7 +163,7 @@ bool FindNextFile(int handle, FIND_DATA *dat)
 	return true;
 }
 
-bool FindClose(int handle)
+bool FindClose(HANDLE handle)
 {
 	return true;
 }

@@ -5,7 +5,7 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "EntityOutput.h"
+#include "entityoutput.h"
 #include "entitylist.h"
 #include "info_vehicle_bay.h"
 #include "tf_obj.h"

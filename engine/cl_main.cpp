@@ -37,10 +37,10 @@
 #include "demo.h"
 #include "cdll_engine_int.h"
 #include "voice.h"
-#include "DebugOverlay.h"
-#include "FileSystem.h"
-#include "FileSystem_Engine.h"
-#include "NetworkStringTableContainerClient.h"
+#include "debugoverlay.h"
+#include "filesystem.h"
+#include "filesystem_engine.h"
+#include "networkstringtablecontainerclient.h"
 #include "precache.h"
 #include "icliententity.h"
 #include "decal.h"
@@ -54,10 +54,11 @@
 #include "gl_matsysiface.h"
 #include "cl_ents_parse.h"
 #include "staticpropmgr.h"
-#include "ISpatialPartitionInternal.h"
+#include "ispatialpartitioninternal.h"
 #include "cl_localnetworkbackdoor.h"
 #include "vstdlib/icommandline.h"
 #include "enginebugreporter.h"
+#include "vgui_intwrap2.h"
 
 void R_UnloadSkys( void );
 void CL_ResetEntityBits( void );
@@ -472,6 +473,8 @@ Received connection initiation response from server, set up connection
 */
 void CL_ConnectClient( void )
 {
+	ContinueLoadingProgressBar( "ClientConnect", 2, 0.f );
+
 	// Already connected?
 	if ( cls.state == ca_connected )
 	{
@@ -563,7 +566,7 @@ Responses to broadcasts, etc
 void CL_ConnectionlessPacket (void)
 {
 	char	*s;
-	char    *cmd;
+	const char    *cmd;
 	char	*args;
 	unsigned char c = 0;
 	char	data[6];
@@ -584,7 +587,7 @@ void CL_ConnectionlessPacket (void)
 		c = (unsigned char)cmd[0];
 	}
 
-	if ( !_stricmp( cmd, "infostringresponse" ) )
+	if ( !Q_stricmp( cmd, "infostringresponse" ) )
 	{
 		CL_ServiceInfoStringResponse();
 		return;
@@ -997,6 +1000,8 @@ void CL_Disconnect (void)
 
 	// notify game ui dll of out-of-in-game status
 	VGui_NotifyOfServerDisconnect();
+
+	StopLoadingProgressBar();
 }
 
 // HL1 CD Key
@@ -1010,7 +1015,7 @@ Connections will now use a hashed cd key value
 A LAN server will know not to allows more then xxx users with the same CD Key
 =======================
 */
-char *CL_GetCDKeyHash( void )
+const char *CL_GetCDKeyHash( void )
 {
 	char szKeyBuffer[256]; // Keys are about 13 chars long.	
 	static char szHashedKeyBuffer[256];
@@ -1139,6 +1144,8 @@ void CL_SendConnectPacket (void)
 
 	Q_memset( protinfo, 0, sizeof( protinfo ) );
 
+	ContinueLoadingProgressBar( "ClientConnect", 1, 0.f );
+
 	Q_strncpy(szServerName, cls.servername, MAX_OSPATH);
 
 	// Deal with local connection.
@@ -1243,9 +1250,26 @@ void CL_CheckForResend (void)
 	if (_stricmp(szServerName, "localhost"))
 	{
 		if (s_connection.retrynumber == 0)
+		{
 			Con_Printf ("Connecting to %s...\n", szServerName);
+		}
 		else
+		{
+			if( s_connection.retrynumber == 2 )
+			{
+				SetLoadingProgressBarStatusText( "#GameUI_RetryingConnectionToServer2" );
+			}
+			else if( s_connection.retrynumber == 3 )
+			{
+				SetLoadingProgressBarStatusText( "#GameUI_RetryingConnectionToServer3" );
+			}
+			else
+			{
+				SetLoadingProgressBarStatusText( "#GameUI_RetryingConnectionToServer" );
+			}
+
 			Con_Printf ("Retrying %s...\n", szServerName);
+		}
 	}
 
 	s_connection.retrynumber++;
@@ -1300,6 +1324,9 @@ void CL_Connect_f (void)
 
 	// Get new server name
 	Q_strncpy( cls.servername, Cmd_Args(), sizeof(cls.servername) );
+
+	StartLoadingProgressBar( "Connecting", 12 );
+	SetLoadingProgressBarStatusText( "#GameUI_EstablishingConnection" );
 
 	int num = atoi( cls.servername );  // In case it's an index.
 
@@ -1435,6 +1462,18 @@ void CL_SignonReply (void)
 			SpatialPartition()->SuppressLists( PARTITION_ALL_CLIENT_EDICTS, true );
 
 			SCR_EndLoadingPlaque ();		// allow normal screen updates
+
+			char mapname[MAX_OSPATH];
+			sscanf( cl.levelname, "maps/%s.bsp", &mapname );
+
+			// If there is a .bsp on the end, strip it off!
+			int i = Q_strlen( mapname );
+			if ( i > 4 && !Q_strcasecmp( mapname + i - 4, ".bsp" ) )
+			{
+				mapname[i-4] = 0;
+			}
+
+			VGuiWrap2_LoadingFinished( "level", mapname );
 
 			if ( developer.GetInt() > 0 )
 			{
@@ -2194,6 +2233,11 @@ void CL_Move( float accumulated_extra_samples )
 
 	// Update download/upload slider.
 	Netchan_UpdateProgress( &cls.netchan );
+}
+
+bool UserIsConnectedOnLoopback()
+{
+	return cls.netchan.remote_address.type == NA_LOOPBACK;
 }
 
 //-----------------------------------------------------------------------------

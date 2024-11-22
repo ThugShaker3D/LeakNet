@@ -9,13 +9,13 @@
 #include "c_basetfplayer.h"
 #include "minimap_trace.h"
 #include "vgui_entityimagepanel.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "vgui_bitmapimage.h"
 #include "ViewConeImage.h"
-#include "vguimatsurface/IMatSystemSurface.h"
+#include "VGuiMatSurface/IMatSystemSurface.h"
 #include "shareddefs.h"
 #include "voice_status.h"
-#include "IClientVehicle.h"
+#include "iclientvehicle.h"
 
 //-----------------------------------------------------------------------------
 // Minimap panel representing players

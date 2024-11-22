@@ -114,7 +114,7 @@ private:
 		CRestoreSceneSound()
 		{
 			actor = NULL;
-			soundname[ 0 ] = NULL;
+			soundname[ 0 ] = '\0';
 			soundlevel = SNDLVL_NORM;
 			time_in_past = 0.0f;
 		}
@@ -743,7 +743,7 @@ void CSceneEntity::DispatchPauseScene( CChoreoScene *scene, const char *paramete
 	m_flAutomationTime = 0.0f;
 
 	// Check for auto resume/cancel
-	char *buffer = (char *)parameters;
+	const char *buffer = parameters;
 	buffer = engine->COM_ParseFile( buffer, token );
 	if ( !_stricmp( token, "automate" ) )
 	{
@@ -1484,7 +1484,7 @@ public:
 	void		Error( const char *fmt, ... );
 	void		SetBuffer( char *buffer );
 private:
-	char		*m_pBuffer;
+	const char		*m_pBuffer;
 	char		m_szToken[ 1024 ];
 };
 

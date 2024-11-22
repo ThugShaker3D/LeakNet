@@ -25,12 +25,12 @@ void Cbuf_Shutdown( void );
 
 // as new commands are generated from the console or keybindings,
 // the text is added to the end of the command buffer.
-void Cbuf_AddText (char *text);
+void Cbuf_AddText (const char *text);
 
 // when a command wants to issue other commands immediately, the text is
 // inserted at the beginning of the buffer, before any remaining unexecuted
 // commands.
-void Cbuf_InsertText (char *text);
+void Cbuf_InsertText (const char *text);
 
 // Pulls off \n terminated lines of text from the command buffer and sends
 // them through Cmd_ExecuteString.  Stops when the buffer is empty.
@@ -74,20 +74,20 @@ void	Cmd_Shutdown( void );
 // functions. Cmd_Argv () will return an empty string, not a NULL
 // if arg > argc, so string operations are allways safe.
 int	  Cmd_Argc (void);
-char  *Cmd_Argv (int arg);
-char  *Cmd_Args (void);
+const char  *Cmd_Argv (int arg);
+const char  *Cmd_Args (void);
 
 // Returns the position (1 to argc-1) in the command's argument list
 // where the given parameter apears, or 0 if not present
-int Cmd_CheckParm (char *parm);
+int Cmd_CheckParm (const char *parm);
 
 // Takes a null terminated string.  Does not need to be /n terminated.
 // breaks the string up into arg tokens.
-void Cmd_TokenizeString (char *text);
+void Cmd_TokenizeString (const char *text);
 
 // Parses a single line of text into arguments and tries to execute it.
 // The text can come from the command buffer, a remote client, or stdin.
-void	Cmd_ExecuteString (char *text, cmd_source_t src);
+void	Cmd_ExecuteString (const char *text, cmd_source_t src);
 
 // adds the current command line as a clc_stringcmd to the client message.
 // things like godmode, noclip, etc, are commands directed to the server,

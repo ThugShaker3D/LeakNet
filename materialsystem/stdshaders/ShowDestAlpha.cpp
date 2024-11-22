@@ -5,9 +5,9 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "shaderlib/CShader.h"
+#include "shaderlib/cshader.h"
 
-#include "showdestalpha_ps20.inc"
+#include "ShowDestAlpha_ps20.inc"
 
 BEGIN_SHADER( ShowDestAlpha, "Help for ShowDestAlpha" )
 	BEGIN_SHADER_PARAMS

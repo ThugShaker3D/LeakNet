@@ -14,15 +14,15 @@
 #include "vid.h"
 #include "vgui_int.h"
 #include <vgui_controls/Panel.h>
-#include "EngineStats.h"
+#include "enginestats.h"
 #include "gl_matsysiface.h"
-#include "vgui_BasePanel.h"
+#include "vgui_basepanel.h"
 #include "clientstats.h"
 #include <vgui/ISurface.h>
 #include <vgui/IVGui.h>
 #include <vgui_controls/Controls.h>
-#include "FileSystem.h"
-#include "FileSystem_Engine.h"
+#include "filesystem.h"
+#include "filesystem_engine.h"
 #include <vgui/IScheme.h>
 #include "tier0/vprof.h"
 

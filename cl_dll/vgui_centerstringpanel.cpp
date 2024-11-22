@@ -15,8 +15,8 @@
 #include <stdarg.h>
 #include "vguicenterprint.h"
 #include "ivrenderview.h"
-#include <vgui/IVgui.h>
-#include "VguiMatSurface/IMatSystemSurface.h"
+#include <vgui/IVGui.h>
+#include "VGuiMatSurface/IMatSystemSurface.h"
 #include <vgui_controls/Panel.h>
 #include <vgui_controls/Controls.h>
 #include <vgui/ISurface.h>
@@ -148,7 +148,7 @@ void CCenterStringPanel::Paint()
 		
 		x = ( ScreenWidth() - l ) / 2;
 		
-		g_pMatSystemSurface->DrawColoredText( m_hFont, x, y, red, green, blue, alpha, line );
+		g_pMatSystemSurface->DrawColoredText( m_hFont, x, y, red, green, blue, alpha, "%s", line );
 
 		remaining -= strlen( line );
 

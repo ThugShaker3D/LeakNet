@@ -6,7 +6,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "shaderlib/CShader.h"
+#include "shaderlib/cshader.h"
 
 // FIXME!!  This version doesn't support vertexalpha to make it blend to white!!!
 DEFINE_FALLBACK_SHADER( Modulate, Modulate_DX6 )

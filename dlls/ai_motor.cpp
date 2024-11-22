@@ -588,7 +588,7 @@ void CAI_Motor::UpdateYaw( int yawSpeed )
 {
 	float ideal, current, newYaw;
 	
-	if ( yawSpeed = -1 )
+	if ( yawSpeed == -1 )
 		yawSpeed = GetYawSpeed();
 		
 	// NOTE: GetIdealYaw() will never exactly be reached because UTIL_AngleMod

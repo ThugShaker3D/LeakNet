@@ -5,11 +5,11 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "IViewRender.h"
+#include "iviewrender.h"
 #include "particles_simple.h"
 #include "tempent.h"
 #include "glow_overlay.h"
-#include "ClientEffectPrecacheSystem.h"
+#include "clienteffectprecachesystem.h"
 #include "studio.h"
 #include "bone_setup.h"
 #include "engine/ivmodelinfo.h"
@@ -518,7 +518,7 @@ void C_FireSmoke::Start( void )
 	if ( m_nFlags & bitsFIRESMOKE_GLOW )
 	{
 		//Create the fire overlay
-		if ( m_pFireOverlay = new CFireOverlay( this ) )
+		if ( (m_pFireOverlay = new CFireOverlay( this )) != NULL )
 		{
 			m_pFireOverlay->m_vPos		= GetAbsOrigin();
 			m_pFireOverlay->m_nSprites	= 1;

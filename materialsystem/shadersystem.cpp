@@ -266,7 +266,7 @@ void CShaderSystem::LoadAllShaderDLLs( )
 
 #if defined( _WIN32 ) // VXP: Always load the shaders only on Windows
 	// Always load the debug shader DLL
-	LoadShaderDLL( "stdshader_dbg.dll" );
+	LoadShaderDLL( "stdshader_dbg" DLL_EXT_STRING );
 
 	// Load up standard shader DLLs...
 	int dxSupportLevel = HardwareConfig()->GetDXSupportLevel();
@@ -276,7 +276,7 @@ void CShaderSystem::LoadAllShaderDLLs( )
 	char buf[32];
 	for ( i = 6; i <= dxSupportLevel; ++i )
 	{
-		Q_snprintf( buf, 32, "stdshader_dx%d.dll", i );
+		Q_snprintf( buf, 32, "stdshader_dx%d" DLL_EXT_STRING, i );
 		LoadShaderDLL( buf );
 	}
 
@@ -295,7 +295,7 @@ void CShaderSystem::LoadAllShaderDLLs( )
 	// For fast-iteration debugging
 	if ( CommandLine()->FindParm( "-testshaders" ) )
 	{
-		LoadShaderDLL( "shader_test.dll" );
+		LoadShaderDLL( "shader_test" DLL_EXT_STRING );
 	}
 #endif // _DEBUG
 

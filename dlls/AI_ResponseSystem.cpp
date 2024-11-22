@@ -436,7 +436,7 @@ private:
 
 	inline bool TokenWaiting( void )
 	{
-		char *p;
+		const char *p;
 	
 		if ( m_ScriptStack.Count() <= 0 )
 		{
@@ -512,7 +512,7 @@ private:
 	{
 		unsigned char *buffer;
 		char			name[ 256 ];
-		char			*currenttoken;
+		const char			*currenttoken;
 		int				tokencount;
 	};
 

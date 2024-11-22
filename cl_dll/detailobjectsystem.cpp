@@ -11,17 +11,17 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "DetailObjectSystem.h"
-#include "GameBspFile.h"
-#include "UtlBuffer.h"
+#include "detailobjectsystem.h"
+#include "gamebspfile.h"
+#include "utlbuffer.h"
 #include "view.h"
-#include "ClientMode.h"
-#include "C_ClientStats.h"
-#include "IViewRender.h"
-#include "BSPTreeData.h"
+#include "clientmode.h"
+#include "c_clientstats.h"
+#include "iviewrender.h"
+#include "bsptreedata.h"
 #include "tier0/vprof.h"
 #include "engine/ivmodelinfo.h"
-#include "materialsystem/IMesh.h"
+#include "materialsystem/imesh.h"
 
 
 //-----------------------------------------------------------------------------

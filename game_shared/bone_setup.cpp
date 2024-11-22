@@ -656,7 +656,7 @@ bool CalcPoseSingle(
 		}
 		else
 		{
-			cycle = max( 0.0, min( cycle, 0.9999 ) );
+			cycle = max( 0.0, min( cycle, 0.9999f ) );
 		}
 	}
 
@@ -2328,7 +2328,7 @@ void DoQuatInterpBone(
 			float dot = fabs( QuaternionDotProduct( pProc->pTrigger( i )->trigger, src ) );
 			// FIXME: a fast acos should be acceptable
 			weight[i] = 1 - (2 * acos( dot ) * pProc->pTrigger( i )->inv_tolerance );
-			weight[i] = max( 0, weight[i] );
+			weight[i] = max( 0.f, weight[i] );
 			scale += weight[i];
 		}
 
@@ -3334,7 +3334,7 @@ int Studio_FindAttachment( const studiohdr_t *pStudioHdr, const char *pAttachmen
 		// Extract the bone index from the name
 		for (int i = 0; i < pStudioHdr->numattachments; i++)
 		{
-			if (!_stricmp(pAttachmentName,pStudioHdr->pAttachment(i)->pszName( ))) 
+			if (!Q_stricmp(pAttachmentName,pStudioHdr->pAttachment(i)->pszName( )))
 			{
 				return i;
 			}
@@ -3382,7 +3382,7 @@ int Studio_BoneIndexByName( const studiohdr_t *pStudioHdr, const char *pName )
 	mstudiobone_t *pbones = pStudioHdr->pBone( 0 );
 	for ( int i = 0; i < pStudioHdr->numbones; i++ )
 	{
-		if (!_stricmp(pName,pbones[i].pszName( ))) 
+		if (!Q_stricmp(pName,pbones[i].pszName( )))
 			return i;
 	}
 
@@ -3396,7 +3396,7 @@ const char *Studio_GetDefaultSurfaceProps( studiohdr_t *pstudiohdr )
 
 float Studio_GetMass( studiohdr_t *pstudiohdr )
 {
-	return pstudiohdr->mass;
+	return pstudiohdr ? pstudiohdr->mass : 0.f;
 }
 
 //-----------------------------------------------------------------------------

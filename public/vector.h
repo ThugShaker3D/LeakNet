@@ -341,9 +341,9 @@ inline void Vector::Init( vec_t ix, vec_t iy, vec_t iz )
 
 inline void Vector::Random( vec_t minVal, vec_t maxVal )
 {
-	x = minVal + ((float)rand() / RAND_MAX) * (maxVal - minVal);
-	y = minVal + ((float)rand() / RAND_MAX) * (maxVal - minVal);
-	z = minVal + ((float)rand() / RAND_MAX) * (maxVal - minVal);
+	x = minVal + ((float)rand() / VALVE_RAND_MAX) * (maxVal - minVal);
+	y = minVal + ((float)rand() / VALVE_RAND_MAX) * (maxVal - minVal);
+	z = minVal + ((float)rand() / VALVE_RAND_MAX) * (maxVal - minVal);
 	CHECK_VALID(*this);
 }
 
@@ -1174,9 +1174,9 @@ inline void QAngle::Init( vec_t ix, vec_t iy, vec_t iz )
 
 inline void QAngle::Random( vec_t minVal, vec_t maxVal )
 {
-	x = minVal + ((float)rand() / RAND_MAX) * (maxVal - minVal);
-	y = minVal + ((float)rand() / RAND_MAX) * (maxVal - minVal);
-	z = minVal + ((float)rand() / RAND_MAX) * (maxVal - minVal);
+	x = minVal + ((float)rand() / VALVE_RAND_MAX) * (maxVal - minVal);
+	y = minVal + ((float)rand() / VALVE_RAND_MAX) * (maxVal - minVal);
+	z = minVal + ((float)rand() / VALVE_RAND_MAX) * (maxVal - minVal);
 	CHECK_VALID(*this);
 }
 
@@ -1423,11 +1423,9 @@ inline void AngularImpulseToQAngle( const AngularImpulse &impulse, QAngle &angle
 
 float FASTCALL _VectorNormalize (Vector& v);
 float FASTCALL _SSE_VectorNormalize (Vector& v);
-float FASTCALL _3DNow_VectorNormalize (Vector& v);
 
 void FASTCALL _VectorNormalizeFast (Vector& v);
 void FASTCALL _SSE_VectorNormalizeFast (Vector& v);
-void FASTCALL _3DNow_VectorNormalizeFast (Vector& v);
 
 extern float (FASTCALL *pfVectorNormalize)(Vector& v);
 extern void (FASTCALL *pfVectorNormalizeFast)(Vector& v);
@@ -1456,7 +1454,6 @@ FORCEINLINE void VectorNormalizeFast( Vector& v )
 
 void _VectorMA ( const Vector &start, float scale, const Vector &direction, Vector &dest );
 void _SSE_VectorMA ( const Vector &start, float scale, const Vector &direction, Vector &dest );
-void _3DNow_VectorMA ( const Vector &start, float scale, const Vector &direction, Vector &dest );
 
 extern void (*pfVectorMA)( const Vector &start, float scale, const Vector &direction, Vector &dest );
 

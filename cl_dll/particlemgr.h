@@ -115,7 +115,7 @@ entities. Each one is useful under different conditions.
 #include "materialsystem/imaterialsystem.h"
 #include "vector.h"
 #include "vmatrix.h"
-#include "Mathlib.h"
+#include "mathlib.h"
 #include "iclientrenderable.h"
 #include "clientleafsystem.h"
 #include "tier0/fasttimer.h"
@@ -126,6 +126,7 @@ entities. Each one is useful under different conditions.
 // forward declarations
 //-----------------------------------------------------------------------------
 
+class CParticleMgr;
 class IParticleEffect;
 struct Particle;
 class ParticleDraw;

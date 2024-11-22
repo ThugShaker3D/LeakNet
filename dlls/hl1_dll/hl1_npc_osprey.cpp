@@ -6,7 +6,7 @@
 #include	"ai_node.h"
 #include	"ai_hull.h"
 #include	"ai_hint.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"ai_senses.h"
 #include	"hl1_npc_hgrunt.h"
 #include	"soundent.h"
@@ -1002,7 +1002,7 @@ void CBaseHelicopter::Flight( void )
 	else if ( (m_angleVelocity < -20) || (m_angleVelocity < 0 && flDist < 128) )
 	{
 		// ALERT( at_console, "f " );
-		if ( abs(m_angleVelocity) < 5 )
+		if ( fabs(m_angleVelocity) < 5.f )
 		{
 			angleX += 1.0;
 		}
@@ -1014,7 +1014,7 @@ void CBaseHelicopter::Flight( void )
 	else if ( (m_angleVelocity > 20) || (m_angleVelocity > 0 && flDist < 128) )
 	{
 		// ALERT( at_console, "b " );
-		if ( abs(m_angleVelocity) < 5 )
+		if ( fabs(m_angleVelocity) < 5.f )
 		{
 			angleX -= 1.0;
 		}

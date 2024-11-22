@@ -24,7 +24,7 @@
 #include "engine/IEngineSound.h"
 #include "SoundEmitterSystemBase.h"
 #include "iclientmode.h"
-#include <vgui_controls/controls.h>
+#include <vgui_controls/Controls.h>
 #include <vgui_controls/Panel.h>
 #include <vgui/ISurface.h>
 
@@ -64,6 +64,8 @@ CHudGeiger::CHudGeiger( const char *pElementName ) :
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+
+	SetHiddenBits( HIDEHUD_HEALTH );
 }
 
 void CHudGeiger::ApplySchemeSettings( IScheme *scheme )

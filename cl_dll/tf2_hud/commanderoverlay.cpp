@@ -11,8 +11,8 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "CommanderOverlay.h"
-#include "UtlSymbol.h"
+#include "commanderoverlay.h"
+#include "utlsymbol.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: Singleton class responsible for managing overlay elements 

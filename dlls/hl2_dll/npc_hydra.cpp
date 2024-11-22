@@ -956,7 +956,7 @@ bool CNPC_Hydra::ContractBetweenStuckSegments( )
 			}
 		}
 	}
-	if (iShortest = -1)
+	if (iShortest == -1)
 		return false;
 
 	// FIXME: check for tunneling

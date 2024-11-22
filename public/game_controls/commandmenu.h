@@ -10,11 +10,11 @@
 #define COMMANDMENU_H
 
 #include <vgui_controls/Menu.h>
-#include <game_controls/IViewPort.h>
+#include <game_controls/iviewport.h>
 #include <filesystem.h>
-#include "UtlStack.h"
-#include "UtlVector.h"
-#include <KeyValues.h>
+#include "utlstack.h"
+#include "utlvector.h"
+#include <keyvalues.h>
 
 using namespace vgui;
 

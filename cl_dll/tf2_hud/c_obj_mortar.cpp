@@ -6,7 +6,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "hud.h"
-#include "CommanderOverlay.h"
+#include "commanderoverlay.h"
 #include "c_baseobject.h"
 #include "tf_shareddefs.h"
 #include "c_basetfplayer.h"
@@ -15,7 +15,7 @@
 #include <vgui_controls/Button.h>
 #include "vgui_rotation_slider.h"
 #include <vgui/ISurface.h>
-#include "vgui_BasePanel.h"
+#include "vgui_basepanel.h"
 #include "vgui_bitmapimage.h"
 #include "iusesmortarpanel.h"
 

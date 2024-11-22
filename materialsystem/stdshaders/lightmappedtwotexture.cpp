@@ -6,7 +6,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "shaderlib/CShader.h"
+#include "shaderlib/cshader.h"
 
 // FIXME!!  Need to make dx9 version so that "CENTROID" flags can be added!
 BEGIN_SHADER( LightmappedTwoTexture,

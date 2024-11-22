@@ -21,12 +21,12 @@
 
 extern IFileSystem *filesystem;
 
-void COM_Log( char *pszFile, char *fmt, ...)
+void COM_Log( const char *pszFile, const char *fmt, ...)
 {
 	va_list		argptr;
 	char		string[1024];
 	FileHandle_t fp;
-	char *pfilename;
+	const char *pfilename;
 	
 	if ( !pszFile )
 	{
@@ -2573,7 +2573,7 @@ int CGameMovement::CheckStuck( void )
 #ifndef SWDS
 	MoveHelper()->Con_NPrintf( player->IsServer() ? 1 : 0, "%s stuck on object %i/%s", 
 		player->IsServer() ? "server" : "client",
-		hitent,
+		hitent.GetEntryIndex(),
 		MoveHelper()->GetName(hitent) );
 #endif
 

@@ -14,7 +14,7 @@
 
 #include <vgui/VGUI.h>
 #include <vgui/ISystem.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/MouseCode.h>
 #include <vgui/Cursor.h>
 

@@ -475,6 +475,8 @@ print "$numCombos combos\n";
 
 push @outputHeader, "#ifdef DEFINE_SHADERS\n";
 
+$lower_limit = 1;
+$upper_limit = 65535;
 for( $i = 0; $i < $numCombos; $i++ )
 {
 	&SetPerlVarsForCombo( $i );
@@ -502,16 +504,41 @@ for( $i = 0; $i < $numCombos; $i++ )
 	}
 	else
 	{
+		local( $random_number ) = int(rand($upper_limit-$lower_limit)) + $lower_limit;
+
+		# $tmpshader .= "_";
+		# $tmpshader .= $fxctmp;
+		# $tmpshader .= "_";
+		# $tmpshader .= $fxc_filename;
+		# $tmpshader .= ".h";
+
+		# VXP: Should be randomized enough I think
+		local( $tmpshader, $shittxt ) = "out_";
+
+		# Generate tmpshader.h replacement
+
+		$tmpshader .= $fxctmp;	# Temp folder name
+		$tmpshader .= "_";
+		$tmpshader .= $i;		# Combo number
+		$tmpshader .= "_";
+		$tmpshader .= $random_number;
+		$tmpshader .= ".h";
+		# out_blabla_1_22222.h
+
+		# Generate shit.txt replacement
+		$shittxt .= $fxctmp;	# Temp folder name
+		$shittxt .= "_";
+		$shittxt .= $i;			# Combo number
+		$shittxt .= "_";
+		$shittxt .= $random_number;
+		$shittxt .= ".txt";
+		# out_blabla_1_22222.txt
+
+
+
 		local( $cmd );
-		if( $fxc_filename =~ /_vs/i )
-		{
-			#$cmd = "..\\..\\devtools\\bin\\oldfxc.exe ";
-			$cmd = "..\\..\\devtools\\bin\\fxc.exe ";
-		}
-		else
-		{
-			$cmd = "..\\..\\devtools\\bin\\fxc.exe ";
-		}
+		$cmd = "..\\..\\devtools\\bin\\fxc.exe ";
+
 		$cmd .= &BuildDefineOptions( $i );
 		$cmd .= &RenameMain( $fxc_filename, $i );
 		$cmd .= "/T" . &GetShaderType( $fxc_filename ) . " ";
@@ -526,18 +553,19 @@ for( $i = 0; $i < $numCombos; $i++ )
 		{
 			$cmd .= "/Gpp "; # use half everywhere
 		}
-		$cmd .= "/Fhtmpshader.h ";
+		$cmd .= "/Fh$tmpshader ";
 		$cmd .= "$fxc_filename";
 		print $i . "/" . $numCombos . " " . $cmd . "\n";
 
 		# GROSS!!  Have to suppress stderr output by redirecting to a file. . has to be a better way.
 	#	@out = `$cmd 1<&2`;
-		system "$cmd > shit.txt 2>&1";
-		@out = `type shit.txt`;
+		system "$cmd > $shittxt 2>&1";
+		@out = `type $shittxt`;
 		print @out;
+		unlink $shittxt;
 		
 		local( *FILE );
-		if( !open FILE, "<tmpshader.h" )
+		if( !open FILE, "<$tmpshader" )
 		{
 			$compileFailed = 1;
 			die "compile failed\n";
@@ -548,7 +576,7 @@ for( $i = 0; $i < $numCombos; $i++ )
 
 			@header = <FILE>;
 			close FILE;
-			unlink "tmpshader.h";
+			unlink $tmpshader;
 		}
 	}
 

@@ -6,7 +6,7 @@
 //=============================================================================
 
 #include "BaseVSShader.h"
-#include "VMatrix.h"
+#include "vmatrix.h"
 
 DEFINE_FALLBACK_SHADER( Water, Water_DX81 )
 

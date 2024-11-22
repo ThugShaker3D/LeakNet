@@ -358,7 +358,7 @@ void CWeaponShotgun::SecondaryAttack( void )
 
 	pPlayer->m_nButtons &= ~IN_ATTACK2;
 	// MUST call sound before removing a round from the clip of a CMachineGun
-	WeaponSound(DOUBLE);
+	WeaponSound(WPN_DOUBLE);
 
 	pPlayer->m_fEffects |= EF_MUZZLEFLASH;
 

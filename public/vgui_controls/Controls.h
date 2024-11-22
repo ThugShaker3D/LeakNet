@@ -20,6 +20,8 @@
 //#include <vgui/VGUI.h>
 
 #include "interface.h"
+#include "vgui/MouseCode.h"
+#include "vgui/KeyCode.h"
 
 class IFileSystem;
 class IKeyValues;
@@ -60,10 +62,10 @@ class IVGui *ivgui();
 // #include <vgui/ILocalize.h>
 class ILocalize *localize();
 
-// #include "FileSystem.h"
+// #include "filesystem.h"
 IFileSystem *filesystem();
 
-// #include "IKeyValues.h"
+// #include "Ikeyvalues.h"
 IKeyValues *keyvalues();
 
 // predeclare all the vgui control class names

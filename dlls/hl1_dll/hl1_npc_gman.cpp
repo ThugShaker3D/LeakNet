@@ -23,7 +23,7 @@
 #include	"ai_node.h"
 #include	"ai_hull.h"
 #include	"ai_hint.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"ai_motor.h"
 #include	"soundent.h"
 #include	"game.h"

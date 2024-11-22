@@ -1853,8 +1853,7 @@ void CBlackHeadcrab::HandleAnimEvent( animevent_t *pEvent )
 	{
 		case HC_POISON_AE_FOOTSTEP:
 		{
-			bool walk = ( GetActivity() == ACT_WALK ) ? 1.0 : 0.6;
-			if ( walk )
+			if ( GetActivity() == ACT_WALK )
 			{
 				EmitSound( "NPC_BlackHeadcrab.FootstepWalk" );
 			}

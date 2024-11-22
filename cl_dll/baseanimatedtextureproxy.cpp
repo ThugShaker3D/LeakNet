@@ -5,11 +5,11 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "BaseAnimatedTextureProxy.h"
-#include "materialsystem/IMaterial.h"
-#include "materialsystem/IMaterialVar.h"
-#include "materialsystem/ITexture.h"
-#include <KeyValues.h>
+#include "baseanimatedtextureproxy.h"
+#include "materialsystem/imaterial.h"
+#include "materialsystem/imaterialvar.h"
+#include "materialsystem/itexture.h"
+#include <keyvalues.h>
 
 //-----------------------------------------------------------------------------
 // Constructor, destructor: 

@@ -182,30 +182,30 @@ class CHudTexture;
 class CObjectInfo
 {
 public:
-	CObjectInfo( char *pObjectName );	
-	~CObjectInfo();
+	CObjectInfo( const char *pObjectName );
+	virtual ~CObjectInfo();
 
 	// This is initialized by the code and matched with a section in objects.txt
-	char	*m_pObjectName;
+	const char	*m_pObjectName;
 
 	// This stuff all comes from objects.txt
-	char	*m_pClassName;					// Code classname (in LINK_ENTITY_TO_CLASS).
-	char	*m_pStatusName;					// Shows up when crosshairs are on the object.
+	const char	*m_pClassName;					// Code classname (in LINK_ENTITY_TO_CLASS).
+	const char	*m_pStatusName;					// Shows up when crosshairs are on the object.
 	float	m_flBuildTime;
 	int		m_nMaxObjects;					// Maximum number of objects per player
 	int		m_Cost;							// Base object resource cost
 	float	m_CostMultiplierPerInstance;	// Cost multiplier
 	int		m_UpgradeCost;					// Base object resource cost for upgrading
 	int		m_MaxUpgradeLevel;				// Max object upgrade level
-	char	*m_pBuilderWeaponName;			// Names shown for each object onscreen when using the builder weapon
-	char	*m_pBuilderPlacementString;		// String shown to player during placement of this object
+	const char	*m_pBuilderWeaponName;			// Names shown for each object onscreen when using the builder weapon
+	const char	*m_pBuilderPlacementString;		// String shown to player during placement of this object
 	int		m_SelectionSlot;				// Weapon selection slots for objects
 	int		m_SelectionPosition;			// Weapon selection positions for objects
 	bool	m_bSolidToPlayerMovement;
 	float	m_flSapperAttachTime;			// Time it takes to place a sapper on this object
 
 	// HUD weapon selection menu icon ( from hud_textures.txt )
-	char	*m_pIconActive;
+	const char	*m_pIconActive;
 };
 
 // Loads the objects.txt script.
@@ -339,8 +339,8 @@ enum MortarAmmoType
 	MA_LASTAMMOTYPE,
 };
 
-extern char *MortarAmmoNames[ MA_LASTAMMOTYPE ];
-extern char *MortarAmmoTechs[ MA_LASTAMMOTYPE ];
+extern const char *MortarAmmoNames[ MA_LASTAMMOTYPE ];
+extern const char *MortarAmmoTechs[ MA_LASTAMMOTYPE ];
 extern int	MortarAmmoMax[ MA_LASTAMMOTYPE ];
 
 //--------------------------------------------------------------------------
@@ -587,7 +587,7 @@ class ConVar;
 class CTFClassInfo
 {
 public:
-	char		*m_pClassName;
+	const char		*m_pClassName;
 	
 	// Objects that each class can build
 	// OBJ_X, OBJ_Y ... terminated with OBJ_LAST.

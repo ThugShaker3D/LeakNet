@@ -69,8 +69,7 @@ private:
 
 
 void PrecacheVGuiScreen( const char *pScreenType );
-void PrecacheVGuiScreenOverlayMaterial( const char *pMaterialName );
-CVGuiScreen *CreateVGuiScreen( const char *pScreenClassname, const char *pScreenType, CBaseEntity *pAttachedTo, int nAttachmentIndex );
+CVGuiScreen *CreateVGuiScreen( const char *pScreenClassname, const char *pScreenType, CBaseEntity *pAttachedTo, CBaseEntity *pOwner, int nAttachmentIndex );
 void DestroyVGuiScreen( CVGuiScreen *pVGuiScreen );
 
 

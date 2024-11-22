@@ -118,7 +118,7 @@ public:
 			return true;
 		}
 
-		bool CSoundParametersInternal::operator == ( const CSoundParametersInternal& other ) const
+		bool operator == ( const CSoundParametersInternal& other ) const
 		{
 			if ( this == &other )
 				return true;

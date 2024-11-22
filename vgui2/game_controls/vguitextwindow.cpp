@@ -5,18 +5,18 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include <game_controls/VGUITextWindow.h>
+#include <game_controls/vguitextwindow.h>
 
 #include <vgui/IScheme.h>
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui_controls/ImageList.h>
 
 #include <vgui_controls/RichText.h>
 #include <vgui_controls/Button.h>
 
-#include <game_controls/IViewPort.h>
+#include <game_controls/iviewport.h>
 
 using namespace vgui;
 

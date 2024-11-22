@@ -19,7 +19,7 @@
 
 WeaponsResource gWR;
 
-void LoadHudTextures( CUtlDict< CHudTexture *, int >& list, char *psz );
+void LoadHudTextures( CUtlDict< CHudTexture *, int >& list, const char *psz );
 void FreeHudTextureList( CUtlDict< CHudTexture *, int >& list );
 
 static CHudTexture *FindHudTextureInDict( CUtlDict< CHudTexture *, int >& list, const char *psz )

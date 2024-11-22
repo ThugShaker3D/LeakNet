@@ -24,7 +24,6 @@
 #include "ivideomode.h"
 #include "igame.h"
 
-#define HWND int
 #define UINT unsigned int
 #define WPARAM int
 #define LPARAM int

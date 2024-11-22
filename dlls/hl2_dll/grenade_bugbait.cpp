@@ -185,7 +185,7 @@ void CGrenadeBugBait::BugBaitTouch( CBaseEntity *pOther )
 		pSporeExplosion->SetLocalOrigin( GetAbsOrigin() );
 		pSporeExplosion->m_flSpawnRate			= 1.0f;
 		pSporeExplosion->m_flParticleLifetime	= 2.0f;
-		pSporeExplosion->SetRenderColor( 0.0f, 0.5f, 0.25f, 0.15f );
+		pSporeExplosion->SetRenderColor( 0, 127, 64, 38 ); // OG: 0.0, 0.5, 0.25, 0.15
 
 		pSporeExplosion->m_flStartSize			= 0.0f;
 		pSporeExplosion->m_flEndSize			= 32.0f;

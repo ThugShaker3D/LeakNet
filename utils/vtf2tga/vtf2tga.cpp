@@ -30,7 +30,7 @@ static void Usage( void )
 int main( int argc, char **argv )
 {
 	SpewOutputFunc( VTF2TGAOutputFunc );
-	MathLib_Init( 2.2f, 2.2f, 0.0f, 1.0f, false, false, false, false );
+	MathLib_Init( 2.2f, 2.2f, 0.0f, 1.0f, false, false, false );
 	if( argc != 3 )
 	{
 		Usage();

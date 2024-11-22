@@ -5,7 +5,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "shaderlib/CShader.h"
+#include "shaderlib/cshader.h"
 
 DEFINE_FALLBACK_SHADER( WorldVertexTransition, WorldVertexTransition_DX6 )
 

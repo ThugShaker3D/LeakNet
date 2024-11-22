@@ -6,7 +6,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "proxyentity.h"
-#include "IClientRenderable.h"
+#include "iclientrenderable.h"
 
 //-----------------------------------------------------------------------------
 // Cleanup

@@ -21,7 +21,7 @@
 #include "c_weapon__stubs.h"
 #include "iinput.h"
 #include "ObjectControlPanel.h"
-#include <vgui/IVGUI.h>
+#include <vgui/IVGui.h>
 
 #define BUILD_ICON_SCALE			0.75
 
@@ -222,7 +222,7 @@ bool C_WeaponBuilder::IsBuildingObject( void )
 }
 
 #include "vgui_bitmapimage.h"
-#include "vgui_BitmapPanel.h"
+#include "vgui_bitmappanel.h"
 
 
 //-----------------------------------------------------------------------------

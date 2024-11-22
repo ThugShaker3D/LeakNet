@@ -189,7 +189,7 @@ bool FileSystem_Init( bool bUseEngineFileSystem )
 	if ( bUseEngineFileSystem )
 	{
 		// Ok, use the engine's file system.
-		g_pFullFileSystemModule = Sys_LoadModule( "filesystem_stdio" );
+		g_pFullFileSystemModule = Sys_LoadModule( "filesystem_stdio" DLL_EXT_STRING );
 		if ( !g_pFullFileSystemModule )
 			return false;
 
@@ -199,7 +199,7 @@ bool FileSystem_Init( bool bUseEngineFileSystem )
 			FileSystem_Term();
 			return false;
 		}
-	
+
 		g_pFileSystem = g_pFullFileSystem = (IFileSystem*)g_FullFileSystemFactory( FILESYSTEM_INTERFACE_VERSION, NULL );
 		if ( !g_pFileSystem )
 		{

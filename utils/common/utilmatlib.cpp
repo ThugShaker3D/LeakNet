@@ -33,31 +33,31 @@ void LoadMaterialSystemInterface( CreateInterfaceFn fileSystemFactory )
 		return;
 	
 	// materialsystem.dll should be in the path, it's in bin along with vbsp.
-	const char *pDllName = "materialsystem.dll";
+	const char *pDllName = "materialsystem" DLL_EXT_STRING;
 	HINSTANCE materialSystemDLLHInst;
 	materialSystemDLLHInst = LoadLibrary( pDllName );
 	if( !materialSystemDLLHInst )
 	{
-		Error( "Can't load MaterialSystem.dll\n" );
+		Error( "Can't load materialsystem%s\n", DLL_EXT_STRING );
 	}
 
-	CreateInterfaceFn clientFactory = Sys_GetFactory( "MaterialSystem.dll" );
+	CreateInterfaceFn clientFactory = Sys_GetFactory( "materialsystem" DLL_EXT_STRING );
 	if ( clientFactory )
 	{
 		g_pMaterialSystem = (IMaterialSystem *)clientFactory( MATERIAL_SYSTEM_INTERFACE_VERSION, NULL );
 		if ( !g_pMaterialSystem )
 		{
-			Error( "Could not get the material system interface from materialsystem.dll (" __FILE__ ")" );
+			Error( "Could not get the material system interface from materialsystem%s ( %s )", DLL_EXT_STRING, __FILE__ );
 		}
 	}
 	else
 	{
-		Error( "Could not find factory interface in library MaterialSystem.dll" );
+		Error( "Could not find factory interface in library materialsystem%s", DLL_EXT_STRING );
 	}
 
-	if (!g_pMaterialSystem->Init( "shaderapiempty.dll", 0, fileSystemFactory ))
+	if (!g_pMaterialSystem->Init( "shaderapiempty" DLL_EXT_STRING, 0, fileSystemFactory ))
 	{
-		Error( "Could not start the empty shader (shaderapiempty.dll)!" );
+		Error( "Could not start the empty shader (shaderapiempty%s)!", DLL_EXT_STRING );
 	}
 }
 

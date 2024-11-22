@@ -13,12 +13,12 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "PanelMetaClassMgr.h"
-#include <KeyValues.h>
+#include "panelmetaclassmgr.h"
+#include <keyvalues.h>
 #include <vgui_controls/Panel.h>
-#include "UtlDict.h"
+#include "utldict.h"
 #include "filesystem.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 //-----------------------------------------------------------------------------
 // Helper KeyValue parsing methods

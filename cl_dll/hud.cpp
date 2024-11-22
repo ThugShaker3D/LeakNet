@@ -26,10 +26,10 @@
 #include "in_buttons.h"
 #include <vgui_controls/Controls.h>
 #include <vgui/ISurface.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "itextmessage.h"
 #include "mempool.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "filesystem.h"
 #include <vgui_controls/AnimationController.h>
 
@@ -45,7 +45,7 @@ ConVar hud_autoreloadscript("hud_autoreloadscript", "0", FCVAR_ARCHIVE, "Automat
 //-----------------------------------------------------------------------------
 // Purpose: Parses the weapon txt files to get the sprites needed.
 //-----------------------------------------------------------------------------
-void LoadHudTextures( CUtlDict< CHudTexture *, int >& list, char *psz )
+void LoadHudTextures( CUtlDict< CHudTexture *, int >& list, const char *psz )
 {
 	KeyValues *pTemp, *pTextureSection;
 
@@ -100,76 +100,7 @@ void FreeHudTextureList( CUtlDict< CHudTexture *, int >& list )
 vgui::HFont g_hFontTrebuchet24 = vgui::INVALID_FONT;
 vgui::HFont g_hFontTrebuchet40 = vgui::INVALID_FONT;
 
-//=======================================================================================================================
-// Hud Element Visibility handling
-//=======================================================================================================================
-typedef struct hudelement_hidden_s
-{
-	char	*sElementName;
-	int		iHiddenBits;	// Bits in which this hud element is hidden
-} hudelement_hidden_t;
-
-hudelement_hidden_t sHudHiddenArray[] =
-{
-	{ "CHudHealth", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD | HIDEHUD_NEEDSUIT },
-	{ "CHudWeaponSelection", HIDEHUD_WEAPONS | HIDEHUD_NEEDSUIT | HIDEHUD_PLAYERDEAD },
-	{ "CHudHistoryResource", HIDEHUD_MISCSTATUS },
-	{ "CHudTrain", HIDEHUD_MISCSTATUS },
-	{ "ScorePanel", 0 },
-	{ "CVProfPanel", 0 },
-	{ "CBudgetPanel", 0 },
-	{ "CPDumpPanel", 0 },
-	{ "CHudMOTD", 0 },
-	{ "CHudMessage", 0 },
-	{ "CHudMenu", HIDEHUD_MISCSTATUS },
-	{ "CHudChat", HIDEHUD_CHAT },
-	{ "CHudDeathNotice", HIDEHUD_MISCSTATUS },
-	{ "CHudCloseCaption", 0 },  // Never hidden if needed
-	{ "CHudAnimationInfo", 0 }, // For debugging, never hidden if visible
-	{ "CHudDamageIndicator", HIDEHUD_HEALTH },
-
-	// HL2 hud elements
-	{ "CHudBattery", HIDEHUD_HEALTH | HIDEHUD_NEEDSUIT },
-	{ "CHudSuitPower", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD | HIDEHUD_NEEDSUIT },
-	{ "CHudFlashlight", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD | HIDEHUD_NEEDSUIT },
-	{ "CHudGeiger", HIDEHUD_HEALTH },
-	{ "CHudAmmo", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD | HIDEHUD_NEEDSUIT },
-	{ "CHudSecondaryAmmo", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD | HIDEHUD_NEEDSUIT },
-	{ "CHudZoom", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD | HIDEHUD_NEEDSUIT },
-	{ "CHUDQuickInfo", 0 },
-
-	// TF2 hud elements
-	{ "CHudResources", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD },
-	{ "CHudResourcesPickup", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD },
-	{ "CTargetID", HIDEHUD_MISCSTATUS },
-	{ "CHudOrderList", HIDEHUD_MISCSTATUS | HIDEHUD_PLAYERDEAD },
-	{ "CHudObjectStatuses", HIDEHUD_MISCSTATUS | HIDEHUD_PLAYERDEAD },
-	{ "CHudEMP", HIDEHUD_HEALTH },
-	{ "CHudMortar", HIDEHUD_PLAYERDEAD },
-	{ "CHudWeaponFlashHelper", HIDEHUD_MISCSTATUS | HIDEHUD_PLAYERDEAD },
-	{ "CVehicleRoleHudElement", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD },
-	{ "CHudTimer", HIDEHUD_MISCSTATUS },
-	{ "CHudVehicleHealth", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD },
-	{ "CMinimapPanel", 0 },
-
-	{ "CHudAmmoPrimary", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD },
-	{ "CHudAmmoPrimaryClip", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD },
-	{ "CHudAmmoSecondary", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD },
-
-	{ "CHudVehicle", HIDEHUD_PLAYERDEAD },
-	{ "CHudCrosshair", HIDEHUD_PLAYERDEAD },
-	{ "CHudWeapon", HIDEHUD_PLAYERDEAD | HIDEHUD_WEAPONS },
-	{ "CHudProgressBar", HIDEHUD_PLAYERDEAD | HIDEHUD_WEAPONS },
-	
-	// Counter-Strike hud elements.
-	{ "CHudRoundTimer", 0 },
-	{ "CHudAccount", HIDEHUD_PLAYERDEAD },
-	{ "CHudShoppingCart", HIDEHUD_PLAYERDEAD },
-	{ "CHudC4", HIDEHUD_PLAYERDEAD },
-	{ "CHudArmor", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD },
-
-	{ NULL, 0 },
-};
+//{ "CHudObjectStatuses", HIDEHUD_MISCSTATUS | HIDEHUD_PLAYERDEAD }
 
 ConVar hidehud( "hidehud", "0", 0 );
 
@@ -307,8 +238,8 @@ void CHud::Init( void )
 	CUtlDict< CHudTexture *, int >	textureList;
 
 	// check to see if we have sprites for this res; if not, step down
-	LoadHudTextures( textureList, VarArgs("scripts/hud_textures.txt" ) );
-	LoadHudTextures( textureList, VarArgs("scripts/mod_textures.txt" ) );
+	LoadHudTextures( textureList, "scripts/hud_textures.txt" );
+	LoadHudTextures( textureList, "scripts/mod_textures.txt" );
 
 	int c = textureList.Count();
 	for ( int index = 0; index < c; index++ )
@@ -398,12 +329,12 @@ CHud::~CHud()
 	m_Icons.Purge();
 }
 
-void CHudTexture::DrawSelf( int x, int y, Color& clr ) const
+void CHudTexture::DrawSelf( int x, int y, const Color& clr ) const
 {
 	DrawSelf( x, y, Width(), Height(), clr );
 }
 
-void CHudTexture::DrawSelf( int x, int y, int w, int h, Color& clr ) const
+void CHudTexture::DrawSelf( int x, int y, int w, int h, const Color& clr ) const
 {
 	if ( textureId == -1 )
 		return;
@@ -414,7 +345,7 @@ void CHudTexture::DrawSelf( int x, int y, int w, int h, Color& clr ) const
 		texCoords[ 0 ], texCoords[ 1 ], texCoords[ 2 ], texCoords[ 3 ] );
 }
 
-void CHudTexture::DrawSelfCropped( int x, int y, int cropx, int cropy, int cropw, int croph, Color& clr ) const
+void CHudTexture::DrawSelfCropped( int x, int y, int cropx, int cropy, int cropw, int croph, const Color& clr ) const
 {
 	if ( textureId == -1 )
 		return;
@@ -535,8 +466,8 @@ void CHud::RefreshHudTextures()
 	CUtlDict< CHudTexture *, int >	textureList;
 
 	// check to see if we have sprites for this res; if not, step down
-	LoadHudTextures( textureList, VarArgs("scripts/hud_textures.txt" ) );
-	LoadHudTextures( textureList, VarArgs("scripts/mod_textures.txt" ) );
+	LoadHudTextures( textureList, "scripts/hud_textures.txt" );
+	LoadHudTextures( textureList, "scripts/mod_textures.txt" );
 
 	int c = textureList.Count();
 	for ( int index = 0; index < c; index++ )
@@ -597,7 +528,7 @@ CHudElement *CHud::FindElement( const char *pName )
 {
 	for ( int i = 0; i < m_HudList.Size(); i++ )
 	{
-		if ( _stricmp( m_HudList[i]->GetName(), pName ) == 0 )
+		if ( Q_stricmp( m_HudList[i]->GetName(), pName ) == 0 )
 			return m_HudList[i];
 	}
 
@@ -615,23 +546,6 @@ void CHud::AddHudElement( CHudElement *pHudElement )
 	m_HudList.AddToTail( pHudElement );
 
 	pHudElement->SetNeedsRemove( true );
-
-	// Set the hud element's visibility
-	int i = 0;
-	while ( sHudHiddenArray[i].sElementName )
-	{
-		if ( !strcmp( sHudHiddenArray[i].sElementName, pHudElement->GetName() ) )
-		{
-			pHudElement->SetHiddenBits( sHudHiddenArray[i].iHiddenBits );
-			return;
-		}
-
-		i++;
-	}
-
-	// Couldn't find the hud element's entry in the hidden array
-	// Add an entry for your new hud element to the sHudHiddenArray array at the top of this file.
-	Assert( 0 );
 }
 
 //-----------------------------------------------------------------------------

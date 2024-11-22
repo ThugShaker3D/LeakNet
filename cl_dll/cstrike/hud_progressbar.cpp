@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include "hudelement.h"
 #include <vgui_controls/Panel.h>
-#include <vgui/isurface.h>
+#include <vgui/ISurface.h>
 #include "c_cs_player.h"
 #include "clientmode_csnormal.h"
 #include "weapon_c4.h"
@@ -36,6 +36,8 @@ CHudProgressBar::CHudProgressBar( const char *name ) :
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+
+	SetHiddenBits( HIDEHUD_PLAYERDEAD | HIDEHUD_WEAPONS );
 
 	SetPaintBorderEnabled( false );
 	SetPaintBackgroundEnabled( false );

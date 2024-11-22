@@ -47,7 +47,7 @@ public:
 	virtual int		GetWeight( void );
 
 	virtual const char *GetViewModel( int viewmodelindex = 0 );
-	virtual char	   *GetDeathNoticeName( void );
+	virtual const char	   *GetDeathNoticeName( void );
 	virtual float	GetDefaultAnimSpeed( void );
 
 	// All predicted weapons need to implement and return true

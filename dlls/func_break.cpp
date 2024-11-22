@@ -32,35 +32,65 @@ extern Vector		g_vecAttackDir;
 // Just add more items to the bottom of this array and they will automagically be supported
 // This is done instead of just a classname in the FGD so we can control which entities can
 // be spawned, and still remain fairly flexible
+#if defined( HL1_DLL )
+// Half-Life 1 spawn objects!
 const char *CBreakable::pSpawnObjects[] =
 {
 	NULL,						// 0
 	"item_battery",				// 1
 	"item_healthkit",			// 2
-	"item_box_srounds"			// 3
-	"item_large_box_srounds"	// 4
-	"item_box_mrounds"			// 5
-	"item_large_box_mrounds"	// 6
-	"item_box_lrounds"			// 7
-	"item_large_box_lrounds"	// 8
-	"item_box_buckshot"			// 9
-	"item_flare_round"			// 10
-	"item_box_flare_rounds"		// 11
-	"item_ml_grenade"			// 12
-	"item_ar2_grenade"			// 13
-	"item_box_sniper_rounds"	// 14
-	"weapon_iceaxe"				// 15
-	"weapon_stunstick"			// 16
-	"weapon_ar1"				// 17
-	"weapon_ar2"				// 18
-	"weapon_hmg1"				// 19
-	"weapon_rpg"				// 20
-	"weapon_smg1"				// 21
-	"weapon_smg2"				// 22
-	"weapon_slam"				// 23
-	"weapon_shotgun"			// 24
+	"weapon_glock",				// 3
+	"ammo_9mmclip",				// 4
+	"weapon_mp5",				// 5
+	"ammo_9mmAR",				// 6
+	"ammo_ARgrenades",			// 7
+	"weapon_shotgun",			// 8
+	"ammo_buckshot",			// 9
+	"weapon_crossbow",			// 10
+	"ammo_crossbow",			// 11
+	"weapon_357",				// 12
+	"ammo_357",					// 13
+	"weapon_rpg",				// 14
+	"ammo_rpgclip",				// 15
+	"ammo_gaussclip",			// 16
+	"weapon_handgrenade",		// 17
+	"weapon_tripmine",			// 18
+	"weapon_satchel",			// 19
+	"weapon_snark",				// 20
+	"weapon_hornetgun"			// 21
+};
+#else
+// Half-Life 2 spawn objects!
+const char *CBreakable::pSpawnObjects[] =
+{
+	NULL,						// 0
+	"item_battery",				// 1
+	"item_healthkit",			// 2
+	"item_box_srounds",			// 3
+	"item_large_box_srounds",	// 4
+	"item_box_mrounds",			// 5
+	"item_large_box_mrounds",	// 6
+	"item_box_lrounds",			// 7
+	"item_large_box_lrounds",	// 8
+	"item_box_buckshot",		// 9
+	"item_flare_round",			// 10
+	"item_box_flare_rounds",	// 11
+	"item_ml_grenade",			// 12
+	"item_ar2_grenade",			// 13
+	"item_box_sniper_rounds",	// 14
+	"weapon_iceaxe",			// 15
+	"weapon_stunstick",			// 16
+	"weapon_ar1",				// 17
+	"weapon_ar2",				// 18
+	"weapon_hmg1",				// 19
+	"weapon_rpg",				// 20
+	"weapon_smg1",				// 21
+	"weapon_smg2",				// 22
+	"weapon_slam",				// 23
+	"weapon_shotgun",			// 24
 	"weapon_molotov"			// 25
 };
+#endif
 
 LINK_ENTITY_TO_CLASS( func_breakable, CBreakable );
 BEGIN_DATADESC( CBreakable )
@@ -303,7 +333,7 @@ void CBreakable::DamageSound( void )
 {
 	int pitch;
 	float fvol;
-	char *soundname = NULL;
+	const char *soundname = NULL;
 	int material = m_Material;
 
 //	if (random->RandomInt(0,1))

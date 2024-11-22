@@ -12,7 +12,7 @@
 //=============================================================================
 
 #include "materialsystem/imesh.h"
-#include "materialsystem/ITexture.h"
+#include "materialsystem/itexture.h"
 
 //=============================================================================
 // 

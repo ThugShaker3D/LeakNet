@@ -8,12 +8,12 @@
 #include "cbase.h"
 
 #include "tf_player.h"
-#include "Env_Meteor.h"
+#include "env_meteor.h"
 #include "entitylist.h"
 #include "vphysics_interface.h"
 #include "vstdlib/strtools.h"
 #include "mapdata_shared.h"
-#include "sharedinterface.h"
+#include "sharedInterface.h"
 #include "skycamera.h"
 #include "ispatialpartition.h"
 #include "gameinterface.h"
@@ -161,7 +161,7 @@ IMPLEMENT_SERVERCLASS_ST_NOBASE( CEnvMeteorSpawner, DT_EnvMeteorSpawner )
 END_SEND_TABLE()
 
 // Meteor Models
-char *strResourceMeteorModels[2] =
+const char *strResourceMeteorModels[2] =
 {
 	"models/props/common/meteorites/meteor04.mdl",
 	"models/props/common/meteorites/meteor05.mdl",
@@ -539,7 +539,7 @@ void CEnvMeteor::MeteorWorldThink( void )
 //				NDebugOverlay::Box( vecImpactPoint, m_vecMin, m_vecMax, 0, 255, 0, 0, 5 );
 
 				//Iterate on all entities in the vicinity.
-				for ( CEntitySphereQuery sphere( vecImpactPoint, m_Meteor.GetDamageRadius() ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+				for ( CEntitySphereQuery sphere( vecImpactPoint, m_Meteor.GetDamageRadius() ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 				{
 					// Get distance to object and use it as a scale value.
 					Vector vecSegment;

@@ -15,7 +15,7 @@
 #include "buttons.h"
 
 void PlayLockSounds( CBaseEntity *pEdict, locksound_t *pls, int flocked, int fbutton );
-char *ButtonSound( int sound );				// get string of button sound number
+const char *ButtonSound( int sound );				// get string of button sound number
 
 
 #define SF_BUTTON_DONTMOVE			1
@@ -74,7 +74,7 @@ LINK_ENTITY_TO_CLASS( func_button, CBaseButton );
 
 void CBaseButton::Precache( void )
 {
-	char *pszSound;
+	const char *pszSound;
 
 	// get door button sounds, for doors which require buttons to open
 	if (m_bLockedSound)
@@ -291,7 +291,7 @@ int CBaseButton::OnTakeDamage( const CTakeDamageInfo &info )
 
 void CBaseButton::Spawn( )
 { 
-	char  *pszSound;
+	const char  *pszSound;
 
 	//----------------------------------------------------
 	//determine sounds for buttons
@@ -387,9 +387,9 @@ bool CBaseButton::CreateVPhysics()
 // Input  : sound - index of sound to look up.
 // Output : Returns a pointer to the corresponding sound file.
 //-----------------------------------------------------------------------------
-char *ButtonSound( int sound )
+const char *ButtonSound( int sound )
 { 
-	char *pszSound;
+	const char *pszSound;
 
 	switch ( sound )
 	{
@@ -699,7 +699,7 @@ LINK_ENTITY_TO_CLASS( func_rot_button, CRotButton );
 
 void CRotButton::Spawn( void )
 {
-	char *pszSound;
+	const char *pszSound;
 	//----------------------------------------------------
 	//determine sounds for buttons
 	//a sound of 0 should not make a sound
@@ -870,7 +870,7 @@ void CMomentaryRotButton::Spawn( void )
 
 	if ( HasSpawnFlags( SF_BUTTON_USE_ACTIVATES ) )
 	{
-		char *pszSound = ButtonSound( m_sounds );
+		const char *pszSound = ButtonSound( m_sounds );
 		enginesound->PrecacheSound(pszSound);
 		m_sNoise = AllocPooledString(pszSound);
 		m_lastUsed	= 0;

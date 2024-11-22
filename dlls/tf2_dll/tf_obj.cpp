@@ -26,12 +26,12 @@
 #include "tf_obj_sentrygun.h"
 #include "tf_obj_powerpack.h"
 #include "tf_shareddefs.h"
-#include "VGuiScreen.h"
+#include "vguiscreen.h"
 #include "resource_chunk.h"
 #include "hierarchy.h"
 #include "tf_func_construction_yard.h"
 #include "tf_func_no_build.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "team_messages.h"
 #include "info_act.h"
 #include "info_vehicle_bay.h"
@@ -335,10 +335,10 @@ void CBaseObject::SpawnControlPanels()
 
 	// If we're attached to an entity, spawn control panels on it instead of use
 	CBaseAnimating *pEntityToSpawnOn = this;
-	char *pOrgLL = "controlpanel%d_ll";
-	char *pOrgUR = "controlpanel%d_ur";
-	char *pAttachmentNameLL = pOrgLL;
-	char *pAttachmentNameUR = pOrgUR;
+	const char *pOrgLL = "controlpanel%d_ll";
+	const char *pOrgUR = "controlpanel%d_ur";
+	const char *pAttachmentNameLL = pOrgLL;
+	const char *pAttachmentNameUR = pOrgUR;
 	if ( IsBuiltOnAttachment() )
 	{
 		pEntityToSpawnOn = dynamic_cast<CBaseAnimating*>((CBaseEntity*)m_hBuiltOnEntity.Get());
@@ -1035,7 +1035,7 @@ bool CBaseObject::VerifyCorner( const Vector &vBottomCenter, float xOffset, floa
 //-----------------------------------------------------------------------------
 // Purpose: Check under a build point to ensure it's buildable on
 //-----------------------------------------------------------------------------
-bool CBaseObject::CheckBuildPoint( Vector vecPoint, Vector &vecTrace, Vector *vecOutPoint )
+bool CBaseObject::CheckBuildPoint( Vector vecPoint, const Vector &vecTrace, Vector *vecOutPoint )
 {
 	trace_t tr;
 
@@ -1889,7 +1889,7 @@ bool CBaseObject::PassDamageOntoChildren( const CTakeDamageInfo &info, float *fl
 		CBaseObject *pObject = dynamic_cast<CBaseObject*>(pEntity);
 		if ( !pObject || !pObject->IsDying() )
 		{
-			char* szInflictor = "unknown";
+			const char* szInflictor = "unknown";
 			if( info.GetInflictor() )
 				szInflictor = (char*)info.GetInflictor()->GetClassname();
 
@@ -2063,7 +2063,7 @@ int CBaseObject::OnTakeDamage( const CTakeDamageInfo &info )
 	}
 
 	{
-		char* szInflictor = "unknown";
+		const char* szInflictor = "unknown";
 		if( info.GetInflictor() )
 			szInflictor = (char*)info.GetInflictor()->GetClassname();
 

@@ -51,7 +51,7 @@
 // available for the program to use
 typedef struct engineparms_s
 {
-	char			*basedir;		// Base / Mod game directory
+	const char			*basedir;		// Base / Mod game directory
 	int				argc;
 	char			**argv;
 	void			*membase;
@@ -74,8 +74,8 @@ extern	double		realtime;			// not bounded in any way, changed at
 										// start of every frame, never reset
 extern qboolean		isDedicated;
 
-void Host_Error (char *error, ...);
-void Host_EndGame (char *message, ...);
+void Host_Error (const char *error, ...);
+void Host_EndGame (const char *message, ...);
 
 // user message
 #define MAX_USER_MSG_DATA 192

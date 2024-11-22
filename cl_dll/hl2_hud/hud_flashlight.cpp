@@ -52,6 +52,8 @@ CHudFlashlight::CHudFlashlight( const char *pElementName ) : CHudElement( pEleme
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+	SetHiddenBits( HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD | HIDEHUD_NEEDSUIT );
+
 	m_bFlashlightOn = true;
 }
 
@@ -96,7 +98,7 @@ void CHudFlashlight::Paint()
 	SetFlashlightState( pPlayer->IsEffectActive( EF_DIMLIGHT ) );
 
 	// draw our name
-	wchar_t *text = L"FLASHLIGHT: ON";
+	const wchar_t *text = L"FLASHLIGHT: ON";
 	if (!m_bFlashlightOn)
 	{
 		text = L"FLASHLIGHT: OFF";
@@ -105,7 +107,7 @@ void CHudFlashlight::Paint()
 	surface()->DrawSetTextFont(m_hTextFont);
 	surface()->DrawSetTextColor(m_TextColor);
 	surface()->DrawSetTextPos(text_xpos, text_ypos);
-	for (wchar_t *wch = text; *wch != 0; wch++)
+	for (const wchar_t *wch = text; *wch != 0; wch++)
 	{
 		surface()->DrawUnicodeChar(*wch);
 	}

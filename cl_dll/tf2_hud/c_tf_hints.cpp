@@ -17,9 +17,9 @@
 #include "c_order.h"
 #include "c_basetfplayer.h"
 #include "weapon_selection.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "c_weapon_builder.h"
-#include "vguimatsurface/IMatSystemSurface.h"
+#include "VGuiMatSurface/IMatSystemSurface.h"
 #include "c_tf_hints.h"
 #include "c_hint_events.h"
 #include "c_tf_hintmanager.h"
@@ -813,6 +813,8 @@ CHudWeaponFlashHelper::CHudWeaponFlashHelper( const char *name )
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+
+	SetHiddenBits( HIDEHUD_MISCSTATUS | HIDEHUD_PLAYERDEAD );
 
 	m_bFlashing = false;
 	m_pWeaponSelection = NULL;

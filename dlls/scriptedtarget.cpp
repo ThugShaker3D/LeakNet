@@ -214,7 +214,7 @@ CBaseEntity* CScriptedTarget::FindEntity( void )
 	CBaseEntity*	pNearestEnt		= NULL;
 	CBaseEntity*	pTestEnt		= NULL;
 
-	for ( CEntitySphereQuery sphere( GetAbsOrigin(), m_flRadius ); pTestEnt = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( GetAbsOrigin(), m_flRadius ); (pTestEnt = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		if (pTestEnt->GetFlags() & FL_NPC)
 		{

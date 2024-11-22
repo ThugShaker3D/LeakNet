@@ -12,8 +12,9 @@
 
 #include <assert.h>
 #include <ctype.h>
+#include <wctype.h>
 #include <stdio.h>
-#include <UtlVector.h>
+#include <utlvector.h>
 
 #include <vgui/Cursor.h>
 #include <vgui/IInput.h>
@@ -22,7 +23,7 @@
 #include <vgui/ISurface.h>
 #include <vgui/ILocalize.h>
 #include <vgui/IPanel.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/MouseCode.h>
 
 #include <vgui_controls/Menu.h>
@@ -3014,7 +3015,7 @@ void TextEntry::GetText(wchar_t *wbuf, int bufLen)
 	if (m_TextStream.Count())
 	{
 		wcsncpy(wbuf, m_TextStream.Base(), bufLen);
-		int terminator = __min(len, bufLen);
+		int terminator = min(len, bufLen);
 		wbuf[terminator] = 0;
 	}
 	else
@@ -3088,7 +3089,7 @@ void TextEntry::OnSetText(const wchar_t *text)
 void TextEntry::OnSetState(int state)
 {
 	char buf[64];
-	_snprintf(buf, sizeof(buf), "%d", state);
+	Q_sprintf_safe(buf, "%d", state);
 	SetText(buf);
 }
 
@@ -3125,7 +3126,7 @@ void TextEntry::GetSettings( KeyValues *outResourceData )
 const char *TextEntry::GetDescription()
 {
 	static char buf[1024];
-	_snprintf(buf, sizeof(buf), "%s, bool textHidden, bool editable, bool NumericInputOnly", BaseClass::GetDescription());
+	Q_sprintf_safe(buf, "%s, bool textHidden, bool editable, bool NumericInputOnly", BaseClass::GetDescription());
 	return buf;
 }
 

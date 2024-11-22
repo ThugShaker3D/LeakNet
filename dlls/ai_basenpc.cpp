@@ -2033,7 +2033,7 @@ CBaseEntity *CAI_BaseNPC::EyeLookTarget( void )
 
 		CBaseEntity *pEntity = NULL;
 
-		for ( CEntitySphereQuery sphere( GetAbsOrigin(), 1024, 0 ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+		for ( CEntitySphereQuery sphere( GetAbsOrigin(), 1024, 0 ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 		{
 			if (pEntity == this)
 			{
@@ -3945,7 +3945,7 @@ bool CAI_BaseNPC::IsActivityMovementPhased( Activity activity )
 //=========================================================
 // SetSequenceByName
 //=========================================================
-void CAI_BaseNPC::SetSequenceByName ( char *szSequence )
+void CAI_BaseNPC::SetSequenceByName ( const char *szSequence )
 {
 	int	iSequence;
 
@@ -5341,7 +5341,7 @@ void CAI_BaseNPC::DrawDebugGeometryOverlays(void)
 				{
 					float	r,g,b;
 					char	debugText[255];
-					debugText[0] = NULL;
+					debugText[0] = '\0';
 
 					if (npcEnemy == GetEnemy())
 					{
@@ -5473,18 +5473,18 @@ int CAI_BaseNPC::DrawDebugTextOverlays(void)
 		Q_strncpy(tempstr,"Squad: ",sizeof(tempstr));
 		if (m_pSquad)
 		{
-			strncat(tempstr,m_pSquad->GetName(),sizeof(tempstr));
+			Q_strncat(tempstr,m_pSquad->GetName(),sizeof(tempstr));
 
 			if( m_pSquad->GetLeader() == this )
 			{
-				strncat(tempstr," (LEADER)",sizeof(tempstr));
+				Q_strncat(tempstr," (LEADER)",sizeof(tempstr));
 			}
 
-			strncat(tempstr,"\n",sizeof(tempstr));
+			Q_strncat(tempstr,"\n",sizeof(tempstr));
 		}
 		else
 		{
-			strncat(tempstr," - \n",sizeof(tempstr));
+			Q_strncat(tempstr," - \n",sizeof(tempstr));
 		}
 		NDebugOverlay::EntityText(entindex(),text_offset,tempstr,0);
 		text_offset++;
@@ -5495,13 +5495,13 @@ int CAI_BaseNPC::DrawDebugTextOverlays(void)
 		{
 			if (GetEnemy()->GetEntityName() != NULL_STRING)
 			{
-				strcat(tempstr,STRING(GetEnemy()->GetEntityName()));
-				strcat(tempstr,"\n");
+				Q_strncat(tempstr,STRING(GetEnemy()->GetEntityName()),sizeof(tempstr));
+				Q_strncat(tempstr,"\n",sizeof(tempstr));
 			}
 			else
 			{
-				strcat(tempstr,STRING(GetEnemy()->m_iClassname));
-				strcat(tempstr,"\n");
+				Q_strncat(tempstr,STRING(GetEnemy()->m_iClassname),sizeof(tempstr));
+				Q_strncat(tempstr,"\n",sizeof(tempstr));
 			}
 		}
 		else
@@ -6028,7 +6028,7 @@ Vector CAI_BaseNPC::GetActualShootTrajectory( const Vector &shootOrigin )
 
 	return shotDir;
 }
-#endif HL2_DLL
+#endif // HL2_DLL
 
 //-----------------------------------------------------------------------------
 
@@ -6510,7 +6510,7 @@ bool CAI_BaseNPC::ChooseEnemy ( void )
 //=========================================================
 // DropItem - dead npc drops named item
 //=========================================================
-CBaseEntity *CAI_BaseNPC::DropItem ( char *pszItemName, Vector vecPos, QAngle vecAng )
+CBaseEntity *CAI_BaseNPC::DropItem ( const char *pszItemName, Vector vecPos, QAngle vecAng )
 {
 	if ( !pszItemName )
 	{

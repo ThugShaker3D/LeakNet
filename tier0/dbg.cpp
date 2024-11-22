@@ -101,6 +101,8 @@ SpewRetval_t DefaultSpewFunc( SpewType_t type, char const *pMsg )
 
 static SpewOutputFunc_t   s_SpewOutputFunc = DefaultSpewFunc;
 
+static AssertFailedNotifyFunc_t s_AssertFailedNotifyFunc = NULL;
+
 static char const*	s_pFileName;
 static int			s_Line;
 static SpewType_t	s_SpewType;
@@ -155,7 +157,7 @@ SpewRetval_t  _SpewMessage( SpewType_t spewType, char const* pMsgFormat, va_list
 	int tempLen = 0;
 
 	/* Printf the file and line for warning + assert only... */
-	if ((spewType == SPEW_ASSERT) )
+	if ( spewType == SPEW_ASSERT )
 	{
 		tempLen = sprintf( pTempBuffer, "%s (%d) : ", s_pFileName, s_Line );
 		if ( tempLen < 0 )
@@ -172,7 +174,7 @@ SpewRetval_t  _SpewMessage( SpewType_t spewType, char const* pMsgFormat, va_list
 	 len += tempLen;
 
 	// Add \n for warning and assert
-	if ((spewType == SPEW_ASSERT) )
+	if ( spewType == SPEW_ASSERT )
 	{
 		tempLen = sprintf( &pTempBuffer[len], "\n" );
 		if ( tempLen < 0 )
@@ -457,4 +459,21 @@ void* Plat_SimpleLog( const char* file, int line )
 	fclose(f);
 
 	return NULL;
+}
+
+//-----------------------------------------------------------------------------
+// Sets an assert failed notify handler
+//-----------------------------------------------------------------------------
+void SetAssertFailedNotifyFunc( AssertFailedNotifyFunc_t func )
+{
+	s_AssertFailedNotifyFunc = func;
+}
+
+//-----------------------------------------------------------------------------
+// Calls the assert failed notify handler if one has been set
+//-----------------------------------------------------------------------------
+void CallAssertFailedNotifyFunc( const char *pchFile, int nLine, const char *pchMessage )
+{
+	if ( s_AssertFailedNotifyFunc )
+		s_AssertFailedNotifyFunc( pchFile, nLine, pchMessage );
 }

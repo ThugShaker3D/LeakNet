@@ -65,18 +65,18 @@ struct MaterialCacheEntry_t
 //-----------------------------------------------------------------------------
 static void LoadMaterialSystemInterface( void )
 {
-    char dllName[1024];
-    
-	materialSystemDLLHInst = LoadLibrary( "materialsystem.dll" );
+	char dllName[1024];
+
+	materialSystemDLLHInst = LoadLibrary( "materialsystem" DLL_EXT_STRING );
 	if ( !materialSystemDLLHInst )
 	{
-		Msg( mwError,"Can't load MaterialSystem.dll" );
-        return;
+		Msg( mwError,"Can't load materialsystem%s", DLL_EXT_STRING );
+		return;
 	}
 
 	GetModuleFileName(materialSystemDLLHInst, dllName, sizeof(dllName));
-	
-	g_MaterialSystemFactory = Sys_GetFactory( "materialsystem.dll" );
+
+	g_MaterialSystemFactory = Sys_GetFactory( "materialsystem" DLL_EXT_STRING );
 	if ( g_MaterialSystemFactory )
 	{
 		g_pMaterialSystemInterface = (IMaterialSystem *)g_MaterialSystemFactory( MATERIAL_SYSTEM_INTERFACE_VERSION, NULL );
@@ -91,8 +91,8 @@ static void LoadMaterialSystemInterface( void )
 		Msg( mwError, "Could not find factory interface in library %s", dllName );
 		return;
 	}
-	
-    g_bMaterialSystemLoaded = true;
+
+	g_bMaterialSystemLoaded = true;
 }
 
 

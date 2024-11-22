@@ -82,7 +82,7 @@ void Draw_DecalSetName( int decal, char *name )
 // called from cl_parse.cpp
 // find the server side decal id given it's name.
 // used for save/restore
-int Draw_DecalIndexFromName( char *name )
+int Draw_DecalIndexFromName( const char *name )
 {
 	int lookup = g_DecalDictionary.Find( name );
 	if ( lookup == g_DecalDictionary.InvalidIndex() )

@@ -23,13 +23,13 @@ VString::~VString()
 
 int VString::Strcmp(const char *pStr)
 {
-	return strcmp(m_pStr, pStr);
+	return Q_strcmp(m_pStr, pStr);
 }
 
 
 int VString::Stricmp(const char *pStr)
 {
-	return _stricmp(m_pStr, pStr);
+	return Q_stricmp(m_pStr, pStr);
 }
 
 
@@ -37,11 +37,11 @@ bool VString::CopyString(const char *pStr)
 {
 	FreeString();
 
-	m_pStr = (char*)malloc(strlen(pStr)+1);
+	m_pStr = (char*)malloc(Q_strlen(pStr)+1);
 	if(!m_pStr)
 		return false;
 
-	strcpy(m_pStr, pStr);
+	Q_strcpy(m_pStr, pStr);
 	return true;
 }
 

@@ -9,11 +9,11 @@
 #define COUNTERSTRIKEVIEWPORT_H
 
 // viewport interface for the rest of the dll
-#include "vgui/ICstrikeViewPortMsgs.h"
+#include "VGUI/icstrikeviewportmsgs.h"
 
 #include <game_controls/vgui_TeamFortressViewport.h>
 #include "cs_shareddefs.h"
-#include "basemodviewport.h"
+#include "BaseModViewport.h"
 
 
 using namespace vgui;

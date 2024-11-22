@@ -20,11 +20,6 @@
 #include "tier0/platform.h"
 #include "tier0/vcr_shared.h"
 
-#ifdef _LINUX
-void BuildCmdLine( int argc, char **argv );
-static char *GetCommandLine();
-#endif
-
 // Enclose lines of code in this if you don't want anything in them written to or read from the VCR file.
 #define NOVCR(x)	\
 {\

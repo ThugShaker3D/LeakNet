@@ -252,11 +252,11 @@ void	Netchan_Transmit (netchan_t *chan, int lengthInBytes, byte *data);
 void	Netchan_TransmitBits (netchan_t *chan, int lengthInBits, byte *data);
 // Send unsequenced messages
 void	Netchan_OutOfBand (netsrc_t sock, netadr_t adr, int length, byte *data);
-void	Netchan_OutOfBandPrint (netsrc_t sock, netadr_t adr, char *format, ...);
+void	Netchan_OutOfBandPrint (netsrc_t sock, netadr_t adr, const char *format, ...);
 // Take buffer/file/filebuffer and create fragments for it
 void	Netchan_CreateFragments( qboolean server, netchan_t *chan, bf_write *msg );
-int		Netchan_CreateFileFragments( qboolean server, netchan_t *chan, char *filename );
-void	Netchan_CreateFileFragmentsFromBuffer ( qboolean server, netchan_t *chan, char *filename, unsigned char *pbuf, int size );
+int		Netchan_CreateFileFragments( qboolean server, netchan_t *chan, const char *filename );
+void	Netchan_CreateFileFragmentsFromBuffer ( qboolean server, netchan_t *chan, const char *filename, unsigned char *pbuf, int size );
 // Force fragments into ready queue
 void	Netchan_FragSend( netchan_t *chan );
 // Update download/upload slider

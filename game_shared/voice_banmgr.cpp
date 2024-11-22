@@ -8,7 +8,7 @@
 #include <string.h>
 #include <stdio.h>
 #include "voice_banmgr.h"
-#include "FileSystem.h"
+#include "filesystem.h"
 #include "cdll_client_int.h"
 
 #define BANMGR_FILEVERSION	1

@@ -4,11 +4,14 @@
 //
 // $NoKeywords: $
 //=============================================================================
-#include <windows.h>
 
-#include "FileSystem.h"
+#if defined( WIN32 )
+#include <windows.h>
+#include <io.h>
+#endif
+
+#include "filesystem.h"
 #include "string.h"
-#include <io.h> 
 #include "tier0/dbg.h"
 #include "winquake.h"
 #include "vgui_int.h"
@@ -18,7 +21,7 @@
 #include "console.h"
 #include "gl_matsysiface.h"
 #include "cdll_engine_int.h"
-#include "EngineStats.h"
+#include "enginestats.h"
 #include "demo.h"
 #include "sys_dll.h"
 #include "sound.h"
@@ -40,8 +43,8 @@
 #include <GameUI/IGameConsole.h>
 
 // interface to expose vgui root panels
-#include <IEngineVGUI.h>
-#include "vguimatsurface/IMatSystemSurface.h"
+#include <ienginevgui.h>
+#include "VGuiMatSurface/IMatSystemSurface.h"
 
 #include <common.h> // COM_*
 #include "sysexternal.h" // Sys_Error
@@ -52,7 +55,7 @@
 // note that GameUI project uses ..\public\vgui and ..\public\vgui_controls, not ..\utils\vgui\include
 #include <vgui/VGUI.h>
 #include <vgui/Cursor.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/ILocalize.h>
 #include <vgui/IPanel.h>
 #include <vgui/IScheme.h>
@@ -65,8 +68,8 @@
 #include <vgui_controls/Menu.h>
 #include <vgui_controls/PHandle.h>
 
-#include "IVGuiModule.h"
-#include "vgui_BaseUI_Interface.h"
+#include "IVguiModule.h"
+#include "vgui_baseui_interface.h"
 //#include "BasePanel.h"
 #include "vgui_DebugSystemPanel.h"
 
@@ -87,6 +90,8 @@ extern IVEngineClient *engineClient;
 class CBaseUI;
 CBaseUI *g_pBaseUI = NULL;
 static CBaseUI g_BaseUI;
+
+bool m_bConsoleShowing;
 
 extern CreateInterfaceFn g_AppSystemFactory;
 
@@ -125,6 +130,8 @@ CBaseUI::CBaseUI()
 	g_pBaseUI = this;
 	m_hVGuiModule = NULL;
 	m_hStaticGameUIModule = NULL;
+
+	m_bConsoleShowing = false;
 }
 
 //-----------------------------------------------------------------------------
@@ -150,8 +157,8 @@ void CBaseUI::Initialize( CreateInterfaceFn *factories, int count )
 
 	// load the VGUI library
 	IFileSystem *fs = ( IFileSystem * )engineFactory( FILESYSTEM_INTERFACE_VERSION, NULL );
-	fs->GetLocalCopy("vgui2.dll");
-	m_hVGuiModule = Sys_LoadModule("vgui2.dll");
+	fs->GetLocalCopy("vgui2" DLL_EXT_STRING);
+	m_hVGuiModule = Sys_LoadModule("vgui2" DLL_EXT_STRING);
 
 	CreateInterfaceFn vguiFactory = Sys_GetFactory(m_hVGuiModule);
 
@@ -164,7 +171,7 @@ void CBaseUI::Initialize( CreateInterfaceFn *factories, int count )
 	//-----------------------------------------------------------------------------
 	// load the GameUI dll
 	char szDllName[512];
-	_snprintf(szDllName, sizeof(szDllName), "bin\\gameui.dll" );
+	Q_snprintf(szDllName, sizeof(szDllName), "bin\\gameui" DLL_EXT_STRING );
 	COM_ExpandFilename(szDllName);
 	COM_FixSlashes(szDllName);
 
@@ -384,15 +391,13 @@ void CBaseUI::Start(struct cl_enginefuncs_s *engineFuncs, int interfaceVersion)
 		staticGameConsole->SetParent(staticGameUIPanel->GetVPanel());
 	}
 
+	// show the game UI
+	staticGameUIFuncs->ActivateGameUI();
+
 	if ( CommandLine()->FindParm( "-toconsole" ) || CommandLine()->FindParm( "-console" ) )
 	{
-		staticGameUIFuncs->ActivateGameUI();
 		staticGameConsole->Activate();
-	}
-	else
-	{
-		// show the game UI
-		staticGameUIFuncs->ActivateGameUI();
+		m_bConsoleShowing = true;
 	}
 }
 
@@ -458,7 +463,6 @@ void CBaseUI::CallEngineSurfaceProc(void *hwnd, unsigned int msg, unsigned int w
 //-----------------------------------------------------------------------------
 void CBaseUI::HideGameUI()
 {
-
 	staticGameUIFuncs->HideGameUI();
 //	staticGameConsole->Hide();
 	const char *levelName = engineClient->GetLevelName();
@@ -495,6 +499,9 @@ void CBaseUI::ActivateGameUI()
 
 	staticClientDLLPanel->SetVisible(false);
 	staticClientDLLPanel->SetMouseInputEnabled(false);
+
+	if( m_bConsoleShowing )
+		staticGameConsole->Activate();
 }
 
 //-----------------------------------------------------------------------------
@@ -502,12 +509,14 @@ void CBaseUI::ActivateGameUI()
 //-----------------------------------------------------------------------------
 void CBaseUI::HideConsole()
 {
+	m_bConsoleShowing = false;
 	staticGameConsole->Hide();
 }
 
 
 void CBaseUI::ShowConsole()
 {
+	m_bConsoleShowing = true;
 	staticGameConsole->Activate();
 
 	staticClientDLLPanel->SetVisible(false);

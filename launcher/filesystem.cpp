@@ -11,16 +11,15 @@
 // $Date:         $
 // $NoKeywords: $
 //=============================================================================
-#include <windows.h>
-#include "tier0/dbg.h"
+
+#include "filesystem.h"
+#include "vstdlib/icommandline.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <direct.h>
-#include "FileSystem.h"
-#include "Interface.h"
-#include "vstdlib/icommandline.h"
+#include "interface.h"
 #include <string.h>
 #include <malloc.h>
+#include "tier0/dbg.h"
 
 IFileSystem *g_pFileSystem;
 
@@ -32,20 +31,19 @@ CreateInterfaceFn GetFileSystemFactory()
 	return g_FileSystemFactory;
 }
 
-
 //-----------------------------------------------------------------------------
 // Loads, unloads the file system DLL
 //-----------------------------------------------------------------------------
 bool FileSystem_LoadFileSystemModule( void )
 {
-	char *sFileSystemModuleName = "filesystem_stdio.dll";
+	char *sFileSystemModuleName = "filesystem_stdio" DLL_EXT_STRING;
 
 	// There are two command line parameters for Steam:
 	//		1) -steam (runs Steam in remote filesystem mode; requires Steam backend)
 	//		2) -steamlocal (runs Steam in local filesystem mode (all content off HDD)
 	if ( CommandLine()->CheckParm("-steam") || CommandLine()->CheckParm("-steamlocal") )
 	{
-		sFileSystemModuleName = "filesystem_steam.dll";
+		sFileSystemModuleName = "filesystem_steam" DLL_EXT_STRING;
 	}
 
 	g_pFileSystemModule = Sys_LoadModule( sFileSystemModuleName );
@@ -103,7 +101,6 @@ void FileSystem_UnloadModule(CSysModule *pModule)
 	Sys_UnloadModule(pModule);
 }
 
-
 //-----------------------------------------------------------------------------
 // Initialize, shutdown the file system 
 //-----------------------------------------------------------------------------
@@ -114,7 +111,6 @@ bool FileSystem_Init( )
 
 	return true;
 }
-
 
 void FileSystem_Shutdown( void )
 {

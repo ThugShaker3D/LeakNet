@@ -8,11 +8,11 @@
 #ifndef PROXY_ENTITY_H
 #define PROXY_ENTITY_H
 
-#include "materialsystem/IMaterialProxy.h"
+#include "materialsystem/imaterialproxy.h"
+#include "materialsystem/imaterialvar.h"
 
 
 class IMaterialVar;
-enum MaterialVarType_t;
 
 //-----------------------------------------------------------------------------
 // Base class all material proxies should inherit from

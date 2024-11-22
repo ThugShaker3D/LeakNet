@@ -364,7 +364,7 @@ static CSysModule *g_pFileSystemModule = NULL;
 static CreateInterfaceFn g_pFileSystemFactory = NULL;
 static bool FileSystem_LoadDLL( void )
 {
-	g_pFileSystemModule = Sys_LoadModule( "filesystem_stdio.dll" );
+	g_pFileSystemModule = Sys_LoadModule( "filesystem_stdio" DLL_EXT_STRING );
 	assert( g_pFileSystemModule );
 	if( !g_pFileSystemModule )
 	{
@@ -522,15 +522,15 @@ void InitStudioRender( void )
 	extern CreateInterfaceFn g_MaterialSystemClientFactory;
 
 	CSysModule *studioRenderDLL = NULL;
-	studioRenderDLL = Sys_LoadModule( "StudioRender.dll" );
+	studioRenderDLL = Sys_LoadModule( "studiorender" DLL_EXT_STRING );
 	if( !studioRenderDLL )
 	{
-		DisplayError( "Can't load StudioRender.dll\n" );
+		DisplayError( "Can't load studiorender%s\n", DLL_EXT_STRING );
 	}
 	CreateInterfaceFn studioRenderFactory = Sys_GetFactory( studioRenderDLL );
 	if (!studioRenderFactory )
 	{
-		DisplayError( "Can't get factory for StudioRender.dll\n" );
+		DisplayError( "Can't get factory for studiorender%s\n", DLL_EXT_STRING );
 	}
 	g_pStudioRender = ( IStudioRender * )studioRenderFactory( STUDIO_RENDER_INTERFACE_VERSION, NULL );
 	if (!g_pStudioRender)
@@ -580,12 +580,12 @@ void LoadMaterialSystem( void )
 
 	assert( !g_MaterialsDLL );
 
-	g_MaterialsDLL = Sys_LoadModule( "MaterialSystem.dll" );
+	g_MaterialsDLL = Sys_LoadModule( "materialsystem" DLL_EXT_STRING );
 
 	g_MaterialsFactory = Sys_GetFactory( g_MaterialsDLL );
 	if ( !g_MaterialsFactory )
 	{
-		DisplayError( "LoadMaterialSystem:  Failed to load MaterialSystem.DLL\n" );
+		DisplayError( "LoadMaterialSystem:  Failed to load materialsystem%s\n", DLL_EXT_STRING );
 		return;
 	}
 

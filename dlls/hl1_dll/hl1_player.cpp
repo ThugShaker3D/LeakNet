@@ -15,7 +15,7 @@
 #include "igamemovement.h"
 #include "ai_hull.h"
 #include "hl2_shareddefs.h"
-#include "func_monitor.h"
+#include "Func_Monitor.h"
 #include "Point_Camera.h"
 #include "ndebugoverlay.h"
 #include "globals.h"
@@ -472,7 +472,7 @@ void CHL1_Player::SetupVisibility( unsigned char *pvs, unsigned char *pas )
 	BaseClass::SetupVisibility( pvs, pas );
 	
 	CPointCamera *pCameraEnt = NULL;
-	while( pCameraEnt = gEntList.NextEntByClass( pCameraEnt ) )
+	while( (pCameraEnt = gEntList.NextEntByClass( pCameraEnt )) != NULL )
 	{
 		pCameraEnt->SetActive( false );
 	}
@@ -480,7 +480,7 @@ void CHL1_Player::SetupVisibility( unsigned char *pvs, unsigned char *pas )
 	// FIXME: cache previously seen monitor as a first guess?  Probably doesn't make sense to
 	// optimize for the case where we are seeing a monitor.
 	CFuncMonitor *pMonitorEnt = NULL;
-	while( pMonitorEnt = gEntList.NextEntByClass( pMonitorEnt ) )
+	while( (pMonitorEnt = gEntList.NextEntByClass( pMonitorEnt )) != NULL )
 	{
 		if( pMonitorEnt->IsOn() && pMonitorEnt->IsInPVS( edict(), pvs ) )
 		{

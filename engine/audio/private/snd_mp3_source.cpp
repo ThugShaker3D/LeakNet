@@ -2,7 +2,7 @@
 #include "snd_mp3_source.h"
 #include "riff.h"
 
-#include "SoundService.h"
+#include "soundservice.h"
 #include "snd_io.h"
 #include "../../cache.h"
 #include "vstdlib/strtools.h"

@@ -17,7 +17,7 @@ CGameEventManager * g_pGameEventManager = &s_GameEventManager;
 
 static const int MAX_DATA_TYPES = 6;
 
-static char * s_GameEnventTypeMap[MAX_DATA_TYPES] = { "string", "float", "long", "short", "byte", "bool" };
+static const char * s_GameEnventTypeMap[MAX_DATA_TYPES] = { "string", "float", "long", "short", "byte", "bool" };
 
 // Expose CVEngineServer to the engine.
 

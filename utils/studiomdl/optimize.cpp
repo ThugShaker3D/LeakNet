@@ -1763,9 +1763,9 @@ static void WriteSourceMesh( s_model_t *pSrcModel, s_mesh_t *pSrcMesh, int red_,
 	fp = fopen( "blah.glv", "a+" );
 	float red, grn, blu;
 
-	red = ( float )rand() / ( float )RAND_MAX;
-	grn = ( float )rand() / ( float )RAND_MAX;
-	blu = ( float )rand() / ( float )RAND_MAX;
+	red = ( float )rand() / ( float )VALVE_RAND_MAX;
+	grn = ( float )rand() / ( float )VALVE_RAND_MAX;
+	blu = ( float )rand() / ( float )VALVE_RAND_MAX;
 	float len = red * red + grn * grn + blu * blu;
 	len = sqrt( len );
 	red *= 255.0f / len;
@@ -1792,9 +1792,9 @@ static void WriteSourceMesh( s_model_t *pSrcModel, s_mesh_t *pSrcMesh, int red_,
 
 static void RandomColor( Vector& color )
 {
-	color[0] = ( ( float )rand() ) / ( float )RAND_MAX;
-	color[1] = ( ( float )rand() ) / ( float )RAND_MAX;
-	color[2] = ( ( float )rand() ) / ( float )RAND_MAX;
+	color[0] = ( ( float )rand() ) / ( float )VALVE_RAND_MAX;
+	color[1] = ( ( float )rand() ) / ( float )VALVE_RAND_MAX;
+	color[2] = ( ( float )rand() ) / ( float )VALVE_RAND_MAX;
 	VectorNormalize( color );
 }
 
@@ -2875,7 +2875,7 @@ static float RandomFloat( float min, float max )
 {
 	float ret;
 
-	ret = ( ( float )rand() ) / ( float )RAND_MAX;
+	ret = ( ( float )rand() ) / ( float )VALVE_RAND_MAX;
 	ret *= max - min;
 	ret += min;
 	return ret;

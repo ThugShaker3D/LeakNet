@@ -11,9 +11,9 @@
 #pragma once
 #endif
 
-#include <KeyValues.h>
-#include <FileSystem.h>
-#include <game_controls/MouseOverPanelButton.h>
+#include <keyvalues.h>
+#include <filesystem.h>
+#include <game_controls/mouseoverpanelbutton.h>
 #include "hud.h"
 #include "c_cs_player.h"
 #include "cs_gamerules.h"

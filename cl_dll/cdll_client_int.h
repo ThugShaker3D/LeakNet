@@ -65,7 +65,6 @@ extern IBaseClientDLL *clientdll;
 extern IFileSystem *filesystem;
 extern IStaticPropMgrClient *staticpropmgr;
 extern IShadowMgr *shadowmgr;
-extern IUniformRandomStream *random;
 extern CGaussianRandomStream *randomgaussian;
 extern IEngineSound *enginesound;
 extern IMatSystemSurface *g_pMatSystemSurface;

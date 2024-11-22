@@ -251,7 +251,7 @@ void CWeaponImmolator::Update()
 	}
 
 	// Clamp
-	m_flBurnRadius = min( m_flBurnRadius, MAX_BURN_RADIUS );
+	m_flBurnRadius = min( m_flBurnRadius, (float)MAX_BURN_RADIUS );
 
 	CBasePlayer *pOwner = ToBasePlayer( GetOwner() );
 
@@ -369,7 +369,7 @@ void CWeaponImmolator::ImmolationDamage( const CTakeDamageInfo &info, const Vect
 	Vector vecSrc = vecSrcIn;
 
 	// iterate on all entities in the vicinity.
-	for ( CEntitySphereQuery sphere( vecSrc, flRadius ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( vecSrc, flRadius ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		if ( pEntity->m_takedamage != DAMAGE_NO )
 		{

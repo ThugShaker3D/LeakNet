@@ -11,6 +11,8 @@
 #pragma once
 #endif
 
+#include <stdlib.h>
+
 #include "hlfaceposer.h"
 #include "vstdlib/strtools.h"
 #include "vstdlib/random.h"

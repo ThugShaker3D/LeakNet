@@ -137,10 +137,10 @@ bool ProgressBar::ConstructTimeRemainingString(wchar_t *output, int outputBuffer
 		secondsRemaining -= 60;
 	}
 
-    char minutesBuf[16];
-    sprintf(minutesBuf, "%d", minutesRemaining);
-    char secondsBuf[16];
-    sprintf(secondsBuf, "%d", secondsRemaining);
+	char minutesBuf[16];
+	Q_sprintf_safe(minutesBuf, "%d", minutesRemaining);
+	char secondsBuf[16];
+	Q_sprintf_safe(secondsBuf, "%d", secondsRemaining);
 
 	if (minutesRemaining > 0)
 	{

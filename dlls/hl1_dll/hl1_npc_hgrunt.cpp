@@ -25,7 +25,7 @@
 #include	"ai_node.h"
 #include	"ai_hull.h"
 #include	"ai_hint.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"ai_squad.h"
 #include	"ai_squadslot.h"
 #include	"ai_motor.h"
@@ -2582,10 +2582,10 @@ public:
 	bool KeyValue( const char *szKeyName, const char *szValue );
 
 	int	m_iPose;// which sequence to display	-- temporary, don't need to save
-	static char *m_szPoses[3];
+	static const char *m_szPoses[3];
 };
 
-char *CNPC_DeadHGrunt::m_szPoses[] = { "deadstomach", "deadside", "deadsitting" };
+const char *CNPC_DeadHGrunt::m_szPoses[] = { "deadstomach", "deadside", "deadsitting" };
 
 bool CNPC_DeadHGrunt::KeyValue( const char *szKeyName, const char *szValue )
 {

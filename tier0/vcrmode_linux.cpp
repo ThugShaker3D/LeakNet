@@ -513,42 +513,6 @@ static void VCR_Hook_Cmd_Exec(char **f)
 	}
 }
 
-#define MAX_LINUX_CMDLINE 512
-static char linuxCmdline[ MAX_LINUX_CMDLINE ];
-
-void BuildCmdLine( int argc, char **argv )
-{
-        int len;
-        int i;
-
-        for (len = 0, i = 0; i < argc; i++)
-        {
-                len += strlen(argv[i]);
-        }
-
-        if ( len > MAX_LINUX_CMDLINE )
-        {
-                printf( "command line too long, %i max\n", MAX_LINUX_CMDLINE );
-                exit(-1);
-                return;
-        }
-
-        linuxCmdline[0] = '\0';
-        for ( i = 0; i < argc; i++ )
-        {
-                if ( i > 0 )
-                {
-                        strcat( linuxCmdline, " " );
-                }
-                strcat( linuxCmdline, argv[ i ] );
-        }
-}
-
-static char *GetCommandLine()
-{
-	return linuxCmdline;
-}
-
 
 static char* VCR_Hook_GetCommandLine()
 {
@@ -565,7 +529,7 @@ static char* VCR_Hook_GetCommandLine()
 	}
 	else
 	{
-		ret = GetCommandLine();
+		ret = (char *)Plat_GetCommandLine();
 
 		if(g_VCRMode == VCR_Record)
 		{
@@ -574,7 +538,7 @@ static char* VCR_Hook_GetCommandLine()
 			VCR_Write(ret, len);
 		}
 	}
-	
+
 	return ret;
 }
 

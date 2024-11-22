@@ -8,7 +8,7 @@
 #include "utlvector.h"
 #include "tf_shareddefs.h"
 #include "techtree.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "filesystem.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -129,7 +129,7 @@ void ParseTechnology( CBaseTechnology *pTechnology, KeyValues *pkvTech )
 //-----------------------------------------------------------------------------
 // Purpose: Parse the technology tree file and dump the data into the utlvector list
 //-----------------------------------------------------------------------------
-bool ParseTechnologyFile( CUtlVector< CBaseTechnology * > &pTechnologyList, IFileSystem* filesystem, int nTeamNumber, char *sFileName )
+bool ParseTechnologyFile( CUtlVector< CBaseTechnology * > &pTechnologyList, IFileSystem* filesystem, int nTeamNumber, const char *sFileName )
 {
 	// Open the technology tree datafile
 	KeyValues *pkvTechTreeFile = new KeyValues( "TechTreeDataFile" );

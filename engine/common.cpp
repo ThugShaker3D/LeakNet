@@ -47,7 +47,7 @@ int COM_CompareFileTime(char *filename1, char *filename2, int *iCompare);
 
 #define MAX_LOG_DIRECTORIES	10000
 
-char *gpszAppName = "Half-Life 2";
+const char *gpszAppName = "Half-Life 2";
 
 char gpszVersionString[32] = "1.0"; 
 
@@ -210,7 +210,7 @@ COM_ExplainDisconnection
 
 ==============================
 */
-void COM_ExplainDisconnection( qboolean bPrint, char *fmt, ... )
+void COM_ExplainDisconnection( qboolean bPrint, const char *fmt, ... )
 {
 	va_list		argptr;
 	static char	string[1024];
@@ -718,7 +718,7 @@ void COM_StripExtension( const char *in, char *out, int outSize )
 COM_FileExtension
 ============
 */
-char *COM_FileExtension (char *in)
+const char *COM_FileExtension (const char *in)
 {
 	static char exten[8];
 	int             i;
@@ -807,7 +807,7 @@ COM_Parse
 Parse a token out of a string
 ==============
 */
-char *COM_Parse (char *data)
+const char *COM_Parse (const char *data)
 {
 	unsigned char	c;
 	int				len;
@@ -912,7 +912,7 @@ COM_Parse_Line
 Parse a line out of a string
 ==============
 */
-char *COM_ParseLine (char *data)
+const char *COM_ParseLine (const char *data)
 {
 	int c;
 	int len;
@@ -957,9 +957,9 @@ COM_TokenWaiting
 Returns 1 if additional data is waiting to be processed on this line
 ==============
 */
-int COM_TokenWaiting( char *buffer )
+int COM_TokenWaiting( const char *buffer )
 {
-	char *p;
+	const char *p;
 
 	p = buffer;
 	while ( *p && *p!='\n')
@@ -983,7 +983,7 @@ varargs versions of all text functions.
 FIXME: make this buffer size safe someday
 ============
 */
-char    *va(char *format, ...)
+char    *va(const char *format, ...)
 {
 	va_list         argptr;
 	static char             string[4][1024];
@@ -1643,7 +1643,7 @@ void COM_Log( char *pszFile, char *fmt, ...)
 	va_list		argptr;
 	char		string[1024];
 	FileHandle_t fp;
-	char *pfilename;
+	const char *pfilename;
 	
 	if ( !pszFile )
 	{
@@ -1703,9 +1703,9 @@ void COM_GetGameDir(char *szGameDir)
 //			*token - 
 // Output : char
 //-----------------------------------------------------------------------------
-char *COM_ParseFile(char *data, char *token)
+const char *COM_ParseFile(const char *data, char *token)
 {
-	char *return_data = COM_Parse(data);
+	const char *return_data = COM_Parse(data);
 	strcpy(token, com_token);
 	return return_data;	
 }
@@ -1751,10 +1751,11 @@ COM_GetShortName
 Returns the player's nickname, in a directory safe 8 character max string.
 ===============
 */
-char *COM_GetShortName(char *name)
+const char *COM_GetShortName(const char *name)
 {
 	static char szReturnName[9];
-	char *pDst, *pSrc;
+	char *pDst;
+	const char *pSrc;
 	int   i;
 
 	memset(szReturnName, 0, 9);

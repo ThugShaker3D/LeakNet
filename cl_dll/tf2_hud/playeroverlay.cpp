@@ -23,7 +23,7 @@
 #include "c_playerresource.h"
 #include "c_team.h"
 #include "commanderoverlay.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/IVGui.h>
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -224,7 +224,7 @@ void CHudPlayerOverlay::OnTick( )
 
 	SetVisible( true );
 
-	char *pName = g_PR->Get_Name( m_PlayerNum );
+	const char *pName = g_PR->Get_Name( m_PlayerNum );
 	if ( pName )
 	{
 		m_pName->SetName( pName );

@@ -13,7 +13,7 @@
 #include "voice_status.h"
 #include "r_efx.h"
 #include <vgui_controls/TextImage.h>
-#include <vgui/mousecode.h>
+#include <vgui/MouseCode.h>
 #include "cdll_client_int.h"
 #include "hud_macros.h"
 #include "cdll_util.h"
@@ -26,7 +26,7 @@
 #include <vgui_controls/Controls.h>
 #include <vgui/IScheme.h>
 #include <vgui/ISurface.h>
-#include "vgui_BitmapImage.h"
+#include "vgui_bitmapimage.h"
 #include "materialsystem/imaterial.h"
 #include "tier0/dbg.h"
 #include "cdll_int.h"
@@ -218,7 +218,7 @@ int CVoiceStatus::Init(
 		pLabel->m_pBackground->SetParent( pParentPanel );
 		pLabel->m_pBackground->SetPaintBackgroundEnabled( false );
 
-		if(pLabel->m_pLabel = new Label( pLabel->m_pBackground, "voicelabel", ""))
+		if((pLabel->m_pLabel = new Label( pLabel->m_pBackground, "voicelabel", "")) != NULL)
 		{
 			pLabel->m_pLabel->SetVisible( true );
 
@@ -229,7 +229,7 @@ int CVoiceStatus::Init(
 			pLabel->m_pLabel->SetPaintBackgroundEnabled( false );
 		}
 
-		if( pLabel->m_pIcon = new CVoicePanel() )
+		if( (pLabel->m_pIcon = new CVoicePanel()) != NULL )
 		{
 			pLabel->m_pIcon->SetVisible( true );
 			pLabel->m_pIcon->SetParent( pLabel->m_pBackground );
@@ -266,12 +266,12 @@ void CVoiceStatus::VidInit()
 	FreeBitmaps();
 
 
-	if( m_pLocalBitmap = vgui_LoadMaterial(m_pParentPanel, "voice/icntlk_pl") )
+	if( (m_pLocalBitmap = vgui_LoadMaterial(m_pParentPanel, "voice/icntlk_pl")) != NULL )
 	{
 		m_pLocalBitmap->SetColor(Color(255,255,255,192));
 	}
 
-	if( m_pAckBitmap = vgui_LoadMaterial(m_pParentPanel, "voice/icntlk_sv") )
+	if( (m_pAckBitmap = vgui_LoadMaterial(m_pParentPanel, "voice/icntlk_sv")) != NULL )
 	{
 		m_pAckBitmap->SetColor(Color(255,255,255,192));
 	}
@@ -280,25 +280,25 @@ void CVoiceStatus::VidInit()
 	m_pLocalLabel->SetVisible( false );
 
 
-	if( m_pSpeakerLabelIcon = vgui_LoadMaterial(m_pParentPanel, "voice/speaker4" ) )
+	if((m_pSpeakerLabelIcon = vgui_LoadMaterial(m_pParentPanel, "voice/speaker4" )) != NULL)
 		m_pSpeakerLabelIcon->SetColor( Color(255,255,255,254) );		// Give just a tiny bit of translucency so software draws correctly.
 
-	if (m_pScoreboardNeverSpoken = vgui_LoadMaterial(m_pParentPanel, "voice/640_speaker1"))
+	if((m_pScoreboardNeverSpoken = vgui_LoadMaterial(m_pParentPanel, "voice/640_speaker1")) != NULL)
 		m_pScoreboardNeverSpoken->SetColor(Color(255,255,255,254));	// Give just a tiny bit of translucency so software draws correctly.
 
-	if(m_pScoreboardNotSpeaking = vgui_LoadMaterial(m_pParentPanel, "voice/640_speaker2"))
+	if((m_pScoreboardNotSpeaking = vgui_LoadMaterial(m_pParentPanel, "voice/640_speaker2")) != NULL)
 		m_pScoreboardNotSpeaking->SetColor(Color(255,255,255,254));	// Give just a tiny bit of translucency so software draws correctly.
 	
-	if(m_pScoreboardSpeaking = vgui_LoadMaterial(m_pParentPanel, "voice/640_speaker3"))
+	if((m_pScoreboardSpeaking = vgui_LoadMaterial(m_pParentPanel, "voice/640_speaker3")) != NULL)
 		m_pScoreboardSpeaking->SetColor(Color(255,255,255,254));	// Give just a tiny bit of translucency so software draws correctly.
 	
-	if(m_pScoreboardSpeaking2 = vgui_LoadMaterial(m_pParentPanel, "voice/640_speaker4"))
+	if((m_pScoreboardSpeaking2 = vgui_LoadMaterial(m_pParentPanel, "voice/640_speaker4")) != NULL)
 		m_pScoreboardSpeaking2->SetColor(Color(255,255,255,254));	// Give just a tiny bit of translucency so software draws correctly.
 	
-	if(m_pScoreboardSquelch  = vgui_LoadMaterial(m_pParentPanel, "voice/icntlk_squelch"))
+	if((m_pScoreboardSquelch  = vgui_LoadMaterial(m_pParentPanel, "voice/icntlk_squelch")) != NULL)
 		m_pScoreboardSquelch->SetColor(Color(255,255,255,254));	// Give just a tiny bit of translucency so software draws correctly.
 
-	if(m_pScoreboardBanned = vgui_LoadMaterial(m_pParentPanel, "voice/640_voiceblocked"))
+	if((m_pScoreboardBanned = vgui_LoadMaterial(m_pParentPanel, "voice/640_voiceblocked")) != NULL)
 		m_pScoreboardBanned->SetColor(Color(255,255,255,254));	// Give just a tiny bit of translucency so software draws correctly.
 }
 
@@ -426,7 +426,7 @@ void CVoiceStatus::UpdateSpeakerStatus(int entindex, bool bTalking)
 			// If we don't have a label for this guy yet, then create one.
 			if(!pLabel)
 			{
-				if(pLabel = GetFreeVoiceLabel())
+				if((pLabel = GetFreeVoiceLabel()) != NULL)
 				{
 					// Get the name from the engine.
 					const char *pName = g_PR ? g_PR->Get_Name(entindex) : "unknown";

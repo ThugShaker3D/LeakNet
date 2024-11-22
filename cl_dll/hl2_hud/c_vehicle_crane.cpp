@@ -5,7 +5,7 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "IClientVehicle.h"
+#include "iclientvehicle.h"
 #include "hud.h"		
 #include <vgui_controls/Controls.h>
 #include <Color.h>

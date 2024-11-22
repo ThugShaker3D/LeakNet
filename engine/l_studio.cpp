@@ -853,7 +853,7 @@ void InitStudioRender( void )
 
 	extern CreateInterfaceFn g_MaterialSystemClientFactory;
 
-	g_pStudioRenderModule = FileSystem_LoadModule( "studiorender" );
+	g_pStudioRenderModule = FileSystem_LoadModule( "studiorender" DLL_EXT_STRING );
 	if( !g_pStudioRenderModule )
 	{
 		Sys_Error( "Can't load studiorender\n" );

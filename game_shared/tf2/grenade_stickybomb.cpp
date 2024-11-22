@@ -9,7 +9,7 @@
 #include "player.h"
 #include "basegrenade_shared.h"
 #include "tf_shareddefs.h"
-#include "Sprite.h"
+#include "sprite.h"
 
 
 // Damage CVars

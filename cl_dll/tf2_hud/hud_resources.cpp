@@ -39,6 +39,7 @@ DECLARE_HUDELEMENT( CHudResources );
 //-----------------------------------------------------------------------------
 CHudResources::CHudResources( const char *pElementName ) : CHudNumeric( pElementName, "HudResources")
 {
+	SetHiddenBits( HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD );
 }
 
 bool CHudResources::GetValue( char *val, int maxlen )
@@ -95,6 +96,8 @@ DECLARE_HUD_MESSAGE( CHudResourcesPickup, PickupRes );
 //-----------------------------------------------------------------------------
 CHudResourcesPickup::CHudResourcesPickup( const char *pElementName ) : CHudNumeric( pElementName, "HudResourcesPickup")
 {
+	SetHiddenBits( HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD );
+
 	m_iPickupAmount = 0;
 }
 

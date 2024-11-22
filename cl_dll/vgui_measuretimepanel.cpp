@@ -14,10 +14,10 @@
 #include "cbase.h"
 #include "iprofiling.h"
 #include "measure_section.h"
-#include "vgui_BasePanel.h"
-#include <vgui/IVgui.h>
+#include "vgui_basepanel.h"
+#include <vgui/IVGui.h>
 #include <vgui/IScheme.h>
-#include "vguimatsurface/imatsystemsurface.h"
+#include "VGuiMatSurface/IMatSystemSurface.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

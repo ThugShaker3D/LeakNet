@@ -11,8 +11,8 @@
 //=============================================================================
 #include "cbase.h"
 #include "smoke_fog_overlay.h"
-#include "materialsystem/IMaterial.h"
-#include "materialsystem/IMesh.h"
+#include "materialsystem/imaterial.h"
+#include "materialsystem/imesh.h"
 
 static IMaterial *g_pSmokeFogMaterial = NULL;
 

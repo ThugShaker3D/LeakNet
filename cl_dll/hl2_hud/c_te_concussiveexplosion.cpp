@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include "c_te_particlesystem.h"
 #include "fx.h"
-#include "RagdollExplosionEnumerator.h"
+#include "ragdollexplosionenumerator.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: Concussive explosion entity

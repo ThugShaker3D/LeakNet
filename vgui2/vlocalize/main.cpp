@@ -24,8 +24,8 @@
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
 	// load vgui
-	CSysModule *vguiModule = Sys_LoadModule("vgui2.dll");
-	CSysModule *filesystem = Sys_LoadModule("FileSystem_Stdio.dll");
+	CSysModule *vguiModule = Sys_LoadModule("vgui2" DLL_EXT_STRING);
+	CSysModule *filesystem = Sys_LoadModule("filesystem_stdio" DLL_EXT_STRING);
 
 	CreateInterfaceFn factorylist[3];
 	factorylist[0] = Sys_GetFactoryThis();

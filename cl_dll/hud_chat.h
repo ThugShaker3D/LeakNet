@@ -14,7 +14,7 @@
 #include "hudelement.h"
 #include <vgui_controls/Panel.h>
 #include "vgui_basepanel.h"
-#include "vgui_controls/frame.h"
+#include "vgui_controls/Frame.h"
 
 class CHudChatLine;
 class CHudChatInputLine;

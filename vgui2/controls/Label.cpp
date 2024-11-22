@@ -14,13 +14,14 @@
 #include <stdarg.h>
 #include <stdio.h>
 #include <ctype.h>
+#include <wctype.h>
 
 #include <vgui/IInput.h>
 #include <vgui/ILocalize.h>
 #include <vgui/IPanel.h>
 #include <vgui/ISurface.h>
 #include <vgui/IScheme.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #include <vgui_controls/Label.h>
 #include <vgui_controls/Image.h>
@@ -1093,7 +1094,7 @@ void Label::ApplySettings( KeyValues *inResourceData )
 const char *Label::GetDescription( void )
 {
 	static char buf[1024];
-	_snprintf(buf, sizeof(buf), "%s, string labelText, string associate, alignment textAlignment, int dulltext, int brighttext, string font", BaseClass::GetDescription());
+	Q_sprintf_safe(buf, "%s, string labelText, string associate, alignment textAlignment, int dulltext, int brighttext, string font", BaseClass::GetDescription());
 	return buf;
 }
 

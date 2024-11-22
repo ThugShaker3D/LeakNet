@@ -8,7 +8,7 @@
 #include "hud.h"
 #include "c_func_resource.h"
 #include "vgui_bitmapimage.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "minimap_trace.h"
 #include "techtree.h"
 #include "shareddefs.h"

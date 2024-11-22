@@ -5,7 +5,7 @@
 #include	"ai_node.h"
 #include	"ai_hull.h"
 #include	"ai_hint.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"soundent.h"
 #include	"game.h"
 #include	"npcevent.h"
@@ -1044,7 +1044,7 @@ void CNPC_Nihilanth::DyingThink( void )
 			SetAbsVelocity( Vector( 0, 0, 0 ) );
 			SetGravity( 0 );
 
-			while( pTrigger = gEntList.FindEntityByName( pTrigger, m_szDeadUse, NULL ) )
+			while( (pTrigger = gEntList.FindEntityByName( pTrigger, m_szDeadUse, NULL )) != NULL )
 			{
 				CLogicRelay *pRelay = (CLogicRelay*)pTrigger;
 				pRelay->m_OnTrigger.FireOutput( this, this );

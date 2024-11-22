@@ -77,7 +77,7 @@ void Shader_InitDedicated( void )
 
 	// assume that paths have already been set via g_pFileSystem 
 	g_MaterialSystemClientFactory = materialSystemInterface->Init( 
-		"shaderapiempty", &s_MaterialProxyFactory, g_AppSystemFactory );
+		"shaderapiempty" DLL_EXT_STRING, &s_MaterialProxyFactory, g_AppSystemFactory );
 	if (!g_MaterialSystemClientFactory)
 	{
 		Sys_Error( "Unable to init shader system\n" );

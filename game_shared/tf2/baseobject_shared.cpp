@@ -6,7 +6,7 @@
 
 #include "cbase.h"
 #include "baseobject_shared.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "tf_shareddefs.h"
 #include "engine/ivmodelinfo.h"
 

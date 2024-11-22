@@ -10,7 +10,7 @@
 #include "imessagechars.h"
 #include "c_basetfplayer.h"
 #include "c_playerresource.h"
-#include "vgui_EntityPanel.h"
+#include "vgui_entitypanel.h"
 #include "vgui_healthbar.h"
 #include "commanderoverlay.h"
 #include "c_baseobject.h"
@@ -54,6 +54,8 @@ CTargetID::CTargetID( const char *pElementName ) :
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+
+	SetHiddenBits( HIDEHUD_MISCSTATUS );
 
 	m_hFont = g_hFontTrebuchet24;
 	m_flLastChangeTime = 0;
@@ -203,7 +205,7 @@ void CTargetID::Paint()
 
 			// Draw the line
 			messagechars->GetStringLength( m_hFont, &width, &height, ch );
-			messagechars->DrawString( m_hFont, (ScreenWidth() - width) / 2, ypos, 255, 255, 245, 255, ch, IMessageChars::MESSAGESTRINGID_NONE );
+			messagechars->DrawString( m_hFont, (ScreenWidth() - width) / 2, ypos, 255, 255, 245, 255, IMessageChars::MESSAGESTRINGID_NONE, ch );
 
 			ypos += height;
 

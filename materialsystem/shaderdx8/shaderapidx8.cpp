@@ -2562,7 +2562,7 @@ void CShaderAPIDX8::ComputeDXSupportLevel()
 		return;
 	}
 
-	const CPUInformation& pi = GetCPUInformation();
+	const CPUInformation& pi = *GetCPUInformation();
 	double CPUSpeedMhz = pi.m_Speed / 1000000.0;
 
 	// FIXME: Improve this!! There should be a whole list of features

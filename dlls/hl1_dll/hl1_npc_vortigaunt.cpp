@@ -11,7 +11,7 @@
 #include "ai_default.h"
 #include "ai_schedule.h"
 #include "ai_hull.h"
-#include "AI_Route.h"
+#include "ai_route.h"
 #include "ai_squad.h"
 #include "npcevent.h"
 #include "gib.h"
@@ -157,7 +157,7 @@ Class_T	CNPC_Vortigaunt::Classify ( void )
 	return	CLASS_ALIEN_MILITARY;
 }
 
-void CNPC_Vortigaunt::CallForHelp( char *szClassname, float flDist, CBaseEntity * pEnemy, Vector &vecLocation )
+void CNPC_Vortigaunt::CallForHelp( const char *szClassname, float flDist, CBaseEntity * pEnemy, Vector &vecLocation )
 {
 	// ALERT( at_aiconsole, "help " );
 

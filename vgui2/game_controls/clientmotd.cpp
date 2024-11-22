@@ -5,19 +5,21 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include <game_controls/ClientMOTD.h>
+#include <wchar.h>
+
+#include <game_controls/clientmotd.h>
 
 #include <vgui/IScheme.h>
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui_controls/ImageList.h>
 
 #include <vgui_controls/HTML.h>
 #include <vgui_controls/Button.h>
-#include <FileSystem.h>
+#include <filesystem.h>
 
-#include <game_controls/IViewPort.h>
+#include <game_controls/iviewport.h>
 
 #include "IGameUIFuncs.h" // for key bindings
 extern IGameUIFuncs *gameuifuncs; // for key binding details
@@ -112,7 +114,7 @@ void CClientMOTD::Activate( const char *title, const char *msg )
 			filesystem()->Write( msg, strlen( msg ), f);
 			filesystem()->Close( f );
 
-			char localURL[ _MAX_PATH + 7 ];
+			char localURL[ MAX_PATH + 7 ];
 			strcpy( localURL, "file:///");
 			
 			int len = filesystem()->GetLocalPathLen( m_szTempFileName );
@@ -163,7 +165,7 @@ void CClientMOTD::Activate( const wchar_t *title, const wchar_t *msg )
 			filesystem()->Write( msg, wcslen( msg ), f);
 			filesystem()->Close( f );
 
-			char localURL[ _MAX_PATH + 7 ];
+			char localURL[ MAX_PATH + 7 ];
 			strcpy( localURL, "file:///");
 
 			int len = filesystem()->GetLocalPathLen( m_szTempFileName );

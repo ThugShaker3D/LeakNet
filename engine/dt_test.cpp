@@ -341,7 +341,7 @@ typedef void (*RandomlyChangeElementFn)(DTTestServer *pServer);
 
 float FRand(double minVal, double maxVal)
 {
-	return (float)(((double)rand() / RAND_MAX) * (maxVal - minVal) + minVal);
+	return (float)(((double)rand() / VALVE_RAND_MAX) * (maxVal - minVal) + minVal);
 }
 
 void RandomlyChangeStringGeneric(char *str, int size)

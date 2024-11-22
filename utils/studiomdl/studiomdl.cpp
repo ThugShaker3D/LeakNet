@@ -2604,9 +2604,9 @@ void Option_Spherenormals( s_source_t *psource )
 					normal[k] = n;
 				}
 #if 0
-				normal[k][0] += 0.5f * ( 2.0f * ( ( float )rand() ) / ( float )RAND_MAX ) - 1.0f;
-				normal[k][1] += 0.5f * ( 2.0f * ( ( float )rand() ) / ( float )RAND_MAX ) - 1.0f;
-				normal[k][2] += 0.5f * ( 2.0f * ( ( float )rand() ) / ( float )RAND_MAX ) - 1.0f;
+				normal[k][0] += 0.5f * ( 2.0f * ( ( float )rand() ) / ( float )VALVE_RAND_MAX ) - 1.0f;
+				normal[k][1] += 0.5f * ( 2.0f * ( ( float )rand() ) / ( float )VALVE_RAND_MAX ) - 1.0f;
+				normal[k][2] += 0.5f * ( 2.0f * ( ( float )rand() ) / ( float )VALVE_RAND_MAX ) - 1.0f;
 				VectorNormalize( normal[k] );
 #endif
 			}
@@ -3419,11 +3419,11 @@ void Cmd_ScreenAlign ( void )
 
 		if( GetToken( false ) )
 		{
-			if( !_strcmpi( "sphere", token )  )
+			if( !Q_stricmp( "sphere", token )  )
 			{
 				g_screenalignedbone[g_numscreenalignedbones].flags = BONE_SCREEN_ALIGN_SPHERE;				
 			}
-			else if( !_strcmpi( "cylinder", token ) )
+			else if( !Q_stricmp( "cylinder", token ) )
 			{
 				g_screenalignedbone[g_numscreenalignedbones].flags = BONE_SCREEN_ALIGN_CYLINDER;				
 			}
@@ -5368,7 +5368,7 @@ int main (int argc, char **argv)
 	char	path[1024];
 
 	InstallSpewFunction();
-	MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f, false, false, false, false );
+	MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f, false, false, false );
 	g_currentscale = g_defaultscale = 1.0;
 	g_defaultrotation = RadianEuler( 0, 0, M_PI / 2 );
 

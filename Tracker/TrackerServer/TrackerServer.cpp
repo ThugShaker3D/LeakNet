@@ -25,7 +25,7 @@ int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdL
 	int nReturnCode = ::WSAStartup(MAKEWORD(2,0), &wsaData);
 
 	// load the Tracker Server DLL
-	CSysModule *serverDll = Sys_LoadModule("TrackerSRV.dll");
+	CSysModule *serverDll = Sys_LoadModule("TrackerSRV" DLL_EXT_STRING);
 	CreateInterfaceFn serverFactory = Sys_GetFactory(serverDll);
 	if (!serverFactory)
 	{

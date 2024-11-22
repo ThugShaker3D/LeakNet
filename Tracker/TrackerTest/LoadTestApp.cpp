@@ -34,10 +34,10 @@ CLoadTestApp::CLoadTestApp()
 
 	// generate our (hopefully) unique ID
 	srand(time(NULL));
-	m_szID[0] = ((rand() * 26) / RAND_MAX) + 'a';
-	m_szID[1] = ((rand() * 26) / RAND_MAX) + 'a';
-	m_szID[2] = ((rand() * 26) / RAND_MAX) + 'a';
-	m_szID[3] = ((rand() * 26) / RAND_MAX) + 'a';
+	m_szID[0] = ((rand() * 26) / VALVE_RAND_MAX) + 'a';
+	m_szID[1] = ((rand() * 26) / VALVE_RAND_MAX) + 'a';
+	m_szID[2] = ((rand() * 26) / VALVE_RAND_MAX) + 'a';
+	m_szID[3] = ((rand() * 26) / VALVE_RAND_MAX) + 'a';
 	m_szID[4] = 0;
 
 	// reseed use a constant seed to make things more deterministic
@@ -75,8 +75,8 @@ void CLoadTestApp::Run()
 void CLoadTestApp::Initialize()
 {
 	// load interfaces
-	m_hTrackerDBG = Sys_LoadModule("TrackerDBG.dll");
-	m_hTrackerNET = Sys_LoadModule("TrackerNET.dll");
+	m_hTrackerDBG = Sys_LoadModule("TrackerDBG" DLL_EXT_STRING);
+	m_hTrackerNET = Sys_LoadModule("TrackerNET" DLL_EXT_STRING);
 
 	CreateInterfaceFn factory = Sys_GetFactory(m_hTrackerDBG);
 	g_pConsole = (IDebugConsole *)factory(DEBUGCONSOLE_INTERFACE_VERSION, NULL);
@@ -118,7 +118,7 @@ void CLoadTestApp::FrameLoop()
 //		return;
 
 	// pick a random Client and perform an random act on them
-	index = (rand() * m_iMaxTest) / RAND_MAX;
+	index = (rand() * m_iMaxTest) / VALVE_RAND_MAX;
 	user = gUserDatabase.GetUser(index);
 	if (user)
 	{

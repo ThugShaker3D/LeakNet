@@ -34,14 +34,14 @@
 //-----------------------------------------------------------------------------
 // Purpose: various wrapper functions for the interface 
 //-----------------------------------------------------------------------------
-char *COM_ParseFile(char *data, char *token)
+const char *COM_ParseFile( const char *data, char *token )
 {
 	return engine->COM_ParseFile( data, token );
 }
 
-void COM_FileBase ( char *in, char *out)
+void COM_FileBase( const char *in, char *out )
 {
-	engine->COM_FileBase( const_cast<const char *>(in), out );
+	engine->COM_FileBase( in, out );
 }
 
 int InIntermission() { return CSGameRules()->IsIntermission(); }

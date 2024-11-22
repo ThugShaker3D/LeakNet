@@ -274,7 +274,7 @@ void CWalkerMiniStrider::FireMachineGun()
 	if ( pDriver )
 	{
 		// Alternate the gun we're firing
-		char *attachmentNames[2] = { "MachineGun_Left", "MachineGun_Right" };
+		const char *attachmentNames[2] = { "MachineGun_Left", "MachineGun_Right" };
 		int iAttachment = LookupAttachment( attachmentNames[!m_bFiringLeftGun] );
 		m_bFiringLeftGun = !m_bFiringLeftGun;
 

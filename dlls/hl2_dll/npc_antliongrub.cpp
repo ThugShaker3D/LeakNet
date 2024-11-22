@@ -667,7 +667,7 @@ void CNPC_AntlionGrub::BroadcastAlert( void )
 	CAI_BaseNPC *pNPC;
 
 	//Look in a radius for potential listeners
-	for ( CEntitySphereQuery sphere( GetAbsOrigin(), ANTLIONGRUB_SQUEAL_DIST ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( GetAbsOrigin(), ANTLIONGRUB_SQUEAL_DIST ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		if ( !( pEntity->GetFlags() & FL_NPC ) )
 			continue;

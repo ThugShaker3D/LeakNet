@@ -842,7 +842,7 @@ void CNPC_Manhack::TurnHeadRandomly(float flInterval )
 	while (timeToUse > 0)
 	{
 		m_fHeadYaw	   = (iRate * m_fHeadYaw) + (1-iRate)*desYaw;
-		timeToUse =- 0.1;
+		timeToUse -= 0.1;
 	}
 }
 
@@ -1241,11 +1241,11 @@ void CNPC_Manhack::PlayFlySound(void)
 			int iPitch1, iPitch2;
 			float flDistFactor;
 
-			flDistFactor = min( 1.0, 1 - flEnemyDist / MANHACK_PITCH_DIST1 ); 
+			flDistFactor = min( 1.f, 1 - flEnemyDist / MANHACK_PITCH_DIST1 ); 
 			iPitch1 = MANHACK_MIN_PITCH1 + ( ( MANHACK_MAX_PITCH1 - MANHACK_MIN_PITCH1 ) * flDistFactor); 
 
 			// NOTE: MANHACK_PITCH_DIST2 must be < MANHACK_PITCH_DIST1
-			flDistFactor = min( 1.0, 1 - flEnemyDist / MANHACK_PITCH_DIST2 ); 
+			flDistFactor = min( 1.f, 1 - flEnemyDist / MANHACK_PITCH_DIST2 ); 
 			iPitch2 = MANHACK_MIN_PITCH2 + ( ( MANHACK_MAX_PITCH2 - MANHACK_MIN_PITCH2 ) * flDistFactor); 
 
 			CSoundEnvelopeController::GetController().SoundChangePitch( m_pEngineSound1, iPitch1, 0.1 );
@@ -1381,7 +1381,7 @@ void CNPC_Manhack::MoveExecute_Alive(float flInterval)
 	else if( GetWaterLevel() > 0 )
 	{
 		// Allow the manhack to lift off, but not to go deeper.
-		m_vCurrentVelocity.z = max( m_vCurrentVelocity.z, 0 );
+		m_vCurrentVelocity.z = max( m_vCurrentVelocity.z, 0.f );
 	}
 
 	CheckCollisions(flInterval);
@@ -1410,7 +1410,7 @@ void CNPC_Manhack::MoveExecute_Alive(float flInterval)
 		{
 			m_vCurrentBanking.x = (iRate * m_vCurrentBanking.x) + (1 - iRate)*(m_vTargetBanking.x);
 			m_vCurrentBanking.z = (iRate * m_vCurrentBanking.z) + (1 - iRate)*(m_vTargetBanking.z);
-			timeToUse =- 0.1;
+			timeToUse -= 0.1;
 		}
 		angles.x = m_vCurrentBanking.x;
 		angles.z = m_vCurrentBanking.z;

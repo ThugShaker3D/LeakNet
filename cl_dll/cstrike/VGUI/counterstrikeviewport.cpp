@@ -23,10 +23,10 @@
 // VGUI panel includes
 #include <vgui_controls/Panel.h>
 #include <vgui/ISurface.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/Cursor.h>
 #include <vgui/IScheme.h>
-#include <vgui/IVGUI.h>
+#include <vgui/IVGui.h>
 #include <vgui/ILocalize.h>
 #include <vgui/VGUI.h>
 #include <vgui_controls/AnimationController.h>
@@ -37,17 +37,17 @@
 
 // sub dialogs - for vgui_TeamFortressViewport.h
 #include <game_controls/ClientScoreBoardDialog.h>
-#include <game_controls/ClientMOTD.h>
+#include <game_controls/clientmotd.h>
 #include <game_controls/SpectatorGUI.h>
-#include <game_controls/VGUITextWindow.h>
+#include <game_controls/vguitextwindow.h>
 
 // cstrike specific dialogs
-#include "CstrikeTeamMenu.h"
-#include "CstrikeClassMenu.h"
-#include "BuyMenu.h"
-#include "CstrikeSpectatorGUI.h"
+#include "cstriketeammenu.h"
+#include "cstrikeclassmenu.h"
+#include "buymenu.h"
+#include "cstrikespectatorgui.h"
 #include <game_controls/MapOverview.h>
-#include "CstrikeClientScoreBoard.h"
+#include "cstrikeclientscoreboard.h"
 #include "clientmode_csnormal.h"
 
 #include "IGameUIFuncs.h"
@@ -56,7 +56,7 @@
 
 // viewport definitions
 #include <game_controls/vgui_TeamFortressViewport.h>
-#include "CounterStrikeViewport.h"
+#include "counterstrikeviewport.h"
 #include "cs_gamerules.h"
 #include "c_user_message_register.h"
 #include "vguicenterprint.h"

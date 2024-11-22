@@ -6,14 +6,14 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "BuySubMenu.h"
+#include "buysubmenu.h"
 
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui_controls/WizardPanel.h>
-#include <FileSystem.h>
-#include <game_controls/IViewPort.h>
+#include <filesystem.h>
+#include <game_controls/iviewport.h>
 
-#include "BuyMouseOverPanelButton.h"
+#include "buymouseoverpanelbutton.h"
 #include "cs_gamerules.h"
 
 using namespace vgui;
@@ -202,7 +202,7 @@ void CBuySubMenu::ClassHelperPanel::ApplySchemeSettings( IScheme *pScheme )
 //-----------------------------------------------------------------------------
 const char *CBuySubMenu::ClassHelperPanel::GetClassPage( const char *className )
 {
-	static char classPanel[ _MAX_PATH ];
+	static char classPanel[ MAX_PATH ];
 	Q_snprintf( classPanel, sizeof( classPanel ), "classes/%s.res", className);
 
 	if ( vgui::filesystem()->FileExists( classPanel ) )

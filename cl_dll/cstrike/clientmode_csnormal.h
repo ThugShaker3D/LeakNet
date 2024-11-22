@@ -21,7 +21,7 @@ class CBuyMenu;
 
 class ClientModeCSNormal : public ClientModeShared
 {
-DECLARE_CLASS( ClientModeCSNormal, ClientModeShared );
+	DECLARE_CLASS( ClientModeCSNormal, ClientModeShared );
 
 private:
 

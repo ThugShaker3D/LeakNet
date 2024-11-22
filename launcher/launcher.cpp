@@ -1,13 +1,17 @@
+//
 // launcher.cpp : Defines the entry point for the application.
 //
 
+#if defined( WIN32 )
 #include <windows.h>
+#include <direct.h>
+#endif
+
 #include <stdio.h>
 #include "vstdlib/icommandline.h"
 #include "engine_launcher_api.h"
-#include "iengine.h"
 #include "tier0/vcrmode.h"
-#include "IFileSystem.h"
+#include "ifilesystem.h"
 #include "interface.h"
 #include "tier0/dbg.h"
 #include "iregistry.h"
@@ -17,7 +21,6 @@
 #include "tier0/platform.h"
 #include "tier0/memalloc.h"
 #include "filesystem.h"
-#include <direct.h>
 
 
 
@@ -208,10 +211,10 @@ static bool LoadAppSystems( )
 		return false;
 
 	// Load up the material system
-	s_hMatSystemModule = FileSystem_LoadModule("materialsystem.dll");
+	s_hMatSystemModule = FileSystem_LoadModule("materialsystem" DLL_EXT_STRING);
 	if (!s_hMatSystemModule)
 	{
-		Error( "Unable to load materialsystem.dll" );
+		Error( "Unable to load materialsystem" DLL_EXT_STRING "\n" );
 		return false;
 	}
 
@@ -223,10 +226,10 @@ static bool LoadAppSystems( )
 	}
 
 	// Load up the engine
-	s_hEngineModule = FileSystem_LoadModule( "engine.dll" );
+	s_hEngineModule = FileSystem_LoadModule( "engine" DLL_EXT_STRING );
 	if ( !s_hEngineModule )
 	{
-		Error( "Unable to load engine.dll" );
+		Error( "Unable to load engine" DLL_EXT_STRING "\n" );
 		return false;
 	}
 
@@ -238,10 +241,10 @@ static bool LoadAppSystems( )
 	}
 
 	// Load up vgui2
-	s_hVGuiModule = FileSystem_LoadModule( "vgui2.dll" );
+	s_hVGuiModule = FileSystem_LoadModule( "vgui2" DLL_EXT_STRING );
 	if ( !s_hVGuiModule )
 	{
-		Error( "Unable to load vgui2.dll" );
+		Error( "Unable to load vgui2" DLL_EXT_STRING "\n" );
 		return false;
 	}
 
@@ -253,10 +256,10 @@ static bool LoadAppSystems( )
 	}
 
 	// Load up the mat system surface
-	s_hVguiMatSurfaceModule = FileSystem_LoadModule("vguimatsurface.dll");
+	s_hVguiMatSurfaceModule = FileSystem_LoadModule("vguimatsurface" DLL_EXT_STRING);
 	if (!s_hVguiMatSurfaceModule)
 	{
-		Error( "Unable to load vguimatsurface.dll" );
+		Error( "Unable to load vguimatsurface" DLL_EXT_STRING "\n" );
 		return false;
 	}
 
@@ -324,17 +327,12 @@ static bool InitAppSystems( void* hInstance )
 	return true;
 }
 
+
 static void ShutdownAppSystems()
 {
 	// Shut down the file system
 	FileSystem_Shutdown();
 }
-
-#define HARDWARE_ENGINE "engine.dll"
-
-// This is a big chunk of uninitialized memory that we reserve for loading blobs into.
-// For more information, see LoadBlob.cpp in the engine
-//char g_rgchBlob[0x03800000];
 
 
 //-----------------------------------------------------------------------------
@@ -464,40 +462,19 @@ extern "C" __declspec(dllexport) int LauncherMain( HINSTANCE hInstance, HINSTANC
 
 			if ( InitAppSystems( (void *)hInstance ) )
 			{
-#if 1 // #ifdef LAUNCHER_LOADS_ENGINE_AS_DLL
 				// running in debug mode, load engine via normal interface
 				IEngineAPI *engineAPI = ( IEngineAPI * )LauncherFactory( VENGINE_LAUNCHER_API_VERSION, NULL );
 				if ( engineAPI )
 				{
 					restart = engineAPI->Run( ( void * )hInstance, GetBaseDirectory(), LauncherFactory );
 				}
-#else  
 
-				// blob unload information
-				BlobFootprint_t g_blobfootprintClient;
-
-				// running securely, load blob'd engine
-				IEngineAPI *engineAPI = NULL;
-				
-				NLoadBlobFile(enginedll, &g_blobfootprintClient, &engineAPI, FALSE);
-
-				if (engineAPI)
-				{
-					// Unmount and remount the filesystem as the engine will mount it on its own.
-					restart = engineAPI->Run( ( void * )hInstance, UTIL_GetBaseDir(), (char *)CommandLine()->GetCmdLine(), Sys_GetFactoryThis() );
-				}
-
-				// free the blob
-				FreeBlob(&g_blobfootprintClient);
-
-			
-#endif	// LAUNCHER_LOADS_ENGINE_AS_DLL
 				ShutdownAppSystems();
 			}
 
 			UnloadAppSystems();
 		}
-		
+
 		// Remove any overrides in case settings changed
 		CommandLine()->RemoveParm( "-sw" );
 		CommandLine()->RemoveParm( "-startwindowed" );

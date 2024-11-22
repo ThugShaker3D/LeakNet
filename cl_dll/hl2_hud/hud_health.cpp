@@ -27,7 +27,7 @@
 
 #define PAIN_NAME "sprites/%d_pain.vmt"
 
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/ISurface.h>
 #include <vgui/ISystem.h>
 #include <vgui_controls/AnimationController.h>
@@ -39,7 +39,7 @@ using namespace vgui;
 #include "hudelement.h"
 #include "hud_numericdisplay.h"
 
-#include "ConVar.h"
+#include "convar.h"
 
 #define INIT_HEALTH -1
 
@@ -76,6 +76,7 @@ DECLARE_HUD_MESSAGE( CHudHealth, Damage );
 //-----------------------------------------------------------------------------
 CHudHealth::CHudHealth( const char *pElementName ) : CHudElement( pElementName ), CHudNumericDisplay(NULL, "HudHealth")
 {
+	SetHiddenBits( HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD | HIDEHUD_NEEDSUIT );
 }
 
 //-----------------------------------------------------------------------------
@@ -146,9 +147,10 @@ void CHudHealth::OnThink()
 			g_pClientMode->GetViewportAnimationController()->StartAnimationSequence("HealthIncreasedAbove20");
 		}
 	}
-	else
+	else if ( m_iHealth > 0 )
 	{
 		g_pClientMode->GetViewportAnimationController()->StartAnimationSequence("HealthIncreasedBelow20");
+		g_pClientMode->GetViewportAnimationController()->StartAnimationSequence("HealthLow");
 	}
 
 	SetDisplayValue(m_iHealth);
@@ -179,12 +181,6 @@ void CHudHealth::MsgFunc_Damage(const char *pszName, int iSize, void *pbuf )
 		{
 			// start the animation
 			g_pClientMode->GetViewportAnimationController()->StartAnimationSequence("HealthDamageTaken");
-
-			// see if our health is low
-			if ( m_iHealth < 20 )
-			{
-				g_pClientMode->GetViewportAnimationController()->StartAnimationSequence("HealthLow");
-			}
 		}
 	}
 

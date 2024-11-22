@@ -53,7 +53,7 @@ private:
 	//-----------------------------------------------------------------------------
 	typedef struct
 	{
-		char *binding;
+		const char *binding;
 	} KeyBinding;
 
 	// Create the key binding list control

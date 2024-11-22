@@ -19,7 +19,7 @@
 #include "parsemsg.h"
 #include "hud_timer.h"
 #include "hud_technologytreedoc.h"
-#include "CommanderOverlay.h"
+#include "commanderoverlay.h"
 #include "c_tf2rootpanel.h"
 #include "c_info_act.h"
 

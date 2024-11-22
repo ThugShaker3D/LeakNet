@@ -54,7 +54,7 @@ enum
 	STATS_NUM_GROUPS,
 };
 
-char *sNonClassStatNames[] =
+const char *sNonClassStatNames[] =
 {
 	"Tanks",
 	"Manned Plasmaguns",

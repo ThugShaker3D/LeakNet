@@ -191,7 +191,7 @@ public:
 	virtual	void	OnKilledNPC( CBaseCombatCharacter *pKilled );
 
 
-	static char *m_szFriends[TLK_CFRIENDS];		// array of friend names
+	static const char *m_szFriends[TLK_CFRIENDS];		// array of friend names
 
 protected:
 	void			TalkInit( void );				

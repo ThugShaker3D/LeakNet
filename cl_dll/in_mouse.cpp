@@ -11,7 +11,10 @@
 // $Date:         $
 // $NoKeywords: $
 //=============================================================================
+
+#if defined( WIN32 )
 #include <windows.h>
+#endif
 
 #include "hud.h"
 #include "cdll_int.h"
@@ -23,9 +26,9 @@
 #include "iviewrender.h"
 #include "iclientmode.h"
 #include "vstdlib/icommandline.h"
-#include "vgui/isurface.h"
-#include "vgui_controls/controls.h"
-#include "vgui/cursor.h"
+#include "vgui/ISurface.h"
+#include "vgui_controls/Controls.h"
+#include "vgui/Cursor.h"
 
 // up / down
 #define	PITCH	0
@@ -52,6 +55,7 @@ ActivateMouse
 */
 void CInput::ActivateMouse (void)
 {
+#if defined( WIN32 )
 	if ( m_nMouseActive == 1 )
 		return;
 
@@ -69,6 +73,7 @@ void CInput::ActivateMouse (void)
 		m_nXAccum = 0;
 		m_nYAccum = 0;
 	}
+#endif
 }
 
 /*
@@ -78,6 +83,7 @@ DeactivateMouse
 */
 void CInput::DeactivateMouse (void)
 {
+#if defined( WIN32 )
 	// This gets called whenever the mouse should be inactive. We only respond to it if we had 
 	// previously activated the mouse. We'll show the cursor in here.
 	if ( m_nMouseActive == 0 )
@@ -96,6 +102,7 @@ void CInput::DeactivateMouse (void)
 		m_nXAccum = 0;
 		m_nYAccum = 0;
 	}
+#endif
 }
 
 /*

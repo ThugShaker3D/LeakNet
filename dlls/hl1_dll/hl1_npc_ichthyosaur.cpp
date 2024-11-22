@@ -11,7 +11,7 @@
 #include "ai_navigator.h"
 #include "ai_schedule.h"
 #include "ai_hull.h"
-#include "AI_Route.h"
+#include "ai_route.h"
 #include "activitylist.h"
 #include "game.h"
 #include "npcevent.h"

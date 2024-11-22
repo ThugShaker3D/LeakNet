@@ -25,7 +25,7 @@
 #include	"ai_hull.h"
 #include	"ai_hint.h"
 #include	"ai_navigator.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"ai_squad.h"
 #include	"ai_squadslot.h"
 #include	"soundent.h"

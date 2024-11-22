@@ -3,11 +3,11 @@
 #include "vstdlib/strtools.h"
 
 //char *date = "Sep 30 2003"; // "Oct 24 1996";
-char *date = __DATE__ ;
+const char *date = __DATE__ ;
 
-char *mon[12] = 
+const char *mon[12] =
 { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
-char mond[12] = 
+int mond[12] =
 { 31,    28,    31,    30,    31,    30,    31,    31,    30,    31,    30,    31 };
 
 class CBuildNumber

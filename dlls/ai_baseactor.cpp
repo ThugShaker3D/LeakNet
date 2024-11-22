@@ -438,7 +438,7 @@ float CAI_BaseActor::PickRandomLookTarget( bool bExcludePlayers, float minTime, 
 	CBaseEntity *pBestEntity = NULL;
 	CBaseEntity *pEntity = NULL;
 	int iHighestImportance = 0;
-	for ( CEntitySphereQuery sphere( GetAbsOrigin(), 1024, 0 ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( GetAbsOrigin(), 1024, 0 ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		if (pEntity == this)
 		{

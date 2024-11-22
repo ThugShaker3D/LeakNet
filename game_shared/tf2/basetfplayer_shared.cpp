@@ -106,7 +106,7 @@ bool CBaseTFPlayer::IsHittingShield( const Vector &vecVelocity, float *flDamage 
 //-----------------------------------------------------------------------------
 void CBaseTFPlayer::PainSound( void )
 {
-	char *sSoundName = NULL;
+	const char *sSoundName = NULL;
 
 	if ( GetTeamNumber() == TEAM_HUMANS )
 	{

@@ -37,7 +37,7 @@ IClientMode *GetClientModeNormal()
 //-----------------------------------------------------------------------------
 class CHudViewport : public vgui::EditablePanel
 {
-	typedef vgui::EditablePanel BaseClass;
+	DECLARE_CLASS_SIMPLE( CHudViewport, vgui::EditablePanel );
 public:
 	CHudViewport(vgui::Panel *parent, const char *name);
 
@@ -56,7 +56,6 @@ protected:
 	}
 
 private:
-	typedef vgui::EditablePanel BaseClass;
 	vgui::HCursor m_hCursorNone;
 	vgui::AnimationController *m_pAnimController;
 };
@@ -148,7 +147,7 @@ void ClientModeHLNormal::Enable()
 	vgui::VPANEL pRoot;
 
 	// Add our viewport to the root panel.
-	if(pRoot = VGui_GetClientDLLRootPanel())
+	if((pRoot = VGui_GetClientDLLRootPanel()) != NULL)
 	{
 		m_pViewport->SetParent( pRoot );
 	}
@@ -166,7 +165,7 @@ void ClientModeHLNormal::Disable()
 	vgui::VPANEL pRoot;
 
 	// Remove our viewport from the root panel.
-	if ( pRoot = VGui_GetClientDLLRootPanel() )
+	if ( (pRoot = VGui_GetClientDLLRootPanel()) != NULL )
 	{
 		m_pViewport->SetParent( (vgui::VPANEL)NULL );
 	}
@@ -181,7 +180,7 @@ void ClientModeHLNormal::Layout()
 
 
 	// Make the viewport fill the root panel.
-	if (pRoot = VGui_GetClientDLLRootPanel())
+	if ((pRoot = VGui_GetClientDLLRootPanel()) != NULL)
 	{
 		vgui::ipanel()->GetSize(pRoot, wide, tall);
 		m_pViewport->SetBounds(0, 0, wide, tall);

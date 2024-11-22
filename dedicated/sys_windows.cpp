@@ -5,7 +5,6 @@
 #include "conproc.h"
 #include "dedicated.h"
 #include "exefuncs.h"
-#include "launcher_int.h"
 #include "dll_state.h"
 #include "engine_hlds_api.h"
 #include "ifilesystem.h"
@@ -21,7 +20,7 @@
 bool InitInstance( );
 void ProcessConsoleInput( void );
 
-static const char *g_pszengine = "engine.dll";
+static const char *g_pszengine = "engine" DLL_EXT_STRING;
 IDedicatedServerAPI *engine = NULL;
 
 static	HANDLE	hinput;
@@ -367,7 +366,7 @@ bool CSys::GameInit( CreateInterfaceFn dedicatedFactory )
 	}
 	
 	// Load up the material system
-	s_hMatSystemModule = FileSystem_LoadModule("materialsystem.dll");
+	s_hMatSystemModule = FileSystem_LoadModule("materialsystem" DLL_EXT_STRING);
 	if (!s_hMatSystemModule)
 		return false;
 

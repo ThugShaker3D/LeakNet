@@ -33,7 +33,7 @@
 
 #define		CIT_INSPECTED_DELAY_TIME 120  //How often I'm allowed to be inspected
 
-static AI_StandoffParams_t AI_DEFAULT_CITIZEN_STANDOFF_PARAMS = { AIHCR_MOVE_ON_COVER, true, 1.5, 2.5, 1, 3, 25 };
+static AI_StandoffParams_t AI_DEFAULT_CITIZEN_STANDOFF_PARAMS = { AIHCR_MOVE_ON_COVER, true, true, 2.5, 1, 3, 25 };
 
 extern ConVar max_command_dist;
 
@@ -1227,7 +1227,7 @@ void CNPC_Citizen::MoveOrder( const Vector &vecDest )
 		NDebugOverlay::EntityBounds(255, 0, 0, 0 ,0.5);
 		return;
 	}
-#endif 0
+#endif
 
 	if( m_FollowBehavior.GetFollowTarget() )
 	{

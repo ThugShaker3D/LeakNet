@@ -14,6 +14,8 @@
 
 #include <fstream>
 
+#include "vstdlib/strtools.h"
+
 
 typedef enum
 {
@@ -28,7 +30,7 @@ typedef enum
 } trtoken_t;
 
 
-#define IsToken(s1, s2)	!_strcmpi(s1, s2)
+#define IsToken(s1, s2)	!Q_stricmp(s1, s2)
 
 #define MAX_TOKEN 128 + 1
 #define MAX_IDENT 64 + 1

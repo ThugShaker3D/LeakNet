@@ -50,7 +50,7 @@ void CWeaponBaseCombatObject::PrimaryAttack( void )
 	QAngle angPlaceAngles;
 	if ( GetPlacePosition( pPlayer, &vecPlaceOrigin, &angPlaceAngles ) == false )
 	{
-		WeaponSound( DOUBLE );
+		WeaponSound( WPN_DOUBLE );
 		return;
 	}
 

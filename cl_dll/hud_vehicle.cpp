@@ -10,9 +10,9 @@
 #include "hud_vehicle.h"
 #include "iclientmode.h"
 #include "view.h"
-#include <vgui_controls/controls.h>
+#include <vgui_controls/Controls.h>
 #include <vgui/ISurface.h>
-#include "IClientVehicle.h"
+#include "iclientvehicle.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -26,6 +26,8 @@ CHudVehicle::CHudVehicle( const char *pElementName ) :
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+
+	SetHiddenBits( HIDEHUD_PLAYERDEAD );
 }
 
 void CHudVehicle::ApplySchemeSettings( IScheme *scheme )

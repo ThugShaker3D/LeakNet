@@ -11,7 +11,7 @@
 #include "engine/IEngineSound.h"
 #include "tf_shareddefs.h"
 #include "IEffects.h"
-#include "Sprite.h"
+#include "sprite.h"
 #include "grenade_antipersonnel.h"
 
 // Damage CVars
@@ -152,7 +152,7 @@ void CGrenadeAntiPersonnel::Detonate( void )
 
 	// iterate on all entities in the vicinity and find vehicles
 	CBaseEntity *pEntity = NULL;
-	for ( CEntitySphereQuery sphere( GetAbsOrigin(), m_DmgRadius ); pEntity = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( GetAbsOrigin(), m_DmgRadius ); (pEntity = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		// Check team.
 		if ( pEntity->GetTeam() == GetTeam() )

@@ -27,14 +27,14 @@ class CBaseSpriteProjectile : public CSprite
 public:
 	void Touch( CBaseEntity *pOther );
 
-	void CBaseSpriteProjectile::Spawn(	char *pszModel,
-									const Vector &vecOrigin,
-									const Vector &vecVelocity,
-									edict_t *pOwner,
-									MoveType_t	iMovetype,
-									MoveCollide_t nMoveCollide,
-									int	iDamage,
-									int iDamageType );
+	void Spawn( const char *pszModel,
+			const Vector &vecOrigin,
+			const Vector &vecVelocity,
+			edict_t *pOwner,
+			MoveType_t	iMovetype,
+			MoveCollide_t nMoveCollide,
+			int	iDamage,
+			int iDamageType );
 
 	virtual void Precache( void ) {};
 

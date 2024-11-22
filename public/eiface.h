@@ -86,10 +86,10 @@ public:
 	virtual				~IVEngineServer() {}
 
 	// tell engine to change level
-	virtual void		ChangeLevel( char *s1, char *s2 ) = 0;
+	virtual void		ChangeLevel( const char *s1, const char *s2 ) = 0;
 	
 	// Ask engine whether the specified map is a valid map file
-	virtual int			IsMapValid( char *filename ) = 0;
+	virtual int			IsMapValid( const char *filename ) = 0;
 	
 	// Is this a dedicated server?
 	virtual int			IsDedicatedServer( void ) = 0;
@@ -157,10 +157,10 @@ public:
 	virtual float		SentenceLength( int sentenceIndex ) = 0;
 	
 
-	virtual void		ServerCommand( char *str ) = 0;
+	virtual void		ServerCommand( const char *str ) = 0;
 	virtual void		ServerExecute( void ) = 0;
-	virtual void		ClientCommand( edict_t *pEdict, char *szFmt, ... ) = 0;
-	virtual void		LightStyle( int style, char *val ) = 0;
+	virtual void		ClientCommand( edict_t *pEdict, const char *szFmt, ... ) = 0;
+	virtual void		LightStyle( int style, const char *val ) = 0;
 	virtual void		StaticDecal( const Vector &originInEntitySpace, int decalIndex, int entityIndex, int modelIndex ) = 0;
 	
 	virtual void		Message_DetermineMulticastRecipients( bool usepas, const Vector& origin, unsigned int& playerbits ) = 0;
@@ -170,8 +170,8 @@ public:
 	virtual void		MessageEnd( void ) = 0;
 
 	virtual void		ClientPrintf( edict_t *pEdict, const char *szMsg ) = 0;
-	virtual char		*Cmd_Args( void ) = 0;		// these 3 added 
-	virtual char		*Cmd_Argv( int argc ) = 0;	// so game DLL can easily 
+	virtual const char		*Cmd_Args( void ) = 0;		// these 3 added 
+	virtual const char		*Cmd_Argv( int argc ) = 0;	// so game DLL can easily 
 	virtual int			Cmd_Argc( void ) = 0;		// access client 'cmd' strings
 	virtual void		SetView( const edict_t *pClient, const edict_t *pViewent ) = 0;
 	virtual float		Time( void ) = 0;
@@ -181,10 +181,10 @@ public:
 	virtual void        FreeFile( byte *buffer ) = 0;
 	virtual int 		CompareFileTime( char *filename1, char *filename2, int *iCompare ) = 0;
 	virtual edict_t		*CreateFakeClient( const char *netname ) = 0;	// returns NULL if fake client can't be created
-	virtual char		*GetInfoKeyBuffer( edict_t *e ) = 0;	// passing in NULL gets the serverinfo
-	virtual char		*InfoKeyValue( char *infobuffer, const char *key ) = 0;
-	virtual void		SetClientKeyValue( int clientIndex, char *infobuffer, const char *key, const char *value ) = 0;
-	virtual char		*COM_ParseFile( char *data, char *token ) = 0;
+	virtual const char		*GetInfoKeyBuffer( edict_t *e ) = 0;	// passing in NULL gets the serverinfo
+	virtual const char		*InfoKeyValue( const char *infobuffer, const char *key ) = 0;
+	virtual void		SetClientKeyValue( int clientIndex, const char *infobuffer, const char *key, const char *value ) = 0;
+	virtual const char		*COM_ParseFile( const char *data, char *token ) = 0;
 	virtual byte		*COM_LoadFile( const char *path, int usehunk, int *pLength ) = 0;
 	// Set the pvs based on the specified origin ( not that the pvs has an 8 unit fudge factor )
 	// Reset the pvs ( call right before any calls to addorigintopvs

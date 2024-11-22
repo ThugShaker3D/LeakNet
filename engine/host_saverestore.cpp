@@ -1357,8 +1357,7 @@ void CSaveRestore::ParseSaveTables( CSaveRestoreData *pSaveData, SAVE_HEADER *pH
 		if ( updateGlobals )
 		{
 			sv.lightstyles[light.index] = (char *)Hunk_Alloc( strlen(light.style) + 1 );
-			strcpy( sv.lightstyles[light.index], light.style );
-			
+			Q_strncpy( sv.lightstyles[light.index], light.style, sizeof( sv.lightstyles[light.index] ) );
 		}
 	}
 }
@@ -1578,7 +1577,7 @@ void CSaveRestore::LoadAdjacentEnts( const char *pOldLevel, const char *pLandmar
 	{
 		// make sure the previous level is in the connection list so we can
 		// bring over the player.
-		if ( !_strcmpi( currentLevelData.levelInfo.levelList[i].mapName, pOldLevel ) )
+		if ( !Q_stricmp( currentLevelData.levelInfo.levelList[i].mapName, pOldLevel ) )
 		{
 			foundprevious = true;
 		}

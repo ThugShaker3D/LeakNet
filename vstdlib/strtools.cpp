@@ -37,9 +37,11 @@
 #include <stdarg.h>
 //#ifdef _LINUX
 #include <ctype.h>
+#include <wchar.h>
+#include <wctype.h>
 //#endif
 #if defined( _LINUX )
-#include <unistd.h> 
+#include <unistd.h>
 #include <stdlib.h> 
 #endif // _LINUX
 #include "tier0/dbg.h"
@@ -468,6 +470,85 @@ void Q_strncpy( char *pDest, char const *pSrc, int maxLen )
 		pDest[maxLen-1] = 0;
 }
 
+// warning C6053: Call to 'wcsncpy' might not zero-terminate string 'pDest'
+// warning C6059: Incorrect length parameter in call to 'strncat'. Pass the number of remaining characters, not the buffer size of 'argument 1'
+// warning C6386: Buffer overrun: accessing 'argument 1', the writable size is 'destBufferSize' bytes, but '1000' bytes might be written
+// These warnings were investigated through code inspection and writing of tests and they are
+// believed to all be spurious.
+#ifdef _PREFAST_
+#pragma warning( push )
+#pragma warning( disable : 6053 6059 6386 )
+#endif
+
+void Q_wcsncpy( wchar_t *pDest, wchar_t const *pSrc, int maxLenInBytes )
+{
+	Assert( maxLenInBytes >= sizeof( *pDest ) );
+	AssertValidWritePtr( pDest, maxLenInBytes );
+	AssertValidReadPtr( pSrc );
+
+	int maxLen = maxLenInBytes / sizeof(wchar_t);
+
+	wcsncpy( pDest, pSrc, maxLen );
+	if( maxLen )
+	{
+		pDest[maxLen-1] = 0;
+	}
+}
+
+
+
+int Q_snwprintf( wchar_t *pDest, int maxLen, const wchar_t *pFormat, ... )
+{
+	Assert( maxLen > 0 );
+	AssertValidWritePtr( pDest, maxLen );
+	AssertValidReadPtr( pFormat );
+
+	va_list marker;
+
+	va_start( marker, pFormat );
+#ifdef _WIN32
+	int len = _vsnwprintf( pDest, maxLen, pFormat, marker );
+#elif POSIX
+	int len = vswprintf( pDest, maxLen, pFormat, marker );
+#else
+#error "define vsnwprintf type."
+#endif
+	va_end( marker );
+
+	// Len > maxLen represents an overflow on POSIX, < 0 is an overflow on windows
+	if( len < 0 || len >= maxLen )
+	{
+		len = maxLen;
+		pDest[maxLen-1] = 0;
+	}
+
+	return len;
+}
+
+
+int Q_vsnwprintf( wchar_t *pDest, int maxLen, const wchar_t *pFormat, va_list params )
+{
+	Assert( maxLen > 0 );
+
+#ifdef _WIN32
+	int len = _vsnwprintf( pDest, maxLen, pFormat, params );
+#elif POSIX
+	int len = vswprintf( pDest, maxLen, pFormat, params );
+#else
+#error "define vsnwprintf type."
+#endif
+
+	// Len < 0 represents an overflow
+	// Len == maxLen represents exactly fitting with no NULL termination
+	// Len >= maxLen represents overflow on POSIX
+	if ( len < 0 || len >= maxLen )
+	{
+		len = maxLen;
+		pDest[maxLen-1] = 0;
+	}
+
+	return len;
+}
 
 int Q_snprintf( char *pDest, int maxLen, char const *pFormat, ... )
 {

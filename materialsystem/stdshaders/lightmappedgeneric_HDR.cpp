@@ -7,7 +7,7 @@
 //=============================================================================
 
 #include "BaseVSShader.h"
-#include "ConVar.h"
+#include "convar.h"
 
 #include "lightmappedgeneric_hdr_vs20.inc"
 #include "lightmappedgeneric_hdr_ps20.inc"

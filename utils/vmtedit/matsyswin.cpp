@@ -156,13 +156,13 @@ MatSysWindow::MatSysWindow (mxWindow *parent, int x, int y, int w, int h, const 
 
 	
 	// Load the material system DLL and get its interface.
-	m_hMaterialSystemInst = LoadLibrary( "MaterialSystem.dll" );
+	m_hMaterialSystemInst = LoadLibrary( "materialsystem" DLL_EXT_STRING );
 	if( !m_hMaterialSystemInst )
 	{
 		return; // Sys_Error( "Can't load MaterialSystem.dll\n" );
 	}
 
-	CreateInterfaceFn clientFactory = Sys_GetFactory( "MaterialSystem.dll" );
+	CreateInterfaceFn clientFactory = Sys_GetFactory( "materialsystem" DLL_EXT_STRING );
 	if ( clientFactory )
 	{
 		g_pMaterialSystem = (IMaterialSystem *)clientFactory( MATERIAL_SYSTEM_INTERFACE_VERSION, NULL );
@@ -182,7 +182,7 @@ MatSysWindow::MatSysWindow (mxWindow *parent, int x, int y, int w, int h, const 
 		
 	char *pShaderDLL = NULL; // FindParameterArg("-shaderdll");
 	if(!pShaderDLL)
-		pShaderDLL = "shaderapidx9.dll";
+		pShaderDLL = "shaderapidx9" DLL_EXT_STRING;
 
 	FileSystem_Init();
 	

@@ -53,7 +53,7 @@ RecvTable::RecvTable()
 	Construct( NULL, 0, NULL );
 }
 
-RecvTable::RecvTable(RecvProp *pProps, int nProps, char *pNetTableName)
+RecvTable::RecvTable(RecvProp *pProps, int nProps, const char *pNetTableName)
 {
 	Construct( pProps, nProps, pNetTableName );
 }
@@ -62,7 +62,7 @@ RecvTable::~RecvTable()
 {
 }
 
-void RecvTable::Construct( RecvProp *pProps, int nProps, char *pNetTableName )
+void RecvTable::Construct( RecvProp *pProps, int nProps, const char *pNetTableName )
 {
 	m_pProps = pProps;
 	m_nProps = nProps;
@@ -78,7 +78,7 @@ void RecvTable::Construct( RecvProp *pProps, int nProps, char *pNetTableName )
 // ---------------------------------------------------------------------- //
 
 RecvProp RecvPropFloat(
-	char *pVarName, 
+	const char *pVarName,
 	int offset, 
 	int sizeofVar,
 	int flags, 
@@ -105,7 +105,7 @@ RecvProp RecvPropFloat(
 }
 
 RecvProp RecvPropVector(
-	char *pVarName, 
+	const char *pVarName,
 	int offset, 
 	int sizeofVar,
 	int flags, 
@@ -132,7 +132,7 @@ RecvProp RecvPropVector(
 }
 
 RecvProp RecvPropInt(
-	char *pVarName, 
+	const char *pVarName,
 	int offset, 
 	int sizeofVar,
 	int flags, 
@@ -173,7 +173,7 @@ RecvProp RecvPropInt(
 }
 
 RecvProp RecvPropString(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int bufferSize,
 	int flags,
@@ -193,7 +193,7 @@ RecvProp RecvPropString(
 }
 
 RecvProp RecvPropDataTable(
-	char *pVarName,
+	const char *pVarName,
 	int offset,
 	int flags,
 	RecvTable *pTable,
@@ -215,7 +215,7 @@ RecvProp RecvPropDataTable(
 RecvProp InternalRecvPropArray(
 	const int elementCount,
 	const int elementStride,
-	char *pName,
+	const char *pName,
 	ArrayLengthRecvProxyFn proxy
 	)
 {

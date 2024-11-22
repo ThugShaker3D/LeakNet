@@ -11,7 +11,7 @@
 // Implementation of the sprite shader
 //=============================================================================
 
-#include "shaderlib/CShader.h"
+#include "shaderlib/cshader.h"
 #include <string.h>
 #include "const.h"
 

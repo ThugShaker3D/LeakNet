@@ -8,8 +8,8 @@
 #include "view.h"
 #include "c_tracer.h"
 #include "dlight.h"
-#include "ClientEffectPrecacheSystem.h"
-#include "FX_Sparks.h"
+#include "clienteffectprecachesystem.h"
+#include "fx_sparks.h"
 #include "iefx.h"
 #include "c_te_effect_dispatch.h"
 #include "tier0/vprof.h"
@@ -109,7 +109,8 @@ bool CTrailParticles::SimulateAndRender( Particle *pInParticle, ParticleDraw *pD
 	float	flWidth	 = ( flLength < pParticle->m_flWidth ) ? flLength : pParticle->m_flWidth;
 
 	//See if we should fade
-	Tracer_Draw( pDraw, start, (delta*scale), flWidth, color );
+	Vector vecScaledDelta = (delta*scale);
+	Tracer_Draw( pDraw, start, vecScaledDelta, flWidth, color );
 
 	//Turn off collision if we're not told to do it
 	if (( m_fFlags & bitsPARTICLE_TRAIL_COLLIDE )==false)
@@ -584,7 +585,7 @@ void FX_MetalSpark( const Vector &position, const Vector &normal, int iScale )
 #define	SPARK_GRAVITY	800.0f
 #define	SPARK_DAMPEN	0.3f
 
-void FX_Sparks( const Vector &pos, int nMagnitude, int nTrailLength, const Vector &vecDir, float flWidth, float flMinSpeed, float flMaxSpeed, char *pSparkMaterial )
+void FX_Sparks( const Vector &pos, int nMagnitude, int nTrailLength, const Vector &vecDir, float flWidth, float flMinSpeed, float flMaxSpeed, const char *pSparkMaterial )
 {
 	VPROF_BUDGET( "FX_Sparks", VPROF_BUDGETGROUP_PARTICLE_RENDERING );
 	CSmartPtr<CTrailParticles> pSparkEmitter	= CTrailParticles::Create( "FX_Sparks 1" );

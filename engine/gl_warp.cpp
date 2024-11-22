@@ -7,7 +7,7 @@
 #include "gl_texture.h"
 #include "gl_matsysiface.h"
 #include "utlvector.h"
-#include "materialsystem/IMesh.h"
+#include "materialsystem/imesh.h"
 
 #include "tier0/vprof.h"
 
@@ -71,7 +71,7 @@ bool R_LoadNamedSkys( const char *skyname )
 	bool		found;
 	IMaterial	*skies[ 6 ];
 	bool		success = true;
-	char		*skyboxsuffix[ 6 ] = { "rt", "bk", "lf", "ft", "up", "dn" };
+	const char		*skyboxsuffix[ 6 ] = { "rt", "bk", "lf", "ft", "up", "dn" };
 
 	for ( int i = 0; i < 6; i++ )
 	{

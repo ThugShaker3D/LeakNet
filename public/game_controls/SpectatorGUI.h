@@ -12,7 +12,7 @@
 #endif
 
 #include <vgui_controls/Frame.h>
-#include "ISpectatorInterface.h"
+#include "ispectatorinterface.h"
 
 class KeyValues;
 

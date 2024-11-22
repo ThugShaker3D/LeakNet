@@ -434,7 +434,7 @@ int CPhysicsSurfaceProps::ParseSurfaceData( const char *pFileName, const char *p
 			do
 			{
 				pText = ParseKeyvalue( pText, key, value );
-				if ( !_strcmpi( key, "}" ) )
+				if ( !Q_stricmp( key, "}" ) )
 				{
 					// already in the database, don't add again
 					if ( GetSurfaceIndex( m_strings.String(prop.m_name) ) >= 0 )
@@ -488,70 +488,70 @@ int CPhysicsSurfaceProps::ParseSurfaceData( const char *pFileName, const char *p
 					m_props.AddToTail( prop );
 					break;
 				}
-				else if ( !_strcmpi( key, "base" ) )
+				else if ( !Q_stricmp( key, "base" ) )
 				{
 					baseMaterial = GetSurfaceIndex( value );
 					CopyPhysicsProperties( &prop, baseMaterial );
 				}
-				else if ( !_strcmpi( key, "thickness" ) )
+				else if ( !Q_stricmp( key, "thickness" ) )
 				{
 					prop.data.thickness = atof(value);
 				}
-				else if ( !_strcmpi( key, "density" ) )
+				else if ( !Q_stricmp( key, "density" ) )
 				{
 					prop.data.density = atof(value);
 				}
-				else if ( !_strcmpi( key, "elasticity" ) )
+				else if ( !Q_stricmp( key, "elasticity" ) )
 				{
 					prop.data.elasticity = atof(value);
 				}
-				else if ( !_strcmpi( key, "friction" ) )
+				else if ( !Q_stricmp( key, "friction" ) )
 				{
 					prop.data.friction = atof(value);
 				}
-				else if ( !_strcmpi( key, "maxspeedfactor" ) )
+				else if ( !Q_stricmp( key, "maxspeedfactor" ) )
 				{
 					prop.data.maxSpeedFactor = atof(value);
 				}
-				else if ( !_strcmpi( key, "jumpfactor" ) )
+				else if ( !Q_stricmp( key, "jumpfactor" ) )
 				{
 					prop.data.jumpFactor = atof(value);
 				}
-				else if ( !_strcmpi( key, "climbable" ) )
+				else if ( !Q_stricmp( key, "climbable" ) )
 				{
 					prop.data.climbable = atoi(value);
 				}
-				else if ( !_strcmpi( key, "stepleft" ) )
+				else if ( !Q_stricmp( key, "stepleft" ) )
 				{
 					CUtlSymbol sym = m_strings.AddString( value );
 					stringlists[STRING_STEP_LEFT].AddToTail( sym );
 				}
-				else if ( !_strcmpi( key, "stepright" ) )
+				else if ( !Q_stricmp( key, "stepright" ) )
 				{
 					CUtlSymbol sym = m_strings.AddString( value );
 					stringlists[STRING_STEP_RIGHT].AddToTail( sym );
 				}
-				else if ( !_strcmpi( key, "impact" ) )
+				else if ( !Q_stricmp( key, "impact" ) )
 				{
 					CUtlSymbol sym = m_strings.AddString( value );
 					stringlists[STRING_IMPACT_SOUND].AddToTail( sym );
 				}
-				else if ( !_strcmpi( key, "scrape" ) )
+				else if ( !Q_stricmp( key, "scrape" ) )
 				{
 					CUtlSymbol sym = m_strings.AddString( value );
 					stringlists[STRING_SCRAPE_SOUND].AddToTail( sym );
 				}
-				else if ( !_strcmpi( key, "bulletimpact" ) )
+				else if ( !Q_stricmp( key, "bulletimpact" ) )
 				{
 					CUtlSymbol sym = m_strings.AddString( value );
 					stringlists[STRING_BULLET_IMPACT_SOUND].AddToTail( sym );
 				}
-				else if ( !_strcmpi( key, "bulletdecal" ) )
+				else if ( !Q_stricmp( key, "bulletdecal" ) )
 				{
 					CUtlSymbol sym = m_strings.AddString( value );
 					stringlists[STRING_BULLET_DECAL].AddToTail( sym );
 				}
-				else if ( !_strcmpi( key, "gamematerial" ) )
+				else if ( !Q_stricmp( key, "gamematerial" ) )
 				{
 					if ( strlen(value) == 1 && !isdigit(value[0]) )
 					{
@@ -562,7 +562,7 @@ int CPhysicsSurfaceProps::ParseSurfaceData( const char *pFileName, const char *p
 						prop.data.gameMaterial = atoi(value);
 					}
 				}
-				else if ( !_strcmpi( key, "dampening" ) )
+				else if ( !Q_stricmp( key, "dampening" ) )
 				{
 					prop.data.dampening = atof(value);
 				}

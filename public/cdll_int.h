@@ -134,7 +134,7 @@ public:
 	// Get the lighting value at the specified point.
 	virtual Vector				GetLightForPoint(const Vector &pos, bool bClamp)=0;
 
-	virtual char				*COM_ParseFile( char *data, char *token ) = 0;
+	virtual const char				*COM_ParseFile( const char *data, char *token ) = 0;
 
 	// screen handlers
 	virtual void				GetScreenSize( int& width, int& height ) = 0;
@@ -192,11 +192,11 @@ public:
 	virtual bool				IsDrawingLoadingImage( void ) = 0;
 
 	// Printing functions
-	virtual void				Con_NPrintf( int pos, char *fmt, ... ) = 0;
-	virtual void				Con_NXPrintf( struct con_nprint_s *info, char *fmt, ... ) = 0;
+	virtual void				Con_NPrintf( int pos, const char *fmt, ... ) = 0;
+	virtual void				Con_NXPrintf( struct con_nprint_s *info, const char *fmt, ... ) = 0;
 
 	virtual int					Cmd_Argc( void ) = 0;	
-	virtual char				*Cmd_Argv( int arg ) = 0;
+	virtual const char				*Cmd_Argv( int arg ) = 0;
 
 	virtual void				COM_FileBase( const char *in, char *out ) = 0;
 	virtual IMaterial			*TraceLineMaterialAndLighting( const Vector &start, const Vector &end, Vector &diffuseLightColor, Vector& baseColor ) = 0;

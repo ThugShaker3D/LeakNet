@@ -18,7 +18,7 @@
 #include "cbase.h"
 #include "playeroverlay.h"
 #include "playeroverlayselected.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "commanderoverlay.h"
 #include "hud_commander_statuspanel.h"
 //-----------------------------------------------------------------------------

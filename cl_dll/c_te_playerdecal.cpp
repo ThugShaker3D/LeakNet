@@ -15,7 +15,7 @@
 #include "c_basetempentity.h"
 #include "iefx.h"
 #include "decals.h"
-#include "materialsystem/IMaterialSystem.h"
+#include "materialsystem/imaterialsystem.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: Player Decal TE

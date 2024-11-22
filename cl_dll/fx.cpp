@@ -16,7 +16,7 @@
 #include "dlight.h"
 #include "iefx.h"
 #include "clientsideeffects.h"
-#include "ClientEffectPrecacheSystem.h"
+#include "clienteffectprecachesystem.h"
 #include "cdll_util.h"
 #include "glow_overlay.h"
 #include "effect_dispatch_data.h"

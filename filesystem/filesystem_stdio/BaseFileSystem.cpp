@@ -1348,7 +1348,7 @@ int CBaseFileSystem::Write( void const* pInput, int size, FileHandle_t file )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-int CBaseFileSystem::FPrintf( FileHandle_t file, char *pFormat, ... )
+int CBaseFileSystem::FPrintf( FileHandle_t file, const char *pFormat, ... )
 {
 	VPROF_BUDGET( "CBaseFileSystem::FPrintf", VPROF_BUDGETGROUP_OTHER_FILESYSTEM );
 	CFileHandle *fh = ( CFileHandle *)file;
@@ -2124,7 +2124,7 @@ void CBaseFileSystem::Warning( FileWarningLevel_t level, const char *fmt, ... )
     va_end( argptr );
 
 	// Dump to stdio
-	printf( warningtext );
+	printf( "%s", warningtext );
 	if ( m_pfnWarning )
 	{
 		(*m_pfnWarning)( warningtext );

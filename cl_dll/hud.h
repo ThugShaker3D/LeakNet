@@ -10,10 +10,10 @@
 #pragma once
 #endif
 
-#include "UtlVector.h"
-#include "UtlDict.h"
-#include "ConVar.h"
-#include <vgui/vgui.h>
+#include "utlvector.h"
+#include "utldict.h"
+#include "convar.h"
+#include <vgui/VGUI.h>
 #include <Color.h>
 
 #define XRES(x)	( x  * ( ( float )ScreenWidth() / 640.0 ) )
@@ -72,9 +72,9 @@ public:
 		return rc.bottom - rc.top;
 	}
 
-	void DrawSelf( int x, int y, Color& clr ) const;
-	void DrawSelf( int x, int y, int w, int h, Color& clr ) const;
-	void DrawSelfCropped( int x, int y, int cropx, int cropy, int cropw, int croph, Color& clr ) const;
+	void DrawSelf( int x, int y, const Color& clr ) const;
+	void DrawSelf( int x, int y, int w, int h, const Color& clr ) const;
+	void DrawSelfCropped( int x, int y, int cropx, int cropy, int cropw, int croph, const Color& clr ) const;
 
 	char		szShortName[ 64 ];
 	char		szTextureFile[ 64 ];

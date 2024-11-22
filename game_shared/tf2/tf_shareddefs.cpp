@@ -8,7 +8,7 @@
 #include "tf_shareddefs.h"
 #include "tier0/dbg.h"
 #include "basetypes.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 #ifndef CLIENT_DLL
 
@@ -182,18 +182,18 @@ bool IsObjectADefensiveBuilding( int iObjectType )
 #if defined( CLIENT_DLL )
 	
 	#define DEFINE_PLAYERCLASS_ALLOC_FNS( className, iClass )				\
-		C_PlayerClass* AllocClient##className##( C_BaseTFPlayer *pPlayer )	\
+		C_PlayerClass* AllocClient##className( C_BaseTFPlayer *pPlayer )	\
 		{																	\
-			return new C_PlayerClass##className##( pPlayer );				\
+			return new C_PlayerClass##className( pPlayer );				\
 		}																	\
-		CPlayerClass* AllocServer##className##( CBaseTFPlayer *pPlayer )	\
+		CPlayerClass* AllocServer##className( CBaseTFPlayer *pPlayer )	\
 		{																	\
 			Assert( false );												\
 			return NULL;													\
 		}
 
 	#define GENERATE_PLAYERCLASS_INFO( className )		\
-		AllocClient##className##, AllocServer##className, NULL
+		AllocClient##className, AllocServer##className, NULL
 
 
 	// ------------------------------------------------------------------------------------- //
@@ -216,18 +216,18 @@ bool IsObjectADefensiveBuilding( int iObjectType )
 
 	#define DEFINE_PLAYERCLASS_ALLOC_FNS( className, iClass )				\
 		ConVar class_##className##_health( "class_" #className "_health", "0", FCVAR_NONE, #className "'s max health" ); \
-		C_PlayerClass* AllocClient##className##( C_BaseTFPlayer *pPlayer )	\
+		C_PlayerClass* AllocClient##className( C_BaseTFPlayer *pPlayer )	\
 		{																	\
 			Assert( false );												\
 			return NULL;													\
 		}																	\
-		CPlayerClass* AllocServer##className##( CBaseTFPlayer *pPlayer )	\
+		CPlayerClass* AllocServer##className( CBaseTFPlayer *pPlayer )	\
 		{																	\
-			return new CPlayerClass##className##( pPlayer, iClass );		\
+			return new CPlayerClass##className( pPlayer, iClass );		\
 		}																	
 
 	#define GENERATE_PLAYERCLASS_INFO( className )		\
-		AllocClient##className##, AllocServer##className, &class_##className##_health
+		AllocClient##className, AllocServer##className, &class_##className##_health
 
 
 	// ------------------------------------------------------------------------------------- //
@@ -324,7 +324,7 @@ const CTFClassInfo* GetTFClassInfo( int i )
 // CObjectInfo tables.
 // ------------------------------------------------------------------------------------------------ //
 
-CObjectInfo::CObjectInfo( char *pObjectName )
+CObjectInfo::CObjectInfo( const char *pObjectName )
 {
 	m_pObjectName = pObjectName;
 	m_pClassName = NULL;
@@ -396,7 +396,7 @@ CObjectInfo g_ObjectInfos[OBJ_LAST] =
 };
 
 
-char* ReadAndAllocStringValue( KeyValues *pSub, const char *pName, const char *pFilename )
+const char* ReadAndAllocStringValue( KeyValues *pSub, const char *pName, const char *pFilename )
 {
 	const char *pValue = pSub->GetString( pName, NULL );
 	if ( !pValue )
@@ -576,7 +576,7 @@ int	CalculateObjectUpgrade( int iObjectType, int iObjectLevel )
 // MORTAR
 //--------------------------------------------------------------------------
 // Names for each mortar ammo type
-char *MortarAmmoNames[ MA_LASTAMMOTYPE ] =
+const char *MortarAmmoNames[ MA_LASTAMMOTYPE ] =
 {
 	"Normal Rounds",
 	//"Smoke Rounds",
@@ -585,7 +585,7 @@ char *MortarAmmoNames[ MA_LASTAMMOTYPE ] =
 };
 
 // Techs needs for each mortar ammo type
-char *MortarAmmoTechs[ MA_LASTAMMOTYPE ] =
+const char *MortarAmmoTechs[ MA_LASTAMMOTYPE ] =
 {
 	"",
 	//"mortar_ammo_smoke",

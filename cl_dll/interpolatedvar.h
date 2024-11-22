@@ -536,6 +536,9 @@ private:
 	static CUtlFixedLinkedList< CInterpolatedVarEntry >	m_VarHistory;
 };
 
+template<class Type>
+CUtlFixedLinkedList< typename CInterpolatedVar<Type>::CInterpolatedVarEntry >	CInterpolatedVar<Type>::m_VarHistory;
+
 template< class Type, int COUNT > 
 class CInterpolatedVarArray : public IInterpolatedVar
 {
@@ -986,5 +989,8 @@ private:
 	int									m_nMaxCount;
 	static CUtlFixedLinkedList< CInterpolatedVarEntry >	m_VarHistory;
 };
+
+template<class Type, int COUNT>
+CUtlFixedLinkedList< typename CInterpolatedVarArray<Type,COUNT>::CInterpolatedVarEntry >	CInterpolatedVarArray<Type,COUNT>::m_VarHistory;
 
 #endif // INTERPOLATEDVAR_H

@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include "tf_walker_strider.h"
 #include "npcevent.h"
-#include "engine/ienginesound.h"
+#include "engine/IEngineSound.h"
 #include "tf_gamerules.h"
 #include "shake.h"
 #include "in_buttons.h"
@@ -40,7 +40,7 @@ LINK_ENTITY_TO_CLASS( walker_strider, CWalkerStrider );
 PRECACHE_REGISTER( walker_strider );
 
 
-char *g_StriderFeet[] =
+const char *g_StriderFeet[] =
 {
 	"left foot",
 	"right foot",

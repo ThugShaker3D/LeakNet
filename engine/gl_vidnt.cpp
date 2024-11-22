@@ -4,7 +4,7 @@
 #include "vid.h"
 #include "gl_matsysiface.h"
 #include "tgawriter.h"
-#include "FileSystem.h"
+#include "filesystem.h"
 #include "materialsystem/imaterialsystemhardwareconfig.h"
 
 // ------------------

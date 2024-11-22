@@ -516,8 +516,8 @@ void CNPC_CombineDropship::Flight( void )
 		float speed = m_flForce * DotProduct( vecVelDir, vecAccelDir );// * DotProduct( forward, vecVelDir );
 
 		// Use the correct pose params
-		char *sBodyAccel;
-		char *sBodySway;
+		const char *sBodyAccel;
+		const char *sBodySway;
 		if ( m_hContainer || m_iLandState == LANDING_SWOOPING )
 		{
 			sBodyAccel = "cargo_body_accel";

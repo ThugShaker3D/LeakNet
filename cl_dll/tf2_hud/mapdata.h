@@ -19,9 +19,9 @@
 #include <vgui_controls/Panel.h>
 #include <vgui/IImage.h>
 #include "maxplayers.h"
-#include "Vector.h"
+#include "vector.h"
 #include "mapdata_shared.h"
-#include "sharedinterface.h"
+#include "sharedInterface.h"
 
 #define MAX_ZONES		32
 #define MAX_CLASSES		32

@@ -6,11 +6,11 @@
 //=============================================================================
 #include "cbase.h"
 #include "hud_macros.h"
-#include "vgui_ScorePanel.h"
+#include "vgui_scorepanel.h"
 #include "c_playerresource.h"
 #include "parsemsg.h"
 #include "iclientmode.h"
-#include <vgui_controls/controls.h>
+#include <vgui_controls/Controls.h>
 #include <vgui/ISurface.h>
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -30,7 +30,7 @@ public:
 	virtual void Paint();
 	void MsgFunc_DeathMsg( const char *pszName, int iSize, void *pbuf );
 
-	virtual void CHudDeathNotice::ApplySchemeSettings( vgui::IScheme *scheme );
+	virtual void ApplySchemeSettings( vgui::IScheme *scheme );
 
 private:
 	ScorePanel		*m_pScorePanel;
@@ -57,6 +57,8 @@ CHudDeathNotice::CHudDeathNotice( const char *pElementName ) :
 {
 	vgui::Panel *pParent = g_pClientMode->GetViewport();
 	SetParent( pParent );
+
+	SetHiddenBits( HIDEHUD_MISCSTATUS );
 }
 
 void CHudDeathNotice::ApplySchemeSettings( IScheme *scheme )
@@ -236,8 +238,8 @@ void CHudDeathNotice::MsgFunc_DeathMsg( const char *pszName, int iSize, void *pb
 	}
 
 	// Get the names of the players
-	char *killer_name = g_PR->Get_Name( killer );
-	char *victim_name = g_PR->Get_Name( victim );
+	const char *killer_name = g_PR->Get_Name( killer );
+	const char *victim_name = g_PR->Get_Name( victim );
 	if ( !killer_name )
 		killer_name = "";
 	if ( !victim_name )
@@ -309,15 +311,15 @@ if ( strstr( victim_name, "Robin" ) )
 		Msg( rgDeathNoticeList[i].szVictim );
 	}
 
-	if ( killedwith && *killedwith && (*killedwith > 13 ) && strcmp( killedwith, "d_world" ) && !rgDeathNoticeList[i].iTeamKill )
+	if ( killedwith[0] && ( killedwith[0] > 13 ) && Q_strcmp( killedwith, "d_world" ) && !rgDeathNoticeList[i].iTeamKill )
 	{
 		Msg( " with " );
 
 		// replace the code names with the 'real' names
-		if ( !strcmp( killedwith+2, "egon" ) )
-			strcpy( killedwith, "d_gluon gun" );
-		if ( !strcmp( killedwith+2, "gauss" ) )
-			strcpy( killedwith, "d_tau cannon" );
+		if ( !Q_strcmp( killedwith+2, "egon" ) )
+			Q_strncpy( killedwith, "d_gluon gun", sizeof( killedwith ) );
+		if ( !Q_strcmp( killedwith+2, "gauss" ) )
+			Q_strncpy( killedwith, "d_tau cannon", sizeof( killedwith ) );
 
 		Msg( killedwith+2 ); // skip over the "d_" part
 	}

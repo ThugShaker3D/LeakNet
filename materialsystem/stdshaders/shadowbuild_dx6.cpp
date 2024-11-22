@@ -6,7 +6,7 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "shaderlib/CShader.h"
+#include "shaderlib/cshader.h"
 
 DEFINE_FALLBACK_SHADER( ShadowBuild, ShadowBuild_DX6 )
 

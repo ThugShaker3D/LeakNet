@@ -8,7 +8,9 @@
 #include <fcntl.h>
 #include "bspfile.h"
 #ifndef SWDS
+#if defined( WIN32 )
 #include "io.h"
+#endif
 #include "keys.h"
 #include "draw.h"
 #endif
@@ -24,8 +26,8 @@
 #include "filesystem_engine.h"
 #ifndef SWDS
 #include "vgui_int.h"
-#include "vgui_BasePanel.h"
-#include <KeyValues.h>
+#include "vgui_basepanel.h"
+#include <keyvalues.h>
 #include <vgui/ISurface.h>
 #include <vgui/IVGui.h>
 #include <vgui/IScheme.h>
@@ -443,7 +445,7 @@ bool GameUI_IsVisible()
 
 
 
-void Con_NPrintf( int idx, char *fmt, ... )
+void Con_NPrintf( int idx, const char *fmt, ... )
 {
 	va_list argptr; 
 	char outtext[ 4096 ];
@@ -456,7 +458,7 @@ void Con_NPrintf( int idx, char *fmt, ... )
 
 }
 
-void Con_NXPrintf( struct con_nprint_s *info, char *fmt, ... )
+void Con_NXPrintf( struct con_nprint_s *info, const char *fmt, ... )
 {
 	va_list argptr; 
 	char outtext[ 4096 ];
@@ -488,6 +490,7 @@ CConPanel::CConPanel( vgui::Panel *parent )
 	m_bDrawDebugAreas = false;
 
 	g_pConPanel = this;
+	memset( da_notify, 0, sizeof( da_notify ) );
 }
 
 //-----------------------------------------------------------------------------
@@ -545,6 +548,9 @@ static void safestrncat( char *text, int maxlength, char const *add, int addchar
 
 void CConPanel::AddToNotify( Color& clr, char const *msg )
 {
+	if ( !host_initialized )
+		return;
+
 	// This is a game message, and should appear in the notify buffer, even if developer == 0
 	if ( msg[0] == 1 || 
 		 msg[0] == 2 )
@@ -815,11 +821,14 @@ int CConPanel::ProcessNotifyLines( int &left, int &top, int &right, int &bottom,
 					da_notify[i].szNotify );
 			}
 
-			// Extend the bounds.
-			left = min( left, x );
-			top = min( top, y );
-			right = max( right, x+len );
-			bottom = max( bottom, y+fontTall );
+			if( da_notify[i].szNotify[0] )
+			{
+				// Extend the bounds.
+				left = min( left, x );
+				top = min( top, y );
+				right = max( right, x+len );
+				bottom = max( bottom, y+fontTall );
+			}
 
 			y += fontTall;
 		}

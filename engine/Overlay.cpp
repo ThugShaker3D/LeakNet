@@ -12,7 +12,7 @@
 #include "enginestats.h"
 #include "convar.h"
 #include "glquake.h"
-#include "materialsystem/IMesh.h"
+#include "materialsystem/imesh.h"
 #include "disp.h"
 #include "collisionutils.h"
 #include "tier0/vprof.h"

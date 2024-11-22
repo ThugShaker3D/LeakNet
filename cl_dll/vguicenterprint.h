@@ -18,7 +18,7 @@
 #endif
 
 #include "ivguicenterprint.h"
-#include <vgui/vgui.h>
+#include <vgui/VGUI.h>
 
 //-----------------------------------------------------------------------------
 // Purpose: 

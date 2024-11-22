@@ -40,7 +40,7 @@ public:
 	virtual float	GetFireRate( void );
 
 protected:
-	char	*m_szObjectName;
+	const char	*m_szObjectName;
 	Vector	m_vecBuildMins;
 	Vector	m_vecBuildMaxs;
 

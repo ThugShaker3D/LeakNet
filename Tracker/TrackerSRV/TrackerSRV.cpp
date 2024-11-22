@@ -63,8 +63,8 @@ EXPOSE_SINGLE_INTERFACE(CTrackerSRV, ITrackerSRV, TRACKERSERVER_INTERFACE_VERSIO
 //-----------------------------------------------------------------------------
 bool CTrackerSRV::Initialize(const char *serverName, const char *dbsName)
 {
-	m_hDebugModule = Sys_LoadModule("TrackerDBG.dll");
-	m_hNetModule = Sys_LoadModule("TrackerNET.dll");
+	m_hDebugModule = Sys_LoadModule("TrackerDBG" DLL_EXT_STRING);
+	m_hNetModule = Sys_LoadModule("TrackerNET" DLL_EXT_STRING);
 
 	CreateInterfaceFn debugFactory = Sys_GetFactory(m_hDebugModule);
 	CreateInterfaceFn netFactory = Sys_GetFactory(m_hNetModule);

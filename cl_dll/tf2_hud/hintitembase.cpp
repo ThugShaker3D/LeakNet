@@ -12,8 +12,8 @@
 #include <vgui/ISurface.h>
 #include <vgui/IScheme.h>
 #include <vgui/ILocalize.h>
-#include <KeyValues.h>
-#include "PanelEffect.h"
+#include <keyvalues.h>
+#include "paneleffect.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: Constructor

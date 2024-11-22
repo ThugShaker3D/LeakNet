@@ -516,7 +516,7 @@ CBaseEntity *CBasePlayer::FindUseEntity()
 		nearestDot = CONE_45_DEGREES;
 	}
 
-	for ( CEntitySphereQuery sphere( searchCenter, PLAYER_USE_RADIUS ); pObject = sphere.GetCurrentEntity(); sphere.NextEntity() )
+	for ( CEntitySphereQuery sphere( searchCenter, PLAYER_USE_RADIUS ); (pObject = sphere.GetCurrentEntity()) != NULL; sphere.NextEntity() )
 	{
 		if ( !pObject )
 			continue;

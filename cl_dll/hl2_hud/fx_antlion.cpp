@@ -39,7 +39,7 @@ class C_AntlionGib : public C_Gib
 	typedef C_Gib BaseClass;
 public:
 	
-	static C_AntlionGib *C_AntlionGib::CreateClientsideGib( const char *pszModelName, Vector vecOrigin, Vector vecForceDir, AngularImpulse vecAngularImp )
+	static C_AntlionGib *CreateClientsideGib( const char *pszModelName, Vector vecOrigin, Vector vecForceDir, AngularImpulse vecAngularImp )
 	{
 		C_AntlionGib *pGib = new C_AntlionGib;
 

@@ -25,7 +25,6 @@
 #include <direct.h>			// for _mkdir
 #elif defined( _LINUX )
 #include <sys/stat.h>
-#define _mkdir mkdir
 #endif // _LINUX
 #include "tier0/dbg.h"
 #include "tier0/mem.h"
@@ -448,11 +447,7 @@ bool KeyValues::SaveToFile( IBaseFileSystem *filesystem, const char *resourceNam
 			Q_strncat(szBuf, currentFileName, pathSize);
 
 			// make sure the first path is created
-#if defined( _WIN32 )
 			_mkdir(szBuf);
-#elif defined( _LINUX )
-			_mkdir(szBuf, 0755);
-#endif
 
 			// increment the parse point to create the next directory (if any)
 			currentFileName += (pathSize + 1);
@@ -1706,12 +1701,12 @@ void KeyValues::RecursiveLoadFromBuffer( char const *resourceName, char **pfile 
 //-----------------------------------------------------------------------------
 // Purpose: memory allocator
 //-----------------------------------------------------------------------------
-void *KeyValues::operator new( unsigned int iAllocSize )
+void *KeyValues::operator new( size_t iAllocSize )
 {
 	return KeyValuesSystem()->AllocKeyValuesMemory(iAllocSize);
 }
 
-void *KeyValues::operator new( unsigned int iAllocSize, int nBlockUse, const char *pFileName, int nLine )
+void *KeyValues::operator new( size_t iAllocSize, int nBlockUse, const char *pFileName, int nLine )
 {
 	return KeyValuesSystem()->AllocKeyValuesMemory(iAllocSize);
 }

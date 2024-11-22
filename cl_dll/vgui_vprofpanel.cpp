@@ -20,7 +20,7 @@
 #include <vgui_controls/Button.h>
 #include <vgui/IScheme.h>
 #include "vgui_int.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include "fmtstr.h"
 
 #include "iinput.h"

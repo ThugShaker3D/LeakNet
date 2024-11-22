@@ -49,7 +49,7 @@
 #include "bone_setup.h"
 #include "weapon_combatshield.h"
 #include "weapon_twohandedcontainer.h"
-#include "NDebugOverlay.h"
+#include "ndebugoverlay.h"
 #include "vstdlib/strtools.h"
 #include "IEffects.h"
 #include "info_act.h"

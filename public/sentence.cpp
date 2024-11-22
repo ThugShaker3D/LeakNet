@@ -239,7 +239,7 @@ int CCloseCaptionPhrase::LanguageForName( char const *name )
 	{
 		CCLanguage *entry = &g_CCLanguageLookup[ l ];
 		Assert( entry->type == l );
-		if ( !_stricmp( entry->name, name ) )
+		if ( !Q_stricmp( entry->name, name ) )
 			return l;
 	}
 	return -1;
@@ -511,7 +511,7 @@ void CSentence::ParsePlaintext( CUtlBuffer& buf )
 	while ( 1 )
 	{
 		buf.GetString( token );
-		if ( !_stricmp( token, "}" ) )
+		if ( !Q_stricmp( token, "}" ) )
 			break;
 
 		strcat( text, token );
@@ -530,10 +530,10 @@ void CSentence::ParseWords( CUtlBuffer& buf )
 	while ( 1 )
 	{
 		buf.GetString( token );
-		if ( !_stricmp( token, "}" ) )
+		if ( !Q_stricmp( token, "}" ) )
 			break;
 
-		if ( _stricmp( token, "WORD" ) )
+		if ( Q_stricmp( token, "WORD" ) )
 			break;
 
 		buf.GetString( token );
@@ -552,13 +552,13 @@ void CSentence::ParseWords( CUtlBuffer& buf )
 		AddWordTag( wt );
 
 		buf.GetString( token );
-		if ( _stricmp( token, "{" ) )
+		if ( Q_stricmp( token, "{" ) )
 			break;
 
 		while ( 1 )
 		{
 			buf.GetString( token );
-			if ( !_stricmp( token, "}" ) )
+			if ( !Q_stricmp( token, "}" ) )
 				break;
 
 			// Parse phoneme
@@ -597,7 +597,7 @@ void CSentence::ParseEmphasis( CUtlBuffer& buf )
 	while ( 1 )
 	{
 		buf.GetString( token );
-		if ( !_stricmp( token, "}" ) )
+		if ( !Q_stricmp( token, "}" ) )
 			break;
 
 		char t[ 256 ];
@@ -630,7 +630,7 @@ void CSentence::ParseCloseCaption( CUtlBuffer& buf )
 		//   PHRASE unicode streamlength "streambytes" starttime endtime
 		// }
 		buf.GetString( token );
-		if ( !_stricmp( token, "}" ) )
+		if ( !Q_stricmp( token, "}" ) )
 			break;
 
 		char language_name[ 128 ];
@@ -640,17 +640,17 @@ void CSentence::ParseCloseCaption( CUtlBuffer& buf )
 		Assert( language_id != -1 );
 
 		buf.GetString( token );
-		if ( _stricmp( token, "{" ) )
+		if ( Q_stricmp( token, "{" ) )
 			break;
 
 		buf.GetString( token );
 		while ( 1 )
 		{
 
-			if ( !_stricmp( token, "}" ) )
+			if ( !Q_stricmp( token, "}" ) )
 				break;
 
-			if ( _stricmp( token, "PHRASE" ) )
+			if ( Q_stricmp( token, "PHRASE" ) )
 				break;
 
 			char cc_type[32];
@@ -664,11 +664,11 @@ void CSentence::ParseCloseCaption( CUtlBuffer& buf )
 			Q_strncpy( cc_type, token, sizeof( cc_type ) );
 
 			bool unicode = false;
-			if ( !_stricmp( cc_type, "unicode" ) )
+			if ( !Q_stricmp( cc_type, "unicode" ) )
 			{
 				unicode = true;
 			}
-			else if ( _stricmp( cc_type, "char" ) )
+			else if ( Q_stricmp( cc_type, "char" ) )
 			{
 				Assert( 0 );
 			}
@@ -721,7 +721,7 @@ void CSentence::ParseOptions( CUtlBuffer& buf )
 	while ( 1 )
 	{
 		buf.GetString( token );
-		if ( !_stricmp( token, "}" ) )
+		if ( !Q_stricmp( token, "}" ) )
 			break;
 
 		char key[ 256 ];
@@ -730,7 +730,7 @@ void CSentence::ParseOptions( CUtlBuffer& buf )
 		buf.GetString( token );
 		strcpy( value, token );
 
-		if ( !_strcmpi( key, "voice_duck" ) )
+		if ( !Q_stricmp( key, "voice_duck" ) )
 		{
 			SetVoiceDuck( atoi(value) ? true : false );
 		}
@@ -757,26 +757,26 @@ void CSentence::ParseDataVersionOnePointZero( CUtlBuffer& buf )
 		strcpy( section, token );
 
 		buf.GetString( token );
-		if ( _stricmp( token, "{" ) )
+		if ( Q_stricmp( token, "{" ) )
 			break;
 
-		if ( !_stricmp( section, "PLAINTEXT" ) )
+		if ( !Q_stricmp( section, "PLAINTEXT" ) )
 		{
 			ParsePlaintext( buf );
 		}
-		else if ( !_stricmp( section, "WORDS" ) )
+		else if ( !Q_stricmp( section, "WORDS" ) )
 		{
 			ParseWords( buf );
 		}
-		else if ( !_stricmp( section, "EMPHASIS" ) )
+		else if ( !Q_stricmp( section, "EMPHASIS" ) )
 		{
 			ParseEmphasis( buf );
 		}		
-		else if ( !_stricmp( section, "CLOSECAPTION" ) )
+		else if ( !Q_stricmp( section, "CLOSECAPTION" ) )
 		{
 			ParseCloseCaption( buf );
 		}
-		else if ( !_stricmp( section, "OPTIONS" ) )
+		else if ( !Q_stricmp( section, "OPTIONS" ) )
 		{
 			ParseOptions( buf );
 		}
@@ -893,7 +893,7 @@ void CSentence::InitFromDataChunk( void *data, int size )
 	char token[ 4096 ];
 	buf.GetString( token );
 
-	if ( _stricmp( token, "VERSION" ) )
+	if ( Q_stricmp( token, "VERSION" ) )
 		return;
 
 	buf.GetString( token );

@@ -11,10 +11,10 @@
 #endif
 
 // an error will cause the entire program to exit
-void Sys_Error(const char *psz, ...);
+void Sys_Error(const char *fmt, ...);
 
 // send text to the console
-void Sys_Printf (char *fmt, ...);
+void Sys_Printf (const char *fmt, ...);
 
 // Exit the engine
 void Sys_Quit (void);

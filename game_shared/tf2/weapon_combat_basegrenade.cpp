@@ -115,7 +115,7 @@ void CWeaponCombatBaseGrenade::ThrowGrenade( void )
 	if ( !pPlayer )
 		return;
 
-	BaseClass::WeaponSound(DOUBLE);
+	BaseClass::WeaponSound(WPN_DOUBLE);
 
 	// Calculate launch velocity (3 seconds for max distance)
 	float flThrowTime = min( (gpGlobals->curtime - m_flStartedThrowAt), 3.0 );

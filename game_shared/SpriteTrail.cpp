@@ -22,9 +22,9 @@ CSpriteTrail::CSpriteTrail( void )
 #if defined( CLIENT_DLL )
 
 #include "clientsideeffects.h"
-#include "materialsystem/IMaterialSystem.h"
-#include "materialsystem/IMesh.h"
-#include "VMatrix.h"
+#include "materialsystem/imaterialsystem.h"
+#include "materialsystem/imesh.h"
+#include "vmatrix.h"
 #include "view.h"
 #include "beamdraw.h"
 #include "enginesprite.h"

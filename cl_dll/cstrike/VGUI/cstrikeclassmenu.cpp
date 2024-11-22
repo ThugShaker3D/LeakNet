@@ -6,12 +6,12 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "CStrikeClassMenu.h"
+#include "cstrikeclassmenu.h"
 
-#include <KeyValues.h>
-#include <FileSystem.h>
+#include <keyvalues.h>
+#include <filesystem.h>
 #include <vgui_controls/Button.h>
-#include <vgui/IVGUI.h>
+#include <vgui/IVGui.h>
 
 #include "hud.h" // for gEngfuncs
 #include "cs_gamerules.h"
@@ -131,7 +131,7 @@ void CCSClassMenu::ClassHelperPanel::ApplySchemeSettings( IScheme *pScheme )
 //-----------------------------------------------------------------------------
 const char *CCSClassMenu::ClassHelperPanel::GetClassPage( const char *className )
 {
-	static char classPanel[ _MAX_PATH ];
+	static char classPanel[ MAX_PATH ];
 	Q_snprintf( classPanel, sizeof( classPanel ), "classes/%s.res", className );
 
 	if ( vgui::filesystem()->FileExists( classPanel ) )

@@ -5,10 +5,10 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include <KeyValues.h>
-#include "engine/ienginesound.h"
+#include <keyvalues.h>
+#include "engine/IEngineSound.h"
 #include "filesystem.h"
-#include "soundemittersystembase.h"
+#include "SoundEmitterSystemBase.h"
 
 // Only allow recursive references to be 8 levels deep.
 // This test will flag any circular references and bail.

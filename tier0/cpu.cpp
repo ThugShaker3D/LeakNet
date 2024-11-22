@@ -92,22 +92,6 @@ bool CheckSSE2Technology(void)
     return ( edx & 0x04000000 ) != 0;
 }
 
-bool Check3DNowTechnology(void)
-{
-    unsigned long eax, unused;
-    if( !cpuid(0x80000000,eax,unused,unused,unused) )
-		return false;
-
-    if ( eax > 0x80000000L )
-    {
-     	if( !cpuid(0x80000001,unused,unused,unused,eax) )
-			return false;
-
-		return ( eax & 1<<31 ) != 0;
-    }
-    return false;
-}
-
 bool CheckCMOVTechnology()
 {
     unsigned long eax,ebx,edx,unused;
@@ -237,13 +221,13 @@ static int64 CalculateClockSpeed()
 #endif // _LINUX
 }
 
-const CPUInformation& GetCPUInformation()
+const CPUInformation *GetCPUInformation()
 {
 	static CPUInformation pi;
 
 	// Has the structure already been initialized and filled out?
 	if( pi.m_Size == sizeof(pi) )
-		return pi;
+		return &pi;
 
 	// Redundant, but just in case the user somehow messes with the size.
 	ZeroMemory(&pi, sizeof(pi));
@@ -287,10 +271,9 @@ const CPUInformation& GetCPUInformation()
 	pi.m_bMMX   = CheckMMXTechnology();
 	pi.m_bSSE   = CheckSSETechnology();
 	pi.m_bSSE2  = CheckSSE2Technology();
-	pi.m_b3DNow = Check3DNowTechnology();
 
 	pi.m_szProcessorID = (char*)GetProcessorVendorId();
-	return pi;
+	return &pi;
 }
 
 

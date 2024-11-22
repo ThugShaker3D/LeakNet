@@ -5,7 +5,7 @@
 #include	"ai_node.h"
 #include	"ai_hull.h"
 #include	"ai_hint.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"soundent.h"
 #include	"game.h"
 #include	"npcevent.h"
@@ -1380,4 +1380,3 @@ AI_BEGIN_CUSTOM_NPC( monster_bigmomma, CNPC_BigMomma )
 
 AI_END_CUSTOM_NPC()
 
-	

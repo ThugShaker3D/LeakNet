@@ -6,15 +6,15 @@
 
 #include "cbase.h"
 #include "vgui_BudgetPanel.h"
-#include "vgui_controls/label.h"
+#include "vgui_controls/Label.h"
 #include "vgui_int.h"
 #include "tier0/vprof.h"
 #include "tier0/fasttimer.h"
 #include "materialsystem/imaterialsystem.h"
-#include "vguimatsurface/imatsystemsurface.h"
-#include "vgui/ischeme.h"
+#include "VGuiMatSurface/IMatSystemSurface.h"
+#include "vgui/IScheme.h"
 
-#include "IVRenderView.h"
+#include "ivrenderview.h"
 #include "engine/ivmodelinfo.h"
 
 DECLARE_HUDELEMENT( CBudgetPanel );

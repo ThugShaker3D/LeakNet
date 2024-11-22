@@ -50,6 +50,7 @@
 #include "vstdlib/icommandline.h"
 #include "gameeventmanager.h"
 #include "enginebugreporter.h"
+#include "vgui_intwrap2.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -1418,7 +1419,7 @@ SV_RejectConnection
 Rejects connection request and sends back a message
 ================
 */
-void SV_RejectConnection(netadr_t *adr, char *fmt, ... )
+void SV_RejectConnection(netadr_t *adr, const char *fmt, ... )
 {
 	va_list		argptr;
 	char	text[1024];
@@ -1824,7 +1825,7 @@ void SV_ConnectClient ()
 	int				i;
 	char			userinfo[1024];
 	char			protinfo[1024];
-	char			*s;
+	const char			*s = NULL;
 	char			name[32];
 	char			szRawCertificate[512];
 	int				nAuthProtocol = -1;
@@ -2294,7 +2295,7 @@ void SVC_InfoString ( void )
 	info[0]='\0';
 
 	Info_SetValueForKey( info, "protocol", va( "%i", PROTOCOL_VERSION ), MAX_SINFO );
-	Info_SetValueForKey( info, "address", va( "%i", PROTOCOL_VERSION ), MAX_SINFO );
+	Info_SetValueForKey( info, "address", va( "%s", address ), MAX_SINFO );
 	// Actual players
 	Info_SetValueForKey( info, "players", va( "%i", count ), MAX_SINFO );
 	// Proxy slots occupied
@@ -2309,7 +2310,7 @@ void SVC_InfoString ( void )
 	COM_FileBase( com_gamedir, gd );
 
 	Info_SetValueForKey( info, "gamedir", gd, MAX_SINFO );
-	Info_SetValueForKey( info, "description", (char *)serverGameDLL->GetGameDescription(), MAX_SINFO );
+	Info_SetValueForKey( info, "description", serverGameDLL->GetGameDescription(), MAX_SINFO );
 
 	Info_SetValueForKey( info, "hostname", host_name.GetString(), MAX_SINFO );
 	Info_SetValueForKey( info, "map", sv.name, MAX_SINFO );
@@ -2475,7 +2476,7 @@ void SV_ConnectionlessPacket (void)
 {
 	char    *args;
 	char	*s;
-	char	*c;
+	const char	*c = NULL;
 
 	MSG_BeginReading ();
 	MSG_ReadLong ();		// skip the -1 marker
@@ -4117,7 +4118,7 @@ SV_BroadcastCommand
 Sends text to all active clients
 =================
 */
-void SV_BroadcastCommand (char *fmt, ...)
+void SV_BroadcastCommand (const char *fmt, ...)
 {
 	va_list		argptr;
 	char		string[1024];
@@ -4170,12 +4171,18 @@ void SV_ActivateServer()
 {
 	int i;
 
+	ContinueLoadingProgressBar( "Server", 8, 0.f );
+
 	// Activate the DLL server code
 	serverGameDLL->ServerActivate( sv.edicts, sv.num_edicts, svs.maxclients );
+
+	ContinueLoadingProgressBar( "Server", 9, 0.f );
 
 	sv.active = true;
 	// all setup is completed, any further precache statements are errors
 	sv.state = ss_active;
+
+	ContinueLoadingProgressBar( "Server", 10, 0.f );
 	
 	// create a baseline for more efficient communications
 	SV_CreateBaseline();
@@ -4242,7 +4249,7 @@ SV_SpawnServer
 This is called at the start of each level
 ================
 */
-int SV_SpawnServer( char *mapname, char *startspot )
+int SV_SpawnServer( const char *mapname, const char *startspot )
 {
 	client_t		*cl;
 	edict_t			*ent;
@@ -4326,6 +4333,8 @@ int SV_SpawnServer( char *mapname, char *startspot )
 	current_skill = min( current_skill, 3 );
 
 	skill.SetValue( (float)current_skill );
+
+	ContinueLoadingProgressBar( "Server", 2, 0.f );
 
 	//
 	// set up the new server
@@ -4412,6 +4421,8 @@ int SV_SpawnServer( char *mapname, char *startspot )
 	g_ServerGlobalVariables.tickcount = sv.tickcount;
 	g_ServerGlobalVariables.curtime = sv.gettime();
 
+	ContinueLoadingProgressBar( "Server", 3, 0.f );
+
 	// Load the world model.
 	Q_snprintf (sv.modelname,sizeof( sv.modelname ), "maps/%s.bsp", mapname );
 
@@ -4428,6 +4439,8 @@ int SV_SpawnServer( char *mapname, char *startspot )
 		return 0;
 	}
 
+	ContinueLoadingProgressBar( "Server", 4, 0.f );
+
 	if ( svs.maxclients > 1 )
 	{
 		// Server map CRC check.
@@ -4439,8 +4452,9 @@ int SV_SpawnServer( char *mapname, char *startspot )
 			return 0;
 		}
 
+#if !defined( SWDS )
 		// DLL CRC check.
-		Q_snprintf( szDllName, sizeof( szDllName ), "bin\\client.dll");
+		Q_snprintf( szDllName, sizeof( szDllName ), "bin\\client" DLL_EXT_STRING );
 		COM_FixSlashes( szDllName );
 
 		if ( !CRC_File( &sv.clientSideDllCRC, szDllName ) )
@@ -4449,12 +4463,15 @@ int SV_SpawnServer( char *mapname, char *startspot )
 			sv.active = false;
 			return 0;
 		}
+#endif
 	}
 	else
 	{
 		host_state.worldmapCRC	= 0;
 		sv.clientSideDllCRC = 0;
 	}
+
+	ContinueLoadingProgressBar( "Server", 6, 0.f );
 
 	// Create network string tables ( including precache tables )
 	SV_CreateNetworkStringTables();
@@ -4578,7 +4595,7 @@ void SV_BroadcastPrintf (const char *fmt, ...)
 // Input  : *fmt -
 //			... -
 //-----------------------------------------------------------------------------
-void SV_SendClientCommands (char *fmt, ...)
+void SV_SendClientCommands (const char *fmt, ...)
 {
 	va_list		argptr;
 	char		string[1024];
@@ -4601,7 +4618,7 @@ void SV_SendClientCommands (char *fmt, ...)
 //			*fmt -
 //			... -
 //-----------------------------------------------------------------------------
-void SV_DropClient (client_t *cl, qboolean crash, char *fmt, ... )
+void SV_DropClient (client_t *cl, qboolean crash, const char *fmt, ... )
 {
 	int		i = 0;
 	//client_t *client;

@@ -25,7 +25,7 @@
 #include	"ai_hull.h"
 #include	"ai_hint.h"
 #include	"ai_memory.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"ai_motor.h"
 #include	"hl1_npc_barney.h"
 #include	"soundent.h"
@@ -39,7 +39,7 @@
 #include	"vstdlib/random.h"
 #include	"engine/IEngineSound.h"
 #include	"ammodef.h"
-#include	"AI_Behavior_Follow.h"
+#include	"ai_behavior_follow.h"
 #include	"AI_Criteria.h"
 
 #define BA_ATTACK	"BA_ATTACK"
@@ -807,12 +807,12 @@ public:
 
 	int	m_iPose;// which sequence to display	-- temporary, don't need to save
 	int m_iDesiredSequence;
-	static char *m_szPoses[3];
+	static const char *m_szPoses[3];
 	
 	DECLARE_DATADESC();
 };
 
-char *CNPC_DeadBarney::m_szPoses[] = { "lying_on_back", "lying_on_side", "lying_on_stomach" };
+const char *CNPC_DeadBarney::m_szPoses[] = { "lying_on_back", "lying_on_side", "lying_on_stomach" };
 
 bool CNPC_DeadBarney::KeyValue( const char *szKeyName, const char *szValue )
 {

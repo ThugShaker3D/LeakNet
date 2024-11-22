@@ -11,7 +11,7 @@
 //=============================================================================
 
 #include <vgui/IScheme.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui/MouseCode.h>
 
 #include <vgui_controls/LabelComboBox.h>

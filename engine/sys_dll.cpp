@@ -73,7 +73,7 @@ modinfo_t			gmodinfo;
 qboolean			Win32AtLeastV4; 
 qboolean			gfCanUseExtendedMemoryCheck;
 
-#ifdef _WIN32
+#if !defined( SWDS )
 extern HWND			*pmainwindow;
 #endif
 
@@ -82,7 +82,7 @@ int					giActive = 0;
 // Assume full internet authentication
 qboolean			gfUseLANAuthentication = false;  
 char				*argv[MAX_NUM_ARGVS];
-static char			*empty_string = "";
+static const char		*empty_string = "";
 char				gszDisconnectReason[256];
 qboolean			gfExtendedError = false;
 
@@ -320,7 +320,7 @@ bool IsInErrorExit()
 //			... - 
 // Output : void Sys_Printf
 //-----------------------------------------------------------------------------
-void Sys_Printf (char *fmt, ...)
+void Sys_Printf (const char *fmt, ...)
 {
 	va_list		argptr;
 	char		text[1024];
@@ -526,7 +526,7 @@ void Sys_InitMemory( void )
 void Sys_LoadPhysicsDLL( void )
 {
 	// Load the dependent components
-	g_PhysicsDLL = FileSystem_LoadModule( "vphysics" );
+	g_PhysicsDLL = FileSystem_LoadModule( "vphysics" DLL_EXT_STRING );
 	physicsFactory = Sys_GetFactory( g_PhysicsDLL );
 	if ( !physicsFactory )
 	{
@@ -672,7 +672,7 @@ int Sys_InitGame( CreateInterfaceFn appSystemFactory, const char* pBaseDir, void
 
 	// Assume failure
 	host_initialized = false;
-#ifdef _WIN32
+#if !defined( SWDS )
 	// Grab main window pointer
 	pmainwindow = ( HWND * )pwnd;
 #endif
@@ -682,7 +682,7 @@ int Sys_InitGame( CreateInterfaceFn appSystemFactory, const char* pBaseDir, void
 	memset( &gmodinfo, 0, sizeof( modinfo_t ) );
 
 	static char s_pBaseDir[256];
-	strcpy( s_pBaseDir, pBaseDir );
+	Q_strncpy( s_pBaseDir, pBaseDir, sizeof( s_pBaseDir ) );
 	host_parms.basedir = s_pBaseDir;
 
 	// Initialize clock
@@ -866,20 +866,20 @@ void DLL_SetModKey( modinfo_t *pinfo, char *pkey, char *pvalue )
 	}
 	else if ( !_stricmp( pkey, "hlversion" ) )
 	{
-		strcpy( pinfo->szHLVersion, pvalue );
+		Q_strncpy( pinfo->szHLVersion, pvalue, sizeof( pinfo->szHLVersion ) );
 	}
 }
 
 //
 // Scan DLL directory, load all DLLs that conform to spec.
 //
-void LoadEntityDLLs( char *szBaseDir )
+void LoadEntityDLLs( const char *szBaseDir )
 {
 	char szDllFilename[ MAX_PATH ];
 
 	// vars for .gam file loading:
 	char *pszInputStream;
-	char *pStreamPos;
+	const char *pStreamPos;
 	char szDllListFile[ MAX_PATH ];
 	int  nFileSize = -1;
 	int  nBytesRead;
@@ -977,9 +977,9 @@ void LoadEntityDLLs( char *szBaseDir )
 		char *testdirectory = dirs[i];
 		// Load the game .dll
 #ifdef _WIN32
-		Q_snprintf(szDllFilename, sizeof(szDllFilename), "%s\\%s\\bin\\server.dll", szBaseDir, testdirectory);
+		Q_snprintf( szDllFilename, sizeof( szDllFilename ), "%s\\%s\\bin\\server" DLL_EXT_STRING, szBaseDir, testdirectory );
 #elif _LINUX
-		Q_snprintf( szDllFilename, sizeof( szDllFilename ), "%s/bin/server", testdirectory );
+		Q_snprintf( szDllFilename, sizeof( szDllFilename ), "%s/bin/server" DLL_EXT_STRING, testdirectory );
 #else
 #error "define server.dll type"
 #endif

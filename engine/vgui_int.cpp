@@ -21,7 +21,7 @@
 #include "gl_matsysiface.h"
 #include "cdll_engine_int.h"
 #include "ienginevgui.h"
-#include "EngineStats.h"
+#include "enginestats.h"
 #include "demo.h"
 #include "sys_dll.h"
 #include "sound.h"
@@ -30,14 +30,15 @@
 #include "igame.h"
 #include "dinput.h"
 #include "con_nprint.h"
+#include "vgui_intwrap2.h"
 
 
 
 #include "vgui_DebugSystemPanel.h"
-#include "vguimatsurface/IMatSystemSurface.h"
+#include "VGuiMatSurface/IMatSystemSurface.h"
 #include <vgui/IClientPanel.h>
 #include <vgui/ISurface.h>
-#include <vgui/Ilocalize.h>
+#include <vgui/ILocalize.h>
 #include <vgui/IPanel.h>
 #include <vgui/IVGui.h>
 #include <vgui/IScheme.h>
@@ -56,7 +57,7 @@ extern IGameUI *staticGameUIFuncs;
 extern IGameConsole *staticGameConsole;
 IBaseUI *staticUIFuncs;
 
-#include "vgui_BaseUI_Interface.h" // CEnginePanel define
+#include "vgui_baseui_interface.h" // CEnginePanel define
 #include "cl_demoactionmanager.h"
 
 #include "tier0/vprof.h"
@@ -719,6 +720,11 @@ void VGui_NotifyOfServerConnect(const char *game, int IP, int port)
 	if (!staticGameUIFuncs)
 		return;
 
+	gfExtendedError = false;
+	gszDisconnectReason[0] = 0;
+	//gszExtendedDisconnectReason[0] = 0;
+	StopLoadingProgressBar();
+
 	staticGameUIFuncs->ConnectToServer(game, IP, port);
 }
 
@@ -893,4 +899,3 @@ bool VGui_IsInBackgroundLevel()
 {
 	return staticUIFuncs && staticUIFuncs->IsInBackgroundLevel();
 }
-

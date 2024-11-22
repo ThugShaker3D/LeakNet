@@ -5,14 +5,14 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include <game_controls/TeamMenu.h>
+#include <game_controls/teammenu.h>
 
 #include <vgui/IScheme.h>
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 #include <vgui_controls/ImageList.h>
-#include <FileSystem.h>
+#include <filesystem.h>
 
 #include <vgui_controls/RichText.h>
 #include <vgui_controls/Label.h>
@@ -21,7 +21,7 @@
 
 #include "IGameUIFuncs.h" // for key bindings
 extern IGameUIFuncs *gameuifuncs; // for key binding details
-#include <game_controls/IViewPort.h>
+#include <game_controls/iviewport.h>
 
 
 #include <stdlib.h> // MAX_PATH define
@@ -84,11 +84,11 @@ CTeamMenu::CTeamMenu(vgui::Panel *parent) : Frame(parent, "TeamMenu")
 	int i;
 	for ( i = 0; i < MAX_VALID_TEAMS; i++ )
 	{
-			char name[20];
-			_snprintf( name, sizeof(name), "teambutton%i",i);
-			Button *newButton = new Button( this, name, "" );
-			newButton->SetVisible( false );
-			m_pTeamButtons.AddToTail( newButton );
+		char name[20];
+		Q_snprintf( name, sizeof(name), "teambutton%i",i);
+		Button *newButton = new Button( this, name, "" );
+		newButton->SetVisible( false );
+		m_pTeamButtons.AddToTail( newButton );
 	}
 
 	LoadControlSettings("Resource/UI/TeamMenu.res");
@@ -157,16 +157,16 @@ void CTeamMenu::Update( const char *mapName, bool allowSpectators, const char **
 //-----------------------------------------------------------------------------
 void CTeamMenu::LoadMapPage( const char *mapName )
 {
-	char mapRES[ _MAX_PATH ];
+	char mapRES[ MAX_PATH ];
 
-	_snprintf( mapRES, sizeof( mapRES ), "maps/%s.txt", mapName);
+	Q_snprintf( mapRES, sizeof( mapRES ), "maps/%s.txt", mapName);
 
 	if( filesystem()->FileExists( mapRES ) )
 	{
 	}
 	else if ( filesystem()->FileExists( "maps/default.txt" ) )
 	{
-		_snprintf ( mapRES, sizeof( mapRES ), "maps/default.txt");
+		Q_snprintf( mapRES, sizeof( mapRES ), "maps/default.txt");
 	}
 	else
 	{
@@ -223,7 +223,7 @@ void CTeamMenu::MakeTeamButtons( const char **teamNames, int numTeams )
 	for ( i = 0 ; i< numTeams + 2; i++)// there are always 2 extra buttons, auto-assign and spectate
 	{
 		char buttonText[32];
-		_snprintf( buttonText, sizeof(buttonText), "&%i %s", i +1, teamNames[i] ); 
+		Q_snprintf( buttonText, sizeof(buttonText), "&%i %s", i +1, teamNames[i] );
 		m_pTeamButtons[i]->SetText( buttonText );
 
 		m_pTeamButtons[i]->SetCommand( new KeyValues("TeamButton", "team", i ) );	
@@ -246,7 +246,7 @@ void CTeamMenu::OnTeamButton( int team )
 	{
 		if( team == m_iNumTeams ) // first extra team is auto assign	
 		{
-			_snprintf( cmd, sizeof( cmd ), "jointeam 5" );
+			Q_snprintf( cmd, sizeof( cmd ), "jointeam 5" );
 		}
 		else // next is spectate
 		{
@@ -256,7 +256,7 @@ void CTeamMenu::OnTeamButton( int team )
 	}
 	else
 	{
-		_snprintf( cmd, sizeof( cmd ), "jointeam %i", team + 1 );
+		Q_snprintf( cmd, sizeof( cmd ), "jointeam %i", team + 1 );
 		//g_iTeamNumber = team + 1;
 	}
 

@@ -27,7 +27,7 @@
 extern ConVar in_joystick;
 
 // For showing/hiding the scoreboard
-#include "vgui_ScorePanel.h"
+#include "vgui_scorepanel.h"
 #include "vgui_vprofpanel.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -348,7 +348,7 @@ KeyDown
 void KeyDown( kbutton_t *b, bool bIgnoreKey = false )
 {
 	int		k = -1;
-	char	*c = NULL;
+	const char	*c = NULL;
 
 	if ( !bIgnoreKey )
 	{
@@ -386,7 +386,7 @@ KeyUp
 void KeyUp( kbutton_t *b, bool bIgnoreKey = false )
 {
 	int		k;
-	char	*c;
+	const char	*c;
 	
 	if ( bIgnoreKey )
 	{
@@ -426,17 +426,14 @@ void KeyUp( kbutton_t *b, bool bIgnoreKey = false )
 
 void IN_CommanderMouseMoveDown() {KeyDown(&in_commandermousemove);}
 void IN_CommanderMouseMoveUp() {KeyUp(&in_commandermousemove);}
-void IN_BreakDown( void ) { KeyDown( &in_break );};
+void IN_BreakDown( void ) { KeyDown( &in_break );}
 void IN_BreakUp( void )
 { 
 	KeyUp( &in_break ); 
 #if defined( _DEBUG )
-	_asm
-	{
-		int 3;
-	}
+	DebuggerBreak();
 #endif
-};
+}
 void IN_KLookDown (void) {KeyDown(&in_klook);}
 void IN_KLookUp (void) {KeyUp(&in_klook);}
 void IN_JLookDown (void) {KeyDown(&in_jlook);}

@@ -24,7 +24,7 @@
 #include	"ai_node.h"
 #include	"ai_hull.h"
 #include	"ai_hint.h"
-#include	"AI_Route.h"
+#include	"ai_route.h"
 #include	"hl1_npc_scientist.h"
 #include	"soundent.h"
 #include	"game.h"
@@ -34,7 +34,7 @@
 #include	"animation.h"
 #include	"engine/IEngineSound.h"
 #include	"ai_navigator.h"
-#include	"AI_Behavior_Follow.h"
+#include	"ai_behavior_follow.h"
 #include	"AI_Criteria.h"
 #include	"doors.h"
 
@@ -813,11 +813,11 @@ public:
 
 	int	m_iPose;// which sequence to display	-- temporary, don't need to save
 	int m_iDesiredSequence;
-	static char *m_szPoses[7];
+	static const char *m_szPoses[7];
 };
 
 
-char *CNPC_DeadScientist::m_szPoses[] = { "lying_on_back", "lying_on_stomach", "dead_sitting", "dead_hang", "dead_table1", "dead_table2", "dead_table3" };
+const char *CNPC_DeadScientist::m_szPoses[] = { "lying_on_back", "lying_on_stomach", "dead_sitting", "dead_hang", "dead_table1", "dead_table2", "dead_table3" };
 
 bool CNPC_DeadScientist::KeyValue( const char *szKeyName, const char *szValue )
 {

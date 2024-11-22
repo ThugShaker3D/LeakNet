@@ -8,7 +8,7 @@
 #include "c_baseanimating.h"
 #include "c_baseanimatingoverlay.h"
 
-#include "UtlVector.h"
+#include "utlvector.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: Item in list of loaded scene files
@@ -22,7 +22,7 @@ public:
 	};
 
 	char			filename[ MAX_FLEX_FILENAME ];
-	void			*buffer;
+	byte			*buffer;
 };
 
 // For phoneme emphasis track
@@ -73,7 +73,7 @@ private:
 	static int		g_numflexcontrollers;
 	static char		*g_flexcontroller[MAXSTUDIOFLEXCTRL*4]; // room for global set of flexcontrollers
 	static float	g_flexweight[MAXSTUDIOFLEXDESC];
-	int				AddGlobalFlexController( char *szName );
+	int				AddGlobalFlexController( const char *szName );
 
 private:
 	C_BaseFlex( const C_BaseFlex & ); // not defined, not accessible

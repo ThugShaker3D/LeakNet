@@ -16,7 +16,7 @@
 #include "tier0/vprof.h"
 #include "c_te_effect_dispatch.h"
 #include "collisionutils.h"
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -667,12 +667,12 @@ void C_RopeKeyframe::ClientThink()
 
 			static float basicScale = 50;
 			m_vWindDir *= basicScale;
-			m_vWindDir *= RemapVal( rand(), 0, RAND_MAX, -1, 1 );
+			m_vWindDir *= RemapVal( rand(), 0, VALVE_RAND_MAX, -1, 1 );
 			
 			m_flCurrentGustTimer = 0;
-			m_flCurrentGustLifetime = RemapVal( rand(), 0, RAND_MAX, 2, 3 );
+			m_flCurrentGustLifetime = RemapVal( rand(), 0, VALVE_RAND_MAX, 2, 3 );
 
-			m_flTimeToNextGust = RemapVal( rand(), 0, RAND_MAX, 2, 4 );
+			m_flTimeToNextGust = RemapVal( rand(), 0, VALVE_RAND_MAX, 2, 4 );
 		}
 
 		UpdateBBox();
@@ -1058,7 +1058,7 @@ bool C_RopeKeyframe::InitRopePhysics()
 	// Set our bounds for visibility.
 	UpdateBBox();
 
-	m_flTimeToNextGust = RemapVal( rand(), 0, RAND_MAX, 1, 3 );
+	m_flTimeToNextGust = RemapVal( rand(), 0, VALVE_RAND_MAX, 1, 3 );
 	m_bPhysicsInitted = true;
 	
 	return true;

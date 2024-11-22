@@ -22,8 +22,8 @@
 #include "filesystem_engine.h"
 #include "sys.h"
 #include "enginestats.h"
-#if defined _WIN32 && !defined SWDS
-#include "enginesoundinternal.h"
+#if !defined( SWDS )
+#include "EngineSoundInternal.h"
 #endif
 #include "host_state.h"
 #include "proto_version.h"

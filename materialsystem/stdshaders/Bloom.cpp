@@ -7,7 +7,7 @@
 
 #include "BaseVSShader.h"
 
-#include "bloom_ps20.inc"
+#include "Bloom_ps20.inc"
 
 BEGIN_VS_SHADER( Bloom, "Help for Bloom" )
 	BEGIN_SHADER_PARAMS

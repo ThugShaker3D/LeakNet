@@ -1321,7 +1321,7 @@ CAmmoDef *GetAmmoDef()
 		def.AddAmmoType("Thumper",			DMG_SONIC,					TRACER_NONE, 10, 10, 2, 0 );
 		def.AddAmmoType("Gravity",			DMG_CLUB,					TRACER_NONE, 0,	0, 8, 0 );
 		def.AddAmmoType("Extinguisher",		DMG_BURN,					TRACER_NONE, 0,	0, 100, 0 );
-		def.AddAmmoType("Battery",			DMG_CLUB,					TRACER_NONE, NULL,	NULL, NULL, 0 );
+		def.AddAmmoType("Battery",			DMG_CLUB,					TRACER_NONE, 0,	0, 0, 0 );
 		def.AddAmmoType("GaussEnergy",		DMG_SHOCK,					TRACER_NONE, 0,	0, 150, 10 * 400 ); // hit like a 10kg weight at 400 in/s
 		def.AddAmmoType("Hopwire",			DMG_BLAST,					TRACER_NONE, 1,	1, 5, 0);
 		def.AddAmmoType("CombineCannon",	DMG_BULLET,					TRACER_LINE, 5, 5, 15, 1.5 * 750 * 12 ); // hit like a 1.5kg weight at 750 ft/s

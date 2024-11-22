@@ -12,7 +12,7 @@
 #endif
 
 // Forward declarations
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 class CUtlBuffer;
 class CBaseDemoAction;

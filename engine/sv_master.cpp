@@ -19,6 +19,9 @@
 #include "proto_oob.h"
 #include "vstdlib/icommandline.h"
 
+#define MAX_SINFO 2048
+
+extern bool ServerHasPassword( void ); // sv_main.cpp
 
 //-----------------------------------------------------------------------------
 // Purpose: List of master servers and some state info about them
@@ -97,10 +100,13 @@ CMaster::~CMaster( void )
 //-----------------------------------------------------------------------------
 void CMaster::SendHeartbeat ( adrlist_t *p )
 {
-	static char	string[2048];    // Buffer for sending heartbeat
+	static char	string[MAX_SINFO];    // Buffer for sending heartbeat
 	int			active, bots = 0;          // Number of active client connections
 	char        szGD[ MAX_OSPATH ];
 	char		szOS[2];
+
+	byte data[MAX_SINFO];
+	bf_write buf( data, sizeof( data ) );
 
 	if (m_bNoMasters ||      // We are ignoring heartbeats
 		gfUseLANAuthentication || // No HB on lan games
@@ -135,32 +141,36 @@ void CMaster::SendHeartbeat ( adrlist_t *p )
 	
 	// count active bots
 	SV_CountBots( &bots );
-
-	memset(string, 0, sizeof(string));
 	
+	// get current mod directory
 	COM_FileBase( com_gamedir, szGD );
 
-	Info_SetValueForKey(string, "protocol", va("%i", PROTOCOL_VERSION), sizeof(string));
-	Info_SetValueForKey(string, "challenge", va("%i", p->heartbeatchallenge), sizeof(string));
-	Info_SetValueForKey(string, "players", va("%i", active), sizeof(string));
-	Info_SetValueForKey(string, "max", va("%i", svs.maxclients), sizeof(string));
-	Info_SetValueForKey(string, "bots", va("%i", bots), sizeof(string));
-	Info_SetValueForKey(string, "dedicated", va("%i", isDedicated), sizeof(string));
-	Info_SetValueForKey(string, "password", va("%i", isDedicated), sizeof(string));
-	Info_SetValueForKey(string, "secure", va("%i", 0), sizeof(string));
-	Info_SetValueForKey(string, "gamedir", va("%s", szGD), sizeof(string));
-	Info_SetValueForKey(string, "map", va("%s", sv.name), sizeof(string));
-	Info_SetValueForKey(string, "os", va("%s", szOS), sizeof(string));
-	Info_SetValueForKey(string, "lan", va("%i", sv_lan.GetBool()), sizeof(string));
-	Info_SetValueForKey(string, "proxy", va("%i", 0), sizeof(string));
-	Info_SetValueForKey(string, "proxytarget", va("%i", 0), sizeof(string));
-	//Info_SetValueForKey(string, "proxyaddress", va("%s", "none"), sizeof(string));
-	Info_SetValueForKey(string, "version", va("%s", VERSION_STRING), sizeof(string));
+	memset( string, 0, sizeof( string ) );
+
+	// https://developer.valvesoftware.com/wiki/Master_Server_Query_Protocol
+	// NOTE: This protocol doesn't match GoldSRC/Source
+	Info_SetValueForKey( string, "protocol", va( "%i", PROTOCOL_VERSION ), MAX_SINFO );
+	Info_SetValueForKey( string, "challenge", va( "%i", p->heartbeatchallenge ), MAX_SINFO );
+	Info_SetValueForKey( string, "players", va( "%i", active ), MAX_SINFO );
+	Info_SetValueForKey( string, "max", va( "%i", svs.maxclients ), MAX_SINFO );
+	Info_SetValueForKey( string, "bots", va( "%i", bots ), MAX_SINFO );
+	Info_SetValueForKey( string, "dedicated", va( "%i", isDedicated ), MAX_SINFO );
+	Info_SetValueForKey( string, "password", va( "%i", ServerHasPassword()?1:0 ), MAX_SINFO );
+	Info_SetValueForKey( string, "secure", va( "%i", 0 ), MAX_SINFO );
+	Info_SetValueForKey( string, "gamedir", va( "%s", szGD ), MAX_SINFO );
+	Info_SetValueForKey( string, "map", va( "%s", sv.name ), MAX_SINFO );
+	Info_SetValueForKey( string, "os", va( "%s", szOS ), MAX_SINFO );
+	Info_SetValueForKey( string, "lan", va( "%i", sv_lan.GetBool() ), MAX_SINFO );
+	Info_SetValueForKey( string, "proxy", va( "%i", 0 ), MAX_SINFO );
+	Info_SetValueForKey( string, "proxytarget", va( "%i", 0 ), MAX_SINFO );
+	//Info_SetValueForKey( string, "proxyaddress", va( "%s", "none" ), MAX_SINFO );
+	Info_SetValueForKey( string, "version", va( "%s", VERSION_STRING ), MAX_SINFO );
+
+	buf.WriteByte( S2M_HEARTBEAT2 );
+	buf.WriteString( string );
 
 	// Send to master
-	Q_snprintf(string, sizeof(string), "%c%s", S2M_HEARTBEAT2, string);
-
-	NET_SendPacket (NS_SERVER, strlen(string), string, p->adr );
+	NET_SendPacket( NS_SERVER, buf.GetNumBytesWritten(), buf.GetData(), p->adr );
 }
 
 //-----------------------------------------------------------------------------
@@ -414,11 +424,11 @@ void CMaster::RespondToHeartbeatChallenge(void)
 void CMaster::SetMaster_f (void)
 {
 	int		i;
-	char   *pMasterAddress; // IP:Port string of master
-	char   *pMasterPort;    // Port of master
+	const char   *pMasterAddress; // IP:Port string of master
+	const char   *pMasterPort;    // Port of master
 	char    szMaster[128];  // Full string
 	int     ipPort;         // Numeric port
-	char    *pszCmd;
+	const char    *pszCmd;
 	char    szMasterPort[20];
 	netadr_t adr;
 	qboolean bfirst = false;
@@ -464,19 +474,19 @@ void CMaster::SetMaster_f (void)
 		return;
 
 	// Check for disabling...
-	if ( !_stricmp( pszCmd, "disable") )
+	if ( !Q_stricmp( pszCmd, "disable") )
 	{
 		m_bNoMasters = true;
 		return;
 	}
-	else if (!_stricmp( pszCmd, "enable") )
+	else if (!Q_stricmp( pszCmd, "enable") )
 	{
 		m_bNoMasters = false;
 		return;
 	}
 
-	if ( _stricmp( pszCmd, "add" ) && 
-		 _stricmp( pszCmd, "remove" ) )
+	if ( Q_stricmp( pszCmd, "add" ) &&
+		 Q_stricmp( pszCmd, "remove" ) )
 	{
 		Con_Printf( "Setmaster:  Unknown command %s\n", pszCmd );
 		return;

@@ -11,8 +11,8 @@
 
 #include <vgui/ISystem.h>
 #include <vgui/ISurface.h>
-#include <vgui/IVgui.h>
-#include <KeyValues.h>
+#include <vgui/IVGui.h>
+#include <keyvalues.h>
 
 #include <vgui_controls/BuildGroup.h>
 #include <vgui_controls/Tooltip.h>
@@ -31,7 +31,7 @@
 
 #include "filesystem.h"
 #include "filesystem_engine.h"
-#include "cl_DemoEditorPanel.h"
+#include "cl_demoeditorpanel.h"
 #include "cl_demosmootherpanel.h"
 #include "cl_demouipanel.h"
 #include "iprediction.h"
@@ -296,7 +296,7 @@ void CDemoUIPanel::OnLoad()
 	}
 }
 
-char *COM_FileExtension (char *in);
+const char *COM_FileExtension (const char *in);
 
 void CDemoUIPanel::OnFileSelected( char const *fullpath )
 {

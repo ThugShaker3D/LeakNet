@@ -18,7 +18,7 @@ extern CreateInterfaceFn g_AppSystemFactory;
 
 
 
-void LoadEntityDLLs( char *szBaseDir );
+void LoadEntityDLLs( const char *szBaseDir );
 void UnloadEntityDLLs( void );
 
 // This returns true if someone called Error() or Sys_Error() and we're exiting.

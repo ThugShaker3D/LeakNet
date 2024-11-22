@@ -484,7 +484,7 @@ void CScratchPad3D::DrawImageRGBA( SPRGBA *pData, int width, int height, int pit
 IFileSystem* ScratchPad3D_SetupFileSystem()
 {
 	// Get a filesystem interface.
-	CSysModule *pModule = Sys_LoadModule( "filesystem_stdio" );
+	CSysModule *pModule = Sys_LoadModule( "filesystem_stdio" DLL_EXT_STRING );
 	if( !pModule )
 		return NULL;
 

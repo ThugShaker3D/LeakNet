@@ -11,7 +11,7 @@
 #include "hud.h"
 #include "iclientmode.h"
 #include <vgui_controls/AnimationController.h>
-#include <KeyValues.h>
+#include <keyvalues.h>
 
 //-----------------------------------------------------------------------------
 // Singleton
@@ -99,6 +99,7 @@ class CHudAmmoPrimary : public CHudNumeric
 public:
 	CHudAmmoPrimary( const char *pElementName ) : CHudNumeric( pElementName, "HudAmmoPrimary" )
 	{
+		SetHiddenBits( HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD );
 	}
 
 	virtual const char *GetLabelText() { return m_szAmmoLabel; }
@@ -146,6 +147,7 @@ class CHudAmmoPrimaryClip : public CHudNumeric
 public:
 	CHudAmmoPrimaryClip( const char *pElementName ) : BaseClass( pElementName, "HudAmmoPrimaryClip" )
 	{
+		SetHiddenBits( HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD );
 		SetDrawLabel( false );
 
 		m_nPrevVisible = -1;
@@ -209,6 +211,7 @@ class CHudAmmoSecondary : public CHudNumeric
 public:
 	CHudAmmoSecondary( const char *pElementName ) : CHudNumeric( pElementName, "HudAmmoSecondary" )
 	{
+		SetHiddenBits( HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD );
 		SetDrawLabel( false );
 
 		m_nPrevVisible = -1;

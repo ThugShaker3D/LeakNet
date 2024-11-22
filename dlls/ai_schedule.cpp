@@ -196,7 +196,7 @@ int CAI_SchedulesManager::GetGoalID( const char *token )
 //			false - if data load fails
 //-----------------------------------------------------------------------------
 
-bool CAI_SchedulesManager::LoadSchedulesFromBuffer( const char *prefix, char *pfile, CAI_ClassScheduleIdSpace *pIdSpace )
+bool CAI_SchedulesManager::LoadSchedulesFromBuffer( const char *prefix, const char *pfile, CAI_ClassScheduleIdSpace *pIdSpace )
 {
 	char token[1024];
 	char save_token[1024];
@@ -245,7 +245,7 @@ bool CAI_SchedulesManager::LoadSchedulesFromBuffer( const char *prefix, char *pf
 		int	   taskNum = 0;
 
 		pfile = engine->COM_ParseFile(pfile, token);
-		while ((token[0]!=NULL) && (_stricmp("Interrupts",token)))
+		while ((token[0]!='\0') && (Q_stricmp("Interrupts",token)))
 		{
 			// Convert generic ID to sub-class specific enum
 			int taskID = CAI_BaseNPC::GetTaskID(token);
@@ -483,7 +483,7 @@ bool CAI_SchedulesManager::LoadSchedulesFromBuffer( const char *prefix, char *pf
 		// Now read in the interrupts
 		// ==========================
 		pfile = engine->COM_ParseFile(pfile, token);
-		while ((token[0]!=NULL) && (_stricmp("Schedule",token)))
+		while ((token[0]!='\0') && (Q_stricmp("Schedule",token)))
 		{
 			// Convert generic ID to sub-class specific enum
 			int condID = CAI_BaseNPC::GetConditionID(token);

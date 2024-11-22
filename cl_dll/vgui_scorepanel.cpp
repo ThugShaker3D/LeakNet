@@ -16,9 +16,9 @@
 #include "c_basetfplayer.h"
 #endif
 
-#include "VGUI_BitmapImage.h"
+#include "vgui_bitmapimage.h"
 #include "hud_macros.h"
-#include "vgui_ScorePanel.h"
+#include "vgui_scorepanel.h"
 #include "vgui_helpers.h"
 #include "vgui_int.h"
 #include "c_playerresource.h"
@@ -141,9 +141,9 @@ static void GetAllPlayersInfo( void )
 class SBColumnInfo
 {
 public:
-	char				*m_pTitle;		// If null, ignore, if starts with #, it's localized, otherwise use the string directly.
+	const char				*m_pTitle;		// If null, ignore, if starts with #, it's localized, otherwise use the string directly.
 	int					m_Width;		// Based on 640 width. Scaled to fit other resolutions.
-	Label::Alignment	m_Alignment;	
+	Label::Alignment			m_Alignment;
 };
 
 // grid size is marked out for 640x480 screen

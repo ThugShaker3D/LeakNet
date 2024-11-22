@@ -155,40 +155,40 @@ MatSysWindow::MatSysWindow (mxWindow *parent, int x, int y, int w, int h, const 
 
 	Con_Printf( "Directory:  %s\n", basegamedir );
 	
-	Con_Printf( "Loading materialsystem.dll\n" );
+	Con_Printf( "Loading materialsystem%s\n", DLL_EXT_STRING );
 
 	// Load the material system DLL and get its interface.
-	m_hMaterialSystemInst = LoadLibrary( "MaterialSystem.dll" );
+	m_hMaterialSystemInst = LoadLibrary( "materialsystem" DLL_EXT_STRING );
 	if( !m_hMaterialSystemInst )
 	{
-		Error( "Can't load MaterialSystem.dll\n" );
+		Error( "Can't load materialsystem%s\n", DLL_EXT_STRING );
 	}
 
 	Con_Printf( "Getting materialsystem factory\n" );
 
-	g_MaterialSystemFactory = Sys_GetFactory( "MaterialSystem.dll" );
+	g_MaterialSystemFactory = Sys_GetFactory( "materialsystem" DLL_EXT_STRING );
 	if ( g_MaterialSystemFactory )
 	{
 		g_pMaterialSystem = (IMaterialSystem *)g_MaterialSystemFactory( MATERIAL_SYSTEM_INTERFACE_VERSION, NULL );
 		if ( !g_pMaterialSystem )
 		{
-			Error( "Could not get the material system interface from materialsystem.dll" );
+			Error( "Could not get the material system interface from materialsystem%s", DLL_EXT_STRING );
 		}
 	}
 	else
 	{
-		Error( "Could not find factory interface in library MaterialSystem.dll" );
+		Error( "Could not find factory interface in library materialsystem%s", DLL_EXT_STRING );
 	}
 
 	const char *pShaderDLL = CommandLine()->ParmValue("-shaderdll");
 	if(!pShaderDLL)
 	{
-		pShaderDLL = "shaderapidx9.dll";
+		pShaderDLL = "shaderapidx9" DLL_EXT_STRING;
 	}
 
 	if ( CommandLine()->FindParm( "-noshaderapi" ) )
 	{
-		pShaderDLL = "shaderapiempty.dll";
+		pShaderDLL = "shaderapiempty" DLL_EXT_STRING;
 	}
 
 	Con_Printf( "Initializing materialsystem\n" );

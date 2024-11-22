@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include "player.h"
 #include "mathlib.h"
-#include "AI_Speech.h"
+#include "ai_speech.h"
 #include "stringregistry.h"
 #include "gamerules.h"
 #include "game.h"
@@ -91,7 +91,7 @@ void CSpeaker::Precache( void )
 }
 void CSpeaker::SpeakerThink( void )
 {
-	char* szSoundFile = NULL;
+	const char* szSoundFile = NULL;
 	float flvolume = m_iHealth * 0.1;
 	int flags = 0;
 	int pitch = 100;
@@ -123,7 +123,7 @@ void CSpeaker::SpeakerThink( void )
 		case 12: szSoundFile = "C3A2_"; break;
 		}
 	} else
-		szSoundFile = (char*) STRING( m_iszMessage );
+		szSoundFile = STRING( m_iszMessage );
 	
 	if (szSoundFile[0] == '!')
 	{

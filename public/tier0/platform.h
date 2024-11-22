@@ -21,42 +21,69 @@
 
 #define NEW_SOFTWARE_LIGHTING
 
+// This is a trick to get the DLL extension off the -D option on the command line.
+#define DLLExtTokenPaste(x) #x
+#define DLLExtTokenPaste2(x) DLLExtTokenPaste(x)
+#define DLL_EXT_STRING DLLExtTokenPaste2( _DLL_EXT )
+
 // need this for _alloca
 #include <malloc.h>
 
 #if defined( _LINUX )
+#include <signal.h> // for SIGTRAP
 #include <new>
+#include <wchar.h>
 #endif // _LINUX
 
 // need this for memset
 #include <string.h>
 
+#include <stdarg.h>
+
+typedef signed char int8;
+typedef unsigned char uint8;
+
 // for when we care about how many bits we use
-typedef signed char      int8;
-typedef signed short     int16;
-typedef signed long      int32;
+#if defined( WIN32 )
+	// WIN32 Types
+	typedef __int16 int16;
+	typedef unsigned __int16 uint16;
+	typedef __int32 int32;
+	typedef unsigned __int32 uint32;
+	typedef __int64 int64;
+	typedef unsigned __int64 uint64;
 
-#ifdef _WIN32
-#ifdef _MSC_VER
-typedef signed __int64   int64;
-#endif
-#elif defined _LINUX
-typedef long long	int64;
-typedef int64 __int64; // VXP
-#endif
+	#if defined( _M_AMD64 )
+		// 64Bit
+		typedef __int64 intp;
+		typedef unsigned __int64 uintp;
+	#else
+		// 32bit
+		typedef __int32 intp;
+		typedef unsigned __int32 uintp;
+	#endif
+#else
+	// POSIX Types
+	typedef short int16;
+	typedef unsigned uint16;
+	typedef int int32;
+	typedef unsigned int uint32;
+	typedef long long int64;
+	typedef unsigned long long uint64;
 
-typedef unsigned char      uint8;
-typedef unsigned short     uint16;
-typedef unsigned long      uint32;
-#ifdef _WIN32
-#ifdef _MSC_VER
-typedef unsigned __int64   uint64;
-#endif
-#elif defined _LINUX
-typedef unsigned long long uint64;
-typedef uint64 __uint64; // VXP
-#endif
+	#if defined( __x86_64__ )
+		// 64Bit
+		typedef long long intp;
+		typedef unsigned long long uintp;
+	#else
+		// 32Bit
+		typedef int intp;
+		typedef unsigned int uintp;
+	#endif
 
+	// WIN32 types for POSIX
+	typedef void *HWND;
+#endif
 
 typedef float  float32;
 typedef double float64;
@@ -73,6 +100,11 @@ typedef unsigned int uint;
 #define SINGLE_INHERITANCE  
 #define MULTIPLE_INHERITANCE 
 #endif
+
+// MSVC CRT uses 0x7fff while gcc uses MAX_INT, leading to mismatches between platforms
+// As a result, we pick the least common denominator here.  This should be used anywhere
+// you might typically want to use RAND_MAX
+#define VALVE_RAND_MAX 0x7fff
 
 /*
 FIXME: Enable this when we no longer fear change =)
@@ -117,77 +149,122 @@ FIXME: Enable this when we no longer fear change =)
 #if defined(_WIN32) && !defined(WINDED)
 
 #if defined(_M_IX86)
-#define __i386__	1
+#define __i386__ 1
 #endif
 
-#elif _LINUX
+#if defined(_M_AMD64)
+#define __x86_64__ 1
+#endif
+
+#elif POSIX
+
 typedef unsigned int DWORD;
 typedef unsigned short WORD;
-typedef void * HINSTANCE;
+typedef void *HINSTANCE;
 #define _MAX_PATH PATH_MAX
+
+#define __cdecl
+#define __stdcall
+#define __declspec
+
 #endif // defined(_WIN32) && !defined(WINDED)
 
- 
+
 // Defines MAX_PATH
 #ifndef MAX_PATH
 #define MAX_PATH  260
 #endif
 
+#define ALIGN_VALUE( val, alignment ) ( ( val + alignment - 1 ) & ~( alignment - 1 ) ) //  need macro for constant expression
+
 // Used to step into the debugger
 #if defined( _WIN32 )
-#define  DebuggerBreak()  __asm { int 3 }
+#define  DebuggerBreak()  __debugbreak() //__asm { int 3 }
 #elif defined( _LINUX )
-#define  DebuggerBreak()  __asm__ __volatile__( "int $3;" );
+#define  DebuggerBreak()  raise( SIGTRAP ) //__asm__ __volatile__( "int $3;" );
 #endif // _LINUX
+
 
 // C functions for external declarations that call the appropriate C++ methods
 #ifndef EXPORT
 	#ifdef _WIN32
 		#define EXPORT	_declspec( dllexport )
-	#else 
+	#else
 		#define EXPORT	/* */
 	#endif
 #endif
 
 #ifdef _WIN32
 // Used for dll exporting and importing
-#define  DLL_EXPORT   extern "C" __declspec( dllexport ) 
-#define  DLL_IMPORT   extern "C" __declspec( dllimport )
+#define  DLL_EXPORT extern "C" __declspec( dllexport )
+#define  DLL_IMPORT extern "C" __declspec( dllimport )
 
 // Can't use extern "C" when DLL exporting a class
-#define  DLL_CLASS_EXPORT   __declspec( dllexport ) 
-#define  DLL_CLASS_IMPORT   __declspec( dllimport )
+#define  DLL_CLASS_EXPORT __declspec( dllexport )
+#define  DLL_CLASS_IMPORT __declspec( dllimport )
 
 // Can't use extern "C" when DLL exporting a global
-#define  DLL_GLOBAL_EXPORT   extern __declspec( dllexport ) 
-#define  DLL_GLOBAL_IMPORT   extern __declspec( dllimport )
+#define DLL_GLOBAL_EXPORT extern __declspec( dllexport )
+#define DLL_GLOBAL_IMPORT extern __declspec( dllimport )
+
 #elif defined _LINUX
 
 // Used for dll exporting and importing
-#define  DLL_EXPORT   extern "C" 
-#define  DLL_IMPORT   extern "C" 
+#define  DLL_EXPORT extern "C" __attribute__ ((visibility("default")))
+#define  DLL_IMPORT extern "C"
 
 // Can't use extern "C" when DLL exporting a class
-#define  DLL_CLASS_EXPORT   
-#define  DLL_CLASS_IMPORT  
+#define  DLL_CLASS_EXPORT __attribute__ ((visibility("default")))
+#define  DLL_CLASS_IMPORT
 
 // Can't use extern "C" when DLL exporting a global
-#define  DLL_GLOBAL_EXPORT   extern
-#define  DLL_GLOBAL_IMPORT   extern 
+#define  DLL_GLOBAL_EXPORT extern __attribute ((visibility("default")))
+#define  DLL_GLOBAL_IMPORT extern
 
 #else
 #error "Unsupported Platform."
 #endif
 
+#ifdef POSIX
+#define _stricmp stricmp
+#define strcmpi stricmp
+#define stricmp strcasecmp
+#define _vsnprintf vsnprintf
+#define _alloca alloca
+#ifdef _snprintf
+#undef _snprintf
+#endif
+#define _snprintf snprintf
+#define GetProcAddress dlsym
+#define _chdir chdir
+#define _strnicmp strnicmp
+#define strnicmp strncasecmp
+#define _getcwd getcwd
+#define _snwprintf swprintf
+#define swprintf_s swprintf
+#define wcsicmp _wcsicmp
+#define _wcsicmp wcscmp
+#define _finite finite
+#define _tempnam tempnam
+#define _unlink unlink
+#define _access access
+#define _mkdir(dir) mkdir( dir, S_IRWXU | S_IRWXG | S_IRWXO )
+#define _wtoi(arg) wcstol(arg, NULL, 10)
+#define _wtoi64(arg) wcstoll(arg, NULL, 10)
+
+typedef void *HANDLE;
+typedef HANDLE HMODULE;
+#endif
+
 // Used for standard calling conventions
 #ifdef _WIN32
-	#define  STDCALL				__stdcall
-	#define  FASTCALL			   __fastcall
-	#define  FORCEINLINE		   __forceinline	
+	#define  STDCALL		__stdcall
+	#define  FASTCALL		__fastcall
+	#define  FORCEINLINE		__forceinline
 #else
 	#define  STDCALL
-	#define  FASTCALL			   
-	#define  FORCEINLINE		   inline
+	#define  FASTCALL
+	#define  FORCEINLINE		inline
 #endif
 
 // Force a function call site -not- to inlined. (useful for profiling)
@@ -215,15 +292,18 @@ typedef void * HINSTANCE;
 // as little code as possible, and throw an assertion in debug.
 #define NO_DEFAULT default: UNREACHABLE();
 
-#ifdef _WIN32
-// Alloca defined for this platform
-#define  stackalloc( _size ) _alloca( _size )
-#define  stackfree( _p )   0
-#elif _LINUX
-// Alloca defined for this platform
-#define  stackalloc( _size ) alloca( _size )
-#define  stackfree( _p )   0
+//-----------------------------------------------------------------------------
+// Stack-based allocation related helpers
+//-----------------------------------------------------------------------------
+#if defined( GNUC )
+	#define stackalloc( _size )		alloca( ALIGN_VALUE( _size, 16 ) )
+	#define mallocsize( _p )		( malloc_usable_size( _p ) )
+#elif defined ( _WIN32 )
+	#define stackalloc( _size )		_alloca( ALIGN_VALUE( _size, 16 ) )
+	#define mallocsize( _p )		( _msize( _p ) )
 #endif
+
+#define  stackfree( _p )			0
 
 #ifdef _WIN32
 // Remove warnings from warning level 4.
@@ -384,7 +464,6 @@ inline float LittleFloat( float val )	{ int test = 1; return ( *(char *)&test ==
 #endif
 
 
-
 #ifdef TIER0_DLL_EXPORT
 	#define PLATFORM_INTERFACE	DLL_EXPORT
 	#define PLATFORM_OVERLOAD	DLL_GLOBAL_EXPORT
@@ -411,7 +490,6 @@ struct CPUInformation
 		 m_bFCMOV : 1,  // Is FCMOV supported?
 		 m_bSSE	  : 1,	// Is SSE supported?
 		 m_bSSE2  : 1,	// Is SSE2 Supported?
-		 m_b3DNow : 1,	// Is 3DNow! Supported?
 		 m_bMMX   : 1,	// Is MMX supported?
 		 m_bHT	  : 1;	// Is HyperThreading supported?
 
@@ -423,7 +501,7 @@ struct CPUInformation
 	char* m_szProcessorID;				// Processor vendor Identification.
 };
 
-PLATFORM_INTERFACE const CPUInformation& GetCPUInformation();
+PLATFORM_INTERFACE const CPUInformation *GetCPUInformation();
 
 // ---------------------------------------------------------------------------------- //
 // Memory allocation.
@@ -499,13 +577,19 @@ PLATFORM_INTERFACE bool Plat_VerifyHardwareKeyPrompt();
 // like much.
 PLATFORM_INTERFACE bool Plat_FastVerifyHardwareKey();
 
-
-
 //-----------------------------------------------------------------------------
 // Include additional dependant header components.
 //-----------------------------------------------------------------------------
 #include "tier0/fasttimer.h"
 
+//-----------------------------------------------------------------------------
+// Process related functions
+//-----------------------------------------------------------------------------
+#ifndef _WIN32
+// helper function for OS's that don't have a ::GetCommandLine() call
+PLATFORM_INTERFACE void Plat_SetCommandLine( const char *cmdLine );
+#endif
+PLATFORM_INTERFACE const char *Plat_GetCommandLine();
 
 //-----------------------------------------------------------------------------
 // Just logs file and line to simple.log
@@ -513,6 +597,9 @@ PLATFORM_INTERFACE bool Plat_FastVerifyHardwareKey();
 PLATFORM_INTERFACE void* Plat_SimpleLog( const char* file, int line );
 
 //#define Plat_dynamic_cast Plat_SimpleLog(__FILE__,__LINE__),dynamic_cast
+
+// Source2013
+PLATFORM_INTERFACE bool Plat_IsInDebugSession();
 
 //-----------------------------------------------------------------------------
 // Methods to invoke the constructor, copy constructor, and destructor

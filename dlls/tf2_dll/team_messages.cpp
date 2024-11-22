@@ -86,7 +86,7 @@ CTeamMessage_Sound::CTeamMessage_Sound( CTFTeam *pTeam, int iMessageID, CBaseEnt
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CTeamMessage_Sound::SetSound( char *sSound )
+void CTeamMessage_Sound::SetSound( const char *sSound )
 {
 	enginesound->PrecacheSound( sSound );
 	m_SoundName = sSound;
