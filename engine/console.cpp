@@ -38,6 +38,7 @@
 #include "tier0/vprof.h"
 #include "proto_version.h"
 #include "vstdlib/icommandline.h"
+#include "git_info.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -860,7 +861,11 @@ void CConPanel::PaintBackground()
 
 	int wide = GetWide();
 	char ver[ 100 ];
+#if defined( GIT_COMMIT_HASH ) && defined( GIT_CURRENT_BRANCH )
+	Q_snprintf(ver, sizeof( ver ), "Source Engine %i/%s (LeakNet 2.0 build %d (%s @ %s) - days after 9/30/03)", PROTOCOL_VERSION, gpszVersionString, build_number(), GIT_CURRENT_BRANCH, GIT_COMMIT_HASH );
+#else
 	Q_snprintf(ver, sizeof( ver ), "Source Engine %i/%s (LeakNet 2.0 build %d - days after 9/30/03)", PROTOCOL_VERSION, gpszVersionString, build_number() );
+#endif
 
 	vgui::surface()->DrawSetTextColor( Color( 255, 255, 255, 255 ) );
 	int x = wide - DrawTextLen( m_hFont, ver ) - 2;

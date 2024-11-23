@@ -76,6 +76,8 @@ if( NOT IS_64BIT AND CMAKE_SIZEOF_VOID_P EQUAL 8 )
 	message( FATAL_ERROR "Forgot to add -DBUILD_64BIT=ON!" )
 endif()
 
+include( "${SRCDIR}/cmake/parse_git_info.cmake" )
+
 message( "=============================================================================" )
 
 
@@ -137,8 +139,6 @@ list(
 add_compile_definitions(
 	# Some shared values
 	VPROF_LEVEL=4
-	SOURCE1=1
-	DEV_BUILD
 
 	_DLL_EXT=${_DLL_EXT}
 	FRAME_POINTER_OMISSION_DISABLED
