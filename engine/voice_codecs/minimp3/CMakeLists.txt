@@ -6,7 +6,6 @@ BEGIN_SRC( VAUDIO_MINIMP3_SOURCE_FILES "Source Files" )
 		SOURCES
 		#$Folder "Source Files"
 		#{
-			"${SRCDIR}/public/interface.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
 
 			"${SRCDIR}/engine/voice_codecs/frame_encoder/voice_codec_frame.cpp"
@@ -22,7 +21,7 @@ BEGIN_SRC( VAUDIO_MINIMP3_HEADER_FILES "Header Files" )
 		SOURCES
 		#$Folder "Header Files"
 		#{
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/public/vaudio/ivaudio.h"
 
 			"minimp3.h"

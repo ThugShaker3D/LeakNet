@@ -5,16 +5,10 @@ BEGIN_SRC( SHADERAPIDX8_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/keyvalues.cpp"
 			"${SRCDIR}/public/mathlib.cpp"
-			"${SRCDIR}/public/mempool.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
-			"${SRCDIR}/public/utlsymbol.cpp"
 
 			"cmaterialsystemstats.cpp"
 			"colorformatdx8.cpp"

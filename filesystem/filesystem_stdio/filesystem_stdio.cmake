@@ -5,21 +5,10 @@ BEGIN_SRC( FILESYSTEM_STDIO_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-    #<ClCompile Include="${SRCDIR}/common/Steam.c">
-    #  <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-    #  <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    #</ClCompile>
-			"${SRCDIR}/public/characterset.cpp"
-			"${SRCDIR}/public/interface.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/utlsymbol.cpp"
 
 			"${FILESYSTEM_STDIO_DIR}/BaseFileSystem.cpp"
 			"${FILESYSTEM_STDIO_DIR}/filesystem_stdio.cpp" # !STEAM
-    #<ClCompile Include="${FILESYSTEM_STDIO_DIR}/filesystem_steam.cpp">
-    #  <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-    #  <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    #</ClCompile>
 			"$<${IS_LINUX}:${FILESYSTEM_STDIO_DIR}/linux_support.cpp>"
 		#}
 	)
@@ -30,35 +19,23 @@ BEGIN_SRC( FILESYSTEM_STDIO_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-    #<ClInclude Include="${SRCDIR}/common/Steam.h">
-    #  <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-    #  <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    #</ClInclude>
-    #<ClInclude Include="${SRCDIR}/common/SteamCommon.h">
-    #  <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-    #  <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    #</ClInclude>
-    #<ClInclude Include="${SRCDIR}/common/Steamlib.h">
-    #  <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</ExcludedFromBuild>
-    #  <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</ExcludedFromBuild>
-    #</ClInclude>
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basetypes.h"
 			"${SRCDIR}/public/bspfile.h"
 			"${SRCDIR}/public/bspflags.h"
 			"${SRCDIR}/public/bumpvects.h"
-			"${SRCDIR}/public/characterset.h"
+			"${SRCDIR}/public/tier1/characterset.h"
 			"${SRCDIR}/public/tier0/dbg.h"
 			"${SRCDIR}/public/filesystem.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/public/mathlib.h"
 			"${SRCDIR}/public/plane.h"
 			"${SRCDIR}/public/tier0/fasttimer.h"
 			"${SRCDIR}/public/tier0/platform.h"
-			"${SRCDIR}/public/utlmemory.h"
-			"${SRCDIR}/public/utlrbtree.h"
-			"${SRCDIR}/public/utlsymbol.h"
-			"${SRCDIR}/public/utlvector.h"
+			"${SRCDIR}/public/tier1/utlmemory.h"
+			"${SRCDIR}/public/tier1/utlrbtree.h"
+			"${SRCDIR}/public/tier1/utlsymbol.h"
+			"${SRCDIR}/public/tier1/utlvector.h"
 			"${SRCDIR}/public/vector.h"
 			"${SRCDIR}/public/vector2d.h"
 			"${SRCDIR}/public/vector4d.h"

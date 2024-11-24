@@ -5,7 +5,6 @@ BEGIN_SRC( LAUNCHER_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/public/registry.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
 
@@ -25,7 +24,7 @@ BEGIN_SRC( LAUNCHER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier0/dbg.h"
 			"${SRCDIR}/public/engine_launcher_api.h"
 			"${SRCDIR}/public/filesystem.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/public/iregistry.h"
 			"${SRCDIR}/public/tier0/fasttimer.h"
 			"${SRCDIR}/public/tier0/platform.h"

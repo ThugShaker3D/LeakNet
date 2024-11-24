@@ -9,8 +9,6 @@ BEGIN_SRC( MDL35DECOMPIL_SOURCE_FILES "Source Files" )
 
 			"${SRCDIR}/game_shared/bone_setup.cpp"
 
-			"${SRCDIR}/public/interface.cpp" # SanyaSho: added this
-
 			"${SRCDIR}/public/collisionutils.cpp"
 			"${SRCDIR}/public/mathlib.cpp"
 
@@ -30,8 +28,6 @@ BEGIN_SRC( MDL35DECOMPIL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/engine/CSharedModelLoader.h"
 
 			"${SRCDIR}/game_shared/bone_setup.h"
-
-			"${SRCDIR}/public/interface.h" # SanyaSho: added this
 
 			"${SRCDIR}/public/collisionutils.h"
 			"${SRCDIR}/public/engine/ISharedModelLoader.h"

@@ -8,7 +8,6 @@ BEGIN_SRC( VTF2TGA_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/imageloader.cpp"
 			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/tgawriter.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
 
 			"vtf2tga.cpp"
 		#}

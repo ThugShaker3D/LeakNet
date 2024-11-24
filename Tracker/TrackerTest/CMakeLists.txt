@@ -7,7 +7,6 @@ BEGIN_SRC( TRACKERTEST_SOURCE_FILES "Source Files" )
 		#{
 			#"${SRCDIR}/common/mempool.cpp"
 			#"${SRCDIR}/common/Random.cpp"
-			"${SRCDIR}/public/interface.cpp"
 
 			"DebugTimer.cpp"
 			"keyvalues.cpp"
@@ -26,7 +25,7 @@ BEGIN_SRC( TRACKERTEST_HEADER_FILES "Header Files" )
 		#{
 			#"${SRCDIR}/common/mempool.h"
 			#"${SRCDIR}/common/Random.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/Tracker/common/DebugTimer.h"
 
 			"keyvalues.h"

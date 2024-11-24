@@ -5,7 +5,6 @@ BEGIN_SRC( CLASSCHECK_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/utlsymbol.cpp" # Noprecomp?
 			"class.cpp"
 			"classcheck.cpp"
 			"classcheck_util.cpp"
@@ -21,7 +20,7 @@ BEGIN_SRC( CLASSCHECK_HEADER_FILES "Header Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/public/basetypes.h"
-			"${SRCDIR}/public/utldict.h"
+			"${SRCDIR}/public/tier1/utldict.h"
 			"class.h"
 			"classcheck_util.h"
 			"codeprocessor.h"

@@ -7,7 +7,6 @@ BEGIN_SRC( TRACKERVGUI_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/common/info_key.cpp"
 			"${SRCDIR}/common/GameUI/Random.cpp"
-			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/Tracker/common/IceKey.cpp"
 			"${SRCDIR}/vgui2/controls/LabeledSlider.cpp"
 
@@ -68,7 +67,7 @@ BEGIN_SRC( TRACKERVGUI_HEADER_FILES "Header Files" )
 			"${SRCDIR}/common/info_key.h"
 			#"${SRCDIR}/common/ITrackerUser.h"
 			"${SRCDIR}/common/GameUI/Random.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 
 			"${SRCDIR}/Tracker/common/TrackerProtocol.h"
 			"${SRCDIR}/Tracker/TrackerUI/Buddy.h"

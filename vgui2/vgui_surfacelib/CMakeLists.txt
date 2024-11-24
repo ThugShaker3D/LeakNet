@@ -5,7 +5,6 @@ BEGIN_SRC( VGUI_SURFACELIB_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/utlbuffer.cpp"
 			"FontAmalgam.cpp"
 			"FontManager.cpp"
 			"Win32Font.cpp"
@@ -24,12 +23,12 @@ BEGIN_SRC( VGUI_SURFACELIB_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basetypes.h"
 			"${SRCDIR}/public/tier0/dbg.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/public/tier0/fasttimer.h"
 			"${SRCDIR}/public/tier0/platform.h"
-			"${SRCDIR}/public/utlbuffer.h"
-			"${SRCDIR}/public/utlmemory.h"
-			"${SRCDIR}/public/utlvector.h"
+			"${SRCDIR}/public/tier1/utlbuffer.h"
+			"${SRCDIR}/public/tier1/utlmemory.h"
+			"${SRCDIR}/public/tier1/utlvector.h"
 			"${SRCDIR}/public/vector2d.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"

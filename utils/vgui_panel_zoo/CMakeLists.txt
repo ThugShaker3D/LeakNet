@@ -5,7 +5,6 @@ BEGIN_SRC( PANEL_ZOO_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/vgui2/controls/LabeledSlider.cpp"
 
 			"AnimatingImagePanelDemo.cpp"
@@ -68,7 +67,7 @@ BEGIN_SRC( PANEL_ZOO_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 
 			"CControlCatalog.h"
 			"DemoPage.h"

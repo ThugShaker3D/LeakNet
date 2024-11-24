@@ -120,6 +120,7 @@ list(
 	"${SRCDIR}/common"
 	"${SRCDIR}/public"
 	"${SRCDIR}/public/tier0"
+	"${SRCDIR}/public/tier1"
 )
 
 list(
@@ -127,6 +128,7 @@ list(
 	"${SRCDIR}/common"
 	"${SRCDIR}/public"
 	"${SRCDIR}/public/tier0"
+	"${SRCDIR}/public/tier1"
 )
 
 list(
@@ -134,6 +136,7 @@ list(
 	"${SRCDIR}/common"
 	"${SRCDIR}/public"
 	"${SRCDIR}/public/tier0"
+	"${SRCDIR}/public/tier1"
 )
 
 add_compile_definitions(

@@ -5,8 +5,6 @@ BEGIN_SRC( TRACKERSERVER_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.cpp"
-
 			"TrackerServer.cpp"
 		#}
 	)

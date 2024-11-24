@@ -5,15 +5,12 @@ BEGIN_SRC( VTEX_LAUNCHER_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/TGALoader.cpp"
 			"${SRCDIR}/public/tgawriter.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
 
 			"${SRCDIR}/utils/common/cmdlib.cpp"
 
@@ -27,10 +24,10 @@ BEGIN_SRC( VTEX_LAUNCHER_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/characterset.h"
+			"${SRCDIR}/public/tier1/characterset.h"
 			"${SRCDIR}/public/filesystem_helpers.h"
 			"${SRCDIR}/public/filesystem_tools.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 
 			"resource.h"
 

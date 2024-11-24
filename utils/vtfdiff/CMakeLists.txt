@@ -7,7 +7,6 @@ BEGIN_SRC( VTFDIFF_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/public/imageloader.cpp"
 			"${SRCDIR}/public/mathlib.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
 
 			"vtfdiff.cpp"
 		#}

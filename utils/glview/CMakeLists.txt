@@ -16,10 +16,8 @@ BEGIN_SRC( GLVIEW_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/utils/common/cmdlib.cpp"
-			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
-			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/public/physdll.cpp"
 		#}
 	)

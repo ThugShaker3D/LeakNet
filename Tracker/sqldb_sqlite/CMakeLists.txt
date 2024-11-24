@@ -5,9 +5,6 @@ BEGIN_SRC( SQLDB_SQLITE_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/MemPool.cpp"
-			"${SRCDIR}/public/interface.cpp"
-
 			"${SRCDIR}/utils/sqlite/shell.c"
 			"${SRCDIR}/utils/sqlite/sqlite3.c"
 
@@ -25,7 +22,7 @@ BEGIN_SRC( SQLDB_SQLITE_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 
 			"SQLiteDatabase.h"
 		#}

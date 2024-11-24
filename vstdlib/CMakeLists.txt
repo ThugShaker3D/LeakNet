@@ -7,9 +7,7 @@ BEGIN_SRC( VSTDLIB_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/mempool.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/utlsymbol.cpp"
 
 			"commandline.cpp"
 			"KeyValuesSystem.cpp"

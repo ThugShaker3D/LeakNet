@@ -12,17 +12,11 @@ BEGIN_SRC( SCENEMANAGER_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/game_shared/interval.cpp"
 			"${SRCDIR}/game_shared/SoundEmitterSystemBase.cpp"
 
-			"${SRCDIR}/public/characterset.cpp" # Noprecomp?
 			"${SRCDIR}/public/filesystem_helpers.cpp" # Noprecomp?
 			"${SRCDIR}/public/filesystem_tools.cpp" # Noprecomp?
-			"${SRCDIR}/public/interface.cpp" # Noprecomp?
-			"${SRCDIR}/public/keyvalues.cpp" # Noprecomp?
 			"${SRCDIR}/public/mathlib.cpp" # Noprecomp?
-			"${SRCDIR}/public/mempool.cpp" # Noprecomp?
 			"${SRCDIR}/public/sentence.cpp" # Noprecomp?
 			#"${SRCDIR}/public/tier0/memoverride.cpp" # Noprecomp?
-			"${SRCDIR}/public/utlbuffer.cpp" # Noprecomp?
-			"${SRCDIR}/public/utlsymbol.cpp" # Noprecomp?
 
 			"${SRCDIR}/utils/common/cmdlib.cpp" # Noprecomp?
 			"${SRCDIR}/utils/common/scriplib.cpp" # Noprecomp?
@@ -93,24 +87,24 @@ BEGIN_SRC( SCENEMANAGER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/game_shared/sharedInterface.h"
 			"${SRCDIR}/game_shared/SoundEmitterSystemBase.h"
 			"${SRCDIR}/public/appframework/IAppSystem.h"
-			"${SRCDIR}/Public/basetypes.h"
-			"${SRCDIR}/Public/characterset.h"
-			"${SRCDIR}/Public/commonmacros.h"
-			"${SRCDIR}/Public/convar.h"
-			"${SRCDIR}/Public/engine/IEngineSound.h"
-			"${SRCDIR}/Public/filesystem.h"
+			"${SRCDIR}/public/basetypes.h"
+			"${SRCDIR}/public/tier1/characterset.h"
+			"${SRCDIR}/public/commonmacros.h"
+			"${SRCDIR}/public/tier1/convar.h"
+			"${SRCDIR}/public/engine/IEngineSound.h"
+			"${SRCDIR}/public/filesystem.h"
 			"${SRCDIR}/public/filesystem_helpers.h"
 			"${SRCDIR}/public/filesystem_tools.h"
-			"${SRCDIR}/Public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/public/irecipientfilter.h"
-			"${SRCDIR}/public/keyvalues.h"
-			"${SRCDIR}/Public/mathlib.h"
-			"${SRCDIR}/Public/mempool.h"
+			"${SRCDIR}/public/tier1/keyvalues.h"
+			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/tier1/mempool.h"
 			"${SRCDIR}/public/networkvar.h"
-			"${SRCDIR}/public/processor_detect.h"
+			"${SRCDIR}/public/tier1/processor_detect.h"
 			"${SRCDIR}/public/protected_things.h"
-			"${SRCDIR}/Public/sentence.h"
-			"${SRCDIR}/Public/soundflags.h"
+			"${SRCDIR}/public/sentence.h"
+			"${SRCDIR}/public/soundflags.h"
 			"${SRCDIR}/public/string_t.h"
 			"${SRCDIR}/public/tier0/dbg.h"
 			"${SRCDIR}/public/tier0/fasttimer.h"
@@ -118,15 +112,15 @@ BEGIN_SRC( SCENEMANAGER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier0/memdbgoff.h"
 			"${SRCDIR}/public/tier0/memdbgon.h"
 			"${SRCDIR}/public/tier0/platform.h"
-			"${SRCDIR}/Public/utlbuffer.h"
-			"${SRCDIR}/Public/utldict.h"
-			"${SRCDIR}/public/utllinkedlist.h"
-			"${SRCDIR}/Public/utlmemory.h"
-			"${SRCDIR}/Public/utlrbtree.h"
-			"${SRCDIR}/Public/utlsymbol.h"
-			"${SRCDIR}/Public/utlvector.h"
-			"${SRCDIR}/Public/vector.h"
-			"${SRCDIR}/Public/vector2d.h"
+			"${SRCDIR}/public/tier1/utlbuffer.h"
+			"${SRCDIR}/public/tier1/utldict.h"
+			"${SRCDIR}/public/tier1/utllinkedlist.h"
+			"${SRCDIR}/public/tier1/utlmemory.h"
+			"${SRCDIR}/public/tier1/utlrbtree.h"
+			"${SRCDIR}/public/tier1/utlsymbol.h"
+			"${SRCDIR}/public/tier1/utlvector.h"
+			"${SRCDIR}/public/vector.h"
+			"${SRCDIR}/public/vector2d.h"
 			"${SRCDIR}/public/vstdlib/random.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"

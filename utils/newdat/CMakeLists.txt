@@ -5,7 +5,6 @@ BEGIN_SRC( NEWDAT_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/checksum_md5.cpp" 
 			"newdat.cpp"
 		#}
 	)
@@ -17,7 +16,7 @@ BEGIN_SRC( NEWDAT_HEADER_FILES "Header Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/public/basetypes.h"
-			"${SRCDIR}/public/checksum_md5.h"
+			"${SRCDIR}/public/tier1/checksum_md5.h"
 			"${SRCDIR}/public/commonmacros.h"
 		#}
 	)

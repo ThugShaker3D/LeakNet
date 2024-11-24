@@ -5,8 +5,6 @@ BEGIN_SRC( BROWSER_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.cpp"
-
 			"browser.cpp"
 			"vinternetdlg.cpp"
 		#}
@@ -18,7 +16,7 @@ BEGIN_SRC( BROWSER_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 
 			"browser.h"
 			"vinternetdlg.h"

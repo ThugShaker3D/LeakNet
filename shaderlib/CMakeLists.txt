@@ -5,9 +5,6 @@ BEGIN_SRC( SHADERLIB_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/convar.cpp"
-			"${SRCDIR}/public/interface.cpp"
-
 			"BaseShader.cpp"
 			"ShaderDLL.cpp"
 			"shaderlib_cvar.cpp"

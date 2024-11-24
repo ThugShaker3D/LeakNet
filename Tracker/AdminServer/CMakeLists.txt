@@ -16,14 +16,12 @@ BEGIN_SRC( ADMINSERVER_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			#"../../common/Info.cpp"
-			"../../public/interface.cpp"
 			"../common/msgbuffer.cpp"
 			"../TrackerNET/NetAddress.cpp"
 			"../common/netapi.cpp"
 			"../common/Socket.cpp"
 			#"../../shared/TokenLine.cpp"
 			"../common/util.cpp"
-			"../../public/utlbuffer.cpp"
 		#}
 	)
 
@@ -125,9 +123,9 @@ BEGIN_SRC( ADMINSERVER_HEADER_FILES "Header Files" )
 
 			#"../../common/info.h"
 			"../../common/ServerBrowser/IServerBrowser.h"
-			"../../public/interface.h"
-			"../../public/utlbuffer.h"
-			"../../public/utllinkedlist.h"
+			"../../public/tier1/interface.h"
+			"../../public/tier1/utlbuffer.h"
+			"../../public/tier1/utllinkedlist.h"
 			#"../../shared/TokenLine.h"
 			"../common/IGameList.h"
 			"../common/inetapi.h"

@@ -5,9 +5,6 @@ BEGIN_SRC( SQLDB_MYSQL_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/MemPool.cpp"
-			"${SRCDIR}/public/interface.cpp"
-
 			"${SRCDIR}/Tracker/common/CompletionEvent.cpp"
 
 			"MySqlDatabase.cpp"
@@ -22,7 +19,7 @@ BEGIN_SRC( SQLDB_MYSQL_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 
 			"MySqlDatabase.h"
 		#}

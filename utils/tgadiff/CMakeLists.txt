@@ -9,7 +9,6 @@ BEGIN_SRC( TGADIFF_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/tgaloader.cpp"
 			"${SRCDIR}/public/tgawriter.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
 
 			"tgadiff.cpp"
 		#}

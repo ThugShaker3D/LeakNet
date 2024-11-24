@@ -5,11 +5,7 @@ BEGIN_SRC( VGUI_CONTROLS_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
-			"${SRCDIR}/public/keyvalues.cpp"
-			"${SRCDIR}/public/mempool.cpp"
-			"${SRCDIR}/public/utlsymbol.cpp"
 
 			"$<${IS_LINUX}:${SRCDIR}/filesystem/filesystem_stdio/linux_support.cpp>"
 
@@ -73,14 +69,14 @@ BEGIN_SRC( VGUI_CONTROLS_HEADER_FILES "Header Files" )
 		#{
 			"${SRCDIR}/public/filesystem.h"
 			"${SRCDIR}/public/filesystem_helpers.h"
-			"${SRCDIR}/public/interface.h"
-			"${SRCDIR}/public/keyvalues.h"
-			"${SRCDIR}/public/mempool.h"
+			"${SRCDIR}/public/tier1/interface.h"
+			"${SRCDIR}/public/tier1/keyvalues.h"
+			"${SRCDIR}/public/tier1/mempool.h"
 			"${SRCDIR}/public/tier0/memdbgoff.h"
 			"${SRCDIR}/public/tier0/memdbgon.h"
-			"${SRCDIR}/public/utlmemory.h"
-			"${SRCDIR}/public/utlrbtree.h"
-			"${SRCDIR}/public/utlvector.h"
+			"${SRCDIR}/public/tier1/utlmemory.h"
+			"${SRCDIR}/public/tier1/utlrbtree.h"
+			"${SRCDIR}/public/tier1/utlvector.h"
 
 			"$<${IS_LINUX}:${SRCDIR}/filesystem/filesystem_stdio/linux_support.h>"
 

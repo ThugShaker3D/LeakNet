@@ -5,9 +5,7 @@ BEGIN_SRC( TRACKERSRV_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/mempool.cpp" # Noprecomp?
 			"${SRCDIR}/common/GameUI/Random.cpp" # Noprecomp?
-			"${SRCDIR}/public/interface.cpp" # Noprecomp?
 			"${SRCDIR}/Tracker/common/CompletionEvent.cpp" # Noprecomp?
 			"${SRCDIR}/Tracker/TrackerNET/NetAddress.cpp" # Noprecomp?
 
@@ -29,7 +27,7 @@ BEGIN_SRC( TRACKERSRV_HEADER_FILES "Header Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/common/GameUI/Random.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/Tracker/common/CompletionEvent.h"
 			"${SRCDIR}/Tracker/common/DebugConsole_Interface.h"
 			"${SRCDIR}/Tracker/common/TrackerProtocol.h"

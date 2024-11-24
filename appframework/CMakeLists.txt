@@ -5,8 +5,6 @@ BEGIN_SRC( APPFRAMEWORK_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/utlsymbol.cpp"
 			"AppSystemGroup.cpp"
 			"WinApp.cpp"
 		#}
