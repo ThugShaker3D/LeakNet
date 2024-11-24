@@ -440,7 +440,7 @@ void Cmd_Exec_f (void)
 	Q_snprintf( fileName, sizeof( fileName ), "//%s/cfg/%s", pPathID, s );
 
 	// Ensure it has an extension
-	COM_DefaultExtension( fileName, ".cfg", sizeof( fileName ) );
+	Q_DefaultExtension( fileName, ".cfg", sizeof( fileName ) );
 
 	f = (char *)COM_LoadHunkFile (fileName);
 	if (!f)

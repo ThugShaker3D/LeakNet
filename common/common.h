@@ -270,8 +270,6 @@ void COM_ParseDirectoryFromCmd( const char *pCmdName, char *pDirName, const char
 void COM_StripTrailingSlash( char *ppath );
 
 char *COM_SkipPath (char *pathname);
-void COM_StripExtension ( const char *in, char *out, int outLen );
-void COM_DefaultExtension (char *path, const char *extension, int pathStringLength);
 
 // does a varargs printf into a temp buffer
 char	*va(char *format, ...);

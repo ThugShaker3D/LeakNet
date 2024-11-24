@@ -492,7 +492,7 @@ int CSaveRestore::SaveGameSlot( const char *pSaveName, const char *pSaveComment 
 	pSaveData->Rewind( tokenSize );
 
 	Q_snprintf( name, sizeof( name ), "%s%s", GetSaveDir(), pSaveName );
-	COM_DefaultExtension( name, ".sav", sizeof( name ) );
+	Q_DefaultExtension( name, ".sav", sizeof( name ) );
 	V_FixSlashes( name );
 	Con_DPrintf( "Saving game to %s...\n", name );
 	// Output to disk
@@ -630,7 +630,7 @@ bool CSaveRestore::CalcSaveGameName( const char *pName, char *output, int output
 		return false;
 
 	Q_snprintf( output, outputStringLength, "%s%s", GetSaveDir(), pName );
-	COM_DefaultExtension( output, ".sav", outputStringLength );
+	Q_DefaultExtension( output, ".sav", outputStringLength );
 	V_FixSlashes( output );
 
 	return true;

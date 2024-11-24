@@ -1829,7 +1829,7 @@ void CL_ListDemo_f( void )
 
 	sprintf (name, "%s", Cmd_Argv(1));
 	
-	COM_DefaultExtension( name, ".dem", sizeof( name ) );
+	Q_DefaultExtension( name, ".dem", sizeof( name ) );
 
 	g_Demo.List( name );
 }
@@ -1890,7 +1890,7 @@ void CL_Record_f( void )
 
 	char	name[ MAX_OSPATH ];
 	sprintf (name, "%s", Cmd_Argv(1) );
-	COM_DefaultExtension( name, ".dem", sizeof( name ) );
+	Q_DefaultExtension( name, ".dem", sizeof( name ) );
 
 	// Record it
 	g_Demo.Record( name );
@@ -1929,7 +1929,7 @@ void CL_PlayDemo_f( void )
 
 	strcpy (name, Cmd_Argv(1));
 
-	COM_DefaultExtension( name, ".dem", sizeof( name ) );
+	Q_DefaultExtension( name, ".dem", sizeof( name ) );
 
 	g_Demo.Play( name );
 
@@ -1950,7 +1950,7 @@ static void TimeDemo( const char *pDemoFile, const char *pStatsFile = NULL, int 
 	// open the demo file
 	char name[ MAX_OSPATH ];
 	strcpy (name, pDemoFile);
-	COM_DefaultExtension( name, ".dem", sizeof( name ) );
+	Q_DefaultExtension( name, ".dem", sizeof( name ) );
 
 	if ( pStatsFile )
 	{
@@ -2691,7 +2691,7 @@ void CDemo::LoadSmoothingInfo( const char *filename, CSmoothingContext& smoothin
 	//
 	char name[ MAX_OSPATH ];
 	strcpy (name, filename);
-	COM_DefaultExtension( name, ".dem", sizeof( name ) );
+	Q_DefaultExtension( name, ".dem", sizeof( name ) );
 
 	Con_Printf ("Smoothing demo from %s.\n", name);
 	COM_OpenFile(name, &demofile);
@@ -2805,9 +2805,9 @@ void CDemo::SaveSmoothingInfo( char const *filename, CSmoothingContext& smoothin
 	int filesize = fs->Size( infile );
 
 	char outfilename[ 512 ];
-	COM_StripExtension( filename, outfilename, sizeof( outfilename ) );
+	Q_StripExtension( filename, outfilename, sizeof( outfilename ) );
 	strcat( outfilename, "_smooth" );
-	COM_DefaultExtension( outfilename, ".dem", sizeof( outfilename ) );
+	Q_DefaultExtension( outfilename, ".dem", sizeof( outfilename ) );
 	outfile = fs->Open( outfilename, "wb" );
 	if ( outfile == FILESYSTEM_INVALID_HANDLE )
 	{
@@ -2869,7 +2869,7 @@ void CDemo::CheckAutoRecord( char const *mapname )
 
 	char	name[ MAX_OSPATH ];
 	sprintf (name, "%s", m_szAutoRecordDemoName );
-	COM_DefaultExtension( name, ".dem", sizeof( name ) );
+	Q_DefaultExtension( name, ".dem", sizeof( name ) );
 
 	Record( name );
 	ClearAutoRecord();

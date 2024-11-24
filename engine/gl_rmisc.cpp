@@ -456,7 +456,7 @@ void R_BuildCubemapSamples( int numIterations )
 				Q_stristr( pModelName, "maps\\" ) == pModelName )
 			{
 				Q_strncpy( mapName, &pModelName[5], sizeof( mapName ) );
-				COM_StripExtension( mapName, mapName, sizeof( mapName ) );
+				Q_StripExtension( mapName, mapName, sizeof( mapName ) );
 			}
 			else
 			{

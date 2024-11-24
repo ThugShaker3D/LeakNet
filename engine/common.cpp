@@ -682,39 +682,6 @@ char *COM_SkipPath (char *pathname)
 
 /*
 ============
-COM_StripExtension
-============
-*/
-void COM_StripExtension( const char *in, char *out, int outSize )
-{
-	// Find the last dot.
-	const char *pLastExt = in;
-	while( 1 )
-	{
-		const char *pTest = strchr( pLastExt, '.' );
-		if ( !pTest )
-			break;
-
-		pLastExt = pTest + 1;
-	}
-
-	// Copy up to the last dot.
-	if ( pLastExt > in )
-	{
-		int nChars = pLastExt - in - 1;
-		nChars = min( nChars, outSize-1 );
-		memcpy( out, in, nChars );
-		out[nChars] = 0;
-	}
-	else
-	{
-		Q_strncpy( out, in, outSize );
-	}
-}
-
-
-/*
-============
 COM_FileExtension
 ============
 */
@@ -772,31 +739,6 @@ void COM_FileBase (const char *in, char *out)
 
 	// Copy partial string
 	Q_strncpy( out, &in[start], len+1 );
-}
-
-
-/*
-==================
-COM_DefaultExtension
-==================
-*/
-void COM_DefaultExtension( char *path, const char *extension, int pathStringLength )
-{
-	char    *src;
-//
-// if path doesn't have a .EXT, append extension
-// (extension should include the .)
-//
-	src = path + strlen(path) - 1;
-
-	while (*src != '/' && src != path)
-	{
-		if (*src == '.')
-			return;                 // it has an extension
-		src--;
-	}
-
-	Q_strncat( path, extension, pathStringLength );
 }
 
 

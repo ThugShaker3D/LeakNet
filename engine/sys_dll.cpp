@@ -1161,7 +1161,7 @@ void Sys_CreateFileAssociations( int count, FileAssociationInfo *list )
 	Q_snprintf( quoted_appname_with_arg, sizeof( quoted_appname_with_arg ), "\"%s\" \"%%1\"", appname );
 	char base_exe_name[ 256 ];
 	COM_FileBase( appname, base_exe_name );
-	COM_DefaultExtension( base_exe_name, ".exe", sizeof( base_exe_name ) );
+	Q_DefaultExtension( base_exe_name, ".exe", sizeof( base_exe_name ) );
 
 	// HKEY_CLASSES_ROOT/LeakNet.Source/shell/open/command == "u:\tf2\hl2.exe" "%1" quoted
 	Sys_SetRegKeyValueUnderRoot( HKEY_CLASSES_ROOT, va( "%s\\shell\\open\\command", SOURCE_ENGINE_APP_CLASS ), "", quoted_appname_with_arg );

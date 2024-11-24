@@ -264,8 +264,8 @@ vcollide_t *Mod_VCollide( model_t *pModel )
 	char fileName[256];
 	int fileSize = 0;
 
-	COM_StripExtension( pModel->name, fileName, sizeof( fileName ) );
-	COM_DefaultExtension( fileName, ".PHY", sizeof( fileName ) );
+	Q_StripExtension( pModel->name, fileName, sizeof( fileName ) );
+	Q_DefaultExtension( fileName, ".PHY", sizeof( fileName ) );
 	
 	// load into tempalloc
 	byte *buf = COM_LoadFile( fileName, 2, &fileSize );
