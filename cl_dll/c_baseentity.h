@@ -15,7 +15,7 @@
 #pragma once
 #endif
 
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "icliententityinternal.h"
 #include "mouthinfo.h"
 #include "engine/ivmodelrender.h"

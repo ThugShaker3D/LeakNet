@@ -19,7 +19,7 @@
 #include <math.h>
 #include "mempool.h"
 #include "utldict.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "characterset.h"
 
 // memdbgon must be the last include file in a .cpp file!!!

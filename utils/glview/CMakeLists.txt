@@ -5,7 +5,6 @@ BEGIN_SRC( GLVIEW_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/mathlib.cpp"
 
 			"glview.cpp"
 		#}
@@ -29,7 +28,7 @@ BEGIN_SRC( GLVIEW_HEADER_FILES "Header Files" )
 		SOURCES
 		#{
 			#"../../../../../../../../../Program Files/Microsoft Visual Studio/VC98/Include/BASETSD.H"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 
 			"${SRCDIR}/utils/common/cmdlib.h"
 
@@ -60,4 +59,6 @@ target_link_libraries(
 	"$<${IS_WINDOWS}:odbc32>"
 	"$<${IS_WINDOWS}:odbccp32>"
 	"$<${IS_WINDOWS}:winmm>"
+
+	mathlib
 )

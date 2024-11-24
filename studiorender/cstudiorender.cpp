@@ -12,7 +12,7 @@
 #include "materialsystem/imaterial.h"
 #include "materialsystem/imaterialvar.h"
 #include "optimize.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "tier0/vprof.h"
 #include "studiostats.h"
 #include "vstdlib/strtools.h"

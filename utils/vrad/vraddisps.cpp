@@ -14,7 +14,7 @@
 #include "lightmap.h"
 #include "Radial.h"
 #include "CollisionUtils.h"
-#include <bumpvects.h>
+#include <mathlib/bumpvects.h>
 #include "UtlRBTree.h"
 #include "tier0/fasttimer.h"
 

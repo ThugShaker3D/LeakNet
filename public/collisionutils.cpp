@@ -13,11 +13,11 @@
 
 #include "collisionutils.h"
 #include "cmodel.h"
-#include "mathlib.h"
-#include "vector.h"
+#include "mathlib/mathlib.h"
+#include "mathlib/vector.h"
 #include "tier0/dbg.h"
 #include <float.h>
-#include "vector4d.h"
+#include "mathlib/vector4d.h"
 
 #define UNINIT		-99999.0
 

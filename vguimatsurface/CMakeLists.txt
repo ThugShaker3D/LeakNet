@@ -6,9 +6,7 @@ BEGIN_SRC( VGUIMATSURFACE_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/public/filesystem_helpers.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/vmatrix.cpp"
 			"${SRCDIR}/vgui2/src/htmlwindow.cpp"
 			"${SRCDIR}/vgui2/src/MemoryBitmap.cpp"
 			"${SRCDIR}/vgui2/src/vgui_key_translation.cpp"
@@ -54,9 +52,9 @@ BEGIN_SRC( VGUIMATSURFACE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlmemory.h"
 			"${SRCDIR}/public/tier1/utlrbtree.h"
 			"${SRCDIR}/public/tier1/utlvector.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
-			"${SRCDIR}/public/vector4d.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector4d.h"
 			"${SRCDIR}/public/VGuiMatSurface/IMatSystemSurface.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
@@ -104,5 +102,6 @@ target_link_libraries(
 
 	vgui_controls
 	vgui_surfacelib
+	mathlib
 )
 

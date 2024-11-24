@@ -19,7 +19,7 @@
 #include <vgui_controls/Panel.h>
 #include <vgui/IImage.h>
 #include "maxplayers.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "mapdata_shared.h"
 #include "sharedInterface.h"
 

@@ -10,7 +10,6 @@ BEGIN_SRC( HLMV_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/FileSystem_Tools.cpp"
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/physdll.cpp"
 
 			"${SRCDIR}/utils/common/cmdlib.cpp"
@@ -68,7 +67,7 @@ BEGIN_SRC( HLMV_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/materialsystem/imesh.h"
 			"${SRCDIR}/public/materialsystem/itexture.h"
 			"${SRCDIR}/public/materialsystem/materialsystem_config.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/tier1/mempool.h"
 			"${SRCDIR}/public/mouthinfo.h"
 			"${SRCDIR}/public/phyfile.h"
@@ -92,9 +91,9 @@ BEGIN_SRC( HLMV_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlvector.h"
 			"${SRCDIR}/public/vcollide.h"
 			"${SRCDIR}/public/vcollide_parse.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
-			"${SRCDIR}/public/vector4d.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector4d.h"
 			"${SRCDIR}/public/vphysics/constraints.h"
 			"${SRCDIR}/public/vphysics_interface.h"
 			"${SRCDIR}/public/vstdlib/icommandline.h"
@@ -197,4 +196,6 @@ target_link_libraries(
 
 	mxtk
 	"$<${IS_WINDOWS}:${LIBCOMMON}/s3tc.lib>"
+
+	mathlib
 )

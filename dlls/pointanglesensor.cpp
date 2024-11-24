@@ -13,7 +13,7 @@
 #include "entityinput.h"
 #include "entityoutput.h"
 #include "eventqueue.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 
 
 class CPointAngleSensor : public CPointEntity

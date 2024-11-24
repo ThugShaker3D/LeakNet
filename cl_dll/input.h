@@ -17,7 +17,7 @@
 #endif
 
 #include "iinput.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "kbutton.h"
 #include "ehandle.h"
 

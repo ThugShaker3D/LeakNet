@@ -5,7 +5,6 @@ BEGIN_SRC( DEDICATED_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/mathlib.cpp"
 
 			"$<${IS_WINDOWS}:conproc.cpp>"
 			"filesystem.cpp"
@@ -76,4 +75,6 @@ target_link_libraries(
 	"$<${IS_LINUX}:tier0>"
 	"$<${IS_LINUX}:tier1>"
 	"$<${IS_LINUX}:vstdlib>"
+
+	mathlib
 )

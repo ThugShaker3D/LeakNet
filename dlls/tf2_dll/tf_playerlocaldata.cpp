@@ -8,7 +8,7 @@
 #include "cbase.h"
 #include "tf_playerlocaldata.h"
 #include "tf_player.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "entitylist.h"
 
 extern ConVar tf_fastbuild;

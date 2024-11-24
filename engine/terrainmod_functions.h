@@ -10,9 +10,9 @@
 #pragma once
 #endif
 
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "terrainmod.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 
 //-----------------------------------------------------------------------------
 // Terrain Modification Sphere

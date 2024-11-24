@@ -31,7 +31,7 @@
 #include "materialsystem/imaterialsystem.h"
 #include "parsemsg.h"
 #include "soundinfo.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "isaverestore.h"
 #include "interval.h"
 

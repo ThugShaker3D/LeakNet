@@ -52,7 +52,7 @@ BEGIN_SRC( VGUI_DLL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlpriorityqueue.h"
 			"${SRCDIR}/public/tier1/utlrbtree.h"
 			"${SRCDIR}/public/tier1/utlvector.h"
-			"${SRCDIR}/public/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
 			#"${SRCDIR}/public/vgui/keyvalues.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"

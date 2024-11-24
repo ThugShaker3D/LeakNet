@@ -15,7 +15,7 @@
 #include "weapon_shield.h"
 #include "in_buttons.h"
 #include <float.h>
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "engine/IEngineSound.h"
 
 #if defined( CLIENT_DLL )

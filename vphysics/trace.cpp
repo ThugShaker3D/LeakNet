@@ -1,7 +1,7 @@
 #include <string.h>
 #include "convert.h"
-#include "vector.h"
-#include "mathlib.h"
+#include "mathlib/vector.h"
+#include "mathlib/mathlib.h"
 #include "cmodel.h"
 #include "physics_trace.h"
 #include "ivp_physics.hxx"

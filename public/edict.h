@@ -11,7 +11,7 @@
 #endif
 
 
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "cmodel.h"
 #include "const.h"
 #include "iserverentity.h"

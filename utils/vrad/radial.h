@@ -20,7 +20,7 @@
 #define RADIAL_H
 #pragma once
 
-#include "bumpvects.h"
+#include "mathlib/bumpvects.h"
 #include "lightmap.h"
 
 #define RADIALDIST2	2 // (1.25*1.25+1.25*1.25)

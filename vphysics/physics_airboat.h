@@ -11,7 +11,7 @@
 #endif
 
 #include "vphysics_interface.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "ivp_physics.hxx"
 #include "ivp_controller.hxx"
 #include "ivp_car_system.hxx"

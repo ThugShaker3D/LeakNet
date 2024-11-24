@@ -22,7 +22,7 @@
 #include "basetypes.h"
 #include "filesystem.h"
 
-#include "vector.h" // @Note (toml 05-01-02): solely for definition of QAngle
+#include "mathlib/vector.h" // @Note (toml 05-01-02): solely for definition of QAngle
 
 #include "qlimits.h"
 

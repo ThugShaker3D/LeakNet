@@ -23,7 +23,7 @@
 #include "mempool.h"
 #include "itextureinternal.h"
 #include "tier0/dbg.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "vstdlib/strtools.h"
 #include "texturemanager.h"
 

@@ -18,7 +18,7 @@
 #include "materialsystem/imaterial.h"
 #include "materialsystem/imaterialvar.h"
 #include "materialsystem/itexture.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "cstudiorender.h"
 #include "pixelwriter.h"
 #include "vtf/vtf.h"

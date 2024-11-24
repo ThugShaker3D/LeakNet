@@ -7,12 +7,11 @@ BEGIN_SRC( BSPPACK_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 
 			"${SRCDIR}/utils/common/bsplib.cpp"
 			"${SRCDIR}/utils/common/cmdlib.cpp"
 			"${SRCDIR}/utils/common/scriplib.cpp"
-			
+
 			"bsppack.cpp"
 		#}
 	)
@@ -55,4 +54,10 @@ target_compile_definitions(
 	bsppack PRIVATE
 
 	BSPPACK_EXPORTS
+)
+
+target_link_libraries(
+	bsppack PRIVATE
+
+	mathlib
 )

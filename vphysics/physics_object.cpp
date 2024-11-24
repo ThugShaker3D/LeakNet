@@ -27,7 +27,7 @@
 #include "convert.h"
 #include "tier0/dbg.h"
 
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "isaverestore.h"
 #include "vphysics_internal.h"
 #include "vphysics_saverestore.h"

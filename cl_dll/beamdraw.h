@@ -12,7 +12,7 @@
 
 #include "materialsystem/imaterial.h"
 #include "materialsystem/imesh.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 
 #define NOISE_DIVISIONS		128
 

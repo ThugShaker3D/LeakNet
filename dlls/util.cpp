@@ -15,7 +15,7 @@
 #include "gamerules.h"
 #include "entitylist.h"
 #include "bspfile.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "IEffects.h"
 #include "vstdlib/random.h"
 #include "soundflags.h"

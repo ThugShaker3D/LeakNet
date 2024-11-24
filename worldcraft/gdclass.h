@@ -21,7 +21,7 @@
 #include "TokenReader.h"
 #include "GDVar.h"
 #include "InputOutput.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 
 class CHelperInfo;
 class GameData;

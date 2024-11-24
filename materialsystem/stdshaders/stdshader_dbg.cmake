@@ -7,9 +7,7 @@ BEGIN_SRC( STDSHADER_DBG_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/mathlib.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/vmatrix.cpp"
 
 			"${STDSHADER_DBG_DIR}/BaseVSShader.cpp"
 			"${STDSHADER_DBG_DIR}/debugbumpedlightmap.cpp"
@@ -62,4 +60,5 @@ target_link_libraries(
 	stdshader_dbg PRIVATE
 
 	shaderlib
+	mathlib
 )

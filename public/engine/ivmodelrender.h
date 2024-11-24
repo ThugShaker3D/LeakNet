@@ -21,7 +21,7 @@
 #endif
 
 #include "interface.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "istudiorender.h"
 
 //-----------------------------------------------------------------------------

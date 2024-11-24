@@ -10,7 +10,7 @@
 #include "activitylist.h"
 #include "studio.h"
 #include "bone_setup.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "model_types.h"
 #include "physics.h"
 #include "EntityFlame.h"

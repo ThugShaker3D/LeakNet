@@ -6,7 +6,7 @@
 
 #include "cbase.h"
 #include "doors.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "physics.h"
 #include "ndebugoverlay.h"
 #include "engine/IEngineSound.h"

@@ -14,7 +14,7 @@
 
 #include <assert.h>
 #include <math.h>
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "convar.h"
 #include "const.h"
 #include "voice_sound_engine_interface.h"

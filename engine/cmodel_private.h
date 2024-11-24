@@ -29,7 +29,7 @@ extern trace_t g_StabTrace;
 extern int trace_contents;
 extern qboolean trace_ispoint;
 
-#include "coordsize.h"
+#include "mathlib/coordsize.h"
 
 // JAYHL2: This used to be -1, but that caused lots of epsilon issues
 // Under the quake2 code, traces needed to be larger than DIST_EPSILON in clip space

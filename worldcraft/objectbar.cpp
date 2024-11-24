@@ -20,7 +20,7 @@
 #include "GlobalFunctions.h"
 #include "ArchDlg.h"
 #include "ToolManager.h"
-#include "Vector.h"
+#include "mathlib/Vector.h"
 
 
 extern CMapClass *CreateArch(BoundBox *pBox, float fStartAngle, int iSides, float fArc,

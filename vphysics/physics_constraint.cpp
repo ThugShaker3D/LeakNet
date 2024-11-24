@@ -2,7 +2,7 @@
 #include "vphysics_interface.h"
 #include "physics_object.h"
 #include "convert.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "vcollide_parse.h"
 
 #include "ivp_physics.hxx"

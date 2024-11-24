@@ -17,7 +17,7 @@
 #include "collisionutils.h"
 #include <float.h>
 #include "sendproxy.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 
 #define PROBE_EFFECT_TIME		0.15f
 

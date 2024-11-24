@@ -14,7 +14,7 @@
 #include "decals.h"
 #include "gamerules.h"
 #include "bspfile.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "engine/IEngineSound.h"
 #include "saverestoretypes.h"
 #include "saverestore_utlvector.h"

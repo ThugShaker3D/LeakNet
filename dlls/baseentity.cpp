@@ -28,7 +28,7 @@
 #include "basenetworkable.h"
 #include "baseentity.h"
 #include "collisionutils.h"
-#include "coordsize.h"
+#include "mathlib/coordsize.h"
 #include "vstdlib/strtools.h"
 #include "engine/IEngineSound.h"
 #include "physics_saverestore.h"

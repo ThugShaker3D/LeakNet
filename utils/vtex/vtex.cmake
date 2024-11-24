@@ -8,7 +8,6 @@ BEGIN_SRC( VTEX_LAUNCHER_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/TGALoader.cpp"
 			"${SRCDIR}/public/tgawriter.cpp"
 
@@ -72,4 +71,5 @@ target_link_libraries(
 	vtex_launcher PRIVATE
 
 	vtf
+	mathlib
 )

@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#include "Mathlib.h"
+#include "mathlib/Mathlib.h"
 
 
 class CRender2D

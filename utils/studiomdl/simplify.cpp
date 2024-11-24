@@ -28,12 +28,12 @@
 
 #include "cmdlib.h"
 #include "scriplib.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "studio.h"
 #include "studiomdl.h"
 #include "bone_setup.h"
 #include "vstdlib/strtools.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 
 void ClearModel (void)
 {

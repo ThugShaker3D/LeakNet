@@ -7,8 +7,8 @@
 //=============================================================================
 
 #include "BaseVSShader.h"
-#include "vmatrix.h"
-#include "bumpvects.h"
+#include "mathlib/vmatrix.h"
+#include "mathlib/bumpvects.h"
 
 #include "convar.h"
 

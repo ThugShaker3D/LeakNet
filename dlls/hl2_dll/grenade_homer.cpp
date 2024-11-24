@@ -13,7 +13,7 @@
 #include "shake.h"
 #include "smoke_trail.h"
 #include "ar2_explosion.h"
-#include "mathlib.h" 
+#include "mathlib/mathlib.h" 
 #include "game.h"			
 #include "ndebugoverlay.h"
 #include "hl2_shareddefs.h"

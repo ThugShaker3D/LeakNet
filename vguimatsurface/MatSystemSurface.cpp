@@ -39,9 +39,9 @@
 #include <vgui/ISystem.h>
 #include "icvar.h"
 #include "vguimatsurfacestats.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include <vgui/ILocalize.h>
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include <tier0/vprof.h>
 
 #include "../vgui2/src/VPanel.h"

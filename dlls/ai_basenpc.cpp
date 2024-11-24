@@ -44,7 +44,7 @@
 #include "player.h"
 #include "sceneentity.h"
 #include "ndebugoverlay.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "bone_setup.h"
 #include "IEffects.h"
 #include "vstdlib/random.h"

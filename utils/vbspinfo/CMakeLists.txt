@@ -7,7 +7,6 @@ BEGIN_SRC( VBSPINFO_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 
 			"${SRCDIR}/utils/common/bsplib.cpp"
 			"${SRCDIR}/utils/common/cmdlib.cpp"
@@ -48,4 +47,10 @@ target_include_directories(
 	vbspinfo PRIVATE
 
 	"${SRCDIR}/utils/common"
+)
+
+target_link_libraries(
+	vbspinfo PRIVATE
+
+	mathlib
 )

@@ -20,7 +20,7 @@
 #define VPLANE_H
 #pragma once
 
-#include "vector.h"
+#include "mathlib/vector.h"
 
 typedef int SideType;
 

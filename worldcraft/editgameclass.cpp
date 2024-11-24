@@ -19,7 +19,7 @@
 #include "ChunkFile.h"
 #include "GameData.h"
 #include "EditGameClass.h"
-#include "Mathlib.h"
+#include "mathlib/Mathlib.h"
 
 
 //

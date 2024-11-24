@@ -22,8 +22,8 @@
 #include "commonmacros.h"
 #include "tier0/dbg.h"
 #include "bspfile.h"
-#include "mathlib.h"
-#include "bumpvects.h"
+#include "mathlib/mathlib.h"
+#include "mathlib/bumpvects.h"
 #include "disp_common.h"
 #include "bitvec.h"
 

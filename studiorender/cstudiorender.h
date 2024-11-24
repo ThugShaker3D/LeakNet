@@ -17,7 +17,7 @@
 // wouldn't have to include these if it weren't for inlines.
 #include "materialsystem/imaterialsystemhardwareconfig.h"
 #include "materialsystem/imaterial.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "utllinkedlist.h"
 #include "utlvector.h"
 #include "flexrenderdata.h"

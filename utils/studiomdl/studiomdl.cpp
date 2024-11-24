@@ -29,7 +29,7 @@
 
 #include "cmdlib.h"
 #include "scriplib.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #define EXTERN
 #include "studio.h"
 #include "studiomdl.h"

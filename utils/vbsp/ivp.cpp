@@ -6,7 +6,7 @@
 //=============================================================================
 
 #include <stdio.h>
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "bspfile.h"
 #include "bsplib.h"
 #include "cmdlib.h"

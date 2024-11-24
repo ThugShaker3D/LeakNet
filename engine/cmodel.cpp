@@ -10,7 +10,7 @@
 #include "quakedef.h"
 #include <string.h>
 #include <stdlib.h>
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "conprint.h"
 #include "common.h"
 #include "sysexternal.h"

@@ -13,7 +13,7 @@
 #include "shake.h"
 #include "smoke_trail.h"
 #include "ar2_explosion.h"
-#include "mathlib.h" 
+#include "mathlib/mathlib.h" 
 #include "vstdlib/random.h"
 #include "engine/IEngineSound.h"
 

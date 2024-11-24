@@ -26,7 +26,7 @@
 #include "ai_node.h"
 #include "ai_networkmanager.h"
 #include "ammodef.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "ndebugoverlay.h"
 #include "baseviewmodel.h"
 #include "in_buttons.h"

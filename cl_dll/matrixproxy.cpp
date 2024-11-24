@@ -5,7 +5,7 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "functionproxy.h"
 #include "materialsystem/imaterialvar.h"
 #include <keyvalues.h>

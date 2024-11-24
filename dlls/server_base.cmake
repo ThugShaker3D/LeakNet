@@ -64,7 +64,6 @@ BEGIN_SRC( SERVER_BASE_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/dt_send.cpp" # Noprecomp?
 			"${SRCDIR}/public/editor_sendcommand.cpp" # Noprecomp?
 			"${SRCDIR}/public/filesystem_helpers.cpp" # Noprecomp?
-			"${SRCDIR}/public/mathlib.cpp" # Noprecomp?
 			"${SRCDIR}/public/measure_section.cpp" # Noprecomp?
 			"${SRCDIR}/public/mem_fgets.cpp" # Noprecomp?
 			"${SRCDIR}/public/networkvar.cpp" # Noprecomp?
@@ -74,7 +73,6 @@ BEGIN_SRC( SERVER_BASE_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/stringregistry.cpp" # Noprecomp?
 			#"${SRCDIR}/public/tier0/memoverride.cpp" # Noprecomp?
 			"${SRCDIR}/public/UserCmd.cpp"
-			"${SRCDIR}/public/vmatrix.cpp" # Noprecomp?
 
 			"actanimating.cpp"
 			"ai_activity.cpp"
@@ -463,7 +461,7 @@ BEGIN_SRC( SERVER_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/bitvec.h"
 			"${SRCDIR}/public/bspfile.h"
 			"${SRCDIR}/public/bspflags.h"
-			"${SRCDIR}/public/bumpvects.h"
+			"${SRCDIR}/public/mathlib/bumpvects.h"
 			"${SRCDIR}/public/tier1/characterset.h"
 			"${SRCDIR}/public/tier1/checksum_crc.h"
 			"${SRCDIR}/public/client_class.h"
@@ -474,7 +472,7 @@ BEGIN_SRC( SERVER_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/commonmacros.h"
 			"${SRCDIR}/public/const.h"
 			"${SRCDIR}/public/tier1/convar.h"
-			"${SRCDIR}/public/coordsize.h"
+			"${SRCDIR}/public/mathlib/coordsize.h"
 			"${SRCDIR}/public/customentity.h"
 			"${SRCDIR}/public/datamap.h"
 			"${SRCDIR}/public/dlight.h"
@@ -514,7 +512,7 @@ BEGIN_SRC( SERVER_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/keyvalues.h"
 			"${SRCDIR}/public/materialsystem/imaterial.h"
 			"${SRCDIR}/public/materialsystem/imaterialvar.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/measure_section.h"
 			"${SRCDIR}/public/tier1/mempool.h"
 			"${SRCDIR}/public/mem_fgets.h"
@@ -559,14 +557,14 @@ BEGIN_SRC( SERVER_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/vallocator.h"
 			"${SRCDIR}/public/vcollide.h"
 			"${SRCDIR}/public/vcollide_parse.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
-			"${SRCDIR}/public/vector4d.h"
-			"${SRCDIR}/public/vmatrix.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector4d.h"
+			"${SRCDIR}/public/mathlib/vmatrix.h"
 			"${SRCDIR}/public/vphysics/constraints.h"
 			"${SRCDIR}/public/vphysics/vehicles.h"
 			"${SRCDIR}/public/vphysics_interface.h"
-			"${SRCDIR}/public/vplane.h"
+			"${SRCDIR}/public/mathlib/vplane.h"
 			"${SRCDIR}/public/vstdlib/IKeyValuesSystem.h"
 			"${SRCDIR}/public/vstdlib/random.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
@@ -794,6 +792,12 @@ function( target_use_server_base target EXCLUDE_SOURCES )
 	target_precompile_headers(
 		${target} PRIVATE
 		"cbase.h"
+	)
+
+	target_link_libraries(
+		${target} PRIVATE
+
+		mathlib
 	)
 
 endfunction()

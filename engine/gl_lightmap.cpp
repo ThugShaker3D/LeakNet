@@ -19,7 +19,7 @@
 #include "gl_water.h"
 #include "r_local.h"
 #include "gl_model_private.h"
-#include "bumpvects.h"
+#include "mathlib/bumpvects.h"
 #include "gl_matsysiface.h"
 #include "dispchain.h"
 #include <float.h>

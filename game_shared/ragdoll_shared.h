@@ -21,7 +21,7 @@ struct matrix3x4_t;
 struct vcollide_t;
 struct studiohdr_t;
 
-#include "vector.h"
+#include "mathlib/vector.h"
 
 // UNDONE: Remove and make dynamic?
 #define RAGDOLL_MAX_ELEMENTS	24

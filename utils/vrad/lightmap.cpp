@@ -11,7 +11,7 @@
 #include "vrad.h"
 #include "lightmap.h"
 #include "radial.h"
-#include <bumpvects.h>
+#include <mathlib/bumpvects.h>
 #include "utlvector.h"
 #include "vmpi.h"
 
@@ -1498,7 +1498,7 @@ GatherSampleLight
 #define NUMVERTEXNORMALS	162
 #define NORMALFORMFACTOR	40.156979 // accumuated dot products for hemisphere
 Vector	r_avertexnormals[NUMVERTEXNORMALS] = {
-#include "anorms.h"
+#include "mathlib/anorms.h"
 };
 
 // returns dot product with normal and delta

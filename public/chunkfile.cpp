@@ -40,8 +40,8 @@
 #include <stdio.h>
 #include <string.h>
 #include "ChunkFile.h"
-#include "Vector.h"
-#include "Vector4D.h"
+#include "mathlib/Vector.h"
+#include "mathlib/Vector4D.h"
 
 //
 // Fixes an infinite loop that occurs when loading certain VMFs. The bug

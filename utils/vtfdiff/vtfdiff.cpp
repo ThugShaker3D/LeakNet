@@ -5,7 +5,7 @@
 #include "vtf/vtf.h"
 #include "UtlBuffer.h"
 #include "imageloader.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include <conio.h>
 
 void Usage( void )

@@ -7,11 +7,9 @@ BEGIN_SRC( MATERIALSYSTEM_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/tgaloader.cpp"
 			"${SRCDIR}/public/tgawriter.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/vmatrix.cpp"
 
 			"cmaterial.cpp"
 			"cmaterialsystem.cpp"
@@ -40,7 +38,7 @@ BEGIN_SRC( MATERIALSYSTEM_HEADER_FILES "Header Files" )
 
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basetypes.h"
-			"${SRCDIR}/public/bumpvects.h"
+			"${SRCDIR}/public/mathlib/bumpvects.h"
 			"${SRCDIR}/public/const.h"
 			"${SRCDIR}/public/tier1/convar.h"
 			"${SRCDIR}/public/crtmemdebug.h"
@@ -59,7 +57,7 @@ BEGIN_SRC( MATERIALSYSTEM_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/materialsystem/ishaderapi.h"
 			"${SRCDIR}/public/materialsystem/itexture.h"
 			"${SRCDIR}/public/materialsystem/materialsystem_config.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/tier1/mempool.h"
 			"${SRCDIR}/public/pixelwriter.h"
 			"${SRCDIR}/public/s3_intrf.h"
@@ -70,11 +68,11 @@ BEGIN_SRC( MATERIALSYSTEM_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlrbtree.h"
 			"${SRCDIR}/public/tier1/utlsymbol.h"
 			"${SRCDIR}/public/tier1/utlvector.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
-			"${SRCDIR}/public/vector4d.h"
-			"${SRCDIR}/public/vmatrix.h"
-			"${SRCDIR}/public/vplane.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector4d.h"
+			"${SRCDIR}/public/mathlib/vmatrix.h"
+			"${SRCDIR}/public/mathlib/vplane.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 			"${SRCDIR}/public/vtf/vtf.h"
@@ -127,5 +125,6 @@ target_link_libraries(
 
 	"${LIBCOMMON}/s3tc.lib"
 	shaderlib
+	mathlib
 	vtf
 )

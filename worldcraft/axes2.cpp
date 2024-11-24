@@ -7,7 +7,7 @@
 
 #include "stdafx.h"
 #include "Axes2.h"
-#include "Vector.h"
+#include "mathlib/Vector.h"
 
 
 void Axes2::PointToMap(POINT &pt)

@@ -15,7 +15,7 @@
 #include "utlvector.h"
 #include "ai_movesolver.h"
 #include "ehandle.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "simtimer.h"
 #include "ai_navtype.h"
 

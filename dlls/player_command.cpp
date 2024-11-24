@@ -8,7 +8,7 @@
 #include "player.h"
 #include "usercmd.h"
 #include "igamemovement.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "client.h"
 #include "player_command.h"
 #include "movehelper_server.h"

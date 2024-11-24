@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <math.h>
 #include "cmdlib.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "vstdlib/strtools.h"
 #include "physdll.h"
 #include "phyfile.h"

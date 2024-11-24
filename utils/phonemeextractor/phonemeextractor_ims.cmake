@@ -7,7 +7,6 @@ BEGIN_SRC( PHONEMEEXTRACTOR_IMS_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/sentence.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
 
@@ -35,7 +34,7 @@ BEGIN_SRC( PHONEMEEXTRACTOR_IMS_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/filesystem_helpers.h"
 			"${SRCDIR}/public/filesystem_tools.h"
 			"${SRCDIR}/public/tier1/interface.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/protected_things.h"
 			"${SRCDIR}/public/sentence.h"
 			"${SRCDIR}/public/string_t.h"
@@ -46,8 +45,8 @@ BEGIN_SRC( PHONEMEEXTRACTOR_IMS_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utllinkedlist.h"
 			"${SRCDIR}/public/tier1/utlmemory.h"
 			"${SRCDIR}/public/tier1/utlvector.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 
@@ -94,5 +93,7 @@ target_link_libraries(
 	phonemeextractor_ims PRIVATE
 
 	"${SRCDIR}/utils/sapi51/lib/i386/sapi.lib"
+
+	mathlib
 )
 

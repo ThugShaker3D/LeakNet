@@ -18,7 +18,7 @@
 #include "cbase.h"
 #include "splinepatch.h"
 
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 
 
 //-----------------------------------------------------------------------------

@@ -10,7 +10,7 @@
 #include "player.h"
 #include "gamerules.h"
 #include "ammodef.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "in_buttons.h"
 #include "soundent.h"
 #include "vstdlib/random.h"

@@ -20,9 +20,9 @@
 typedef unsigned char byte;
 #pragma warning(disable:4244)
 
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "keyframe.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "rope_shared.h"
 
 #define ARRAYSIZE(p)		(sizeof(p)/sizeof(p[0]))

@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "cmodel.h"
 #include "utlvector.h"
 #include "networkvar.h"

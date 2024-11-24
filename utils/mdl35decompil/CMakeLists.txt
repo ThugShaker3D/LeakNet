@@ -10,7 +10,6 @@ BEGIN_SRC( MDL35DECOMPIL_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/game_shared/bone_setup.cpp"
 
 			"${SRCDIR}/public/collisionutils.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 
 			"mdl35decompil.cpp"
 			"vtfconvert.cpp"
@@ -31,7 +30,7 @@ BEGIN_SRC( MDL35DECOMPIL_HEADER_FILES "Header Files" )
 
 			"${SRCDIR}/public/collisionutils.h"
 			"${SRCDIR}/public/engine/ISharedModelLoader.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/studio.h"
 
 			"vtfconvert.h"
@@ -84,3 +83,9 @@ target_include_directories(
 #	vtf
 #	vmpi
 #)
+
+target_link_libraries(
+	mdl35decompil PRIVATE
+
+	mathlib
+)

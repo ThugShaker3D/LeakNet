@@ -9,8 +9,8 @@
 //=============================================================================
 
 #include "dt_send.h"
-#include "mathlib.h"
-#include "vector.h"
+#include "mathlib/mathlib.h"
+#include "mathlib/vector.h"
 #include "tier0/dbg.h"
 
 

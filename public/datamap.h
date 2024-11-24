@@ -12,7 +12,7 @@
 #endif
 
 #ifndef VECTOR_H
-#include "vector.h"
+#include "mathlib/vector.h"
 #endif
 
 // SINGLE_INHERITANCE restricts the size of CBaseEntity pointers-to-member-functions to 4 bytes

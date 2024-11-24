@@ -19,7 +19,7 @@
 #endif
 
 
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "basetypes.h"
 
 

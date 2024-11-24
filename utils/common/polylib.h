@@ -21,7 +21,7 @@
 #pragma once
 
 #ifndef MATHLIB_H
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #endif
 
 // We have to explicitly set the packing of this struct.  When using doubles, the compiler will align p[] 

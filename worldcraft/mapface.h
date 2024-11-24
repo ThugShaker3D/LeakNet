@@ -14,7 +14,7 @@
 #include "worldcraft_mathlib.h"
 #include "MapAtom.h"
 #include "DispManager.h"
-#include "Vector4d.h"
+#include "mathlib/Vector4d.h"
 #include "UtlVector.h"
 #include "Render3D.h"
 #include "smoothinggroupmgr.h"

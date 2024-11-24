@@ -24,7 +24,7 @@ CSpriteTrail::CSpriteTrail( void )
 #include "clientsideeffects.h"
 #include "materialsystem/imaterialsystem.h"
 #include "materialsystem/imesh.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "view.h"
 #include "beamdraw.h"
 #include "enginesprite.h"

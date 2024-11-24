@@ -14,7 +14,6 @@ BEGIN_SRC( SCENEMANAGER_SOURCE_FILES "Source Files" )
 
 			"${SRCDIR}/public/filesystem_helpers.cpp" # Noprecomp?
 			"${SRCDIR}/public/filesystem_tools.cpp" # Noprecomp?
-			"${SRCDIR}/public/mathlib.cpp" # Noprecomp?
 			"${SRCDIR}/public/sentence.cpp" # Noprecomp?
 			#"${SRCDIR}/public/tier0/memoverride.cpp" # Noprecomp?
 
@@ -98,7 +97,7 @@ BEGIN_SRC( SCENEMANAGER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/public/irecipientfilter.h"
 			"${SRCDIR}/public/tier1/keyvalues.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/tier1/mempool.h"
 			"${SRCDIR}/public/networkvar.h"
 			"${SRCDIR}/public/tier1/processor_detect.h"
@@ -119,8 +118,8 @@ BEGIN_SRC( SCENEMANAGER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlrbtree.h"
 			"${SRCDIR}/public/tier1/utlsymbol.h"
 			"${SRCDIR}/public/tier1/utlvector.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
 			"${SRCDIR}/public/vstdlib/random.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
@@ -233,4 +232,6 @@ target_link_libraries(
 	"$<${IS_WINDOWS}:odbccp32>"
 
 	mxtk
+
+	mathlib
 )

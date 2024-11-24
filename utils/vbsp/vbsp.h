@@ -16,7 +16,7 @@
 
 	   
 #include "cmdlib.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "scriplib.h"
 #include "polylib.h"
 #include "threads.h"

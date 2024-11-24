@@ -37,7 +37,7 @@
 // tier 1
 #include "vstdlib/strtools.h"
 #include "utlvector.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 
 // tier 2
 

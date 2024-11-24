@@ -23,7 +23,7 @@
 #include "soundservice.h"
 #include "commonmacros.h"
 
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 
 
 // hard clip input value to -32767 <= y <= 32767

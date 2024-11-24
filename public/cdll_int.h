@@ -28,7 +28,7 @@
 
 #include "basetypes.h"
 #include "interface.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "terrainmod.h"
 
 //-----------------------------------------------------------------------------

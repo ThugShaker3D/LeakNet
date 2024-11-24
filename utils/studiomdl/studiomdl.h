@@ -12,7 +12,7 @@
 #include "basetypes.h"
 #include "utlvector.h"
 #include "utlsymbol.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "studio.h"
 
 struct LodScriptData_t;

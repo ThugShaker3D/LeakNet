@@ -15,7 +15,7 @@
 #include "materialsystem/imaterialsystem.h"
 #include "materialsystem/imesh.h"
 #include "materialsystem/imaterial.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "optimize.h"
 #include "cmodel.h"
 #include "materialsystem/imaterialvar.h"

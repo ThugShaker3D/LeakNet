@@ -1,7 +1,7 @@
 
 #include "vbsp.h"
 #include "utlvector.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "iscratchpad3d.h"
 
 

@@ -13,8 +13,8 @@
 #endif
 
 
-#include "vector.h"
-#include "mathlib.h"
+#include "mathlib/vector.h"
+#include "mathlib/mathlib.h"
 
 
 class Frustum_t

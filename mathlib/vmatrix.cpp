@@ -1,10 +1,10 @@
 
 
 #include "basetypes.h"
-#include "vmatrix.h"
-#include "mathlib.h"
+#include "mathlib/vmatrix.h"
+#include "mathlib/mathlib.h"
 #include <string.h>
-#include "vector4d.h"
+#include "mathlib/vector4d.h"
 
 // ------------------------------------------------------------------------------------------- //
 // Helper functions.

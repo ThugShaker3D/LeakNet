@@ -34,7 +34,7 @@
 #include "TitleWnd.h"
 #include "ToolManager.h"
 #include "Worldcraft.h"
-#include "Vector.h"
+#include "mathlib/Vector.h"
 #include "MapOverlay.h"
 
 

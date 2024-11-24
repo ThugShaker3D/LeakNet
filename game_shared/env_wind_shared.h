@@ -11,7 +11,7 @@
 #include "utllinkedlist.h"
 #include "vstdlib/random.h"
 #include "tier0/dbg.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include <float.h>
 
 

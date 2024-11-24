@@ -6,7 +6,6 @@ BEGIN_SRC( VPHYSICS_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/public/filesystem_helpers.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
 
 			"convert.cpp"
@@ -106,5 +105,7 @@ target_link_libraries(
 	hk_base
 	ivp_compact_builder
 	ivp_physics
+
+	mathlib
 )
 

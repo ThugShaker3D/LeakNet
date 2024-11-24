@@ -1,6 +1,6 @@
 
 #include "cmdlib.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "bsplib.h"
 #include "vstdlib/icommandline.h"
 

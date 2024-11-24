@@ -8,7 +8,6 @@ BEGIN_SRC( HEIGHT2NORMAL_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/TGALoader.cpp"
 			"${SRCDIR}/public/tgawriter.cpp"
 
@@ -68,4 +67,6 @@ target_link_libraries(
 
 	"$<${IS_WINDOWS}:odbc32>"
 	"$<${IS_WINDOWS}:odbccp32>"
+
+	mathlib
 )

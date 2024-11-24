@@ -6,7 +6,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "simple_physics.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "beamdraw.h"
 
 

@@ -13,7 +13,7 @@
 //=============================================================================
 
 #include <math.h>
-#include "bumpvects.h"
+#include "mathlib/bumpvects.h"
 #include "colorspace.h"
 #include "materialsystem_global.h"
 #include "IHardwareConfigInternal.h"

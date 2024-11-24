@@ -6,9 +6,7 @@ BEGIN_SRC( STUDIORENDER_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/vmatrix.cpp"
 
 			"cstudiorender.cpp"
 			"flexrenderdata.cpp"
@@ -37,7 +35,7 @@ BEGIN_SRC( STUDIORENDER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/imageloader.h"
 			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/public/istudiorender.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/measure_section.h"
 			"${SRCDIR}/public/model_types.h"
 			"${SRCDIR}/public/pixelwriter.h"
@@ -47,9 +45,9 @@ BEGIN_SRC( STUDIORENDER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlmemory.h"
 			"${SRCDIR}/public/tier1/utlvector.h"
 			"${SRCDIR}/public/vcollide.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
-			"${SRCDIR}/public/vector4d.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector4d.h"
 
 			"cstudiorender.h"
 			"flexrenderdata.h"
@@ -73,4 +71,10 @@ target_compile_definitions(
 	IMAGE_LOADER_NO_DXTC
 	STUDIORENDER_EXPORTS
 	PROTECTED_THINGS_ENABLE
+)
+
+target_link_libraries(
+	studiorender PRIVATE
+
+	mathlib
 )

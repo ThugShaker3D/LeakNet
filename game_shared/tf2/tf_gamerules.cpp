@@ -32,7 +32,7 @@
 	#include "techtree.h"
 	#include "tf_team.h"
 	#include "tf_shield.h"
-	#include "mathlib.h"
+	#include "mathlib/mathlib.h"
 	#include "entitylist.h"
 	#include "basecombatweapon.h"
 	#include "voice_gamemgr.h"

@@ -15,7 +15,7 @@
 #include "predictable_entity.h"
 #include "server_class.h"
 #include "client_class.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 
 class CPlasmaProjectileShared
 {

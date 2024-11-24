@@ -11,7 +11,7 @@
 #include "choreoevent.h"
 #include "choreoactor.h"
 #include "choreochannel.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "vstdlib/strtools.h"
 #include "choreoscene.h"
 #include "ichoreoeventcallback.h"

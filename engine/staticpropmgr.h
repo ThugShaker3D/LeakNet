@@ -17,7 +17,7 @@
 #ifndef STATICPROPMGR_H
 #define STATICPROPMGR_H
 
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "engine/IStaticPropMgr.h"
 
 // FIXME: Remove! Only here for the test against old code

@@ -24,11 +24,11 @@
 #endif
 
 #include "basetypes.h"
-#include "vector2d.h"
-#include "vector.h"
-#include "vector4d.h"
+#include "mathlib/vector2d.h"
+#include "mathlib/vector.h"
+#include "mathlib/vector4d.h"
 #include "tier0/dbg.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 
 
 //-----------------------------------------------------------------------------

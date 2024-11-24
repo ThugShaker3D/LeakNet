@@ -15,7 +15,7 @@
 #include "MapSphere.h"
 #include "MapView2D.h"
 #include "Material.h"
-#include "MathLib.h"
+#include "mathlib/MathLib.h"
 #include "Render2D.h"
 #include "Render3D.h"
 #include "ToolManager.h"

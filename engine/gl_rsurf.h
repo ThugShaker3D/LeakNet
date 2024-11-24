@@ -19,7 +19,7 @@
 #pragma once
 #endif
 
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "decal_clip.h"
 #include "bsptreedata.h"
 

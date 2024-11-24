@@ -17,7 +17,6 @@ BEGIN_SRC( HLFACEPOSER_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/FileSystem_Tools.cpp"
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/physdll.cpp"
 			"${SRCDIR}/public/sentence.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
@@ -145,7 +144,7 @@ BEGIN_SRC( HLFACEPOSER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/basetypes.h"
 			"${SRCDIR}/public/bspfile.h"
 			"${SRCDIR}/public/bspflags.h"
-			"${SRCDIR}/public/bumpvects.h"
+			"${SRCDIR}/public/mathlib/bumpvects.h"
 			"${SRCDIR}/public/tier1/characterset.h"
 			"${SRCDIR}/public/tier1/checksum_crc.h"
 			"${SRCDIR}/public/cmodel.h"
@@ -173,7 +172,7 @@ BEGIN_SRC( HLFACEPOSER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/materialsystem/imesh.h"
 			"${SRCDIR}/public/materialsystem/itexture.h"
 			"${SRCDIR}/public/materialsystem/materialsystem_config.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/tier1/mempool.h"
 			"${SRCDIR}/public/mouthinfo.h"
 			"${SRCDIR}/public/networkvar.h"
@@ -204,9 +203,9 @@ BEGIN_SRC( HLFACEPOSER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlvector.h"
 			"${SRCDIR}/public/vcollide.h"
 			"${SRCDIR}/public/vcollide_parse.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
-			"${SRCDIR}/public/vector4d.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector4d.h"
 			"${SRCDIR}/public/vphysics/constraints.h"
 			"${SRCDIR}/public/vphysics_interface.h"
 			"${SRCDIR}/public/vstdlib/icommandline.h"
@@ -372,4 +371,6 @@ target_link_libraries(
 
 	"$<${IS_WINDOWS}:${LIBCOMMON}/s3tc.lib>"
 	mxtk
+
+	mathlib
 )

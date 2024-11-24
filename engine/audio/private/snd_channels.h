@@ -7,7 +7,7 @@
 #ifndef SND_CHANNELS_H
 #define SND_CHANNELS_H
 
-#include "vector.h"
+#include "mathlib/vector.h"
 
 #if defined( _WIN32 )
 #pragma once

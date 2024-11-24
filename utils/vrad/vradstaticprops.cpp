@@ -15,7 +15,7 @@
 //=============================================================================
 
 #include "vrad.h"
-#include "Vector.h"
+#include "mathlib/Vector.h"
 #include "UtlBuffer.h"
 #include "UtlVector.h"
 #include "GameBSPFile.h"

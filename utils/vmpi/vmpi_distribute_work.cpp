@@ -14,7 +14,7 @@
 #include "vmpi_dispatch.h"
 #include "pacifier.h"
 #include "vstdlib/random.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "threadhelpers.h"
 #include "threads.h"
 #include "vstdlib/strtools.h"

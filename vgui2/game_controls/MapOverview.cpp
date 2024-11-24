@@ -10,7 +10,7 @@
 #include "filesystem.h"
 #include <keyvalues.h>
 #include <game_controls/MapOverview.h>
-#include <mathlib.h>
+#include <mathlib/mathlib.h>
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"

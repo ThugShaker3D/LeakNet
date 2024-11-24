@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <ImageLoader.h>
 #include "vstdlib/strtools.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include <TGAWriter.h>
 #include <TGALoader.h>
 #include <math.h>

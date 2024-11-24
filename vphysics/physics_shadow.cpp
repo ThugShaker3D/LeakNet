@@ -17,7 +17,7 @@
 #include "ivp_core.hxx"
 #include "ivp_friction.hxx"
 
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "tier0/dbg.h"
 
 

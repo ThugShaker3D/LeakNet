@@ -15,10 +15,8 @@ BEGIN_SRC( VBSP_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/collisionutils.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/physdll.cpp"
 			"${SRCDIR}/public/scratchpad3d.cpp"
-			"${SRCDIR}/public/vmatrix.cpp"
 
 			"${SRCDIR}/utils/common/bsplib.cpp"
 			"${SRCDIR}/utils/common/cmdlib.cpp"
@@ -75,7 +73,7 @@ BEGIN_SRC( VBSP_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/bspfile.h"
 			"${SRCDIR}/public/bspflags.h"
 			"${SRCDIR}/public/bsptreedata.h"
-			"${SRCDIR}/public/bumpvects.h"
+			"${SRCDIR}/public/mathlib/bumpvects.h"
 			"${SRCDIR}/public/ChunkFile.h"
 			"${SRCDIR}/public/cmodel.h"
 			"${SRCDIR}/public/collisionutils.h"
@@ -88,10 +86,10 @@ BEGIN_SRC( VBSP_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/imageloader.h"
 			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/public/iscratchpad3d.h"
-			"${SRCDIR}/public/mathlib.h"
-			"${SRCDIR}/public/nmatrix.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
+			"${SRCDIR}/public/mathlib/nmatrix.h"
 			"${SRCDIR}/public/NTree.h"
-			"${SRCDIR}/public/nvector.h"
+			"${SRCDIR}/public/mathlib/nvector.h"
 			"${SRCDIR}/public/phyfile.h"
 			"${SRCDIR}/public/physdll.h"
 			"${SRCDIR}/public/plane.h"
@@ -105,12 +103,12 @@ BEGIN_SRC( VBSP_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlsymbol.h"
 			"${SRCDIR}/public/tier1/utlvector.h"
 			"${SRCDIR}/public/vcollide.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
-			"${SRCDIR}/public/vector4d.h"
-			"${SRCDIR}/public/vmatrix.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector4d.h"
+			"${SRCDIR}/public/mathlib/vmatrix.h"
 			"${SRCDIR}/public/vphysics_interface.h"
-			"${SRCDIR}/public/vplane.h"
+			"${SRCDIR}/public/mathlib/vplane.h"
 			"${SRCDIR}/public/wadtypes.h"
 			"${SRCDIR}/public/worldsize.h"
 
@@ -172,4 +170,5 @@ target_link_libraries(
 	vbsp PRIVATE
 
 	vtf
+	mathlib
 )

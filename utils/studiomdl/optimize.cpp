@@ -23,7 +23,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <float.h>
-#include <mathlib.h>
+#include <mathlib/mathlib.h>
 #include "cmdlib.h"
 #include "studio.h"
 #include "studiomdl.h"

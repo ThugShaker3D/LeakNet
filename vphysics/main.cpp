@@ -4,7 +4,7 @@
 #include <windows.h>
 
 #endif	// _WIN32
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "utlvector.h"
 #include "vphysics_internal.h"
 

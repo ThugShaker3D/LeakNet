@@ -20,7 +20,7 @@
 #include "igamesystem.h"
 #include "icliententityinternal.h"
 #include "engine/ivmodelrender.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 
 struct model_t;
 

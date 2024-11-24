@@ -34,7 +34,7 @@
 #include "vstdlib/strtools.h"
 #include <ctype.h>
 #include "utlbuffer.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "texturemanager.h"
 #include "itextureinternal.h"
 #include "mempool.h"

@@ -19,7 +19,7 @@
 #include "materialsystem/IMesh.h"
 #include "Material.h"
 #include "UtlRBTree.h"
-#include <Vector.h>
+#include <mathlib/Vector.h>
 
 
 //#define DEBUGPTS

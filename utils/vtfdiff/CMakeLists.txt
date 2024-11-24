@@ -6,7 +6,6 @@ BEGIN_SRC( VTFDIFF_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 
 			"vtfdiff.cpp"
 		#}
@@ -35,4 +34,5 @@ target_link_libraries(
 	"$<${IS_WINDOWS}:odbccp32>"
 
 	vtf
+	mathlib
 )

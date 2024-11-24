@@ -12,7 +12,7 @@
 #include "vstdlib/strtools.h"
 #include <sys/stat.h>
 #include "TGALoader.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "conio.h"
 #include <direct.h>
 #include <io.h>

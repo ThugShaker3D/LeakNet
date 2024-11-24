@@ -8,7 +8,7 @@
 #include "cbase.h"
 #include "hl2_playerlocaldata.h"
 #include "hl2_player.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "entitylist.h"
 
 

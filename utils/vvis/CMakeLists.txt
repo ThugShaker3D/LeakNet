@@ -7,7 +7,6 @@ BEGIN_SRC( VVIS_DLL_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/public/collisionutils.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 
 			"${SRCDIR}/utils/common/bsplib.cpp"
 			"${SRCDIR}/utils/common/cmdlib.cpp"
@@ -38,14 +37,14 @@ BEGIN_SRC( VVIS_DLL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/bspfile.h"
 			"${SRCDIR}/public/bspflags.h"
 			"${SRCDIR}/public/bsptreedata.h"
-			"${SRCDIR}/public/bumpvects.h"
+			"${SRCDIR}/public/mathlib/bumpvects.h"
 			"${SRCDIR}/public/tier1/checksum_crc.h"
 			"${SRCDIR}/public/tier1/checksum_md5.h"
 			"${SRCDIR}/public/cmodel.h"
 			"${SRCDIR}/public/commonmacros.h"
 			"${SRCDIR}/public/tier0/dbg.h"
 			"${SRCDIR}/public/gamebspfile.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/mpi/mpi.h"
 			"${SRCDIR}/public/mpi/mpidefs.h"
 			"${SRCDIR}/public/mpi/mpio.h"
@@ -60,8 +59,8 @@ BEGIN_SRC( VVIS_DLL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlsymbol.h"
 			"${SRCDIR}/public/tier1/utlvector.h"
 			"${SRCDIR}/public/vcollide.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 			"${SRCDIR}/public/wadtypes.h"
@@ -114,6 +113,7 @@ target_link_libraries(
 	"$<${IS_WINDOWS}:ws2_32>"
 
 	vmpi
+	mathlib
 
 	"${SRCDIR}/utils/vmpi/mysql/lib/opt/libmySQL.lib"
 )

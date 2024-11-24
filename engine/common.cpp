@@ -19,7 +19,7 @@
 #include "server.h" // VXP
 #include "sys.h"
 #include "edict.h"
-#include "coordsize.h"
+#include "mathlib/coordsize.h"
 #include "characterset.h"
 #include "gl_texture.h"
 #include "bitbuf.h"

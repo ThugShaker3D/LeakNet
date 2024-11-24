@@ -10,7 +10,7 @@
 #include "materialsystem/imaterialvar.h"
 #include "functionproxy.h"
 #include <keyvalues.h>
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 
 
 class C_FuncConveyor : public C_BaseEntity

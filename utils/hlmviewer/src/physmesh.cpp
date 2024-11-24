@@ -3,7 +3,7 @@
 #include "phyfile.h"
 #include "physdll.h"
 #include "physmesh.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include <stddef.h>
 #include "utlvector.h"
 #include "commonmacros.h"

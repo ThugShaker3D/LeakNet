@@ -34,7 +34,7 @@
 // FIXME, remove more of these?
 #include "cache.h"
 #include "sysexternal.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "progs.h"
 #include "common.h"
 #include "cvar.h"

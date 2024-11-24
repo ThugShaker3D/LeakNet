@@ -1,6 +1,6 @@
 
 #include "iscratchpad3d.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 
 
 void ScratchPad_DrawLitCone( 

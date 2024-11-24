@@ -11,8 +11,8 @@
 #include "vtf/vtf.h"
 #include "utlbuffer.h"
 #include "tier0/dbg.h"
-#include "vector.h"
-#include "mathlib.h"
+#include "mathlib/vector.h"
+#include "mathlib/mathlib.h"
 #include "vstdlib/strtools.h"
 #include "tier0/mem.h"
 

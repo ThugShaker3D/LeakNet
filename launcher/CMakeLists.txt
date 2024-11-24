@@ -30,7 +30,7 @@ BEGIN_SRC( LAUNCHER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier0/platform.h"
 			"${SRCDIR}/public/tier0/vcrmode.h"
 			"${SRCDIR}/public/tier0/vcr_shared.h"
-			"${SRCDIR}/public/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
 			"${SRCDIR}/public/vgui/KeyCode.h"
 			"${SRCDIR}/public/vgui/MouseCode.h"
 			"${SRCDIR}/public/vgui/VGUI.h"

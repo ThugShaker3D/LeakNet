@@ -7,10 +7,7 @@ BEGIN_SRC( STDSHADER_DX9_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/bumpvects.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/vmatrix.cpp"
 
 			"${STDSHADER_DX9_DIR}/BaseVSShader.cpp"
 			"${STDSHADER_DX9_DIR}/hsv.cpp"
@@ -71,4 +68,5 @@ target_link_libraries(
 	stdshader_dx9 PRIVATE
 
 	shaderlib
+	mathlib
 )

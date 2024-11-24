@@ -21,7 +21,7 @@
 #endif
 #include "optimize.h"
 #include "vtfconvert.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 
 
 //#include "StudioModel.h"

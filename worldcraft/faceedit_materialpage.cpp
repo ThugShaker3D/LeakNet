@@ -14,7 +14,7 @@
 #include "MainFrm.h"
 #include "History.h"
 #include "GlobalFunctions.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "MapSolid.h"
 #include "TextureBrowser.h"
 #include "TextureSystem.h"

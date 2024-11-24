@@ -16,7 +16,7 @@
 // $NoKeywords: $
 //=============================================================================
 #include "cbase.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "basetempentity.h"
 
 

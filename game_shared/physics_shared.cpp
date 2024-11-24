@@ -12,7 +12,7 @@
 #include "solidsetdefaults.h"
 #include "model_types.h"
 #include "bone_setup.h"
-#include "coordsize.h"
+#include "mathlib/coordsize.h"
 
 #ifndef CLIENT_DLL
 #include "physics_saverestore.h"

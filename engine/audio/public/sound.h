@@ -10,8 +10,8 @@
 #endif
 
 #include "basetypes.h"
-#include "vector.h"
-#include "mathlib.h"
+#include "mathlib/vector.h"
+#include "mathlib/mathlib.h"
 #include "vstdlib/strtools.h"
 #include "soundflags.h"
 #include "soundinfo.h"

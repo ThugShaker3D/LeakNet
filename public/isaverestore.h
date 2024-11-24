@@ -10,7 +10,7 @@
 
 #include "string_t.h"
 #include "datamap.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 
 #if defined( _WIN32 )
 #pragma once

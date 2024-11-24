@@ -18,7 +18,7 @@
 #ifndef INCLUDED_VIEWERSETTINGS
 #define INCLUDED_VIEWERSETTINGS
 
-#include "vector.h"
+#include "mathlib/vector.h"
 
 enum // render modes
 {

@@ -54,7 +54,7 @@ mat_fullbright 1 doesn't work properly on alpha materials in testroom_standards
 #include <crtmemdebug.h>
 #include "VertexShaderDX8.h"
 #include "FileSystem.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "materialsystem/MaterialSystem_Config.h"
 #include "worldsize.h"
 #include "TransitionTable.h"

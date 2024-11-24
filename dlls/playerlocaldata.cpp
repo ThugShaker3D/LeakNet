@@ -8,7 +8,7 @@
 #include "cbase.h"
 #include "playerlocaldata.h"
 #include "player.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "entitylist.h"
 #include "skycamera.h"
 #include "playernet_vars.h"

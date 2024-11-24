@@ -12,7 +12,7 @@
 //=============================================================================
 
 #include "IOcclusionSystem.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "UtlSortVector.h"
 #include "utllinkedlist.h"
 #include "utlvector.h"

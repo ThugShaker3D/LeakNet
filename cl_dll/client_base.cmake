@@ -62,7 +62,6 @@ BEGIN_SRC( CLIENT_BASE_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/dt_recv.cpp" # Noprecomp?
 			"${SRCDIR}/public/filesystem_helpers.cpp" # Noprecomp?
 			"${SRCDIR}/public/imageloader.cpp" # Noprecomp?
-			"${SRCDIR}/public/mathlib.cpp" # Noprecomp?
 			"${SRCDIR}/public/measure_section.cpp" # Noprecomp?
 			"${SRCDIR}/public/mem_fgets.cpp" # Noprecomp?
 			"${SRCDIR}/public/networkvar.cpp" # Noprecomp?
@@ -74,7 +73,6 @@ BEGIN_SRC( CLIENT_BASE_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/tier0/memoverride.cpp" # Noprecomp?
 			"${SRCDIR}/public/UserCmd.cpp"
 			"${SRCDIR}/public/vallocator.cpp" # Noprecomp?
-			"${SRCDIR}/public/vmatrix.cpp" # Noprecomp?
 
 			"alphamaterialproxy.cpp"
 			"animatedentitytextureproxy.cpp"
@@ -411,7 +409,7 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/bspfile.h"
 			"${SRCDIR}/public/bspflags.h"
 			"${SRCDIR}/public/bsptreedata.h"
-			"${SRCDIR}/public/bumpvects.h"
+			"${SRCDIR}/public/mathlib/bumpvects.h"
 			"${SRCDIR}/public/cache_user.h"
 			"${SRCDIR}/public/cdll_int.h"
 			"${SRCDIR}/public/tier1/characterset.h"
@@ -426,7 +424,7 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/commonmacros.h"
 			"${SRCDIR}/public/const.h"
 			"${SRCDIR}/public/tier1/convar.h"
-			"${SRCDIR}/public/coordsize.h"
+			"${SRCDIR}/public/mathlib/coordsize.h"
 			"${SRCDIR}/public/crtmemdebug.h"
 			"${SRCDIR}/public/customentity.h"
 			"${SRCDIR}/public/datamap.h"
@@ -485,7 +483,7 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/materialsystem/imaterialvar.h"
 			"${SRCDIR}/public/materialsystem/imesh.h"
 			"${SRCDIR}/public/materialsystem/itexture.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/measure_section.h"
 			"${SRCDIR}/public/tier1/mempool.h"
 			"${SRCDIR}/public/mem_fgets.h"
@@ -546,9 +544,9 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/vallocator.h"
 			"${SRCDIR}/public/vcollide.h"
 			"${SRCDIR}/public/vcollide_parse.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
-			"${SRCDIR}/public/vector4d.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector4d.h"
 			"${SRCDIR}/public/VGuiMatSurface/IMatSystemSurface.h"
 			"${SRCDIR}/public/vgui/Cursor.h"
 			"${SRCDIR}/public/vgui/Dar.h"
@@ -584,10 +582,10 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/vgui_controls/TextImage.h"
 			"${SRCDIR}/public/vgui_controls/TreeView.h"
 			"${SRCDIR}/public/view_shared.h"
-			"${SRCDIR}/public/vmatrix.h"
+			"${SRCDIR}/public/mathlib/vmatrix.h"
 			"${SRCDIR}/public/vphysics/constraints.h"
 			"${SRCDIR}/public/vphysics_interface.h"
-			"${SRCDIR}/public/vplane.h"
+			"${SRCDIR}/public/mathlib/vplane.h"
 			"${SRCDIR}/public/vstdlib/icommandline.h"
 			"${SRCDIR}/public/vstdlib/random.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
@@ -814,6 +812,8 @@ function( target_use_client_base target EXCLUDE_SOURCES )
 		"${LIBCOMMON}/s3tc.lib"
 		game_controls
 		vgui_controls
+
+		mathlib
 	)
 
 endfunction()

@@ -18,7 +18,7 @@
 #endif
 
 #include "interface.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 
 struct model_t;
 

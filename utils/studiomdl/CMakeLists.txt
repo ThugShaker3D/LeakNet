@@ -10,7 +10,6 @@ BEGIN_SRC( STUDIOMDL_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/collisionutils.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/FileSystem_Tools.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/physdll.cpp"
 
 			"${SRCDIR}/utils/common/cmdlib.cpp"
@@ -62,7 +61,7 @@ BEGIN_SRC( STUDIOMDL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/materialsystem/imaterialsystem.h"
 			"${SRCDIR}/public/materialsystem/imaterialvar.h"
 			"${SRCDIR}/public/materialsystem/materialsystem_config.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/phyfile.h"
 			"${SRCDIR}/public/physdll.h"
 			"${SRCDIR}/public/protected_things.h"
@@ -80,9 +79,9 @@ BEGIN_SRC( STUDIOMDL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlvector.h"
 			"${SRCDIR}/public/vcollide.h"
 			"${SRCDIR}/public/vcollide_parse.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
-			"${SRCDIR}/public/vector4d.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector4d.h"
 			"${SRCDIR}/public/vphysics/constraints.h"
 			"${SRCDIR}/public/vphysics_interface.h"
 			"${SRCDIR}/public/vstdlib/random.h"
@@ -133,4 +132,6 @@ target_link_libraries(
 	studiomdl PRIVATE
 
 	nvtristrip
+
+	mathlib
 )

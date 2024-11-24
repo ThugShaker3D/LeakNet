@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <windows.h>
 #include "mxExpressionSlider.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "hlfaceposer.h"
 #include "choreowidgetdrawhelper.h"
 

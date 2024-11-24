@@ -16,7 +16,7 @@
 #pragma once
 #endif
 
-#include "vector.h"
+#include "mathlib/vector.h"
 // common to server, too
 #include "beam_flags.h"
 #include "tempentity.h"

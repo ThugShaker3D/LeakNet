@@ -7,7 +7,6 @@ BEGIN_SRC( SHADERAPIDX8_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
 
 			"cmaterialsystemstats.cpp"
@@ -115,6 +114,8 @@ target_link_libraries(
 	d3d9 # Windows SDK
 	$<$<CONFIG:Release>:${SRCDIR}/dx9sdk/native/release/lib/x86/d3dx9.lib>
 	$<$<CONFIG:Debug>:${SRCDIR}/dx9sdk/native/debug/lib/x86/d3dx9d.lib>
+
+	mathlib
 )
 
 if( ${IS_WINDOWS} )

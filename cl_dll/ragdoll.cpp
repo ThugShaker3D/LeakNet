@@ -6,7 +6,7 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "ragdoll_shared.h"
 #include "bone_setup.h"
 #include "materialsystem/imesh.h"

@@ -29,7 +29,7 @@ BEGIN_SRC( VGUI_SURFACELIB_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlbuffer.h"
 			"${SRCDIR}/public/tier1/utlmemory.h"
 			"${SRCDIR}/public/tier1/utlvector.h"
-			"${SRCDIR}/public/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
 			"${SRCDIR}/public/vstdlib/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 		#}

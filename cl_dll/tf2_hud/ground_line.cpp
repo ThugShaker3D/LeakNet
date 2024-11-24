@@ -6,7 +6,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "ground_line.h"
-#include "vplane.h"
+#include "mathlib/vplane.h"
 #include "beamdraw.h"
 #include "bitvec.h"
 #include "clientmode_commander.h"

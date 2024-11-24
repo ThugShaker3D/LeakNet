@@ -6,7 +6,6 @@ BEGIN_SRC( TGADIFF_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/tgaloader.cpp"
 			"${SRCDIR}/public/tgawriter.cpp"
 
@@ -47,4 +46,6 @@ target_link_libraries(
 	tgadiff PRIVATE
 
 	"$<${IS_WINDOWS}:${LIBCOMMON}/s3tc.lib>"
+
+	mathlib
 )
