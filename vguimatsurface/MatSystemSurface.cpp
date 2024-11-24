@@ -16,7 +16,7 @@
 #include <windows.h>
 #endif
 
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "tier0/dbg.h"
 #include "filesystem.h"
 #include <vgui/VGUI.h>
@@ -1209,7 +1209,7 @@ bool CMatSystemSurface::AddCustomFontFile(const char *fontFileName)
 		Msg("Couldn't find custom font file '%s'\n", fontFileName);
 		return false;
 	}
-	_strlwr(fullPath);
+	Q_strlower(fullPath);
 
 	// only add if it's not already in the list
 	CUtlSymbol sym(fullPath);

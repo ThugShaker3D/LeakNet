@@ -8,7 +8,7 @@
 #include "testscriptmgr.h"
 #include "tier0/dbg.h"
 #include "filesystem_engine.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "cmd.h"
 #include "convar.h"
 #include "vstdlib/random.h"

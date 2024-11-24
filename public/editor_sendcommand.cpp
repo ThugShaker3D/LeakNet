@@ -12,7 +12,7 @@
 #endif
 #include <stdio.h>
 #include "editor_sendcommand.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: Sends a command to the editor (if running) to begin an editing session

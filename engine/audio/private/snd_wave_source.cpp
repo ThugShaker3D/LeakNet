@@ -20,7 +20,7 @@
 #include "soundservice.h"
 #include "snd_io.h"
 #include "../../cache.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "snd_mp3_source.h"
 #include "utlsymbol.h"
 #include "filesystem.h"

@@ -85,7 +85,7 @@ BEGIN_SRC( STUDIOMDL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/vphysics/constraints.h"
 			"${SRCDIR}/public/vphysics_interface.h"
 			"${SRCDIR}/public/vstdlib/random.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 
 			"${SRCDIR}/utils/common/cmdlib.h"

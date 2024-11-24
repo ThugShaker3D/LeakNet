@@ -9,7 +9,7 @@
 #include "vbsp.h"
 #include "map_shared.h"
 #include "disp_vbsp.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "..\..\common\builddisp.h"
 
 // undefine to make plane finding use linear sort

@@ -7,7 +7,7 @@
 
 #include <stdio.h>
 #include <sys/stat.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "filesystem_tools.h"
 
 

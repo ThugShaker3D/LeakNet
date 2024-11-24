@@ -9,7 +9,7 @@
 #include <stdio.h>
 #include <malloc.h>
 #include <string.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include <sys/stat.h>
 #include "TGALoader.h"
 #include "mathlib/mathlib.h"
@@ -864,8 +864,8 @@ int Find_Files( WIN32_FIND_DATA &wfd, HANDLE &hResult, const char *basedir, cons
 		sprintf( texturename, "%s\\%s", p, fname );
 		
 		// Convert all to lower case
-		_strlwr( texturename );
-		_strlwr( filename );
+		Q_strlower( texturename );
+		Q_strlower( filename );
 	}
 
 	return bMoreFiles;
@@ -877,7 +877,7 @@ bool Process_File( char *pInputBaseName )
 	int endFrame = -1;
 	char outputDir[1024];
 	
-	COM_FixSlashes( pInputBaseName );
+	V_FixSlashes( pInputBaseName );
 	StripExtension( pInputBaseName );
 	
 	if( !g_Quiet )

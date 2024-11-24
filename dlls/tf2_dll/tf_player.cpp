@@ -50,7 +50,7 @@
 #include "weapon_combatshield.h"
 #include "weapon_twohandedcontainer.h"
 #include "ndebugoverlay.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "IEffects.h"
 #include "info_act.h"
 #include "ai_basehumanoid.h"

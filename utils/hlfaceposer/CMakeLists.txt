@@ -211,7 +211,7 @@ BEGIN_SRC( HLFACEPOSER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/vstdlib/icommandline.h"
 			"${SRCDIR}/public/vstdlib/IKeyValuesSystem.h"
 			"${SRCDIR}/public/vstdlib/random.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 
 			"${SRCDIR}/utils/common/cmdlib.h"

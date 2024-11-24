@@ -15,7 +15,7 @@
 #include "ai_networkmanager.h"
 #include "ndebugoverlay.h"
 #include "animation.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 //==================================================
 // CHintCriteria
@@ -810,7 +810,7 @@ int CAI_Hint::GetFlags( const char *token )
 
 	char *lowercase = (char *)_alloca( len + 1 );
 	Q_strncpy( lowercase, token, len+1 );
-	_strlwr( lowercase );
+	Q_strlower( lowercase );
 
 	if ( strstr( "none", lowercase ) )
 	{

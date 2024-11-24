@@ -3315,7 +3315,7 @@ void SV_SendRestoreMsg( bf_write *dest )
 
 	msg.WriteByte ( svc_restore);
 	Q_snprintf( name, sizeof( name ), "%s%s.HL2", saverestore->GetSaveDir(), sv.name );
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	msg.WriteString( name );
 	msg.WriteByte( currentLevelData.levelInfo.connectionCount );
 	for ( i = 0; i < currentLevelData.levelInfo.connectionCount; i++ )
@@ -4455,7 +4455,7 @@ int SV_SpawnServer( const char *mapname, const char *startspot )
 #if !defined( SWDS )
 		// DLL CRC check.
 		Q_snprintf( szDllName, sizeof( szDllName ), "bin\\client" DLL_EXT_STRING );
-		COM_FixSlashes( szDllName );
+		V_FixSlashes( szDllName );
 
 		if ( !CRC_File( &sv.clientSideDllCRC, szDllName ) )
 		{

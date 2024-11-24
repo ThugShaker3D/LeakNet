@@ -3599,8 +3599,6 @@ const char *C_BaseEntity::GetClassname( void )
 		const char *mapname =  GetClassMap().Lookup( GetPredDescMap()->dataClassName );
 		if ( mapname && mapname[ 0 ] ) 
 		{
-			int Q_snprintf( char *pDest, int maxLen, const char *pFormat, ... );
-
 			Q_snprintf( outstr, sizeof( outstr ), "%s", mapname );
 			gotname = true;
 		}

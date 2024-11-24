@@ -547,11 +547,11 @@ void CBaseGamesPage::UpdateFilterSettings()
 		m_pGameFilter->GetText(m_szGameFilter, sizeof(m_szGameFilter) - 1);
 		m_pGameFilter->SetEnabled(true);
 	}
-	_strlwr(m_szGameFilter);
+	Q_strlower(m_szGameFilter);
 
 	// map
 	m_pMapFilter->GetText(m_szMapFilter, sizeof(m_szMapFilter) - 1);
-	_strlwr(m_szMapFilter);
+	Q_strlower(m_szMapFilter);
 	
 	// ping
 	char buf[256];

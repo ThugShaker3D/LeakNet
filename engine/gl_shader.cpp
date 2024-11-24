@@ -26,7 +26,7 @@
 #include "gl_matsysiface.h"
 #include "vmodes.h"
 #include "materialsystem/imaterialsystemhardwareconfig.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "filesystem.h"
 #include "traceinit.h"
 #include "vid.h"

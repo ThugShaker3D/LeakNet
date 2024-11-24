@@ -10,7 +10,7 @@
 #include <string.h>
 #include "tokenreader.h"
 #include "tier0/platform.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 
 //-----------------------------------------------------------------------------

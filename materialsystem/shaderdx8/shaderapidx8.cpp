@@ -49,7 +49,7 @@ mat_fullbright 1 doesn't work properly on alpha materials in testroom_standards
 #include "CMaterialSystemStats.h"
 #include "UtlRBTree.h"
 #include "UtlSymbol.h"
-#include "vstdlib/strTools.h"
+#include "tier1/strtools.h"
 #include "Recording.h"
 #include <crtmemdebug.h>
 #include "VertexShaderDX8.h"

@@ -65,7 +65,7 @@ BEGIN_SRC( STATUS_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlrbtree.h"
 			"${SRCDIR}/public/tier1/utlsymbol.h"
 			"${SRCDIR}/public/tier1/utlvector.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 
 			"${SRCDIR}/utils/common/cmdlib.h"
@@ -112,6 +112,11 @@ target_include_directories(
 	status PRIVATE
 
 	"${SRCDIR}/utils/common"
+)
+
+target_precompile_headers(
+	status
+	PRIVATE "stdafx.h"
 )
 
 target_compile_definitions(

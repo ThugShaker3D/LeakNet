@@ -588,7 +588,7 @@ BEGIN_SRC( CLIENT_BASE_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/mathlib/vplane.h"
 			"${SRCDIR}/public/vstdlib/icommandline.h"
 			"${SRCDIR}/public/vstdlib/random.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 			"${SRCDIR}/public/vtf/vtf.h"
 			"${SRCDIR}/public/worldsize.h"

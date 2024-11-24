@@ -8,7 +8,7 @@
 #include <math.h>
 #include "cmdlib.h"
 #include "mathlib/mathlib.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "physdll.h"
 #include "phyfile.h"
 #include "vphysics_interface.h"

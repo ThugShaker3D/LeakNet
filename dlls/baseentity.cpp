@@ -29,7 +29,7 @@
 #include "baseentity.h"
 #include "collisionutils.h"
 #include "mathlib/coordsize.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "engine/IEngineSound.h"
 #include "physics_saverestore.h"
 #include "saverestore_utlvector.h"

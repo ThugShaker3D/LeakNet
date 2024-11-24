@@ -18,7 +18,7 @@
 #include "player.h"
 #include "physics.h"
 #include "engine/IEngineSound.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "sendproxy.h"
 #include "CRagdollMagnet.h"
 #include "iservervehicle.h"

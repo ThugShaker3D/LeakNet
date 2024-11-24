@@ -11,7 +11,7 @@
 #include "UtlVector.h"
 #include "ImageLoader.h"
 #include <KeyValues.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "utlsymbol.h"
 #include "vtf/vtf.h"
 #include "materialpatch.h"
@@ -397,7 +397,7 @@ static int Cubemap_CreateTexInfo( int originalTexInfo, int origin[3] )
 		sprintf( generatedMatName, "maps/%s/%s_%d_%d_%d", mapbase, 
 			TexDataStringTable_GetString( pTexData->nameStringTableID ), 
 			( int )origin[0], ( int )origin[1], ( int )origin[2] );
-		_strlwr( generatedTexDataName );
+		Q_strlower( generatedTexDataName );
 
 		char envmapVal[512];
 		GetValueFromMaterial( originalMatName, "$envmap", envmapVal, 511 );
@@ -441,7 +441,7 @@ static int Cubemap_CreateTexInfo( int originalTexInfo, int origin[3] )
 		{
 			Error( "generatedTexDataName: %s too long!\n", generatedTexDataName );
 		}
-		_strlwr( generatedTexDataName );
+		Q_strlower( generatedTexDataName );
 		texDataID = AddCloneTexData( pTexData, generatedTexDataName );
 		
 	}

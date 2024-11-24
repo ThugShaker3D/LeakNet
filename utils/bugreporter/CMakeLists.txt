@@ -45,7 +45,7 @@ BEGIN_SRC( BUGREPORTER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlsymbol.h"
 			"${SRCDIR}/public/tier1/utlvector.h"
 			"${SRCDIR}/public/vstdlib/IKeyValuesSystem.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 
 			"trktool.h"

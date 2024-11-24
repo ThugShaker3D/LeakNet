@@ -31,7 +31,7 @@
 #include "mempool.h"
 #include "ishaderutil.h"
 #include "vtf/vtf.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include <ctype.h>
 #include "utlbuffer.h"
 #include "mathlib/vmatrix.h"

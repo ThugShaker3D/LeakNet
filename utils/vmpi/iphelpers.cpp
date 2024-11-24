@@ -6,7 +6,7 @@
 #include <assert.h>
 #include "utllinkedlist.h"
 #include "utlvector.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 
 // This automatically calls WSAStartup for the app at startup.

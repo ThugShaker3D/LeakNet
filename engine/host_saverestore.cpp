@@ -371,7 +371,7 @@ void CSaveRestore::AgeSaveList( const char *pName, int count )
 
 
 	Q_snprintf( newName, sizeof( newName ), "%s%s%02d.sav", GetSaveDir(), pName, count );
-	COM_FixSlashes( newName );
+	V_FixSlashes( newName );
 	g_pFileSystem->RemoveFile( newName, "GAME" );
 
 	while ( count > 0 )
@@ -381,9 +381,9 @@ void CSaveRestore::AgeSaveList( const char *pName, int count )
 		else
 			Q_snprintf( oldName, sizeof( oldName ), "%s%s%02d.sav", GetSaveDir(), pName, count-1 );	// quick04.sav, etc.
 
-		COM_FixSlashes( oldName );
+		V_FixSlashes( oldName );
 		Q_snprintf( newName, sizeof( newName ), "%s%s%02d.sav", GetSaveDir(), pName, count );
-		COM_FixSlashes( newName );
+		V_FixSlashes( newName );
 
 		// Scroll the name list down (rename quick04.sav to quick05.sav)
 		g_pFileSystem->RenameFile( oldName, newName, "GAME" );
@@ -468,7 +468,7 @@ int CSaveRestore::SaveGameSlot( const char *pSaveName, const char *pSaveComment 
 	pSaveData = serverGameDLL->SaveInit( 0 );
 
 	Q_snprintf( hlPath, sizeof( hlPath ), "%s*.HL?", GetSaveDir() );
-	COM_FixSlashes( hlPath );
+	V_FixSlashes( hlPath );
 	gameHeader.mapCount = DirectoryCount( hlPath );
 	strcpy( gameHeader.mapName, sv.name );
 	strcpy( gameHeader.comment, pSaveComment );
@@ -493,7 +493,7 @@ int CSaveRestore::SaveGameSlot( const char *pSaveName, const char *pSaveComment 
 
 	Q_snprintf( name, sizeof( name ), "%s%s", GetSaveDir(), pSaveName );
 	COM_DefaultExtension( name, ".sav", sizeof( name ) );
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	Con_DPrintf( "Saving game to %s...\n", name );
 	// Output to disk
 	if ( _stricmp(pSaveName, "quick") || _stricmp(pSaveName,"autosave") )
@@ -631,7 +631,7 @@ bool CSaveRestore::CalcSaveGameName( const char *pName, char *output, int output
 
 	Q_snprintf( output, outputStringLength, "%s%s", GetSaveDir(), pName );
 	COM_DefaultExtension( output, ".sav", outputStringLength );
-	COM_FixSlashes( output );
+	V_FixSlashes( output );
 
 	return true;
 }
@@ -742,7 +742,7 @@ FileHandle_t CSaveRestore::OpenGameStateSaveFile( void )
 	FileHandle_t	pFile;
 	
 	Q_snprintf( name, sizeof( name ), "%s%s.HL1", GetSaveDir(), sv.name);
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	COM_CreatePath( name );
 
 	pFile = g_pFileSystem->Open( name, "wb" );
@@ -880,7 +880,7 @@ CSaveRestoreData *CSaveRestore::SaveGameState( void )
 
 	char name[256];
 	Q_snprintf(name, sizeof( name ), "%s%s.HL2", GetSaveDir(), sv.name);
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	// Let the client see the server entity to id lookup tables, etc.
 	SaveClientState( pSaveData, name );
 
@@ -1091,7 +1091,7 @@ void CSaveRestore::RestoreClientState( char const *fileName, bool adjacent )
 
 	char name[256];
 	COM_FileBase( fileName, name );
-	_strlwr( name );
+	Q_strlower( name );
 
 	RestoreLookupTable *table = FindOrAddRestoreLookupTable( name );
 
@@ -1130,7 +1130,7 @@ void CSaveRestore::RestoreAdjacenClientState( char const *map )
 	char name[256];
 
 	Q_snprintf( name, sizeof( name ), "%s%s.HL2", GetSaveDir(), map );
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	COM_CreatePath( name );
 
 // FIXME:  Need to get this working
@@ -1251,7 +1251,7 @@ CSaveRestoreData *CSaveRestore::LoadSaveData( const char *level )
 	FileHandle_t	pFile;
 
 	Q_snprintf( name, sizeof( name ), "%s%s.HL1", GetSaveDir(), level);
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	Con_Printf ("Loading game from %s...\n", name);
 
 	pFile = g_pFileSystem->Open( name, "rb" );
@@ -1375,7 +1375,7 @@ void CSaveRestore::EntityPatchWrite( CSaveRestoreData *pSaveData, const char *le
 	int				i, size;
 
 	Q_snprintf( name, sizeof( name ), "%s%s.HL3", GetSaveDir(), level);
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 
 	pFile = g_pFileSystem->Open( name, "wb" );
 	if ( pFile )
@@ -1410,7 +1410,7 @@ void CSaveRestore::EntityPatchRead( CSaveRestoreData *pSaveData, const char *lev
 	int				i, size, entityId;
 
 	Q_snprintf(name, sizeof( name ), "%s%s.HL3", GetSaveDir(), level);
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 
 	pFile = g_pFileSystem->Open( name, "rb" );
 	if ( pFile )
@@ -1483,7 +1483,7 @@ void CSaveRestore::BuildRestoredIndexTranslationTable( char const *mapname, CSav
 {
 	char name[ 256 ];
 	COM_FileBase( mapname, name );
-	_strlwr( name );
+	Q_strlower( name );
 
 	// Build Translation Lookup
 	RestoreLookupTable *table = FindOrAddRestoreLookupTable( name );
@@ -1694,7 +1694,7 @@ void CSaveRestore::DirectoryCopy( const char *pPath, FileHandle_t pFile )
 	while ( findfn )
 	{
 		Q_snprintf( szName, sizeof( szName ), "%s%s", GetSaveDir(), findfn );
-		COM_FixSlashes( szName );
+		V_FixSlashes( szName );
 		pCopy = g_pFileSystem->Open( szName, "rb" );
 		fileSize = FileSize( pCopy );
 		g_pFileSystem->Write( findfn, MAX_OSPATH, pFile );		// Filename can only be as long as a map name + extension
@@ -1725,7 +1725,7 @@ void CSaveRestore::DirectoryExtract( FileHandle_t pFile, int fileCount )
 		g_pFileSystem->Read( fileName, MAX_OSPATH, pFile );		// Filename can only be as long as a map name + extension
 		g_pFileSystem->Read( &fileSize, sizeof(int), pFile );
 		Q_snprintf( szName, sizeof( szName ), "%s%s", GetSaveDir(), fileName );
-		COM_FixSlashes( szName );
+		V_FixSlashes( szName );
 		pCopy = g_pFileSystem->Open( szName, "wb" );
 		FileCopy( pCopy, pFile, fileSize );
 		g_pFileSystem->Close( pCopy );
@@ -1790,7 +1790,7 @@ void CSaveRestore::ClearSaveDir( void )
 	char			szName[MAX_OSPATH];
 
 	Q_snprintf(szName, sizeof( szName ), "%s", GetSaveDir() );
-	COM_FixSlashes( szName );
+	V_FixSlashes( szName );
 	// Create save directory if it doesn't exist
 	Sys_mkdir( szName );
 

@@ -228,8 +228,8 @@ void Traverse_Materials( const char *original, const char *basedir )
 			sprintf( texturename, "%s\\%s", p, fname );
 			
 			// Convert all to lower case
-			_strlwr( texturename );
-			_strlwr( filename );
+			strlwr( texturename );
+			strlwr( filename );
 			
 			// Create or report
 			if ( docreate )

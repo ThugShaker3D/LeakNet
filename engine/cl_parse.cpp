@@ -1998,7 +1998,7 @@ void CL_WriteErrorMessage( int current_count, sizebuf_t *msg )
 	const char *buffer_file = "buffer.dat";
 
 	Q_snprintf( name, sizeof( name ), "%s", buffer_file );
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	COM_CreatePath( name );
 
 	fp = g_pFileSystem->Open( name, "wb" );

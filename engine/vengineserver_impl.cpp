@@ -28,7 +28,7 @@
 #include "sys_dll.h"
 #include "sv_log.h"
 #include "sv_main.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "collisionutils.h"
 #include "staticpropmgr.h"
 #include "string_t.h"

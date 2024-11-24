@@ -47,7 +47,7 @@ BEGIN_SRC( PHONEMEEXTRACTOR_IMS_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier1/utlvector.h"
 			"${SRCDIR}/public/mathlib/vector.h"
 			"${SRCDIR}/public/mathlib/vector2d.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 
 			"${SRCDIR}/utils/common/cmdlib.h"

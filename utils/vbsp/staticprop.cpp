@@ -19,7 +19,7 @@
 #include "CModel.h"
 #include "PhysDll.h"
 #include "UtlSymbol.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "keyvalues.h"
 
 IPhysicsCollision *s_pPhysCollision = NULL;
@@ -270,7 +270,7 @@ static CPhysCollide* GetCollisionModel( char const* pModelName )
 	// Convert to a common string
 	char* pTemp = (char*)_alloca(strlen(pModelName) + 1);
 	strcpy( pTemp, pModelName );
-	_strlwr( pTemp );
+	Q_strlower( pTemp );
 
 	char* pSlash = strchr( pTemp, '\\' );
 	while( pSlash )

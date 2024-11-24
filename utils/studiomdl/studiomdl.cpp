@@ -35,7 +35,7 @@
 #include "studiomdl.h"
 #include "collisionmodel.h"
 #include "optimize.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "bspflags.h"
 
 
@@ -589,13 +589,13 @@ static void AddReadPathFromPlatform( const char *pPlatformName )
 		Q_strcpy( path, tmp );
 		if( *pPlatformName )
 		{
-			Q_strcat( path, "models_" );
-			Q_strcat( path, pPlatformName );
-			Q_strcat( path, "/" );
+			Q_strncat( path, "models_", sizeof( path ), COPY_ALL_CHARACTERS );
+			Q_strncat( path, pPlatformName, sizeof( path ), COPY_ALL_CHARACTERS );
+			Q_strncat( path, "/", sizeof( path ), COPY_ALL_CHARACTERS );
 		}
 		else
 		{
-			Q_strcat( path, "models/" );
+			Q_strncat( path, "models/", sizeof( path ), COPY_ALL_CHARACTERS );
 		}
 		CmdLib_AddBasePath( path );
 	}
@@ -4272,7 +4272,7 @@ static void Cmd_RemoveMesh( LodScriptData_t& lodData )
 
 	// from
 	GetToken( false );
-	COM_FixSlashes( token );
+	V_FixSlashes( token );
 	newReplacement.SetSrcName( token );
 }
 
@@ -5079,7 +5079,7 @@ void ParseScript (void)
 				char szPath[256];
 				strcpy( szPath, token );
 				strcat( szPath, "/" );
-				COM_FixSlashes( szPath );
+				V_FixSlashes( szPath );
 				cdtextures[numcdtextures] = strdup( szPath );
 				numcdtextures++;
 			}

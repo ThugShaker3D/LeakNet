@@ -3,7 +3,7 @@
 #include "UtlVector.h"
 #include "faces.h"
 #include "..\..\common\builddisp.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "utilmatlib.h"
 #include "utldict.h"
 

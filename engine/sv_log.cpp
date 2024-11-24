@@ -352,7 +352,7 @@ void CLog::Open( void )
 	{
 		Q_snprintf( szTestFile, sizeof( szTestFile ), "%s%03i.log", szFileBase, i );
 
-		COM_FixSlashes( szTestFile );
+		V_FixSlashes( szTestFile );
 		COM_CreatePath( szTestFile );
 
 		fp = g_pFileSystem->Open( szTestFile, "r", "LOGDIR" );

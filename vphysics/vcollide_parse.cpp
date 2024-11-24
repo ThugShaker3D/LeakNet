@@ -4,7 +4,7 @@
 #include "vcollide_parse_private.h"
 #include "physics_material.h"
 
-#include "vstdlib/strtools.h" 
+#include "tier1/strtools.h"
 #include "vphysics/constraints.h"
 #include "vphysics/vehicles.h"
 #include "filesystem_helpers.h"

@@ -12,7 +12,6 @@ BEGIN_SRC( VSTDLIB_SOURCE_FILES "Source Files" )
 			"commandline.cpp"
 			"KeyValuesSystem.cpp"
 			"random.cpp"
-			"strtools.cpp"
 		#}
 	)
 END_SRC( VSTDLIB_SOURCE_FILES "Source Files" )
@@ -25,7 +24,6 @@ BEGIN_SRC( VSTDLIB_HEADER_FILES "Public Header Files" )
 			"${SRCDIR}/public/vstdlib/icommandline.h"
 			"${SRCDIR}/public/vstdlib/IKeyValuesSystem.h"
 			"${SRCDIR}/public/vstdlib/random.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 		#}
 	)

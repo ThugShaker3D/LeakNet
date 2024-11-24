@@ -15,7 +15,7 @@
 #include "physics.h"
 #include "EntityFlame.h"
 #include "ndebugoverlay.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "npcevent.h"
 #include "isaverestore.h"
 

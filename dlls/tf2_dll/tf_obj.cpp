@@ -17,7 +17,7 @@
 #include "rope_helpers.h"
 #include "IEffects.h"
 #include "vstdlib/random.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "basegrenade_shared.h"
 #include "grenade_objectsapper.h"
 #include "tf_stats.h"

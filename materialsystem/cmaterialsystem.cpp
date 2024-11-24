@@ -38,9 +38,9 @@
 #include "itextureinternal.h"
 #include "tier0/fasttimer.h"
 #include "mathlib/vmatrix.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "tier0/vprof.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "icvar.h"
 #include "stdshaders/common_hlsl_cpp_consts.h" // hack hack hack!
 #include "vstdlib/icommandline.h"

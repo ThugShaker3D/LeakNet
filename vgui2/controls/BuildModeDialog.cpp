@@ -575,7 +575,7 @@ void BuildModeDialog::UpdateControlData(Panel *control)
 	}
 
 	char statusText[512];
-	Q_sprintf_safe(statusText, "%s: \'%s\'", control->GetClassName(), control->GetName());
+	V_sprintf_safe(statusText, "%s: \'%s\'", control->GetClassName(), control->GetName());
 	m_pStatusLabel->SetText(statusText);
 	m_pStatusLabel->SetTextColorState(Label::CS_NORMAL);
 }
@@ -704,7 +704,7 @@ bool BuildModeDialog::ApplyDataToControls()
 		if (panel != m_pCurrentPanel)// make sure name is taken by some other panel not this one
 		{
 			char messageString[255];
-			Q_sprintf_safe(messageString, "Fieldname is not unique: %s\nRename it and try again.", fieldName);
+			V_sprintf_safe(messageString, "Fieldname is not unique: %s\nRename it and try again.", fieldName);
 			MessageBox *errorBox = new MessageBox("Cannot Apply", messageString, NULL);
 			errorBox->DoModal();
 			UpdateControlData(m_pCurrentPanel);

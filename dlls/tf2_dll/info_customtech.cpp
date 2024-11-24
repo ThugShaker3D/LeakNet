@@ -10,7 +10,7 @@
 #include "tf_team.h"
 #include "techtree.h"
 #include "info_customtech.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 BEGIN_DATADESC( CInfoCustomTechnology )
 

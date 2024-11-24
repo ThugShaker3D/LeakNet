@@ -123,7 +123,7 @@ BEGIN_SRC( VRAD_DLL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/mathlib/vmatrix.h"
 			"${SRCDIR}/public/vphysics_interface.h"
 			"${SRCDIR}/public/mathlib/vplane.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 			"${SRCDIR}/public/vtf/vtf.h"
 			"${SRCDIR}/public/wadtypes.h"

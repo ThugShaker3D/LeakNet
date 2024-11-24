@@ -28,7 +28,7 @@
 #include "StudioModel.h"
 #include "pakviewer.h"
 #include "FileAssociation.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vstdlib/icommandline.h"
 
 

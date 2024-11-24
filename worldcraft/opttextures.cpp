@@ -261,7 +261,7 @@ void COPTTextures::OnAddtexfile2()
 						&&(FindData.cFileName[0] != '.'))
 				{
 					sprintf(szNewPath, "%s\\%s", szPathName, FindData.cFileName);
-					_strlwr(szNewPath);
+					Q_strlower(szNewPath);
 					if (m_TextureFiles.FindStringExact(-1, szNewPath) == CB_ERR)
 						m_TextureFiles.AddString(szNewPath);
 				}
@@ -270,9 +270,9 @@ void COPTTextures::OnAddtexfile2()
 		}
 		else
 		{
-			_strlwr(szPathName);
+			Q_strlower(szPathName);
 			if (m_TextureFiles.FindStringExact(-1, szPathName) == CB_ERR)
-				m_TextureFiles.AddString(_strlwr(szPathName));
+				m_TextureFiles.AddString(Q_strlower(szPathName));
 		}
 		SetModified();
 
@@ -375,7 +375,7 @@ void StripOffMaterialDirectory( const char *pszDirectoryName, char *pszName )
 	pszName[0] = '\0';
 
 	// create a lower case version of the string
-	char *pLowerCase = _strlwr( _strdup( pszDirectoryName ) );
+	char *pLowerCase = Q_strlower( V_strdup( pszDirectoryName ) );
 	char *pAtMat = strstr( pLowerCase, "materials" );
 	if( !pAtMat )
 		return;

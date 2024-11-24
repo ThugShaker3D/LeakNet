@@ -43,7 +43,7 @@
 #include "faceposer_models.h"
 #include "choiceproperties.h"
 #include "MatSysWin.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "GestureTool.h"
 #include "npcevent.h"
 #include "RampTool.h"
@@ -4685,8 +4685,8 @@ void CChoreoView::New( void )
 
 	char workingdir[ 256 ];
 	Q_getwd( workingdir );
-	_strlwr( workingdir );
-	COM_FixSlashes( workingdir );
+	Q_strlower( workingdir );
+	V_FixSlashes( workingdir );
 
 	// Show file io
 	bool inScenesAlready = false;
@@ -4781,8 +4781,8 @@ void CChoreoView::SaveAs( void )
 
 	char workingdir[ 256 ];
 	Q_getwd( workingdir );
-	_strlwr( workingdir );
-	COM_FixSlashes( workingdir );
+	Q_strlower( workingdir );
+	V_FixSlashes( workingdir );
 
 	// Show file io
 	bool inScenesAlready = false;
@@ -7397,8 +7397,8 @@ void CChoreoView::ExportEvents( void )
 {
 	char workingdir[ 256 ];
 	Q_getwd( workingdir );
-	_strlwr( workingdir );
-	COM_FixSlashes( workingdir );
+	Q_strlower( workingdir );
+	V_FixSlashes( workingdir );
 
 	// Show file io
 	bool inScenesAlready = false;

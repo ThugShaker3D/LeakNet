@@ -3,7 +3,7 @@
 
 #include "stdafx.h"
 #include <direct.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 
 char* GetLastErrorString()

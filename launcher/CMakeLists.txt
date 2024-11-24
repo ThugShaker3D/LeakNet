@@ -35,7 +35,7 @@ BEGIN_SRC( LAUNCHER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/vgui/MouseCode.h"
 			"${SRCDIR}/public/vgui/VGUI.h"
 			"${SRCDIR}/public/vstdlib/icommandline.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 
 			"ifilesystem.h"

@@ -80,7 +80,7 @@ OUTPUTS:
 #include "entityinput.h"
 #include "entityoutput.h"
 #include "mempool.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 #include "tier0/vprof.h"
 

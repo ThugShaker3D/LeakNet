@@ -11,7 +11,7 @@
 #include "MDLViewer.h"
 #include "mxExpressionTray.H"
 #include "viewersettings.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "faceposer_models.h"
 #include "expressions.h"
 #include "choreoview.h"
@@ -146,7 +146,7 @@ void MakeFileWriteable( const char *filename )
 	char fullpath[ 512 ];
 	if (filesystem->GetLocalPath( filename, fullpath ))
 	{
-		COM_FixSlashes( fullpath );
+		V_FixSlashes( fullpath );
 		SetFileAttributes( fullpath, FILE_ATTRIBUTE_NORMAL );
 	}
 }
@@ -161,8 +161,8 @@ void FPCopyFile( const char *source, const char *dest )
 	//filesystem->GetLocalPath( dest, fullpathd );
 	sprintf( fullpathd, "%s/%s", GetGameDirectory(), dest );
 
-	COM_FixSlashes( fullpaths );
-	COM_FixSlashes( fullpathd );
+	V_FixSlashes( fullpaths );
+	V_FixSlashes( fullpathd );
 
 	CopyFile( fullpaths, fullpathd, FALSE );
 }

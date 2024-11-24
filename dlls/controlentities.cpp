@@ -8,7 +8,7 @@
 
 #include "cbase.h"
 #include "player.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: when fired, it changes which track the CD is playing

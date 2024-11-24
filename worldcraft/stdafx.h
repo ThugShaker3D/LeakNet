@@ -3,6 +3,8 @@
 //      are changed infrequently
 //
 
+#include "tier0/platform.h"
+
 #include <afx.h>
 
 #define VC_EXTRALEAN		// Exclude rarely-used stuff from Windows headers

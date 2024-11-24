@@ -54,7 +54,7 @@ extern int	registration_sequence;
 #define TEXNUM_IMAGES		(TEXNUM_LIGHTMAPS + MAX_LIGHTMAPS)
 #define MAX_GLTEXTURES		2000
 
-extern "C" void COM_FixSlashes( char *pname );
+extern "C" void V_FixSlashes( char *pname );
 #define COM_DefaultExtension(a,b) SetExtension(a,a,b)
 
 // qgl

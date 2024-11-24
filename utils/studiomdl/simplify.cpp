@@ -32,7 +32,7 @@
 #include "studio.h"
 #include "studiomdl.h"
 #include "bone_setup.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "mathlib/vmatrix.h"
 
 void ClearModel (void)

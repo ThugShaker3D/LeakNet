@@ -573,7 +573,7 @@ public:
 		char *keyname = const_cast<char *>( Key_NameForBinding( bind ) );
 		if( keyname )
 		{
-			engineKeyCode = Key_StringToKeynum( _strupr( keyname ) ) ;
+			engineKeyCode = Key_StringToKeynum( V_strupr( keyname ) ) ;
 		}
 
 		if( keyname )	

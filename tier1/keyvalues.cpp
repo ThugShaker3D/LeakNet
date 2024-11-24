@@ -441,7 +441,7 @@ bool KeyValues::SaveToFile( IBaseFileSystem *filesystem, const char *resourceNam
 			
 			if (szBuf[0] != 0)
 			{
-				Q_strcat(szBuf, "\\");
+				Q_strncat(szBuf, "\\", sizeof(szBuf), COPY_ALL_CHARACTERS);
 			}
 
 			Q_strncat(szBuf, currentFileName, pathSize);
@@ -1502,7 +1502,7 @@ void KeyValues::ParseIncludedKeys( char const *resourceName, const char *filetoi
 	}
 
 	// Append included file
-	Q_strcat( fullpath, filetoinclude );
+	Q_strncat( fullpath, filetoinclude, sizeof( fullpath ), COPY_ALL_CHARACTERS );
 
 	KeyValues *newKV = new KeyValues( fullpath );
 

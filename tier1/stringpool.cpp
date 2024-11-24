@@ -6,7 +6,7 @@
 //=============================================================================
 
 #include <string.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "convar.h"
 #include "tier0/dbg.h"
 #include "stringpool.h"

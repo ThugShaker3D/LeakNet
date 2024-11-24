@@ -11,7 +11,7 @@
 #include "gl_lightmap.h"
 #include "gl_texture.h"
 #include "utlvector.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "filesystem.h"
 #include "filesystem_engine.h"
 #include "istudiorender.h"

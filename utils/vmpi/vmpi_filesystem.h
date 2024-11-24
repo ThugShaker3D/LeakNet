@@ -22,7 +22,7 @@ class IVMPIFileSystemHelpers
 {
 public:
 	virtual const char*	GetBaseDir() = 0;
-	virtual void		COM_FixSlashes( char *pname ) = 0;
+	virtual void		V_FixSlashes( char *pname ) = 0;
 	virtual bool		StripLastDir( char *dirName ) = 0;
 	virtual void		MakePath( char *dest, int destLen, const char *dirName, const char *fileName ) = 0;
 };

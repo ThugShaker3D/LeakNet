@@ -50,7 +50,7 @@ void SetCriteria( string_criteria_t *c, const char *value )
 	strncpy( c->value, value, VALUE_LENGTH -1 );
 	c->value[ VALUE_LENGTH-1 ] =0;
 
-	_strlwr( c->value );
+	Q_strlower( c->value );
 
 	// compute length
 	c->length = strlen( c->value );
@@ -369,9 +369,9 @@ void CHLMasterDlg::Peer_GetHeartbeat2( void )
 	map[ 63 ]		= 0;
 	os[ 1 ]			= 0;
 
-	_strlwr( gamedir );
-	_strlwr( map );
-	_strlwr( os );
+	Q_strlower( gamedir );
+	Q_strlower( map );
+	Q_strlower( os );
 
 	if ( !islan && !m_bAllowOldProtocols && protocol != PROTOCOL_VERSION ) 
 	{
@@ -1392,7 +1392,7 @@ int CHLMasterDlg::HashMod( const char *pgamedir )
 	char *p;
 
 	strcpy( szLowerCaseDir, pgamedir );
-	_strlwr( szLowerCaseDir );
+	Q_strlower( szLowerCaseDir );
 
 	p = ( char * )szLowerCaseDir;
 	while ( *p )
@@ -1565,9 +1565,9 @@ void CHLMasterDlg::Packet_Heartbeat2 (void)
 	os[ 1 ]			= 0;
 	version[ 31 ]   = 0;
 
-	_strlwr( gamedir );
-	_strlwr( map );
-	_strlwr( os );
+	Q_strlower( gamedir );
+	Q_strlower( map );
+	Q_strlower( os );
 
 	//UTIL_VPrintf("protocol: %i challenge: %i num: %i maxplayers: %i bots: %i dedicated: %i password: %i secure: %i, gamedir: %s, map: %s, os: %s, lan: %i, proxy: %i, isproxytarget: %i, version: %s\n", protocol, challenge, num, maxplayers, bots, dedicated, password, secure, gamedir, map, os, islan, isproxy, isproxytarget, version);
 

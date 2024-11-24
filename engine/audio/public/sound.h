@@ -12,7 +12,7 @@
 #include "basetypes.h"
 #include "mathlib/vector.h"
 #include "mathlib/mathlib.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "soundflags.h"
 #include "soundinfo.h"
 

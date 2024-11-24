@@ -7,7 +7,7 @@
 #include "cbase.h"
 #include "sentence.h"
 #include "hud_closecaption.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include <vgui_controls/Controls.h>
 #include <vgui/IVGui.h>
 #include <vgui/ISurface.h>

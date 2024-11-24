@@ -15,7 +15,7 @@
 #include "cbase.h"
 #include "convar.h"
 #include "ai_basenpc.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "ai_activity.h"
 #include "ai_schedule.h"
 #include "ai_default.h"

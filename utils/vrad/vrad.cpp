@@ -13,7 +13,7 @@
 #include "vrad.h"
 #include "physdll.h"
 #include "lightmap.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vmpi.h"
 #include "macro_texture.h"
 #include "vmpi_tools_shared.h"

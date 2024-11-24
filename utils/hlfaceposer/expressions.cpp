@@ -342,9 +342,9 @@ const char *CExpressionManager::GetClassnameFromFilename( const char *filename )
 
 	strcpy( cleanname, filename );
 
-	COM_FixSlashes( cleanname );
+	V_FixSlashes( cleanname );
 	ExtractFileBase( cleanname, classname, sizeof( classname ) );
-	_strlwr( classname );
+	Q_strlower( classname );
 	return classname;
 };
 

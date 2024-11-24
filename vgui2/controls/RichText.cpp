@@ -1932,7 +1932,7 @@ void RichText::GetSettings(KeyValues *outResourceData)
 const char *RichText::GetDescription()
 {
 	static char buf[1024];
-	Q_sprintf_safe(buf, "%s, string text", BaseClass::GetDescription());
+	V_sprintf_safe(buf, "%s, string text", BaseClass::GetDescription());
 	return buf;
 }
 

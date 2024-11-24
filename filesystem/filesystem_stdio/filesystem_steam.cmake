@@ -44,7 +44,7 @@ BEGIN_SRC( FILESYSTEM_STEAM_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/mathlib/vector.h"
 			"${SRCDIR}/public/mathlib/vector2d.h"
 			"${SRCDIR}/public/mathlib/vector4d.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 			"${FILESYSTEM_STEAM_DIR}/BaseFileSystem.h"
 		#}

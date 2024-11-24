@@ -15,7 +15,7 @@
 #include "engine_hlds_api.h"
 #include "filesystem.h"
 #include "ifilesystem.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vstdlib/icommandline.h"
 
 static long		hDLLThirdParty	= 0L;

@@ -290,7 +290,7 @@ void CDemoUIPanel::OnLoad()
 	{
 		char startPath[ MAX_PATH ];
 		Q_strncpy( startPath, com_gamedir, sizeof( startPath ) );
-		COM_FixSlashes( startPath );
+		V_FixSlashes( startPath );
 		m_hFileOpenDialog->SetStartDirectory( startPath );
 		m_hFileOpenDialog->DoModal( false );
 	}

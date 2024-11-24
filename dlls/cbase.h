@@ -35,7 +35,7 @@
 #include "basetypes.h"
 
 // tier 1
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "utlvector.h"
 #include "mathlib/vmatrix.h"
 

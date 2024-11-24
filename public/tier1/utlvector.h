@@ -24,7 +24,7 @@
 #include "basetypes.h"
 #include "tier0/dbg.h"
 #include "utlmemory.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 
 //-----------------------------------------------------------------------------

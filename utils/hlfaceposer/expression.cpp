@@ -707,8 +707,8 @@ const char *CExpression::GetBitmapFilename( int modelindex )
 
 	sprintf( filename, "%s/expressions/%s/%s/%s.bmp", GetGameDirectory(), models->GetModelName( modelindex ), classname, GetBitmapCheckSum() );
 
-	COM_FixSlashes( filename );
-	_strlwr( filename );
+	V_FixSlashes( filename );
+	Q_strlower( filename );
 	
 	in = filename;
 	out = outfile;

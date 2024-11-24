@@ -14,7 +14,7 @@
 #include "mathlib/coordsize.h"
 #include "mathlib/vector.h"
 #include "mathlib/mathlib.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 #include <cmath> // VXP: For abs(float) in bf_write::WriteBitCoord(const float f)
 

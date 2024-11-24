@@ -319,24 +319,6 @@ int Sys_FindArgInt( char const *pArg, int defaultVal )
 		return defaultVal;
 }
 
-void COM_FixSlashes( char *pname )
-{
-	while ( *pname ) {
-		if ( *pname == '\\' )
-			*pname = '/';
-		pname++;
-	}
-}
-
-void COM_WinFixSlashes( char *pname )
-{
-	while ( *pname ) {
-		if ( *pname == '/' )
-			*pname = '\\';
-		pname++;
-	}
-}
-
 /*
 ============
 COM_SkipPath
@@ -371,7 +353,7 @@ void    StripExtension (char *path)
 {
 	int             length;
 
-	COM_FixSlashes( path );
+	V_FixSlashes( path );
 
 	length = strlen(path)-1;
 	while (length > 0 && path[length] != '.')
@@ -2587,7 +2569,7 @@ bool CopyTextureFiles2836(studiohdr_v36_t *pStudioHdr)
 		{
 			char pTextureName[MAX_PATH];
 			sprintf( pTextureName, "%s%s%s.vtf", pMaterialsPath, pStudioHdr->pCdtexture(j), pTexture->pszName() );
-			COM_WinFixSlashes( pTextureName );
+			V_FixSlashes( pTextureName );
 
 			FILE *fp = fopen( pTextureName, "rb" );
 
@@ -2656,7 +2638,7 @@ bool CopyTextureFiles37(studiohdr_t *pStudioHdr)
 		{
 			char pTextureName[MAX_PATH];
 			sprintf( pTextureName, "%s%s%s.vtf", pMaterialsPath, pStudioHdr->pCdtexture(j), pTexture->pszName() );
-			COM_WinFixSlashes( pTextureName );
+			V_FixSlashes( pTextureName );
 
 			FILE *fp = fopen( pTextureName, "rb" );
 

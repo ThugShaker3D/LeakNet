@@ -201,7 +201,7 @@ int CMapEntities::FindNamedEntity( char const *name )
 {
 	char lowername[ 128 ];
 	strcpy( lowername, name );
-	_strlwr( lowername );
+	Q_strlower( lowername );
 
 	int index = m_Entities.Find( lowername );
 	if ( index == m_Entities.InvalidIndex() )
@@ -899,8 +899,8 @@ static void OnSelectWaveFile( HWND hwndDlg )
 {
 	char workingdir[ 256 ];
 	Q_getwd( workingdir );
-	_strlwr( workingdir );
-	COM_FixSlashes( workingdir );
+	Q_strlower( workingdir );
+	V_FixSlashes( workingdir );
 
 	const char *filename = NULL;
 
@@ -923,7 +923,7 @@ static void OnSelectWaveFile( HWND hwndDlg )
 	strcpy( relative, filename );
 	filesystem->FullPathToRelativePath( filename, relative );
 
-	COM_FixSlashes( relative );
+	V_FixSlashes( relative );
 
 	// Try and find entry in soundemitter system
 	CUtlVector< int >	entryList;
@@ -1172,8 +1172,8 @@ static BOOL CALLBACK EventPropertiesDialogProc( HWND hwndDlg, UINT uMsg, WPARAM 
 				{
 					char workingdir[ 256 ];
 					Q_getwd( workingdir );
-					_strlwr( workingdir );
-					COM_FixSlashes( workingdir );
+					Q_strlower( workingdir );
+					V_FixSlashes( workingdir );
 
 					const char *filename = NULL;
 

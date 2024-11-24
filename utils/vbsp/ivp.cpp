@@ -661,7 +661,7 @@ void GetWaterTextureName( char const *mapname, char const *materialname, int wat
 	sprintf( temp, "maps/%s/%s_depth_%i", mapname, materialname, (int)waterdepth );
 
 	// Make sure it's lower case
-	_strlwr( temp );
+	Q_strlower( temp );
 
 	strcpy( fullname, temp );
 }
@@ -720,7 +720,7 @@ int FindOrCreateWaterTexInfo( texinfo_t *pBaseInfo, float depth )
 	lookup.m_nWaterDepth = (int)depth;
 	// Remember the current material name
 	sprintf( materialname, "%s", name );
-	_strlwr( materialname );
+	Q_strlower( materialname );
 	lookup.m_MaterialName = materialname;
 
 	texinfo_t ti;

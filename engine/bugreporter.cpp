@@ -391,7 +391,7 @@ void CBugUIPanel::GetDataFileBase( char const *suffix, char *buf, int bufsize )
 
 	char who[ 128 ];
 	Q_strncpy( who, suffix, sizeof( who ) );
-	_strlwr( who );
+	Q_strlower( who );
 
 	Q_snprintf( buf, bufsize, "%i_%02i_%02i_%02i_%02i_%02i_%s",
 		t.tm_year + 1900, t.tm_mon + 1, t.tm_mday, 
@@ -694,25 +694,25 @@ void CBugUIPanel::OnSubmit()
 	if ( m_szSaveGameName[ 0 ] )
 	{
 		Q_snprintf( fn, sizeof( fn ), "%s/%s.sav", BUG_REPOSITORY_URL, m_szSaveGameName );
-		COM_FixSlashes( fn );
+		V_FixSlashes( fn );
 		m_pBugReporter->SetSaveGame( fn );
 	}
 	if ( m_szScreenShotName[ 0 ] )
 	{
 		Q_snprintf( fn, sizeof( fn ), "%s/%s.tga", BUG_REPOSITORY_URL, m_szScreenShotName );
-		COM_FixSlashes( fn );
+		V_FixSlashes( fn );
 		m_pBugReporter->SetScreenShot( fn );
 	}
 	if ( m_szBSPName[ 0 ] )
 	{
 		Q_snprintf( fn, sizeof( fn ), "%s/%s.bsp", BUG_REPOSITORY_URL, m_szBSPName );
-		COM_FixSlashes( fn );
+		V_FixSlashes( fn );
 		m_pBugReporter->SetBSPName( fn );
 	}
 	if ( m_szVMFName[ 0 ] )
 	{
 		Q_snprintf( fn, sizeof( fn ), "%s/%s.vmf", BUG_REPOSITORY_URL, m_szVMFName );
-		COM_FixSlashes( fn );
+		V_FixSlashes( fn );
 		m_pBugReporter->SetVMFName( fn );
 	}
 
@@ -814,8 +814,8 @@ bool CBugUIPanel::UploadBugSubmission( char const *levelname, int bugId, char co
 	{
 		Q_snprintf( localfile, sizeof( localfile ), "%s/save/%s.sav", com_gamedir, savefile );
 		Q_snprintf( remotefile, sizeof( remotefile ), "%s/%s.sav", BUG_REPOSITORY_URL, TranslateBugDestinationPath( bugId, savefile ) );
-		COM_FixSlashes( localfile );
-		COM_FixSlashes( remotefile );
+		V_FixSlashes( localfile );
+		V_FixSlashes( remotefile );
 
 		if ( !UploadFile( localfile, remotefile ) )
 			bret = false;
@@ -825,8 +825,8 @@ bool CBugUIPanel::UploadBugSubmission( char const *levelname, int bugId, char co
 	{
 		Q_snprintf( localfile, sizeof( localfile ), "%s/screenshots/%s.tga", com_gamedir, screenshot );
 		Q_snprintf( remotefile, sizeof( remotefile ), "%s/%s.tga", BUG_REPOSITORY_URL, TranslateBugDestinationPath( bugId, screenshot ) );
-		COM_FixSlashes( localfile );
-		COM_FixSlashes( remotefile );
+		V_FixSlashes( localfile );
+		V_FixSlashes( remotefile );
 		
 		if ( !UploadFile( localfile, remotefile ) )
 			bret = false;
@@ -836,8 +836,8 @@ bool CBugUIPanel::UploadBugSubmission( char const *levelname, int bugId, char co
 	{
 		Q_snprintf( localfile, sizeof( localfile ), "%s/maps/%s.bsp", com_gamedir, levelname );
 		Q_snprintf( remotefile, sizeof( remotefile ), "%s/%s.bsp", BUG_REPOSITORY_URL, TranslateBugDestinationPath( bugId, bsp ) );
-		COM_FixSlashes( localfile );
-		COM_FixSlashes( remotefile );
+		V_FixSlashes( localfile );
+		V_FixSlashes( remotefile );
 		
 		if ( !UploadFile( localfile, remotefile ) )
 			bret = false;
@@ -847,8 +847,8 @@ bool CBugUIPanel::UploadBugSubmission( char const *levelname, int bugId, char co
 	{
 		Q_snprintf( localfile, sizeof( localfile ), "%s/maps/%s.vmf", com_gamedir, levelname );
 		Q_snprintf( remotefile, sizeof( remotefile ), "%s/%s.vmf", BUG_REPOSITORY_URL, TranslateBugDestinationPath( bugId, vmf ) );
-		COM_FixSlashes( localfile );
-		COM_FixSlashes( remotefile );
+		V_FixSlashes( localfile );
+		V_FixSlashes( remotefile );
 		
 		if ( !UploadFile( localfile, remotefile ) )
 			bret = false;
@@ -918,7 +918,7 @@ void CBugUIPanel::DetermineSubmitterName()
 	// See if we can see the bug repository right now
 	char fn[ 512 ];
 	Q_snprintf( fn, sizeof( fn ), "%s/%s", BUG_REPOSITORY_URL, REPOSITORY_VALIDATION_FILE );
-	COM_FixSlashes( fn );
+	V_FixSlashes( fn );
 
 	FILE *fp = fopen( fn, "rb" );
 	if ( fp )

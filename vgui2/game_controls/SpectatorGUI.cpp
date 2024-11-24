@@ -696,7 +696,7 @@ void CSpectatorGUI::UpdateTimer()
 
 	int timer = 0;
 
-	Q_swprintf_safe( szText, L"%d:%02d\n", (timer / 60), (timer % 60) );
+	V_swprintf_safe( szText, L"%d:%02d\n", (timer / 60), (timer % 60) );
 
 	szText[63] = 0;
 

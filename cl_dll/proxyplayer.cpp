@@ -340,7 +340,7 @@ char *COM_BinPrintf( unsigned char *buf, int nLen )
 	{
 		c = (unsigned char)buf[i];
 		Q_snprintf(szChunk, sizeof( szChunk ), "%02x", c);
-		Q_strcat(szReturn, szChunk);
+		Q_strncat(szReturn, szChunk, sizeof(szReturn), COPY_ALL_CHARACTERS);
 	}
 
 	return szReturn;

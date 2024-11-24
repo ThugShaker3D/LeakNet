@@ -5,7 +5,7 @@
 //=============================================================================
 
 #include "stdafx.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "materialsystem/IMaterialProxy.h"
 #include "materialsystem/IMaterialProxyFactory.h"
 #include "materialsystem/IMaterialVar.h"

@@ -292,7 +292,7 @@ static char const *Cmd_TranslateFileAssociation( char const *fullcmd, char const
 	char temp[ 512 ];
 	Q_strncpy( temp, param, sizeof( temp ) );
 
-	COM_FixSlashes( temp );
+	V_FixSlashes( temp );
 
 	Q_strlower( temp );
 
@@ -385,8 +385,8 @@ void Cmd_StuffCmds_f (void)
 			c = text[j];
 			text[j] = 0;
 			
-			Q_strcat (build, text+i);
-			Q_strcat (build, "\n");
+			Q_strncat (build, text+i, s+1, COPY_ALL_CHARACTERS);
+			Q_strncat (build, "\n", s+1, COPY_ALL_CHARACTERS);
 			text[j] = c;
 			i = j - 1;
 		}

@@ -1100,7 +1100,7 @@ void ClientDLL_Init( void )
 	Q_snprintf( szDllName, sizeof( szDllName ), "bin\\client" DLL_EXT_STRING );
 
 	COM_ExpandFilename( szDllName );
-	COM_FixSlashes(szDllName);  // Otherwise Sys_GetFactory() fails sometimes(on net drives for instance)
+	V_FixSlashes(szDllName);  // Otherwise Sys_GetFactory() fails sometimes(on net drives for instance)
 
 	// clear the pic pointers
 	g_ClientDLLModule = FileSystem_LoadModule(szDllName);

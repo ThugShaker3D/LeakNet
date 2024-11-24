@@ -636,7 +636,7 @@ void R_BuildCubemapSamples( int numIterations )
 			}
 			char localPath[1024];
 			g_pFileSystem->GetLocalPath( textureName, localPath );
-			COM_FixSlashes( localPath );
+			V_FixSlashes( localPath );
 			iBSPPack->AddFileToPack( textureName, localPath );
 			g_pFileSystem->RemoveFile( textureName, "GAME" );
 		}

@@ -6,7 +6,7 @@
 #include "cmdlib.h"
 #include <sys/types.h>
 #include <sys/stat.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include <conio.h>
 #include "utlvector.h"
 #include "filesystem_helpers.h"
@@ -494,19 +494,6 @@ char qproject[1024] = {0};
 
 
 
-
-// VXP: FIXME: Changing this to more appropriate engine.dll version
-// breaks the launch of hlmv.exe (and maybe something else too)
-void COM_FixSlashes( char *pname )
-{
-	while ( *pname ) {
-		if ( *pname == '\\' )
-			*pname = '/';
-		pname++;
-	}
-}
-
-
 // strip off the last directory from dirName
 bool StripLastDir( char *dirName )
 {
@@ -524,7 +511,7 @@ bool StripLastDir( char *dirName )
 		if ( PATHSEPARATOR( dirName[len-1] ) )
 		{
 			dirName[len] = 0;
-			COM_FixSlashes( dirName );
+			V_FixSlashes( dirName );
 			return true;
 		}
 		len--;
@@ -570,7 +557,7 @@ void MakePath( char *dest, int destLen, const char *dirName, const char *fileNam
 	AppendSlash( dest, destLen );
 
 	Q_strncat( dest, fileName, destLen );
-	COM_FixSlashes( dest );
+	V_FixSlashes( dest );
 }
 
 
@@ -722,8 +709,8 @@ qboolean FindGamedir( const char *path )
 		return false;
 
 	// cleanup the path
-	COM_FixSlashes( gamedir );
-	_strlwr( gamedir );
+	V_FixSlashes( gamedir );
+	Q_strlower( gamedir );
 	AppendSlash( gamedir, sizeof( gamedir ) );
 
 	// strip off the end
@@ -762,7 +749,7 @@ qboolean FindGamedir( const char *path )
 			StripTrailingSlash( pDir );
 			Q_strncat( pDir, "\\", 1024 );
 			Q_strncat( pDir, tempDir, 1024 );
-			COM_FixSlashes( pDir );
+			V_FixSlashes( pDir );
 
 			char originalName[1024];
 			Q_strncpy( originalName, pDir, sizeof( originalName ) );
@@ -815,8 +802,8 @@ void SetQdirFromPath( const char *path )
 	strcpy( qdir, path );
 	
 	// qdir
-	COM_FixSlashes( qdir );
-	_strlwr( qdir );
+	V_FixSlashes( qdir );
+	Q_strlower( qdir );
 	StripFilename( qdir );
 	if (qdir[0] != '\0')
 	{
@@ -878,9 +865,9 @@ void SetQdirFromPath( const char *path )
 			return basedir;
 		}
 
-		virtual void		COM_FixSlashes( char *pname )
+		virtual void		V_FixSlashes( char *pname )
 		{
-			::COM_FixSlashes( pname );
+			::V_FixSlashes( pname );
 		}
 
 		virtual bool		StripLastDir( char *dirName )
@@ -1013,7 +1000,7 @@ void Q_getwd (char *out)
 	getwd (out);
 	strcat (out, "/");
 #endif
-	COM_FixSlashes( out );
+	V_FixSlashes( out );
 }
 
 
@@ -1129,7 +1116,7 @@ void CmdLib_AddBasePath( const char *pPath )
 	if( g_NumBasePaths < MAX_CMDLIB_BASE_PATHS )
 	{
 		Q_strncpy( g_pBasePaths[g_NumBasePaths], pPath, MAX_PATH );
-		COM_FixSlashes( g_pBasePaths[g_NumBasePaths] );
+		V_FixSlashes( g_pBasePaths[g_NumBasePaths] );
 		g_NumBasePaths++;
 	}
 	else
@@ -1142,7 +1129,7 @@ bool CmdLib_HasBasePath( const char *pFileName_, int &pathLength )
 {
 	char *pFileName = ( char * )_alloca( strlen( pFileName_ ) + 1 );
 	strcpy( pFileName, pFileName_ );
-	COM_FixSlashes( pFileName );
+	V_FixSlashes( pFileName );
 	pathLength = 0;
 	int i;
 	for( i = 0; i < g_NumBasePaths; i++ )
@@ -1316,7 +1303,7 @@ void    StripExtension (char *path)
 {
 	int             length;
 
-	COM_FixSlashes( path );
+	V_FixSlashes( path );
 
 	length = strlen(path)-1;
 	while (length > 0 && path[length] != '.')

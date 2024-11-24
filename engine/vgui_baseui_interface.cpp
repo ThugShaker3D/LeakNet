@@ -173,7 +173,7 @@ void CBaseUI::Initialize( CreateInterfaceFn *factories, int count )
 	char szDllName[512];
 	Q_snprintf(szDllName, sizeof(szDllName), "bin\\gameui" DLL_EXT_STRING );
 	COM_ExpandFilename(szDllName);
-	COM_FixSlashes(szDllName);
+	V_FixSlashes(szDllName);
 
 /*#ifndef _DEBUG
 	// only force a local copy in release builds

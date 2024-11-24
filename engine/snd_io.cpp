@@ -33,9 +33,9 @@ int COM_IOReadBinary::open( const char *pFileName )
 
 //HACK HACK HACK  the server is sending back sound names with slashes in front... 
 	if (pFileName[0]!='/')
-		Q_strcat(namebuffer,"/");
+		Q_strncat(namebuffer,"/", sizeof(namebuffer), COPY_ALL_CHARACTERS);
 
-	Q_strcat( namebuffer, pFileName );
+	Q_strncat( namebuffer, pFileName, sizeof(namebuffer), COPY_ALL_CHARACTERS );
 
 	if ( COM_OpenFile( namebuffer, hFile ) < 0 )
 	{

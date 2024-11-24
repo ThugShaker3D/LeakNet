@@ -11,7 +11,7 @@
 #include "spark.h"
 #include "vstdlib/random.h"
 #include "engine/IEngineSound.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "buttons.h"
 
 void PlayLockSounds( CBaseEntity *pEdict, locksound_t *pls, int flocked, int fbutton );

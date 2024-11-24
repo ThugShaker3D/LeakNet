@@ -7,7 +7,7 @@
 #include "pacifier.h"
 #include "vmpi.h"
 #include "mpivis.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "ivvisdll.h"
 #include "collisionutils.h"
 #include "vstdlib/icommandline.h"

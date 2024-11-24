@@ -14,7 +14,7 @@
 #include <stdlib.h>
 
 #include "hlfaceposer.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vstdlib/random.h"
 #include "sharedInterface.h"
 

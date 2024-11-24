@@ -371,7 +371,7 @@ void CClientScoreBoardDialog::AddSection(int teamType, VGuiLibraryTeamInfo_t *te
 		wchar_t name[64];
 		wchar_t string1[1024];
 		wchar_t wNumPlayers[6];
-		Q_swprintf_safe(wNumPlayers, L"%i", team_info->players);
+		V_swprintf_safe(wNumPlayers, L"%i", team_info->players);
 
 		if (!teamName)
 		{

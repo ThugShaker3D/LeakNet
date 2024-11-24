@@ -26,7 +26,7 @@
 #include "filesystem.h"
 #include "utlrbtree.h"
 #include "mathlib/mathlib.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 extern IFileSystem *filesystem;
 

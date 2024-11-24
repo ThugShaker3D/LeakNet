@@ -12,7 +12,7 @@
 #include "dt_encode.h"
 #include "convar.h"
 #include "commonmacros.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "tier0/dbg.h"
 
 // memdbgon must be the last include file in a .cpp file!!!

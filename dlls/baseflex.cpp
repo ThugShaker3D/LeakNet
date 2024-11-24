@@ -29,7 +29,7 @@
 #include "choreoscene.h"
 #include "vstdlib/random.h"
 #include "engine/IEngineSound.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 static ConVar scene_allowoverrides( "scene_allowoverrides", "1", 0, "When playing back a choreographed scene, allow per-model expression overrides." );
 

@@ -35,7 +35,7 @@
 #include "phyfile.h"
 #include "utlvector.h"
 #include "vcollide_parse.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 // these functions just wrap atoi/atof and check for NULL
 static float Safe_atof( const char *pString );

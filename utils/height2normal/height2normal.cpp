@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <ImageLoader.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "mathlib/mathlib.h"
 #include <TGAWriter.h>
 #include <TGALoader.h>

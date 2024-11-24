@@ -907,7 +907,7 @@ int main (int argc, char **argv)
 	LoadEmitDetailObjectDictionary( gamedir );
 
 	ExtractFileBase( source, mapbase, sizeof( mapbase ) );
-	_strlwr( mapbase );
+	Q_strlower( mapbase );
 
 	// delete portal and line files
 	sprintf (path, "%s.prt", source);

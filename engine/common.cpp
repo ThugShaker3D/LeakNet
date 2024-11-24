@@ -198,7 +198,7 @@ char *COM_BinPrintf( unsigned char *buf, int nLen )
 	{
 		c = (unsigned char)buf[i];
 		Q_snprintf(szChunk, sizeof( szChunk ), "%02x", c);
-		Q_strcat(szReturn, szChunk);
+		Q_strncat(szReturn, szChunk, sizeof(szReturn), COPY_ALL_CHARACTERS);
 	}
 
 	return szReturn;
@@ -1076,7 +1076,7 @@ void COM_WriteFile (char *filename, void *data, int len)
 
 	Q_snprintf( pName, nameLen, "%s", filename);
 
-	COM_FixSlashes( pName );
+	V_FixSlashes( pName );
 	COM_CreatePath( pName );
 
 	handle = g_pFileSystem->Open( pName, "wb" );
@@ -1088,30 +1088,6 @@ void COM_WriteFile (char *filename, void *data, int len)
 	
 	g_pFileSystem->Write( data, len, handle );
 	g_pFileSystem->Close( handle );
-}
-
-/*
-============
-COM_FixSlashes
-
-Changes all '/' characters into '\' characters, in place.
-============
-*/
-void COM_FixSlashes( char *pname )
-{
-#ifdef _WIN32
-	while ( *pname ) {
-		if ( *pname == '/' )
-			*pname = '\\';
-		pname++;
-	}
-#else
-	while ( *pname ) {
-		if ( *pname == '\\' )
-			*pname = '/';
-		pname++;
-	}
-#endif
 }
 
 /*

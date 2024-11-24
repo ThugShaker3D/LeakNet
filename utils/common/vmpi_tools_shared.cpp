@@ -8,7 +8,7 @@
 #include "vmpi.h"
 #include "cmdlib.h"
 #include "vmpi_tools_shared.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "mpi_stats.h"
 #include "iphelpers.h"
 

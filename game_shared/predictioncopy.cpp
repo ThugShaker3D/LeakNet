@@ -9,7 +9,7 @@
 #include <memory.h>
 #include <stdarg.h>
 #include "tier0/dbg.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "predictioncopy.h"
 #include "engine/ivmodelinfo.h"
 

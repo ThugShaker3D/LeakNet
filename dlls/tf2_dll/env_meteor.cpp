@@ -11,7 +11,7 @@
 #include "env_meteor.h"
 #include "entitylist.h"
 #include "vphysics_interface.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "mapdata_shared.h"
 #include "sharedInterface.h"
 #include "skycamera.h"

@@ -157,7 +157,6 @@ void CmdLib_Exit( int exitCode );	// Use this to cleanup and call exit().
 void SetSpewFunctionLogFile( char const *pFilename );
 
 char *COM_Parse (char *data);
-void COM_FixSlashes( char *pname );
 
 extern	char		com_token[1024];
 extern	qboolean	com_eof;

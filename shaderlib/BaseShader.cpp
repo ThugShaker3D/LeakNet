@@ -22,7 +22,7 @@
 #include "materialsystem/materialsystem_config.h"
 #include "shaderlib/cshader.h"
 #include "mathlib/vmatrix.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 // NOTE: This must be the last include file in a .cpp file!
 #include "tier0/memdbgon.h"

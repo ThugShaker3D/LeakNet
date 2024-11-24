@@ -35,7 +35,7 @@
 #include "viewerSettings.h"
 #include "ControlPanel.h"
 #include "faceposer_models.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "tabwindow.h"
 #include "MatSysWin.h"
 #include "iclosecaptionmanager.h"
@@ -2405,8 +2405,8 @@ void PhonemeEditor::SetCurrentWaveFile( const char *wavefile, bool force /*=fals
 	StripExtension( m_WorkFile.m_szWorkingFile );
 	strcat( m_WorkFile.m_szWorkingFile, "_work.wav" );
 
-	COM_FixSlashes( m_WorkFile.m_szWaveFile );
-	COM_FixSlashes( m_WorkFile.m_szWorkingFile );
+	V_FixSlashes( m_WorkFile.m_szWaveFile );
+	V_FixSlashes( m_WorkFile.m_szWorkingFile );
 
 	if ( !m_pWaveFile )
 	{
@@ -4617,8 +4617,8 @@ void PhonemeEditor::OnImport()
 {
 	char workingdir[ 256 ];
 	Q_getwd( workingdir );
-	_strlwr( workingdir );
-	COM_FixSlashes( workingdir );
+	Q_strlower( workingdir );
+	V_FixSlashes( workingdir );
 
 	bool inSoundAlready = false;
 	if ( strstr( workingdir, va( "%s/sound", GetGameDirectory() ) ) )
@@ -4649,8 +4649,8 @@ void PhonemeEditor::OnExport()
 
 	char workingdir[ 256 ];
 	Q_getwd( workingdir );
-	_strlwr( workingdir );
-	COM_FixSlashes( workingdir );
+	Q_strlower( workingdir );
+	V_FixSlashes( workingdir );
 
 	bool inSoundAlready = false;
 	if ( strstr( workingdir, va( "%s/sound", GetGameDirectory() ) ) )
@@ -5294,8 +5294,8 @@ void PhonemeEditor::LoadWaveFile( void )
 
 	char workingdir[ 256 ];
 	Q_getwd( workingdir );
-	_strlwr( workingdir );
-	COM_FixSlashes( workingdir );
+	Q_strlower( workingdir );
+	V_FixSlashes( workingdir );
 
 	if ( strstr( workingdir, va( "%s/sound", GetGameDirectory() ) ) )
 	{

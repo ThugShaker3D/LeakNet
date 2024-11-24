@@ -48,7 +48,7 @@
 #include "choiceproperties.h"
 #include "choreoscene.h"
 #include "choreoactor.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "InputProperties.h"
 #include "GestureTool.h"
 #include "SoundEmitterSystemBase.h"

@@ -8,7 +8,7 @@
 #include "entityoutput.h"
 #include "entitylist.h"
 #include "tf_team.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "baseentity.h"
 #include "tf_shareddefs.h"
 #include "info_act.h"

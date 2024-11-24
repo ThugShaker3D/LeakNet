@@ -15,7 +15,7 @@
 #include "MapDoc.h"
 #include "MapEntity.h"
 #include "MapWorld.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 #pragma warning(disable:4244)
 

@@ -7,7 +7,7 @@
 #include "vrad.h"
 #include "physdll.h"
 #include "lightmap.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "pacifier.h"
 #include "messbuf.h"
 #include "consolewnd.h"

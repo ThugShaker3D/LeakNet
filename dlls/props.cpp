@@ -22,7 +22,7 @@
 #include "explode.h"
 #include "igamesystem.h"
 #include "utlrbtree.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "physics_impact_damage.h"
 #include "keyvalues.h"
 #include "filesystem.h"

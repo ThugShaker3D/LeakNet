@@ -1094,7 +1094,7 @@ void Label::ApplySettings( KeyValues *inResourceData )
 const char *Label::GetDescription( void )
 {
 	static char buf[1024];
-	Q_sprintf_safe(buf, "%s, string labelText, string associate, alignment textAlignment, int dulltext, int brighttext, string font", BaseClass::GetDescription());
+	V_sprintf_safe(buf, "%s, string labelText, string associate, alignment textAlignment, int dulltext, int brighttext, string font", BaseClass::GetDescription());
 	return buf;
 }
 

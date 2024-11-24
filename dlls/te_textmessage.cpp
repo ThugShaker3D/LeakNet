@@ -13,7 +13,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "basetempentity.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: Dispatches Text Message

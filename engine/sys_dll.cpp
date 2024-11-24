@@ -1154,7 +1154,7 @@ void Sys_CreateFileAssociations( int count, FileAssociationInfo *list )
 	char appname[ 512 ];
 
 	GetModuleFileName( 0, appname, sizeof( appname ) );
-	COM_FixSlashes( appname );
+	V_FixSlashes( appname );
 	Q_strlower( appname );
 
 	char quoted_appname_with_arg[ 512 ];

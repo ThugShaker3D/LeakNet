@@ -19,7 +19,7 @@
 #include "game.h"
 #include "engine/IEngineSound.h"
 #include "sendproxy.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vphysics/constraints.h"
 #include "npcevent.h"
 #include "igamesystem.h"

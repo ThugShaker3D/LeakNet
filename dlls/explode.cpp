@@ -11,7 +11,7 @@
 #include "ai_basenpc.h"
 #include "IEffects.h"
 #include "vstdlib/random.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: Spark shower, created by the explosion entity.

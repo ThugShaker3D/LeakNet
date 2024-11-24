@@ -2395,7 +2395,7 @@ ChunkFileResult_t CMapFace::SaveVMF(CChunkFile *pFile, CSaveInfo *pSaveInfo)
 	{
 		char szTexture[MAX_PATH];
 		strcpy(szTexture, texture.texture);
-		_strupr(szTexture);
+		V_strupr(szTexture);
 
 		eResult = pFile->WriteKeyValue("material", szTexture);
 	}

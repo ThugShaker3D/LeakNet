@@ -121,7 +121,7 @@ BEGIN_SRC( SCENEMANAGER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/mathlib/vector.h"
 			"${SRCDIR}/public/mathlib/vector2d.h"
 			"${SRCDIR}/public/vstdlib/random.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 			"${SRCDIR}/utils/common/cmdlib.h"
 			"${SRCDIR}/utils/common/scriplib.h"

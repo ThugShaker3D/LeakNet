@@ -8,7 +8,7 @@
 #include "utlvector.h"
 #include "commonmacros.h"
 #include "studiomodel.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "bone_setup.h"
 
 int FindPhysprop( const char *pPropname );

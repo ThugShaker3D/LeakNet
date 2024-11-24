@@ -7,7 +7,7 @@
 
 // Nasty headers!
 #include "MySqlDatabase.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vmpi.h"
 #include "vmpi_dispatch.h"
 #include "mpi_stats.h"

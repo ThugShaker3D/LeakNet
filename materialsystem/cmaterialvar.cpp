@@ -24,7 +24,7 @@
 #include "itextureinternal.h"
 #include "tier0/dbg.h"
 #include "mathlib/vmatrix.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "texturemanager.h"
 
 #define MATERIALVAR_CHAR_BUF_SIZE 512

@@ -29,10 +29,10 @@
 #include "utlvector.h"
 
 #ifdef _DEBUG
-//#define DEBUG( x ) OutputDebugString( #x "\n" )
-#define DEBUG( x )
+//#define HTMLDEBUG( x ) OutputDebugString( #x "\n" )
+#define HTMLDEBUG( x )
 #else
-#define DEBUG( x )
+#define HTMLDEBUG( x )
 #endif
 
 #define ASSERT assert
@@ -638,7 +638,7 @@ LRESULT CALLBACK GetMsgProc( int code, WPARAM wParam, LPARAM lParam )
 			if (::PostMessage(html_windows[i]->GetIEHWND(), WM_MOUSEMOVE, 0,html_windows[i]->GetMousePos())==0) 
 			{ 
 				//DWORD err= GetLastError();
-				DEBUG("msg2 not delivered");
+				HTMLDEBUG("msg2 not delivered");
 			}
 
 		}
@@ -715,7 +715,7 @@ BOOL CALLBACK EnumChildProc( HWND hwnd,  LPARAM lParam )
 			if (::PostMessage(hwnd, win->GetMouseMessage(), 1, lParam)==0) 
 			{ 
 				//DWORD err= GetLastError();
-				DEBUG("msg2 not delivered");
+				HTMLDEBUG("msg2 not delivered");
 				return true; 
 			}
 			
@@ -723,7 +723,7 @@ BOOL CALLBACK EnumChildProc( HWND hwnd,  LPARAM lParam )
 			if ( ::PostMessage(hwnd, WM_SETFOCUS, reinterpret_cast<uint>(win->GetIEHWND()), lParam)==0) 
 			{ 
 				//DWORD err= GetLastError();
-				DEBUG("msg2 not delivered");
+				HTMLDEBUG("msg2 not delivered");
 				return true; 
 			}
 
@@ -1073,7 +1073,7 @@ bool HtmlWindow::StopLoading()
 //-----------------------------------------------------------------------------
 bool HtmlWindow::Refresh()
 {
-	DEBUG("onrefresh");
+	HTMLDEBUG("onrefresh");
 
 	OpenURL(m_currentUrl);
 	return true;
@@ -1124,7 +1124,7 @@ RECT HtmlWindow::SetBounds()
 //-----------------------------------------------------------------------------
 void HtmlWindow::OnPaint(HDC hDC)
 {
-	DEBUG("HtmlWindow::OnPaint repainting html win");
+	HTMLDEBUG("HtmlWindow::OnPaint repainting html win");
 	//TRACE_FUNCTION("HtmlWindow::OnPaint");
 
 	if(w==0 || h==0)
@@ -1263,7 +1263,7 @@ void HtmlWindow::OnPaint(HDC hDC)
 	}
 	else
 	{
-		DEBUG("HtmlWindow::OnPaint Not Drawing!");
+		HTMLDEBUG("HtmlWindow::OnPaint Not Drawing!");
 	}
 
 	return;
@@ -1275,7 +1275,7 @@ void HtmlWindow::OnPaint(HDC hDC)
 //-----------------------------------------------------------------------------
 void HtmlWindow::OnMouse(vgui::MouseCode code,MOUSE_STATE s,int x,int y)
  {
-	DEBUG("mouse event");
+	HTMLDEBUG("mouse event");
 	UINT msg = 0;
 	WPARAM wParam = 1;
 	LPARAM lParam = 0;
@@ -1322,7 +1322,7 @@ void HtmlWindow::OnMouse(vgui::MouseCode code,MOUSE_STATE s,int x,int y)
 		return;
 	}
 
-	if (m_oleInPlaceObject == NULL) { DEBUG("no oleInPlaceObject"); return ; }
+	if (m_oleInPlaceObject == NULL) { HTMLDEBUG("no oleInPlaceObject"); return ; }
 	
 	int pos_x,pos_y;
 	// find out where the panel is, in screen space
@@ -1339,7 +1339,7 @@ void HtmlWindow::OnMouse(vgui::MouseCode code,MOUSE_STATE s,int x,int y)
 	if (m_ieHWND && ::PostMessage(m_ieHWND, msg, wParam, lParam)==0) 
 	{ 
 		//DWORD err= GetLastError();
-		DEBUG("msg2 not delivered");
+		HTMLDEBUG("msg2 not delivered");
 		return; 
 	}
 
@@ -1347,13 +1347,13 @@ void HtmlWindow::OnMouse(vgui::MouseCode code,MOUSE_STATE s,int x,int y)
 	if (m_ieHWND && ::PostMessage(m_ieHWND, WM_SETFOCUS, reinterpret_cast<uint>(m_parent), lParam)==0) 
 	{ 
 		//DWORD err= GetLastError();
-		DEBUG("msg2 not delivered");
+		HTMLDEBUG("msg2 not delivered");
 		return; 
 	}
 
 	EnumChildWindows(m_ieHWND,EnumChildProc,lParam);
 
-	DEBUG("msg sent");
+	HTMLDEBUG("msg sent");
 }
 
 
@@ -1428,10 +1428,10 @@ void HtmlWindow::OnChar(wchar_t unichar)
 	// pass the character to the window
 	msg=WM_CHAR;
 
-	if (m_oleInPlaceObject == NULL) { DEBUG("no oleInPlaceObject"); return ; }
+	if (m_oleInPlaceObject == NULL) { HTMLDEBUG("no oleInPlaceObject"); return ; }
 
-	if (m_ieHWND && ::PostMessage(m_ieHWND, msg, wParam, lParam)==0) { DEBUG("msg not delivered"); return; }
-	DEBUG("msg sent");
+	if (m_ieHWND && ::PostMessage(m_ieHWND, msg, wParam, lParam)==0) { HTMLDEBUG("msg not delivered"); return; }
+	HTMLDEBUG("msg sent");
 }
 
 //-----------------------------------------------------------------------------
@@ -1450,10 +1450,10 @@ void HtmlWindow::OnKeyDown(vgui::
 	// pass the character to the window
 	msg=WM_KEYDOWN;
 
-	if (m_oleInPlaceObject == NULL) { DEBUG("no oleInPlaceObject"); return ; }
+	if (m_oleInPlaceObject == NULL) { HTMLDEBUG("no oleInPlaceObject"); return ; }
 
-	if (m_ieHWND && ::PostMessage(m_ieHWND, msg, wParam, lParam)==0) { DEBUG("msg not delivered"); return; }
-	DEBUG("msg sent");
+	if (m_ieHWND && ::PostMessage(m_ieHWND, msg, wParam, lParam)==0) { HTMLDEBUG("msg not delivered"); return; }
+	HTMLDEBUG("msg sent");
 }
 
 
@@ -1463,8 +1463,8 @@ void HtmlWindow::OnKeyDown(vgui::
 //-----------------------------------------------------------------------------
 bool HtmlWindow::OnStartURL(const char * url,bool first)
 {
-	DEBUG("loading url:");
-	DEBUG(url);
+	HTMLDEBUG("loading url:");
+	HTMLDEBUG(url);
 
 	if(m_HtmlEventsAdviseCookie!=0) // this is reset for each new page load
 	{
@@ -1497,7 +1497,7 @@ bool HtmlWindow::OnStartURL(const char * url,bool first)
 //-----------------------------------------------------------------------------
 void HtmlWindow::OnProgressURL(long current, long maximum)
 {
-	DEBUG("progress url");
+	HTMLDEBUG("progress url");
 	if(m_events)
 	{
 		m_events->OnProgressURL(current,maximum);
@@ -1509,7 +1509,7 @@ void HtmlWindow::OnProgressURL(long current, long maximum)
 //-----------------------------------------------------------------------------
 void HtmlWindow::OnSetStatusText(const char *text)
 {
-	DEBUG("set status text");
+	HTMLDEBUG("set status text");
 	if(m_events)
 	{
 		m_events->OnSetStatusText(text);
@@ -1521,7 +1521,7 @@ void HtmlWindow::OnSetStatusText(const char *text)
 //-----------------------------------------------------------------------------
 void HtmlWindow::OnUpdate()
 {
-	DEBUG("onupdate");
+	HTMLDEBUG("onupdate");
 	if(m_events)
 	{
 		m_events->OnUpdate();
@@ -1533,7 +1533,7 @@ void HtmlWindow::OnUpdate()
 //-----------------------------------------------------------------------------
 void HtmlWindow::OnLink()
 {
-	DEBUG("onlink");
+	HTMLDEBUG("onlink");
 	if(m_events)
 	{
 		m_events->OnLink();
@@ -1545,7 +1545,7 @@ void HtmlWindow::OnLink()
 //-----------------------------------------------------------------------------
 void HtmlWindow::OffLink()
 {
-	DEBUG("offlink");
+	HTMLDEBUG("offlink");
 	if(m_events)
 	{
 		m_events->OffLink();
@@ -1744,8 +1744,8 @@ void HtmlWindow::NewWindow(IDispatch **pIDispatch)
 //-----------------------------------------------------------------------------
 void HtmlWindow::OnFinishURL(const char * url)
 {
-	DEBUG("loaded url:");
-	//DEBUG(url);
+	HTMLDEBUG("loaded url:");
+	//HTMLDEBUG(url);
 
 	static bool hooked=false; // this is only done ONCE for all HTML windows :)
 
@@ -1985,19 +1985,19 @@ STDMETHODIMP_(ULONG) FrameSite::Release()
 HRESULT FS_IDispatch::GetIDsOfNames(REFIID riid, OLECHAR ** rgszNames, unsigned int cNames,
 								 LCID lcid, DISPID * rgDispId)
 {
-	DEBUG("IDispatch::GetIDsOfNames");
+	HTMLDEBUG("IDispatch::GetIDsOfNames");
 	return E_NOTIMPL;
 }
 
 HRESULT FS_IDispatch::GetTypeInfo(unsigned int iTInfo, LCID lcid, ITypeInfo ** ppTInfo)
 {
-	DEBUG("IDispatch::GetTypeInfo");
+	HTMLDEBUG("IDispatch::GetTypeInfo");
 	return E_NOTIMPL;
 }
 
 HRESULT FS_IDispatch::GetTypeInfoCount(unsigned int * pcTInfo)
 {
-	DEBUG("IDispatch::GetTypeInfoCount");
+	HTMLDEBUG("IDispatch::GetTypeInfoCount");
 	return E_NOTIMPL;
 }
 
@@ -2007,7 +2007,7 @@ HRESULT FS_IDispatch::Invoke(DISPID dispIdMember, REFIID riid, LCID lcid,
 						  unsigned int * puArgErr)
 {
 
-	DEBUG("IDispatch::Invoke");
+	HTMLDEBUG("IDispatch::Invoke");
 	if (wFlags & DISPATCH_PROPERTYGET)
 	{
 		if (pVarResult == NULL) return E_INVALIDARG;
@@ -2168,7 +2168,7 @@ HRESULT FS_IDispatch::Invoke(DISPID dispIdMember, REFIID riid, LCID lcid,
 
 HRESULT FS_IOleInPlaceFrame::GetWindow(HWND * phwnd)
 {
-	DEBUG("IOleWindow::GetWindow");
+	HTMLDEBUG("IOleWindow::GetWindow");
 	if (phwnd == NULL) return E_INVALIDARG;
 	(*phwnd) = m_fs->m_hWndParent;
 	return S_OK;
@@ -2176,7 +2176,7 @@ HRESULT FS_IOleInPlaceFrame::GetWindow(HWND * phwnd)
 
 HRESULT FS_IOleInPlaceFrame::ContextSensitiveHelp(BOOL fEnterMode)
 {
-	DEBUG("IOleWindow::ContextSensitiveHelp");
+	HTMLDEBUG("IOleWindow::ContextSensitiveHelp");
 	return S_OK;
 }
 
@@ -2184,27 +2184,27 @@ HRESULT FS_IOleInPlaceFrame::ContextSensitiveHelp(BOOL fEnterMode)
 
 HRESULT FS_IOleInPlaceFrame::GetBorder(LPRECT lprectBorder)
 {
-	DEBUG("IOleInPlaceUIWindow::GetBorder");
+	HTMLDEBUG("IOleInPlaceUIWindow::GetBorder");
 	if (lprectBorder == NULL) return E_INVALIDARG;
 	return INPLACE_E_NOTOOLSPACE;
 }
 
 HRESULT FS_IOleInPlaceFrame::RequestBorderSpace(LPCBORDERWIDTHS pborderwidths)
 {
-	DEBUG("IOleInPlaceUIWindow::RequestBorderSpace");
+	HTMLDEBUG("IOleInPlaceUIWindow::RequestBorderSpace");
 	if (pborderwidths == NULL) return E_INVALIDARG;
 	return INPLACE_E_NOTOOLSPACE;
 }
 
 HRESULT FS_IOleInPlaceFrame::SetBorderSpace(LPCBORDERWIDTHS pborderwidths)
 {
-	DEBUG("IOleInPlaceUIWindow::SetBorderSpace");
+	HTMLDEBUG("IOleInPlaceUIWindow::SetBorderSpace");
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceFrame::SetActiveObject(IOleInPlaceActiveObject *pActiveObject, LPCOLESTR pszObjName)
 {
-	DEBUG("IOleInPlaceUIWindow::SetActiveObject");
+	HTMLDEBUG("IOleInPlaceUIWindow::SetActiveObject");
 	return S_OK;
 }
 
@@ -2212,25 +2212,25 @@ HRESULT FS_IOleInPlaceFrame::SetActiveObject(IOleInPlaceActiveObject *pActiveObj
 
 HRESULT FS_IOleInPlaceFrame::InsertMenus(HMENU hmenuShared, LPOLEMENUGROUPWIDTHS lpMenuWidths)
 {
-	DEBUG("IOleInPlaceFrame::InsertMenus");
+	HTMLDEBUG("IOleInPlaceFrame::InsertMenus");
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceFrame::SetMenu(HMENU hmenuShared, HOLEMENU holemenu, HWND hwndActiveObject)
 {
-	DEBUG("IOleInPlaceFrame::SetMenu");
+	HTMLDEBUG("IOleInPlaceFrame::SetMenu");
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceFrame::RemoveMenus(HMENU hmenuShared)
 {
-	DEBUG("IOleInPlaceFrame::RemoveMenus");
+	HTMLDEBUG("IOleInPlaceFrame::RemoveMenus");
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceFrame::SetStatusText(LPCOLESTR pszStatusText)
 {
-	DEBUG("IOleInPlaceFrame::SetStatusText");
+	HTMLDEBUG("IOleInPlaceFrame::SetStatusText");
 //FIXME
 	if(m_fs->m_window->GetEvents())
 	{
@@ -2243,13 +2243,13 @@ HRESULT FS_IOleInPlaceFrame::SetStatusText(LPCOLESTR pszStatusText)
  
 HRESULT FS_IOleInPlaceFrame::EnableModeless(BOOL fEnable)
 {
-	DEBUG("IOleInPlaceFrame::EnableModeless");
+	HTMLDEBUG("IOleInPlaceFrame::EnableModeless");
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceFrame::TranslateAccelerator(LPMSG lpmsg, WORD wID)
 {
-	DEBUG("IOleInPlaceFrame::TranslateAccelerator");
+	HTMLDEBUG("IOleInPlaceFrame::TranslateAccelerator");
 	return E_NOTIMPL;
 }
 
@@ -2257,20 +2257,20 @@ HRESULT FS_IOleInPlaceFrame::TranslateAccelerator(LPMSG lpmsg, WORD wID)
 
 HRESULT FS_IOleInPlaceSiteWindowless::CanInPlaceActivate()
 {
-	DEBUG("IOleInPlaceSite::CanInPlaceActivate");
+	HTMLDEBUG("IOleInPlaceSite::CanInPlaceActivate");
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::OnInPlaceActivate()
 {
-	DEBUG("**************IOleInPlaceSite::OnInPlaceActivate");
+	HTMLDEBUG("**************IOleInPlaceSite::OnInPlaceActivate");
 	m_fs->m_bInPlaceActive = true;
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::OnUIActivate()
 {
-	DEBUG("*****IOleInPlaceSite::OnUIActivate");
+	HTMLDEBUG("*****IOleInPlaceSite::OnUIActivate");
 	m_fs->m_bUIActive = true;
 	return S_OK;
 }
@@ -2281,7 +2281,7 @@ HRESULT FS_IOleInPlaceSiteWindowless::GetWindowContext(IOleInPlaceFrame **ppFram
 									LPRECT lprcClipRect,
 									LPOLEINPLACEFRAMEINFO lpFrameInfo)
 {
-	DEBUG("IOleInPlaceSite::GetWindowContext");
+	HTMLDEBUG("IOleInPlaceSite::GetWindowContext");
 	if (ppFrame == NULL || ppDoc == NULL || lprcPosRect == NULL ||
 		lprcClipRect == NULL || lpFrameInfo == NULL)
 	{
@@ -2317,39 +2317,39 @@ HRESULT FS_IOleInPlaceSiteWindowless::GetWindowContext(IOleInPlaceFrame **ppFram
 
 HRESULT FS_IOleInPlaceSiteWindowless::Scroll(SIZE scrollExtent)
 {
-	DEBUG("IOleInPlaceSite::Scroll");
+	HTMLDEBUG("IOleInPlaceSite::Scroll");
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::OnUIDeactivate(BOOL fUndoable)
 {
-	DEBUG("IOleInPlaceSite::OnUIDeactivate");
+	HTMLDEBUG("IOleInPlaceSite::OnUIDeactivate");
 	m_fs->m_bUIActive = false;
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::OnInPlaceDeactivate()
 {
-	DEBUG("IOleInPlaceSite::OnInPlaceDeactivate");
+	HTMLDEBUG("IOleInPlaceSite::OnInPlaceDeactivate");
 	m_fs->m_bInPlaceActive = false;
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::DiscardUndoState()
 {
-	DEBUG("IOleInPlaceSite::DiscardUndoState");
+	HTMLDEBUG("IOleInPlaceSite::DiscardUndoState");
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::DeactivateAndUndo()
 {
-	DEBUG("IOleInPlaceSite::DeactivateAndUndo");
+	HTMLDEBUG("IOleInPlaceSite::DeactivateAndUndo");
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::OnPosRectChange(LPCRECT lprcPosRect)
 {
-	DEBUG("IOleInPlaceSite::OnPosRectChange");
+	HTMLDEBUG("IOleInPlaceSite::OnPosRectChange");
 	return S_OK;
 }
 
@@ -2357,20 +2357,20 @@ HRESULT FS_IOleInPlaceSiteWindowless::OnPosRectChange(LPCRECT lprcPosRect)
 
 HRESULT FS_IOleInPlaceSiteWindowless::OnInPlaceActivateEx(BOOL * pfNoRedraw, DWORD dwFlags)
 {
-	DEBUG("IOleInPlaceSiteEx::OnInPlaceActivateEx");
+	HTMLDEBUG("IOleInPlaceSiteEx::OnInPlaceActivateEx");
 	if (pfNoRedraw) (*pfNoRedraw) = FALSE;
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::OnInPlaceDeactivateEx(BOOL fNoRedraw)
 {
-	DEBUG("************IOleInPlaceSiteEx::OnInPlaceDeactivateEx");
+	HTMLDEBUG("************IOleInPlaceSiteEx::OnInPlaceDeactivateEx");
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::RequestUIActivate()
 {
-	DEBUG("************IOleInPlaceSiteEx::RequestUIActivate");
+	HTMLDEBUG("************IOleInPlaceSiteEx::RequestUIActivate");
 	return S_OK;
 }
 
@@ -2378,37 +2378,37 @@ HRESULT FS_IOleInPlaceSiteWindowless::RequestUIActivate()
 
 HRESULT FS_IOleInPlaceSiteWindowless::CanWindowlessActivate()
 {
-	DEBUG("************IOleInPlaceSiteWindowless::CanWindowlessActivate");
+	HTMLDEBUG("************IOleInPlaceSiteWindowless::CanWindowlessActivate");
 	return (m_fs->m_bSupportsWindowlessActivation) ? S_OK : S_FALSE;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::GetCapture()
 {
-	DEBUG("************IOleInPlaceSiteWindowless::GetCapture");
+	HTMLDEBUG("************IOleInPlaceSiteWindowless::GetCapture");
 	return S_FALSE;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::SetCapture(BOOL fCapture)
 {
-	DEBUG("************IOleInPlaceSiteWindowless::SetCapture");
+	HTMLDEBUG("************IOleInPlaceSiteWindowless::SetCapture");
 	return S_FALSE;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::GetFocus()
 {
-	DEBUG("************IOleInPlaceSiteWindowless::GetFocus");
+	HTMLDEBUG("************IOleInPlaceSiteWindowless::GetFocus");
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::SetFocus(BOOL fFocus)
 {
-	DEBUG("************IOleInPlaceSiteWindowless::SetFocus");
+	HTMLDEBUG("************IOleInPlaceSiteWindowless::SetFocus");
 	return S_OK;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::GetDC(LPCRECT pRect, DWORD grfFlags, HDC* phDC)
 {
-	DEBUG("************IOleInPlaceSiteWindowless::GetDC");
+	HTMLDEBUG("************IOleInPlaceSiteWindowless::GetDC");
 	if (phDC == NULL) return E_INVALIDARG;
 
 	if (grfFlags & OLEDC_NODRAW) 
@@ -2424,13 +2424,13 @@ HRESULT FS_IOleInPlaceSiteWindowless::GetDC(LPCRECT pRect, DWORD grfFlags, HDC* 
 
 HRESULT FS_IOleInPlaceSiteWindowless::ReleaseDC(HDC hDC)
 {
-	DEBUG("************IOleInPlaceSiteWindowless::ReleaseDC");
+	HTMLDEBUG("************IOleInPlaceSiteWindowless::ReleaseDC");
 	return E_NOTIMPL;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::InvalidateRect(LPCRECT pRect, BOOL fErase)
 {
-	DEBUG("************IOleInPlaceSiteWindowless::InvalidateRect");
+	HTMLDEBUG("************IOleInPlaceSiteWindowless::InvalidateRect");
 	// Clip the rectangle against the object's size and invalidate it
 	RECT rcI = { 0, 0, 0, 0 };
 	RECT posRect=m_fs->m_window->SetBounds();
@@ -2449,25 +2449,25 @@ HRESULT FS_IOleInPlaceSiteWindowless::InvalidateRect(LPCRECT pRect, BOOL fErase)
 
 HRESULT FS_IOleInPlaceSiteWindowless::InvalidateRgn(HRGN, BOOL)
 {
-	DEBUG("************IOleInPlaceSiteWindowless::InvalidateRgn");
+	HTMLDEBUG("************IOleInPlaceSiteWindowless::InvalidateRgn");
 	return E_NOTIMPL;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::ScrollRect(INT, INT, LPCRECT, LPCRECT)
 {
-	DEBUG("************IOleInPlaceSiteWindowless::ScrollRect");
+	HTMLDEBUG("************IOleInPlaceSiteWindowless::ScrollRect");
 	return E_NOTIMPL;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::AdjustRect(LPRECT)
 {
-	DEBUG("************IOleInPlaceSiteWindowless::AdjustRect");
+	HTMLDEBUG("************IOleInPlaceSiteWindowless::AdjustRect");
 	return E_NOTIMPL;
 }
 
 HRESULT FS_IOleInPlaceSiteWindowless::OnDefWindowMessage(UINT, WPARAM, LPARAM, LRESULT*)
 {
-	DEBUG("************IOleInPlaceSiteWindowless::OnDefWindowMessage");
+	HTMLDEBUG("************IOleInPlaceSiteWindowless::OnDefWindowMessage");
 	return E_NOTIMPL;
 }
 
@@ -2475,20 +2475,20 @@ HRESULT FS_IOleInPlaceSiteWindowless::OnDefWindowMessage(UINT, WPARAM, LPARAM, L
 
 HRESULT FS_IOleClientSite::SaveObject()
 {
-	DEBUG("IOleClientSite::SaveObject");
+	HTMLDEBUG("IOleClientSite::SaveObject");
 	return S_OK;
 }
 
 HRESULT FS_IOleClientSite::GetMoniker(DWORD dwAssign, DWORD dwWhichMoniker,
 							  IMoniker ** ppmk)
 {
-	DEBUG("IOleClientSite::GetMoniker");
+	HTMLDEBUG("IOleClientSite::GetMoniker");
 	return E_NOTIMPL;
 }
 
 HRESULT FS_IOleClientSite::GetContainer(LPOLECONTAINER * ppContainer)
 {
-	DEBUG("IOleClientSite::GetContainer");
+	HTMLDEBUG("IOleClientSite::GetContainer");
 	if (ppContainer == NULL) return E_INVALIDARG;
 	this->QueryInterface(IID_IOleContainer, (void**)(ppContainer));
 	return S_OK;
@@ -2496,19 +2496,19 @@ HRESULT FS_IOleClientSite::GetContainer(LPOLECONTAINER * ppContainer)
 
 HRESULT FS_IOleClientSite::ShowObject()
 {
-	DEBUG("IOleClientSite::ShowObject");
+	HTMLDEBUG("IOleClientSite::ShowObject");
 	return S_OK;
 }
 
 HRESULT FS_IOleClientSite::OnShowWindow(BOOL fShow)
 {
-	DEBUG("IOleClientSite::OnShowWindow");
+	HTMLDEBUG("IOleClientSite::OnShowWindow");
 	return S_OK;
 }
 
 HRESULT FS_IOleClientSite::RequestNewObjectLayout()
 {
-	DEBUG("IOleClientSite::RequestNewObjectLayout");
+	HTMLDEBUG("IOleClientSite::RequestNewObjectLayout");
 	return E_NOTIMPL;
 }
 
@@ -2517,7 +2517,7 @@ HRESULT FS_IOleClientSite::RequestNewObjectLayout()
 HRESULT FS_IOleItemContainer::ParseDisplayName(IBindCtx *pbc, LPOLESTR pszDisplayName,
 									ULONG *pchEaten, IMoniker **ppmkOut)
 {
-	DEBUG("IParseDisplayName::ParseDisplayName");
+	HTMLDEBUG("IParseDisplayName::ParseDisplayName");
 	return E_NOTIMPL;
 }
 
@@ -2525,13 +2525,13 @@ HRESULT FS_IOleItemContainer::ParseDisplayName(IBindCtx *pbc, LPOLESTR pszDispla
 
 HRESULT FS_IOleItemContainer::EnumObjects(DWORD grfFlags, IEnumUnknown **ppenum)
 {
-	DEBUG("IOleContainer::EnumObjects");
+	HTMLDEBUG("IOleContainer::EnumObjects");
 	return E_NOTIMPL;
 }
 
 HRESULT FS_IOleItemContainer::LockContainer(BOOL fLock)
 {
-	DEBUG("IOleContainer::LockContainer");
+	HTMLDEBUG("IOleContainer::LockContainer");
 	return S_OK;
 }
 
@@ -2540,7 +2540,7 @@ HRESULT FS_IOleItemContainer::LockContainer(BOOL fLock)
 HRESULT FS_IOleItemContainer::GetObject(LPOLESTR pszItem, DWORD dwSpeedNeeded, 
 							 IBindCtx * pbc, REFIID riid, void ** ppvObject)
 {
-	DEBUG("IOleItemContainer::GetObject");
+	HTMLDEBUG("IOleItemContainer::GetObject");
 	if (pszItem == NULL) return E_INVALIDARG;
 	if (ppvObject == NULL) return E_INVALIDARG;
 
@@ -2551,7 +2551,7 @@ HRESULT FS_IOleItemContainer::GetObject(LPOLESTR pszItem, DWORD dwSpeedNeeded,
 HRESULT FS_IOleItemContainer::GetObjectStorage(LPOLESTR pszItem, IBindCtx * pbc, 
 									REFIID riid, void ** ppvStorage)
 {
-	DEBUG("IOleItemContainer::GetObjectStorage");
+	HTMLDEBUG("IOleItemContainer::GetObjectStorage");
 	if (pszItem == NULL) return E_INVALIDARG;
 	if (ppvStorage == NULL) return E_INVALIDARG;
 
@@ -2561,7 +2561,7 @@ HRESULT FS_IOleItemContainer::GetObjectStorage(LPOLESTR pszItem, IBindCtx * pbc,
 
 HRESULT FS_IOleItemContainer::IsRunning(LPOLESTR pszItem)
 {
-	DEBUG("IOleItemContainer::IsRunning");
+	HTMLDEBUG("IOleItemContainer::IsRunning");
 	if (pszItem == NULL) return E_INVALIDARG;
 
 	return MK_E_NOOBJECT;
@@ -2571,26 +2571,26 @@ HRESULT FS_IOleItemContainer::IsRunning(LPOLESTR pszItem)
 
 HRESULT FS_IOleControlSite::OnControlInfoChanged()
 {
-	DEBUG("IOleControlSite::OnControlInfoChanged");
+	HTMLDEBUG("IOleControlSite::OnControlInfoChanged");
 	return S_OK;
 }
 
 HRESULT FS_IOleControlSite::LockInPlaceActive(BOOL fLock)
 {
-	DEBUG("IOleControlSite::LockInPlaceActive");
+	HTMLDEBUG("IOleControlSite::LockInPlaceActive");
 	m_fs->m_bInPlaceLocked = (fLock) ? true : false;
 	return S_OK;
 }
 
 HRESULT FS_IOleControlSite::GetExtendedControl(IDispatch ** ppDisp)
 {
-	DEBUG("IOleControlSite::GetExtendedControl");
+	HTMLDEBUG("IOleControlSite::GetExtendedControl");
 	return E_NOTIMPL;
 }
 
 HRESULT FS_IOleControlSite::TransformCoords(POINTL * pPtlHimetric, POINTF * pPtfContainer, DWORD dwFlags)
 {
-	DEBUG("IOleControlSite::TransformCoords");
+	HTMLDEBUG("IOleControlSite::TransformCoords");
 	HRESULT hr = S_OK;
 
 	if (pPtlHimetric == NULL)
@@ -2660,26 +2660,26 @@ HRESULT FS_IOleControlSite::TransformCoords(POINTL * pPtlHimetric, POINTF * pPtf
 
 HRESULT FS_IOleControlSite::TranslateAccelerator(LPMSG pMsg, DWORD grfModifiers)
 {
-	DEBUG("IOleControlSite::TranslateAccelerator");
+	HTMLDEBUG("IOleControlSite::TranslateAccelerator");
 	return E_NOTIMPL;
 }
 
 HRESULT FS_IOleControlSite::ShowContextMenu( DWORD dwID,POINT *ppt, IUnknown *pcmdtReserved, IDispatch *pdispReserved)
 {
-	DEBUG("IOleControlSite::ShowContextMenu");
+	HTMLDEBUG("IOleControlSite::ShowContextMenu");
 	return S_OK;
 }
 
 
 HRESULT FS_IOleControlSite::OnFocus(BOOL fGotFocus)
 {
-	DEBUG("IOleControlSite::OnFocus");
+	HTMLDEBUG("IOleControlSite::OnFocus");
 	return S_OK;
 }
 
 HRESULT FS_IOleControlSite::ShowPropertyFrame()
 {
-	DEBUG("IOleControlSite::ShowPropertyFrame");
+	HTMLDEBUG("IOleControlSite::ShowPropertyFrame");
 	return E_NOTIMPL;
 }
 
@@ -2688,7 +2688,7 @@ HRESULT FS_IOleControlSite::ShowPropertyFrame()
 HRESULT FS_IOleCommandTarget::QueryStatus(const GUID * pguidCmdGroup, ULONG cCmds, 
 							   OLECMD * prgCmds, OLECMDTEXT * pCmdTet)
 {
-	DEBUG("IOleCommandTarget::QueryStatus");
+	HTMLDEBUG("IOleCommandTarget::QueryStatus");
 	if (prgCmds == NULL) return E_INVALIDARG;
 	bool bCmdGroupFound = false;
 
@@ -2708,7 +2708,7 @@ HRESULT FS_IOleCommandTarget::Exec(const GUID * pguidCmdGroup, DWORD nCmdID,
 						DWORD nCmdExecOpt, VARIANTARG * pVaIn, 
 						VARIANTARG * pVaOut)
 {
-	DEBUG("IOleCommandTarget::Exec");
+	HTMLDEBUG("IOleCommandTarget::Exec");
 	bool bCmdGroupFound = false;
 
 	if (!bCmdGroupFound) { return OLECMDERR_E_UNKNOWNGROUP; }
@@ -2719,42 +2719,42 @@ HRESULT FS_IOleCommandTarget::Exec(const GUID * pguidCmdGroup, DWORD nCmdID,
 
 void STDMETHODCALLTYPE FS_IAdviseSink2::OnDataChange(FORMATETC * pFormatEtc, STGMEDIUM * pgStgMed)
 {
-	DEBUG("IAdviseSink::OnDataChange");
+	HTMLDEBUG("IAdviseSink::OnDataChange");
 }
 
 void STDMETHODCALLTYPE FS_IAdviseSink2::OnViewChange(DWORD dwAspect, LONG lIndex)
 {
-	DEBUG("IAdviseSink::OnViewChange");
+	HTMLDEBUG("IAdviseSink::OnViewChange");
 	// redraw the control
 	m_fs->m_IOleInPlaceSiteWindowless->InvalidateRect(NULL, FALSE);
 }
 
 void STDMETHODCALLTYPE FS_IAdviseSink2::OnRename(IMoniker * pmk)
 {
-	DEBUG("IAdviseSink::OnRename");
+	HTMLDEBUG("IAdviseSink::OnRename");
 }
 
 void STDMETHODCALLTYPE FS_IAdviseSink2::OnSave()
 {
-	DEBUG("IAdviseSink::OnSave");
+	HTMLDEBUG("IAdviseSink::OnSave");
 }
 
 void STDMETHODCALLTYPE FS_IAdviseSink2::OnClose()
 {
-	DEBUG("IAdviseSink::OnClose");
+	HTMLDEBUG("IAdviseSink::OnClose");
 }
 
 //IAdviseSink2
 
 void STDMETHODCALLTYPE FS_IAdviseSink2::OnLinkSrcChange(IMoniker * pmk)
 {
-	DEBUG("IAdviseSink2::OnLinkSrcChange");
+	HTMLDEBUG("IAdviseSink2::OnLinkSrcChange");
 }
 
 //IAdviseSinkEx
 
 void STDMETHODCALLTYPE FS_IAdviseSinkEx::OnViewStatusChange(DWORD dwViewStatus)
 {
-	DEBUG("IAdviseSinkEx::OnViewStatusChange");
+	HTMLDEBUG("IAdviseSinkEx::OnViewStatusChange");
 }
 

@@ -15,14 +15,14 @@
 #include "physdll.h"
 #include <assert.h>
 #include <malloc.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "materialpatch.h"
 
 void LoadSurfaceProperties( void );
 
 IPhysicsSurfaceProps *physprops = NULL;
 
-extern void COM_FixSlashes( char *pname );
+extern void V_FixSlashes( char *pname );
 
 int		nummiptex;
 textureref_t	textureref[MAX_MAP_TEXTURES];
@@ -356,7 +356,7 @@ int FindAliasedTexData( const char *pName_, dtexdata_t *sourceTexture )
 {
 	char *pName = ( char * )_alloca( strlen( pName_ ) + 1 );
 	strcpy( pName, pName_ );
-	_strlwr( pName );
+	Q_strlower( pName );
 	int i, output;
 	bool found;
 	dtexdata_t *pTexData;

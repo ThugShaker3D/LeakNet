@@ -221,7 +221,7 @@ short MSG_ReadSBitShort( int numbits );
 int MSG_ReadSBitLong( int numbits );
 float MSG_ReadBitAngle( int numbits );
 
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 
 //============================================================================
@@ -299,7 +299,6 @@ byte* COM_LoadFile(const char *path, int usehunk, int *pLength);
 bool COM_DoesFileExist(const char *path);
 
 void COM_CopyFileChunk( FileHandle_t dst, FileHandle_t src, int nSize );
-void COM_FixSlashes( char *pname );
 
 void COM_ChangeGameDir( const char *pszGameDir );
 void COM_SetupLogDir( const char *mapname );

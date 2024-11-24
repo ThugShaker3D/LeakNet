@@ -25,7 +25,7 @@
 #include "basetypes.h"
 #include <string.h>
 #include <stdlib.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 // ------------------------------------------------------------------------------------ //
 // InterfaceReg.
