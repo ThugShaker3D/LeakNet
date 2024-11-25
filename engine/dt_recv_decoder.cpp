@@ -36,8 +36,8 @@ CClientSendTable::CClientSendTable()
 
 CClientSendTable::~CClientSendTable()
 {
-	delete m_SendTable.m_pNetTableName;
-	
+	delete [] m_SendTable.m_pNetTableName;
+
 	for ( int iProp=0; iProp < m_SendTable.m_nProps; iProp++ )
 	{
 		delete [] m_SendTable.m_pProps[iProp].m_pVarName;
