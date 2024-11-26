@@ -267,7 +267,6 @@ extern com_breaksets com_breakset;
 void COM_Init (void);
 void COM_Shutdown( void );
 void COM_ParseDirectoryFromCmd( const char *pCmdName, char *pDirName, const char *pDefault );
-void COM_StripTrailingSlash( char *ppath );
 
 char *COM_SkipPath (char *pathname);
 

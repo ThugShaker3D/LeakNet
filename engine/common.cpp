@@ -1476,20 +1476,6 @@ void COM_SetupLogDir( const char *mapname )
 }
 
 
-void COM_StripTrailingSlash( char *ppath )
-{
-	int len;
-
-	len = strlen( ppath );
-
-	if ( len > 0 )
-	{
-		if ( (ppath[len-1] == '\\') || (ppath[len-1] == '/'))
-			ppath[len-1] = 0;
-	}
-}
-
-
 void COM_ParseDirectoryFromCmd( const char *pCmdName, char *pDirName, const char *pDefault )
 {
 	const char *pParameter = CommandLine()->ParmValue( pCmdName );
@@ -1511,7 +1497,7 @@ void COM_ParseDirectoryFromCmd( const char *pCmdName, char *pDirName, const char
 		pDirName[0] = 0;
 	}
 
-	COM_StripTrailingSlash( pDirName );
+	V_StripTrailingSlash( pDirName );
 }
 
 /*
@@ -1531,7 +1517,7 @@ void COM_InitFilesystem (void)
 	// Adds basedir/gamedir as an override game, only if it's different from the default, of course
 	const char *pModDir;
 	const char *pGameDir = CommandLine()->ParmValue("-game", com_defaultgamedir );
-	if ( _stricmp( pGameDir, com_defaultgamedir ) )
+	if ( Q_stricmp( pGameDir, com_defaultgamedir ) )
 	{
 		COM_AddGameDirectory ( host_parms.basedir, pGameDir );
 		pModDir = pGameDir;
