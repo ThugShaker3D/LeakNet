@@ -426,7 +426,7 @@ void ExpandWildcards (int *argc, char ***argv)
 		if (handle == -1)
 			return;
 
-		ExtractFilePath (path, filebase);
+		Q_ExtractFilePath (path, filebase, sizeof(filebase));
 
 		do
 		{
@@ -647,7 +647,7 @@ void SetQdirFromPath( const char *path )
 	// qdir
 	V_FixSlashes( qdir );
 	Q_strlower( qdir );
-	StripFilename( qdir );
+	Q_StripFilename( qdir );
 	if (qdir[0] != '\0')
 	{
 		V_AppendSlash( qdir, sizeof( qdir ) );
@@ -1099,27 +1099,6 @@ void    SaveFile (char *filename, void *buffer, int count)
 }
 
 
-
-void DefaultExtension (char *path, char *extension)
-{
-	char    *src;
-//
-// if path doesnt have a .EXT, append extension
-// (extension should include the .)
-//
-	src = path + strlen(path) - 1;
-
-	while (!PATHSEPARATOR(*src) && src != path)
-	{
-		if (*src == '.')
-			return;                 // it has an extension
-		src--;
-	}
-
-	strcat (path, extension);
-}
-
-
 void DefaultPath (char *path, char *basepath)
 {
 	char    temp[128];
@@ -1132,57 +1111,11 @@ void DefaultPath (char *path, char *basepath)
 }
 
 
-void    StripFilename (char *path)
-{
-	int             length;
-
-	length = strlen(path)-1;
-	while (length > 0 && !PATHSEPARATOR(path[length]))
-		length--;
-	path[length] = 0;
-}
-
-void    StripExtension (char *path)
-{
-	int             length;
-
-	V_FixSlashes( path );
-
-	length = strlen(path)-1;
-	while (length > 0 && path[length] != '.')
-	{
-		length--;
-		if (path[length] == '/')
-			return;		// no extension
-	}
-	if (length)
-		path[length] = 0;
-}
-
-
 /*
 ====================
 Extract file parts
 ====================
 */
-// FIXME: should include the slash, otherwise
-// backing to an empty path will be wrong when appending a slash
-void ExtractFilePath (char *path, char *dest)
-{
-	char    *src;
-
-	src = path + strlen(path) - 1;
-
-//
-// back up until a \ or the start
-//
-	while (src != path && *(src-1) != '\\' && *(src-1) != '/')
-		src--;
-
-	memcpy (dest, path, src-path);
-	dest[src-path] = 0;
-}
-
 void ExtractFileBase (const char *path, char *dest, int destSize)
 {
 	char *pDestStart = dest;
@@ -1205,28 +1138,6 @@ void ExtractFileBase (const char *path, char *dest, int destSize)
 			break;
 	}
 	*dest = 0;
-}
-
-void ExtractFileExtension (const char *path, char *dest, int destSize)
-{
-	const char    *src;
-
-	src = path + strlen(path) - 1;
-
-//
-// back up until a . or the start
-//
-	while (src != path && *(src-1) != '.' )
-		src--;
-
-	// check to see if the '.' is part of a pathname
-	if (src == path || *src == '/' || *src == '\\' )
-	{
-		*dest = 0;	// no extension
-		return;
-	}
-
-	Q_strncpy( dest, src, destSize );
 }
 
 

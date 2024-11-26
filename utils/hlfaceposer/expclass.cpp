@@ -246,9 +246,8 @@ void CExpClass::Export( void )
 	}
 
 	char vfefilename[ 512 ];
-	strcpy( vfefilename, GetFileName() );
-	StripExtension( vfefilename );
-	DefaultExtension( vfefilename, ".vfe" );
+	Q_StripExtension( GetFileName(), vfefilename, sizeof( vfefilename ) );
+	Q_DefaultExtension( vfefilename, ".vfe", sizeof( vfefilename ) );
 
 	Con_Printf( "Exporting %s to %s\n", GetName(), vfefilename );
 
@@ -844,9 +843,8 @@ void CExpClass::CheckBitmapConsistency( void )
 			{
 				// 
 				char testname[ 256 ];
-				strcpy( testname, wfd.cFileName );
 
-				StripExtension( testname );
+				Q_StripExtension( wfd.cFileName, testname, sizeof( testname ) );
 	
 				if ( !FindBitmapForChecksum( testname ) )
 				{

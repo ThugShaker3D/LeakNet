@@ -2543,7 +2543,7 @@ void GetPlatformMapPath( const char *pMapPath, char *pPlatformMapPath, int dxlev
 {
 	Q_strncpy( pPlatformMapPath, pMapPath, maxLength );
 
-	StripExtension( pPlatformMapPath );
+	Q_StripExtension( pPlatformMapPath, pPlatformMapPath, maxLength );
 
 	if( dxlevel <= 60 )
 	{

@@ -232,25 +232,26 @@ int lookup_texture( char *texturename )
 {
 	int i;
 
-	StripExtension( texturename );
+	char tmptexturename[MAX_PATH];
+	Q_StripExtension( texturename, tmptexturename, sizeof( tmptexturename ) );
 
 	for (i = 0; i < g_numtextures; i++) 
 	{
-		if (_stricmp( g_texture[i].name, texturename ) == 0) 
+		if (Q_stricmp( g_texture[i].name, tmptexturename ) == 0) 
 		{
 			return i;
 		}
 	}
 
 	if (i >= MAXSTUDIOSKINS)
-		Error("Too many materials used, max %d\n", ( int )MAXSTUDIOSKINS );
+		Error("Too many materials used, max %d\n", MAXSTUDIOSKINS );
 
-//	printf( "texture %d = %s\n", i, texturename );
-	strcpyn( g_texture[i].name, texturename );
+//	printf( "texture %d = %s\n", i, tmptexturename );
+	strcpyn( g_texture[i].name, tmptexturename );
 
 	g_texture[i].material = -1;
 	/*
-	if (stristr( texturename, "chrome" ) != NULL) {
+	if (stristr( tmptexturename, "chrome" ) != NULL) {
 		texture[i].flags = STUDIO_NF_FLATSHADE | STUDIO_NF_CHROME;
 	}
 	else {
@@ -314,7 +315,7 @@ void SetSkinValues( )
 		}
 		if (szName[0] != '\0')
 		{
-			StripFilename( szName );
+			Q_StripFilename( szName );
 			strcat( szName, "/" );
 		}
 		else
@@ -327,7 +328,7 @@ void SetSkinValues( )
 			}
 			strcpy( szName, "models/" );	
 			strcat( szName, outname );
-			StripExtension( szName );
+			Q_StripExtension( szName, szName, sizeof( szName ) );
 			strcat( szName, "/" );
 		}
 		cdtextures[0] = strdup( szName );
@@ -338,7 +339,7 @@ void SetSkinValues( )
 	{
 		char szName[256];
 		strcpy( szName, g_texture[i].name );
-		StripExtension( szName );
+		Q_StripExtension( szName, szName, sizeof( szName ) );
 		strcpyn( g_texture[i].name, szName );
 	}
 
@@ -1248,12 +1249,13 @@ static s_source_t *FindCachedSource( char const* name, char const* xext )
 s_source_t *Load_Source( char const *name, const char *ext, bool reverse )
 {
 	assert(name);
-	char* pTempName = (char*)_alloca(strlen(name) + 1 );
+	int namelen = Q_strlen( name ) + 1;
+	char* pTempName = (char*)_alloca( namelen );
 	char xext[32];
 	int result = false;
 
 	strcpy( pTempName, name );
-	ExtractFileExtension( pTempName, xext, sizeof( xext ) );
+	Q_ExtractFileExtension( pTempName, xext, sizeof( xext ) );
 
 	if (xext[0] == '\0')
 	{
@@ -1261,7 +1263,7 @@ s_source_t *Load_Source( char const *name, const char *ext, bool reverse )
 	}
 	else
 	{
-		StripExtension( pTempName );
+		Q_StripExtension( pTempName, pTempName, namelen );
 	}
 
 	s_source_t* pSource = FindCachedSource( pTempName, xext );
@@ -5005,7 +5007,7 @@ int Load_ProceduralBones( )
 	g_iLinecount = 0;
 
 	char ext[32];
-	ExtractFileExtension( filename, ext, sizeof( ext ) );
+	Q_ExtractFileExtension( filename, ext, sizeof( ext ) );
 
 	if (_stricmp( ext, "vrd") == 0)
 	{
@@ -5512,7 +5514,7 @@ int main (int argc, char **argv)
 		printf("%s, %s, %s\n", qdir, gamedir, basegamedir );
 
 	ExtractFileBase( path, path, sizeof( path ) );
-	DefaultExtension (path, ".qc");
+	Q_DefaultExtension (path, ".qc", sizeof(path));
 	LoadScriptFile (path);
 
 	strcpy( fullpath, path );
@@ -5531,7 +5533,7 @@ int main (int argc, char **argv)
 	//
 	ClearModel ();
 	strcpy (outname, argv[i]);
-	StripExtension (outname);
+	Q_StripExtension (outname,outname,sizeof(outname));
 
 	strcpy( g_pPlatformName, "" );
 	

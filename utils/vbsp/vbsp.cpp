@@ -860,7 +860,7 @@ int main (int argc, char **argv)
 	start = I_FloatTime ();
 
 	strcpy (source, ExpandArg (argv[i]));
-	StripExtension (source);
+	Q_StripExtension (source,source,sizeof(source));
 
 	// Run in the background?
 	if( g_bLowPriority )
@@ -916,7 +916,7 @@ int main (int argc, char **argv)
 	remove (path);
 
 	strcpy (name, ExpandArg (argv[i]));	
-	DefaultExtension (name, ".vmf");
+	Q_DefaultExtension (name, ".vmf", sizeof(name));
 
 	char platformBSPFileName[1024];
 	GetPlatformMapPath( source, platformBSPFileName, g_nDXLevel, 1024 );

@@ -553,7 +553,7 @@ void GetDBInfo( const char *pDBInfoFilename, CDBInfo *pInfo )
 	// Look for the info file in the same directory as the exe.
 	char dbInfoFilename[512];
 	Q_strncpy( dbInfoFilename, baseExeFilename, sizeof( dbInfoFilename ) );
-	StripFilename( dbInfoFilename );
+	Q_StripFilename( dbInfoFilename );
 
 	if ( dbInfoFilename[0] == 0 )
 		Q_strncpy( dbInfoFilename, ".", sizeof( dbInfoFilename ) );

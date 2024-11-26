@@ -3601,8 +3601,8 @@ void ExpressionTool::OnExportFlexAnimation( void )
 
 	filesystem->FullPathToRelativePath( fullpath, fafilename );
 
-	StripExtension( fafilename );
-	DefaultExtension( fafilename, ".vfa" );
+	Q_StripExtension( fafilename, fafilename, sizeof( fafilename ) );
+	Q_DefaultExtension( fafilename, ".vfa", sizeof( fafilename ) );
 
 	Con_Printf( "Exporting events to %s\n", fafilename );
 

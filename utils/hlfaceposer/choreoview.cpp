@@ -4701,9 +4701,8 @@ void CChoreoView::New( void )
 	if ( filename && filename[ 0 ] )
 	{
 		char scenefile[ 512 ];
-		strcpy( scenefile, filename );
-		StripExtension( scenefile );
-		DefaultExtension( scenefile, ".vcd" );
+		Q_StripExtension( filename, scenefile, sizeof( scenefile ) );
+		Q_DefaultExtension( scenefile, ".vcd", sizeof( scenefile ) );
 		
 		m_pScene = new CChoreoScene( this );
 		g_MDLViewer->InitGridSettings();
@@ -4798,9 +4797,8 @@ void CChoreoView::SaveAs( void )
 		return;
 
 	char scenefile[ 512 ];
-	strcpy( scenefile, filename );
-	StripExtension( scenefile );
-	DefaultExtension( scenefile, ".vcd" );
+	Q_StripExtension( filename, scenefile, sizeof( scenefile ) );
+	Q_DefaultExtension( scenefile, ".vcd", sizeof( scenefile ) );
 	
 	// Strip out the game directory
 	//
@@ -7418,8 +7416,8 @@ void CChoreoView::ExportEvents( void )
 
 	filesystem->FullPathToRelativePath( fullpath, eventfilename );
 
-	StripExtension( eventfilename );
-	DefaultExtension( eventfilename, ".vce" );
+	Q_StripExtension( eventfilename, eventfilename, sizeof( eventfilename ) );
+	Q_DefaultExtension( eventfilename, ".vce", sizeof( eventfilename ) );
 
 	Con_Printf( "Exporting events to %s\n", eventfilename );
 

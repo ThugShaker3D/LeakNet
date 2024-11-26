@@ -1546,7 +1546,7 @@ void WriteFile (void)
 
 	pStart = (byte *)kalloc( 1, FILEBUFFER );
 
-	StripExtension (outname);
+	Q_StripExtension (outname,outname,sizeof(outname));
 
 	for (i = 1; i < g_numseqgroups; i++)
 	{

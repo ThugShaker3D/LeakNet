@@ -2402,7 +2402,7 @@ void PhonemeEditor::SetCurrentWaveFile( const char *wavefile, bool force /*=fals
 	m_pWaveFile = sound->LoadSound( wavefile );
 	strcpy( m_WorkFile.m_szWaveFile, wavefile );
 	strcpy( m_WorkFile.m_szWorkingFile, wavefile );
-	StripExtension( m_WorkFile.m_szWorkingFile );
+	Q_StripExtension( m_WorkFile.m_szWorkingFile, m_WorkFile.m_szWorkingFile, sizeof( m_WorkFile.m_szWorkingFile ) );
 	strcat( m_WorkFile.m_szWorkingFile, "_work.wav" );
 
 	V_FixSlashes( m_WorkFile.m_szWaveFile );
@@ -3956,7 +3956,7 @@ void PhonemeEditor::RedoPhonemeExtractionSelected( void )
 	char szBaseFile[ 512 ];
 	strcpy( szBaseFile, m_WorkFile.m_szWaveFile );
 
-	StripExtension( szBaseFile );
+	Q_StripExtension( szBaseFile, szBaseFile, sizeof( szBaseFile ) );
 	sprintf( szCroppedFile, "%s_work1.wav", szBaseFile );
 
 	filesystem->RemoveFile( szCroppedFile, "" );
@@ -4670,8 +4670,8 @@ void PhonemeEditor::OnExport()
 	strcpy( relative, filename );
 	
 	filesystem->FullPathToRelativePath( filename, relative );
-	StripExtension( relative );
-	DefaultExtension( relative, WORD_DATA_EXTENSION );
+	Q_StripExtension( relative, relative, sizeof( relative ) );
+	Q_DefaultExtension( relative, WORD_DATA_EXTENSION, sizeof( relative ) );
 
 	ExportValveDataChunk( relative );
 }

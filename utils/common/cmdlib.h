@@ -109,14 +109,9 @@ int		LoadFile (char *filename, void **bufferptr);
 void	SaveFile (char *filename, void *buffer, int count);
 qboolean	FileExists (char *filename);
 
-void 	DefaultExtension (char *path, char *extension);
 void 	DefaultPath (char *path, char *basepath);
-void 	StripFilename (char *path);
-void 	StripExtension (char *path);
 
-void 	ExtractFilePath (char *path, char *dest);
 void 	ExtractFileBase ( const char *path, char *dest, int destSize );
-void	ExtractFileExtension ( const char *path, char *dest, int destSize );
 
 int 	ParseNum (char *str);
 

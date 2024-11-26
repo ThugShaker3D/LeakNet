@@ -292,7 +292,7 @@ int main( int argc, char **argv )
 		}
 		
 		strcpy( normalFileNameWithoutExtension, pFileName );
-		StripExtension( normalFileNameWithoutExtension );
+		Q_StripExtension( normalFileNameWithoutExtension, normalFileNameWithoutExtension, sizeof( normalFileNameWithoutExtension ) );
 
 		const char *pBaseName = normalFileNameWithoutExtension;
 		while( (pBaseName >= normalFileNameWithoutExtension) && *pBaseName != '\\' && *pBaseName != '/' )
