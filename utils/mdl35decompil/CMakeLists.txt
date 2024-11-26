@@ -14,7 +14,7 @@ BEGIN_SRC( MDL35DECOMPIL_SOURCE_FILES "Source Files" )
 			"mdl35decompil.cpp"
 			"vtfconvert.cpp"
 
-    		"TODO.txt"
+			"TODO.txt"
 		#}
 	)
 END_SRC( MDL35DECOMPIL_SOURCE_FILES "Source Files" )
@@ -34,6 +34,8 @@ BEGIN_SRC( MDL35DECOMPIL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/studio.h"
 
 			"vtfconvert.h"
+
+			"studio_v36.h"
 		#}
 	)
 END_SRC( MDL35DECOMPIL_HEADER_FILES "Header Files" )
