@@ -482,29 +482,7 @@ template <size_t maxLenInChars> int Q_NormalizeUTF8ToASCII( OUT_Z_ARRAY char (&p
 	return nResult;
 }
 
-// UNDONE: Find a non-compiler-specific way to do this
-#ifdef _WIN32
-#ifndef _VA_LIST_DEFINED
-
-#ifdef  _M_ALPHA
-
-struct va_list
-{
-    char *a0;       /* pointer to first homed integer argument */
-    int offset;     /* byte offset of next parameter */
-};
-
-#else  // !_M_ALPHA
-
-typedef char *  va_list;
-
-#endif // !_M_ALPHA
-
-#define _VA_LIST_DEFINED
-
-#endif   // _VA_LIST_DEFINED
-
-#elif POSIX
+#if POSIX
 #include <stdarg.h>
 #endif
 
@@ -606,6 +584,8 @@ bool Q_RemoveAllEvilCharacters( char *pch );
 unsigned char V_nibble( char c );
 void V_hextobinary( char const *in, int numchars, byte *out, int maxoutputbytes );
 void V_binarytohex( const byte *in, int inputbytes, char *out, int outsize );
+
+bool PATHSEPARATOR( char c );
 
 // Tools for working with filenames
 // Extracts the base name of a file (no path, no extension, assumes '/' or '\' as path separator)

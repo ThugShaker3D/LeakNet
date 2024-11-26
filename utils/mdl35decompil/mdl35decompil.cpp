@@ -37,12 +37,6 @@ imglib_t image;
 IBaseFileSystem *filesystem = NULL;
 ISharedModelLoader *sharedmodelloader = NULL;
 
-#if defined( _WIN32 ) || defined( WIN32 )
-#define PATHSEPARATOR(c) ((c) == '\\' || (c) == '/')
-#else	//_WIN32
-#define PATHSEPARATOR(c) ((c) == '/')
-#endif	//_WIN32
-
 char g_modelsrcpath[MAX_PATH];
 
 int RusPrintf( char *pRusBuff )
