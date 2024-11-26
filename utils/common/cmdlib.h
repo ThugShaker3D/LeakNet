@@ -40,13 +40,6 @@
 #include "filesystem.h"
 
 
-#if defined( _WIN32 ) || defined( WIN32 )
-#define PATHSEPARATOR(c) ((c) == '\\' || (c) == '/')
-#else	//_WIN32
-#define PATHSEPARATOR(c) ((c) == '/')
-#endif	//_WIN32
-
-
 // Tools should use this to fprintf data to files.
 void CmdLib_FPrintf( FileHandle_t hFile, const char *pFormat, ... );
 char* CmdLib_FGets( char *pOut, int outSize, FileHandle_t hFile );
@@ -120,8 +113,6 @@ void 	DefaultExtension (char *path, char *extension);
 void 	DefaultPath (char *path, char *basepath);
 void 	StripFilename (char *path);
 void 	StripExtension (char *path);
-
-bool	StripLastDir( char *dirName );
 
 void 	ExtractFilePath (char *path, char *dest);
 void 	ExtractFileBase ( const char *path, char *dest, int destSize );

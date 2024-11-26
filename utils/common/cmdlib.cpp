@@ -492,69 +492,12 @@ char		basegamedir[1024];
 char qproject[1024] = {0};
 
 
-
-
-// strip off the last directory from dirName
-bool StripLastDir( char *dirName )
-{
-	if( dirName[0] == 0 || !Q_stricmp( dirName, "./" ) || !Q_stricmp( dirName, ".\\" ) )
-		return false;
-	
-	int len = Q_strlen( dirName );
-
-	// skip trailing slash
-	if ( dirName[len-1] == '/' )
-		len--;
-
-	while ( len > 0 )
-	{
-		if ( PATHSEPARATOR( dirName[len-1] ) )
-		{
-			dirName[len] = 0;
-			V_FixSlashes( dirName );
-			return true;
-		}
-		len--;
-	}
-
-	// Allow it to return an empty string and true. This can happen if something like "tf2/" is passed in.
-	// The correct behavior is to strip off the last directory ("tf2") and return true.
-	if( len == 0 )
-	{
-		Q_strcpy( dirName, "./" );
-		return true;
-	}
-
-	return true;
-}
-
-
-void AppendSlash( char *pStr, int strSize )
-{
-	int len;
-
-	len = Q_strlen( pStr );
-
-	if ( !PATHSEPARATOR(pStr[len-1]) )
-	{
-		if ( len+1 >= strSize )
-		{
-			Error( "AppendSlash( %s ): ran out of buffer space", pStr );
-		}
-		
-		pStr[len] = '/';
-		len++;
-		pStr[len] = 0;
-	}
-}
-
-
 // merge dir/file into a full path, adding a / if necessary
 void MakePath( char *dest, int destLen, const char *dirName, const char *fileName )
 {
 	Q_strncpy( dest, dirName, destLen );
 
-	AppendSlash( dest, destLen );
+	V_AppendSlash( dest, destLen );
 
 	Q_strncat( dest, fileName, destLen );
 	V_FixSlashes( dest );
@@ -567,7 +510,7 @@ qboolean FindBasePath( char *root )
 	char fileName[1024], dirName[1024];
 
 	strcpy( dirName, root );
-	AppendSlash( dirName, sizeof( dirName ) );
+	V_AppendSlash( dirName, sizeof( dirName ) );
 
 	while ( true ) 
 	{
@@ -578,111 +521,11 @@ qboolean FindBasePath( char *root )
 			strcpy( root, dirName );
 			return true;
 		}
-		if ( !StripLastDir( dirName ) )
+		if ( !V_StripLastDir( dirName, sizeof( dirName ) ) )
 			return false;
 	} 
 }
 
-
-// Returns true if the path specified is an absolute pathname.
-bool IsAbsolutePath( const char *pDir )
-{
-	// Does it have a drive letter like "d:/test.txt"?
-	if ( strstr( pDir, ":" ) )
-	{
-		return true;
-	}
-	else
-	{
-		// If it starts with a slash, it either begins at the root like "/hl2/bin/file.txt"
-		// or it's a UNC path like "//machine/share/file.txt".
-		if ( PATHSEPARATOR( pDir[0] ) )
-		{
-			return true;
-		}
-	}
-	
-	return false;
-}
-
-
-// This removes "./" and "../" from the pathname, sort of "normalizing" the path.
-// pFilename should be a full pathname.
-// Returns false if it tries to ".." past the root directory in the drive (in which case 
-// it is an invalid path).
-bool RemoveDotSlashes( char *pFilename )
-{
-	// Get rid of "./"'s
-	char *pIn = pFilename;
-	char *pOut = pFilename;
-	while ( *pIn )
-	{
-		// The logic on the second line is preventing it from screwing up "../"
-		if ( pIn[0] == '.' && PATHSEPARATOR( pIn[1] ) &&
-			(pIn == pFilename || pIn[-1] != '.') )
-		{
-			pIn += 2;
-		}
-		else
-		{
-			*pOut = *pIn;
-			++pIn;
-			++pOut;
-		}
-	}
-	*pOut = 0;
-
-
-	// Each time we encounter a "..", back up until we've read the previous directory name,
-	// then get rid of it.
-	pIn = pFilename;
-	while ( *pIn )
-	{
-		if ( pIn[0] == '.' && pIn[1] == '.' )
-		{
-			char *pEndOfDots = pIn + 2;
-			char *pStart = pIn - 2;
-
-			// Ok, now scan back for the path separator that starts the preceding directory.
-			while ( 1 )
-			{
-				if ( pStart < pFilename )
-					return false;
-
-				if ( PATHSEPARATOR( *pStart ) )
-					break;
-
-				--pStart;
-			}
-
-			// Now slide the string down to get rid of the previous directory and the ".."
-			memmove( pStart, pEndOfDots, strlen( pEndOfDots ) + 1 );
-
-			// Start over.
-			pIn = pFilename;
-		}
-		else
-		{
-			++pIn;
-		}
-	}
-	
-	return true;
-}
-
-
-static void StripTrailingSlash( char *ppath )
-{
-	int len;
-
-	len = strlen( ppath );
-
-	if ( len > 0 )
-	{
-		if ( (ppath[len-1] == '\\') || (ppath[len-1] == '/'))
-			ppath[len-1] = 0;
-	}
-}
 
 // This will search for "engine.DLL" and "server.DLL" and use the presence of those files
 // to properly set up your working directories.
@@ -711,11 +554,11 @@ qboolean FindGamedir( const char *path )
 	// cleanup the path
 	V_FixSlashes( gamedir );
 	Q_strlower( gamedir );
-	AppendSlash( gamedir, sizeof( gamedir ) );
+	V_AppendSlash( gamedir, sizeof( gamedir ) );
 
 	// strip off the end
 	strcpy( root, gamedir );
-	if ( !StripLastDir( root ) )
+	if ( !V_StripLastDir( root, sizeof( root ) ) )
 		return false;
 
 	// set base game dir to hl2 or tf2
@@ -741,12 +584,12 @@ qboolean FindGamedir( const char *path )
 	for ( int i=0; i < 4; i++ )
 	{
 		char *pDir = pDirs[i];
-		if ( !IsAbsolutePath( pDir ) )
+		if ( !V_IsAbsolutePath( pDir ) )
 		{
 			char tempDir[1024];
 			Q_strncpy( tempDir, pDir, sizeof( tempDir ) );
 			_getcwd( pDir, 1024 );
-			StripTrailingSlash( pDir );
+			V_StripTrailingSlash( pDir );
 			Q_strncat( pDir, "\\", 1024 );
 			Q_strncat( pDir, tempDir, 1024 );
 			V_FixSlashes( pDir );
@@ -755,8 +598,8 @@ qboolean FindGamedir( const char *path )
 			Q_strncpy( originalName, pDir, sizeof( originalName ) );
 			
 			// "Normalize" the path so VMPI's file system understands it.
-			if ( !RemoveDotSlashes( pDir ) )
-				Error( "RemoveDotSlashes( %s ) error\n", originalName );
+			if ( !V_RemoveDotSlashes( pDir ) )
+				Error( "V_RemoveDotSlashes( %s ) error\n", originalName );
 		}
 	}
 
@@ -807,7 +650,7 @@ void SetQdirFromPath( const char *path )
 	StripFilename( qdir );
 	if (qdir[0] != '\0')
 	{
-		AppendSlash( qdir, sizeof( qdir ) );
+		V_AppendSlash( qdir, sizeof( qdir ) );
 	}
 
 	// qproject overrides all other checks.
@@ -838,7 +681,7 @@ void SetQdirFromPath( const char *path )
 		{
 			return;
 		}
-	} while ( StripLastDir( temp ) );
+	} while ( V_StripLastDir( temp, sizeof( temp ) ) );
 
 	// use the cwd and hunt down the tree until we find something
 	Q_getwd( temp );
@@ -848,7 +691,7 @@ void SetQdirFromPath( const char *path )
 		{
 			return;
 		}
-	} while ( StripLastDir( temp ) );
+	} while ( V_StripLastDir( temp, sizeof( temp ) ) );
 
 	Error("Can't setup path, set VPROJECT to your game directory (e.g. D:/DEV/TF2) in your environment\n");
 }
@@ -870,9 +713,9 @@ void SetQdirFromPath( const char *path )
 			::V_FixSlashes( pname );
 		}
 
-		virtual bool		StripLastDir( char *dirName )
+		virtual bool		StripLastDir( char *dirName, int maxlen )
 		{
-			return ::StripLastDir( dirName );
+			return ::V_StripLastDir( dirName, maxlen );
 		}
 
 		virtual void		MakePath( char *dest, int destLen, const char *dirName, const char *fileName )

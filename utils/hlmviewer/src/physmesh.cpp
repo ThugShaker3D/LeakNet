@@ -103,7 +103,7 @@ void CStudioPhysics::Load( studiohdr_t *pstudiohdr, const char *pFilename )
 	CmdLib_InitFileSystem( pFilename, true );
 	char dirname[512];
 	strcpy( dirname, basegamedir );
-	StripLastDir( dirname );
+	V_StripLastDir( dirname, sizeof( dirname ) );
 
 	strcat( dirname, "VPHYSICS.DLL" );
 	PhysicsDLLPath( dirname );

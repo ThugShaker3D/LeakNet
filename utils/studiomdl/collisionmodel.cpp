@@ -1811,7 +1811,7 @@ int Cmd_CollisionModel( bool separateJoints )
 
 	char dirname[512];
 	strcpy( dirname, basegamedir );
-	StripLastDir( dirname );
+	V_StripLastDir( dirname, sizeof( dirname ) );
 
 	strcat( dirname, "VPHYSICS.DLL" );
 	PhysicsDLLPath( dirname );
