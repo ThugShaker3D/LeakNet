@@ -643,7 +643,7 @@ void CNetworkStringTableContainerClient::ParseTableDefinitions( void )
 				int index = MSG_ReadBitLong( recvbits );
 				int bytestocopy = MSG_ReadBitLong( SUBSTRING_BITS );
 				Q_strncpy( entry, history[ index ].string, bytestocopy + 1 );
-				Q_strncat( entry, MSG_ReadString(), bytestocopy + 1, COPY_ALL_CHARACTERS );
+				Q_strncat( entry, MSG_ReadString(), sizeof( entry ), COPY_ALL_CHARACTERS );
 			}
 			else
 			{
