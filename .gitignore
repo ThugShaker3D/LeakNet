@@ -64,7 +64,10 @@ materialsystem/stdshaders/pshtmp9/
 materialsystem/stdshaders/vshtmp/
 materialsystem/stdshaders/vshtmp8/
 materialsystem/stdshaders/vshtmp9/
+materialsystem/stdshaders/tmpshader.h
 materialsystem/stdshaders/shit.txt
+materialsystem/stdshaders/out_*.h
+materialsystem/stdshaders/out_*.txt
 utils/hlmviewer/src/hlmv.exe
 utils/hlmviewer/src/hlmv.lib
 
