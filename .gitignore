@@ -36,9 +36,11 @@ git_info.h
 
 # VS2019
 .vs/
-UpgradeLog*.htm
-#*.filters # VXP: .filters actually needed for folder structure of projects
 enc_temp_folder/
+UpgradeLog*.htm
+*.sln
+*.vcxproj
+*.vcxproj.filters
 
 # Linux
 linux/obj/
