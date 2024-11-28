@@ -513,7 +513,8 @@ for( $i = 0; $i < $numCombos; $i++ )
 		# $tmpshader .= ".h";
 
 		# VXP: Should be randomized enough I think
-		local( $tmpshader, $shittxt ) = "out_";
+		local( $tmpshader ) = "out_";
+		local( $shittxt ) = "out_";
 
 		# Generate tmpshader.h replacement
 

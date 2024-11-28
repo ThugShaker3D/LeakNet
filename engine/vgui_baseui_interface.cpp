@@ -171,7 +171,7 @@ void CBaseUI::Initialize( CreateInterfaceFn *factories, int count )
 	//-----------------------------------------------------------------------------
 	// load the GameUI dll
 	char szDllName[512];
-	Q_snprintf(szDllName, sizeof(szDllName), "bin\\gameui" DLL_EXT_STRING );
+	Q_snprintf(szDllName, sizeof(szDllName), "gameui" DLL_EXT_STRING );
 	COM_ExpandFilename(szDllName);
 	V_FixSlashes(szDllName);
 
