@@ -25,7 +25,9 @@ typedef unsigned char byte;
 #include "mathlib/mathlib.h"
 #include "rope_shared.h"
 
+#if !defined( ARRAYSIZE )
 #define ARRAYSIZE(p)		(sizeof(p)/sizeof(p[0]))
+#endif
 
 
 //-----------------------------------------------------------------------------
