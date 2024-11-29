@@ -296,7 +296,7 @@ void CPredictionCopy::DescribeInt( difftype_t dt, int *outvalue, const int *inva
 			described = true;
 			char shortfile[ 512 ];
 			shortfile[ 0 ] = 0;
-			engine->COM_FileBase( modelinfo->GetModelName( m ), shortfile );
+			engine->COM_FileBase( modelinfo->GetModelName( m ), shortfile, sizeof( shortfile ) );
 
 			DescribeFields( dt, "integer (%i->%s)\n", outvalue[0], shortfile );
 		}
@@ -327,7 +327,7 @@ void CPredictionCopy::WatchInt( difftype_t dt, int *outvalue, const int *invalue
 			described = true;
 			char shortfile[ 512 ];
 			shortfile[ 0 ] = 0;
-			engine->COM_FileBase( modelinfo->GetModelName( m ), shortfile );
+			engine->COM_FileBase( modelinfo->GetModelName( m ), shortfile, sizeof( shortfile ) );
 
 			WatchMsg( "integer (%i->%s)", outvalue[0], shortfile );
 		}

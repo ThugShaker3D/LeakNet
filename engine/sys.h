@@ -13,8 +13,8 @@
 //
 void Sys_mkdir (const char *path);
 int Sys_CompareFileTime(long ft1, long ft2);
-char const* Sys_FindFirst (const char *path, char *basename);
-char const* Sys_FindNext (char *basename);
+char const* Sys_FindFirst (const char *path, char *basename, int maxlen);
+char const* Sys_FindNext (char *basename, int maxlen);
 void Sys_FindClose (void);
 
 

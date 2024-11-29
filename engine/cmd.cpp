@@ -313,7 +313,7 @@ static char const *Cmd_TranslateFileAssociation( char const *fullcmd, char const
 		}
 
 		Q_strncpy( sz, temp, sizeof( sz ) );
-		COM_FileBase( sz, temp );
+		Q_FileBase( sz, temp, sizeof( temp ) );
 
 		Q_snprintf( sz, sizeof( sz ), "+%s %s", info.command_to_issue, temp );
 	

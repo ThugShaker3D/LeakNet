@@ -680,6 +680,7 @@ char *COM_SkipPath (char *pathname)
 	return last;
 }
 
+
 /*
 ============
 COM_FileExtension
@@ -699,46 +700,6 @@ const char *COM_FileExtension (const char *in)
 		exten[i] = *in;
 	exten[i] = 0;
 	return exten;
-}
-
-/*
-============
-COM_FileBase
-============
-*/
-// Extracts the base name of a file (no path, no extension, assumes '/' as path separator)
-void COM_FileBase (const char *in, char *out)
-{
-	int len, start, end;
-
-	len = strlen( in );
-	
-	// scan backward for '.'
-	end = len - 1;
-	while ( end && in[end] != '.' && in[end] != '/' && in[end] != '\\' )
-		end--;
-	
-	if ( in[end] != '.' )		// no '.', copy to end
-		end = len-1;
-	else 
-		end--;					// Found ',', copy to left of '.'
-
-
-	// Scan backward for '/'
-	start = len-1;
-	while ( start >= 0 && in[start] != '/' && in[start] != '\\' )
-		start--;
-
-	if ( start < 0 || ( in[start] != '/' && in[start] != '\\' ) )
-		start = 0;
-	else 
-		start++;
-
-	// Length of new sting
-	len = end - start + 1;
-
-	// Copy partial string
-	Q_strncpy( out, &in[start], len+1 );
 }
 
 
@@ -1208,7 +1169,7 @@ byte *COM_LoadFile (const char *path, int usehunk, int *pLength)
 	}
 
 	// Extract the filename base name for hunk tag
-	COM_FileBase( path, base );
+	Q_FileBase( path, base, sizeof( base ) );
 	
 	switch ( usehunk )
 	{

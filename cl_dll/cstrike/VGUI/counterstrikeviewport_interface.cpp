@@ -39,9 +39,9 @@ const char *COM_ParseFile( const char *data, char *token )
 	return engine->COM_ParseFile( data, token );
 }
 
-void COM_FileBase( const char *in, char *out )
+void COM_FileBase( const char *in, char *out, int maxlen )
 {
-	engine->COM_FileBase( in, out );
+	engine->COM_FileBase( in, out, maxlen );
 }
 
 int InIntermission() { return CSGameRules()->IsIntermission(); }

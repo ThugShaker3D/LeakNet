@@ -560,9 +560,9 @@ class CEngineClient : public IVEngineClient
 	}
 
 	// Extracts the base name of a file (no path, no extension, assumes '/' or '\\' as path separator)
-	void COM_FileBase( const char *in, char *out )
+	void COM_FileBase( const char *in, char *out, int maxlen )
 	{
-		::COM_FileBase( in, out );
+		::V_FileBase( in, out, maxlen );
 	}
 
 	struct cmd_s *GetCommand( int command_number )

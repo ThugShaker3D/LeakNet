@@ -220,7 +220,7 @@ void CL_CheckClientState( void )
 		GetTestScriptMgr()->CheckPoint( "FinishedMapLoad" );
 
 		char mapname[ MAX_OSPATH ];
-		COM_FileBase( modelloader->GetName( host_state.worldmodel ), mapname );
+		Q_FileBase( modelloader->GetName( host_state.worldmodel ), mapname, sizeof( mapname ) );
 
 		demo->CheckAutoRecord( mapname );
 		demo->StartRendering();
@@ -1568,11 +1568,11 @@ void CL_TakeSnapshotAndSwap()
 		{
 			if( world && world->GetModel() )
 			{
-				COM_FileBase( modelloader->GetName( ( model_t *)world->GetModel() ), base );
+				Q_FileBase( modelloader->GetName( ( model_t *)world->GetModel() ), base, sizeof( base ) );
 			}
 			else
 			{
-				strcpy( base, "Snapshot" );
+				Q_strncpy( base, "Snapshot", sizeof( base ) );
 			}
 			while( 1 )
 			{

@@ -179,7 +179,7 @@ void R_Envmap_f (void)
 
 	if( world && world->GetModel() )
 	{
-		COM_FileBase( modelloader->GetName( ( model_t *)world->GetModel() ), base );
+		Q_FileBase( modelloader->GetName( world->GetModel() ), base, sizeof( base ) );
 	}
 	else
 	{
@@ -460,7 +460,7 @@ void R_BuildCubemapSamples( int numIterations )
 			}
 			else
 			{
-				COM_FileBase( pModelName, mapName );
+				Q_FileBase( pModelName, mapName, sizeof( mapName ) );
 			}
 		}
 		else
@@ -504,7 +504,7 @@ void R_BuildCubemapSamples( int numIterations )
 		
 		char gameDir[MAX_OSPATH];
 		COM_GetGameDir( gameDir );
-		COM_FileBase( gameDir, gameDir );
+		Q_FileBase( gameDir, gameDir, sizeof( gameDir ) );
 		
 		model_t *pWorldModel = ( model_t *)world->GetModel();
 		int i;

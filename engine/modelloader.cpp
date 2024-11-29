@@ -2197,7 +2197,7 @@ model_t	*CModelLoader::LoadModel( model_t *mod, REFERENCETYPE *referencetype )
 	}
 
 	// Set the name of the current model we are loading
-	COM_FileBase( mod->name, s_szLoadName );
+	Q_FileBase( mod->name, s_szLoadName, sizeof( s_szLoadName ) );
 
 	// load the file
 	if ( developer.GetInt() > 1 )
@@ -2300,7 +2300,7 @@ static void BuildSpriteLoadName( const char *pName, char *pOut, int outLen )
 	else
 	{
 		char base[MAX_PATH];
-		COM_FileBase( pName, base );
+		Q_FileBase( pName, base, sizeof( base ) );
 		Q_snprintf( pOut, outLen, "sprites/%s", base );
 	}
 }
@@ -3409,7 +3409,7 @@ void CModelLoader::Map_LoadDisplacements( model_t *mod, bool bRestoring )
 		return;
 	}
 
-	COM_FileBase( mod->name, s_szLoadName );
+	Q_FileBase( mod->name, s_szLoadName, sizeof( s_szLoadName ) );
 	CMapLoadHelper::Init( mod, s_szLoadName );
 
     DispInfo_LoadDisplacements( mod, bRestoring );

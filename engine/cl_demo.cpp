@@ -1279,12 +1279,12 @@ void CDemo::Record( const char *name )
 	memset(&m_DemoHeader, 0, sizeof(demoheader_t));
 	strcpy(m_DemoHeader.demofilestamp, "HLDEMO");
 
-	COM_FileBase( modelloader->GetName( host_state.worldmodel ), mapname );
+	Q_FileBase( modelloader->GetName( host_state.worldmodel ), mapname, sizeof( mapname ) );
 
 	strcpy(m_DemoHeader.mapname  , mapname );
 
 	strcpy(szDll, com_gamedir);
-	COM_FileBase ( szDll, m_DemoHeader.gamedirectory );
+	Q_FileBase ( szDll, m_DemoHeader.gamedirectory, sizeof( m_DemoHeader.gamedirectory ) );
 
 	m_DemoHeader.demoprotocol			= DEMO_PROTOCOL;
 	m_DemoHeader.networkprotocol		= PROTOCOL_VERSION;

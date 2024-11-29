@@ -235,7 +235,6 @@ char *COM_BinPrintf( unsigned char *buf, int nLen );
 extern	char		com_token[1024];
 extern	qboolean	com_eof;
 
-extern void COM_FileBase (const char *in, char *out);
 extern void COM_WriteFile (char *filename, void *data, int len);
 extern int COM_OpenFile( const char *filename, FileHandle_t* file );
 extern void COM_CloseFile( FileHandle_t hFile );

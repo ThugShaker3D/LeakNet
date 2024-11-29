@@ -1271,7 +1271,7 @@ void SV_SendServerinfo (client_t *client)
 	if ( ( developer.GetInt() ) || (svs.maxclients > 1 ) )
 	{
 		char basemap[ 512 ];
-		COM_FileBase( sv.modelname, basemap );
+		Q_FileBase( sv.modelname, basemap, sizeof( basemap ) );
 		int curplayers = 0;
 		SV_CountPlayers( &curplayers );
 
@@ -1296,7 +1296,7 @@ void SV_SendServerinfo (client_t *client)
 	msg.WriteByte (playernum);
 
 	// Write the gamedir so the client can load the correct client.dll
-	COM_FileBase( com_gamedir, message );
+	Q_FileBase( com_gamedir, message, sizeof( message ) );
 	msg.WriteString(message );
 
 	// Write the map name so client can crc check it.
@@ -2182,7 +2182,7 @@ void SVC_Info ( qboolean bDetailed )
 
 	buf.WriteString( sv.name);
 
-	COM_FileBase( com_gamedir, gd );
+	Q_FileBase( com_gamedir, gd, sizeof( gd ) );
 
 	buf.WriteString( gd );
 	buf.WriteString( (char *)serverGameDLL->GetGameDescription());
@@ -2307,7 +2307,7 @@ void SVC_InfoString ( void )
 	Info_SetValueForKey( info, "lan", va( "%i", 0 ), MAX_SINFO );
 	Info_SetValueForKey( info, "max", va( "%i", svs.maxclients ), MAX_SINFO );
 
-	COM_FileBase( com_gamedir, gd );
+	Q_FileBase( com_gamedir, gd, sizeof( gd ) );
 
 	Info_SetValueForKey( info, "gamedir", gd, MAX_SINFO );
 	Info_SetValueForKey( info, "description", serverGameDLL->GetGameDescription(), MAX_SINFO );

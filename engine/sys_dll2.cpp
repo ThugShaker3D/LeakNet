@@ -349,7 +349,7 @@ int BuildMapCycleListHints(char **hints)
 	char szMod[MAX_OSPATH];
 
 	// Determine the mod directory.
-	COM_FileBase(com_gamedir, szMod);
+	Q_FileBase(com_gamedir, szMod, sizeof(szMod));
 
 	// Open mapcycle.txt
 	char cszMapCycleTxtFile[MAX_OSPATH];

@@ -520,7 +520,7 @@ void Host_WriteConfig_f( void )
 
 		char outfile[ MAX_QPATH ];
 		// Strip path and extension from filename
-		COM_FileBase( filename, outfile );
+		Q_FileBase( filename, outfile, sizeof( outfile ) );
 		Host_WriteConfiguration( va( "cfg/%s.cfg", outfile ) );
 	}
 	else

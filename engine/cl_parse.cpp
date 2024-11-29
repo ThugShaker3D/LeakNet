@@ -786,7 +786,7 @@ void CL_CheckGameDirectory( char *gamedir )
 	}
 
 	// Rip out the current gamedir.
-	COM_FileBase( com_gamedir, szGD );
+	Q_FileBase( com_gamedir, szGD, sizeof( szGD ) );
 
 	if ( _stricmp( szGD, gamedir ) )
 	{
@@ -892,7 +892,7 @@ void CL_ParseServerInfo (void)
 	if( cl.maxclients > 1 )
 	{
 		char lvl[ 256 ];
-		COM_FileBase( cl.levelname, lvl );
+		Q_FileBase( cl.levelname, lvl, sizeof( lvl ) );
 
 		VGuiWrap2_LoadingStarted( "level", lvl );
 	}

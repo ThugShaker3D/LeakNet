@@ -198,7 +198,7 @@ public:
 	virtual int					Cmd_Argc( void ) = 0;	
 	virtual const char				*Cmd_Argv( int arg ) = 0;
 
-	virtual void				COM_FileBase( const char *in, char *out ) = 0;
+	virtual void				COM_FileBase( const char *in, char *out, int maxlen ) = 0;
 	virtual IMaterial			*TraceLineMaterialAndLighting( const Vector &start, const Vector &end, Vector &diffuseLightColor, Vector& baseColor ) = 0;
 	virtual int					IsBoxVisible( const Vector& mins, const Vector& maxs ) = 0;
 	virtual int					IsBoxInViewCluster( const Vector& mins, const Vector& maxs ) = 0;

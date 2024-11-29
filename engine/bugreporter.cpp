@@ -359,7 +359,7 @@ void CBugUIPanel::OnTick()
 		m_pOrientation->SetText( va( "%.2f %.2f %.2f", ang.x, ang.y, ang.z ) );
 
 		char lvl[ 256 ];
-		COM_FileBase( cl.levelname, lvl );
+		Q_FileBase( cl.levelname, lvl, sizeof( lvl ) );
 		m_pLevelName->SetText( lvl );
 		m_pSaveGame->SetEnabled( true );
 		m_pSaveBSP->SetEnabled( true );

@@ -173,7 +173,7 @@ void Sys_mkdir ( const char *path )
 //			*basename - 
 // Output : char *Sys_FindFirst
 //-----------------------------------------------------------------------------
-const char *Sys_FindFirst (const char *path, char *basename)
+const char *Sys_FindFirst (const char *path, char *basename, int maxlen)
 {
 	if (g_hfind != FILESYSTEM_INVALID_FIND_HANDLE)
 	{
@@ -184,7 +184,7 @@ const char *Sys_FindFirst (const char *path, char *basename)
 	const char* psz = g_pFileSystem->FindFirst(path, &g_hfind);
 	if (basename && psz)
 	{
-		COM_FileBase(psz, basename);
+		Q_FileBase(psz, basename, maxlen);
 	}
 
 	return psz;
@@ -195,12 +195,12 @@ const char *Sys_FindFirst (const char *path, char *basename)
 // Input  : *basename - 
 // Output : char *Sys_FindNext
 //-----------------------------------------------------------------------------
-const char* Sys_FindNext (char *basename)
+const char* Sys_FindNext (char *basename, int maxlen)
 {
 	const char *psz = g_pFileSystem->FindNext(g_hfind);
 	if ( basename && psz )
 	{
-		COM_FileBase(psz, basename);
+		Q_FileBase(psz, basename, maxlen);
 	}
 
 	return psz;
@@ -1160,7 +1160,7 @@ void Sys_CreateFileAssociations( int count, FileAssociationInfo *list )
 	char quoted_appname_with_arg[ 512 ];
 	Q_snprintf( quoted_appname_with_arg, sizeof( quoted_appname_with_arg ), "\"%s\" \"%%1\"", appname );
 	char base_exe_name[ 256 ];
-	COM_FileBase( appname, base_exe_name );
+	Q_FileBase( appname, base_exe_name, sizeof( base_exe_name ) );
 	Q_DefaultExtension( base_exe_name, ".exe", sizeof( base_exe_name ) );
 
 	// HKEY_CLASSES_ROOT/LeakNet.Source/shell/open/command == "u:\tf2\hl2.exe" "%1" quoted
