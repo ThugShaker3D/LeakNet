@@ -35,7 +35,7 @@ if( ${BUILD_GROUP} STREQUAL "game" ) # everything what you need to run base game
 	add_subdirectory( "vphysics" )
 	add_subdirectory( "vstdlib" )
 	add_subdirectory( "vtf" )
-elseif( ${BUILD_GROUP} STREQUAL "linux_dedicated" ) # linux-only dedicated server (//linux/)
+elseif( ${BUILD_GROUP} STREQUAL "dedicated" ) # dedicated server (SWDS)
 	add_subdirectory( "dedicated" )
 	add_subdirectory( "dlls" )
 	add_subdirectory( "engine" )

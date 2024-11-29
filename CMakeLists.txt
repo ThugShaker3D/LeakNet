@@ -29,7 +29,7 @@ set( CMAKE_CXX_VISIBILITY_PRESET default ) #hidden # @TODO(SanyaSho): Linux supp
 set_property( GLOBAL PROPERTY USE_FOLDERS ON )
 
 set( BUILD_GROUP "game" CACHE STRING "Build Group" )
-set_property( CACHE BUILD_GROUP PROPERTY STRINGS "game" "linux_dedicated" "everything" ) # should be same as in //cmake/groups.cmake
+set_property( CACHE BUILD_GROUP PROPERTY STRINGS "game" "dedicated" "everything" ) # should be same as in //cmake/groups.cmake
 
 
 set( SRCDIR "${CMAKE_CURRENT_LIST_DIR}" )
