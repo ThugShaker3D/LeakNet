@@ -79,7 +79,11 @@ const char CGame::CLASSNAME[] = "Valve001";
 
 void CGame::SleepUntilInput( int time )
 {
+#if defined( LINUX )
 	sleep(time);
+#else
+	Sleep(time*1000); // sleep on WIN32 takes milliseconds when sleep on posix takes seconds
+#endif
 }
 
 bool CGame::CreateGameWindow( void )

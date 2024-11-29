@@ -63,7 +63,7 @@ option( DEDICATED "Build dedicated" OFF )
 message( STATUS "DEDICATED: ${DEDICATED}" )
 if( DEDICATED )
 	set( IS_DEDICATED 1 )
-	set( BUILD_GROUP "linux_dedicated" )
+	set( BUILD_GROUP "dedicated" )
 endif()
 
 option( BUILD_64BIT "64 bit build of engine" OFF )
