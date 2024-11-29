@@ -296,8 +296,6 @@ void CDemoUIPanel::OnLoad()
 	}
 }
 
-const char *COM_FileExtension (const char *in);
-
 void CDemoUIPanel::OnFileSelected( char const *fullpath )
 {
 	if ( !fullpath || !fullpath[ 0 ] )
@@ -306,7 +304,7 @@ void CDemoUIPanel::OnFileSelected( char const *fullpath )
 	char relativepath[ 512 ];
 	g_pFileSystem->FullPathToRelativePath( fullpath, relativepath );
 
-	if ( Q_strcasecmp( COM_FileExtension( relativepath ), "dem" ) )
+	if ( Q_strcasecmp( V_GetFileExtension( relativepath ), "dem" ) )
 	{
 		return;
 	}

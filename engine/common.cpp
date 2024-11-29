@@ -682,28 +682,6 @@ char *COM_SkipPath (char *pathname)
 
 
 /*
-============
-COM_FileExtension
-============
-*/
-const char *COM_FileExtension (const char *in)
-{
-	static char exten[8];
-	int             i;
-
-	while (*in && *in != '.')
-		in++;
-	if (!*in)
-		return "";
-	in++;
-	for (i=0 ; i<7 && *in ; i++,in++)
-		exten[i] = *in;
-	exten[i] = 0;
-	return exten;
-}
-
-
-/*
 ==============
 COM_Parse
 
