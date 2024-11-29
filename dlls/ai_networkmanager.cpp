@@ -1298,7 +1298,7 @@ void CAI_NetworkEditTools::DrawEditInfoOverlay(void)
 		Q_snprintf(nodeTypeTxt,sizeof(nodeTypeTxt),"  %s (l)", m_bLinkEditMode ? "Links":"Nodes");
 		Q_snprintf(editTypeTxt,sizeof(editTypeTxt),"  %s (m)", m_bAirEditMode  ? "Air":"Ground");
 		Q_snprintf(outTxt2,sizeof(outTxt2),"Editing:\n%s\n%s", editTypeTxt,nodeTypeTxt);
-		strncat(outTxt,outTxt2,sizeof(outTxt));
+		Q_strncat(outTxt,outTxt2,sizeof(outTxt),COPY_ALL_CHARACTERS);
 
 		// Print in red if network needs rebuilding
 		if (m_debugNetOverlays & bits_debugNeedRebuild)

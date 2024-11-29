@@ -33,7 +33,7 @@
 #include	"animation.h"
 #include	"IEffects.h"
 #include	"vstdlib/random.h"
-#include "ai_baseactor.h"
+#include	"ai_baseactor.h"
 
 //=========================================================
 // Monster's Anim Events Go Here
@@ -95,7 +95,7 @@ void CNPC_GMan :: HandleAnimEvent( animevent_t *pEvent )
 //=========================================================
 int CNPC_GMan :: GetSoundInterests ( void )
 {
-	return	NULL;
+	return	SOUND_NONE;
 }
 
 //=========================================================

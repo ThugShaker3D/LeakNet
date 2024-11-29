@@ -157,7 +157,7 @@ DECLARE_FIELD_SIZE( FIELD_INTERVAL,		2 * sizeof( float) )  // NOTE:  Must match 
 
 // INPUTS
 #define DEFINE_INPUT( type, name, fieldtype, inputname ) { fieldtype, #name, { offsetof(type, name), 0 }, 1, FTYPEDESC_INPUT | FTYPEDESC_SAVE | FTYPEDESC_KEY,	inputname, NULL, NULL, NULL, sizeof( ((type *)0)->name ) }
-#define DEFINE_INPUTFUNC( type, fieldtype, inputname, inputfunc ) { fieldtype, #inputfunc, { NULL, NULL }, 1, FTYPEDESC_INPUT, inputname, NULL, static_cast <inputfunc_t> (&type::inputfunc) }
+#define DEFINE_INPUTFUNC( type, fieldtype, inputname, inputfunc ) { fieldtype, #inputfunc, { 0, 0 }, 1, FTYPEDESC_INPUT, inputname, NULL, static_cast <inputfunc_t> (&type::inputfunc) }
 
 // OUTPUTS
 // the variable 'name' MUST BE derived from CBaseOutput
@@ -167,7 +167,7 @@ extern ISaveRestoreOps *eventFuncs;
 #define DEFINE_OUTPUT( type, name, outputname )	{ FIELD_CUSTOM, #name, { offsetof(type,name), 0 }, 1, FTYPEDESC_OUTPUT | FTYPEDESC_SAVE | FTYPEDESC_KEY, outputname, eventFuncs }
 
 // replaces EXPORT table for portability and non-DLL based systems (xbox)
-#define DEFINE_FUNCTION_RAW( type, function, func_type )			{ FIELD_VOID, #type #function, { NULL, NULL }, 1, FTYPEDESC_FUNCTIONTABLE, NULL, NULL, (inputfunc_t)((func_type)(&type::function)) }
+#define DEFINE_FUNCTION_RAW( type, function, func_type )			{ FIELD_VOID, #type #function, { 0, 0 }, 1, FTYPEDESC_FUNCTIONTABLE, NULL, NULL, (inputfunc_t)((func_type)(&type::function)) }
 #define DEFINE_FUNCTION( type, function )			DEFINE_FUNCTION_RAW( type, function, inputfunc_t )
 
 #define FTYPEDESC_GLOBAL			0x0001		// This field is masked for global entity save/restore

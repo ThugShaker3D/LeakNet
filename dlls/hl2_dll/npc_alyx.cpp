@@ -15,6 +15,7 @@
 #include	"ai_hull.h"
 #include	"ai_basehumanoid.h"
 #include	"npc_alyx.h"
+#include	"soundent.h"
 
 
 LINK_ENTITY_TO_CLASS( npc_alyx, CNPC_Alyx );
@@ -55,7 +56,7 @@ void CNPC_Alyx :: HandleAnimEvent( animevent_t *pEvent )
 //=========================================================
 int CNPC_Alyx :: GetSoundInterests ( void )
 {
-	return	NULL;
+	return	SOUND_NONE;
 }
 
 //=========================================================

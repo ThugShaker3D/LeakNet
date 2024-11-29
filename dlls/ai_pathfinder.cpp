@@ -1059,7 +1059,7 @@ AI_Waypoint_t *CAI_Pathfinder::BuildRadialRoute(const Vector &vStartPos, const V
 		vNextPos.x		+= flRadius * fCos;
 		vNextPos.y		+= flRadius * fSin;
 
-		pNextRoute = BuildLocalRoute(vLastPos,vNextPos,NULL,NULL, NO_NODE, bAirRoute ? bits_BUILD_FLY : bits_BUILD_GROUND, goalTolerance);
+		pNextRoute = BuildLocalRoute(vLastPos, vNextPos, NULL, 0, NO_NODE, bAirRoute ? bits_BUILD_FLY : bits_BUILD_GROUND, goalTolerance);
 		if (!pNextRoute)
 		{
 			// Mark last node as the goal

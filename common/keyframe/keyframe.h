@@ -39,7 +39,7 @@ IPositionInterpolator* Motion_GetPositionInterpolator( int interpNum );
 
 // Rotation interpolators.
 int Motion_GetNumberOfRotationInterpolators( void );
-bool Motion_GetRotationInterpolatorDetails( int rotInterpNum, char **outName, int *outMinKeyReq, int *outMaxKeyReq );
+bool Motion_GetRotationInterpolatorDetails( int rotInterpNum, const char **outName, int *outMinKeyReq, int *outMaxKeyReq );
 bool Motion_InterpolateRotation( float time, int interpFuncNum, Quaternion &outQuatRotation );
 bool Motion_SetKeyAngles( int keyNum, Quaternion &quatAngles );
 

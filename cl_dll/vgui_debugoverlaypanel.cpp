@@ -105,7 +105,7 @@ void CDebugOverlay::Paint()
 	OverlayText_t* pCurrText = debugoverlay->GetFirst();
 	while (pCurrText) 
 	{
-		if ( (pCurrText->text != NULL) != NULL )
+		if ( pCurrText->text != NULL )
 		{
 			// --------------
 			// Draw the text

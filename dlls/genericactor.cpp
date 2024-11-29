@@ -24,6 +24,7 @@
 #include "tier1/strtools.h"
 #include "vstdlib/random.h"
 #include "engine/IEngineSound.h"
+#include "soundent.h"
 
 // For holograms, make them not solid so the player can walk through them
 #define	SF_GENERICNPC_NOTSOLID					4 
@@ -89,7 +90,7 @@ void CGenericActor :: HandleAnimEvent( animevent_t *pEvent )
 //=========================================================
 int CGenericActor :: GetSoundInterests ( void )
 {
-	return	NULL;
+	return	SOUND_NONE;
 }
 
 //=========================================================
