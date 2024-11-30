@@ -119,7 +119,7 @@ void ExtractFileBase (const char *path, char *dest, int destSize)
 	*dest = 0;
 }
 
-OptimizedModel::FileHeader_t *LoadVtxHdr(  char *pFilename )
+OptimizedModel::FileHeader_t *LoadVtxHdr( const char *pFilename )
 {
 	int len;
 
@@ -149,7 +149,7 @@ OptimizedModel::FileHeader_t *LoadVtxHdr(  char *pFilename )
 }
 
 //studiohdr_t *LoadSudioHdr( char *pFilename )
-studiohdr_v36_t *LoadSudioHdr(char *pFilename)
+studiohdr_v36_t *LoadSudioHdr( const char *pFilename )
 {
 	int len;
 
@@ -295,7 +295,7 @@ protected:
 };
 
 //bool GenerateQCFile2836( studiohdr_t *pStudioHdr )
-bool GenerateQCFile2836(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr, char *pFilename)
+bool GenerateQCFile2836( studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr, const char *pFilename )
 {
 	char pFullNameExt[MAX_PATH];
 	strncpy( pFullNameExt, pStudioHdr->name, sizeof( pFullNameExt ) );
@@ -776,7 +776,7 @@ void TriStripToTriList(
 }
 
 //bool GenerateReferenceSMD3136( studiohdr_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr )
-bool GenerateReferenceSMD3136(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr)
+bool GenerateReferenceSMD3136( studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr )
 {
 	LogPrintf("numtextures: %i\r\n", pStudioHdr->numtextures);
 	for (int i = 0; i < pStudioHdr->numtextures; i++)
@@ -964,9 +964,9 @@ bool GenerateReferenceSMD3136(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileH
 // Purpose: return a sub frame rotation for a single bone
 //-----------------------------------------------------------------------------
 //void CalcBoneQuaternion3136( const studiohdr_t *pStudioHdr, int frame, float s, 
-void CalcBoneQuaternion3136(const studiohdr_v36_t *pStudioHdr, int frame, float s,
+void CalcBoneQuaternion3136( const studiohdr_v36_t *pStudioHdr, int frame, float s,
 						//const mstudiobone_t *pbone, const mstudioanim_t *panim, Vector &pos )
-						const mstudiobone_t *pbone, const mstudioanim_t *panim, Quaternion &q)
+						const mstudiobone_t *pbone, const mstudioanim_t *panim, Quaternion &q )
 {
 
 	int					j, k;
@@ -1136,7 +1136,7 @@ void CalcBonePosition3136(const studiohdr_v36_t *pStudioHdr, int frame, float s,
 //-----------------------------------------------------------------------------
 //static void CalcRotations3136( const studiohdr_t *pStudioHdr,	Vector *pos, Vector *pos2, 
 //static void CalcRotations3136(const studiohdr_v36_t *pStudioHdr, Vector *pos, Vector *pos2,
-static void CalcRotations3136(const studiohdr_v36_t *pStudioHdr, Vector *pos, Quaternion *q,
+static void CalcRotations3136( const studiohdr_v36_t *pStudioHdr, Vector *pos, Quaternion *q,
 	//const mstudioseqdesc_t *pseqdesc,
 	const mstudioseqdesc_v36_t *pseqdesc,
 	const mstudioanimdesc_t *panimdesc, int setframe )
@@ -1167,7 +1167,7 @@ static void CalcRotations3136(const studiohdr_v36_t *pStudioHdr, Vector *pos, Qu
 }
 
 //bool GenerateAnimationSMD2836( studiohdr_t *pStudioHdr )
-bool GenerateAnimationSMD2836(studiohdr_v36_t *pStudioHdr)
+bool GenerateAnimationSMD2836( studiohdr_v36_t *pStudioHdr )
 {
 	for( int i = 0; i < pStudioHdr->numseq; i++ )
 	{
@@ -1232,7 +1232,7 @@ bool GenerateAnimationSMD2836(studiohdr_v36_t *pStudioHdr)
 
 /*
 //static mstudioanimdesc_t *GetAnimDesc( const studiohdr37_t *pStudioHdr, const int anim )
-static mstudioanimdesc_t *GetAnimDesc(const studiohdr_t *pStudioHdr, const int anim)
+static mstudioanimdesc_t *GetAnimDesc( const studiohdr_t *pStudioHdr, const int anim )
 {
 #ifdef aliengrey_v37
 	int group = (pStudioHdr->pAnimGroup( anim ))->group;
@@ -1290,7 +1290,7 @@ static void v37Convert(const mstudioseqdesc_t *pseqdesc, unsigned short anim[32]
 */
 
 //bool GenerateQCFile37( studiohdr37_t *pStudioHdr )
-bool GenerateQCFile37(studiohdr_t *pStudioHdr)
+bool GenerateQCFile37( studiohdr_t *pStudioHdr )
 {
 	char pFullNameExt[MAX_PATH];
 	strncpy( pFullNameExt, pStudioHdr->name, sizeof( pFullNameExt ) );
@@ -1588,7 +1588,7 @@ bool GenerateQCFile37(studiohdr_t *pStudioHdr)
 // VXP: Con_ColorPrintf
 
 //bool GenerateReferenceSMD37( studiohdr37_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr )
-bool GenerateReferenceSMD37(studiohdr_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr)
+bool GenerateReferenceSMD37( studiohdr_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr )
 {
 	for( int bodyPartID = 0; bodyPartID < pVtxHdr->numBodyParts; bodyPartID++ )
 	{
@@ -1680,7 +1680,7 @@ bool GenerateReferenceSMD37(studiohdr_t *pStudioHdr, OptimizedModel::FileHeader_
 // Purpose: return a sub frame rotation for a single bone
 //-----------------------------------------------------------------------------
 //void CalcBoneQuaternion37( const studiohdr37_t *pStudioHdr, int frame, float s, 
-void CalcBoneQuaternion37(const studiohdr_t *pStudioHdr, int frame, float s,
+void CalcBoneQuaternion37( const studiohdr_t *pStudioHdr, int frame, float s,
 						const mstudiobone_t *pbone, const mstudioanim_t *panim, Vector &pos )
 {
 
@@ -1828,7 +1828,7 @@ void CalcBonePosition37(const studiohdr_t *pStudioHdr, int frame, float s,
 // Purpose:
 //-----------------------------------------------------------------------------
 //static void CalcRotations37( const studiohdr37_t *pStudioHdr,	Vector *pos, Vector *pos2, 
-static void CalcRotations37(const studiohdr_t *pStudioHdr, Vector *pos, Vector *pos2,
+static void CalcRotations37( const studiohdr_t *pStudioHdr, Vector *pos, Vector *pos2,
 	//const mstudioseqdesc37_t *pseqdesc,
 	const mstudioseqdesc_t *pseqdesc,
 	const mstudioanimdesc_t *panimdesc, int setframe )
@@ -1857,7 +1857,7 @@ static void CalcRotations37(const studiohdr_t *pStudioHdr, Vector *pos, Vector *
 }
 
 //bool GenerateAnimationSMD37( studiohdr37_t *pStudioHdr )
-bool GenerateAnimationSMD37(studiohdr_t *pStudioHdr)
+bool GenerateAnimationSMD37( studiohdr_t *pStudioHdr )
 {
 	for( int i = 0; i < pStudioHdr->numseq; i++ )
 	{
@@ -1953,7 +1953,7 @@ struct mstudiomodel2830_t
 };
 
 //bool GenerateReferenceSMD2830( studiohdr_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr )
-bool GenerateReferenceSMD2830(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr)
+bool GenerateReferenceSMD2830( studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr )
 {
 	for( int bodyPartID = 0; bodyPartID < pVtxHdr->numBodyParts; bodyPartID++ )
 	{
@@ -2059,7 +2059,7 @@ int GetOrAddPixeltoPallet( rgbdata8b_t pRgbData, RGBQUAD *Palette )
 	return colorid;
 }
 
-bool SaveBMP8( char *pImageName )
+bool SaveBMP8( const char *pImageName )
 {
 	BITMAPFILEHEADER bfh;
 	memset( &bfh, 0, sizeof( BITMAPFILEHEADER ) );
@@ -2141,7 +2141,7 @@ bool SaveBMP8( char *pImageName )
 	return true;
 }
 
-bool SaveBMP24( char *pImageName )
+bool SaveBMP24( const char *pImageName )
 {
 	BITMAPFILEHEADER bfh;
 	memset( &bfh, 0, sizeof( BITMAPFILEHEADER ) );
@@ -2206,7 +2206,7 @@ bool SaveBMP24( char *pImageName )
 }
 
 //bool CopyTextureFiles2836( studiohdr_t *pStudioHdr )
-bool CopyTextureFiles2836(studiohdr_v36_t *pStudioHdr)
+bool CopyTextureFiles2836( studiohdr_v36_t *pStudioHdr )
 {
 	char pAppDir[MAX_PATH];
 	memset( pAppDir, 0, sizeof(pAppDir) );
@@ -2275,7 +2275,7 @@ bool CopyTextureFiles2836(studiohdr_v36_t *pStudioHdr)
 
 
 //bool CopyTextureFiles37( studiohdr37_t *pStudioHdr )
-bool CopyTextureFiles37(studiohdr_t *pStudioHdr)
+bool CopyTextureFiles37( studiohdr_t *pStudioHdr )
 {
 	char pAppDir[MAX_PATH];
 	memset( pAppDir, 0, sizeof(pAppDir) );
@@ -2406,6 +2406,12 @@ int main( int argc, char **argv )
 //	studiohdr_t *pStudioHdr = LoadSudioHdr( pFilename );
 	studiohdr_v36_t *pStudioHdr = LoadSudioHdr( pFilename );
 	OptimizedModel::FileHeader_t *pVtxHdr = LoadVtxHdr( pFilename );
+
+	if( !pStudioHdr || !pVtxHdr )
+	{
+		LogPrintf( "Failed to load model: %s\r\n", pFilename );
+		return 0;
+	}
 
 	LogPrintf( "Load model: %s\r\n", pStudioHdr->name );
 
