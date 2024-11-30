@@ -636,25 +636,6 @@ int CExpression::UndoCurrent( void )
 	return m_nUndoCurrent;
 }
 
-static char *COM_BinPrintf( unsigned char *buf, int nLen )
-{
-	static char szReturn[4096];
-	unsigned char c;
-	char szChunk[10];
-	int i;
-
-	memset(szReturn, 0, sizeof( szReturn ) );
-
-	for (i = 0; i < nLen; i++)
-	{
-		c = (unsigned char)buf[i];
-		sprintf(szChunk, "%02x", c);
-		strcat(szReturn, szChunk);
-	}
-
-	return szReturn;
-}
-
 //-----------------------------------------------------------------------------
 // Purpose: 
 // Output : const char
@@ -678,9 +659,9 @@ const char *CExpression::GetBitmapCheckSum( void )
 	CRC32_Final( &crc );
 
 	// Create string name out of binary data
-	static char filename[ 512 ];
-	sprintf( filename, "%s", COM_BinPrintf( (unsigned char *)&crc, 4 ) );
-	return filename;
+	static char hex[ 32 ];
+	Q_binarytohex( (byte *)&crc, sizeof( crc ), hex, sizeof( hex ) );
+	return hex;
 }
 
 //-----------------------------------------------------------------------------

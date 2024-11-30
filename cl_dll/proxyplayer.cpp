@@ -321,31 +321,6 @@ bool CPlayerLogoProxy::Init( IMaterial *pMaterial, KeyValues *pKeyValues )
 	return true;
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-// Input  : *buf - 
-//			nLen - 
-// Output : static char
-//-----------------------------------------------------------------------------
-char *COM_BinPrintf( unsigned char *buf, int nLen )
-{
-	static char szReturn[4096];
-	unsigned char c;
-	char szChunk[10];
-	int i;
-
-	Q_memset(szReturn, 0, sizeof( szReturn ) );
-
-	for (i = 0; i < nLen; i++)
-	{
-		c = (unsigned char)buf[i];
-		Q_snprintf(szChunk, sizeof( szChunk ), "%02x", c);
-		Q_strncat(szReturn, szChunk, sizeof(szReturn), COPY_ALL_CHARACTERS);
-	}
-
-	return szReturn;
-}
-
 void CPlayerLogoProxy::OnBind( void *pC_BaseEntity )
 {
 	// Decal's are bound with the player index as the passed in paramter
@@ -378,9 +353,11 @@ void CPlayerLogoProxy::OnBind( void *pC_BaseEntity )
 	int lookup = m_Logos.Find( logo );
 	if ( lookup == m_Logos.InvalidIndex() )
 	{
+		char binfilename[ 512 ];
+		Q_binarytohex( (byte *)&info.logo, 4, binfilename, sizeof( binfilename ) );
+
 		char crcfilename[ 512 ];
-		Q_snprintf( crcfilename, sizeof( crcfilename ), "decals/downloads/%s",
-			COM_BinPrintf( (byte *)&info.logo, 4 ) );
+		Q_snprintf( crcfilename, sizeof( crcfilename ), "decals/downloads/%s", binfilename );
 
 		bool found;
 		texture = materials->FindTexture( crcfilename, &found, false );

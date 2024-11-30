@@ -68,8 +68,6 @@ void C_TEPlayerDecal::Precache( void )
 	m_pDecals = cvar->FindVar( "r_decals" );
 }
 
-char *COM_BinPrintf( unsigned char *buf, int nLen );
-
 //-----------------------------------------------------------------------------
 // Purpose: 
 // Input  : filter - 
@@ -99,10 +97,12 @@ void TE_PlayerDecal( IRecipientFilter& filter, float delay,
 	if ( !found )
 		return;
 
+	char binfilename[ 512 ];
+	Q_binarytohex( (byte *)&info.logo, sizeof( info.logo ), binfilename, sizeof( binfilename ) );
+
 	// See if logo has been downloaded.
 	char texname[ 512 ];
-	Q_snprintf( texname, sizeof( texname ), "decals/downloads/%s",
-		COM_BinPrintf( (byte *)&info.logo, 4 ) );
+	Q_snprintf( texname, sizeof( texname ), "decals/downloads/%s", binfilename );
 
 	ITexture *texture = materials->FindTexture( texname, &found );
 	if ( !found ) 
