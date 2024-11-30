@@ -111,11 +111,12 @@ void SV_ParseSendLogo( client_t *cl )
 		return;
 	}
 
+	char binfilename[ 512 ];
+	Q_binarytohex( (byte *)&crc, 4, binfilename, sizeof( binfilename ) );
+
 	// Find file and send it
 	char crcfilename[ 512 ];
-
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf",
-		COM_BinPrintf( (byte *)&crc, 4 ) );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", binfilename );
 
 	if ( g_pFileSystem->FileExists( crcfilename ) )
 	{

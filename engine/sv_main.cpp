@@ -1677,7 +1677,7 @@ int SV_CheckKeyInfo( netadr_t *adr, char *protinfo, unsigned short *port, int *p
 	s = Info_ValueForKey( protinfo, "tablecrc" );
 	if ( Q_strlen( s ) > 0 )
 	{
-		 COM_HexConvert( s, 8, (byte *)&sendtable_crc );
+		Q_hextobinary( s, 8, (byte *)&sendtable_crc, sizeof( sendtable_crc ) );
 	}
 
 	/*
@@ -1710,15 +1710,17 @@ void SV_CheckLogoFile( char *protinfo )
 	}
 	else
 	{
-		COM_HexConvert( s, 8, (byte *)&host_client->logo );
+		Q_hextobinary( s, 8, (byte *)&host_client->logo, sizeof( host_client->logo ) );
 	}
 
+	char binfilename[ 512 ];
+	Q_binarytohex( (byte *)&host_client->logo, 4, binfilename, sizeof( binfilename ) );
+
 	char crcfilename[ 512 ];
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf",
-		COM_BinPrintf( (byte *)&host_client->logo, 4 ) );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", binfilename );
 
 	// Make sure other clients get told about the logo for this player
-	Info_SetValueForStarKey( host_client->userinfo, "*logo", COM_BinPrintf( (byte *)&host_client->logo, 4 ), sizeof( host_client->userinfo ) );
+	Info_SetValueForStarKey( host_client->userinfo, "*logo", binfilename, sizeof( host_client->userinfo ) );
 
 	// See if the logo is resident in the server's cache
 	if ( g_pFileSystem->FileExists( crcfilename ) )
@@ -2648,9 +2650,11 @@ void SV_SendLogo( CRC32_t& logoCRC )
 {
 	SV_PruneRequestList();
 
+	char binfilename[ 512 ];
+	Q_binarytohex( (byte *)&logoCRC, 4, binfilename, sizeof( binfilename ) );
+
 	char crcfilename[ 512 ];
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf",
-		COM_BinPrintf( (byte *)&logoCRC, 4 ) );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", binfilename );
 
 	// TODO:  Could recheck CRC of disk file here if we're paranoid
 
@@ -2695,9 +2699,11 @@ void SV_SendLogo( CRC32_t& logoCRC )
 //-----------------------------------------------------------------------------
 bool SV_ProcessIncomingLogo( client_t *cl, char *filename )
 {
+	char binfilename[ 512 ];
+	Q_binarytohex( (byte *)&cl->logo, 4, binfilename, sizeof( binfilename ) );
+
 	char crcfilename[ 512 ];
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf",
-		COM_BinPrintf( (byte *)&cl->logo, 4 ) );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", binfilename );
 
 	// It's not a logo file?
 	if ( Q_strcasecmp( filename, crcfilename ) )

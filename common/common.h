@@ -223,15 +223,6 @@ float MSG_ReadBitAngle( int numbits );
 
 #include "tier1/strtools.h"
 
-
-//============================================================================
-
-unsigned char COM_Nibble( char c );
-void COM_HexConvert( const char *pszInput, int nInputLength, unsigned char *pOutput );
-char *COM_BinPrintf( unsigned char *buf, int nLen );
-
-//============================================================================
-
 extern	char		com_token[1024];
 extern	qboolean	com_eof;
 
