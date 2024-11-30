@@ -16,7 +16,7 @@ extern CreateInterfaceFn physicsFactory;
 // including the material system, vgui, vgui surface, the file system.
 extern CreateInterfaceFn g_AppSystemFactory;
 
-
+void GetWindowNameFromGameDir( char *output, int outputBufferSize );
 
 void LoadEntityDLLs( const char *szBaseDir );
 void UnloadEntityDLLs( void );

@@ -870,6 +870,49 @@ void DLL_SetModKey( modinfo_t *pinfo, char *pkey, char *pvalue )
 	}
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: Parse liblist.gam to get current game name
+//-----------------------------------------------------------------------------
+void GetWindowNameFromGameDir( char *output, int outputBufferSize )
+{
+	FileHandle_t hLiblist = g_pFileSystem->Open( "scripts/" GAME_LIST_FILE, "rt" );
+
+	if( hLiblist )
+	{
+		char line[ 512 ];
+
+		while( !g_pFileSystem->EndOfFile( hLiblist ) )
+		{
+			*line = '\0';
+			g_pFileSystem->ReadLine( line, sizeof( line ) - 1, hLiblist );
+
+			if( !strnicmp( line, "game", 4 ) )
+			{
+				char *pszStart = strchr( line, '"' );
+
+				if( pszStart )
+				{
+					char *pszEnd = strchr( pszStart + 1, '"' );
+
+					if( pszEnd )
+					{
+						int uiLength = (pszEnd - pszStart);
+
+						if( ( uiLength - 1 ) < outputBufferSize )
+						{
+							strncpy( output, pszStart + 1, uiLength - 1 );
+							output[ uiLength - 1 ] = '\0';
+						}
+					}
+				}
+				break;
+			}
+		}
+
+		g_pFileSystem->Close( hLiblist );
+	}
+}
+
 //
 // Scan DLL directory, load all DLLs that conform to spec.
 //
