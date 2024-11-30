@@ -1156,8 +1156,7 @@ bool CPhysicsObject::IsFluid()
 
 static void InitObjectTemplate( IVP_Template_Real_Object &objectTemplate, int materialIndex, objectparams_t *pParams, bool isStatic )
 {
-	objectTemplate.mass = pParams->mass;
-	objectTemplate.mass = clamp( objectTemplate.mass, VPHYSICS_MIN_MASS, VPHYSICS_MAX_MASS );
+	objectTemplate.mass = clamp( pParams->mass, VPHYSICS_MIN_MASS, VPHYSICS_MAX_MASS );
 	
 	if ( materialIndex >= 0 )
 	{
@@ -1184,6 +1183,8 @@ static void InitObjectTemplate( IVP_Template_Real_Object &objectTemplate, int ma
 	// don't allow <=0 inertia!!!!
 	if ( inertia <= 0 )
 		inertia = 1.0;
+	if ( inertia > 1e14f )
+		inertia = 1e14f;
 
 	objectTemplate.rot_inertia.set(inertia, inertia, inertia);
 	objectTemplate.rot_speed_damp_factor.set(pParams->rotdamping, pParams->rotdamping, pParams->rotdamping);

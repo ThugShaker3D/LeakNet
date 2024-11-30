@@ -629,7 +629,7 @@ void CShadowController::AttachObject( void )
 	{
 		// VXP: Initial thing was a huge 1e15f! Why? IVP_Core::calc_calc() was struggling a big time about it.
 		// get_rot_inertia() returned inf! There was fucking huge numbers!
-		IVP_U_Float_Point ri( VPHYSICS_MAX_INERTIA, VPHYSICS_MAX_INERTIA, VPHYSICS_MAX_INERTIA );
+		IVP_U_Float_Point ri( 1e14f, 1e14f, 1e14f );
 		pCore->set_rotation_inertia( &ri );
 	}
 	if ( !m_allowPhysicsMovement )
