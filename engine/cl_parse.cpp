@@ -484,12 +484,12 @@ void CL_CheckForLogo( CRC32_t& crc )
 	}
 
 	// Make hex string from our CRC32_t
-	char binfilename[ 512 ];
-	Q_binarytohex( (byte *)&crc, 4, binfilename, sizeof( binfilename ) );
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&crc, sizeof( crc ), hex, sizeof( hex ) );
 
 	// See if we already have this logo in our cache...
 	char crcfilename[ 512 ];
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", binfilename );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", hex );
 
 	if ( g_pFileSystem->FileExists( crcfilename ) )
 	{
@@ -1812,12 +1812,12 @@ void CL_ParseSendLogo( void )
 	crc = (CRC32_t)MSG_ReadLong();
 
 	// Make hex string from our CRC32_t
-	char binfilename[ 512 ];
-	Q_binarytohex( (byte *)&crc, 4, binfilename, sizeof( binfilename ) );
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&crc, sizeof( crc ), hex, sizeof( hex ) );
 
 	// Find file and send it
 	char crcfilename[ 512 ];
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", binfilename );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", hex );
 
 	// We don't have it, so just ignore
 	if ( !g_pFileSystem->FileExists( crcfilename ) )

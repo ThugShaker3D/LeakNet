@@ -353,11 +353,11 @@ void CPlayerLogoProxy::OnBind( void *pC_BaseEntity )
 	int lookup = m_Logos.Find( logo );
 	if ( lookup == m_Logos.InvalidIndex() )
 	{
-		char binfilename[ 512 ];
-		Q_binarytohex( (byte *)&info.logo, 4, binfilename, sizeof( binfilename ) );
+		char hex[ 32 ];
+		Q_binarytohex( (byte *)&info.logo, sizeof( info.logo ), hex, sizeof( hex ) );
 
 		char crcfilename[ 512 ];
-		Q_snprintf( crcfilename, sizeof( crcfilename ), "decals/downloads/%s", binfilename );
+		Q_snprintf( crcfilename, sizeof( crcfilename ), "decals/downloads/%s", hex );
 
 		bool found;
 		texture = materials->FindTexture( crcfilename, &found, false );

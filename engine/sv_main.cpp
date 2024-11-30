@@ -1713,14 +1713,14 @@ void SV_CheckLogoFile( char *protinfo )
 		Q_hextobinary( s, 8, (byte *)&host_client->logo, sizeof( host_client->logo ) );
 	}
 
-	char binfilename[ 512 ];
-	Q_binarytohex( (byte *)&host_client->logo, 4, binfilename, sizeof( binfilename ) );
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&host_client->logo, sizeof( host_client->logo ), hex, sizeof( hex ) );
 
 	char crcfilename[ 512 ];
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", binfilename );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", hex );
 
 	// Make sure other clients get told about the logo for this player
-	Info_SetValueForStarKey( host_client->userinfo, "*logo", binfilename, sizeof( host_client->userinfo ) );
+	Info_SetValueForStarKey( host_client->userinfo, "*logo", hex, sizeof( host_client->userinfo ) );
 
 	// See if the logo is resident in the server's cache
 	if ( g_pFileSystem->FileExists( crcfilename ) )
@@ -2650,11 +2650,11 @@ void SV_SendLogo( CRC32_t& logoCRC )
 {
 	SV_PruneRequestList();
 
-	char binfilename[ 512 ];
-	Q_binarytohex( (byte *)&logoCRC, 4, binfilename, sizeof( binfilename ) );
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&logoCRC, sizeof( logoCRC ), hex, sizeof( hex ) );
 
 	char crcfilename[ 512 ];
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", binfilename );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", hex );
 
 	// TODO:  Could recheck CRC of disk file here if we're paranoid
 
@@ -2699,11 +2699,11 @@ void SV_SendLogo( CRC32_t& logoCRC )
 //-----------------------------------------------------------------------------
 bool SV_ProcessIncomingLogo( client_t *cl, char *filename )
 {
-	char binfilename[ 512 ];
-	Q_binarytohex( (byte *)&cl->logo, 4, binfilename, sizeof( binfilename ) );
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&cl->logo, sizeof( cl->logo ), hex, sizeof( hex ) );
 
 	char crcfilename[ 512 ];
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", binfilename );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", hex );
 
 	// It's not a logo file?
 	if ( Q_strcasecmp( filename, crcfilename ) )

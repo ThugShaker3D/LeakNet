@@ -1082,11 +1082,11 @@ void CL_CheckLogoFile( char *protinfo, int length )
 	CRC32_t crc;
 	CRC_File( &crc, logotexture );
 
-	char binfilename[ 512 ];
-	Q_binarytohex( (byte *)&crc, 4, binfilename, sizeof( binfilename ) );
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&crc, sizeof( crc ), hex, sizeof( hex ) );
 
 	char crcfilename[ 512 ];
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", binfilename );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", hex );
 
 	if ( !g_pFileSystem->FileExists( crcfilename ) )
 	{
@@ -1107,7 +1107,7 @@ void CL_CheckLogoFile( char *protinfo, int length )
 	// FIXME: Validate the .vtf file!!!
 
 	// Send the CRC of the logo file
-	Info_SetValueForKey( protinfo, "logo", binfilename, length );
+	Info_SetValueForKey( protinfo, "logo", hex, length );
 }
 
 //-----------------------------------------------------------------------------
@@ -1125,10 +1125,10 @@ void CL_CheckSendTableCRC( char *protinfo, int length )
 		return;
 	}
 
-	char binfilename[ 512 ];
-	Q_binarytohex( (byte *)&crc, 4, binfilename, sizeof( binfilename ) );
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&crc, sizeof( crc ), hex, sizeof( hex ) );
 
-	Info_SetValueForKey( protinfo, "tablecrc", binfilename, length );
+	Info_SetValueForKey( protinfo, "tablecrc", hex, length );
 }
 
 //-----------------------------------------------------------------------------
