@@ -94,9 +94,11 @@ IStudioPhysics *LoadPhysics( studiohdr_t *pstudiohdr, const char *pFilename )
 void CStudioPhysics::Load( studiohdr_t *pstudiohdr, const char *pFilename )
 {
 	char phyName[512];
-	SetExtension( phyName, pFilename, ".PHY" );
-	FILE *fp = fopen( phyName, "rb" );
+	V_strcpy_safe( phyName, pFilename );
 
+	Q_SetExtension( phyName, ".phy", sizeof( phyName ) );
+
+	FILE *fp = fopen( phyName, "rb" );
 	if ( !fp )
 		return;
 

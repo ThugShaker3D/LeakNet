@@ -2088,7 +2088,8 @@ void WriteCollisionModel( long checkSum )
 			printf("Collision model volume %.2f in^3\n", volume );
 		}
 
-		SetExtension( filename, filename, ".phy" );
+		Q_SetExtension( filename, ".phy", sizeof( filename ) );
+
 		FILE *fp = fopen( filename, "wb" );
 		if ( fp )
 		{

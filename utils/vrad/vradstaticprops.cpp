@@ -389,12 +389,15 @@ bool LoadStudioModel( char const* pModelName, CUtlBuffer& buf )
 bool LoadStudioCollisionModel( char const* pModelName, CUtlBuffer& buf )
 {
 	char tmp[1024];
-	SetExtension( tmp, pModelName, ".phy" );
+	V_strcpy_safe( tmp, pModelName );
+
+	Q_SetExtension( tmp, ".phy", sizeof( tmp ) );
+
 	// No luck, gotta build it	
 	// Construct the file name...
 	char const* pFileNameModDir = ConstructFileName( tmp, gamedir );
 	char const *pFileNameBaseGameDir = ConstructFileName( tmp, basegamedir );
-	if (!LoadFile( pFileNameModDir, buf ))
+	if ( !LoadFile( pFileNameModDir, buf ) )
 	{
 		if ( !LoadFile( pFileNameBaseGameDir, buf ) )
 		{

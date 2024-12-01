@@ -156,7 +156,6 @@ unsigned short CRC_Value(unsigned short crcvalue);
 
 void	CreatePath (char *path);
 void	QCopyFile (char *from, char *to);
-void SetExtension( char *pOut, const char *pFileName, const char *pExt );
 
 extern	qboolean		archive;
 extern	char			archivedir[1024];
