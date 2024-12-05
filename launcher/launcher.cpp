@@ -401,12 +401,6 @@ extern "C" __declspec(dllexport) int LauncherMain( HINSTANCE hInstance, HINSTANC
 	// Hook the debug output stuff.
 	SpewOutputFunc( LauncherDefaultSpewFunc );
 
-	// Quickly check the hardware key, essentially a warning shot.  
-	if( !Plat_VerifyHardwareKeyPrompt() )
-	{
-		return -1;
-	}
-
 	// Start VCR mode?
 	const char *filename;
 	CommandLine()->CreateCmdLine( g_pVCR->Hook_GetCommandLine() );

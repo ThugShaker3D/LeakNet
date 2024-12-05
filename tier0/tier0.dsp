@@ -164,10 +164,6 @@ SOURCE=.\platform.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\security.cpp
-# End Source File
-# Begin Source File
-
 SOURCE=.\thread.cpp
 # End Source File
 # Begin Source File
