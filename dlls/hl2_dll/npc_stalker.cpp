@@ -98,26 +98,26 @@ enum SquadSlot_T
 
 BEGIN_DATADESC( CNPC_Stalker )
 
-	DEFINE_KEYFIELD( CNPC_Stalker,	m_eBeamPower,		FIELD_INTEGER,	"BeamPower" ),
-	DEFINE_FIELD( CNPC_Stalker,	m_vLaserDir,			FIELD_VECTOR),
-	DEFINE_FIELD( CNPC_Stalker,	m_vLaserTargetPos,		FIELD_POSITION_VECTOR),
-	DEFINE_FIELD( CNPC_Stalker,	m_fBeamEndTime,			FIELD_FLOAT),
-	DEFINE_FIELD( CNPC_Stalker,	m_fBeamRechargeTime,	FIELD_FLOAT),
-	DEFINE_FIELD( CNPC_Stalker,	m_fNextDamageTime,		FIELD_FLOAT),
-	DEFINE_FIELD( CNPC_Stalker,	m_bPlayingHitWall,		FIELD_FLOAT),
-	DEFINE_FIELD( CNPC_Stalker,	m_bPlayingHitFlesh,		FIELD_FLOAT),
-	DEFINE_FIELD( CNPC_Stalker,	m_pBeam,				FIELD_CLASSPTR),
-	DEFINE_FIELD( CNPC_Stalker,	m_pLightGlow,			FIELD_CLASSPTR),
-	DEFINE_FIELD( CNPC_Stalker,	m_flNextNPCThink,		FIELD_FLOAT),
-	DEFINE_FIELD( CNPC_Stalker,	m_pScriptedTarget,		FIELD_CLASSPTR),
-	DEFINE_FIELD( CNPC_Stalker,	m_vLaserCurPos,			FIELD_POSITION_VECTOR),
-	DEFINE_FIELD( CNPC_Stalker, m_flNextAttackSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Stalker, m_flNextBreatheSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Stalker, m_flNextScrambleSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Stalker, m_nextSmokeTime, FIELD_TIME ),
+	DEFINE_KEYFIELD( m_eBeamPower,		FIELD_INTEGER,	"BeamPower" ),
+	DEFINE_FIELD( m_vLaserDir,			FIELD_VECTOR),
+	DEFINE_FIELD( m_vLaserTargetPos,		FIELD_POSITION_VECTOR),
+	DEFINE_FIELD( m_fBeamEndTime,			FIELD_FLOAT),
+	DEFINE_FIELD( m_fBeamRechargeTime,	FIELD_FLOAT),
+	DEFINE_FIELD( m_fNextDamageTime,		FIELD_FLOAT),
+	DEFINE_FIELD( m_bPlayingHitWall,		FIELD_FLOAT),
+	DEFINE_FIELD( m_bPlayingHitFlesh,		FIELD_FLOAT),
+	DEFINE_FIELD( m_pBeam,				FIELD_CLASSPTR),
+	DEFINE_FIELD( m_pLightGlow,			FIELD_CLASSPTR),
+	DEFINE_FIELD( m_flNextNPCThink,		FIELD_FLOAT),
+	DEFINE_FIELD( m_pScriptedTarget,		FIELD_CLASSPTR),
+	DEFINE_FIELD( m_vLaserCurPos,			FIELD_POSITION_VECTOR),
+	DEFINE_FIELD( m_flNextAttackSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextBreatheSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextScrambleSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_nextSmokeTime, FIELD_TIME ),
 
 	// Function Pointers
-	DEFINE_THINKFUNC( CNPC_Stalker, StalkerThink ),
+	DEFINE_THINKFUNC( StalkerThink ),
 
 END_DATADESC()
 

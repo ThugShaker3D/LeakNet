@@ -55,10 +55,10 @@ private:
 
 
 BEGIN_SIMPLE_DATADESC( CSoundEnvelope )
-	DEFINE_FIELD( CSoundEnvelope, m_current, FIELD_FLOAT ),
-	DEFINE_FIELD( CSoundEnvelope, m_target, FIELD_FLOAT ),	
-	DEFINE_FIELD( CSoundEnvelope, m_rate, FIELD_FLOAT ),	
-	DEFINE_FIELD( CSoundEnvelope, m_forceupdate, FIELD_BOOLEAN ),	
+	DEFINE_FIELD( m_current, FIELD_FLOAT ),
+	DEFINE_FIELD( m_target, FIELD_FLOAT ),	
+	DEFINE_FIELD( m_rate, FIELD_FLOAT ),	
+	DEFINE_FIELD( m_forceupdate, FIELD_BOOLEAN ),	
 END_DATADESC()
 
 
@@ -260,9 +260,9 @@ private:
 
 BEGIN_SIMPLE_DATADESC( CCopyRecipientFilter )
 
-	DEFINE_FIELD( CCopyRecipientFilter, m_Flags, FIELD_INTEGER ),	
-	DEFINE_UTLVECTOR( CCopyRecipientFilter, m_Recipients, FIELD_EHANDLE ),
-	DEFINE_FIELD( CCopyRecipientFilter, m_hEnt, FIELD_EHANDLE ),	
+	DEFINE_FIELD( m_Flags, FIELD_INTEGER ),	
+	DEFINE_UTLVECTOR( m_Recipients, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hEnt, FIELD_EHANDLE ),	
 	
 END_DATADESC()
 
@@ -330,18 +330,18 @@ DEFINE_FIXEDSIZE_ALLOCATOR( CSoundPatch, 64, CMemoryPool::GROW_FAST );
 
 BEGIN_SIMPLE_DATADESC( CSoundPatch )
 
-	DEFINE_EMBEDDED( CSoundPatch, m_pitch ),
-	DEFINE_EMBEDDED( CSoundPatch, m_volume ),
-	DEFINE_FIELD( CSoundPatch, m_soundlevel, FIELD_INTEGER ),	
-	DEFINE_FIELD( CSoundPatch, m_shutdownTime, FIELD_TIME ),
-	DEFINE_FIELD( CSoundPatch, m_flLastTime, FIELD_TIME ),	
-	DEFINE_FIELD( CSoundPatch, m_iszSoundName, FIELD_STRING ),
-	DEFINE_FIELD( CSoundPatch, m_hEnt, FIELD_EHANDLE ),	
-	DEFINE_FIELD( CSoundPatch, m_entityChannel, FIELD_INTEGER ),	
-	DEFINE_FIELD( CSoundPatch, m_flags, FIELD_INTEGER ),	
-	DEFINE_FIELD( CSoundPatch, m_isPlaying, FIELD_INTEGER ),
-	DEFINE_FIELD( CSoundPatch, m_flScriptVolume, FIELD_FLOAT ),
-	DEFINE_EMBEDDED( CSoundPatch, m_Filter ),
+	DEFINE_EMBEDDED( m_pitch ),
+	DEFINE_EMBEDDED( m_volume ),
+	DEFINE_FIELD( m_soundlevel, FIELD_INTEGER ),	
+	DEFINE_FIELD( m_shutdownTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flLastTime, FIELD_TIME ),	
+	DEFINE_FIELD( m_iszSoundName, FIELD_STRING ),
+	DEFINE_FIELD( m_hEnt, FIELD_EHANDLE ),	
+	DEFINE_FIELD( m_entityChannel, FIELD_INTEGER ),	
+	DEFINE_FIELD( m_flags, FIELD_INTEGER ),	
+	DEFINE_FIELD( m_isPlaying, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flScriptVolume, FIELD_FLOAT ),
+	DEFINE_EMBEDDED( m_Filter ),
 
 	// Not saved, it's debug only
 //  DEFINE_FIELD( CSoundPatch, m_iszClassName, FIELD_STRING ),
@@ -613,12 +613,12 @@ BEGIN_SIMPLE_DATADESC( SoundCommand_t )
 
 // NOTE: This doesn't need to be saved, sound commands are saved right after the patch
 // they are associated with
-//	DEFINE_FIELD( SoundCommand_t, m_pPatch, FIELD_????? )
-	DEFINE_FIELD( SoundCommand_t, m_time, FIELD_TIME ),
-	DEFINE_FIELD( SoundCommand_t, m_deltaTime, FIELD_FLOAT ),	
-	DEFINE_FIELD( SoundCommand_t, m_command, FIELD_INTEGER ),	
-	DEFINE_FIELD( SoundCommand_t, m_value, FIELD_FLOAT ),	
-//	DEFINE_FIELD( SoundCommand_t, m_pNext, FIELD_????? )
+//	DEFINE_FIELD( m_pPatch, FIELD_????? )
+	DEFINE_FIELD( m_time, FIELD_TIME ),
+	DEFINE_FIELD( m_deltaTime, FIELD_FLOAT ),	
+	DEFINE_FIELD( m_command, FIELD_INTEGER ),	
+	DEFINE_FIELD( m_value, FIELD_FLOAT ),	
+//	DEFINE_FIELD( m_pNext, FIELD_????? )
 
 END_DATADESC()
 

@@ -38,7 +38,7 @@ LINK_ENTITY_TO_CLASS(obj_driver_machinegun, CObjectDriverMachinegun);
 PRECACHE_REGISTER(obj_driver_machinegun);
 
 BEGIN_PREDICTION_DATA( CObjectDriverMachinegun )
-	DEFINE_PRED_FIELD( CObjectDriverMachinegun, m_nAmmoCount, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_nAmmoCount, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
 END_PREDICTION_DATA()
 
 ConVar	obj_driver_machinegun_health( "obj_driver_machinegun_health","100", FCVAR_REPLICATED, "Driver's mounted machinegun health" );

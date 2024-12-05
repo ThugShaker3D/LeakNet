@@ -62,16 +62,16 @@ END_NETWORK_TABLE()
 
 BEGIN_PREDICTION_DATA( CWeaponRepairGun  )
 
-	DEFINE_PRED_FIELD( CWeaponRepairGun, m_bHealing, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CWeaponRepairGun, m_bAttacking, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CWeaponRepairGun, m_hHealingTarget, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_bHealing, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_bAttacking, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_hHealingTarget, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
 
-	DEFINE_FIELD( CWeaponRepairGun, m_flHealEffectLifetime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flHealEffectLifetime, FIELD_FLOAT ),
 
-//	DEFINE_PRED_FIELD( CWeaponRepairGun, m_pEmitter, FIELD_POINTER ),
-//	DEFINE_PRED_FIELD( CWeaponRepairGun, m_hParticleMaterial, FIELD_???,  ),
-//	DEFINE_PRED_FIELD( CWeaponRepairGun, m_PathParticleEvent, FIELD_???,  ),
-//	DEFINE_PRED_FIELD( CWeaponRepairGun, m_bPlayingSound, FIELD_BOOLEAN ),
+//	DEFINE_PRED_FIELD( m_pEmitter, FIELD_POINTER ),
+//	DEFINE_PRED_FIELD( m_hParticleMaterial, FIELD_???,  ),
+//	DEFINE_PRED_FIELD( m_PathParticleEvent, FIELD_???,  ),
+//	DEFINE_PRED_FIELD( m_bPlayingSound, FIELD_BOOLEAN ),
 
 END_PREDICTION_DATA()
 

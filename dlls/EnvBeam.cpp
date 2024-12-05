@@ -79,32 +79,32 @@ LINK_ENTITY_TO_CLASS( env_beam, CEnvBeam );
 
 BEGIN_DATADESC( CEnvBeam )
 
-	DEFINE_FIELD( CEnvBeam, m_active, FIELD_INTEGER ),
-	DEFINE_FIELD( CEnvBeam, m_spriteTexture, FIELD_INTEGER ),
+	DEFINE_FIELD( m_active, FIELD_INTEGER ),
+	DEFINE_FIELD( m_spriteTexture, FIELD_INTEGER ),
 
-	DEFINE_KEYFIELD( CEnvBeam, m_iszStartEntity, FIELD_STRING, "LightningStart" ),
-	DEFINE_KEYFIELD( CEnvBeam, m_iszEndEntity, FIELD_STRING, "LightningEnd" ),
-	DEFINE_KEYFIELD( CEnvBeam, m_life, FIELD_FLOAT, "life" ),
-	DEFINE_KEYFIELD( CEnvBeam, m_boltWidth, FIELD_FLOAT, "BoltWidth" ),
-	DEFINE_KEYFIELD( CEnvBeam, m_noiseAmplitude, FIELD_FLOAT, "NoiseAmplitude" ),
-	DEFINE_KEYFIELD( CEnvBeam, m_speed, FIELD_INTEGER, "TextureScroll" ),
-	DEFINE_KEYFIELD( CEnvBeam, m_restrike, FIELD_FLOAT, "StrikeTime" ),
-	DEFINE_KEYFIELD( CEnvBeam, m_iszSpriteName, FIELD_STRING, "texture" ),
-	DEFINE_KEYFIELD( CEnvBeam, m_frameStart, FIELD_INTEGER, "framestart" ),
-	DEFINE_KEYFIELD( CEnvBeam, m_radius, FIELD_FLOAT, "Radius" ),
-	DEFINE_KEYFIELD( CEnvBeam, m_TouchType, FIELD_INTEGER, "TouchType" ),
+	DEFINE_KEYFIELD( m_iszStartEntity, FIELD_STRING, "LightningStart" ),
+	DEFINE_KEYFIELD( m_iszEndEntity, FIELD_STRING, "LightningEnd" ),
+	DEFINE_KEYFIELD( m_life, FIELD_FLOAT, "life" ),
+	DEFINE_KEYFIELD( m_boltWidth, FIELD_FLOAT, "BoltWidth" ),
+	DEFINE_KEYFIELD( m_noiseAmplitude, FIELD_FLOAT, "NoiseAmplitude" ),
+	DEFINE_KEYFIELD( m_speed, FIELD_INTEGER, "TextureScroll" ),
+	DEFINE_KEYFIELD( m_restrike, FIELD_FLOAT, "StrikeTime" ),
+	DEFINE_KEYFIELD( m_iszSpriteName, FIELD_STRING, "texture" ),
+	DEFINE_KEYFIELD( m_frameStart, FIELD_INTEGER, "framestart" ),
+	DEFINE_KEYFIELD( m_radius, FIELD_FLOAT, "Radius" ),
+	DEFINE_KEYFIELD( m_TouchType, FIELD_INTEGER, "TouchType" ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CEnvBeam, StrikeThink ),
-	DEFINE_FUNCTION( CEnvBeam, UpdateThink ),
+	DEFINE_FUNCTION( StrikeThink ),
+	DEFINE_FUNCTION( UpdateThink ),
 
 	// Input functions
-	DEFINE_INPUTFUNC( CEnvBeam, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CEnvBeam, FIELD_VOID, "TurnOff", InputTurnOff ),
-	DEFINE_INPUTFUNC( CEnvBeam, FIELD_VOID, "Toggle", InputToggle ),
-	DEFINE_INPUTFUNC( CEnvBeam, FIELD_VOID, "StrikeOnce", InputStrikeOnce ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "StrikeOnce", InputStrikeOnce ),
 
-	DEFINE_OUTPUT( CEnvBeam, m_OnTouchedByEntity, "OnTouchedByEntity" ),
+	DEFINE_OUTPUT( m_OnTouchedByEntity, "OnTouchedByEntity" ),
 
 END_DATADESC()
 

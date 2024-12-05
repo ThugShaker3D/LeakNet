@@ -41,12 +41,12 @@ LINK_ENTITY_TO_CLASS(water_lod_control, CWaterLODControl);
 
 BEGIN_DATADESC( CWaterLODControl )
 
-	DEFINE_KEYFIELD( CWaterLODControl, m_flCheapWaterStartDistance, FIELD_FLOAT, "cheapwaterstartdistance" ),
-	DEFINE_KEYFIELD( CWaterLODControl, m_flCheapWaterEndDistance, FIELD_FLOAT, "cheapwaterenddistance" ),
+	DEFINE_KEYFIELD( m_flCheapWaterStartDistance, FIELD_FLOAT, "cheapwaterstartdistance" ),
+	DEFINE_KEYFIELD( m_flCheapWaterEndDistance, FIELD_FLOAT, "cheapwaterenddistance" ),
 
 	// Inputs
-	DEFINE_INPUT( CWaterLODControl,	m_flCheapWaterStartDistance,	FIELD_FLOAT, "SetCheapWaterStartDistance" ),
-	DEFINE_INPUT( CWaterLODControl,	m_flCheapWaterEndDistance,	FIELD_FLOAT, "SetCheapWaterEndDistance" ),
+	DEFINE_INPUT( m_flCheapWaterStartDistance,	FIELD_FLOAT, "SetCheapWaterStartDistance" ),
+	DEFINE_INPUT( m_flCheapWaterEndDistance,	FIELD_FLOAT, "SetCheapWaterEndDistance" ),
 
 END_DATADESC()
 

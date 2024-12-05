@@ -383,11 +383,11 @@ END_NETWORK_TABLE()
 
 BEGIN_PREDICTION_DATA( CWeaponTwoHandedContainer  )
 
-	DEFINE_PRED_FIELD( CWeaponTwoHandedContainer, m_hRightWeapon, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CWeaponTwoHandedContainer, m_hLeftWeapon, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_hRightWeapon, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_hLeftWeapon, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
 #if defined( CLIENT_DLL )
-	// DEFINE_FIELD( CWeaponTwoHandedContainer, m_hOldRightWeapon, FIELD_EHANDLE ),
-	// DEFINE_FIELD( CWeaponTwoHandedContainer, m_hOldLeftWeapon, FIELD_EHANDLE ),
+	// DEFINE_FIELD( m_hOldRightWeapon, FIELD_EHANDLE ),
+	// DEFINE_FIELD( m_hOldLeftWeapon, FIELD_EHANDLE ),
 #endif
 
 END_PREDICTION_DATA()

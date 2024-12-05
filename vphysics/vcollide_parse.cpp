@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "utlvector.h"
+
 #include "vcollide_parse_private.h"
 #include "physics_material.h"
 

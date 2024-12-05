@@ -18,14 +18,14 @@ LINK_ENTITY_TO_CLASS( info_player_teamspawn, CTeamSpawnPoint );
 BEGIN_DATADESC( CTeamSpawnPoint )
 
 	// keys
-	DEFINE_KEYFIELD( CTeamSpawnPoint, m_iDisabled, FIELD_INTEGER, "StartDisabled" ),
+	DEFINE_KEYFIELD( m_iDisabled, FIELD_INTEGER, "StartDisabled" ),
 
 	// input functions
-	DEFINE_INPUTFUNC( CTeamSpawnPoint, FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CTeamSpawnPoint, FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
 
 	// outputs
-	DEFINE_OUTPUT( CTeamSpawnPoint, m_OnPlayerSpawn, "OnPlayerSpawn" ),
+	DEFINE_OUTPUT( m_OnPlayerSpawn, "OnPlayerSpawn" ),
 
 END_DATADESC()
 
@@ -89,7 +89,7 @@ LINK_ENTITY_TO_CLASS( info_vehicle_groundspawn, CTeamVehicleSpawnPoint );
 BEGIN_DATADESC( CTeamVehicleSpawnPoint )
 
 	// outputs
-	DEFINE_OUTPUT( CTeamVehicleSpawnPoint, m_OnVehicleSpawn, "OnVehicleSpawn" ),
+	DEFINE_OUTPUT( m_OnVehicleSpawn, "OnVehicleSpawn" ),
 
 END_DATADESC()
 

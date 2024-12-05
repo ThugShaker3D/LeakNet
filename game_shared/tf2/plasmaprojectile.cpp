@@ -50,10 +50,10 @@ extern ConVar tf_knockdowntime;
 //-----------------------------------------------------------------------------
 BEGIN_DATADESC( CBasePlasmaProjectile )
 
-	DEFINE_FIELD( CBasePlasmaProjectile, m_flDamage, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDamage, FIELD_FLOAT ),
 
 	// Function Pointers
-	DEFINE_ENTITYFUNC( CBasePlasmaProjectile, MissileTouch ),
+	DEFINE_ENTITYFUNC( MissileTouch ),
 
 END_DATADESC()
 #endif
@@ -77,18 +77,18 @@ END_NETWORK_TABLE()
 
 BEGIN_PREDICTION_DATA_NO_BASE( CPlasmaProjectileShared )
 
-	DEFINE_PRED_FIELD_TOL( CPlasmaProjectileShared, m_vecSpawnPosition, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 0.125f ),
-	DEFINE_PRED_FIELD_TOL( CPlasmaProjectileShared, m_vTracerDir, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 0.01f ),
-	DEFINE_PRED_FIELD( CPlasmaProjectileShared, m_flSpawnTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CPlasmaProjectileShared, m_flDeathTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CPlasmaProjectileShared, m_flSpawnSpeed, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD_TOL( m_vecSpawnPosition, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 0.125f ),
+	DEFINE_PRED_FIELD_TOL( m_vTracerDir, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 0.01f ),
+	DEFINE_PRED_FIELD( m_flSpawnTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flDeathTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flSpawnSpeed, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
 
 END_PREDICTION_DATA()
 
 BEGIN_PREDICTION_DATA_NO_BASE( PositionHistory_t )
 
-	DEFINE_FIELD( PositionHistory_t, m_Position, FIELD_VECTOR ),
-	DEFINE_FIELD( PositionHistory_t, m_Time, FIELD_FLOAT ),
+	DEFINE_FIELD( m_Position, FIELD_VECTOR ),
+	DEFINE_FIELD( m_Time, FIELD_FLOAT ),
 
 END_PREDICTION_DATA()
 
@@ -115,19 +115,19 @@ PRECACHE_REGISTER(base_plasmaprojectile);
 
 BEGIN_PREDICTION_DATA( CBasePlasmaProjectile )
 
-	DEFINE_PRED_TYPEDESCRIPTION( CBasePlasmaProjectile, m_Shared, CPlasmaProjectileShared ),
+	DEFINE_PRED_TYPEDESCRIPTION( m_Shared, CPlasmaProjectileShared ),
 
-	DEFINE_PRED_FIELD( CBasePlasmaProjectile, m_vecAbsOrigin, FIELD_VECTOR, FTYPEDESC_PRIVATE | FTYPEDESC_OVERRIDE ),
-	DEFINE_PRED_FIELD( CBasePlasmaProjectile, m_vecVelocity, FIELD_VECTOR, FTYPEDESC_PRIVATE | FTYPEDESC_OVERRIDE ),
+	DEFINE_PRED_FIELD( m_vecAbsOrigin, FIELD_VECTOR, FTYPEDESC_PRIVATE | FTYPEDESC_OVERRIDE ),
+	DEFINE_PRED_FIELD( m_vecVelocity, FIELD_VECTOR, FTYPEDESC_PRIVATE | FTYPEDESC_OVERRIDE ),
 
-	DEFINE_FIELD( CBasePlasmaProjectile, m_flMaxRange, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flMaxRange, FIELD_FLOAT ),
 
 	// Predicted, but not in networking stream
-	DEFINE_PRED_TYPEDESCRIPTION( CBasePlasmaProjectile, m_pPreviousPositions[0], PositionHistory_t ), 
-	DEFINE_PRED_TYPEDESCRIPTION( CBasePlasmaProjectile, m_pPreviousPositions[1], PositionHistory_t ), 
-	DEFINE_PRED_TYPEDESCRIPTION( CBasePlasmaProjectile, m_pPreviousPositions[2], PositionHistory_t ), 
-	DEFINE_PRED_TYPEDESCRIPTION( CBasePlasmaProjectile, m_pPreviousPositions[3], PositionHistory_t ), 
-	DEFINE_PRED_TYPEDESCRIPTION( CBasePlasmaProjectile, m_pPreviousPositions[4], PositionHistory_t ), 
+	DEFINE_PRED_TYPEDESCRIPTION( m_pPreviousPositions[0], PositionHistory_t ), 
+	DEFINE_PRED_TYPEDESCRIPTION( m_pPreviousPositions[1], PositionHistory_t ), 
+	DEFINE_PRED_TYPEDESCRIPTION( m_pPreviousPositions[2], PositionHistory_t ), 
+	DEFINE_PRED_TYPEDESCRIPTION( m_pPreviousPositions[3], PositionHistory_t ), 
+	DEFINE_PRED_TYPEDESCRIPTION( m_pPreviousPositions[4], PositionHistory_t ), 
 
 END_PREDICTION_DATA()
 
@@ -837,6 +837,6 @@ PRECACHE_REGISTER(powerplasmaprojectile);
 
 BEGIN_PREDICTION_DATA( CPowerPlasmaProjectile )
 
-	DEFINE_PRED_FIELD_TOL( CPowerPlasmaProjectile, m_flPower, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, 0.05f ),
+	DEFINE_PRED_FIELD_TOL( m_flPower, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, 0.05f ),
 
 END_PREDICTION_DATA()

@@ -19,7 +19,7 @@ BEGIN_NETWORK_TABLE( CBaseObjectDriverGun, DT_BaseObjectDriverGun )
 END_NETWORK_TABLE()
 
 BEGIN_PREDICTION_DATA( CBaseObjectDriverGun )
-	DEFINE_PRED_FIELD_TOL( CBaseObjectDriverGun, m_vecGunAngles, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 1.0f ),
+	DEFINE_PRED_FIELD_TOL( m_vecGunAngles, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 1.0f ),
 END_PREDICTION_DATA()
 
 //-----------------------------------------------------------------------------

@@ -177,14 +177,14 @@ IMPLEMENT_CUSTOM_AI( npc_rollerbull, CNPC_RollerBull );
 BEGIN_DATADESC( CNPC_RollerBull )
 
 	// Function Pointers
-	DEFINE_ENTITYFUNC( CNPC_RollerBull, SpikeTouch ),
+	DEFINE_ENTITYFUNC( SpikeTouch ),
 
-	DEFINE_FIELD( CNPC_RollerBull, m_flChargeTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_RollerBull, m_fIsOpen, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_RollerBull, m_fHackVisibilityFlag, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_RollerBull, m_fEnableEnemy, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_RollerBull, m_iSoundEventFlags, FIELD_INTEGER ),
-	DEFINE_SOUNDPATCH( CNPC_RollerBull, m_pRollSoundFast ),
+	DEFINE_FIELD( m_flChargeTime, FIELD_TIME ),
+	DEFINE_FIELD( m_fIsOpen, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fHackVisibilityFlag, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fEnableEnemy, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iSoundEventFlags, FIELD_INTEGER ),
+	DEFINE_SOUNDPATCH( m_pRollSoundFast ),
 
 END_DATADESC()
 

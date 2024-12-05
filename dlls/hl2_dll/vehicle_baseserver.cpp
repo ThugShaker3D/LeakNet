@@ -28,51 +28,51 @@ ConVar g_debug_vehiclesound( "g_debug_vehiclesound", "0", FCVAR_CHEAT );
 //-----------------------------------------------------------------------------
 BEGIN_DATADESC_NO_BASE( vehicle_gear_t )
 
-	DEFINE_FIELD( vehicle_gear_t, flMinSpeed,			FIELD_FLOAT ),
-	DEFINE_FIELD( vehicle_gear_t, flMaxSpeed,			FIELD_FLOAT ),
-	DEFINE_AUTO_ARRAY( vehicle_gear_t, flMinPitch,		FIELD_FLOAT ),
-	DEFINE_AUTO_ARRAY( vehicle_gear_t, flMaxPitch,		FIELD_FLOAT ),
-	DEFINE_FIELD( vehicle_gear_t, flSpeedApproachFactor,FIELD_FLOAT ),
-	DEFINE_AUTO_ARRAY( vehicle_gear_t, iszSound,		FIELD_STRING ),
+	DEFINE_FIELD( flMinSpeed,			FIELD_FLOAT ),
+	DEFINE_FIELD( flMaxSpeed,			FIELD_FLOAT ),
+	DEFINE_AUTO_ARRAY( flMinPitch,		FIELD_FLOAT ),
+	DEFINE_AUTO_ARRAY( flMaxPitch,		FIELD_FLOAT ),
+	DEFINE_FIELD( flSpeedApproachFactor,FIELD_FLOAT ),
+	DEFINE_AUTO_ARRAY( iszSound,		FIELD_STRING ),
 
 END_DATADESC()
 
 BEGIN_DATADESC_NO_BASE( vehiclesounds_t )
 
-	DEFINE_AUTO_ARRAY( vehiclesounds_t, iszSound,		FIELD_STRING ),
-	DEFINE_UTLVECTOR( vehiclesounds_t, pGears,			FIELD_EMBEDDED ),
+	DEFINE_AUTO_ARRAY( iszSound,		FIELD_STRING ),
+	DEFINE_UTLVECTOR( pGears,			FIELD_EMBEDDED ),
 
 END_DATADESC()
 
 BEGIN_DATADESC_NO_BASE( CBaseServerVehicle )
 
 // These are reset every time by the constructor of the owning class 
-//	DEFINE_FIELD( CBaseServerVehicle, m_pVehicle, FIELD_CLASSPTR ),
-//	DEFINE_FIELD( CBaseServerVehicle, m_pDrivableVehicle; ??? ),
+//	DEFINE_FIELD( m_pVehicle, FIELD_CLASSPTR ),
+//	DEFINE_FIELD( m_pDrivableVehicle; ??? ),
 
 	// Controls
-	DEFINE_FIELD( CBaseServerVehicle, m_nNPCButtons,		FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseServerVehicle, m_nPrevNPCButtons,	FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseServerVehicle, m_flTurnDegrees,		FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseServerVehicle, m_flVehicleVolume,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_nNPCButtons,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_nPrevNPCButtons,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_flTurnDegrees,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flVehicleVolume,	FIELD_FLOAT ),
 
 	// We're going to reparse this data from file in Precache
-	DEFINE_EMBEDDED( CBaseServerVehicle, m_vehicleSounds ),
+	DEFINE_EMBEDDED( m_vehicleSounds ),
 
-	DEFINE_FIELD( CBaseServerVehicle, m_iSoundGear,			FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseServerVehicle, m_iGearEngineLoop,	FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseServerVehicle, m_flSpeedPercentage,	FIELD_FLOAT ),
-	DEFINE_SOUNDPATCH( CBaseServerVehicle, m_EngineSoundPatch ),
-	DEFINE_SOUNDPATCH( CBaseServerVehicle, m_SpeedSoundPatch ),
+	DEFINE_FIELD( m_iSoundGear,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_iGearEngineLoop,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_flSpeedPercentage,	FIELD_FLOAT ),
+	DEFINE_SOUNDPATCH( m_EngineSoundPatch ),
+	DEFINE_SOUNDPATCH( m_SpeedSoundPatch ),
 	
-	DEFINE_FIELD( CBaseServerVehicle, m_bThrottleDown,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseServerVehicle, m_bRestartGear,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bThrottleDown,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bRestartGear,		FIELD_BOOLEAN ),
 
 // NOT SAVED
-//	DEFINE_UTLVECTOR( CBaseServerVehicle, m_EntryAnimations ),
-//	DEFINE_UTLVECTOR( CBaseServerVehicle, m_ExitAnimations ),
-//	DEFINE_FIELD( CBaseServerVehicle, m_bParsedAnimations,	FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseServerVehicle, m_iCurrentExitAnim,	FIELD_INTEGER ),
+//	DEFINE_UTLVECTOR( m_EntryAnimations ),
+//	DEFINE_UTLVECTOR( m_ExitAnimations ),
+//	DEFINE_FIELD( m_bParsedAnimations,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_iCurrentExitAnim,	FIELD_INTEGER ),
 
 END_DATADESC()
 

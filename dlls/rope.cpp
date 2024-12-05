@@ -51,36 +51,36 @@ END_SEND_TABLE()
 
 BEGIN_DATADESC( CRopeKeyframe )
 
-	DEFINE_FIELD( CRopeKeyframe,	m_RopeFlags,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_RopeFlags,		FIELD_INTEGER ),
 
-	DEFINE_KEYFIELD( CRopeKeyframe,	m_iNextLinkName,	FIELD_STRING,	"NextKey" ),
-	DEFINE_KEYFIELD( CRopeKeyframe,	m_Slack,			FIELD_INTEGER,	"Slack" ),
-	DEFINE_KEYFIELD( CRopeKeyframe,	m_Width,			FIELD_FLOAT,	"Width" ),
-	DEFINE_KEYFIELD( CRopeKeyframe, m_TextureScale,		FIELD_FLOAT,	"TextureScale" ),
-	DEFINE_FIELD( CRopeKeyframe,	m_nSegments,		FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_iNextLinkName,	FIELD_STRING,	"NextKey" ),
+	DEFINE_KEYFIELD( m_Slack,			FIELD_INTEGER,	"Slack" ),
+	DEFINE_KEYFIELD( m_Width,			FIELD_FLOAT,	"Width" ),
+	DEFINE_KEYFIELD( m_TextureScale,		FIELD_FLOAT,	"TextureScale" ),
+	DEFINE_FIELD( m_nSegments,		FIELD_INTEGER ),
 
-	DEFINE_FIELD( CRopeKeyframe,	m_iRopeMaterialModel,FIELD_INTEGER ),
-	DEFINE_KEYFIELD( CRopeKeyframe, m_Subdiv,			FIELD_INTEGER,	"Subdiv" ),
-	DEFINE_FIELD( CRopeKeyframe,	m_RopeLength,		FIELD_INTEGER ),
-	DEFINE_FIELD( CRopeKeyframe,	m_fLockedPoints,	FIELD_INTEGER ),
-	DEFINE_FIELD( CRopeKeyframe,	m_bCreatedFromMapFile, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CRopeKeyframe,	m_flRemoveTime,		FIELD_TIME ),
-	DEFINE_KEYFIELD( CRopeKeyframe, m_flScrollSpeed,	FIELD_FLOAT,	"ScrollSpeed" ),
+	DEFINE_FIELD( m_iRopeMaterialModel,FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_Subdiv,			FIELD_INTEGER,	"Subdiv" ),
+	DEFINE_FIELD( m_RopeLength,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_fLockedPoints,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_bCreatedFromMapFile, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flRemoveTime,		FIELD_TIME ),
+	DEFINE_KEYFIELD( m_flScrollSpeed,	FIELD_FLOAT,	"ScrollSpeed" ),
 
-	DEFINE_FIELD( CRopeKeyframe,	m_bStartPointValid, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CRopeKeyframe,	m_bEndPointValid,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bStartPointValid, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bEndPointValid,	FIELD_BOOLEAN ),
 
-	DEFINE_FIELD( CRopeKeyframe,	m_hStartPoint,		FIELD_EHANDLE ),
-	DEFINE_FIELD( CRopeKeyframe,	m_hEndPoint,		FIELD_EHANDLE ),
-	DEFINE_FIELD( CRopeKeyframe,	m_iStartAttachment,	FIELD_SHORT ),
-	DEFINE_FIELD( CRopeKeyframe,	m_iEndAttachment,	FIELD_SHORT ),
+	DEFINE_FIELD( m_hStartPoint,		FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hEndPoint,		FIELD_EHANDLE ),
+	DEFINE_FIELD( m_iStartAttachment,	FIELD_SHORT ),
+	DEFINE_FIELD( m_iEndAttachment,	FIELD_SHORT ),
 	
 	// Inputs
-	DEFINE_INPUTFUNC( CRopeKeyframe, FIELD_FLOAT,	"SetScrollSpeed",	InputSetScrollSpeed ),
-	DEFINE_INPUTFUNC( CRopeKeyframe, FIELD_VECTOR,	"SetForce",			InputSetForce ),
-	DEFINE_INPUTFUNC( CRopeKeyframe, FIELD_VOID,	"Break",			InputBreak ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT,	"SetScrollSpeed",	InputSetScrollSpeed ),
+	DEFINE_INPUTFUNC( FIELD_VECTOR,	"SetForce",			InputSetForce ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"Break",			InputBreak ),
 	
-	DEFINE_FUNCTION( CRopeKeyframe, Think )
+	DEFINE_FUNCTION( Think )
 
 END_DATADESC()
 

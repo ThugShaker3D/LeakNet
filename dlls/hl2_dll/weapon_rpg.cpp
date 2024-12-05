@@ -23,17 +23,17 @@
 
 BEGIN_DATADESC( CMissile )
 
-	DEFINE_FIELD( CMissile, m_hOwner,			FIELD_EHANDLE ),
-	DEFINE_FIELD( CMissile, m_pRocketTrail,		FIELD_CLASSPTR ),
-	DEFINE_FIELD( CMissile, m_vecAbsVelocity,	FIELD_VECTOR ),
-	DEFINE_FIELD( CMissile, m_flAugerTime,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_hOwner,			FIELD_EHANDLE ),
+	DEFINE_FIELD( m_pRocketTrail,		FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_vecAbsVelocity,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_flAugerTime,		FIELD_FLOAT ),
 	
 	// Function Pointers
-	DEFINE_FUNCTION( CMissile, StingerTouch ),
-	DEFINE_FUNCTION( CMissile, AccelerateThink ),
-	DEFINE_FUNCTION( CMissile, AugerThink ),
-	DEFINE_FUNCTION( CMissile, IgniteThink ),
-	DEFINE_FUNCTION( CMissile, SeekThink ),
+	DEFINE_FUNCTION( StingerTouch ),
+	DEFINE_FUNCTION( AccelerateThink ),
+	DEFINE_FUNCTION( AugerThink ),
+	DEFINE_FUNCTION( IgniteThink ),
+	DEFINE_FUNCTION( SeekThink ),
 
 END_DATADESC()
 LINK_ENTITY_TO_CLASS( rpg_missile, CMissile );
@@ -437,10 +437,10 @@ CMissile *CMissile::Create( const Vector &vecOrigin, const QAngle &vecAngles, ed
 
 BEGIN_DATADESC( CWeaponRPG )
 
-	DEFINE_FIELD( CWeaponRPG,	m_bGuiding,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponRPG,	m_hLaserDot,	FIELD_EHANDLE ),
-	DEFINE_FIELD( CWeaponRPG,	m_hMissile,		FIELD_EHANDLE ),
-	DEFINE_FIELD( CWeaponRPG,	m_bInitialStateUpdate, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bGuiding,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hLaserDot,	FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hMissile,		FIELD_EHANDLE ),
+	DEFINE_FIELD( m_bInitialStateUpdate, FIELD_BOOLEAN ),
 
 END_DATADESC()
 
@@ -807,10 +807,10 @@ bool CWeaponRPG::Reload( void )
 LINK_ENTITY_TO_CLASS( env_laserdot, CLaserDot );
 
 BEGIN_DATADESC( CLaserDot )
-	DEFINE_FIELD( CLaserDot, m_hLaserDot, FIELD_EHANDLE ),
-	DEFINE_FIELD( CLaserDot, m_vecSurfaceNormal, FIELD_VECTOR ),
-	DEFINE_FIELD( CLaserDot, m_hTargetEnt, FIELD_EHANDLE ),
-	DEFINE_FUNCTION( CLaserDot, LaserThink ),
+	DEFINE_FIELD( m_hLaserDot, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_vecSurfaceNormal, FIELD_VECTOR ),
+	DEFINE_FIELD( m_hTargetEnt, FIELD_EHANDLE ),
+	DEFINE_FUNCTION( LaserThink ),
 END_DATADESC()
 
 CLaserDot::CLaserDot( void )

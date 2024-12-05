@@ -16,7 +16,7 @@ END_RECV_TABLE()
 
 BEGIN_PREDICTION_DATA_NO_BASE( C_PlayerClassEscort )
 
-	DEFINE_PRED_TYPEDESCRIPTION( C_PlayerClassEscort, m_ClassData, PlayerClassEscortData_t ),
+	DEFINE_PRED_TYPEDESCRIPTION( m_ClassData, PlayerClassEscortData_t ),
 
 END_PREDICTION_DATA()
 

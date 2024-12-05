@@ -16,7 +16,7 @@ LINK_ENTITY_TO_CLASS( flashbang_projectile, CFlashbangProjectile );
 PRECACHE_WEAPON_REGISTER( flashbang_projectile );
 
 BEGIN_DATADESC( CFlashbangProjectile )
-	DEFINE_FUNCTION( CFlashbangProjectile, FlashbangDetonate )
+	DEFINE_FUNCTION( FlashbangDetonate )
 END_DATADESC()
 
 

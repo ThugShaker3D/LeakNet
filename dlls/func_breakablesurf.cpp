@@ -48,8 +48,8 @@ LINK_ENTITY_TO_CLASS( window_pane, CWindowPane );
 BEGIN_DATADESC( CWindowPane )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CWindowPane, Die ),
-	DEFINE_FUNCTION( CWindowPane, PaneTouch ),
+	DEFINE_FUNCTION( Die ),
+	DEFINE_FUNCTION( PaneTouch ),
 
 END_DATADESC()
 
@@ -145,33 +145,33 @@ LINK_ENTITY_TO_CLASS( func_breakable_surf, CBreakableSurface );
 
 BEGIN_DATADESC( CBreakableSurface )
 
-	DEFINE_KEYFIELD( CBreakableSurface, m_nSurfaceType,		FIELD_INTEGER,	"surfacetype"),
-	DEFINE_KEYFIELD( CBreakableSurface, m_nFragility,		FIELD_INTEGER,	"fragility"),
-	DEFINE_KEYFIELD( CBreakableSurface, m_vLLVertex,		FIELD_VECTOR,  "lowerleft" ),
-	DEFINE_KEYFIELD( CBreakableSurface, m_vULVertex,		FIELD_VECTOR,  "upperleft" ),
-	DEFINE_KEYFIELD( CBreakableSurface, m_vLRVertex,		FIELD_VECTOR,  "lowerright" ),
-	DEFINE_KEYFIELD( CBreakableSurface, m_vURVertex,		FIELD_VECTOR,  "upperright" ),
-	DEFINE_KEYFIELD( CBreakableSurface, m_nQuadError,		FIELD_INTEGER, "error" ),
+	DEFINE_KEYFIELD( m_nSurfaceType,		FIELD_INTEGER,	"surfacetype"),
+	DEFINE_KEYFIELD( m_nFragility,		FIELD_INTEGER,	"fragility"),
+	DEFINE_KEYFIELD( m_vLLVertex,		FIELD_VECTOR,  "lowerleft" ),
+	DEFINE_KEYFIELD( m_vULVertex,		FIELD_VECTOR,  "upperleft" ),
+	DEFINE_KEYFIELD( m_vLRVertex,		FIELD_VECTOR,  "lowerright" ),
+	DEFINE_KEYFIELD( m_vURVertex,		FIELD_VECTOR,  "upperright" ),
+	DEFINE_KEYFIELD( m_nQuadError,		FIELD_INTEGER, "error" ),
 
-	DEFINE_FIELD( CBreakableSurface, m_nNumWide,			FIELD_INTEGER),	
-	DEFINE_FIELD( CBreakableSurface, m_nNumHigh,			FIELD_INTEGER),	
-	DEFINE_FIELD( CBreakableSurface, m_flPanelWidth,		FIELD_FLOAT),	
-	DEFINE_FIELD( CBreakableSurface, m_flPanelHeight,	FIELD_FLOAT),	
-	DEFINE_FIELD( CBreakableSurface, m_vNormal,			FIELD_VECTOR),	
-	DEFINE_FIELD( CBreakableSurface, m_vCorner,			FIELD_POSITION_VECTOR),	
-	DEFINE_FIELD( CBreakableSurface, m_bIsBroken,		FIELD_BOOLEAN),	
-	DEFINE_FIELD( CBreakableSurface, m_nNumBrokenPanes,	FIELD_INTEGER),	
+	DEFINE_FIELD( m_nNumWide,			FIELD_INTEGER),	
+	DEFINE_FIELD( m_nNumHigh,			FIELD_INTEGER),	
+	DEFINE_FIELD( m_flPanelWidth,		FIELD_FLOAT),	
+	DEFINE_FIELD( m_flPanelHeight,	FIELD_FLOAT),	
+	DEFINE_FIELD( m_vNormal,			FIELD_VECTOR),	
+	DEFINE_FIELD( m_vCorner,			FIELD_POSITION_VECTOR),	
+	DEFINE_FIELD( m_bIsBroken,		FIELD_BOOLEAN),	
+	DEFINE_FIELD( m_nNumBrokenPanes,	FIELD_INTEGER),	
 	
 	// UNDONE: How to load save this?  Need a way to update
 	//		   the client about the state of the window upon load...
 	//			We should use client-side save/load to fix this problem.
-	DEFINE_AUTO_ARRAY2D( CBreakableSurface, m_flSupport,	FIELD_FLOAT),	
+	DEFINE_AUTO_ARRAY2D( m_flSupport,	FIELD_FLOAT),	
 
 	// Function Pointers
-	DEFINE_FUNCTION( CBreakableSurface, BreakThink ),
-	DEFINE_FUNCTION( CBreakableSurface, SurfaceTouch ),
+	DEFINE_FUNCTION( BreakThink ),
+	DEFINE_FUNCTION( SurfaceTouch ),
 
-	DEFINE_INPUTFUNC( CBreakableSurface, FIELD_VECTOR,	"Shatter", InputShatter ),
+	DEFINE_INPUTFUNC( FIELD_VECTOR,	"Shatter", InputShatter ),
 
 END_DATADESC()
 

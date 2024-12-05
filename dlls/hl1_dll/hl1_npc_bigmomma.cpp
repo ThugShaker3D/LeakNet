@@ -123,9 +123,9 @@ public:
 LINK_ENTITY_TO_CLASS( bmortar, CBMortar );
 
 BEGIN_DATADESC( CBMortar )
-	DEFINE_FIELD( CBMortar, m_maxFrame, FIELD_INTEGER ),
-	DEFINE_FIELD( CBMortar, m_flDmgTime, FIELD_FLOAT ),
-	DEFINE_FUNCTION( CBMortar, Animate ),
+	DEFINE_FIELD( m_maxFrame, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flDmgTime, FIELD_FLOAT ),
+	DEFINE_FUNCTION( Animate ),
 END_DATADESC()
 
 
@@ -162,12 +162,12 @@ public:
 LINK_ENTITY_TO_CLASS( info_bigmomma, CInfoBM );
 
 BEGIN_DATADESC( CInfoBM )
-	DEFINE_FIELD( CInfoBM, m_flRadius, FIELD_FLOAT ),
-	DEFINE_FIELD( CInfoBM, m_flDelay, FIELD_FLOAT ),
-	DEFINE_KEYFIELD( CInfoBM, m_iszReachTarget, FIELD_STRING, "reachtarget" ),
-	DEFINE_KEYFIELD( CInfoBM, m_iszReachSequence, FIELD_STRING, "reachsequence" ),
-	DEFINE_KEYFIELD( CInfoBM, m_iszPreSequence, FIELD_STRING, "presequence" ),
-	DEFINE_OUTPUT( CInfoBM, m_OnAnimationEvent, "OnAnimationEvent" ),
+	DEFINE_FIELD( m_flRadius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDelay, FIELD_FLOAT ),
+	DEFINE_KEYFIELD( m_iszReachTarget, FIELD_STRING, "reachtarget" ),
+	DEFINE_KEYFIELD( m_iszReachSequence, FIELD_STRING, "reachsequence" ),
+	DEFINE_KEYFIELD( m_iszPreSequence, FIELD_STRING, "presequence" ),
+	DEFINE_OUTPUT( m_OnAnimationEvent, "OnAnimationEvent" ),
 END_DATADESC()
 
 
@@ -378,13 +378,13 @@ private:
 
 
 BEGIN_DATADESC( CNPC_BigMomma )
-	DEFINE_FIELD( CNPC_BigMomma, m_nodeTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_BigMomma, m_crabTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_BigMomma, m_mortarTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_BigMomma, m_painSoundTime, FIELD_TIME ),
-	DEFINE_KEYFIELD( CNPC_BigMomma, m_iszNetName, FIELD_STRING, "netname" ),
-	DEFINE_FIELD( CNPC_BigMomma, m_flWait, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_BigMomma, m_iszTarget, FIELD_STRING ),
+	DEFINE_FIELD( m_nodeTime, FIELD_TIME ),
+	DEFINE_FIELD( m_crabTime, FIELD_TIME ),
+	DEFINE_FIELD( m_mortarTime, FIELD_TIME ),
+	DEFINE_FIELD( m_painSoundTime, FIELD_TIME ),
+	DEFINE_KEYFIELD( m_iszNetName, FIELD_STRING, "netname" ),
+	DEFINE_FIELD( m_flWait, FIELD_TIME ),
+	DEFINE_FIELD( m_iszTarget, FIELD_STRING ),
 END_DATADESC()
 
 

@@ -30,7 +30,7 @@ LINK_ENTITY_TO_CLASS( func_buy_zone, CBuyZone );
 LINK_ENTITY_TO_CLASS( func_buyzone, CBuyZone );
 
 BEGIN_DATADESC( CBuyZone )
-	DEFINE_FUNCTION( CBuyZone, BuyZoneTouch )
+	DEFINE_FUNCTION( BuyZoneTouch )
 END_DATADESC()
 
 

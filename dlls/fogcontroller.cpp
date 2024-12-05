@@ -56,24 +56,24 @@ LINK_ENTITY_TO_CLASS( env_fog_controller, CFogController );
 
 BEGIN_DATADESC( CFogController )
 
-	DEFINE_INPUTFUNC( CFogController, FIELD_FLOAT,		"SetStartDist",	InputSetStartDist ),
-	DEFINE_INPUTFUNC( CFogController, FIELD_FLOAT,		"SetEndDist",	InputSetEndDist ),
-	DEFINE_INPUTFUNC( CFogController, FIELD_VOID,		"TurnOn",		InputTurnOn ),
-	DEFINE_INPUTFUNC( CFogController, FIELD_VOID,		"TurnOff",		InputTurnOff ),
-	DEFINE_INPUTFUNC( CFogController, FIELD_COLOR32,	"SetColor",		InputSetColor ),
-	DEFINE_INPUTFUNC( CFogController, FIELD_COLOR32,	"SetColorSecondary",	InputSetColorSecondary ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT,		"SetStartDist",	InputSetStartDist ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT,		"SetEndDist",	InputSetEndDist ),
+	DEFINE_INPUTFUNC( FIELD_VOID,		"TurnOn",		InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID,		"TurnOff",		InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_COLOR32,	"SetColor",		InputSetColor ),
+	DEFINE_INPUTFUNC( FIELD_COLOR32,	"SetColorSecondary",	InputSetColorSecondary ),
 
 	// Quiet classcheck
-	// DEFINE_FIELD( CFogController, m_fog, fogparams_t ),
+	// DEFINE_FIELD( m_fog, fogparams_t ),
 
-	DEFINE_KEYFIELD( CFogController, m_fog.colorPrimary,	FIELD_COLOR32,	"fogcolor" ),
-	DEFINE_KEYFIELD( CFogController, m_fog.colorSecondary,	FIELD_COLOR32,	"fogcolor2" ),
-	DEFINE_KEYFIELD( CFogController, m_fog.dirPrimary,		FIELD_VECTOR,	"fogdir" ),
-	DEFINE_KEYFIELD( CFogController, m_fog.enable,			FIELD_BOOLEAN,	"fogenable" ),
-	DEFINE_KEYFIELD( CFogController, m_fog.blend,			FIELD_BOOLEAN,	"fogblend" ),
-	DEFINE_KEYFIELD( CFogController, m_fog.start,			FIELD_FLOAT,	"fogstart" ),
-	DEFINE_KEYFIELD( CFogController, m_fog.end,				FIELD_FLOAT,	"fogend" ),
-	DEFINE_KEYFIELD( CFogController, m_fog.farz,			FIELD_FLOAT,	"farz" ),
+	DEFINE_KEYFIELD( m_fog.colorPrimary,	FIELD_COLOR32,	"fogcolor" ),
+	DEFINE_KEYFIELD( m_fog.colorSecondary,	FIELD_COLOR32,	"fogcolor2" ),
+	DEFINE_KEYFIELD( m_fog.dirPrimary,		FIELD_VECTOR,	"fogdir" ),
+	DEFINE_KEYFIELD( m_fog.enable,			FIELD_BOOLEAN,	"fogenable" ),
+	DEFINE_KEYFIELD( m_fog.blend,			FIELD_BOOLEAN,	"fogblend" ),
+	DEFINE_KEYFIELD( m_fog.start,			FIELD_FLOAT,	"fogstart" ),
+	DEFINE_KEYFIELD( m_fog.end,				FIELD_FLOAT,	"fogend" ),
+	DEFINE_KEYFIELD( m_fog.farz,			FIELD_FLOAT,	"farz" ),
 
 END_DATADESC()
 

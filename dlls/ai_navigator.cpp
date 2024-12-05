@@ -47,28 +47,28 @@ const Vector AIN_NO_DEST( FLT_MAX, FLT_MAX, FLT_MAX );
 
 BEGIN_SIMPLE_DATADESC( CAI_Navigator )
 
-	DEFINE_FIELD( CAI_Navigator,	m_navType,					FIELD_INTEGER ),
+	DEFINE_FIELD( m_navType,					FIELD_INTEGER ),
 	//								m_pMotor
 	//								m_pMoveProbe
 	//								m_pLocalNavigator
 	//								m_pAINetwork
-	DEFINE_EMBEDDEDBYREF( CAI_Navigator,	m_pPath ),
+	DEFINE_EMBEDDEDBYREF( m_pPath ),
 	//								m_pClippedWaypoints	(not saved)
 	//								m_flTimeClipped		(not saved)
-	DEFINE_FIELD( CAI_Navigator,	m_fNavComplete,				FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_Navigator,	m_bNotOnNetwork,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_Navigator,	m_bLastNavFailed,			FIELD_BOOLEAN ),
-  	DEFINE_FIELD( CAI_Navigator,	m_flNextSimplifyTime,		FIELD_TIME ),
-	DEFINE_FIELD( CAI_Navigator,	m_fForcedSimplify,			FIELD_FLOAT ),
-  	DEFINE_FIELD( CAI_Navigator,	m_timePathRebuildMax,		FIELD_FLOAT ),
-  	DEFINE_FIELD( CAI_Navigator,	m_timePathRebuildDelay,		FIELD_FLOAT ),
-  	DEFINE_FIELD( CAI_Navigator,	m_timePathRebuildFail,		FIELD_TIME ),
-  	DEFINE_FIELD( CAI_Navigator,	m_timePathRebuildNext,		FIELD_TIME ),
-	DEFINE_FIELD( CAI_Navigator,	m_fRememberStaleNodes,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fNavComplete,				FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bNotOnNetwork,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bLastNavFailed,			FIELD_BOOLEAN ),
+  	DEFINE_FIELD( m_flNextSimplifyTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_fForcedSimplify,			FIELD_FLOAT ),
+  	DEFINE_FIELD( m_timePathRebuildMax,		FIELD_FLOAT ),
+  	DEFINE_FIELD( m_timePathRebuildDelay,		FIELD_FLOAT ),
+  	DEFINE_FIELD( m_timePathRebuildFail,		FIELD_TIME ),
+  	DEFINE_FIELD( m_timePathRebuildNext,		FIELD_TIME ),
+	DEFINE_FIELD( m_fRememberStaleNodes,		FIELD_BOOLEAN ),
 	// 								m_fPeerMoveWait		(think transient)
 	//								m_hPeerWaitingOn	(peer move fields do not need to be saved, tied to current schedule and path, which are not saved)
-	DEFINE_EMBEDDED( CAI_Navigator,	m_PeerWaitMoveTimer ),
-	DEFINE_EMBEDDED( CAI_Navigator,	m_PeerWaitClearTimer ),
+	DEFINE_EMBEDDED( m_PeerWaitMoveTimer ),
+	DEFINE_EMBEDDED( m_PeerWaitClearTimer ),
 
 END_DATADESC()
 

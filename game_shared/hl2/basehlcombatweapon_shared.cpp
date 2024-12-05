@@ -29,8 +29,8 @@ END_NETWORK_TABLE()
 //---------------------------------------------------------
 BEGIN_DATADESC( CBaseHLCombatWeapon )
 
-	DEFINE_FIELD( CBaseHLCombatWeapon, m_bLowered,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseHLCombatWeapon, m_flRaiseTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_bLowered,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flRaiseTime,		FIELD_TIME ),
 
 END_DATADESC()
 

@@ -60,7 +60,7 @@ IMPLEMENT_CUSTOM_AI( npc_crabsynth, CCrabSynth );
 //---------------------------------------------------------
 BEGIN_DATADESC( CCrabSynth )
 
-	DEFINE_FIELD( CCrabSynth, m_nextCharge,	FIELD_TIME ),
+	DEFINE_FIELD( m_nextCharge,	FIELD_TIME ),
 
 END_DATADESC()
 

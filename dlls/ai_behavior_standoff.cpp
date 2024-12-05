@@ -157,16 +157,16 @@ private:
 LINK_ENTITY_TO_CLASS( ai_battle_line, CAI_BattleLine );
 
 BEGIN_DATADESC( CAI_BattleLine )
-	DEFINE_KEYFIELD(	CAI_BattleLine, m_iszActor,				FIELD_STRING, 	"Actor"					),
-	DEFINE_KEYFIELD(	CAI_BattleLine, m_fActive,				FIELD_BOOLEAN,  "Active"				),
-	DEFINE_KEYFIELD(	CAI_BattleLine, m_fStrict,				FIELD_BOOLEAN,  "Strict"				),
-	DEFINE_EMBEDDED( 	CAI_BattleLine, m_SelfMoveMonitor ),
+	DEFINE_KEYFIELD(	m_iszActor,				FIELD_STRING, 	"Actor"					),
+	DEFINE_KEYFIELD(	m_fActive,				FIELD_BOOLEAN,  "Active"				),
+	DEFINE_KEYFIELD(	m_fStrict,				FIELD_BOOLEAN,  "Strict"				),
+	DEFINE_EMBEDDED( 	m_SelfMoveMonitor ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAI_BattleLine, FIELD_VOID, "Activate", 		InputActivate ),
-	DEFINE_INPUTFUNC( CAI_BattleLine, FIELD_VOID, "Deactivate",		InputDeactivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", 		InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Deactivate",		InputDeactivate ),
 	
-	DEFINE_THINKFUNC( CAI_BattleLine, MovementThink ),
+	DEFINE_THINKFUNC( MovementThink ),
 
 END_DATADESC()
 
@@ -178,34 +178,34 @@ END_DATADESC()
 //-----------------------------------------------------------------------------
 
 BEGIN_SIMPLE_DATADESC( AI_StandoffParams_t )
-	DEFINE_FIELD( AI_StandoffParams_t, hintChangeReaction, FIELD_INTEGER ),
-	DEFINE_FIELD( AI_StandoffParams_t, fPlayerIsBattleline, FIELD_BOOLEAN ),
-	DEFINE_FIELD( AI_StandoffParams_t, fCoverOnReload, FIELD_BOOLEAN ),
-	DEFINE_FIELD( AI_StandoffParams_t, minTimeShots, FIELD_FLOAT ),
-	DEFINE_FIELD( AI_StandoffParams_t, maxTimeShots, FIELD_FLOAT ),
-	DEFINE_FIELD( AI_StandoffParams_t, minShots, FIELD_INTEGER ),
-	DEFINE_FIELD( AI_StandoffParams_t, maxShots, FIELD_INTEGER ),
-	DEFINE_FIELD( AI_StandoffParams_t, oddsCover, FIELD_INTEGER ),
-	DEFINE_FIELD( AI_StandoffParams_t, fStayAtCover, FIELD_BOOLEAN ),
+	DEFINE_FIELD( hintChangeReaction, FIELD_INTEGER ),
+	DEFINE_FIELD( fPlayerIsBattleline, FIELD_BOOLEAN ),
+	DEFINE_FIELD( fCoverOnReload, FIELD_BOOLEAN ),
+	DEFINE_FIELD( minTimeShots, FIELD_FLOAT ),
+	DEFINE_FIELD( maxTimeShots, FIELD_FLOAT ),
+	DEFINE_FIELD( minShots, FIELD_INTEGER ),
+	DEFINE_FIELD( maxShots, FIELD_INTEGER ),
+	DEFINE_FIELD( oddsCover, FIELD_INTEGER ),
+	DEFINE_FIELD( fStayAtCover, FIELD_BOOLEAN ),
 END_DATADESC();
 
 BEGIN_DATADESC( CAI_StandoffBehavior )
-	DEFINE_FIELD( 		CAI_StandoffBehavior, 	m_fActive, 						FIELD_BOOLEAN ),
-	DEFINE_FIELD(		CAI_StandoffBehavior,	m_fTestNoDamage,				FIELD_BOOLEAN ),
-	DEFINE_FIELD( 		CAI_StandoffBehavior, 	m_vecStandoffGoalPosition, 		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( 		CAI_StandoffBehavior, 	m_posture, 						FIELD_INTEGER ),
-	DEFINE_EMBEDDED(	CAI_StandoffBehavior, 	m_params ),
-	DEFINE_EMBEDDED( 	CAI_StandoffBehavior, 	m_ShotRegulator ),
-	DEFINE_FIELD( 		CAI_StandoffBehavior, 	m_fTakeCover, 					FIELD_BOOLEAN ),
-	DEFINE_FIELD( 		CAI_StandoffBehavior, 	m_SavedDistTooFar, 				FIELD_FLOAT ),
-	DEFINE_FIELD( 		CAI_StandoffBehavior, 	m_fForceNewEnemy, 				FIELD_BOOLEAN ),
-	DEFINE_EMBEDDED( 	CAI_StandoffBehavior, 	m_PlayerMoveMonitor ),
-	DEFINE_EMBEDDED( 	CAI_StandoffBehavior, 	m_TimeForceCoverHint ),
-	DEFINE_EMBEDDED( 	CAI_StandoffBehavior, 	m_TimePreventForceNewEnemy ),
-	DEFINE_EMBEDDED( 	CAI_StandoffBehavior, 	m_RandomCoverChangeTimer ),
+	DEFINE_FIELD( 		m_fActive, 						FIELD_BOOLEAN ),
+	DEFINE_FIELD(		m_fTestNoDamage,				FIELD_BOOLEAN ),
+	DEFINE_FIELD( 		m_vecStandoffGoalPosition, 		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( 		m_posture, 						FIELD_INTEGER ),
+	DEFINE_EMBEDDED(	m_params ),
+	DEFINE_EMBEDDED( 	m_ShotRegulator ),
+	DEFINE_FIELD( 		m_fTakeCover, 					FIELD_BOOLEAN ),
+	DEFINE_FIELD( 		m_SavedDistTooFar, 				FIELD_FLOAT ),
+	DEFINE_FIELD( 		m_fForceNewEnemy, 				FIELD_BOOLEAN ),
+	DEFINE_EMBEDDED( 	m_PlayerMoveMonitor ),
+	DEFINE_EMBEDDED( 	m_TimeForceCoverHint ),
+	DEFINE_EMBEDDED( 	m_TimePreventForceNewEnemy ),
+	DEFINE_EMBEDDED( 	m_RandomCoverChangeTimer ),
 	// 											m_UpdateBattleLinesSemaphore 	(not saved, only an in-think item)
 	// 											m_BattleLines 					(not saved, rebuilt)
-	DEFINE_FIELD( 		CAI_StandoffBehavior, 	m_fIgnoreFronts, 				FIELD_BOOLEAN ),
+	DEFINE_FIELD( 		m_fIgnoreFronts, 				FIELD_BOOLEAN ),
 	//											m_ActivityMap 					(not saved, rebuilt)
 END_DATADESC();
 
@@ -1137,20 +1137,20 @@ private:
 LINK_ENTITY_TO_CLASS( ai_goal_standoff, CAI_StandoffGoal );
 
 BEGIN_DATADESC( CAI_StandoffGoal )
-	DEFINE_KEYFIELD( CAI_StandoffGoal, m_aggressiveness,				FIELD_INTEGER, 	"Aggressiveness" ),
+	DEFINE_KEYFIELD( m_aggressiveness,				FIELD_INTEGER, 	"Aggressiveness" ),
 	//								   m_customParams  (individually)
-	DEFINE_KEYFIELD( CAI_StandoffGoal, m_HintChangeReaction,			FIELD_INTEGER, 	"HintGroupChangeReaction" ),
-	DEFINE_KEYFIELD( CAI_StandoffGoal, m_fPlayerIsBattleline,			FIELD_BOOLEAN,	"PlayerBattleline" ),
-	DEFINE_KEYFIELD( CAI_StandoffGoal, m_fStayAtCover,					FIELD_BOOLEAN,	"StayAtCover" ),
-	DEFINE_KEYFIELD( CAI_StandoffGoal, m_customParams.fCoverOnReload,	FIELD_BOOLEAN, 	"CustomCoverOnReload" ),
-	DEFINE_KEYFIELD( CAI_StandoffGoal, m_customParams.minTimeShots,		FIELD_FLOAT, 	"CustomMinTimeShots" ),
-	DEFINE_KEYFIELD( CAI_StandoffGoal, m_customParams.maxTimeShots,		FIELD_FLOAT, 	"CustomMaxTimeShots" ),
-	DEFINE_KEYFIELD( CAI_StandoffGoal, m_customParams.minShots,			FIELD_INTEGER, 	"CustomMinShots" ),
-	DEFINE_KEYFIELD( CAI_StandoffGoal, m_customParams.maxShots,			FIELD_INTEGER, 	"CustomMaxShots" ),
-	DEFINE_KEYFIELD( CAI_StandoffGoal, m_customParams.oddsCover,		FIELD_INTEGER, 	"CustomOddsCover" ),
+	DEFINE_KEYFIELD( m_HintChangeReaction,			FIELD_INTEGER, 	"HintGroupChangeReaction" ),
+	DEFINE_KEYFIELD( m_fPlayerIsBattleline,			FIELD_BOOLEAN,	"PlayerBattleline" ),
+	DEFINE_KEYFIELD( m_fStayAtCover,					FIELD_BOOLEAN,	"StayAtCover" ),
+	DEFINE_KEYFIELD( m_customParams.fCoverOnReload,	FIELD_BOOLEAN, 	"CustomCoverOnReload" ),
+	DEFINE_KEYFIELD( m_customParams.minTimeShots,		FIELD_FLOAT, 	"CustomMinTimeShots" ),
+	DEFINE_KEYFIELD( m_customParams.maxTimeShots,		FIELD_FLOAT, 	"CustomMaxTimeShots" ),
+	DEFINE_KEYFIELD( m_customParams.minShots,			FIELD_INTEGER, 	"CustomMinShots" ),
+	DEFINE_KEYFIELD( m_customParams.maxShots,			FIELD_INTEGER, 	"CustomMaxShots" ),
+	DEFINE_KEYFIELD( m_customParams.oddsCover,		FIELD_INTEGER, 	"CustomOddsCover" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAI_StandoffGoal, FIELD_INTEGER, "SetAggressiveness", InputSetAggressiveness ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetAggressiveness", InputSetAggressiveness ),
 END_DATADESC()
 
 ///-----------------------------------------------------------------------------

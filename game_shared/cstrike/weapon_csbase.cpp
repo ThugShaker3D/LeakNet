@@ -56,8 +56,8 @@ LINK_ENTITY_TO_CLASS( weapon_cs_base, CWeaponCSBase );
 
 	BEGIN_DATADESC( CWeaponCSBase )
 
-		//DEFINE_FUNCTION( CWeaponCSBase, DefaultTouch ),
-		DEFINE_FUNCTION( CWeaponCSBase, FallThink )
+		//DEFINE_FUNCTION( DefaultTouch ),
+		DEFINE_FUNCTION( FallThink )
 
 	END_DATADESC()		
 

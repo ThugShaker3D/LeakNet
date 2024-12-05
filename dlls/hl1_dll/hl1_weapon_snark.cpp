@@ -61,7 +61,7 @@ IMPLEMENT_SERVERCLASS_ST( CWeaponSnark, DT_WeaponSnark )
 END_SEND_TABLE()
 
 BEGIN_DATADESC( CWeaponSnark )
-	DEFINE_FIELD( CWeaponSnark, m_bJustThrown, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bJustThrown, FIELD_BOOLEAN ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------

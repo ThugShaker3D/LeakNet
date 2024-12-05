@@ -13,12 +13,12 @@
 
 BEGIN_DATADESC( CAI_BaseFlyingBot )
 
-	DEFINE_FIELD( CAI_BaseFlyingBot,	m_vCurrentVelocity,			FIELD_VECTOR),
-	DEFINE_FIELD( CAI_BaseFlyingBot,	m_vCurrentAngularVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CAI_BaseFlyingBot,	m_vCurrentBanking,			FIELD_VECTOR),
-	DEFINE_FIELD( CAI_BaseFlyingBot,	m_vNoiseMod,				FIELD_VECTOR),
-	DEFINE_FIELD( CAI_BaseFlyingBot,	m_fHeadYaw,					FIELD_FLOAT),
-	DEFINE_FIELD( CAI_BaseFlyingBot,	m_vLastPatrolDir,			FIELD_VECTOR),
+	DEFINE_FIELD( m_vCurrentVelocity,			FIELD_VECTOR),
+	DEFINE_FIELD( m_vCurrentAngularVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vCurrentBanking,			FIELD_VECTOR),
+	DEFINE_FIELD( m_vNoiseMod,				FIELD_VECTOR),
+	DEFINE_FIELD( m_fHeadYaw,					FIELD_FLOAT),
+	DEFINE_FIELD( m_vLastPatrolDir,			FIELD_VECTOR),
 
 END_DATADESC()
 

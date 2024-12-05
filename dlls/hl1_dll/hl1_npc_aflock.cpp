@@ -68,8 +68,8 @@ public:
 };
 
 BEGIN_DATADESC( CNPC_FlockingFlyerFlock )
-	DEFINE_FIELD( CNPC_FlockingFlyerFlock, m_cFlockSize, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_FlockingFlyerFlock, m_flFlockRadius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_cFlockSize, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flFlockRadius, FIELD_FLOAT ),
 END_DATADESC()
 
 class CNPC_FlockingFlyer : public CHL1BaseNPC
@@ -120,22 +120,22 @@ public:
 };
 
 BEGIN_DATADESC( CNPC_FlockingFlyer )
-	DEFINE_FIELD( CNPC_FlockingFlyer, m_pSquadLeader, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_FlockingFlyer, m_pSquadNext, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_FlockingFlyer, m_fTurning, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_FlockingFlyer, m_fCourseAdjust, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_FlockingFlyer, m_fPathBlocked, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_FlockingFlyer, m_vecReferencePoint, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CNPC_FlockingFlyer, m_vecAdjustedVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_FlockingFlyer, m_flGoalSpeed, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_FlockingFlyer, m_flLastBlockedTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_FlockingFlyer, m_flFakeBlockedTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_FlockingFlyer, m_flAlertTime, FIELD_TIME ),
-	DEFINE_THINKFUNC( CNPC_FlockingFlyer, IdleThink ),
-	DEFINE_THINKFUNC( CNPC_FlockingFlyer, Start ),
-	DEFINE_THINKFUNC( CNPC_FlockingFlyer, FlockLeaderThink ),
-	DEFINE_THINKFUNC( CNPC_FlockingFlyer, FlockFollowerThink ),
-	DEFINE_THINKFUNC( CNPC_FlockingFlyer, FallHack ),
+	DEFINE_FIELD( m_pSquadLeader, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pSquadNext, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_fTurning, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fCourseAdjust, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fPathBlocked, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vecReferencePoint, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vecAdjustedVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flGoalSpeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flLastBlockedTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flFakeBlockedTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flAlertTime, FIELD_TIME ),
+	DEFINE_THINKFUNC( IdleThink ),
+	DEFINE_THINKFUNC( Start ),
+	DEFINE_THINKFUNC( FlockLeaderThink ),
+	DEFINE_THINKFUNC( FlockFollowerThink ),
+	DEFINE_THINKFUNC( FallHack ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( monster_flyer, CNPC_FlockingFlyer );

@@ -18,13 +18,13 @@ ConVar	  sk_energy_grenade_radius	( "sk_energy_grenade_radius","0");
 
 BEGIN_DATADESC( CGrenadeEnergy )
 
-	DEFINE_FIELD( CGrenadeEnergy, m_flMaxFrame,	  FIELD_INTEGER ),
-	DEFINE_FIELD( CGrenadeEnergy, m_nEnergySprite, FIELD_INTEGER ),
-	DEFINE_FIELD( CGrenadeEnergy, m_flLaunchTime, FIELD_TIME ),		
+	DEFINE_FIELD( m_flMaxFrame,	  FIELD_INTEGER ),
+	DEFINE_FIELD( m_nEnergySprite, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flLaunchTime, FIELD_TIME ),		
 
 	// Function pointers
-	DEFINE_FUNCTION( CGrenadeEnergy, Animate ),
-	DEFINE_FUNCTION( CGrenadeEnergy, GrenadeEnergyTouch ),
+	DEFINE_FUNCTION( Animate ),
+	DEFINE_FUNCTION( GrenadeEnergyTouch ),
 
 END_DATADESC()
 

@@ -50,9 +50,9 @@ LINK_ENTITY_TO_CLASS( func_construction_yard, CFuncConstructionYard);
 
 BEGIN_DATADESC( CFuncConstructionYard )
 
-	DEFINE_INPUTFUNC( CFuncConstructionYard, FIELD_VOID, "SetActive", InputSetActive ),
-	DEFINE_INPUTFUNC( CFuncConstructionYard, FIELD_VOID, "SetInactive", InputSetInactive ),
-	DEFINE_INPUTFUNC( CFuncConstructionYard, FIELD_VOID, "ToggleActive", InputToggleActive ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetActive", InputSetActive ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetInactive", InputSetInactive ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ToggleActive", InputToggleActive ),
 
 END_DATADESC()
 

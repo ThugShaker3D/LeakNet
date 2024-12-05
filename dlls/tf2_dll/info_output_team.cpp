@@ -32,10 +32,10 @@ public:
 BEGIN_DATADESC( CInfoOutputTeam )
 
 	// inputs
-	DEFINE_INPUTFUNC( CInfoOutputTeam, FIELD_VOID, "Fire", InputFire ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Fire", InputFire ),
 
 	// outputs
-	DEFINE_OUTPUT( CInfoOutputTeam, m_Player, "Player" ),
+	DEFINE_OUTPUT( m_Player, "Player" ),
 
 END_DATADESC()
 

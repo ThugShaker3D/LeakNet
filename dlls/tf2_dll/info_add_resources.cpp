@@ -36,13 +36,13 @@ public:
 BEGIN_DATADESC( CInfoAddResources )
 
 	// inputs
-	DEFINE_INPUTFUNC( CInfoAddResources, FIELD_EHANDLE, "Player", InputPlayer ),
+	DEFINE_INPUTFUNC( FIELD_EHANDLE, "Player", InputPlayer ),
 
 	// outputs
-	DEFINE_OUTPUT( CInfoAddResources, m_OnAdded, "OnAdded" ),
+	DEFINE_OUTPUT( m_OnAdded, "OnAdded" ),
 
 	// keys 
-	DEFINE_KEYFIELD_NOT_SAVED( CInfoAddResources, m_iResourceAmount, FIELD_INTEGER, "ResourceAmount" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_iResourceAmount, FIELD_INTEGER, "ResourceAmount" ),
 
 END_DATADESC()
 

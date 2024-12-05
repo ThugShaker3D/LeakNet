@@ -156,9 +156,9 @@ typedef void (CBaseEntity::*BASEPTR)(void);
 typedef void (CBaseEntity::*ENTITYFUNCPTR)(CBaseEntity *pOther );
 typedef void (CBaseEntity::*USEPTR)( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE useType, float value );
 
-#define DEFINE_THINKFUNC( type, function ) DEFINE_FUNCTION_RAW( type, function, BASEPTR )
-#define DEFINE_ENTITYFUNC( type, function ) DEFINE_FUNCTION_RAW( type, function, ENTITYFUNCPTR )
-#define DEFINE_USEFUNC( type, function ) DEFINE_FUNCTION_RAW( type, function, USEPTR )
+#define DEFINE_THINKFUNC( function ) DEFINE_FUNCTION_RAW( function, BASEPTR )
+#define DEFINE_ENTITYFUNC( function ) DEFINE_FUNCTION_RAW( function, ENTITYFUNCPTR )
+#define DEFINE_USEFUNC( function ) DEFINE_FUNCTION_RAW( function, USEPTR )
 
 // Things that toggle (buttons/triggers/doors) need this
 enum TOGGLE_STATE

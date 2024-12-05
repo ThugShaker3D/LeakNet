@@ -30,40 +30,40 @@ const char *ButtonSound( int sound );				// get string of button sound number
 
 BEGIN_DATADESC( CBaseButton )
 
-	DEFINE_KEYFIELD( CBaseButton, m_vecMoveDir, FIELD_VECTOR, "movedir" ),
-	DEFINE_FIELD( CBaseButton, m_fStayPushed, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseButton, m_fRotating, FIELD_BOOLEAN ),
+	DEFINE_KEYFIELD( m_vecMoveDir, FIELD_VECTOR, "movedir" ),
+	DEFINE_FIELD( m_fStayPushed, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fRotating, FIELD_BOOLEAN ),
 
-	DEFINE_FIELD( CBaseButton, m_bLockedSound, FIELD_CHARACTER ),
-	DEFINE_FIELD( CBaseButton, m_bLockedSentence, FIELD_CHARACTER ),
-	DEFINE_FIELD( CBaseButton, m_bUnlockedSound, FIELD_CHARACTER ),	
-	DEFINE_FIELD( CBaseButton, m_bUnlockedSentence, FIELD_CHARACTER ),
-	DEFINE_FIELD( CBaseButton, m_bLocked, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseButton, m_sNoise, FIELD_SOUNDNAME ),
+	DEFINE_FIELD( m_bLockedSound, FIELD_CHARACTER ),
+	DEFINE_FIELD( m_bLockedSentence, FIELD_CHARACTER ),
+	DEFINE_FIELD( m_bUnlockedSound, FIELD_CHARACTER ),	
+	DEFINE_FIELD( m_bUnlockedSentence, FIELD_CHARACTER ),
+	DEFINE_FIELD( m_bLocked, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_sNoise, FIELD_SOUNDNAME ),
 	
-	DEFINE_KEYFIELD( CBaseButton, m_sounds, FIELD_INTEGER, "sounds" ),
+	DEFINE_KEYFIELD( m_sounds, FIELD_INTEGER, "sounds" ),
 	
-//	DEFINE_FIELD( CBaseButton, m_ls, FIELD_SOUNDNAME ),   // This is restored in Precache()
-//  DEFINE_FIELD( CBaseButton, m_nState, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_ls, FIELD_SOUNDNAME ),   // This is restored in Precache()
+//  DEFINE_FIELD( m_nState, FIELD_INTEGER ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CBaseButton, ButtonTouch ),
-	DEFINE_FUNCTION( CBaseButton, ButtonSpark ),
-	DEFINE_FUNCTION( CBaseButton, TriggerAndWait ),
-	DEFINE_FUNCTION( CBaseButton, ButtonReturn ),
-	DEFINE_FUNCTION( CBaseButton, ButtonBackHome ),
-	DEFINE_FUNCTION( CBaseButton, ButtonUse ),
+	DEFINE_FUNCTION( ButtonTouch ),
+	DEFINE_FUNCTION( ButtonSpark ),
+	DEFINE_FUNCTION( TriggerAndWait ),
+	DEFINE_FUNCTION( ButtonReturn ),
+	DEFINE_FUNCTION( ButtonBackHome ),
+	DEFINE_FUNCTION( ButtonUse ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CBaseButton, FIELD_VOID, "Lock", InputLock ),
-	DEFINE_INPUTFUNC( CBaseButton, FIELD_VOID, "Unlock", InputUnlock ),
-	DEFINE_INPUTFUNC( CBaseButton, FIELD_VOID, "Press", InputPress ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Lock", InputLock ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Unlock", InputUnlock ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Press", InputPress ),
 
 	// Outputs
-	DEFINE_OUTPUT( CBaseButton, m_OnDamaged, "OnDamaged" ),
-	DEFINE_OUTPUT( CBaseButton, m_OnPressed, "OnPressed" ),
-	DEFINE_OUTPUT( CBaseButton, m_OnIn, "OnIn" ),
-	DEFINE_OUTPUT( CBaseButton, m_OnOut, "OnOut" ),
+	DEFINE_OUTPUT( m_OnDamaged, "OnDamaged" ),
+	DEFINE_OUTPUT( m_OnPressed, "OnPressed" ),
+	DEFINE_OUTPUT( m_OnIn, "OnIn" ),
+	DEFINE_OUTPUT( m_OnOut, "OnOut" ),
 
 END_DATADESC()
 
@@ -783,33 +783,33 @@ bool CRotButton::CreateVPhysics( void )
 
 BEGIN_DATADESC( CMomentaryRotButton )
 
-	DEFINE_FIELD( CMomentaryRotButton, m_lastUsed, FIELD_INTEGER ),
-	DEFINE_FIELD( CMomentaryRotButton, m_start, FIELD_VECTOR ),
-	DEFINE_FIELD( CMomentaryRotButton, m_end, FIELD_VECTOR ),
-	DEFINE_FIELD( CMomentaryRotButton, m_IdealYaw, FIELD_FLOAT ),
-	DEFINE_FIELD( CMomentaryRotButton, m_flTimeDelta, FIELD_FLOAT ),
-	DEFINE_FIELD( CMomentaryRotButton, m_sNoise, FIELD_SOUNDNAME ),
+	DEFINE_FIELD( m_lastUsed, FIELD_INTEGER ),
+	DEFINE_FIELD( m_start, FIELD_VECTOR ),
+	DEFINE_FIELD( m_end, FIELD_VECTOR ),
+	DEFINE_FIELD( m_IdealYaw, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flTimeDelta, FIELD_FLOAT ),
+	DEFINE_FIELD( m_sNoise, FIELD_SOUNDNAME ),
 
-	DEFINE_KEYFIELD( CMomentaryRotButton, m_direction, FIELD_INTEGER, "StartDirection" ),
-	DEFINE_KEYFIELD( CMomentaryRotButton, m_returnSpeed, FIELD_FLOAT, "returnspeed" ),
-	DEFINE_KEYFIELD( CMomentaryRotButton, m_sounds, FIELD_INTEGER, "sounds" ),
-	DEFINE_KEYFIELD( CMomentaryRotButton, m_flStartPosition, FIELD_FLOAT, "StartPosition"),
+	DEFINE_KEYFIELD( m_direction, FIELD_INTEGER, "StartDirection" ),
+	DEFINE_KEYFIELD( m_returnSpeed, FIELD_FLOAT, "returnspeed" ),
+	DEFINE_KEYFIELD( m_sounds, FIELD_INTEGER, "sounds" ),
+	DEFINE_KEYFIELD( m_flStartPosition, FIELD_FLOAT, "StartPosition"),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CMomentaryRotButton, UseMoveDone ),
-	DEFINE_FUNCTION( CMomentaryRotButton, ReturnMoveDone ),
-	DEFINE_FUNCTION( CMomentaryRotButton, SetPositionMoveDone ),
-	DEFINE_FUNCTION( CMomentaryRotButton, UpdateThink ),
+	DEFINE_FUNCTION( UseMoveDone ),
+	DEFINE_FUNCTION( ReturnMoveDone ),
+	DEFINE_FUNCTION( SetPositionMoveDone ),
+	DEFINE_FUNCTION( UpdateThink ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CMomentaryRotButton, FIELD_FLOAT, "SetPosition", InputSetPosition ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetPosition", InputSetPosition ),
 
 	// Outputs
-	DEFINE_OUTPUT( CMomentaryRotButton, m_Position, "Position" ),
-	DEFINE_OUTPUT( CMomentaryRotButton, m_OnPressed, "OnPressed" ),
-	DEFINE_OUTPUT( CMomentaryRotButton, m_OnUnpressed, "OnUnpressed" ),
-	DEFINE_OUTPUT( CMomentaryRotButton, m_OnFullyClosed, "OnFullyClosed" ),
-	DEFINE_OUTPUT( CMomentaryRotButton, m_OnFullyOpen, "OnFullyOpen" ),
+	DEFINE_OUTPUT( m_Position, "Position" ),
+	DEFINE_OUTPUT( m_OnPressed, "OnPressed" ),
+	DEFINE_OUTPUT( m_OnUnpressed, "OnUnpressed" ),
+	DEFINE_OUTPUT( m_OnFullyClosed, "OnFullyClosed" ),
+	DEFINE_OUTPUT( m_OnFullyOpen, "OnFullyOpen" ),
 
 END_DATADESC()
 

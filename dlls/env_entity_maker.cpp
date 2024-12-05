@@ -42,21 +42,21 @@ public:
 };
 
 BEGIN_DATADESC( CEnvEntityMaker )
-	// DEFINE_FIELD( CEnvEntityMaker, m_vecEntityMins, FIELD_VECTOR ),
-	// DEFINE_FIELD( CEnvEntityMaker, m_vecEntityMaxs, FIELD_VECTOR ),
-	DEFINE_FIELD( CEnvEntityMaker, m_hCurrentInstance, FIELD_EHANDLE ),
-	DEFINE_FIELD( CEnvEntityMaker, m_hCurrentBlocker, FIELD_EHANDLE ),
-	DEFINE_FIELD( CEnvEntityMaker, m_vecBlockerOrigin, FIELD_VECTOR ),
-	DEFINE_KEYFIELD( CEnvEntityMaker, m_iszTemplate, FIELD_STRING, "EntityTemplate" ),
+	// DEFINE_FIELD( m_vecEntityMins, FIELD_VECTOR ),
+	// DEFINE_FIELD( m_vecEntityMaxs, FIELD_VECTOR ),
+	DEFINE_FIELD( m_hCurrentInstance, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hCurrentBlocker, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_vecBlockerOrigin, FIELD_VECTOR ),
+	DEFINE_KEYFIELD( m_iszTemplate, FIELD_STRING, "EntityTemplate" ),
 
 	// Outputs
-	DEFINE_OUTPUT( CEnvEntityMaker, m_pOutputOnSpawned, "OnEntitySpawned" ),
+	DEFINE_OUTPUT( m_pOutputOnSpawned, "OnEntitySpawned" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CEnvEntityMaker, FIELD_VOID, "ForceSpawn", InputForceSpawn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ForceSpawn", InputForceSpawn ),
 
 	// Functions
-	DEFINE_THINKFUNC( CEnvEntityMaker, CheckSpawnThink ),
+	DEFINE_THINKFUNC( CheckSpawnThink ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( env_entity_maker, CEnvEntityMaker );

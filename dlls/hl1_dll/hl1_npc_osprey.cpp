@@ -116,33 +116,33 @@ public:
 LINK_ENTITY_TO_CLASS( monster_osprey, CNPC_Osprey );
 
 BEGIN_DATADESC( CNPC_Osprey )
-	DEFINE_FIELD( CNPC_Osprey, m_startTime, FIELD_TIME ),
+	DEFINE_FIELD( m_startTime, FIELD_TIME ),
 
-	DEFINE_FIELD( CNPC_Osprey, m_flIdealtilt, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Osprey, m_flRotortilt, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flIdealtilt, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flRotortilt, FIELD_FLOAT ),
 
-	DEFINE_FIELD( CNPC_Osprey, m_flRightHealth, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Osprey, m_flLeftHealth, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flRightHealth, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flLeftHealth, FIELD_FLOAT ),
 
-	DEFINE_FIELD( CNPC_Osprey, m_iUnits, FIELD_INTEGER ),
-	DEFINE_ARRAY( CNPC_Osprey, m_hGrunt, FIELD_EHANDLE, MAX_CARRY ),
-	DEFINE_ARRAY( CNPC_Osprey, m_vecOrigin, FIELD_POSITION_VECTOR, MAX_CARRY ),
-	DEFINE_ARRAY( CNPC_Osprey, m_hRepel, FIELD_EHANDLE, 4 ),
+	DEFINE_FIELD( m_iUnits, FIELD_INTEGER ),
+	DEFINE_ARRAY( m_hGrunt, FIELD_EHANDLE, MAX_CARRY ),
+	DEFINE_ARRAY( m_vecOrigin, FIELD_POSITION_VECTOR, MAX_CARRY ),
+	DEFINE_ARRAY( m_hRepel, FIELD_EHANDLE, 4 ),
 
-	// DEFINE_FIELD( CNPC_Osprey, m_iSoundState, FIELD_INTEGER ),
-	// DEFINE_FIELD( CNPC_Osprey, m_iSpriteTexture, FIELD_INTEGER ),
-	// DEFINE_FIELD( CNPC_Osprey, m_iPitch, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_iSoundState, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_iSpriteTexture, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_iPitch, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CNPC_Osprey, m_iDoLeftSmokePuff, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Osprey, m_iDoRightSmokePuff, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iDoLeftSmokePuff, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iDoRightSmokePuff, FIELD_INTEGER ),
 
-	DEFINE_THINKFUNC( CNPC_Osprey, FindAllThink ),
-	DEFINE_THINKFUNC( CNPC_Osprey, DeployThink ),
+	DEFINE_THINKFUNC( FindAllThink ),
+	DEFINE_THINKFUNC( DeployThink ),
 	
-/*	DEFINE_FUNCTION ( CNPC_Osprey, HoverThink ),
-	DEFINE_FUNCTION ( CNPC_Osprey, CrashTouch ),
-	DEFINE_FUNCTION ( CNPC_Osprey, DyingThink ),
-	DEFINE_FUNCTION ( CNPC_Osprey, CommandUse ),*/
+/*	DEFINE_FUNCTION ( HoverThink ),
+	DEFINE_FUNCTION ( CrashTouch ),
+	DEFINE_FUNCTION ( DyingThink ),
+	DEFINE_FUNCTION ( CommandUse ),*/
 END_DATADESC()
 
 
@@ -481,34 +481,34 @@ void CNPC_Osprey::DyingThink( void )
 //------------------------------------------------------------------------------
 BEGIN_DATADESC( CBaseHelicopter )
 
-	DEFINE_THINKFUNC( CBaseHelicopter, HelicopterThink ),
-	DEFINE_THINKFUNC( CBaseHelicopter, CallDyingThink ),
-	DEFINE_ENTITYFUNC( CBaseHelicopter, CrashTouch ),
-	DEFINE_ENTITYFUNC( CBaseHelicopter, FlyTouch ),
+	DEFINE_THINKFUNC( HelicopterThink ),
+	DEFINE_THINKFUNC( CallDyingThink ),
+	DEFINE_ENTITYFUNC( CrashTouch ),
+	DEFINE_ENTITYFUNC( FlyTouch ),
 
-	DEFINE_FIELD( CBaseHelicopter, m_flForce,			FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseHelicopter, m_fHelicopterFlags,	FIELD_INTEGER),
-	DEFINE_FIELD( CBaseHelicopter, m_vecDesiredFaceDir,	FIELD_VECTOR ),
-	DEFINE_FIELD( CBaseHelicopter, m_vecDesiredPosition,FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CBaseHelicopter, m_vecGoalOrientation,FIELD_VECTOR ),
-	DEFINE_FIELD( CBaseHelicopter, m_flLastSeen,		FIELD_TIME ),
-	DEFINE_FIELD( CBaseHelicopter, m_flPrevSeen,		FIELD_TIME ),
-//	DEFINE_FIELD( CBaseHelicopter, m_iSoundState,		FIELD_INTEGER ),		// Don't save, precached
-	DEFINE_FIELD( CBaseHelicopter, m_vecTarget,			FIELD_VECTOR ),
-	DEFINE_FIELD( CBaseHelicopter, m_vecTargetPosition,	FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_flForce,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_fHelicopterFlags,	FIELD_INTEGER),
+	DEFINE_FIELD( m_vecDesiredFaceDir,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecDesiredPosition,FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vecGoalOrientation,FIELD_VECTOR ),
+	DEFINE_FIELD( m_flLastSeen,		FIELD_TIME ),
+	DEFINE_FIELD( m_flPrevSeen,		FIELD_TIME ),
+//	DEFINE_FIELD( m_iSoundState,		FIELD_INTEGER ),		// Don't save, precached
+	DEFINE_FIELD( m_vecTarget,			FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecTargetPosition,	FIELD_POSITION_VECTOR ),
 
-	DEFINE_FIELD( CBaseHelicopter, m_flMaxSpeed,		FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseHelicopter, m_flMaxSpeedFiring,	FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseHelicopter, m_flGoalSpeed,		FIELD_FLOAT ),
-	DEFINE_KEYFIELD( CBaseHelicopter, m_flInitialSpeed, FIELD_FLOAT, "InitialSpeed" ),
+	DEFINE_FIELD( m_flMaxSpeed,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flMaxSpeedFiring,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_flGoalSpeed,		FIELD_FLOAT ),
+	DEFINE_KEYFIELD( m_flInitialSpeed, FIELD_FLOAT, "InitialSpeed" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CBaseHelicopter, FIELD_STRING, "ChangePathCorner", InputChangePathCorner),
-	DEFINE_INPUTFUNC( CBaseHelicopter, FIELD_VOID, "Activate", InputActivate),
+	DEFINE_INPUTFUNC( FIELD_STRING, "ChangePathCorner", InputChangePathCorner),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate),
 
 	// Outputs
-	DEFINE_OUTPUT(CBaseHelicopter, m_AtTarget,			"AtPathCorner" ),
-	DEFINE_OUTPUT(CBaseHelicopter, m_LeaveTarget,		"LeavePathCorner" ),//<<TEMP>> Undone
+	DEFINE_OUTPUT(m_AtTarget,			"AtPathCorner" ),
+	DEFINE_OUTPUT(m_LeaveTarget,		"LeavePathCorner" ),//<<TEMP>> Undone
 
 END_DATADESC()
 

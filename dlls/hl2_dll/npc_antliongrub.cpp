@@ -108,24 +108,24 @@ envelopeDescription_t grubVoiceEnvelopes[] =
 //Data description
 BEGIN_DATADESC( CNPC_AntlionGrub )
 
-	DEFINE_SOUNDPATCH( CNPC_AntlionGrub, m_pMovementSound ),
-	DEFINE_SOUNDPATCH( CNPC_AntlionGrub, m_pVoiceSound ),
-	DEFINE_SOUNDPATCH( CNPC_AntlionGrub, m_pHealSound ),
-	DEFINE_FIELD( CNPC_AntlionGrub, m_pGlowSprite,			FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_AntlionGrub, m_flNextVoiceChange,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_AntlionGrub, m_flSquashTime,			FIELD_TIME ),
-	DEFINE_FIELD( CNPC_AntlionGrub, m_flNearTime,			FIELD_TIME ),
-	DEFINE_FIELD( CNPC_AntlionGrub, m_flHealthTime,			FIELD_TIME ),
-	DEFINE_FIELD( CNPC_AntlionGrub, m_flEnemyHostileTime,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_AntlionGrub, m_bSquashed,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_AntlionGrub, m_bMoving,				FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_AntlionGrub, m_bSquashValid,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_AntlionGrub, m_bHealing,				FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_AntlionGrub, m_nHealthReserve,		FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_AntlionGrub, m_nGlowSpriteHandle,	FIELD_INTEGER ),
+	DEFINE_SOUNDPATCH( m_pMovementSound ),
+	DEFINE_SOUNDPATCH( m_pVoiceSound ),
+	DEFINE_SOUNDPATCH( m_pHealSound ),
+	DEFINE_FIELD( m_pGlowSprite,			FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_flNextVoiceChange,	FIELD_TIME ),
+	DEFINE_FIELD( m_flSquashTime,			FIELD_TIME ),
+	DEFINE_FIELD( m_flNearTime,			FIELD_TIME ),
+	DEFINE_FIELD( m_flHealthTime,			FIELD_TIME ),
+	DEFINE_FIELD( m_flEnemyHostileTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_bSquashed,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bMoving,				FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bSquashValid,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bHealing,				FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nHealthReserve,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_nGlowSpriteHandle,	FIELD_INTEGER ),
 
 	// Functions
-	DEFINE_ENTITYFUNC( CNPC_AntlionGrub, GrubTouch ),
+	DEFINE_ENTITYFUNC( GrubTouch ),
 
 END_DATADESC()
 

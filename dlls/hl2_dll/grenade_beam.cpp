@@ -20,10 +20,10 @@
 // ==============================================================================
 BEGIN_DATADESC( CGrenadeBeamChaser )
 
-	DEFINE_FIELD( CGrenadeBeamChaser, m_pTarget, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pTarget, FIELD_CLASSPTR ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CGrenadeBeamChaser, ChaserThink ),
+	DEFINE_FUNCTION( ChaserThink ),
 
 END_DATADESC()
 
@@ -102,21 +102,21 @@ CGrenadeBeamChaser* CGrenadeBeamChaser::ChaserCreate( CGrenadeBeam *pTarget )
 // ==============================================================================
 BEGIN_DATADESC( CGrenadeBeam )
 
-	DEFINE_FIELD( CGrenadeBeam, m_vLaunchPos,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CGrenadeBeam, m_flBeamWidth,		FIELD_FLOAT ),
-	DEFINE_FIELD( CGrenadeBeam, m_flBeamSpeed,		FIELD_FLOAT ),
-	DEFINE_FIELD( CGrenadeBeam, m_flBeamLag,		FIELD_FLOAT ),
-	DEFINE_FIELD( CGrenadeBeam, m_flLaunchTime,		FIELD_TIME ),
-	DEFINE_FIELD( CGrenadeBeam, m_flLastTouchTime,	FIELD_TIME ),
-	DEFINE_FIELD( CGrenadeBeam, m_hBeamChaser,		FIELD_EHANDLE ),
-	DEFINE_FIELD( CGrenadeBeam, m_nNumHits,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_vLaunchPos,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_flBeamWidth,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flBeamSpeed,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flBeamLag,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flLaunchTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_flLastTouchTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_hBeamChaser,		FIELD_EHANDLE ),
+	DEFINE_FIELD( m_nNumHits,			FIELD_INTEGER ),
 
-	DEFINE_ARRAY( CGrenadeBeam, m_pHitLocation,		FIELD_VECTOR,	GRENADEBEAM_MAXHITS ),
-	DEFINE_ARRAY( CGrenadeBeam, m_pBeam,			FIELD_CLASSPTR, GRENADEBEAM_MAXBEAMS ),
+	DEFINE_ARRAY( m_pHitLocation,		FIELD_VECTOR,	GRENADEBEAM_MAXHITS ),
+	DEFINE_ARRAY( m_pBeam,			FIELD_CLASSPTR, GRENADEBEAM_MAXBEAMS ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CGrenadeBeam, GrenadeBeamTouch ),
-	DEFINE_FUNCTION( CGrenadeBeam, KillBeam ),
+	DEFINE_FUNCTION( GrenadeBeamTouch ),
+	DEFINE_FUNCTION( KillBeam ),
 
 END_DATADESC()
 

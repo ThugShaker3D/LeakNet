@@ -107,7 +107,7 @@ private:
 };
 
 BEGIN_DATADESC( CPhysConstraintSystem )
-	DEFINE_PHYSPTR( CPhysConstraintSystem, m_pMachine ),
+	DEFINE_PHYSPTR( m_pMachine ),
 END_DATADESC()
 
 
@@ -274,23 +274,23 @@ protected:
 
 BEGIN_DATADESC( CPhysConstraint )
 
-	DEFINE_PHYSPTR( CPhysConstraint, m_pConstraint ),
+	DEFINE_PHYSPTR( m_pConstraint ),
 
-	DEFINE_KEYFIELD( CPhysConstraint, m_nameSystem, FIELD_STRING, "constraintsystem" ),
-	DEFINE_KEYFIELD( CPhysConstraint, m_nameAttach1, FIELD_STRING, "attach1" ),
-	DEFINE_KEYFIELD( CPhysConstraint, m_nameAttach2, FIELD_STRING, "attach2" ),
-	DEFINE_KEYFIELD( CPhysConstraint, m_breakSound, FIELD_SOUNDNAME, "breaksound" ),
-	DEFINE_KEYFIELD( CPhysConstraint, m_forceLimit, FIELD_FLOAT, "forcelimit" ),
-	DEFINE_KEYFIELD( CPhysConstraint, m_torqueLimit, FIELD_FLOAT, "torquelimit" ),
-//	DEFINE_FIELD( CPhysConstraint, m_teleportTick, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_nameSystem, FIELD_STRING, "constraintsystem" ),
+	DEFINE_KEYFIELD( m_nameAttach1, FIELD_STRING, "attach1" ),
+	DEFINE_KEYFIELD( m_nameAttach2, FIELD_STRING, "attach2" ),
+	DEFINE_KEYFIELD( m_breakSound, FIELD_SOUNDNAME, "breaksound" ),
+	DEFINE_KEYFIELD( m_forceLimit, FIELD_FLOAT, "forcelimit" ),
+	DEFINE_KEYFIELD( m_torqueLimit, FIELD_FLOAT, "torquelimit" ),
+//	DEFINE_FIELD( m_teleportTick, FIELD_INTEGER ),
 
-	DEFINE_OUTPUT( CPhysConstraint, m_OnBreak, "OnBreak" ),
+	DEFINE_OUTPUT( m_OnBreak, "OnBreak" ),
 
-	DEFINE_INPUTFUNC( CPhysConstraint, FIELD_VOID, "Break", InputBreak ),
-	DEFINE_INPUTFUNC( CPhysConstraint, FIELD_VOID, "ConstraintBroken", InputOnBreak ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Break", InputBreak ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ConstraintBroken", InputOnBreak ),
 
-	DEFINE_INPUTFUNC( CPhysConstraint, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CPhysConstraint, FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
 
 END_DATADESC()
 
@@ -506,9 +506,9 @@ BEGIN_DATADESC( CPhysHinge )
 // Quiet down classcheck
 //	DEFINE_FIELD( CPhysHinge, m_hinge, FIELD_??? ),
 
-	DEFINE_KEYFIELD( CPhysHinge, m_hingeFriction, FIELD_FLOAT, "hingefriction" ),
-	DEFINE_FIELD( CPhysHinge, m_hinge.worldPosition, FIELD_POSITION_VECTOR ),
-	DEFINE_KEYFIELD( CPhysHinge, m_hinge.worldAxisDirection, FIELD_VECTOR, "hingeaxis" ),
+	DEFINE_KEYFIELD( m_hingeFriction, FIELD_FLOAT, "hingefriction" ),
+	DEFINE_FIELD( m_hinge.worldPosition, FIELD_POSITION_VECTOR ),
+	DEFINE_KEYFIELD( m_hinge.worldAxisDirection, FIELD_VECTOR, "hingeaxis" ),
 
 END_DATADESC()
 
@@ -569,8 +569,8 @@ LINK_ENTITY_TO_CLASS( phys_slideconstraint, CPhysSlideConstraint );
 
 BEGIN_DATADESC( CPhysSlideConstraint )
 
-	DEFINE_KEYFIELD( CPhysSlideConstraint, m_axisEnd, FIELD_POSITION_VECTOR, "slideaxis" ),
-	DEFINE_KEYFIELD( CPhysSlideConstraint, m_slideFriction, FIELD_FLOAT, "slidefriction" ),
+	DEFINE_KEYFIELD( m_axisEnd, FIELD_POSITION_VECTOR, "slideaxis" ),
+	DEFINE_KEYFIELD( m_slideFriction, FIELD_FLOAT, "slidefriction" ),
 
 END_DATADESC()
 
@@ -701,10 +701,10 @@ private:
 
 BEGIN_DATADESC( CPhysPulley )
 
-	DEFINE_KEYFIELD( CPhysPulley, m_position2, FIELD_POSITION_VECTOR, "position2" ),
-	DEFINE_AUTO_ARRAY( CPhysPulley, m_offset, FIELD_VECTOR ),
-	DEFINE_KEYFIELD( CPhysPulley, m_addLength, FIELD_FLOAT, "addlength" ),
-	DEFINE_KEYFIELD( CPhysPulley, m_gearRatio, FIELD_FLOAT, "gearratio" ),
+	DEFINE_KEYFIELD( m_position2, FIELD_POSITION_VECTOR, "position2" ),
+	DEFINE_AUTO_ARRAY( m_offset, FIELD_VECTOR ),
+	DEFINE_KEYFIELD( m_addLength, FIELD_FLOAT, "addlength" ),
+	DEFINE_KEYFIELD( m_gearRatio, FIELD_FLOAT, "gearratio" ),
 
 END_DATADESC()
 
@@ -797,9 +797,9 @@ private:
 
 BEGIN_DATADESC( CPhysLength )
 
-	DEFINE_AUTO_ARRAY( CPhysLength, m_offset, FIELD_VECTOR ),
-	DEFINE_KEYFIELD( CPhysLength, m_addLength, FIELD_FLOAT, "addlength" ),
-	DEFINE_KEYFIELD( CPhysLength, m_vecAttach, FIELD_POSITION_VECTOR, "attachpoint" ),
+	DEFINE_AUTO_ARRAY( m_offset, FIELD_VECTOR ),
+	DEFINE_KEYFIELD( m_addLength, FIELD_FLOAT, "addlength" ),
+	DEFINE_KEYFIELD( m_vecAttach, FIELD_POSITION_VECTOR, "attachpoint" ),
 
 END_DATADESC()
 
@@ -866,12 +866,12 @@ private:
 
 BEGIN_DATADESC( CRagdollConstraint )
 
-	DEFINE_KEYFIELD( CRagdollConstraint, m_xmin, FIELD_FLOAT, "xmin" ),
-	DEFINE_KEYFIELD( CRagdollConstraint, m_xmax, FIELD_FLOAT, "xmax" ),
-	DEFINE_KEYFIELD( CRagdollConstraint, m_ymin, FIELD_FLOAT, "ymin" ),
-	DEFINE_KEYFIELD( CRagdollConstraint, m_ymax, FIELD_FLOAT, "ymax" ),
-	DEFINE_KEYFIELD( CRagdollConstraint, m_zmin, FIELD_FLOAT, "zmin" ),
-	DEFINE_KEYFIELD( CRagdollConstraint, m_zmax, FIELD_FLOAT, "zmax" ),
+	DEFINE_KEYFIELD( m_xmin, FIELD_FLOAT, "xmin" ),
+	DEFINE_KEYFIELD( m_xmax, FIELD_FLOAT, "xmax" ),
+	DEFINE_KEYFIELD( m_ymin, FIELD_FLOAT, "ymin" ),
+	DEFINE_KEYFIELD( m_ymax, FIELD_FLOAT, "ymax" ),
+	DEFINE_KEYFIELD( m_zmin, FIELD_FLOAT, "zmin" ),
+	DEFINE_KEYFIELD( m_zmax, FIELD_FLOAT, "zmax" ),
 
 END_DATADESC()
 

@@ -31,12 +31,12 @@ ConVar g_CV_SmokeTrail("smoke_trail", "1", 0); // temporary dust explosion switc
 
 BEGIN_DATADESC( CGrenadeAR2 )
 
-	DEFINE_FIELD( CGrenadeAR2, m_pSmokeTrail, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CGrenadeAR2, m_fSpawnTime, FIELD_TIME ),
+	DEFINE_FIELD( m_pSmokeTrail, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_fSpawnTime, FIELD_TIME ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CGrenadeAR2, GrenadeAR2Touch ),
-	DEFINE_FUNCTION( CGrenadeAR2, GrenadeAR2Think ),
+	DEFINE_FUNCTION( GrenadeAR2Touch ),
+	DEFINE_FUNCTION( GrenadeAR2Think ),
 
 END_DATADESC()
 

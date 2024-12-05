@@ -40,22 +40,22 @@ public:
 
 BEGIN_DATADESC( CPointHurt )
 
-	DEFINE_KEYFIELD( CPointHurt, m_flRadius, FIELD_FLOAT, "DamageRadius" ),
-	DEFINE_KEYFIELD( CPointHurt, m_nDamage, FIELD_INTEGER, "Damage" ),
-	DEFINE_KEYFIELD( CPointHurt, m_flDelay, FIELD_FLOAT, "DamageDelay" ),
-	DEFINE_KEYFIELD( CPointHurt, m_bitsDamageType, FIELD_INTEGER, "DamageType" ),
-	DEFINE_KEYFIELD( CPointHurt, m_strTarget, FIELD_STRING, "DamageTarget" ),
+	DEFINE_KEYFIELD( m_flRadius, FIELD_FLOAT, "DamageRadius" ),
+	DEFINE_KEYFIELD( m_nDamage, FIELD_INTEGER, "Damage" ),
+	DEFINE_KEYFIELD( m_flDelay, FIELD_FLOAT, "DamageDelay" ),
+	DEFINE_KEYFIELD( m_bitsDamageType, FIELD_INTEGER, "DamageType" ),
+	DEFINE_KEYFIELD( m_strTarget, FIELD_STRING, "DamageTarget" ),
 	
 	// Function Pointers
-	DEFINE_FUNCTION( CPointHurt, HurtThink ),
+	DEFINE_FUNCTION( HurtThink ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CPointHurt, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CPointHurt, FIELD_VOID, "TurnOff", InputTurnOff ),
-	DEFINE_INPUTFUNC( CPointHurt, FIELD_VOID, "Toggle", InputToggle ),
-	DEFINE_INPUTFUNC( CPointHurt, FIELD_VOID, "Hurt", InputHurt ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Hurt", InputHurt ),
 
-	DEFINE_FIELD( CPointHurt, m_pActivator, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_pActivator, FIELD_EHANDLE ),
 
 END_DATADESC()
 

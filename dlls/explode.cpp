@@ -118,17 +118,17 @@ LINK_ENTITY_TO_CLASS( env_explosion, CEnvExplosion );
 
 BEGIN_DATADESC( CEnvExplosion )
 
-	DEFINE_KEYFIELD( CEnvExplosion, m_iMagnitude, FIELD_INTEGER, "iMagnitude" ),
-	DEFINE_KEYFIELD( CEnvExplosion, m_iRadiusOverride, FIELD_INTEGER, "iRadiusOverride" ),
-	DEFINE_FIELD( CEnvExplosion, m_spriteScale, FIELD_INTEGER ),
-	DEFINE_FIELD( CEnvExplosion, m_iszFireballSprite, FIELD_STRING ),
-	DEFINE_FIELD( CEnvExplosion, m_sFireballSprite, FIELD_SHORT ),
+	DEFINE_KEYFIELD( m_iMagnitude, FIELD_INTEGER, "iMagnitude" ),
+	DEFINE_KEYFIELD( m_iRadiusOverride, FIELD_INTEGER, "iRadiusOverride" ),
+	DEFINE_FIELD( m_spriteScale, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iszFireballSprite, FIELD_STRING ),
+	DEFINE_FIELD( m_sFireballSprite, FIELD_SHORT ),
 
 	// Function Pointers
-	DEFINE_THINKFUNC( CEnvExplosion, Smoke ),
+	DEFINE_THINKFUNC( Smoke ),
 
 	// Inputs
-	DEFINE_INPUTFUNC(CEnvExplosion, FIELD_VOID, "Explode", InputExplode),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Explode", InputExplode),
 
 END_DATADESC()
 

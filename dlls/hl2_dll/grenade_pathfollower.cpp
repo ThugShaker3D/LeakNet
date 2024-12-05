@@ -26,16 +26,16 @@ ConVar	  sk_pathfollower_grenade_radius	( "sk_pathfollower_grenade_radius","0");
 
 BEGIN_DATADESC( CGrenadePathfollower )
 
-	DEFINE_FIELD( CGrenadePathfollower, m_pPathTarget,			FIELD_CLASSPTR ),
-	DEFINE_FIELD( CGrenadePathfollower, m_flFlySpeed,			FIELD_FLOAT ),
-	DEFINE_FIELD( CGrenadePathfollower, m_sFlySound,			FIELD_SOUNDNAME ),
-	DEFINE_FIELD( CGrenadePathfollower,	m_flNextFlySoundTime,	FIELD_TIME),
-	DEFINE_FIELD( CGrenadePathfollower,	m_pSmokeTrail,			FIELD_CLASSPTR),
+	DEFINE_FIELD( m_pPathTarget,			FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_flFlySpeed,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_sFlySound,			FIELD_SOUNDNAME ),
+	DEFINE_FIELD( m_flNextFlySoundTime,	FIELD_TIME),
+	DEFINE_FIELD( m_pSmokeTrail,			FIELD_CLASSPTR),
 
-	DEFINE_FUNCTION( CGrenadePathfollower, AimThink ),
+	DEFINE_FUNCTION( AimThink ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CGrenadePathfollower, GrenadeTouch ),
+	DEFINE_FUNCTION( GrenadeTouch ),
 
 END_DATADESC()
 

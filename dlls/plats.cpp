@@ -54,23 +54,23 @@ public:
 
 BEGIN_DATADESC( CBasePlatTrain )
 
-	DEFINE_KEYFIELD( CBasePlatTrain, m_NoiseMoving, FIELD_SOUNDNAME, "noise1" ),
-	DEFINE_KEYFIELD( CBasePlatTrain, m_NoiseArrived, FIELD_SOUNDNAME, "noise2" ),
+	DEFINE_KEYFIELD( m_NoiseMoving, FIELD_SOUNDNAME, "noise1" ),
+	DEFINE_KEYFIELD( m_NoiseArrived, FIELD_SOUNDNAME, "noise2" ),
 
 #ifdef HL1_DLL
-	DEFINE_KEYFIELD( CBasePlatTrain, m_MoveSound, FIELD_INTEGER, "movesnd" ),
-	DEFINE_KEYFIELD( CBasePlatTrain, m_StopSound, FIELD_INTEGER, "stopsnd" ),
+	DEFINE_KEYFIELD( m_MoveSound, FIELD_INTEGER, "movesnd" ),
+	DEFINE_KEYFIELD( m_StopSound, FIELD_INTEGER, "stopsnd" ),
 
 #endif 
-	DEFINE_SOUNDPATCH( CBasePlatTrain, m_pMovementSound ),
+	DEFINE_SOUNDPATCH( m_pMovementSound ),
 
-	DEFINE_KEYFIELD( CBasePlatTrain, m_volume, FIELD_FLOAT, "volume" ),
+	DEFINE_KEYFIELD( m_volume, FIELD_FLOAT, "volume" ),
 
-	DEFINE_FIELD( CBasePlatTrain, m_flTWidth, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlatTrain, m_flTLength, FIELD_FLOAT ),
-	DEFINE_KEYFIELD( CBasePlatTrain, m_flLip, FIELD_FLOAT, "lip" ),
-	DEFINE_KEYFIELD( CBasePlatTrain, m_flWait, FIELD_FLOAT, "wait" ),
-	DEFINE_KEYFIELD( CBasePlatTrain, m_flHeight, FIELD_FLOAT, "height" ),
+	DEFINE_FIELD( m_flTWidth, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flTLength, FIELD_FLOAT ),
+	DEFINE_KEYFIELD( m_flLip, FIELD_FLOAT, "lip" ),
+	DEFINE_KEYFIELD( m_flWait, FIELD_FLOAT, "wait" ),
+	DEFINE_KEYFIELD( m_flHeight, FIELD_FLOAT, "height" ),
 
 END_DATADESC()
 
@@ -282,18 +282,18 @@ private:
 
 BEGIN_DATADESC( CFuncPlat )
 
-	DEFINE_FIELD( CFuncPlat, m_sNoise, FIELD_STRING ),
+	DEFINE_FIELD( m_sNoise, FIELD_STRING ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CFuncPlat, PlatUse ),
-	DEFINE_FUNCTION( CFuncPlat, CallGoDown ),
-	DEFINE_FUNCTION( CFuncPlat, CallHitTop ),
-	DEFINE_FUNCTION( CFuncPlat, CallHitBottom ),
+	DEFINE_FUNCTION( PlatUse ),
+	DEFINE_FUNCTION( CallGoDown ),
+	DEFINE_FUNCTION( CallHitTop ),
+	DEFINE_FUNCTION( CallHitBottom ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CFuncPlat, FIELD_VOID, "Toggle", InputToggle ),
-	DEFINE_INPUTFUNC( CFuncPlat, FIELD_VOID, "GoUp", InputGoUp ),
-	DEFINE_INPUTFUNC( CFuncPlat, FIELD_VOID, "GoDown", InputGoDown ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "GoUp", InputGoUp ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "GoDown", InputGoDown ),
 
 END_DATADESC()
 
@@ -651,8 +651,8 @@ LINK_ENTITY_TO_CLASS( func_platrot, CFuncPlatRot );
 
 BEGIN_DATADESC( CFuncPlatRot )
 
-	DEFINE_FIELD( CFuncPlatRot, m_end, FIELD_VECTOR ),
-	DEFINE_FIELD( CFuncPlatRot, m_start, FIELD_VECTOR ),
+	DEFINE_FIELD( m_end, FIELD_VECTOR ),
+	DEFINE_FIELD( m_start, FIELD_VECTOR ),
 
 END_DATADESC()
 
@@ -779,22 +779,22 @@ LINK_ENTITY_TO_CLASS( func_train, CFuncTrain );
 
 BEGIN_DATADESC( CFuncTrain )
 
-	DEFINE_FIELD( CFuncTrain, m_hCurrentTarget, FIELD_EHANDLE ),
-	DEFINE_FIELD( CFuncTrain, m_activated, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CFuncTrain, m_hEnemy, FIELD_EHANDLE ),
-	DEFINE_FIELD( CFuncTrain, m_iszLastTarget, FIELD_STRING ),
-	DEFINE_FIELD( CFuncTrain, m_flNextBlockTime, FIELD_TIME ),
+	DEFINE_FIELD( m_hCurrentTarget, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_activated, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hEnemy, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_iszLastTarget, FIELD_STRING ),
+	DEFINE_FIELD( m_flNextBlockTime, FIELD_TIME ),
 
-	DEFINE_KEYFIELD( CFuncTrain, m_flBlockDamage, FIELD_FLOAT, "dmg" ),
+	DEFINE_KEYFIELD( m_flBlockDamage, FIELD_FLOAT, "dmg" ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CFuncTrain, Wait ),
-	DEFINE_FUNCTION( CFuncTrain, Next ),
+	DEFINE_FUNCTION( Wait ),
+	DEFINE_FUNCTION( Next ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CFuncTrain, FIELD_VOID, "Toggle", InputToggle ),
-	DEFINE_INPUTFUNC( CFuncTrain, FIELD_VOID, "Start",	InputStart ),
-	DEFINE_INPUTFUNC( CFuncTrain, FIELD_VOID, "Stop",	InputStop ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Start",	InputStart ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Stop",	InputStop ),
 
 END_DATADESC()
 
@@ -1145,40 +1145,40 @@ void CFuncTrain::Stop( void )
 
 BEGIN_DATADESC( CFuncTrackTrain )
 
-	DEFINE_KEYFIELD( CFuncTrackTrain, m_length, FIELD_FLOAT, "wheels" ),
-	DEFINE_KEYFIELD( CFuncTrackTrain, m_height, FIELD_FLOAT, "height" ),
-	DEFINE_KEYFIELD( CFuncTrackTrain, m_maxSpeed, FIELD_FLOAT, "startspeed" ),
-	DEFINE_KEYFIELD( CFuncTrackTrain, m_flBank, FIELD_FLOAT, "bank" ),
-	DEFINE_KEYFIELD( CFuncTrackTrain, m_flBlockDamage, FIELD_FLOAT, "dmg" ),
-	DEFINE_KEYFIELD( CFuncTrackTrain, m_iszSoundMove, FIELD_SOUNDNAME, "MoveSound" ),
-	DEFINE_KEYFIELD( CFuncTrackTrain, m_iszSoundStart, FIELD_SOUNDNAME, "StartSound" ),
-	DEFINE_KEYFIELD( CFuncTrackTrain, m_iszSoundStop, FIELD_SOUNDNAME, "StopSound" ),
+	DEFINE_KEYFIELD( m_length, FIELD_FLOAT, "wheels" ),
+	DEFINE_KEYFIELD( m_height, FIELD_FLOAT, "height" ),
+	DEFINE_KEYFIELD( m_maxSpeed, FIELD_FLOAT, "startspeed" ),
+	DEFINE_KEYFIELD( m_flBank, FIELD_FLOAT, "bank" ),
+	DEFINE_KEYFIELD( m_flBlockDamage, FIELD_FLOAT, "dmg" ),
+	DEFINE_KEYFIELD( m_iszSoundMove, FIELD_SOUNDNAME, "MoveSound" ),
+	DEFINE_KEYFIELD( m_iszSoundStart, FIELD_SOUNDNAME, "StartSound" ),
+	DEFINE_KEYFIELD( m_iszSoundStop, FIELD_SOUNDNAME, "StopSound" ),
 
-	DEFINE_FIELD( CFuncTrackTrain, m_ppath, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CFuncTrackTrain, m_dir, FIELD_FLOAT ),
-	DEFINE_FIELD( CFuncTrackTrain, m_controlMins, FIELD_VECTOR ),
-	DEFINE_FIELD( CFuncTrackTrain, m_controlMaxs, FIELD_VECTOR ),
-	DEFINE_FIELD( CFuncTrackTrain, m_flVolume, FIELD_FLOAT ),
-	DEFINE_FIELD( CFuncTrackTrain, m_oldSpeed, FIELD_FLOAT ),
-	DEFINE_FIELD( CFuncTrackTrain, m_vecOldOrigin, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_ppath, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_dir, FIELD_FLOAT ),
+	DEFINE_FIELD( m_controlMins, FIELD_VECTOR ),
+	DEFINE_FIELD( m_controlMaxs, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flVolume, FIELD_FLOAT ),
+	DEFINE_FIELD( m_oldSpeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecOldOrigin, FIELD_POSITION_VECTOR ),
 
-	DEFINE_FIELD( CFuncTrackTrain, m_bSoundPlaying, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bSoundPlaying, FIELD_BOOLEAN ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CFuncTrackTrain, FIELD_VOID, "Stop", InputStop ),
-	DEFINE_INPUTFUNC( CFuncTrackTrain, FIELD_VOID, "StartForward", InputStartForward ),
-	DEFINE_INPUTFUNC( CFuncTrackTrain, FIELD_VOID, "StartBackward", InputStartBackward ),
-	DEFINE_INPUTFUNC( CFuncTrackTrain, FIELD_VOID, "Toggle", InputToggle ),
-	DEFINE_INPUTFUNC( CFuncTrackTrain, FIELD_VOID, "Resume", InputResume ),
-	DEFINE_INPUTFUNC( CFuncTrackTrain, FIELD_VOID, "Reverse", InputReverse ),
-	DEFINE_INPUTFUNC( CFuncTrackTrain, FIELD_FLOAT, "SetSpeed", InputSetSpeed ),
-	DEFINE_INPUTFUNC( CFuncTrackTrain, FIELD_FLOAT, "SetSpeedDir", InputSetSpeedDir ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Stop", InputStop ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "StartForward", InputStartForward ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "StartBackward", InputStartBackward ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Resume", InputResume ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Reverse", InputReverse ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetSpeed", InputSetSpeed ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetSpeedDir", InputSetSpeedDir ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CFuncTrackTrain, Next ),
-	DEFINE_FUNCTION( CFuncTrackTrain, Find ),
-	DEFINE_FUNCTION( CFuncTrackTrain, NearestPath ),
-	DEFINE_FUNCTION( CFuncTrackTrain, DeadEnd ),
+	DEFINE_FUNCTION( Next ),
+	DEFINE_FUNCTION( Find ),
+	DEFINE_FUNCTION( NearestPath ),
+	DEFINE_FUNCTION( DeadEnd ),
 
 END_DATADESC()
 
@@ -2067,7 +2067,7 @@ public:
 BEGIN_DATADESC( CFuncTrainControls )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CFuncTrainControls, Find ),
+	DEFINE_FUNCTION( Find ),
 
 END_DATADESC()
 
@@ -2170,18 +2170,18 @@ LINK_ENTITY_TO_CLASS( func_trackchange, CFuncTrackChange );
 
 BEGIN_DATADESC( CFuncTrackChange )
 
-	DEFINE_GLOBAL_FIELD( CFuncTrackChange, m_trackTop, FIELD_CLASSPTR ),
-	DEFINE_GLOBAL_FIELD( CFuncTrackChange, m_trackBottom, FIELD_CLASSPTR ),
-	DEFINE_GLOBAL_FIELD( CFuncTrackChange, m_train, FIELD_CLASSPTR ),
-	DEFINE_GLOBAL_KEYFIELD( CFuncTrackChange, m_trackTopName, FIELD_STRING, "toptrack" ),
-	DEFINE_GLOBAL_KEYFIELD( CFuncTrackChange, m_trackBottomName, FIELD_STRING, "bottomtrack" ),
-	DEFINE_GLOBAL_KEYFIELD( CFuncTrackChange, m_trainName, FIELD_STRING, "train" ),
-	DEFINE_FIELD( CFuncTrackChange, m_code, FIELD_INTEGER ),
-	DEFINE_FIELD( CFuncTrackChange, m_targetState, FIELD_INTEGER ),
-	DEFINE_FIELD( CFuncTrackChange, m_use, FIELD_INTEGER ),
+	DEFINE_GLOBAL_FIELD( m_trackTop, FIELD_CLASSPTR ),
+	DEFINE_GLOBAL_FIELD( m_trackBottom, FIELD_CLASSPTR ),
+	DEFINE_GLOBAL_FIELD( m_train, FIELD_CLASSPTR ),
+	DEFINE_GLOBAL_KEYFIELD( m_trackTopName, FIELD_STRING, "toptrack" ),
+	DEFINE_GLOBAL_KEYFIELD( m_trackBottomName, FIELD_STRING, "bottomtrack" ),
+	DEFINE_GLOBAL_KEYFIELD( m_trainName, FIELD_STRING, "train" ),
+	DEFINE_FIELD( m_code, FIELD_INTEGER ),
+	DEFINE_FIELD( m_targetState, FIELD_INTEGER ),
+	DEFINE_FIELD( m_use, FIELD_INTEGER ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CFuncTrackChange, Find ),
+	DEFINE_FUNCTION( Find ),
 
 END_DATADESC()
 
@@ -2525,7 +2525,7 @@ public:
 };
 
 BEGIN_DATADESC( CFuncTrackAuto )
-	DEFINE_INPUTFUNC( CFuncTrackAuto, FIELD_VOID, "Trigger", TriggerTrackChange ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Trigger", TriggerTrackChange ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( func_trackautochange, CFuncTrackAuto );

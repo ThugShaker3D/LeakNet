@@ -21,27 +21,27 @@ LINK_ENTITY_TO_CLASS( scripted_target, CScriptedTarget );
 
 BEGIN_DATADESC( CScriptedTarget )
 
-	DEFINE_FIELD( CScriptedTarget,		m_vLastPosition,	FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vLastPosition,	FIELD_POSITION_VECTOR ),
 
-	DEFINE_KEYFIELD( CScriptedTarget,	m_iDisabled,		FIELD_INTEGER,	"StartDisabled" ),
-	DEFINE_KEYFIELD( CScriptedTarget,	m_iszEntity,		FIELD_STRING,	"m_iszEntity" ),
-	DEFINE_KEYFIELD( CScriptedTarget,	m_flRadius,			FIELD_FLOAT,	"m_flRadius" ),
+	DEFINE_KEYFIELD( m_iDisabled,		FIELD_INTEGER,	"StartDisabled" ),
+	DEFINE_KEYFIELD( m_iszEntity,		FIELD_STRING,	"m_iszEntity" ),
+	DEFINE_KEYFIELD( m_flRadius,			FIELD_FLOAT,	"m_flRadius" ),
 
-	DEFINE_KEYFIELD( CScriptedTarget,	m_nMoveSpeed,		FIELD_INTEGER,	"MoveSpeed" ),
-	DEFINE_KEYFIELD( CScriptedTarget,	m_flPauseDuration,	FIELD_FLOAT,	"PauseDuration" ),
-	DEFINE_FIELD( CScriptedTarget,		m_flPauseDoneTime,	FIELD_TIME ),
-	DEFINE_KEYFIELD( CScriptedTarget,	m_flEffectDuration,	FIELD_FLOAT,	"EffectDuration" ),
+	DEFINE_KEYFIELD( m_nMoveSpeed,		FIELD_INTEGER,	"MoveSpeed" ),
+	DEFINE_KEYFIELD( m_flPauseDuration,	FIELD_FLOAT,	"PauseDuration" ),
+	DEFINE_FIELD( m_flPauseDoneTime,	FIELD_TIME ),
+	DEFINE_KEYFIELD( m_flEffectDuration,	FIELD_FLOAT,	"EffectDuration" ),
 
 	// Function Pointers
-	DEFINE_THINKFUNC( CScriptedTarget, ScriptThink ),
+	DEFINE_THINKFUNC( ScriptThink ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CScriptedTarget,	FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CScriptedTarget,	FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
 
 	// Outputs
-	DEFINE_OUTPUT(CScriptedTarget, m_AtTarget,			"AtTarget" ),
-	DEFINE_OUTPUT(CScriptedTarget, m_LeaveTarget,		"LeaveTarget" ),
+	DEFINE_OUTPUT( m_AtTarget,			"AtTarget" ),
+	DEFINE_OUTPUT( m_LeaveTarget,		"LeaveTarget" ),
 
 END_DATADESC()
 

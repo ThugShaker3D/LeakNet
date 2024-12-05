@@ -21,18 +21,18 @@ LINK_ENTITY_TO_CLASS( func_mass_teleport, CFuncMassTeleport);
 BEGIN_DATADESC( CFuncMassTeleport )
 
 	// Data
-	DEFINE_FIELD(CFuncMassTeleport, m_hTargetEntity, FIELD_EHANDLE),
+	DEFINE_FIELD(m_hTargetEntity, FIELD_EHANDLE),
 
 	// Keys
-	DEFINE_KEYFIELD_NOT_SAVED( CFuncMassTeleport, m_bMCV,	FIELD_BOOLEAN, "MCV" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_bMCV,	FIELD_BOOLEAN, "MCV" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CFuncMassTeleport, FIELD_VOID, "DoTeleport", InputDoTeleport ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "DoTeleport", InputDoTeleport ),
 
 	// Outputs
-	DEFINE_OUTPUT( CFuncMassTeleport, m_OnTeleport, "OnTeleport" ),
-	DEFINE_OUTPUT( CFuncMassTeleport, m_OnActive, "OnActive" ),
-	DEFINE_OUTPUT( CFuncMassTeleport, m_OnInactive, "OnInactive" ),
+	DEFINE_OUTPUT( m_OnTeleport, "OnTeleport" ),
+	DEFINE_OUTPUT( m_OnActive, "OnActive" ),
+	DEFINE_OUTPUT( m_OnInactive, "OnInactive" ),
 
 END_DATADESC()
 

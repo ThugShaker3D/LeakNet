@@ -38,17 +38,17 @@ LINK_ENTITY_TO_CLASS( point_playermoveconstraint, CPointPlayerMoveConstraint );
 
 BEGIN_DATADESC( CPointPlayerMoveConstraint )
 
-	DEFINE_KEYFIELD( CPointPlayerMoveConstraint, m_flRadius, FIELD_FLOAT, "radius" ),
-	DEFINE_KEYFIELD( CPointPlayerMoveConstraint, m_flConstraintWidth, FIELD_FLOAT, "width" ),
-	DEFINE_KEYFIELD( CPointPlayerMoveConstraint, m_flSpeedFactor, FIELD_FLOAT, "speedfactor" ),
-	// DEFINE_FIELD( CPointPlayerMoveConstraint, m_flRadiusSquared, FIELD_FLOAT ),		// Don't Save
-	DEFINE_UTLVECTOR( CPointPlayerMoveConstraint, m_hConstrainedPlayers, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_flRadius, FIELD_FLOAT, "radius" ),
+	DEFINE_KEYFIELD( m_flConstraintWidth, FIELD_FLOAT, "width" ),
+	DEFINE_KEYFIELD( m_flSpeedFactor, FIELD_FLOAT, "speedfactor" ),
+	// DEFINE_FIELD( m_flRadiusSquared, FIELD_FLOAT ),		// Don't Save
+	DEFINE_UTLVECTOR( m_hConstrainedPlayers, FIELD_EHANDLE ),
 
-	DEFINE_THINKFUNC( CPointPlayerMoveConstraint, ConstraintThink ),
-	DEFINE_INPUTFUNC( CPointPlayerMoveConstraint, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CPointPlayerMoveConstraint, FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_THINKFUNC( ConstraintThink ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
 
-	DEFINE_OUTPUT( CPointPlayerMoveConstraint, m_OnConstraintBroken, "OnConstraintBroken" ),
+	DEFINE_OUTPUT( m_OnConstraintBroken, "OnConstraintBroken" ),
 
 END_DATADESC()
 

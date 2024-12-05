@@ -7,10 +7,10 @@
 //---------------------------------------------------------
 BEGIN_DATADESC( CBaseFire )
 
-	DEFINE_FIELD( CBaseFire, m_flStartScale, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseFire, m_flScale, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseFire, m_flScaleTime, FIELD_TIME ),
-	DEFINE_FIELD( CBaseFire, m_nFlags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flStartScale, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flScale, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flScaleTime, FIELD_TIME ),
+	DEFINE_FIELD( m_nFlags, FIELD_INTEGER ),
 
 END_DATADESC()
 
@@ -92,11 +92,11 @@ END_SEND_TABLE()
 //Data description 
 BEGIN_DATADESC( CFireSmoke )
 
-	DEFINE_FIELD( CFireSmoke, m_flStartScale,		FIELD_FLOAT ),
-	DEFINE_FIELD( CFireSmoke, m_flScale,			FIELD_FLOAT ),
-	DEFINE_FIELD( CFireSmoke, m_flScaleTime,		FIELD_FLOAT ),
-	DEFINE_FIELD( CFireSmoke, m_nFlags,				FIELD_INTEGER ),
-	DEFINE_FIELD( CFireSmoke, m_nFlameModelIndex,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_flStartScale,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flScale,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_flScaleTime,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_nFlags,				FIELD_INTEGER ),
+	DEFINE_FIELD( m_nFlameModelIndex,	FIELD_INTEGER ),
 
 END_DATADESC()
 

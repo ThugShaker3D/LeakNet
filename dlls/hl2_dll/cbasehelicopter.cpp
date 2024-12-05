@@ -55,49 +55,49 @@ ConVar g_debug_basehelicopter( "g_debug_basehelicopter", "0", FCVAR_CHEAT );
 //------------------------------------------------------------------------------
 
 BEGIN_DATADESC_NO_BASE( washentity_t )
-	DEFINE_FIELD( washentity_t, hEntity,			FIELD_EHANDLE ),
-	DEFINE_FIELD( washentity_t, flWashStartTime,	FIELD_TIME ),
+	DEFINE_FIELD( hEntity,			FIELD_EHANDLE ),
+	DEFINE_FIELD( flWashStartTime,	FIELD_TIME ),
 END_DATADESC()
 
 
 BEGIN_DATADESC( CBaseHelicopter )
 
-	DEFINE_THINKFUNC( CBaseHelicopter, HelicopterThink ),
-	DEFINE_THINKFUNC( CBaseHelicopter, CallDyingThink ),
-	DEFINE_ENTITYFUNC( CBaseHelicopter, CrashTouch ),
-	DEFINE_ENTITYFUNC( CBaseHelicopter, FlyTouch ),
+	DEFINE_THINKFUNC( HelicopterThink ),
+	DEFINE_THINKFUNC( CallDyingThink ),
+	DEFINE_ENTITYFUNC( CrashTouch ),
+	DEFINE_ENTITYFUNC( FlyTouch ),
 
-	DEFINE_SOUNDPATCH( CBaseHelicopter, m_pRotorSound ),
-	DEFINE_SOUNDPATCH( CBaseHelicopter, m_pRotorBlast ),
-	DEFINE_FIELD( CBaseHelicopter, m_flForce,			FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseHelicopter, m_fHelicopterFlags,	FIELD_INTEGER),
-	DEFINE_FIELD( CBaseHelicopter, m_vecDesiredFaceDir,	FIELD_VECTOR ),
-	DEFINE_FIELD( CBaseHelicopter, m_flLastSeen,		FIELD_TIME ),
-	DEFINE_FIELD( CBaseHelicopter, m_flPrevSeen,		FIELD_TIME ),
-//	DEFINE_FIELD( CBaseHelicopter, m_iSoundState,		FIELD_INTEGER ),		// Don't save, precached
-	DEFINE_FIELD( CBaseHelicopter, m_vecTarget,			FIELD_VECTOR ),
-	DEFINE_FIELD( CBaseHelicopter, m_vecTargetPosition,	FIELD_POSITION_VECTOR ),
+	DEFINE_SOUNDPATCH( m_pRotorSound ),
+	DEFINE_SOUNDPATCH( m_pRotorBlast ),
+	DEFINE_FIELD( m_flForce,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_fHelicopterFlags,	FIELD_INTEGER),
+	DEFINE_FIELD( m_vecDesiredFaceDir,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_flLastSeen,		FIELD_TIME ),
+	DEFINE_FIELD( m_flPrevSeen,		FIELD_TIME ),
+//	DEFINE_FIELD( m_iSoundState,		FIELD_INTEGER ),		// Don't save, precached
+	DEFINE_FIELD( m_vecTarget,			FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecTargetPosition,	FIELD_POSITION_VECTOR ),
 
-	DEFINE_FIELD( CBaseHelicopter, m_flMaxSpeed,		FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseHelicopter, m_flMaxSpeedFiring,	FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseHelicopter, m_flGoalSpeed,		FIELD_FLOAT ),
-	DEFINE_KEYFIELD( CBaseHelicopter, m_flInitialSpeed, FIELD_FLOAT, "InitialSpeed" ),
+	DEFINE_FIELD( m_flMaxSpeed,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flMaxSpeedFiring,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_flGoalSpeed,		FIELD_FLOAT ),
+	DEFINE_KEYFIELD( m_flInitialSpeed, FIELD_FLOAT, "InitialSpeed" ),
 
-	DEFINE_FIELD( CBaseHelicopter, m_cullBoxMins,	FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CBaseHelicopter, m_cullBoxMaxs,	FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_cullBoxMins,	FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_cullBoxMaxs,	FIELD_POSITION_VECTOR ),
 
-	DEFINE_UTLVECTOR( CBaseHelicopter, m_hEntitiesPushedByWash, FIELD_EMBEDDED ),
+	DEFINE_UTLVECTOR( m_hEntitiesPushedByWash, FIELD_EMBEDDED ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CBaseHelicopter, FIELD_VOID, "Activate", InputActivate),
-	DEFINE_INPUTFUNC( CBaseHelicopter, FIELD_VOID, "GunOn", InputGunOn ),
-	DEFINE_INPUTFUNC( CBaseHelicopter, FIELD_VOID, "GunOff", InputGunOff ),
-	DEFINE_INPUTFUNC( CBaseHelicopter, FIELD_VOID, "MissileOn", InputMissileOn ),
-	DEFINE_INPUTFUNC( CBaseHelicopter, FIELD_VOID, "MissileOff", InputMissileOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate),
+	DEFINE_INPUTFUNC( FIELD_VOID, "GunOn", InputGunOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "GunOff", InputGunOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "MissileOn", InputMissileOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "MissileOff", InputMissileOff ),
 
 	// Outputs
-	DEFINE_OUTPUT(CBaseHelicopter, m_AtTarget,			"AtPathCorner" ),
-	DEFINE_OUTPUT(CBaseHelicopter, m_LeaveTarget,		"LeavePathCorner" ),//<<TEMP>> Undone
+	DEFINE_OUTPUT(m_AtTarget,			"AtPathCorner" ),
+	DEFINE_OUTPUT(m_LeaveTarget,		"LeavePathCorner" ),//<<TEMP>> Undone
 
 END_DATADESC()
 

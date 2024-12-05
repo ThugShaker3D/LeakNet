@@ -107,34 +107,34 @@ LINK_ENTITY_TO_CLASS( point_apc_controller, CAPCController );
 
 BEGIN_DATADESC( CAPCController )
 
-	DEFINE_FIELD( CAPCController, m_yawCenter, FIELD_FLOAT ),
-	DEFINE_KEYFIELD( CAPCController, m_yawRate, FIELD_FLOAT, "yawrate" ),
-	DEFINE_KEYFIELD( CAPCController, m_yawTolerance, FIELD_FLOAT, "yawtolerance" ),
+	DEFINE_FIELD( m_yawCenter, FIELD_FLOAT ),
+	DEFINE_KEYFIELD( m_yawRate, FIELD_FLOAT, "yawrate" ),
+	DEFINE_KEYFIELD( m_yawTolerance, FIELD_FLOAT, "yawtolerance" ),
 
 
-	DEFINE_FIELD( CAPCController, m_pitchCenter, FIELD_FLOAT ),
-	DEFINE_KEYFIELD( CAPCController, m_pitchRate, FIELD_FLOAT, "pitchrate" ),
-	DEFINE_KEYFIELD( CAPCController, m_pitchTolerance, FIELD_FLOAT, "pitchtolerance" ),
+	DEFINE_FIELD( m_pitchCenter, FIELD_FLOAT ),
+	DEFINE_KEYFIELD( m_pitchRate, FIELD_FLOAT, "pitchrate" ),
+	DEFINE_KEYFIELD( m_pitchTolerance, FIELD_FLOAT, "pitchtolerance" ),
 
-	DEFINE_KEYFIELD( CAPCController, m_minRange, FIELD_FLOAT, "minRange" ),
-	DEFINE_KEYFIELD( CAPCController, m_maxRange, FIELD_FLOAT, "maxRange" ),
-	DEFINE_FIELD( CAPCController, m_barrelPos, FIELD_VECTOR ),
-	DEFINE_FIELD( CAPCController, m_sightOrigin, FIELD_VECTOR ),
-	DEFINE_KEYFIELD( CAPCController, m_soundStartRotate, FIELD_SOUNDNAME, "rotatestartsound" ),
-	DEFINE_KEYFIELD( CAPCController, m_soundStopRotate, FIELD_SOUNDNAME, "rotatestopsound" ),
-	DEFINE_KEYFIELD( CAPCController, m_soundLoopRotate, FIELD_SOUNDNAME, "rotatesound" ),
-	DEFINE_KEYFIELD( CAPCController, m_targetEntityName, FIELD_STRING, "targetentityname" ),
-	DEFINE_FIELD( CAPCController, m_hTarget, FIELD_EHANDLE ),
-	DEFINE_FIELD( CAPCController, m_parentMatrix, FIELD_VMATRIX_WORLDSPACE ),
-	DEFINE_FIELD( CAPCController, m_flFiringDelay, FIELD_FLOAT ),
-	DEFINE_FIELD( CAPCController, m_bFireDelayed, FIELD_BOOLEAN ),
+	DEFINE_KEYFIELD( m_minRange, FIELD_FLOAT, "minRange" ),
+	DEFINE_KEYFIELD( m_maxRange, FIELD_FLOAT, "maxRange" ),
+	DEFINE_FIELD( m_barrelPos, FIELD_VECTOR ),
+	DEFINE_FIELD( m_sightOrigin, FIELD_VECTOR ),
+	DEFINE_KEYFIELD( m_soundStartRotate, FIELD_SOUNDNAME, "rotatestartsound" ),
+	DEFINE_KEYFIELD( m_soundStopRotate, FIELD_SOUNDNAME, "rotatestopsound" ),
+	DEFINE_KEYFIELD( m_soundLoopRotate, FIELD_SOUNDNAME, "rotatesound" ),
+	DEFINE_KEYFIELD( m_targetEntityName, FIELD_STRING, "targetentityname" ),
+	DEFINE_FIELD( m_hTarget, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_parentMatrix, FIELD_VMATRIX_WORLDSPACE ),
+	DEFINE_FIELD( m_flFiringDelay, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bFireDelayed, FIELD_BOOLEAN ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAPCController, FIELD_VOID, "Activate", InputActivate ),
-	DEFINE_INPUTFUNC( CAPCController, FIELD_VOID, "Deactivate", InputDeactivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Deactivate", InputDeactivate ),
 
 	// Outputs
-	DEFINE_OUTPUT(CAPCController, m_OnFireAtTarget,	"OnFireAtTarget"),
+	DEFINE_OUTPUT(m_OnFireAtTarget,	"OnFireAtTarget"),
 
 END_DATADESC()
 

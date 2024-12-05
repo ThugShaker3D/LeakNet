@@ -98,7 +98,7 @@ IMPLEMENT_CUSTOM_AI( npc_citizen,CNewNPC );
 //---------------------------------------------------------
 BEGIN_DATADESC( CNewNPC )
 
-	DEFINE_FIELD( CNewNPC, m_iDeleteThisField, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iDeleteThisField, FIELD_INTEGER ),
 
 END_DATADESC()
 

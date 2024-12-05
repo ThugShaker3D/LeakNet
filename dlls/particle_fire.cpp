@@ -16,8 +16,8 @@ LINK_ENTITY_TO_CLASS( env_particlefire, CParticleFire );
 //---------------------------------------------------------
 BEGIN_DATADESC( CParticleFire )
 
-	DEFINE_FIELD( CParticleFire, m_vOrigin,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CParticleFire, m_vDirection,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_vOrigin,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vDirection,		FIELD_VECTOR ),
 
 END_DATADESC()
 

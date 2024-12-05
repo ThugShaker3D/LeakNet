@@ -39,8 +39,8 @@ struct vphysics_save_motioncontroller_t
 
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_motioncontroller_t )
-	DEFINE_VPHYSPTR_UTLVECTOR( vphysics_save_motioncontroller_t, m_objectList ),
-	DEFINE_FIELD( vphysics_save_motioncontroller_t,	m_nPriority,	FIELD_INTEGER ),
+	DEFINE_VPHYSPTR_UTLVECTOR( m_objectList ),
+	DEFINE_FIELD( m_nPriority,	FIELD_INTEGER ),
 END_DATADESC()
 
 

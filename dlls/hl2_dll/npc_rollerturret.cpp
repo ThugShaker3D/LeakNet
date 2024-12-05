@@ -92,7 +92,7 @@ IMPLEMENT_CUSTOM_AI( npc_rollerturret, CNPC_RollerTurret );
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_RollerTurret )
 
-	DEFINE_FIELD( CNPC_RollerTurret, m_fIsOpen,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fIsOpen,	FIELD_BOOLEAN ),
 
 END_DATADESC()
 

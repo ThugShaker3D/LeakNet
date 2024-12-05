@@ -40,7 +40,7 @@ public:
 BEGIN_DATADESC( CFallingRock )
 
 	// functions
-	DEFINE_FUNCTION( CFallingRock, RockTouch ),
+	DEFINE_FUNCTION( RockTouch ),
 
 END_DATADESC()
 LINK_ENTITY_TO_CLASS( fallingrock, CFallingRock );
@@ -137,19 +137,19 @@ public:
 BEGIN_DATADESC( CEnv_FallingRocks )
 
 	// Fields
-	DEFINE_KEYFIELD( CEnv_FallingRocks, m_flFallStrength, FIELD_FLOAT, "FallSpeed"),
-	DEFINE_KEYFIELD( CEnv_FallingRocks, m_flRotationSpeed, FIELD_FLOAT, "RotationSpeed"),
-	DEFINE_KEYFIELD( CEnv_FallingRocks, m_flMinSpawnTime, FIELD_FLOAT, "MinSpawnTime"),
-	DEFINE_KEYFIELD( CEnv_FallingRocks, m_flMaxSpawnTime, FIELD_FLOAT, "MaxSpawnTime"),
+	DEFINE_KEYFIELD( m_flFallStrength, FIELD_FLOAT, "FallSpeed"),
+	DEFINE_KEYFIELD( m_flRotationSpeed, FIELD_FLOAT, "RotationSpeed"),
+	DEFINE_KEYFIELD( m_flMinSpawnTime, FIELD_FLOAT, "MinSpawnTime"),
+	DEFINE_KEYFIELD( m_flMaxSpawnTime, FIELD_FLOAT, "MaxSpawnTime"),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CEnv_FallingRocks, FIELD_VOID,	"SpawnRock",	InputSpawnRock ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"SpawnRock",	InputSpawnRock ),
 
 	// Outputs
-	DEFINE_OUTPUT( CEnv_FallingRocks, m_pOutputRockSpawned,	"OnRockSpawned" ),
+	DEFINE_OUTPUT( m_pOutputRockSpawned,	"OnRockSpawned" ),
 
 	// Functions
-	DEFINE_FUNCTION( CEnv_FallingRocks, RockThink ),
+	DEFINE_FUNCTION( RockThink ),
 
 END_DATADESC()
 LINK_ENTITY_TO_CLASS( env_fallingrocks, CEnv_FallingRocks );

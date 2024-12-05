@@ -35,10 +35,10 @@ public:
 BEGIN_DATADESC( CInfoMinimapPulse )
 
 	// inputs
-	DEFINE_INPUTFUNC( CInfoMinimapPulse, FIELD_VOID, "PulseForAll", InputPulseForAll ),
-	DEFINE_INPUTFUNC( CInfoMinimapPulse, FIELD_VOID, "PulseForTeam1", InputPulseForTeam1 ),
-	DEFINE_INPUTFUNC( CInfoMinimapPulse, FIELD_VOID, "PulseForTeam2", InputPulseForTeam2 ),
-	DEFINE_INPUTFUNC( CInfoMinimapPulse, FIELD_EHANDLE, "PulseForPlayer", InputPulseForPlayer ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "PulseForAll", InputPulseForAll ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "PulseForTeam1", InputPulseForTeam1 ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "PulseForTeam2", InputPulseForTeam2 ),
+	DEFINE_INPUTFUNC( FIELD_EHANDLE, "PulseForPlayer", InputPulseForPlayer ),
 
 END_DATADESC()
 

@@ -200,18 +200,18 @@ void CTerrainMorph::InputBeginMorph( inputdata_t &inputdata )
 BEGIN_DATADESC( CTerrainMorph )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CTerrainMorph, MorphThink ),
+	DEFINE_FUNCTION( MorphThink ),
 
-	DEFINE_INPUTFUNC( CTerrainMorph, FIELD_VOID, "BeginMorph", InputBeginMorph ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "BeginMorph", InputBeginMorph ),
 
 	// quiet down classcheck
-	// DEFINE_FIELD( CTerrainMorph, m_Params, CTerrainMorphParams ),
-	DEFINE_KEYFIELD( CTerrainMorph, m_Params.m_flStartRadius, FIELD_FLOAT, "startradius" ),
-	DEFINE_KEYFIELD( CTerrainMorph, m_Params.m_flGoalRadius, FIELD_FLOAT, "goalradius" ),
-	DEFINE_KEYFIELD( CTerrainMorph, m_Params.m_flDuration, FIELD_FLOAT, "duration" ),
-	DEFINE_KEYFIELD( CTerrainMorph, m_Params.m_flFraction, FIELD_FLOAT, "fraction" ),
+	// DEFINE_FIELD( m_Params, CTerrainMorphParams ),
+	DEFINE_KEYFIELD( m_Params.m_flStartRadius, FIELD_FLOAT, "startradius" ),
+	DEFINE_KEYFIELD( m_Params.m_flGoalRadius, FIELD_FLOAT, "goalradius" ),
+	DEFINE_KEYFIELD( m_Params.m_flDuration, FIELD_FLOAT, "duration" ),
+	DEFINE_KEYFIELD( m_Params.m_flFraction, FIELD_FLOAT, "fraction" ),
 
-	DEFINE_FIELD( CTerrainMorph, m_iIterations, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iIterations, FIELD_INTEGER ),
 
 END_DATADESC()
 LINK_ENTITY_TO_CLASS(tectonic, CTerrainMorph);

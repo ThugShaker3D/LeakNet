@@ -16,14 +16,14 @@
 
 BEGIN_DATADESC( CEntityFlame )
 
-	DEFINE_KEYFIELD( CEntityFlame, m_flLifetime, FIELD_FLOAT, "lifetime" ),
+	DEFINE_KEYFIELD( m_flLifetime, FIELD_FLOAT, "lifetime" ),
 
-	DEFINE_FIELD( CEntityFlame, m_flSize, FIELD_FLOAT ),
-	DEFINE_FIELD( CEntityFlame, m_hEntAttached, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_flSize, FIELD_FLOAT ),
+	DEFINE_FIELD( m_hEntAttached, FIELD_EHANDLE ),
 	
-	DEFINE_FUNCTION( CEntityFlame, FlameThink ),
+	DEFINE_FUNCTION( FlameThink ),
 
-	DEFINE_INPUTFUNC( CEntityFlame, FIELD_VOID, "Ignite", InputIgnite ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Ignite", InputIgnite ),
 
 END_DATADESC()
 

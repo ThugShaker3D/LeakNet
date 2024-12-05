@@ -20,7 +20,7 @@
 
 BEGIN_DATADESC( CObjectResourcePump )
 
-	DEFINE_THINKFUNC( CObjectResourcePump, ResourcePumpThink ),
+	DEFINE_THINKFUNC( ResourcePumpThink ),
 
 END_DATADESC()
 

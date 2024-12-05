@@ -451,39 +451,39 @@ void FireSystem_AddHeatInRadius( const Vector &origin, float radius, float heat 
 //==================================================
 BEGIN_DATADESC( CFire )
 
-	DEFINE_FIELD( CFire, m_hEffect, FIELD_EHANDLE ),
-	DEFINE_FIELD( CFire, m_hOwner, FIELD_EHANDLE ),
-	DEFINE_KEYFIELD( CFire, m_nFireType,	FIELD_INTEGER, "firetype" ),
+	DEFINE_FIELD( m_hEffect, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hOwner, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_nFireType,	FIELD_INTEGER, "firetype" ),
 
-	DEFINE_FIELD( CFire, m_flFuel, FIELD_FLOAT ),
-	DEFINE_FIELD( CFire, m_flDamageTime, FIELD_TIME ),
-	DEFINE_FIELD( CFire, m_lastDamage, FIELD_TIME ),
-	DEFINE_KEYFIELD( CFire, m_flFireSize,	FIELD_FLOAT, "firesize" ),
+	DEFINE_FIELD( m_flFuel, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDamageTime, FIELD_TIME ),
+	DEFINE_FIELD( m_lastDamage, FIELD_TIME ),
+	DEFINE_KEYFIELD( m_flFireSize,	FIELD_FLOAT, "firesize" ),
 
-	DEFINE_KEYFIELD( CFire, m_flHeatLevel,	FIELD_FLOAT,	"ignitionpoint" ),
- 	DEFINE_FIELD( CFire, m_flHeatAbsorb, FIELD_FLOAT ),
- 	DEFINE_KEYFIELD( CFire, m_flDamageScale,FIELD_FLOAT,	"damagescale" ),
+	DEFINE_KEYFIELD( m_flHeatLevel,	FIELD_FLOAT,	"ignitionpoint" ),
+ 	DEFINE_FIELD( m_flHeatAbsorb, FIELD_FLOAT ),
+ 	DEFINE_KEYFIELD( m_flDamageScale,FIELD_FLOAT,	"damagescale" ),
 
-	DEFINE_FIELD( CFire, m_flMaxHeat, FIELD_FLOAT ),
-	//DEFINE_FIELD( CFire, m_flLastHeatLevel,	FIELD_FLOAT  ),
+	DEFINE_FIELD( m_flMaxHeat, FIELD_FLOAT ),
+	//DEFINE_FIELD( m_flLastHeatLevel,	FIELD_FLOAT  ),
 
-	DEFINE_KEYFIELD( CFire, m_flAttackTime, FIELD_FLOAT, "fireattack" ),
-	DEFINE_FIELD( CFire, m_bEnabled, FIELD_BOOLEAN ),
+	DEFINE_KEYFIELD( m_flAttackTime, FIELD_FLOAT, "fireattack" ),
+	DEFINE_FIELD( m_bEnabled, FIELD_BOOLEAN ),
 
-	DEFINE_FUNCTION( CFire, BurnThink ),
-	DEFINE_FUNCTION( CFire, GoOutThink ),
+	DEFINE_FUNCTION( BurnThink ),
+	DEFINE_FUNCTION( GoOutThink ),
 
 
 
-	DEFINE_INPUTFUNC( CFire, FIELD_VOID, "StartFire", InputStartFire ),
-	DEFINE_INPUTFUNC( CFire, FIELD_FLOAT, "Extinguish", InputExtinguish ),
-	DEFINE_INPUTFUNC( CFire, FIELD_FLOAT, "ExtinguishTemporary", InputExtinguishTemporary ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "StartFire", InputStartFire ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Extinguish", InputExtinguish ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "ExtinguishTemporary", InputExtinguishTemporary ),
 
-	DEFINE_INPUTFUNC( CFire, FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CFire, FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
 	
-	DEFINE_OUTPUT( CFire, m_OnIgnited, "OnIgnited" ),
-	DEFINE_OUTPUT( CFire, m_OnExtinguished, "OnExtinguished" ),
+	DEFINE_OUTPUT( m_OnIgnited, "OnIgnited" ),
+	DEFINE_OUTPUT( m_OnExtinguished, "OnExtinguished" ),
 
 END_DATADESC()
 
@@ -1054,12 +1054,12 @@ private:
 
 BEGIN_DATADESC( CEnvFireSource )
 
-	DEFINE_FIELD( CEnvFireSource, m_bEnabled, FIELD_BOOLEAN ),
-	DEFINE_KEYFIELD( CEnvFireSource, m_radius,	FIELD_FLOAT, "fireradius" ),
-	DEFINE_KEYFIELD( CEnvFireSource, m_damage,FIELD_FLOAT, "firedamage" ),
+	DEFINE_FIELD( m_bEnabled, FIELD_BOOLEAN ),
+	DEFINE_KEYFIELD( m_radius,	FIELD_FLOAT, "fireradius" ),
+	DEFINE_KEYFIELD( m_damage,FIELD_FLOAT, "firedamage" ),
 
-	DEFINE_INPUTFUNC( CEnvFireSource, FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CEnvFireSource, FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
 
 
 END_DATADESC()
@@ -1151,19 +1151,19 @@ private:
 
 BEGIN_DATADESC( CEnvFireSensor )
 
-	DEFINE_KEYFIELD( CEnvFireSensor, m_radius,	FIELD_FLOAT, "fireradius" ),
-	DEFINE_KEYFIELD( CEnvFireSensor, m_targetLevel, FIELD_FLOAT, "heatlevel" ),
-	DEFINE_KEYFIELD( CEnvFireSensor, m_targetTime, FIELD_FLOAT, "heattime" ),
+	DEFINE_KEYFIELD( m_radius,	FIELD_FLOAT, "fireradius" ),
+	DEFINE_KEYFIELD( m_targetLevel, FIELD_FLOAT, "heatlevel" ),
+	DEFINE_KEYFIELD( m_targetTime, FIELD_FLOAT, "heattime" ),
 
-	DEFINE_FIELD( CEnvFireSensor, m_bEnabled, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CEnvFireSensor, m_bHeatAtLevel, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CEnvFireSensor, m_levelTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bEnabled, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bHeatAtLevel, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_levelTime, FIELD_FLOAT ),
 	
-	DEFINE_INPUTFUNC( CEnvFireSensor, FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CEnvFireSensor, FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
 
-	DEFINE_OUTPUT( CEnvFireSensor, m_OnHeatLevelStart, "OnHeatLevelStart"),
-	DEFINE_OUTPUT( CEnvFireSensor, m_OnHeatLevelEnd, "OnHeatLevelEnd"),
+	DEFINE_OUTPUT( m_OnHeatLevelStart, "OnHeatLevelStart"),
+	DEFINE_OUTPUT( m_OnHeatLevelEnd, "OnHeatLevelEnd"),
 
 END_DATADESC()
 

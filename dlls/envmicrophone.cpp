@@ -36,21 +36,21 @@ LINK_ENTITY_TO_CLASS(env_microphone, CEnvMicrophone);
 
 BEGIN_DATADESC( CEnvMicrophone )
 
-	DEFINE_KEYFIELD(CEnvMicrophone, m_bDisabled, FIELD_BOOLEAN, "StartDisabled"),
-	DEFINE_FIELD(CEnvMicrophone, m_hMeasureTarget, FIELD_EHANDLE),
-	DEFINE_KEYFIELD(CEnvMicrophone, m_nSoundMask, FIELD_INTEGER, "SoundMask"),
-	DEFINE_KEYFIELD(CEnvMicrophone, m_flSensitivity, FIELD_FLOAT, "Sensitivity"),
-	DEFINE_KEYFIELD(CEnvMicrophone, m_flSmoothFactor, FIELD_FLOAT, "SmoothFactor"),
-	DEFINE_KEYFIELD(CEnvMicrophone, m_iszSpeakerName, FIELD_STRING, "SpeakerName"),
-	DEFINE_FIELD(CEnvMicrophone, m_hSpeaker, FIELD_EHANDLE),
-	// DEFINE_FIELD(CEnvMicrophone, m_bAvoidFeedback, FIELD_BOOLEAN),	// DONT SAVE
-	DEFINE_KEYFIELD(CEnvMicrophone, m_flMaxRange, FIELD_FLOAT, "MaxRange"),
+	DEFINE_KEYFIELD(m_bDisabled, FIELD_BOOLEAN, "StartDisabled"),
+	DEFINE_FIELD(m_hMeasureTarget, FIELD_EHANDLE),
+	DEFINE_KEYFIELD(m_nSoundMask, FIELD_INTEGER, "SoundMask"),
+	DEFINE_KEYFIELD(m_flSensitivity, FIELD_FLOAT, "Sensitivity"),
+	DEFINE_KEYFIELD(m_flSmoothFactor, FIELD_FLOAT, "SmoothFactor"),
+	DEFINE_KEYFIELD(m_iszSpeakerName, FIELD_STRING, "SpeakerName"),
+	DEFINE_FIELD(m_hSpeaker, FIELD_EHANDLE),
+	// DEFINE_FIELD(m_bAvoidFeedback, FIELD_BOOLEAN),	// DONT SAVE
+	DEFINE_KEYFIELD(m_flMaxRange, FIELD_FLOAT, "MaxRange"),
 
-	DEFINE_INPUTFUNC(CEnvMicrophone, FIELD_VOID, "Enable", InputEnable),
-	DEFINE_INPUTFUNC(CEnvMicrophone, FIELD_VOID, "Disable", InputDisable),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Enable", InputEnable),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Disable", InputDisable),
 
-	DEFINE_OUTPUT(CEnvMicrophone, m_SoundLevel, "SoundLevel"),
-	DEFINE_OUTPUT(CEnvMicrophone, m_OnRoutedSound, "OnRoutedSound" ),
+	DEFINE_OUTPUT(m_SoundLevel, "SoundLevel"),
+	DEFINE_OUTPUT(m_OnRoutedSound, "OnRoutedSound" ),
 
 END_DATADESC()
 

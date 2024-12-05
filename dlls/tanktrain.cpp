@@ -61,7 +61,7 @@ LINK_ENTITY_TO_CLASS( func_tanktrain, CFuncTankTrain );
 BEGIN_DATADESC( CFuncTankTrain )
 
 	// Outputs
-	DEFINE_OUTPUT(CFuncTankTrain, m_OnDeath, "OnDeath"),
+	DEFINE_OUTPUT(m_OnDeath, "OnDeath"),
 
 END_DATADESC()
 
@@ -120,8 +120,8 @@ LINK_ENTITY_TO_CLASS( tanktrain_aitarget, CTankTargetChange );
 
 BEGIN_DATADESC( CTankTargetChange )
 
-	// DEFINE_FIELD( CTankTargetChange, m_newTarget, variant_t ),
-	DEFINE_KEYFIELD( CTankTargetChange, m_newTargetName, FIELD_STRING, "newtarget" ),
+	// DEFINE_FIELD( m_newTarget, variant_t ),
+	DEFINE_KEYFIELD( m_newTargetName, FIELD_STRING, "newtarget" ),
 
 END_DATADESC()
 
@@ -191,19 +191,19 @@ LINK_ENTITY_TO_CLASS( tanktrain_ai, CTankTrainAI );
 
 BEGIN_DATADESC( CTankTrainAI )
 
-	DEFINE_FIELD( CTankTrainAI, m_hTrain, FIELD_EHANDLE),
-	DEFINE_FIELD( CTankTrainAI, m_hTargetEntity, FIELD_EHANDLE),
-	DEFINE_FIELD( CTankTrainAI, m_soundPlaying, FIELD_INTEGER),
-	DEFINE_SOUNDPATCH( CTankTrainAI, m_soundTreads ),
-	DEFINE_SOUNDPATCH( CTankTrainAI, m_soundEngine ),
+	DEFINE_FIELD( m_hTrain, FIELD_EHANDLE),
+	DEFINE_FIELD( m_hTargetEntity, FIELD_EHANDLE),
+	DEFINE_FIELD( m_soundPlaying, FIELD_INTEGER),
+	DEFINE_SOUNDPATCH( m_soundTreads ),
+	DEFINE_SOUNDPATCH( m_soundEngine ),
 
-	DEFINE_KEYFIELD( CTankTrainAI, m_startSoundName, FIELD_STRING, "startsound" ),
-	DEFINE_KEYFIELD( CTankTrainAI, m_engineSoundName, FIELD_STRING, "enginesound" ),
-	DEFINE_KEYFIELD( CTankTrainAI, m_movementSoundName, FIELD_STRING, "movementsound" ),
-	DEFINE_FIELD( CTankTrainAI, m_targetEntityName, FIELD_STRING),
+	DEFINE_KEYFIELD( m_startSoundName, FIELD_STRING, "startsound" ),
+	DEFINE_KEYFIELD( m_engineSoundName, FIELD_STRING, "enginesound" ),
+	DEFINE_KEYFIELD( m_movementSoundName, FIELD_STRING, "movementsound" ),
+	DEFINE_FIELD( m_targetEntityName, FIELD_STRING),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CTankTrainAI, FIELD_STRING, "TargetEntity", InputTargetEntity ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "TargetEntity", InputTargetEntity ),
 
 END_DATADESC()
 

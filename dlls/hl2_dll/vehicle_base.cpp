@@ -22,22 +22,22 @@ extern ConVar g_debug_vehicledriver;
 
 BEGIN_DATADESC( CPropVehicle )
 
-	DEFINE_EMBEDDED( CPropVehicle, m_VehiclePhysics ),
+	DEFINE_EMBEDDED( m_VehiclePhysics ),
 
 	// These are necessary to save here because the 'owner' of these fields must be the prop_vehicle
-	DEFINE_PHYSPTR( CPropVehicle, m_VehiclePhysics.m_pVehicle ),
-	DEFINE_PHYSPTR_ARRAY( CPropVehicle, m_VehiclePhysics.m_pWheels ),
+	DEFINE_PHYSPTR( m_VehiclePhysics.m_pVehicle ),
+	DEFINE_PHYSPTR_ARRAY( m_VehiclePhysics.m_pWheels ),
 
-	DEFINE_FIELD( CPropVehicle, m_nVehicleType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nVehicleType, FIELD_INTEGER ),
 
 	// Keys
-	DEFINE_KEYFIELD( CPropVehicle, m_vehicleScript, FIELD_STRING, "VehicleScript" ),
-	DEFINE_FIELD( CPropVehicle, m_vecSmoothedVelocity, FIELD_VECTOR ),
+	DEFINE_KEYFIELD( m_vehicleScript, FIELD_STRING, "VehicleScript" ),
+	DEFINE_FIELD( m_vecSmoothedVelocity, FIELD_VECTOR ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CPropVehicle, FIELD_FLOAT, "Throttle", InputThrottle ),
-	DEFINE_INPUTFUNC( CPropVehicle, FIELD_FLOAT, "Steer", InputSteering ),
-	DEFINE_INPUTFUNC( CPropVehicle, FIELD_FLOAT, "Action", InputAction ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Throttle", InputThrottle ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Steer", InputSteering ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Action", InputAction ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( prop_vehicle, CPropVehicle );
@@ -218,40 +218,40 @@ END_SEND_TABLE();
 
 BEGIN_DATADESC( CPropVehicleDriveable )
 	// Inputs
-	DEFINE_INPUTFUNC( CPropVehicleDriveable, FIELD_VOID, "Lock",	InputLock ),
-	DEFINE_INPUTFUNC( CPropVehicleDriveable, FIELD_VOID, "Unlock",	InputUnlock ),
-	DEFINE_INPUTFUNC( CPropVehicleDriveable, FIELD_VOID, "TurnOn",	InputTurnOn ),
-	DEFINE_INPUTFUNC( CPropVehicleDriveable, FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Lock",	InputLock ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Unlock",	InputUnlock ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn",	InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
 
 	// Outputs
-	DEFINE_OUTPUT( CPropVehicleDriveable, m_playerOn, "PlayerOn" ),
-	DEFINE_OUTPUT( CPropVehicleDriveable, m_playerOff, "PlayerOff" ),
-	DEFINE_OUTPUT( CPropVehicleDriveable, m_pressedAttack, "PressedAttack" ),
-	DEFINE_OUTPUT( CPropVehicleDriveable, m_pressedAttack2, "PressedAttack2" ),
-	DEFINE_OUTPUT( CPropVehicleDriveable, m_attackaxis, "AttackAxis" ),
-	DEFINE_OUTPUT( CPropVehicleDriveable, m_attack2axis, "Attack2Axis" ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_hPlayer, FIELD_EHANDLE ),
+	DEFINE_OUTPUT( m_playerOn, "PlayerOn" ),
+	DEFINE_OUTPUT( m_playerOff, "PlayerOff" ),
+	DEFINE_OUTPUT( m_pressedAttack, "PressedAttack" ),
+	DEFINE_OUTPUT( m_pressedAttack2, "PressedAttack2" ),
+	DEFINE_OUTPUT( m_attackaxis, "AttackAxis" ),
+	DEFINE_OUTPUT( m_attack2axis, "Attack2Axis" ),
+	DEFINE_FIELD( m_hPlayer, FIELD_EHANDLE ),
 
-	DEFINE_EMBEDDEDBYREF( CPropVehicleDriveable, m_pServerVehicle ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_nSpeed, FIELD_INTEGER ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_nRPM, FIELD_INTEGER ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_flThrottle, FIELD_FLOAT ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_nBoostTimeLeft, FIELD_INTEGER ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_nHasBoost, FIELD_INTEGER ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_vecLookCrosshair, FIELD_VECTOR ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_vecGunCrosshair, FIELD_VECTOR ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_nScannerDisabledWeapons, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_nScannerDisabledVehicle, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_savedViewOffset, FIELD_VECTOR ),
+	DEFINE_EMBEDDEDBYREF( m_pServerVehicle ),
+	DEFINE_FIELD( m_nSpeed, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nRPM, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flThrottle, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nBoostTimeLeft, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nHasBoost, FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecLookCrosshair, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecGunCrosshair, FIELD_VECTOR ),
+	DEFINE_FIELD( m_nScannerDisabledWeapons, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nScannerDisabledVehicle, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_savedViewOffset, FIELD_VECTOR ),
 
-	DEFINE_FIELD( CPropVehicleDriveable, m_bLocked, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_flMinimumSpeedToEnterExit, FIELD_FLOAT ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_bEnterAnimOn, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_bExitAnimOn, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_flTurnOffKeepUpright, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bLocked, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flMinimumSpeedToEnterExit, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bEnterAnimOn, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bExitAnimOn, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flTurnOffKeepUpright, FIELD_FLOAT ),
 
-	DEFINE_FIELD( CPropVehicleDriveable, m_hNPCDriver, FIELD_EHANDLE ),
-	DEFINE_FIELD( CPropVehicleDriveable, m_hKeepUpright, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hNPCDriver, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hKeepUpright, FIELD_EHANDLE ),
 
 END_DATADESC()
 

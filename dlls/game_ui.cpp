@@ -66,28 +66,28 @@ public:
 
 BEGIN_DATADESC( CGameUI )
 
-	DEFINE_KEYFIELD( CGameUI, m_flFieldOfView, FIELD_FLOAT, "FieldOfView" ),
-	DEFINE_FIELD( CGameUI, m_hSaveWeapon, FIELD_EHANDLE ),
-	DEFINE_FIELD( CGameUI, m_bForceUpdate, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CGameUI, m_player, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_flFieldOfView, FIELD_FLOAT, "FieldOfView" ),
+	DEFINE_FIELD( m_hSaveWeapon, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_bForceUpdate, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_player, FIELD_EHANDLE ),
 
-	DEFINE_INPUTFUNC( CGameUI, FIELD_VOID, "Deactivate", InputDeactivate ),
-	DEFINE_INPUTFUNC( CGameUI, FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Deactivate", InputDeactivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
 
-	DEFINE_OUTPUT( CGameUI, m_playerOn, "PlayerOn" ),
-	DEFINE_OUTPUT( CGameUI, m_playerOff, "PlayerOff" ),
+	DEFINE_OUTPUT( m_playerOn, "PlayerOn" ),
+	DEFINE_OUTPUT( m_playerOff, "PlayerOff" ),
 
-	DEFINE_OUTPUT( CGameUI, m_pressedMoveLeft, "PressedMoveLeft" ),
-	DEFINE_OUTPUT( CGameUI, m_pressedMoveRight, "PressedMoveRight" ),
-	DEFINE_OUTPUT( CGameUI, m_pressedForward, "PressedForward" ),
-	DEFINE_OUTPUT( CGameUI, m_pressedBack, "PressedBack" ),
-	DEFINE_OUTPUT( CGameUI, m_pressedAttack, "PressedAttack" ),
-	DEFINE_OUTPUT( CGameUI, m_pressedAttack2, "PressedAttack2" ),
+	DEFINE_OUTPUT( m_pressedMoveLeft, "PressedMoveLeft" ),
+	DEFINE_OUTPUT( m_pressedMoveRight, "PressedMoveRight" ),
+	DEFINE_OUTPUT( m_pressedForward, "PressedForward" ),
+	DEFINE_OUTPUT( m_pressedBack, "PressedBack" ),
+	DEFINE_OUTPUT( m_pressedAttack, "PressedAttack" ),
+	DEFINE_OUTPUT( m_pressedAttack2, "PressedAttack2" ),
 
-	DEFINE_OUTPUT( CGameUI, m_xaxis, "XAxis" ),
-	DEFINE_OUTPUT( CGameUI, m_yaxis, "YAxis" ),
-	DEFINE_OUTPUT( CGameUI, m_attackaxis, "AttackAxis" ),
-	DEFINE_OUTPUT( CGameUI, m_attack2axis, "Attack2Axis" ),
+	DEFINE_OUTPUT( m_xaxis, "XAxis" ),
+	DEFINE_OUTPUT( m_yaxis, "YAxis" ),
+	DEFINE_OUTPUT( m_attackaxis, "AttackAxis" ),
+	DEFINE_OUTPUT( m_attack2axis, "Attack2Axis" ),
 
 END_DATADESC()
 

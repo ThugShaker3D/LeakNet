@@ -58,8 +58,8 @@ IMPLEMENT_SERVERCLASS_ST( CWeaponHgun, DT_WeaponHgun )
 END_SEND_TABLE()
 
 BEGIN_DATADESC( CWeaponHgun )
-	DEFINE_FIELD( CWeaponHgun, m_flRechargeTime,	FIELD_TIME ),
-	DEFINE_FIELD( CWeaponHgun, m_iFirePhase,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_flRechargeTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_iFirePhase,		FIELD_INTEGER ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------

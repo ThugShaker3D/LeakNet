@@ -44,8 +44,8 @@ PRECACHE_REGISTER(obj_sentrygun_rocketlauncher);
 // Data description
 BEGIN_DATADESC( CObjectSentrygun )
 
-	DEFINE_THINKFUNC( CObjectSentrygun, SentryRotate ),
-	DEFINE_THINKFUNC( CObjectSentrygun, Attack ),
+	DEFINE_THINKFUNC( SentryRotate ),
+	DEFINE_THINKFUNC( Attack ),
 
 END_DATADESC()
 

@@ -122,8 +122,8 @@ private:
 LINK_ENTITY_TO_CLASS( squidspit, CSquidSpit );
 
 BEGIN_DATADESC( CSquidSpit )
-	DEFINE_FIELD( CSquidSpit, m_nSquidSpitSprite, FIELD_INTEGER ),
-	DEFINE_FIELD( CSquidSpit, m_hSprite, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_nSquidSpitSprite, FIELD_INTEGER ),
+	DEFINE_FIELD( m_hSprite, FIELD_EHANDLE ),
 END_DATADESC()
 
 
@@ -236,9 +236,9 @@ void CSquidSpit::Touch ( CBaseEntity *pOther )
 
 
 BEGIN_DATADESC( CNPC_Bullsquid )
-	DEFINE_FIELD( CNPC_Bullsquid, m_fCanThreatDisplay, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Bullsquid, m_flLastHurtTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Bullsquid, m_flNextSpitTime, FIELD_TIME ),
+	DEFINE_FIELD( m_fCanThreatDisplay, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flLastHurtTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextSpitTime, FIELD_TIME ),
 END_DATADESC()
 
 //=========================================================

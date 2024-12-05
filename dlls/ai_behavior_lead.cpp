@@ -487,22 +487,22 @@ LINK_ENTITY_TO_CLASS( ai_goal_lead, CAI_LeadGoal );
 
 BEGIN_DATADESC( CAI_LeadGoal )
 
-	DEFINE_FIELD( CAI_LeadGoal, m_fArrived, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fArrived, FIELD_BOOLEAN ),
 
-	DEFINE_KEYFIELD(CAI_LeadGoal, m_iszArrivalConceptModifier, 		FIELD_STRING, 	"ArrivalConceptModifier"),
-	DEFINE_KEYFIELD(CAI_LeadGoal, m_iszPostArrivalConceptModifier,	FIELD_STRING,	"PostArrivalConceptModifier"),
-	DEFINE_KEYFIELD(CAI_LeadGoal, m_iszSuccessConceptModifier,		FIELD_STRING,	"SuccessConceptModifier"),
-	DEFINE_KEYFIELD(CAI_LeadGoal, m_iszFailureConceptModifier,		FIELD_STRING,	"FailureConceptModifier"),
+	DEFINE_KEYFIELD(m_iszArrivalConceptModifier, 		FIELD_STRING, 	"ArrivalConceptModifier"),
+	DEFINE_KEYFIELD(m_iszPostArrivalConceptModifier,	FIELD_STRING,	"PostArrivalConceptModifier"),
+	DEFINE_KEYFIELD(m_iszSuccessConceptModifier,		FIELD_STRING,	"SuccessConceptModifier"),
+	DEFINE_KEYFIELD(m_iszFailureConceptModifier,		FIELD_STRING,	"FailureConceptModifier"),
 
-	DEFINE_OUTPUT( CAI_LeadGoal, m_OnSuccess, 		"OnSuccess" ),
-	DEFINE_OUTPUT( CAI_LeadGoal, m_OnArrival, 		"OnArrival" ),
-	DEFINE_OUTPUT( CAI_LeadGoal, m_OnArrivalDone, 	"OnArrivalDone" ),
-	DEFINE_OUTPUT( CAI_LeadGoal, m_OnFailure, 		"OnFailure" ),
-	DEFINE_OUTPUT( CAI_LeadGoal, m_OnDone,	  		"OnDone" ),
+	DEFINE_OUTPUT( m_OnSuccess, 		"OnSuccess" ),
+	DEFINE_OUTPUT( m_OnArrival, 		"OnArrival" ),
+	DEFINE_OUTPUT( m_OnArrivalDone, 	"OnArrivalDone" ),
+	DEFINE_OUTPUT( m_OnFailure, 		"OnFailure" ),
+	DEFINE_OUTPUT( m_OnDone,	  		"OnDone" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAI_LeadGoal, FIELD_VOID, "SetSuccess", InputSetSuccess ),
-	DEFINE_INPUTFUNC( CAI_LeadGoal, FIELD_VOID, "SetFailure", InputSetFailure ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetSuccess", InputSetSuccess ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetFailure", InputSetFailure ),
 
 END_DATADESC()
 

@@ -191,25 +191,25 @@ END_SEND_TABLE()
 
 //Data description
 BEGIN_DATADESC_NO_BASE( armorPiece_t )
-	DEFINE_FIELD( armorPiece_t, destroyed,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( armorPiece_t, health,		FIELD_INTEGER ),
+	DEFINE_FIELD( destroyed,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( health,		FIELD_INTEGER ),
 END_DATADESC()
 
 
 BEGIN_DATADESC( CNPC_CombineGuard )
 
-	DEFINE_FIELD( CNPC_CombineGuard, m_fOffBalance, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_CombineGuard, m_flNextClobberTime, FIELD_TIME ),
-	DEFINE_ARRAY( CNPC_CombineGuard, m_pGlowSprite, FIELD_CLASSPTR, NUM_CGUARD_ATTACHMENTS ),
-	DEFINE_EMBEDDED_AUTO_ARRAY( CNPC_CombineGuard, m_armorPieces ),
-	DEFINE_FIELD( CNPC_CombineGuard, m_nGibModel,	FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_CombineGuard, m_flGlowTime,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_CombineGuard, m_flLastRangeTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_CombineGuard, m_aimYaw,		FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_CombineGuard, m_aimPitch,	FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_CombineGuard, m_YawControl,	FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_CombineGuard, m_PitchControl, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_CombineGuard, m_MuzzleAttachment, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fOffBalance, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flNextClobberTime, FIELD_TIME ),
+	DEFINE_ARRAY( m_pGlowSprite, FIELD_CLASSPTR, NUM_CGUARD_ATTACHMENTS ),
+	DEFINE_EMBEDDED_AUTO_ARRAY( m_armorPieces ),
+	DEFINE_FIELD( m_nGibModel,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_flGlowTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_flLastRangeTime, FIELD_TIME ),
+	DEFINE_FIELD( m_aimYaw,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_aimPitch,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_YawControl,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_PitchControl, FIELD_INTEGER ),
+	DEFINE_FIELD( m_MuzzleAttachment, FIELD_INTEGER ),
 
 END_DATADESC()
 

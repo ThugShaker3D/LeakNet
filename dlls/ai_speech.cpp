@@ -51,8 +51,8 @@ ConceptHistory_t& ConceptHistory_t::operator =( const ConceptHistory_t& src )
 }
 
 BEGIN_SIMPLE_DATADESC( ConceptHistory_t )
-	DEFINE_FIELD( ConceptHistory_t,	timeSpoken,	FIELD_TIME ),  // Relative to server time
-	// DEFINE_EMBEDDED( CAI_Expresser::ConceptHistory_t,	response,	FIELD_??? ),	// This is manually saved/restored by the ConceptHistory saverestore ops below
+	DEFINE_FIELD( timeSpoken,	FIELD_TIME ),  // Relative to server time
+	// DEFINE_EMBEDDED( response,	FIELD_??? ),	// This is manually saved/restored by the ConceptHistory saverestore ops below
 END_DATADESC()
 
 class CConceptHistoriesDataOps : public CDefSaveRestoreOps
@@ -152,13 +152,13 @@ CConceptHistoriesDataOps g_ConceptHistoriesSaveDataOps;
 
 BEGIN_SIMPLE_DATADESC( CAI_Expresser )
 	//									m_pSink		(reconnected on load)
-	DEFINE_CUSTOM_FIELD( CAI_Expresser,  m_ConceptHistories,	&g_ConceptHistoriesSaveDataOps ),
-	DEFINE_FIELD(		CAI_Expresser,	m_flStopTalkTime,		FIELD_FLOAT		),
-	DEFINE_FIELD(		CAI_Expresser,	m_voicePitch,			FIELD_INTEGER	),
-	DEFINE_AUTO_ARRAY(	CAI_Expresser,	m_szMonologSentence,	FIELD_CHARACTER	),
-	DEFINE_FIELD(		CAI_Expresser,	m_iMonologIndex,		FIELD_INTEGER	),
-	DEFINE_FIELD(		CAI_Expresser,	m_fMonologSuspended,	FIELD_BOOLEAN	),
-	DEFINE_FIELD(		CAI_Expresser,	m_hMonologTalkTarget,	FIELD_EHANDLE	),
+	DEFINE_CUSTOM_FIELD( m_ConceptHistories,	&g_ConceptHistoriesSaveDataOps ),
+	DEFINE_FIELD(		m_flStopTalkTime,		FIELD_FLOAT		),
+	DEFINE_FIELD(		m_voicePitch,			FIELD_INTEGER	),
+	DEFINE_AUTO_ARRAY(	m_szMonologSentence,	FIELD_CHARACTER	),
+	DEFINE_FIELD(		m_iMonologIndex,		FIELD_INTEGER	),
+	DEFINE_FIELD(		m_fMonologSuspended,	FIELD_BOOLEAN	),
+	DEFINE_FIELD(		m_hMonologTalkTarget,	FIELD_EHANDLE	),
 END_DATADESC()
 
 //-------------------------------------
@@ -578,7 +578,7 @@ void CAI_Expresser::ResumeMonolog( void )
 //
 
 BEGIN_DATADESC(CAI_ExpressiveNPC)
-	DEFINE_EMBEDDEDBYREF( CAI_ExpressiveNPC,	m_pExpresser ),
+	DEFINE_EMBEDDEDBYREF( m_pExpresser ),
 END_DATADESC()
 
 

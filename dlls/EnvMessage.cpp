@@ -14,16 +14,16 @@ LINK_ENTITY_TO_CLASS( env_message, CMessage );
 
 BEGIN_DATADESC( CMessage )
 
-	DEFINE_KEYFIELD( CMessage, m_iszMessage, FIELD_STRING, "message" ),
-	DEFINE_KEYFIELD( CMessage, m_sNoise, FIELD_SOUNDNAME, "messagesound" ),
-	DEFINE_KEYFIELD( CMessage, m_MessageAttenuation, FIELD_INTEGER, "messageattenuation" ),
-	DEFINE_KEYFIELD( CMessage, m_MessageVolume, FIELD_FLOAT, "messagevolume" ),
+	DEFINE_KEYFIELD( m_iszMessage, FIELD_STRING, "message" ),
+	DEFINE_KEYFIELD( m_sNoise, FIELD_SOUNDNAME, "messagesound" ),
+	DEFINE_KEYFIELD( m_MessageAttenuation, FIELD_INTEGER, "messageattenuation" ),
+	DEFINE_KEYFIELD( m_MessageVolume, FIELD_FLOAT, "messagevolume" ),
 
-	DEFINE_FIELD( CMessage, m_Radius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_Radius, FIELD_FLOAT ),
 
-	DEFINE_INPUTFUNC( CMessage, FIELD_VOID, "ShowMessage", InputShowMessage ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ShowMessage", InputShowMessage ),
 
-	DEFINE_OUTPUT(CMessage, m_OnShowMessage, "OnShowMessage"),
+	DEFINE_OUTPUT(m_OnShowMessage, "OnShowMessage"),
 
 END_DATADESC()
 

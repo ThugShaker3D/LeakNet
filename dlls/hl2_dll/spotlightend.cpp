@@ -30,10 +30,10 @@ END_SEND_TABLE()
 //---------------------------------------------------------
 BEGIN_DATADESC( CSpotlightEnd )
 
-	DEFINE_FIELD( CSpotlightEnd, m_flLightScale, FIELD_FLOAT ),
-	DEFINE_FIELD( CSpotlightEnd, m_Radius, FIELD_FLOAT ),
-	DEFINE_FIELD( CSpotlightEnd, m_vSpotlightDir, FIELD_VECTOR ),
-	DEFINE_FIELD( CSpotlightEnd, m_vSpotlightOrg, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_flLightScale, FIELD_FLOAT ),
+	DEFINE_FIELD( m_Radius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vSpotlightDir, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vSpotlightOrg, FIELD_POSITION_VECTOR ),
 
 END_DATADESC()
 

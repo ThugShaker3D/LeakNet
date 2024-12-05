@@ -27,7 +27,7 @@ LINK_ENTITY_TO_CLASS(world_items, CWorldItem);
 
 BEGIN_DATADESC( CWorldItem )
 
-	DEFINE_FIELD( CWorldItem, m_iType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iType, FIELD_INTEGER ),
 
 END_DATADESC()
 
@@ -77,11 +77,11 @@ void CWorldItem::Spawn( void )
 BEGIN_DATADESC( CItem )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CItem, ItemTouch ),
-	DEFINE_FUNCTION( CItem, Materialize ),
+	DEFINE_FUNCTION( ItemTouch ),
+	DEFINE_FUNCTION( Materialize ),
 
 	// Outputs
-	DEFINE_OUTPUT(CItem, m_OnPlayerTouch, "OnPlayerTouch"),
+	DEFINE_OUTPUT(m_OnPlayerTouch, "OnPlayerTouch"),
 
 END_DATADESC()
 

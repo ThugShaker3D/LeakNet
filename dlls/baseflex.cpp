@@ -66,11 +66,11 @@ END_SEND_TABLE()
 
 BEGIN_DATADESC( CBaseFlex )
 
-	//						m_blinktoggle
-	DEFINE_ARRAY( CBaseFlex, m_flexWeight, FIELD_FLOAT, 64 ),
-	DEFINE_FIELD( CBaseFlex, m_viewtarget, FIELD_POSITION_VECTOR ),
-	//						m_Expressions
-	//						m_FileList
+	//			  m_blinktoggle
+	DEFINE_ARRAY( m_flexWeight, FIELD_FLOAT, 64 ),
+	DEFINE_FIELD( m_viewtarget, FIELD_POSITION_VECTOR ),
+	//			  m_Expressions
+	//			  m_FileList
 
 END_DATADESC()
 
@@ -80,11 +80,11 @@ LINK_ENTITY_TO_CLASS( funCBaseFlex, CBaseFlex ); // meaningless independant clas
 
 BEGIN_PREDICTION_DATA( CBaseFlex )
 
-	DEFINE_FIELD( CBaseFlex, m_viewtarget, FIELD_VECTOR ),
-	DEFINE_FIELD( CBaseFlex, m_blinktoggle, FIELD_INTEGER ),
-	DEFINE_ARRAY( CBaseFlex, m_flexWeight, FIELD_FLOAT, 64 ),
-	// DEFINE_ARRAY( CBaseFlex, m_Expressions, CExpressionInfo,  MAX_EXPRESSIONS  ),
-	// DEFINE_FIELD( CBaseFlex, m_FileList, CUtlVector < CFacialExpressionFile * > ),
+	DEFINE_FIELD( m_viewtarget, FIELD_VECTOR ),
+	DEFINE_FIELD( m_blinktoggle, FIELD_INTEGER ),
+	DEFINE_ARRAY( m_flexWeight, FIELD_FLOAT, 64 ),
+	// DEFINE_ARRAY( m_Expressions, CExpressionInfo,  MAX_EXPRESSIONS  ),
+	// DEFINE_FIELD( m_FileList, CUtlVector < CFacialExpressionFile * > ),
 
 END_PREDICTION_DATA()
 
@@ -1000,17 +1000,17 @@ public:
 
 BEGIN_DATADESC( CFlexCycler )
 
-	DEFINE_FIELD( CFlexCycler, m_flextime, FIELD_TIME ),
-	DEFINE_FIELD( CFlexCycler, m_flexnum, FIELD_INTEGER ),
-	DEFINE_ARRAY( CFlexCycler, m_flextarget, FIELD_FLOAT, 64 ),
-	DEFINE_FIELD( CFlexCycler, m_blinktime, FIELD_TIME ),
-	DEFINE_FIELD( CFlexCycler, m_looktime, FIELD_TIME ),
-	DEFINE_FIELD( CFlexCycler, m_lookTarget, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CFlexCycler, m_speaktime, FIELD_TIME ),
-	DEFINE_FIELD( CFlexCycler, m_istalking, FIELD_INTEGER ),
-	DEFINE_FIELD( CFlexCycler, m_phoneme, FIELD_INTEGER ),
-	DEFINE_KEYFIELD( CFlexCycler, m_iszSentence, FIELD_STRING, "Sentence" ),
-	DEFINE_FIELD( CFlexCycler, m_sentence, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flextime, FIELD_TIME ),
+	DEFINE_FIELD( m_flexnum, FIELD_INTEGER ),
+	DEFINE_ARRAY( m_flextarget, FIELD_FLOAT, 64 ),
+	DEFINE_FIELD( m_blinktime, FIELD_TIME ),
+	DEFINE_FIELD( m_looktime, FIELD_TIME ),
+	DEFINE_FIELD( m_lookTarget, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_speaktime, FIELD_TIME ),
+	DEFINE_FIELD( m_istalking, FIELD_INTEGER ),
+	DEFINE_FIELD( m_phoneme, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_iszSentence, FIELD_STRING, "Sentence" ),
+	DEFINE_FIELD( m_sentence, FIELD_INTEGER ),
 
 END_DATADESC()
 

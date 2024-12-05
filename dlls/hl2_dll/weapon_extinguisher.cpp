@@ -64,7 +64,7 @@ PRECACHE_WEAPON_REGISTER( weapon_extinguisher );
 //---------------------------------------------------------
 BEGIN_DATADESC( CWeaponExtinguisher )
 
-	DEFINE_FIELD( CWeaponExtinguisher, m_pJet,	FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pJet,	FIELD_CLASSPTR ),
 
 END_DATADESC()
 
@@ -291,10 +291,10 @@ LINK_ENTITY_TO_CLASS( func_extinguishercharger, CExtinguisherCharger );
 
 BEGIN_DATADESC( CExtinguisherCharger )
 
-	DEFINE_FIELD( CExtinguisherCharger, m_flNextCharge, FIELD_TIME),
-	DEFINE_FIELD( CExtinguisherCharger, m_bSoundOn, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flNextCharge, FIELD_TIME),
+	DEFINE_FIELD( m_bSoundOn, FIELD_BOOLEAN ),
 
-	DEFINE_FUNCTION( CExtinguisherCharger, TurnOff ),
+	DEFINE_FUNCTION( TurnOff ),
 
 END_DATADESC()
 

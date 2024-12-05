@@ -16,14 +16,14 @@ LINK_ENTITY_TO_CLASS(filter_base, CBaseFilter);
 
 BEGIN_DATADESC( CBaseFilter )
 
-	DEFINE_KEYFIELD(CBaseFilter, m_bNegated, FIELD_BOOLEAN, "Negated"),
+	DEFINE_KEYFIELD(m_bNegated, FIELD_BOOLEAN, "Negated"),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CBaseFilter, FIELD_INPUT, "TestActivator", InputTestActivator ),
+	DEFINE_INPUTFUNC( FIELD_INPUT, "TestActivator", InputTestActivator ),
 
 	// Outputs
-	DEFINE_OUTPUT( CBaseFilter, m_OnPass, "OnPass"),
-	DEFINE_OUTPUT( CBaseFilter, m_OnFail, "OnFail"),
+	DEFINE_OUTPUT(m_OnPass, "OnPass"),
+	DEFINE_OUTPUT(m_OnFail, "OnFail"),
 
 END_DATADESC()
 
@@ -89,17 +89,17 @@ BEGIN_DATADESC( CFilterMultiple )
 
 
 	// Keys
-	DEFINE_KEYFIELD(CFilterMultiple, m_nFilterType, FIELD_INTEGER, "FilterType"),
+	DEFINE_KEYFIELD(m_nFilterType, FIELD_INTEGER, "FilterType"),
 
 	// Silence, Classcheck!
-//	DEFINE_ARRAY( CFilterMultiple, m_iFilterName, FIELD_STRING, MAX_FILTERS ),
+//	DEFINE_ARRAY( m_iFilterName, FIELD_STRING, MAX_FILTERS ),
 
-	DEFINE_KEYFIELD(CFilterMultiple, m_iFilterName[0], FIELD_STRING, "Filter01"),
-	DEFINE_KEYFIELD(CFilterMultiple, m_iFilterName[1], FIELD_STRING, "Filter02"),
-	DEFINE_KEYFIELD(CFilterMultiple, m_iFilterName[2], FIELD_STRING, "Filter03"),
-	DEFINE_KEYFIELD(CFilterMultiple, m_iFilterName[3], FIELD_STRING, "Filter04"),
-	DEFINE_KEYFIELD(CFilterMultiple, m_iFilterName[4], FIELD_STRING, "Filter05"),
-	DEFINE_ARRAY( CFilterMultiple, m_hFilter, FIELD_EHANDLE, MAX_FILTERS ),
+	DEFINE_KEYFIELD(m_iFilterName[0], FIELD_STRING, "Filter01"),
+	DEFINE_KEYFIELD(m_iFilterName[1], FIELD_STRING, "Filter02"),
+	DEFINE_KEYFIELD(m_iFilterName[2], FIELD_STRING, "Filter03"),
+	DEFINE_KEYFIELD(m_iFilterName[3], FIELD_STRING, "Filter04"),
+	DEFINE_KEYFIELD(m_iFilterName[4], FIELD_STRING, "Filter05"),
+	DEFINE_ARRAY( m_hFilter, FIELD_EHANDLE, MAX_FILTERS ),
 
 END_DATADESC()
 
@@ -205,7 +205,7 @@ LINK_ENTITY_TO_CLASS( filter_activator_name, CFilterName );
 BEGIN_DATADESC( CFilterName )
 
 	// Keyfields
-	DEFINE_KEYFIELD( CFilterName, m_iFilterName,	FIELD_STRING,	"filtername" ),
+	DEFINE_KEYFIELD( m_iFilterName,	FIELD_STRING,	"filtername" ),
 
 END_DATADESC()
 
@@ -233,7 +233,7 @@ LINK_ENTITY_TO_CLASS( filter_activator_class, CFilterClass );
 BEGIN_DATADESC( CFilterClass )
 
 	// Keyfields
-	DEFINE_KEYFIELD( CFilterClass, m_iFilterClass,	FIELD_STRING,	"filterclass" ),
+	DEFINE_KEYFIELD( m_iFilterClass,	FIELD_STRING,	"filterclass" ),
 
 END_DATADESC()
 
@@ -260,7 +260,7 @@ LINK_ENTITY_TO_CLASS( filter_activator_team, FilterTeam );
 BEGIN_DATADESC( FilterTeam )
 
 	// Keyfields
-	DEFINE_KEYFIELD( FilterTeam, m_iFilterTeam,	FIELD_INTEGER,	"filterteam" ),
+	DEFINE_KEYFIELD( m_iFilterTeam,	FIELD_INTEGER,	"filterteam" ),
 
 END_DATADESC()
 

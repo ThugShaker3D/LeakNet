@@ -49,9 +49,9 @@ static ConVar obj_buff_station_health( "obj_buff_station_health","100", FCVAR_NO
 // Data Description
 //
 BEGIN_DATADESC( CObjectBuffStation )
-	DEFINE_INPUTFUNC( CObjectBuffStation, FIELD_VOID, "PlayerSpawned", InputPlayerSpawned ),
-	DEFINE_INPUTFUNC( CObjectBuffStation, FIELD_VOID, "PlayerAttachedToGenerator", InputPlayerAttachedToGenerator ),
-	DEFINE_INPUTFUNC( CObjectBuffStation, FIELD_VOID, "PlayerEnteredVehicle", InputPlayerSpawned ),	// NJS: Detach player from buff pack.
+	DEFINE_INPUTFUNC( FIELD_VOID, "PlayerSpawned", InputPlayerSpawned ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "PlayerAttachedToGenerator", InputPlayerAttachedToGenerator ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "PlayerEnteredVehicle", InputPlayerSpawned ),	// NJS: Detach player from buff pack.
 END_DATADESC()
 
 //=============================================================================

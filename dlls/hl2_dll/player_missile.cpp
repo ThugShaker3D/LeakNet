@@ -77,27 +77,27 @@ public:
 
 BEGIN_DATADESC( CPlayer_Missile )
 
-	DEFINE_KEYFIELD( CPlayer_Missile,	m_flLaunchDelay,	FIELD_FLOAT, "LaunchDelay"),
-	DEFINE_KEYFIELD( CPlayer_Missile,	m_flDamage,			FIELD_FLOAT, "Damage"),
-	DEFINE_KEYFIELD( CPlayer_Missile,	m_flDamageRadius,	FIELD_FLOAT, "DamageRadius"),
+	DEFINE_KEYFIELD( m_flLaunchDelay,	FIELD_FLOAT, "LaunchDelay"),
+	DEFINE_KEYFIELD( m_flDamage,			FIELD_FLOAT, "Damage"),
+	DEFINE_KEYFIELD( m_flDamageRadius,	FIELD_FLOAT, "DamageRadius"),
 
 
 	// Fields
-	DEFINE_FIELD( CPlayer_Missile,	m_hSmokeTrail,		FIELD_EHANDLE),
-	DEFINE_FIELD( CPlayer_Missile,	m_vSpawnPos,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CPlayer_Missile,	m_vSpawnAng,		FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayer_Missile,	m_vBounceVel,		FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayer_Missile,	m_bShake,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPlayer_Missile,	m_flStatic,			FIELD_FLOAT ),
-	DEFINE_FIELD( CPlayer_Missile,	m_flNextDangerTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_hSmokeTrail,		FIELD_EHANDLE),
+	DEFINE_FIELD( m_vSpawnPos,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vSpawnAng,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_vBounceVel,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_bShake,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flStatic,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_flNextDangerTime,	FIELD_TIME ),
 	
 
 	// Function Pointers
-	DEFINE_FUNCTION( CPlayer_Missile, Launch ),
-	DEFINE_FUNCTION( CPlayer_Missile, FlyThink ),
-	DEFINE_FUNCTION( CPlayer_Missile, ExplodeThink ),
-	DEFINE_FUNCTION( CPlayer_Missile, RemoveThink ),
-	DEFINE_FUNCTION( CPlayer_Missile, FlyTouch ),
+	DEFINE_FUNCTION( Launch ),
+	DEFINE_FUNCTION( FlyThink ),
+	DEFINE_FUNCTION( ExplodeThink ),
+	DEFINE_FUNCTION( RemoveThink ),
+	DEFINE_FUNCTION( FlyTouch ),
 
 END_DATADESC()
 

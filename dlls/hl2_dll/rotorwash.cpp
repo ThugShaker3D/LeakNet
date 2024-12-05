@@ -51,7 +51,7 @@ LINK_ENTITY_TO_CLASS( env_rotorwash, CEnvRotorwash );
 
 BEGIN_DATADESC( CEnvRotorwash )
 
-	DEFINE_INPUTFUNC( CEnvRotorwash, FIELD_VOID, "DoEffect", InputDoEffect ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "DoEffect", InputDoEffect ),
 
 END_DATADESC()
 

@@ -12,21 +12,21 @@ LINK_ENTITY_TO_CLASS( light, CLight );
 
 BEGIN_DATADESC( CLight )
 
-	DEFINE_FIELD( CLight, m_iCurrentFade, FIELD_CHARACTER),
-	DEFINE_FIELD( CLight, m_iTargetFade, FIELD_CHARACTER),
+	DEFINE_FIELD( m_iCurrentFade, FIELD_CHARACTER),
+	DEFINE_FIELD( m_iTargetFade, FIELD_CHARACTER),
 
-	DEFINE_KEYFIELD( CLight, m_iStyle, FIELD_INTEGER, "style" ),
-	DEFINE_KEYFIELD( CLight, m_iszPattern, FIELD_STRING, "pattern" ),
+	DEFINE_KEYFIELD( m_iStyle, FIELD_INTEGER, "style" ),
+	DEFINE_KEYFIELD( m_iszPattern, FIELD_STRING, "pattern" ),
 
 	// Fuctions
-	DEFINE_FUNCTION( CLight, FadeThink ),
+	DEFINE_FUNCTION( FadeThink ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CLight, FIELD_STRING, "SetPattern", InputSetPattern ),
-	DEFINE_INPUTFUNC( CLight, FIELD_STRING, "FadeToPattern", InputFadeToPattern ),
-	DEFINE_INPUTFUNC( CLight, FIELD_VOID,	"Toggle", InputToggle ),
-	DEFINE_INPUTFUNC( CLight, FIELD_VOID,	"TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CLight, FIELD_VOID,	"TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SetPattern", InputSetPattern ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "FadeToPattern", InputFadeToPattern ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"TurnOff", InputTurnOff ),
 
 END_DATADESC()
 

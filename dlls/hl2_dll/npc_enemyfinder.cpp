@@ -58,13 +58,13 @@ IMPLEMENT_CUSTOM_AI( npc_enemyfinder, CNPC_EnemyFinder );
 BEGIN_DATADESC( CNPC_EnemyFinder )
 
 	// Inputs
-	DEFINE_INPUT( CNPC_EnemyFinder, m_nStartOn,			FIELD_INTEGER,	"StartOn" ),
-	DEFINE_INPUT( CNPC_EnemyFinder, m_flFieldOfView,	FIELD_FLOAT,	"FieldOfView" ),
-	DEFINE_INPUT( CNPC_EnemyFinder, m_flMinSearchDist,	FIELD_FLOAT,	"MinSearchDist" ),
-	DEFINE_INPUT( CNPC_EnemyFinder, m_flMaxSearchDist,	FIELD_FLOAT,	"MaxSearchDist" ),
+	DEFINE_INPUT( m_nStartOn,			FIELD_INTEGER,	"StartOn" ),
+	DEFINE_INPUT( m_flFieldOfView,	FIELD_FLOAT,	"FieldOfView" ),
+	DEFINE_INPUT( m_flMinSearchDist,	FIELD_FLOAT,	"MinSearchDist" ),
+	DEFINE_INPUT( m_flMaxSearchDist,	FIELD_FLOAT,	"MaxSearchDist" ),
 
-	DEFINE_INPUTFUNC( CNPC_EnemyFinder, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CNPC_EnemyFinder, FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
 
 END_DATADESC()
 

@@ -15,11 +15,11 @@
 BEGIN_DATADESC( CInfoCustomTechnology )
 
 	// outputs
-	DEFINE_OUTPUT( CInfoCustomTechnology, m_flTechPercentage, "TechPercentage" ),
+	DEFINE_OUTPUT( m_flTechPercentage, "TechPercentage" ),
 
 	// keys 
-	DEFINE_KEYFIELD_NOT_SAVED( CInfoCustomTechnology, m_iszTech , FIELD_STRING, "TechToWatch" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CInfoCustomTechnology, m_iszTechTreeFile , FIELD_STRING, "NewTechFile" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_iszTech , FIELD_STRING, "TechToWatch" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_iszTechTreeFile , FIELD_STRING, "NewTechFile" ),
 
 END_DATADESC()
 

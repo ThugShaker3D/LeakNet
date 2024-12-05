@@ -197,22 +197,22 @@ void CPointCamera::InputSetOff( inputdata_t &inputdata )
 BEGIN_DATADESC( CPointCamera )
 
 	// Save/restore Keyvalue fields
-	DEFINE_KEYFIELD( CPointCamera, m_FOV,		FIELD_FLOAT, "FOV" ),
-	DEFINE_KEYFIELD( CPointCamera, m_Resolution, FIELD_FLOAT, "resolution" ),
-	DEFINE_FIELD( CPointCamera, m_bActive,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPointCamera, m_bLastActive,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPointCamera, m_bIsOn,		FIELD_BOOLEAN ),
+	DEFINE_KEYFIELD( m_FOV,		FIELD_FLOAT, "FOV" ),
+	DEFINE_KEYFIELD( m_Resolution, FIELD_FLOAT, "resolution" ),
+	DEFINE_FIELD( m_bActive,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bLastActive,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bIsOn,		FIELD_BOOLEAN ),
 
-	DEFINE_FIELD( CPointCamera, m_TargetFOV,	FIELD_FLOAT ),
-	DEFINE_FIELD( CPointCamera, m_DegreesPerSecond, FIELD_FLOAT ),
+	DEFINE_FIELD( m_TargetFOV,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_DegreesPerSecond, FIELD_FLOAT ),
 
-	DEFINE_FUNCTION( CPointCamera, ChangeFOVThink ),
+	DEFINE_FUNCTION( ChangeFOVThink ),
 
 	// Input
-	DEFINE_INPUTFUNC( CPointCamera, FIELD_STRING, "ChangeFOV", InputChangeFOV ),
-	DEFINE_INPUTFUNC( CPointCamera, FIELD_VOID, "SetOnAndTurnOthersOff", InputSetOnAndTurnOthersOff ),
-	DEFINE_INPUTFUNC( CPointCamera, FIELD_VOID, "SetOn", InputSetOn ),
-	DEFINE_INPUTFUNC( CPointCamera, FIELD_VOID, "SetOff", InputSetOff ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "ChangeFOV", InputChangeFOV ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetOnAndTurnOthersOff", InputSetOnAndTurnOthersOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetOn", InputSetOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetOff", InputSetOff ),
 
 END_DATADESC()
 

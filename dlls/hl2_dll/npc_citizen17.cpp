@@ -81,20 +81,20 @@ LINK_ENTITY_TO_CLASS( npc_citizen, CNPC_Citizen );
 
 BEGIN_DATADESC( CNPC_Citizen )
 
-	DEFINE_FIELD( CNPC_Citizen, m_nInspectActivity, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Citizen, m_flNextFearSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Citizen, m_flStopManhackFlinch, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Citizen, m_fNextInspectTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Citizen, m_flHealTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Citizen, m_flPlayerHealTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Citizen, m_flAllyHealTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Citizen, m_hCurLookTarget, FIELD_EHANDLE ),
-//	DEFINE_FIELD( CNPC_Citizen, m_nextHead, FIELD_INTEGER ),
-//	DEFINE_FIELD( CNPC_Citizen, m_AssaultBehavior, FIELD_EMBEDDED ),
-//	DEFINE_FIELD( CNPC_Citizen, m_FollowBehavior, FIELD_EMBEDDED ),
-//	DEFINE_FIELD( CNPC_Citizen, m_StandoffBehavior, FIELD_EMBEDDED ),
+	DEFINE_FIELD( m_nInspectActivity, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flNextFearSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flStopManhackFlinch, FIELD_TIME ),
+	DEFINE_FIELD( m_fNextInspectTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flHealTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flPlayerHealTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flAllyHealTime, FIELD_TIME ),
+	DEFINE_FIELD( m_hCurLookTarget, FIELD_EHANDLE ),
+//	DEFINE_FIELD( m_nextHead, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_AssaultBehavior, FIELD_EMBEDDED ),
+//	DEFINE_FIELD( m_FollowBehavior, FIELD_EMBEDDED ),
+//	DEFINE_FIELD( m_StandoffBehavior, FIELD_EMBEDDED ),
 
-	DEFINE_USEFUNC( CNPC_Citizen, Use ),
+	DEFINE_USEFUNC( Use ),
 
 END_DATADESC()
 

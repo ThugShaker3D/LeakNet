@@ -32,7 +32,7 @@ ConVar	npc_bug_builder_health( "npc_bug_builder_health", "100" );
  
 BEGIN_DATADESC( CNPC_Bug_Builder )
 
-	DEFINE_FIELD( CNPC_Bug_Builder, m_flIdleDelay,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flIdleDelay,		FIELD_FLOAT ),
 
 END_DATADESC()
 

@@ -23,8 +23,8 @@ LINK_ENTITY_TO_CLASS( env_texturetoggle, CTextureToggle );
 
 BEGIN_DATADESC( CTextureToggle )
 
-	DEFINE_INPUTFUNC( CTextureToggle, FIELD_VOID, "IncrementTextureIndex", InputIncrementBrushTexIndex ),
-	DEFINE_INPUTFUNC( CTextureToggle, FIELD_INTEGER, "SetTextureIndex", InputSetBrushTexIndex ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "IncrementTextureIndex", InputIncrementBrushTexIndex ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetTextureIndex", InputSetBrushTexIndex ),
 
 END_DATADESC()
 

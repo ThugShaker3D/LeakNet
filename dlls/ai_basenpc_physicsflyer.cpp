@@ -13,14 +13,14 @@
 
 BEGIN_DATADESC( CAI_BasePhysicsFlyingBot )
 
-	DEFINE_FIELD( CAI_BasePhysicsFlyingBot,	m_vCurrentVelocity,			FIELD_VECTOR),
-	DEFINE_FIELD( CAI_BasePhysicsFlyingBot,	m_vCurrentBanking,			FIELD_VECTOR),
-	DEFINE_FIELD( CAI_BasePhysicsFlyingBot,	m_vNoiseMod,				FIELD_VECTOR),
-	DEFINE_FIELD( CAI_BasePhysicsFlyingBot,	m_fHeadYaw,					FIELD_FLOAT),
-	DEFINE_FIELD( CAI_BasePhysicsFlyingBot,	m_vLastPatrolDir,			FIELD_VECTOR),
+	DEFINE_FIELD( m_vCurrentVelocity,			FIELD_VECTOR),
+	DEFINE_FIELD( m_vCurrentBanking,			FIELD_VECTOR),
+	DEFINE_FIELD( m_vNoiseMod,				FIELD_VECTOR),
+	DEFINE_FIELD( m_fHeadYaw,					FIELD_FLOAT),
+	DEFINE_FIELD( m_vLastPatrolDir,			FIELD_VECTOR),
 
 	// Created during CreateVPhysics
-	// DEFINE_PHYSPTR( CAI_BasePhysicsFlyingBot, m_pMotionController ),
+	// DEFINE_PHYSPTR( m_pMotionController ),
 
 END_DATADESC()
 

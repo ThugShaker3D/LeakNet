@@ -44,7 +44,7 @@ struct AISightIterVal_t
 
 BEGIN_SIMPLE_DATADESC( CAI_Senses )
 
-	DEFINE_FIELD( CAI_Senses,		m_LookDist,			FIELD_FLOAT	),
+	DEFINE_FIELD(					m_LookDist,			FIELD_FLOAT	),
 	//								m_LastLookDist
 	//								m_TimeLastLook
 	//								m_iAudibleList

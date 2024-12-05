@@ -25,19 +25,19 @@ ConVar    sk_satchel_radius			( "sk_satchel_radius","0");
 
 BEGIN_DATADESC( CSatchelCharge )
 
-	DEFINE_SOUNDPATCH( CSatchelCharge, m_soundSlide ),
+	DEFINE_SOUNDPATCH( m_soundSlide ),
 
-	DEFINE_FIELD( CSatchelCharge, m_flSlideVolume, FIELD_FLOAT ),
-	DEFINE_FIELD( CSatchelCharge, m_flNextBounceSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CSatchelCharge, m_bInAir, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CSatchelCharge, m_vLastPosition, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CSatchelCharge, m_pMyWeaponSLAM, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CSatchelCharge, m_bIsAttached, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flSlideVolume, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flNextBounceSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_bInAir, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vLastPosition, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_pMyWeaponSLAM, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_bIsAttached, FIELD_BOOLEAN ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CSatchelCharge, SatchelTouch ),
-	DEFINE_FUNCTION( CSatchelCharge, SatchelThink ),
-	DEFINE_FUNCTION( CSatchelCharge, SatchelUse ),
+	DEFINE_FUNCTION( SatchelTouch ),
+	DEFINE_FUNCTION( SatchelThink ),
+	DEFINE_FUNCTION( SatchelUse ),
 
 END_DATADESC()
 

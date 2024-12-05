@@ -29,8 +29,8 @@ public:
 LINK_ENTITY_TO_CLASS( func_bomb_target, CBombTarget );
 
 BEGIN_DATADESC( CBombTarget )
-	DEFINE_FUNCTION( CBombTarget, BombTargetTouch ),
-	DEFINE_FUNCTION( CBombTarget, BombTargetUse ),
+	DEFINE_FUNCTION( BombTargetTouch ),
+	DEFINE_FUNCTION( BombTargetUse ),
 END_DATADESC()
 
 

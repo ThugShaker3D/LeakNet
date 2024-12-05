@@ -107,17 +107,17 @@ public:
 
 BEGIN_SIMPLE_DATADESC( CAI_Enemies )
 
-	DEFINE_CUSTOM_FIELD( CAI_Enemies, m_Map, &g_AI_MemoryListSaveRestoreOps ),
-  	DEFINE_FIELD( CAI_Enemies,	m_flFreeKnowledgeDuration,		FIELD_FLOAT ),
+	DEFINE_CUSTOM_FIELD( m_Map, &g_AI_MemoryListSaveRestoreOps ),
+  	DEFINE_FIELD( m_flFreeKnowledgeDuration,		FIELD_FLOAT ),
 
 END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC( AI_EnemyInfo_t )
-	DEFINE_FIELD( AI_EnemyInfo_t, vLastKnownLocation, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( AI_EnemyInfo_t, hEnemy, 			FIELD_EHANDLE ),
-	DEFINE_FIELD( AI_EnemyInfo_t, flLastTimeSeen, 	FIELD_TIME ),
-	DEFINE_FIELD( AI_EnemyInfo_t, bDangerMemory, 		FIELD_BOOLEAN ),
-	DEFINE_FIELD( AI_EnemyInfo_t, bEludedMe, 			FIELD_BOOLEAN ),
+	DEFINE_FIELD( vLastKnownLocation, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( hEnemy, 			FIELD_EHANDLE ),
+	DEFINE_FIELD( flLastTimeSeen, 	FIELD_TIME ),
+	DEFINE_FIELD( bDangerMemory, 		FIELD_BOOLEAN ),
+	DEFINE_FIELD( bEludedMe, 			FIELD_BOOLEAN ),
 	// NOT SAVED nextEMemory
 END_DATADESC()
 

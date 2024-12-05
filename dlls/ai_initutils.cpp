@@ -156,9 +156,9 @@ int CNodeEnt::m_nNodeCount = 0;
 // -------------
 BEGIN_DATADESC( CNodeEnt )
 
-	DEFINE_KEYFIELD( CNodeEnt, m_eHintType,			FIELD_SHORT,	"hinttype" ),
-	DEFINE_KEYFIELD( CNodeEnt, m_nWCNodeID,			FIELD_INTEGER,	"nodeid" ),
-	DEFINE_KEYFIELD( CNodeEnt, m_strGroup,			FIELD_STRING,	"Group" ),
+	DEFINE_KEYFIELD( m_eHintType,			FIELD_SHORT,	"hinttype" ),
+	DEFINE_KEYFIELD( m_nWCNodeID,			FIELD_INTEGER,	"nodeid" ),
+	DEFINE_KEYFIELD( m_strGroup,			FIELD_STRING,	"Group" ),
 
 END_DATADESC()
 

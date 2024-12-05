@@ -75,7 +75,7 @@ LINK_ENTITY_TO_CLASS( weapon_shield_grenade, CWeaponShieldGrenade );
 PRECACHE_WEAPON_REGISTER(weapon_shield_grenade);
 
 BEGIN_PREDICTION_DATA( CWeaponShieldGrenade )
-	DEFINE_FIELD( CWeaponShieldGrenade, m_flStartedThrowAt, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flStartedThrowAt, FIELD_FLOAT ),
 END_PREDICTION_DATA();
 
 CWeaponShieldGrenade::CWeaponShieldGrenade( void )

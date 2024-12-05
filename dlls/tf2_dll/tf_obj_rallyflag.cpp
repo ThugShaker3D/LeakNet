@@ -14,7 +14,7 @@
 
 BEGIN_DATADESC( CObjectRallyFlag )
 
-	DEFINE_THINKFUNC( CObjectRallyFlag, RallyThink ),
+	DEFINE_THINKFUNC( RallyThink ),
 
 END_DATADESC()
 

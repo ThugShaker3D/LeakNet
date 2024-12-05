@@ -26,12 +26,12 @@ ConVar	  sk_spit_grenade_radius	( "sk_spit_grenade_radius","0");
 
 BEGIN_DATADESC( CGrenadeSpit )
 
-	DEFINE_FIELD( CGrenadeSpit, m_nSquidSpitSprite, FIELD_INTEGER ),
-	DEFINE_FIELD( CGrenadeSpit, m_fSpitDeathTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nSquidSpitSprite, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fSpitDeathTime, FIELD_FLOAT ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CGrenadeSpit, SpitThink ),
-	DEFINE_FUNCTION( CGrenadeSpit, GrenadeSpitTouch ),
+	DEFINE_FUNCTION( SpitThink ),
+	DEFINE_FUNCTION( GrenadeSpitTouch ),
 
 END_DATADESC()
 

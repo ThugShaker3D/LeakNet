@@ -73,14 +73,14 @@ LINK_ENTITY_TO_CLASS(ai_network,CAI_NetworkManager);
 
 BEGIN_DATADESC( CAI_NetworkManager )
 
-	DEFINE_FIELD( CAI_NetworkManager,	m_bNeedGraphRebuild, FIELD_BOOLEAN ),
-	//									m_pEditOps
-	//									m_pNetwork
-	DEFINE_FIELD( CAI_NetworkManager,	m_fInitalized, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bNeedGraphRebuild, FIELD_BOOLEAN ),
+	//			  m_pEditOps
+	//			  m_pNetwork
+	DEFINE_FIELD( m_fInitalized, FIELD_BOOLEAN ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CAI_NetworkManager, DelayedInit ),
-	DEFINE_FUNCTION( CAI_NetworkManager, RebuildThink ),
+	DEFINE_FUNCTION( DelayedInit ),
+	DEFINE_FUNCTION( RebuildThink ),
 
 END_DATADESC()
 

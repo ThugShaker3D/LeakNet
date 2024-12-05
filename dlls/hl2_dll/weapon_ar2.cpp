@@ -31,8 +31,8 @@ extern ConVar	 sk_ar2_grenade_radius;
 
 BEGIN_DATADESC( CWeaponAR2 )
 
-	DEFINE_FIELD( CWeaponAR2, m_nShotsFired,	FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponAR2, m_bZoomed,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nShotsFired,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_bZoomed,		FIELD_BOOLEAN ),
 
 END_DATADESC()
 

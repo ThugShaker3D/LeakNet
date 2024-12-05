@@ -44,8 +44,8 @@ LINK_ENTITY_TO_CLASS( cycler_aliencommando, CCycler_TF2Commando );
 BEGIN_DATADESC( CCycler_TF2Commando )
 
 	// Inputs
-	DEFINE_INPUTFUNC( CCycler_TF2Commando, FIELD_VOID, "RaiseShield", InputRaiseShield ),
-	DEFINE_INPUTFUNC( CCycler_TF2Commando, FIELD_VOID, "LowerShield", InputLowerShield ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "RaiseShield", InputRaiseShield ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "LowerShield", InputLowerShield ),
 
 END_DATADESC()
 

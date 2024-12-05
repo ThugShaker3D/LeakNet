@@ -144,20 +144,20 @@ private:
 };
 
 BEGIN_DATADESC( CPropJeep )
-	DEFINE_FIELD( CPropJeep, m_flDangerSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CPropJeep, m_nBulletType, FIELD_INTEGER ),
-	DEFINE_FIELD( CPropJeep, m_bCannonCharging, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPropJeep, m_flCannonTime, FIELD_TIME ),
-	DEFINE_FIELD( CPropJeep, m_flCannonChargeStartTime, FIELD_TIME ),
-	DEFINE_FIELD( CPropJeep, m_vecGunOrigin, FIELD_POSITION_VECTOR ),
-	DEFINE_SOUNDPATCH( CPropJeep, m_sndCannonCharge ),
-	DEFINE_FIELD( CPropJeep, m_nSpinPos, FIELD_INTEGER ),
-	DEFINE_FIELD( CPropJeep, m_aimYaw, FIELD_FLOAT ),
-	DEFINE_FIELD( CPropJeep, m_aimPitch, FIELD_FLOAT ),
-	DEFINE_FIELD( CPropJeep, m_throttleDisableTime, FIELD_TIME ),
-	DEFINE_FIELD( CPropJeep, m_flHandbrakeTime, FIELD_TIME ),
-	DEFINE_FIELD( CPropJeep, m_bInitialHandbrake, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPropJeep, m_flOverturnedTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flDangerSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_nBulletType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bCannonCharging, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flCannonTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flCannonChargeStartTime, FIELD_TIME ),
+	DEFINE_FIELD( m_vecGunOrigin, FIELD_POSITION_VECTOR ),
+	DEFINE_SOUNDPATCH( m_sndCannonCharge ),
+	DEFINE_FIELD( m_nSpinPos, FIELD_INTEGER ),
+	DEFINE_FIELD( m_aimYaw, FIELD_FLOAT ),
+	DEFINE_FIELD( m_aimPitch, FIELD_FLOAT ),
+	DEFINE_FIELD( m_throttleDisableTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flHandbrakeTime, FIELD_TIME ),
+	DEFINE_FIELD( m_bInitialHandbrake, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flOverturnedTime, FIELD_TIME ),
 END_DATADESC()
 
 IMPLEMENT_SERVERCLASS_ST( CPropJeep, DT_PropJeep )

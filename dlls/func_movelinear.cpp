@@ -23,24 +23,24 @@ LINK_ENTITY_TO_CLASS( momentary_door, CFuncMoveLinear );	// For backward compati
 
 BEGIN_DATADESC( CFuncMoveLinear )
 
-	DEFINE_KEYFIELD( CFuncMoveLinear, m_vecMoveDir,		 FIELD_VECTOR, "movedir" ),
-	DEFINE_KEYFIELD( CFuncMoveLinear, m_soundStart,		 FIELD_SOUNDNAME, "StartSound" ),
-	DEFINE_KEYFIELD( CFuncMoveLinear, m_soundStop,		 FIELD_SOUNDNAME, "StopSound" ),
-	DEFINE_FIELD( CFuncMoveLinear, m_currentSound, FIELD_SOUNDNAME ),
-	DEFINE_KEYFIELD( CFuncMoveLinear, m_flBlockDamage,	 FIELD_FLOAT,	"BlockDamage"),
-	DEFINE_KEYFIELD( CFuncMoveLinear, m_flStartPosition, FIELD_FLOAT,	"StartPosition"),
-	DEFINE_KEYFIELD( CFuncMoveLinear, m_flMoveDistance,  FIELD_FLOAT,	"MoveDistance"),
+	DEFINE_KEYFIELD( m_vecMoveDir,		 FIELD_VECTOR, "movedir" ),
+	DEFINE_KEYFIELD( m_soundStart,		 FIELD_SOUNDNAME, "StartSound" ),
+	DEFINE_KEYFIELD( m_soundStop,		 FIELD_SOUNDNAME, "StopSound" ),
+	DEFINE_FIELD( m_currentSound, FIELD_SOUNDNAME ),
+	DEFINE_KEYFIELD( m_flBlockDamage,	 FIELD_FLOAT,	"BlockDamage"),
+	DEFINE_KEYFIELD( m_flStartPosition, FIELD_FLOAT,	"StartPosition"),
+	DEFINE_KEYFIELD( m_flMoveDistance,  FIELD_FLOAT,	"MoveDistance"),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CFuncMoveLinear, FIELD_VOID,  "Open", InputOpen ),
-	DEFINE_INPUTFUNC( CFuncMoveLinear, FIELD_VOID,  "Close", InputClose ),
-	DEFINE_INPUTFUNC( CFuncMoveLinear, FIELD_FLOAT, "SetPosition", InputSetPosition ),
+	DEFINE_INPUTFUNC( FIELD_VOID,  "Open", InputOpen ),
+	DEFINE_INPUTFUNC( FIELD_VOID,  "Close", InputClose ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetPosition", InputSetPosition ),
 
 	// Outputs
-	DEFINE_OUTPUT( CFuncMoveLinear, m_OutPosition, "Position" ),
+	DEFINE_OUTPUT( m_OutPosition, "Position" ),
 
 	// Functions
-	DEFINE_FUNCTION( CFuncMoveLinear, StopMoveSound ),
+	DEFINE_FUNCTION( StopMoveSound ),
 
 END_DATADESC()
 

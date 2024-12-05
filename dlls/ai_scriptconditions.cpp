@@ -36,63 +36,63 @@ LINK_ENTITY_TO_CLASS(ai_script_conditions, CAI_ScriptConditions);
 
 BEGIN_DATADESC( CAI_ScriptConditions )
 
-	DEFINE_FUNCTION( CAI_ScriptConditions, EvaluationThink ),
+	DEFINE_FUNCTION( EvaluationThink ),
 	
-	DEFINE_OUTPUT( CAI_ScriptConditions, m_OnConditionsSatisfied, "OnConditionsSatisfied" ),
-	DEFINE_OUTPUT( CAI_ScriptConditions, m_OnConditionsTimeout, "OnConditionsTimeout" ),
+	DEFINE_OUTPUT( m_OnConditionsSatisfied, "OnConditionsSatisfied" ),
+	DEFINE_OUTPUT( m_OnConditionsTimeout, "OnConditionsTimeout" ),
 
 	//---------------------------------
 
-	DEFINE_INPUTFUNC( CAI_ScriptConditions, FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CAI_ScriptConditions, FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
 
 	//---------------------------------
 
 	// Inputs
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_fDisabled, 					FIELD_BOOLEAN, 	"StartDisabled" 			),
-	DEFINE_FIELD( CAI_ScriptConditions, m_hActor, FIELD_EHANDLE ),
-	DEFINE_FIELD( CAI_ScriptConditions, m_hTarget, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD(m_fDisabled, 					FIELD_BOOLEAN, 	"StartDisabled" 			),
+	DEFINE_FIELD( m_hActor, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hTarget, FIELD_EHANDLE ),
 
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_flRequiredTime, 			FIELD_FLOAT, 	"RequiredTime" 				),
-	DEFINE_EMBEDDED(CAI_ScriptConditions, m_Timer ),
-	DEFINE_EMBEDDED(CAI_ScriptConditions, m_Timeout ),
+	DEFINE_KEYFIELD(m_flRequiredTime, 			FIELD_FLOAT, 	"RequiredTime" 				),
+	DEFINE_EMBEDDED(m_Timer ),
+	DEFINE_EMBEDDED(m_Timeout ),
 
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_fMinState, 					FIELD_INTEGER,	"MinimumState" 				),
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_fMaxState, 					FIELD_INTEGER,	"MaximumState" 				),
+	DEFINE_KEYFIELD(m_fMinState, 					FIELD_INTEGER,	"MinimumState" 				),
+	DEFINE_KEYFIELD(m_fMaxState, 					FIELD_INTEGER,	"MaximumState" 				),
 	
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_fScriptStatus, 				FIELD_INTEGER,	"ScriptStatus" 				),
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_fActorSeePlayer,			FIELD_INTEGER,	"ActorSeePlayer"			),
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_Actor,						FIELD_STRING,	"Actor"						),
+	DEFINE_KEYFIELD(m_fScriptStatus, 				FIELD_INTEGER,	"ScriptStatus" 				),
+	DEFINE_KEYFIELD(m_fActorSeePlayer,			FIELD_INTEGER,	"ActorSeePlayer"			),
+	DEFINE_KEYFIELD(m_Actor,						FIELD_STRING,	"Actor"						),
 	
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_flPlayerActorProximity,		FIELD_FLOAT, 	"PlayerActorProximity" 		),
-	DEFINE_EMBEDDED(CAI_ScriptConditions, m_PlayerActorProxTester),
+	DEFINE_KEYFIELD(m_flPlayerActorProximity,		FIELD_FLOAT, 	"PlayerActorProximity" 		),
+	DEFINE_EMBEDDED(m_PlayerActorProxTester),
 
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_flPlayerActorFOV, 			FIELD_FLOAT, 	"PlayerActorFOV" 			),
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_bPlayerActorFOVTrueCone,	FIELD_BOOLEAN,	"PlayerActorFOVTrueCone"	),
+	DEFINE_KEYFIELD(m_flPlayerActorFOV, 			FIELD_FLOAT, 	"PlayerActorFOV" 			),
+	DEFINE_KEYFIELD(m_bPlayerActorFOVTrueCone,	FIELD_BOOLEAN,	"PlayerActorFOVTrueCone"	),
 
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_fPlayerActorLOS, 			FIELD_INTEGER, 	"PlayerActorLOS" 			),
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_fActorSeeTarget,			FIELD_INTEGER,	"ActorSeeTarget" 			),
+	DEFINE_KEYFIELD(m_fPlayerActorLOS, 			FIELD_INTEGER, 	"PlayerActorLOS" 			),
+	DEFINE_KEYFIELD(m_fActorSeeTarget,			FIELD_INTEGER,	"ActorSeeTarget" 			),
 	
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_flActorTargetProximity,		FIELD_FLOAT, 	"ActorTargetProximity" 		),
-	DEFINE_EMBEDDED(CAI_ScriptConditions, m_ActorTargetProxTester),
+	DEFINE_KEYFIELD(m_flActorTargetProximity,		FIELD_FLOAT, 	"ActorTargetProximity" 		),
+	DEFINE_EMBEDDED(m_ActorTargetProxTester),
 
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_flPlayerTargetProximity, 	FIELD_FLOAT, 	"PlayerTargetProximity"		),
-	DEFINE_EMBEDDED(CAI_ScriptConditions, m_PlayerTargetProxTester),
+	DEFINE_KEYFIELD(m_flPlayerTargetProximity, 	FIELD_FLOAT, 	"PlayerTargetProximity"		),
+	DEFINE_EMBEDDED(m_PlayerTargetProxTester),
 
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_flPlayerTargetFOV, 			FIELD_FLOAT,	"PlayerTargetFOV"			),
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_bPlayerTargetFOVTrueCone,	FIELD_BOOLEAN,	"PlayerTargetFOVTrueCone"	),
+	DEFINE_KEYFIELD(m_flPlayerTargetFOV, 			FIELD_FLOAT,	"PlayerTargetFOV"			),
+	DEFINE_KEYFIELD(m_bPlayerTargetFOVTrueCone,	FIELD_BOOLEAN,	"PlayerTargetFOVTrueCone"	),
 
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_fPlayerTargetLOS, 			FIELD_INTEGER,	"PlayerTargetLOS"			),
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_fPlayerBlockingActor,		FIELD_INTEGER,  "PlayerBlockingActor"		),
+	DEFINE_KEYFIELD(m_fPlayerTargetLOS, 			FIELD_INTEGER,	"PlayerTargetLOS"			),
+	DEFINE_KEYFIELD(m_fPlayerBlockingActor,		FIELD_INTEGER,  "PlayerBlockingActor"		),
 
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_flMinTimeout, 				FIELD_FLOAT,	"MinTimeout"				),
-	DEFINE_KEYFIELD(CAI_ScriptConditions, m_flMaxTimeout, 				FIELD_FLOAT,	"MaxTimeout"				),
+	DEFINE_KEYFIELD(m_flMinTimeout, 				FIELD_FLOAT,	"MinTimeout"				),
+	DEFINE_KEYFIELD(m_flMaxTimeout, 				FIELD_FLOAT,	"MaxTimeout"				),
 
 END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC( CAI_ProxTester )
-	DEFINE_FIELD( CAI_ProxTester, m_distSq, FIELD_FLOAT ),
-	DEFINE_FIELD( CAI_ProxTester, m_fInside, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_distSq, FIELD_FLOAT ),
+	DEFINE_FIELD( m_fInside, FIELD_BOOLEAN ),
 END_DATADESC()
 
 

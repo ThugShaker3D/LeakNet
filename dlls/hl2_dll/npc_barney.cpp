@@ -166,21 +166,21 @@ END_SEND_TABLE()
 BEGIN_DATADESC( CNPC_Barney )
 
 #if 0
-	DEFINE_FIELD( CNPC_Barney, m_fIsRebelling, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Barney, m_flBreatheTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_fIsRebelling, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flBreatheTime, FIELD_FLOAT ),
 #endif
 
-	DEFINE_FIELD( CNPC_Barney, m_flStandStillTime, FIELD_TIME ),
-	// DEFINE_FIELD( CNPC_Barney, m_cVisiblePolice, FIELD_INTEGER ) //recalc'd each think
-	// DEFINE_FIELD( CNPC_Barney, m_cVisibleCitizens, FIELD_INTEGER ) //recalc'd each think
+	DEFINE_FIELD( m_flStandStillTime, FIELD_TIME ),
+	// DEFINE_FIELD( m_cVisiblePolice, FIELD_INTEGER ) //recalc'd each think
+	// DEFINE_FIELD( m_cVisibleCitizens, FIELD_INTEGER ) //recalc'd each think
 
-//	DEFINE_FIELD( CNPC_Barney, m_LeadBehavior, FIELD_EMBEDDED ),
-//	DEFINE_FIELD( CNPC_Barney, m_FollowBehavior, FIELD_EMBEDDED ),
-//	DEFINE_FIELD( CNPC_Barney, m_StandoffBehavior, FIELD_EMBEDDED ),
-//	DEFINE_FIELD( CNPC_Barney, m_AssaultBehavior, FIELD_EMBEDDED ),
+//	DEFINE_FIELD( m_LeadBehavior, FIELD_EMBEDDED ),
+//	DEFINE_FIELD( m_FollowBehavior, FIELD_EMBEDDED ),
+//	DEFINE_FIELD( m_StandoffBehavior, FIELD_EMBEDDED ),
+//	DEFINE_FIELD( m_AssaultBehavior, FIELD_EMBEDDED ),
 
 	// Function Pointers
-	DEFINE_USEFUNC( CNPC_Barney, FollowUse ),
+	DEFINE_USEFUNC( FollowUse ),
 
 END_DATADESC()
 

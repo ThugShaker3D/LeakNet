@@ -52,10 +52,10 @@ private:
 LINK_ENTITY_TO_CLASS( trigger_auto, CAutoTrigger );
 
 BEGIN_DATADESC( CAutoTrigger )
-	DEFINE_KEYFIELD( CAutoTrigger, m_globalstate, FIELD_STRING, "globalstate" ),
+	DEFINE_KEYFIELD( m_globalstate, FIELD_STRING, "globalstate" ),
 
 	// Outputs
-	DEFINE_OUTPUT(CAutoTrigger, m_OnTrigger, "OnTrigger"),
+	DEFINE_OUTPUT(m_OnTrigger, "OnTrigger"),
 END_DATADESC()
 
 
@@ -118,18 +118,18 @@ private:
 LINK_ENTITY_TO_CLASS( trigger_relay, CTriggerRelay );
 
 BEGIN_DATADESC( CTriggerRelay )
-	DEFINE_FIELD( CTriggerRelay, triggerType, FIELD_INTEGER ),
-	DEFINE_KEYFIELD( CTriggerRelay, m_flRefireInterval, FIELD_FLOAT, "repeatinterval" ),
-	DEFINE_KEYFIELD( CTriggerRelay, m_flRefireDuration, FIELD_FLOAT, "repeatduration" ),
-	DEFINE_FIELD( CTriggerRelay, m_flTimeRefireDone, FIELD_TIME ),
-	DEFINE_FIELD( CTriggerRelay, m_TargetUseType, FIELD_INTEGER ),
-	DEFINE_FIELD( CTriggerRelay, m_flTargetValue, FIELD_FLOAT ),
+	DEFINE_FIELD( triggerType, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_flRefireInterval, FIELD_FLOAT, "repeatinterval" ),
+	DEFINE_KEYFIELD( m_flRefireDuration, FIELD_FLOAT, "repeatduration" ),
+	DEFINE_FIELD( m_flTimeRefireDone, FIELD_TIME ),
+	DEFINE_FIELD( m_TargetUseType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flTargetValue, FIELD_FLOAT ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CTriggerRelay, RefireThink ),
+	DEFINE_FUNCTION( RefireThink ),
 
 	// Outputs
-	DEFINE_OUTPUT(CTriggerRelay, m_OnTrigger, "OnTrigger"),
+	DEFINE_OUTPUT(m_OnTrigger, "OnTrigger"),
 END_DATADESC()
 
 CTriggerRelay::CTriggerRelay( void )
@@ -249,25 +249,25 @@ LINK_ENTITY_TO_CLASS( multi_manager, CMultiManager );
 
 // Global Savedata for multi_manager
 BEGIN_DATADESC( CMultiManager )
-	DEFINE_KEYFIELD( CMultiManager, m_flWait, FIELD_FLOAT, "wait" ),
+	DEFINE_KEYFIELD( m_flWait, FIELD_FLOAT, "wait" ),
 
-	DEFINE_FIELD( CMultiManager, m_cTargets, FIELD_INTEGER ),
-	DEFINE_FIELD( CMultiManager, m_index, FIELD_INTEGER ),
-	DEFINE_FIELD( CMultiManager, m_hActivator, FIELD_EHANDLE ),
-	DEFINE_FIELD( CMultiManager, m_startTime, FIELD_TIME ),
-	DEFINE_ARRAY( CMultiManager, m_iTargetName, FIELD_STRING, MAX_MULTI_TARGETS ),
-	DEFINE_ARRAY( CMultiManager, m_flTargetDelay, FIELD_FLOAT, MAX_MULTI_TARGETS ),
+	DEFINE_FIELD( m_cTargets, FIELD_INTEGER ),
+	DEFINE_FIELD( m_index, FIELD_INTEGER ),
+	DEFINE_FIELD( m_hActivator, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_startTime, FIELD_TIME ),
+	DEFINE_ARRAY( m_iTargetName, FIELD_STRING, MAX_MULTI_TARGETS ),
+	DEFINE_ARRAY( m_flTargetDelay, FIELD_FLOAT, MAX_MULTI_TARGETS ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CMultiManager, ManagerThink ),
-	DEFINE_FUNCTION( CMultiManager, ManagerUse ),
+	DEFINE_FUNCTION( ManagerThink ),
+	DEFINE_FUNCTION( ManagerUse ),
 #if _DEBUG
-	DEFINE_FUNCTION( CMultiManager, ManagerReport ),
+	DEFINE_FUNCTION( ManagerReport ),
 #endif
 
 	// Outputs
-	DEFINE_OUTPUT(CMultiManager, m_OnTrigger, "OnTrigger"),
-	DEFINE_INPUTFUNC( CMultiManager, FIELD_VOID, "Trigger", InputManagerTrigger ),
+	DEFINE_OUTPUT(m_OnTrigger, "OnTrigger"),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Trigger", InputManagerTrigger ),
 END_DATADESC()
 
 void CMultiManager::InputManagerTrigger( inputdata_t &data )
@@ -413,23 +413,23 @@ void CMultiManager :: ManagerReport ( void )
 LINK_ENTITY_TO_CLASS( func_pendulum, CPendulum );
 
 BEGIN_DATADESC( CPendulum )
-	DEFINE_FIELD( CPendulum, m_flAccel, FIELD_FLOAT ),
-	DEFINE_FIELD( CPendulum, m_flTime, FIELD_TIME ),
-	DEFINE_FIELD( CPendulum, m_flMaxSpeed, FIELD_FLOAT ),
-	DEFINE_FIELD( CPendulum, m_flDampSpeed, FIELD_FLOAT ),
-	DEFINE_FIELD( CPendulum, m_vCenter, FIELD_VECTOR ),
-	DEFINE_FIELD( CPendulum, m_vStart, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flAccel, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flMaxSpeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDampSpeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vCenter, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vStart, FIELD_VECTOR ),
 	
-	DEFINE_KEYFIELD( CPendulum, m_flMoveDistance, FIELD_FLOAT, "pendistance" ),
-	DEFINE_KEYFIELD( CPendulum, m_flDamp, FIELD_FLOAT, "damp" ),
-	DEFINE_KEYFIELD( CPendulum, m_flBlockDamage, FIELD_FLOAT, "dmg" ),
+	DEFINE_KEYFIELD( m_flMoveDistance, FIELD_FLOAT, "pendistance" ),
+	DEFINE_KEYFIELD( m_flDamp, FIELD_FLOAT, "damp" ),
+	DEFINE_KEYFIELD( m_flBlockDamage, FIELD_FLOAT, "dmg" ),
 	
-	DEFINE_FUNCTION( CPendulum, PendulumUse ),
-	DEFINE_FUNCTION( CPendulum, Swing ),
-	DEFINE_FUNCTION( CPendulum, Stop ),
-	DEFINE_FUNCTION( CPendulum, RopeTouch ),
+	DEFINE_FUNCTION( PendulumUse ),
+	DEFINE_FUNCTION( Swing ),
+	DEFINE_FUNCTION( Stop ),
+	DEFINE_FUNCTION( RopeTouch ),
 
-	DEFINE_INPUTFUNC( CPendulum, FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
 END_DATADESC()
 
 void CPendulum :: Spawn( void )
@@ -650,13 +650,13 @@ public:
 LINK_ENTITY_TO_CLASS( func_mortar_field, CFuncMortarField );
 
 BEGIN_DATADESC( CFuncMortarField )
-	DEFINE_KEYFIELD( CFuncMortarField, m_iszXController, FIELD_STRING, "m_iszXController" ),
-	DEFINE_KEYFIELD( CFuncMortarField, m_iszYController, FIELD_STRING, "m_iszYController" ),
-	DEFINE_KEYFIELD( CFuncMortarField, m_flSpread,		FIELD_FLOAT,   "m_flSpread" ),
-	DEFINE_KEYFIELD( CFuncMortarField, m_iCount,		FIELD_INTEGER, "m_iCount" ),
-	DEFINE_KEYFIELD( CFuncMortarField, m_fControl,		FIELD_INTEGER, "m_fControl" ),
+	DEFINE_KEYFIELD( m_iszXController, FIELD_STRING, "m_iszXController" ),
+	DEFINE_KEYFIELD( m_iszYController, FIELD_STRING, "m_iszYController" ),
+	DEFINE_KEYFIELD( m_flSpread,		FIELD_FLOAT,   "m_flSpread" ),
+	DEFINE_KEYFIELD( m_iCount,		FIELD_INTEGER, "m_iCount" ),
+	DEFINE_KEYFIELD( m_fControl,		FIELD_INTEGER, "m_fControl" ),
 
-	DEFINE_INPUTFUNC( CFuncMortarField,	FIELD_VOID,		"Trigger",		InputTrigger ),
+	DEFINE_INPUTFUNC( FIELD_VOID,		"Trigger",		InputTrigger ),
 END_DATADESC()
 
 
@@ -777,7 +777,7 @@ public:
 };
 
 BEGIN_DATADESC( CMortar )
-	DEFINE_FUNCTION( CMortar, MortarExplode ),
+	DEFINE_FUNCTION( MortarExplode ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( monster_mortar, CMortar );
@@ -966,7 +966,7 @@ public:
 };
 
 BEGIN_DATADESC( CRenderFxManager )
-	DEFINE_INPUTFUNC( CRenderFxManager, FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( env_render, CRenderFxManager );
@@ -1044,8 +1044,8 @@ private:
 LINK_ENTITY_TO_CLASS( xen_plantlight, CXenPLight );
 
 BEGIN_DATADESC( CXenPLight )
-	DEFINE_FIELD( CXenPLight, m_pGlow, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CXenPLight, m_flDmgTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_pGlow, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_flDmgTime, FIELD_FLOAT ),
 END_DATADESC()
 
 void CXenPLight::Spawn( void )
@@ -1246,7 +1246,7 @@ private:
 LINK_ENTITY_TO_CLASS( xen_tree, CXenTree );
 
 BEGIN_DATADESC( CXenTree )
-	DEFINE_FIELD( CXenTree, m_pTrigger, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pTrigger, FIELD_CLASSPTR ),
 END_DATADESC()
 
 void CXenTree::Spawn( void )
@@ -1671,9 +1671,9 @@ LINK_ENTITY_TO_CLASS( hl1gib, CHL1Gib );
 
 BEGIN_DATADESC( CHL1Gib )
 	// Function Pointers
-	DEFINE_FUNCTION( CHL1Gib, BounceGibTouch ),
-	DEFINE_FUNCTION( CHL1Gib, StickyGibTouch ),
-	DEFINE_FUNCTION( CHL1Gib, WaitTillLand ),
+	DEFINE_FUNCTION( BounceGibTouch ),
+	DEFINE_FUNCTION( StickyGibTouch ),
+	DEFINE_FUNCTION( WaitTillLand ),
 END_DATADESC()
 
 #define SF_ENDSECTION_USEONLY		0x0001
@@ -1692,7 +1692,7 @@ public:
 LINK_ENTITY_TO_CLASS( trigger_endsection, CTriggerEndSection );
 
 BEGIN_DATADESC( CTriggerEndSection )
-	DEFINE_INPUTFUNC( CTriggerEndSection, FIELD_VOID, "EndSection", InputEndSection ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "EndSection", InputEndSection ),
 END_DATADESC()
 
 void CTriggerEndSection::Spawn( void )

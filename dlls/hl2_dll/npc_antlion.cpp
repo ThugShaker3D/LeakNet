@@ -339,33 +339,33 @@ LINK_ENTITY_TO_CLASS( npc_antlion, CNPC_Antlion );
 
 BEGIN_DATADESC( CNPC_Antlion )
 
-	DEFINE_KEYFIELD( CNPC_Antlion, m_bStartBurrowed,FIELD_BOOLEAN, "startburrowed" ),
+	DEFINE_KEYFIELD( m_bStartBurrowed,FIELD_BOOLEAN, "startburrowed" ),
 
-	DEFINE_FIELD( CNPC_Antlion, m_flIdleDelay,		FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Antlion, m_flBurrowTime,		FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Antlion, m_flJumpTime,		FIELD_TIME ),
-	DEFINE_KEYFIELD( CNPC_Antlion, m_flAlertRadius,	FIELD_FLOAT, "radius" ),
-	DEFINE_FIELD( CNPC_Antlion, m_iContext,			FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Antlion, m_vecSavedJump,		FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_Antlion, m_vecLastJumpAttempt,FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_Antlion, m_flIgnoreSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Antlion, m_vecHeardSound,	FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CNPC_Antlion, m_bHasHeardSound,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Antlion, m_bAgitatedSound,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Antlion, m_bWingsOpen,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Antlion, m_bFightingToPosition, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Antlion, m_vecFightGoal,		FIELD_VECTOR ),
-	DEFINE_KEYFIELD( CNPC_Antlion, m_flEludeDistance,FIELD_FLOAT, "eludedist" ),
+	DEFINE_FIELD( m_flIdleDelay,		FIELD_TIME ),
+	DEFINE_FIELD( m_flBurrowTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_flJumpTime,		FIELD_TIME ),
+	DEFINE_KEYFIELD( m_flAlertRadius,	FIELD_FLOAT, "radius" ),
+	DEFINE_FIELD( m_iContext,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecSavedJump,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecLastJumpAttempt,FIELD_VECTOR ),
+	DEFINE_FIELD( m_flIgnoreSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_vecHeardSound,	FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_bHasHeardSound,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bAgitatedSound,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bWingsOpen,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bFightingToPosition, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vecFightGoal,		FIELD_VECTOR ),
+	DEFINE_KEYFIELD( m_flEludeDistance,FIELD_FLOAT, "eludedist" ),
 
-	DEFINE_INPUTFUNC( CNPC_Antlion, FIELD_VOID,	"Unburrow", InputUnburrow ),
-	DEFINE_INPUTFUNC( CNPC_Antlion, FIELD_VOID,	"Burrow",	InputBurrow ),
-	DEFINE_INPUTFUNC( CNPC_Antlion, FIELD_STRING, "FightToPosition", InputFightToPosition ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"Unburrow", InputUnburrow ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"Burrow",	InputBurrow ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "FightToPosition", InputFightToPosition ),
 
-	DEFINE_OUTPUT( CNPC_Antlion, m_OnReachFightGoal, "OnReachFightGoal" ),
+	DEFINE_OUTPUT( m_OnReachFightGoal, "OnReachFightGoal" ),
 
 	// Function Pointers
-	DEFINE_ENTITYFUNC( CNPC_Antlion, Touch ),
-	DEFINE_USEFUNC( CNPC_Antlion, BurrowUse ),
+	DEFINE_ENTITYFUNC( Touch ),
+	DEFINE_USEFUNC( BurrowUse ),
 
 END_DATADESC()
 
@@ -2507,8 +2507,8 @@ LINK_ENTITY_TO_CLASS( npc_antlionmaker, CAntlionMaker );
 //DT Definition
 BEGIN_DATADESC( CAntlionMaker )
 
-	DEFINE_KEYFIELD( CAntlionMaker, m_bStartBurrowed,	FIELD_BOOLEAN,	"startburrowed" ),
-	DEFINE_KEYFIELD( CAntlionMaker, m_strSpawnGroup,	FIELD_STRING,	"spawngroup" ),
+	DEFINE_KEYFIELD( m_bStartBurrowed,	FIELD_BOOLEAN,	"startburrowed" ),
+	DEFINE_KEYFIELD( m_strSpawnGroup,	FIELD_STRING,	"spawngroup" ),
 
 END_DATADESC()
 
@@ -2541,9 +2541,9 @@ LINK_ENTITY_TO_CLASS( npc_antlion_template_maker, CAntlionTemplateMaker );
 //DT Definition
 BEGIN_DATADESC( CAntlionTemplateMaker )
 
-	DEFINE_KEYFIELD( CAntlionTemplateMaker,	m_strSpawnGroup,	FIELD_STRING,	"spawngroup" ),
-	DEFINE_KEYFIELD( CAntlionTemplateMaker,	m_strSpawnTarget,	FIELD_STRING,	"spawntarget" ),
-	DEFINE_KEYFIELD( CAntlionTemplateMaker,	m_flSpawnRadius,	FIELD_FLOAT,	"spawnradius" ),
+	DEFINE_KEYFIELD( m_strSpawnGroup,	FIELD_STRING,	"spawngroup" ),
+	DEFINE_KEYFIELD( m_strSpawnTarget,	FIELD_STRING,	"spawntarget" ),
+	DEFINE_KEYFIELD( m_flSpawnRadius,	FIELD_FLOAT,	"spawnradius" ),
 
 END_DATADESC()
 

@@ -425,34 +425,34 @@ END_SEND_TABLE()
 
 BEGIN_DATADESC( CBreakableProp )
 
-	DEFINE_KEYFIELD( CBreakableProp, m_explodeDamage, FIELD_FLOAT, "ExplodeDamage"),	
-	DEFINE_KEYFIELD( CBreakableProp, m_explodeRadius, FIELD_FLOAT, "ExplodeRadius"),	
-	DEFINE_KEYFIELD( CBreakableProp, m_iMinHealthDmg, FIELD_INTEGER, "minhealthdmg" ),
-	DEFINE_FIELD( CBreakableProp, m_createTick, FIELD_INTEGER ),
-	DEFINE_FIELD( CBreakableProp, m_hBreaker, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_explodeDamage, FIELD_FLOAT, "ExplodeDamage"),	
+	DEFINE_KEYFIELD( m_explodeRadius, FIELD_FLOAT, "ExplodeRadius"),	
+	DEFINE_KEYFIELD( m_iMinHealthDmg, FIELD_INTEGER, "minhealthdmg" ),
+	DEFINE_FIELD( m_createTick, FIELD_INTEGER ),
+	DEFINE_FIELD( m_hBreaker, FIELD_EHANDLE ),
 
-	DEFINE_FIELD( CBreakableProp, m_flDmgModBullet, FIELD_FLOAT ),
-	DEFINE_FIELD( CBreakableProp, m_flDmgModClub, FIELD_FLOAT ),
-	DEFINE_FIELD( CBreakableProp, m_flDmgModExplosive, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDmgModBullet, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDmgModClub, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDmgModExplosive, FIELD_FLOAT ),
 
-	DEFINE_KEYFIELD( CBreakableProp, m_flPressureDelay, FIELD_FLOAT, "PressureDelay" ),
+	DEFINE_KEYFIELD( m_flPressureDelay, FIELD_FLOAT, "PressureDelay" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CBreakableProp, FIELD_VOID, "Break", InputBreak ),
-	DEFINE_INPUTFUNC( CBreakableProp, FIELD_INTEGER, "SetHealth", InputSetHealth ),
-	DEFINE_INPUTFUNC( CBreakableProp, FIELD_INTEGER, "AddHealth", InputAddHealth ),
-	DEFINE_INPUTFUNC( CBreakableProp, FIELD_INTEGER, "RemoveHealth", InputRemoveHealth ),
-	DEFINE_INPUT( CBreakableProp, m_impactEnergyScale, FIELD_FLOAT, "physdamagescale" ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Break", InputBreak ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetHealth", InputSetHealth ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "AddHealth", InputAddHealth ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "RemoveHealth", InputRemoveHealth ),
+	DEFINE_INPUT( m_impactEnergyScale, FIELD_FLOAT, "physdamagescale" ),
 
 
 	// Outputs
-	DEFINE_OUTPUT( CBreakableProp, m_OnBreak, "OnBreak" ),
-	DEFINE_OUTPUT( CBreakableProp, m_OnHealthChanged, "OnHealthChanged" ),
+	DEFINE_OUTPUT( m_OnBreak, "OnBreak" ),
+	DEFINE_OUTPUT( m_OnHealthChanged, "OnHealthChanged" ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CBreakableProp, FadeOut ),
-	DEFINE_FUNCTION( CBreakableProp, BreakThink ),
-	DEFINE_FUNCTION( CBreakableProp, BreakablePropTouch ),
+	DEFINE_FUNCTION( FadeOut ),
+	DEFINE_FUNCTION( BreakThink ),
+	DEFINE_FUNCTION( BreakablePropTouch ),
 
 END_DATADESC()
 
@@ -753,22 +753,22 @@ LINK_ENTITY_TO_CLASS( prop_dynamic_override, CDynamicProp );
 BEGIN_DATADESC( CDynamicProp )
 
 	// Fields
-	DEFINE_KEYFIELD( CDynamicProp, m_bRandomAnimator, FIELD_BOOLEAN, "RandomAnimation"),	
-	DEFINE_FIELD(	 CDynamicProp, m_flNextRandAnim, FIELD_TIME ),
-	DEFINE_KEYFIELD( CDynamicProp, m_flMinRandAnimTime, FIELD_FLOAT, "MinAnimTime"),
-	DEFINE_KEYFIELD( CDynamicProp, m_flMaxRandAnimTime, FIELD_FLOAT, "MaxAnimTime"),
+	DEFINE_KEYFIELD( m_bRandomAnimator, FIELD_BOOLEAN, "RandomAnimation"),	
+	DEFINE_FIELD(	 m_flNextRandAnim, FIELD_TIME ),
+	DEFINE_KEYFIELD( m_flMinRandAnimTime, FIELD_FLOAT, "MinAnimTime"),
+	DEFINE_KEYFIELD( m_flMaxRandAnimTime, FIELD_FLOAT, "MaxAnimTime"),
 		
 	// Inputs
-	DEFINE_INPUTFUNC( CDynamicProp,	FIELD_STRING,	"SetAnimation",	InputSetAnimation ),
-	DEFINE_INPUTFUNC( CDynamicProp,	FIELD_VOID,		"TurnOn",		InputTurnOn ),
-	DEFINE_INPUTFUNC( CDynamicProp,	FIELD_VOID,		"TurnOff",		InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_STRING,	"SetAnimation",	InputSetAnimation ),
+	DEFINE_INPUTFUNC( FIELD_VOID,		"TurnOn",		InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID,		"TurnOff",		InputTurnOff ),
 
 	// Outputs
-	DEFINE_OUTPUT( CDynamicProp, m_pOutputAnimBegun, "OnAnimationBegun" ),
-	DEFINE_OUTPUT( CDynamicProp, m_pOutputAnimOver, "OnAnimationDone" ),
+	DEFINE_OUTPUT( m_pOutputAnimBegun, "OnAnimationBegun" ),
+	DEFINE_OUTPUT( m_pOutputAnimOver, "OnAnimationDone" ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CDynamicProp, AnimThink ),
+	DEFINE_FUNCTION( AnimThink ),
 
 END_DATADESC()
 
@@ -944,10 +944,10 @@ LINK_ENTITY_TO_CLASS( prop_dynamic_ornament, COrnamentProp );
 
 BEGIN_DATADESC( COrnamentProp )
 
-	DEFINE_KEYFIELD( COrnamentProp, m_initialOwner, FIELD_STRING, "InitialOwner" ),
+	DEFINE_KEYFIELD( m_initialOwner, FIELD_STRING, "InitialOwner" ),
 	// Inputs
-	DEFINE_INPUTFUNC( COrnamentProp,	FIELD_STRING,	"SetAttached",	InputSetAttached ),
-	DEFINE_INPUTFUNC( COrnamentProp,	FIELD_VOID,		"Detach",	InputDetach ),
+	DEFINE_INPUTFUNC( FIELD_STRING,	"SetAttached",	InputSetAttached ),
+	DEFINE_INPUTFUNC( FIELD_VOID,		"Detach",	InputDetach ),
 
 END_DATADESC()
 
@@ -1007,21 +1007,21 @@ LINK_ENTITY_TO_CLASS( prop_physics_override, CPhysicsProp );
 
 BEGIN_DATADESC( CPhysicsProp )
 
-	DEFINE_INPUTFUNC( CPhysicsProp, FIELD_VOID, "EnableMotion", InputEnableMotion ),
-	DEFINE_INPUTFUNC( CPhysicsProp, FIELD_VOID, "DisableMotion", InputDisableMotion ),
-	DEFINE_INPUTFUNC( CPhysicsProp, FIELD_VOID, "Wake", InputWake ),
-	DEFINE_INPUTFUNC( CPhysicsProp, FIELD_VOID, "Sleep", InputSleep ),
-	DEFINE_INPUT( CPhysicsProp, m_fadeMinDist, FIELD_FLOAT, "fademindist" ),
-	DEFINE_INPUT( CPhysicsProp, m_fadeMaxDist, FIELD_FLOAT, "fademaxdist" ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "EnableMotion", InputEnableMotion ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "DisableMotion", InputDisableMotion ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Wake", InputWake ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Sleep", InputSleep ),
+	DEFINE_INPUT( m_fadeMinDist, FIELD_FLOAT, "fademindist" ),
+	DEFINE_INPUT( m_fadeMaxDist, FIELD_FLOAT, "fademaxdist" ),
 
-	DEFINE_KEYFIELD( CPhysicsProp, m_massScale, FIELD_FLOAT, "massscale" ),
-	DEFINE_KEYFIELD( CPhysicsProp, m_inertiaScale, FIELD_FLOAT, "inertiascale" ),
-	DEFINE_KEYFIELD( CPhysicsProp, m_damageType, FIELD_INTEGER, "Damagetype" ),
-	DEFINE_KEYFIELD( CPhysicsProp, m_iszOverrideScript, FIELD_STRING, "overridescript" ),
+	DEFINE_KEYFIELD( m_massScale, FIELD_FLOAT, "massscale" ),
+	DEFINE_KEYFIELD( m_inertiaScale, FIELD_FLOAT, "inertiascale" ),
+	DEFINE_KEYFIELD( m_damageType, FIELD_INTEGER, "Damagetype" ),
+	DEFINE_KEYFIELD( m_iszOverrideScript, FIELD_STRING, "overridescript" ),
 
-	DEFINE_KEYFIELD( CPhysicsProp, m_damageToEnableMotion, FIELD_INTEGER, "damagetoenablemotion" ), 
-	DEFINE_KEYFIELD( CPhysicsProp, m_flForceToEnableMotion, FIELD_FLOAT, "forcetoenablemotion" ), 
-	DEFINE_OUTPUT( CPhysicsProp, m_MotionEnabled, "OnMotionEnabled" ),
+	DEFINE_KEYFIELD( m_damageToEnableMotion, FIELD_INTEGER, "damagetoenablemotion" ), 
+	DEFINE_KEYFIELD( m_flForceToEnableMotion, FIELD_FLOAT, "forcetoenablemotion" ), 
+	DEFINE_OUTPUT( m_MotionEnabled, "OnMotionEnabled" ),
 
 END_DATADESC()
 
@@ -1704,58 +1704,58 @@ void PlayLockSounds(CBaseEntity *pEdict, locksound_t *pls, int flocked, int fbut
 
 BEGIN_DATADESC_NO_BASE(locksound_t)
 
-	DEFINE_FIELD( locksound_t, sLockedSound,	FIELD_STRING),
-	DEFINE_FIELD( locksound_t, sLockedSentence,	FIELD_STRING ),
-	DEFINE_FIELD( locksound_t, sUnlockedSound,	FIELD_STRING ),
-	DEFINE_FIELD( locksound_t, sUnlockedSentence, FIELD_STRING ),
-	DEFINE_FIELD( locksound_t, iLockedSentence, FIELD_INTEGER ),
-	DEFINE_FIELD( locksound_t, iUnlockedSentence, FIELD_INTEGER ),
-	DEFINE_FIELD( locksound_t, flwaitSound,		FIELD_FLOAT ),
-	DEFINE_FIELD( locksound_t, flwaitSentence,	FIELD_FLOAT ),
-	DEFINE_FIELD( locksound_t, bEOFLocked,		FIELD_CHARACTER ),
-	DEFINE_FIELD( locksound_t, bEOFUnlocked,	FIELD_CHARACTER ),
+	DEFINE_FIELD( sLockedSound,	FIELD_STRING),
+	DEFINE_FIELD( sLockedSentence,	FIELD_STRING ),
+	DEFINE_FIELD( sUnlockedSound,	FIELD_STRING ),
+	DEFINE_FIELD( sUnlockedSentence, FIELD_STRING ),
+	DEFINE_FIELD( iLockedSentence, FIELD_INTEGER ),
+	DEFINE_FIELD( iUnlockedSentence, FIELD_INTEGER ),
+	DEFINE_FIELD( flwaitSound,		FIELD_FLOAT ),
+	DEFINE_FIELD( flwaitSentence,	FIELD_FLOAT ),
+	DEFINE_FIELD( bEOFLocked,		FIELD_CHARACTER ),
+	DEFINE_FIELD( bEOFUnlocked,	FIELD_CHARACTER ),
 
 END_DATADESC()
 
 
 BEGIN_DATADESC(CBasePropDoor)
-	//DEFINE_FIELD(CBasePropDoor, m_bLockedSentence, FIELD_CHARACTER),
-	//DEFINE_FIELD(CBasePropDoor, m_bUnlockedSentence, FIELD_CHARACTER),	
-	DEFINE_KEYFIELD(CBasePropDoor, m_nHardwareType, FIELD_INTEGER, "hardware"),
-	DEFINE_KEYFIELD(CBasePropDoor, m_flAutoReturnDelay, FIELD_FLOAT, "returndelay"),
-	DEFINE_FIELD( CBasePropDoor, m_hActivator, FIELD_EHANDLE ),
-	DEFINE_KEYFIELD(CBasePropDoor, m_SoundMoving, FIELD_SOUNDNAME, "soundmove"),
-	DEFINE_KEYFIELD(CBasePropDoor, m_SoundOpen, FIELD_SOUNDNAME, "soundopen"),
-	DEFINE_KEYFIELD(CBasePropDoor, m_SoundClose, FIELD_SOUNDNAME, "soundclose"),
-	DEFINE_KEYFIELD(CBasePropDoor, m_ls.sLockedSound, FIELD_SOUNDNAME, "soundlocked"),
-	DEFINE_KEYFIELD(CBasePropDoor, m_ls.sUnlockedSound, FIELD_SOUNDNAME, "soundunlocked"),
-	DEFINE_FIELD(CBasePropDoor, m_bLocked, FIELD_BOOLEAN),
-	//DEFINE_KEYFIELD(CBasePropDoor, m_flBlockDamage, FIELD_FLOAT, "dmg"),
-	DEFINE_FIELD(CBasePropDoor, m_eDoorState, FIELD_INTEGER),
+	//DEFINE_FIELD(m_bLockedSentence, FIELD_CHARACTER),
+	//DEFINE_FIELD(m_bUnlockedSentence, FIELD_CHARACTER),	
+	DEFINE_KEYFIELD(m_nHardwareType, FIELD_INTEGER, "hardware"),
+	DEFINE_KEYFIELD(m_flAutoReturnDelay, FIELD_FLOAT, "returndelay"),
+	DEFINE_FIELD( m_hActivator, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD(m_SoundMoving, FIELD_SOUNDNAME, "soundmove"),
+	DEFINE_KEYFIELD(m_SoundOpen, FIELD_SOUNDNAME, "soundopen"),
+	DEFINE_KEYFIELD(m_SoundClose, FIELD_SOUNDNAME, "soundclose"),
+	DEFINE_KEYFIELD(m_ls.sLockedSound, FIELD_SOUNDNAME, "soundlocked"),
+	DEFINE_KEYFIELD(m_ls.sUnlockedSound, FIELD_SOUNDNAME, "soundunlocked"),
+	DEFINE_FIELD(m_bLocked, FIELD_BOOLEAN),
+	//DEFINE_KEYFIELD(m_flBlockDamage, FIELD_FLOAT, "dmg"),
+	DEFINE_FIELD(m_eDoorState, FIELD_INTEGER),
 
-	DEFINE_INPUTFUNC(CBasePropDoor, FIELD_VOID, "Open", InputOpen),
-	DEFINE_INPUTFUNC(CBasePropDoor, FIELD_VOID, "Close", InputClose),
-	DEFINE_INPUTFUNC(CBasePropDoor, FIELD_VOID, "Toggle", InputToggle),
-	DEFINE_INPUTFUNC(CBasePropDoor, FIELD_VOID, "Lock", InputLock),
-	DEFINE_INPUTFUNC(CBasePropDoor, FIELD_VOID, "Unlock", InputUnlock),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Open", InputOpen),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Close", InputClose),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Toggle", InputToggle),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Lock", InputLock),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Unlock", InputUnlock),
 
-	DEFINE_OUTPUT(CBasePropDoor, m_OnBlockedOpening, "OnBlockedOpening"),
-	DEFINE_OUTPUT(CBasePropDoor, m_OnBlockedClosing, "OnBlockedClosing"),
-	DEFINE_OUTPUT(CBasePropDoor, m_OnUnblockedOpening, "OnUnblockedOpening"),
-	DEFINE_OUTPUT(CBasePropDoor, m_OnUnblockedClosing, "OnUnblockedClosing"),
-	DEFINE_OUTPUT(CBasePropDoor, m_OnFullyClosed, "OnFullyClosed"),
-	DEFINE_OUTPUT(CBasePropDoor, m_OnFullyOpen, "OnFullyOpen"),
-	DEFINE_OUTPUT(CBasePropDoor, m_OnClose, "OnClose"),
-	DEFINE_OUTPUT(CBasePropDoor, m_OnOpen, "OnOpen"),
+	DEFINE_OUTPUT(m_OnBlockedOpening, "OnBlockedOpening"),
+	DEFINE_OUTPUT(m_OnBlockedClosing, "OnBlockedClosing"),
+	DEFINE_OUTPUT(m_OnUnblockedOpening, "OnUnblockedOpening"),
+	DEFINE_OUTPUT(m_OnUnblockedClosing, "OnUnblockedClosing"),
+	DEFINE_OUTPUT(m_OnFullyClosed, "OnFullyClosed"),
+	DEFINE_OUTPUT(m_OnFullyOpen, "OnFullyOpen"),
+	DEFINE_OUTPUT(m_OnClose, "OnClose"),
+	DEFINE_OUTPUT(m_OnOpen, "OnOpen"),
 
-	DEFINE_EMBEDDED( CBasePropDoor, m_ls ),
-	DEFINE_FIELD( CBasePropDoor, m_hOpeningNPC, FIELD_EHANDLE ),
+	DEFINE_EMBEDDED( m_ls ),
+	DEFINE_FIELD( m_hOpeningNPC, FIELD_EHANDLE ),
 
 	// Function Pointers
-	DEFINE_FUNCTION(CBasePropDoor, DoorOpen),
-	DEFINE_FUNCTION(CBasePropDoor, DoorClose),
-	DEFINE_FUNCTION(CBasePropDoor, DoorOpened),
-	DEFINE_FUNCTION(CBasePropDoor, DoorClosed),
+	DEFINE_FUNCTION(DoorOpen),
+	DEFINE_FUNCTION(DoorClose),
+	DEFINE_FUNCTION(DoorOpened),
+	DEFINE_FUNCTION(DoorClosed),
 END_DATADESC()
 
 
@@ -2349,11 +2349,11 @@ private:
 
 
 BEGIN_DATADESC(CPropDoorRotating)
-	DEFINE_KEYFIELD(CPropDoorRotating, m_vecAxis, FIELD_VECTOR, "axis"),
-	DEFINE_KEYFIELD(CPropDoorRotating, m_flDistance, FIELD_FLOAT, "distance"),
-	DEFINE_FIELD( CPropDoorRotating, m_angRotationClosed, FIELD_VECTOR ),
-	DEFINE_FIELD( CPropDoorRotating, m_angRotationOpen, FIELD_VECTOR ),
-	DEFINE_FIELD( CPropDoorRotating, m_angGoal, FIELD_VECTOR ),
+	DEFINE_KEYFIELD(m_vecAxis, FIELD_VECTOR, "axis"),
+	DEFINE_KEYFIELD(m_flDistance, FIELD_FLOAT, "distance"),
+	DEFINE_FIELD( m_angRotationClosed, FIELD_VECTOR ),
+	DEFINE_FIELD( m_angRotationOpen, FIELD_VECTOR ),
+	DEFINE_FIELD( m_angGoal, FIELD_VECTOR ),
 END_DATADESC()
 
 

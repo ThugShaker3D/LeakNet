@@ -114,12 +114,12 @@ IMPLEMENT_CUSTOM_AI( npc_conscript, CNPC_Conscript );
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_Conscript )
 
-	DEFINE_FIELD( CNPC_Conscript, m_fGunDrawn,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Conscript, m_painTime,			FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Conscript, m_checkAttackTime,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Conscript, m_nextLineFireTime,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Conscript, m_lastAttackCheck,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Conscript, m_bInBarnacleMouth,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fGunDrawn,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_painTime,			FIELD_TIME ),
+	DEFINE_FIELD( m_checkAttackTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_nextLineFireTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_lastAttackCheck,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bInBarnacleMouth,	FIELD_BOOLEAN ),
 
 END_DATADESC()
 

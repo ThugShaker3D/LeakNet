@@ -14,7 +14,7 @@
 // Global Savedata 
 BEGIN_DATADESC( CBaseEMPableGrenade )
 	// Function Pointers
-	DEFINE_FUNCTION( CBaseEMPableGrenade, FizzleThink ),
+	DEFINE_FUNCTION( FizzleThink ),
 END_DATADESC()
 #endif
 
@@ -32,7 +32,7 @@ LINK_ENTITY_TO_CLASS( base_empable_grenade, CBaseEMPableGrenade );
 
 BEGIN_PREDICTION_DATA( CBaseEMPableGrenade  )
 
-	DEFINE_PRED_FIELD( CBaseEMPableGrenade, m_flFizzleDuration, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flFizzleDuration, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
 
 END_PREDICTION_DATA()
 

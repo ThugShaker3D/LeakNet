@@ -59,23 +59,23 @@ CBaseEntity *FindEntityForward( CBasePlayer *pMe );
 // Global Savedata for HL2 player
 BEGIN_DATADESC( CHL2_Player )
 
-	DEFINE_EMBEDDED( CHL2_Player, m_HL2Local ),
-	DEFINE_FIELD( CHL2_Player, m_nControlClass, FIELD_INTEGER ),
-	DEFINE_FIELD( CHL2_Player, m_fIsSprinting, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CHL2_Player, m_fIsWalking, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CHL2_Player, m_fCommanderMode, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CHL2_Player, m_iNumSelectedNPCs, FIELD_INTEGER ),
-	DEFINE_AUTO_ARRAY( CHL2_Player, m_vecMissPositions, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CHL2_Player, m_nNumMissPositions, FIELD_INTEGER ),
+	DEFINE_EMBEDDED( m_HL2Local ),
+	DEFINE_FIELD( m_nControlClass, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fIsSprinting, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fIsWalking, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fCommanderMode, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iNumSelectedNPCs, FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY( m_vecMissPositions, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_nNumMissPositions, FIELD_INTEGER ),
 
 	// Suit power fields
-	DEFINE_FIELD( CHL2_Player, m_bitsActiveDevices, FIELD_INTEGER ),
-	DEFINE_FIELD( CHL2_Player, m_flSuitPowerLoad, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bitsActiveDevices, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flSuitPowerLoad, FIELD_FLOAT ),
 
-	DEFINE_FIELD( CHL2_Player, m_flIdleTime, FIELD_TIME ),
-	DEFINE_FIELD( CHL2_Player, m_flMoveTime, FIELD_TIME ),
-	DEFINE_FIELD( CHL2_Player, m_flLastDamageTime, FIELD_TIME ),
-	DEFINE_FIELD( CHL2_Player, m_flTargetFindTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flIdleTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flMoveTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flLastDamageTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flTargetFindTime, FIELD_TIME ),
 
 END_DATADESC()
 

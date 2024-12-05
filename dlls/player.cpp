@@ -108,149 +108,149 @@ ConVar	sk_player_leg( "sk_player_leg","1" );
 
 // pl
 BEGIN_SIMPLE_DATADESC( CPlayerState )
-	DEFINE_FIELD( CPlayerState, netname, FIELD_STRING ),
-	DEFINE_FIELD( CPlayerState, v_angle, FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayerState, deadflag, FIELD_BOOLEAN ),
+	DEFINE_FIELD( netname, FIELD_STRING ),
+	DEFINE_FIELD( v_angle, FIELD_VECTOR ),
+	DEFINE_FIELD( deadflag, FIELD_BOOLEAN ),
 
 	// this is always set to true on restore, don't bother saving it.
-	// DEFINE_FIELD( CPlayerState, fixangle, FIELD_INTEGER ),
-	// DEFINE_FIELD( CPlayerState, anglechangetotal, FIELD_FLOAT ),
-	// DEFINE_FIELD( CPlayerState, anglechangefinal, FIELD_FLOAT ),
+	// DEFINE_FIELD( fixangle, FIELD_INTEGER ),
+	// DEFINE_FIELD( anglechangetotal, FIELD_FLOAT ),
+	// DEFINE_FIELD( anglechangefinal, FIELD_FLOAT ),
 END_DATADESC()
 
 // Global Savedata for player
 BEGIN_DATADESC( CBasePlayer )
 
-	DEFINE_EMBEDDED( CBasePlayer, m_Local ),
-	DEFINE_EMBEDDED( CBasePlayer, pl ),
+	DEFINE_EMBEDDED( m_Local ),
+	DEFINE_EMBEDDED( pl ),
 
-	DEFINE_FIELD( CBasePlayer, m_nButtons, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_afButtonLast, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_afButtonPressed, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_afButtonReleased, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nButtons, FIELD_INTEGER ),
+	DEFINE_FIELD( m_afButtonLast, FIELD_INTEGER ),
+	DEFINE_FIELD( m_afButtonPressed, FIELD_INTEGER ),
+	DEFINE_FIELD( m_afButtonReleased, FIELD_INTEGER ),
 
-	//DEFINE_FIELD( CBasePlayer, m_fOnTarget, FIELD_BOOLEAN ), // Don't need to restore
-	DEFINE_FIELD( CBasePlayer, m_iObserverMode, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_iObserverLastMode, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_hObserverTarget, FIELD_EHANDLE ),
-	DEFINE_FIELD( CBasePlayer, m_bForcedObserverMode, FIELD_BOOLEAN ),
-//	DEFINE_FIELD( CBasePlayer, m_hAutoAimTarget, FIELD_EHANDLE ),
-	DEFINE_AUTO_ARRAY( CBasePlayer, m_szAnimExtension, FIELD_CHARACTER ),
-//	DEFINE_FIELD( CBasePlayer, m_Activity, FIELD_INTEGER ),
+	//DEFINE_FIELD( m_fOnTarget, FIELD_BOOLEAN ), // Don't need to restore
+	DEFINE_FIELD( m_iObserverMode, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iObserverLastMode, FIELD_INTEGER ),
+	DEFINE_FIELD( m_hObserverTarget, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_bForcedObserverMode, FIELD_BOOLEAN ),
+//	DEFINE_FIELD( m_hAutoAimTarget, FIELD_EHANDLE ),
+	DEFINE_AUTO_ARRAY( m_szAnimExtension, FIELD_CHARACTER ),
+//	DEFINE_FIELD( m_Activity, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CBasePlayer, m_vecAdditionalPVSOrigin, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CBasePlayer, m_vecCameraPVSOrigin, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vecAdditionalPVSOrigin, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vecCameraPVSOrigin, FIELD_POSITION_VECTOR ),
 
-	DEFINE_FIELD( CBasePlayer, m_hUseEntity, FIELD_EHANDLE ),
-	DEFINE_FIELD( CBasePlayer, m_iTrain, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_iRespawnFrames, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_afPhysicsFlags, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_hVehicle, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hUseEntity, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_iTrain, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iRespawnFrames, FIELD_FLOAT ),
+	DEFINE_FIELD( m_afPhysicsFlags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_hVehicle, FIELD_EHANDLE ),
 
 	// recreate, don't restore
-	// DEFINE_FIELD( CBasePlayer, m_CommandContext, CUtlVector < CCommandContext > ),
-	//DEFINE_FIELD( CBasePlayer, m_pPhysicsController, FIELD_POINTER ),
-	//DEFINE_FIELD( CBasePlayer, m_pShadowStand, FIELD_POINTER ),
-	//DEFINE_FIELD( CBasePlayer, m_pShadowCrouch, FIELD_POINTER ),
-	//DEFINE_FIELD( CBasePlayer, m_vphysicsCollisionState, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_CommandContext, CUtlVector < CCommandContext > ),
+	//DEFINE_FIELD( m_pPhysicsController, FIELD_POINTER ),
+	//DEFINE_FIELD( m_pShadowStand, FIELD_POINTER ),
+	//DEFINE_FIELD( m_pShadowCrouch, FIELD_POINTER ),
+	//DEFINE_FIELD( m_vphysicsCollisionState, FIELD_INTEGER ),
 	
-	DEFINE_FIELD( CBasePlayer, m_oldOrigin, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CBasePlayer, m_vecSmoothedVelocity, FIELD_VECTOR ),
-	//DEFINE_FIELD( CBasePlayer, m_touchedPhysObject, FIELD_BOOLEAN ),
-	//DEFINE_FIELD( CBasePlayer, m_iPlayerSound, FIELD_INTEGER ),	// Don't restore, set in Precache()
-	DEFINE_FIELD( CBasePlayer, m_iTargetVolume, FIELD_INTEGER ),
-	DEFINE_AUTO_ARRAY( CBasePlayer, m_rgItems, FIELD_INTEGER ),
-	//DEFINE_FIELD( CBasePlayer, m_fNextSuicideTime, FIELD_TIME ),
+	DEFINE_FIELD( m_oldOrigin, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vecSmoothedVelocity, FIELD_VECTOR ),
+	//DEFINE_FIELD( m_touchedPhysObject, FIELD_BOOLEAN ),
+	//DEFINE_FIELD( m_iPlayerSound, FIELD_INTEGER ),	// Don't restore, set in Precache()
+	DEFINE_FIELD( m_iTargetVolume, FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY( m_rgItems, FIELD_INTEGER ),
+	//DEFINE_FIELD( m_fNextSuicideTime, FIELD_TIME ),
 
-	DEFINE_FIELD( CBasePlayer, m_flTimeStepSound, FIELD_TIME ),
-	DEFINE_FIELD( CBasePlayer, m_flSwimTime, FIELD_TIME ),
-	DEFINE_FIELD( CBasePlayer, m_flDuckTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flTimeStepSound, FIELD_TIME ),
+	DEFINE_FIELD( m_flSwimTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flDuckTime, FIELD_TIME ),
 
-	DEFINE_FIELD( CBasePlayer, m_flSuitUpdate, FIELD_TIME ),
-	DEFINE_AUTO_ARRAY( CBasePlayer, m_rgSuitPlayList, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_iSuitPlayNext, FIELD_INTEGER ),
-	DEFINE_AUTO_ARRAY( CBasePlayer, m_rgiSuitNoRepeat, FIELD_INTEGER ),
-	DEFINE_AUTO_ARRAY( CBasePlayer, m_rgflSuitNoRepeatTime, FIELD_TIME ),
-	DEFINE_FIELD( CBasePlayer, m_lastDamageAmount, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_tbdPrev, FIELD_TIME ),
+	DEFINE_FIELD( m_flSuitUpdate, FIELD_TIME ),
+	DEFINE_AUTO_ARRAY( m_rgSuitPlayList, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iSuitPlayNext, FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY( m_rgiSuitNoRepeat, FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY( m_rgflSuitNoRepeatTime, FIELD_TIME ),
+	DEFINE_FIELD( m_lastDamageAmount, FIELD_INTEGER ),
+	DEFINE_FIELD( m_tbdPrev, FIELD_TIME ),
 
-	//DEFINE_FIELD( CBasePlayer, m_flgeigerRange, FIELD_FLOAT ),	// Don't restore, reset in Precache()
-	//DEFINE_FIELD( CBasePlayer, m_flgeigerDelay, FIELD_FLOAT ),	// Don't restore, reset in Precache()
-	//DEFINE_FIELD( CBasePlayer, m_igeigerRangePrev, FIELD_FLOAT ),	// Don't restore, reset in Precache()
-	//DEFINE_FIELD( CBasePlayer, m_iStepLeft, FIELD_INTEGER ), // Don't need to restore
-	//DEFINE_FIELD( CBasePlayer, m_chTextureType, FIELD_CHARACTER ), // Don't need to restore
+	//DEFINE_FIELD( m_flgeigerRange, FIELD_FLOAT ),	// Don't restore, reset in Precache()
+	//DEFINE_FIELD( m_flgeigerDelay, FIELD_FLOAT ),	// Don't restore, reset in Precache()
+	//DEFINE_FIELD( m_igeigerRangePrev, FIELD_FLOAT ),	// Don't restore, reset in Precache()
+	//DEFINE_FIELD( m_iStepLeft, FIELD_INTEGER ), // Don't need to restore
+	//DEFINE_FIELD( m_chTextureType, FIELD_CHARACTER ), // Don't need to restore
 
-	DEFINE_FIELD( CBasePlayer, m_idrowndmg, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_idrownrestored, FIELD_INTEGER ),
+	DEFINE_FIELD( m_idrowndmg, FIELD_INTEGER ),
+	DEFINE_FIELD( m_idrownrestored, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CBasePlayer, m_nPoisonDmg, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_nPoisonRestored, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nPoisonDmg, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nPoisonRestored, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CBasePlayer, m_bitsHUDDamage, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_fInitHUD, FIELD_BOOLEAN ),
-	//DEFINE_FIELD( CBasePlayer, m_fGameHUDInitialized, FIELD_BOOLEAN ), // only used in multiplayer games
-	//DEFINE_FIELD( CBasePlayer, m_fWeapon, FIELD_BOOLEAN ),  // Don't restore, client needs reset
-	//DEFINE_FIELD( CBasePlayer, m_fDeadTime, FIELD_FLOAT ), // only used in multiplayer games
-	//DEFINE_FIELD( CBasePlayer, m_fNoPlayerSound, FIELD_BOOLEAN ), // Don't need to restore, debug
-	//DEFINE_FIELD( CBasePlayer, m_iUpdateTime, FIELD_INTEGER ), // Don't need to restore
-	//DEFINE_FIELD( CBasePlayer, m_iClientBattery, FIELD_INTEGER ), // Don't restore, client needs reset
-	//DEFINE_FIELD( CBasePlayer, m_iClientHideHUD, FIELD_INTEGER ), // Don't restore, client needs reset
-	//DEFINE_FIELD( CBasePlayer, m_vecAutoAim, FIELD_VECTOR ), // Don't save/restore - this is recomputed
-	//DEFINE_FIELD( CBasePlayer, m_lastx, FIELD_INTEGER ),
-	//DEFINE_FIELD( CBasePlayer, m_lasty, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bitsHUDDamage, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fInitHUD, FIELD_BOOLEAN ),
+	//DEFINE_FIELD( m_fGameHUDInitialized, FIELD_BOOLEAN ), // only used in multiplayer games
+	//DEFINE_FIELD( m_fWeapon, FIELD_BOOLEAN ),  // Don't restore, client needs reset
+	//DEFINE_FIELD( m_fDeadTime, FIELD_FLOAT ), // only used in multiplayer games
+	//DEFINE_FIELD( m_fNoPlayerSound, FIELD_BOOLEAN ), // Don't need to restore, debug
+	//DEFINE_FIELD( m_iUpdateTime, FIELD_INTEGER ), // Don't need to restore
+	//DEFINE_FIELD( m_iClientBattery, FIELD_INTEGER ), // Don't restore, client needs reset
+	//DEFINE_FIELD( m_iClientHideHUD, FIELD_INTEGER ), // Don't restore, client needs reset
+	//DEFINE_FIELD( m_vecAutoAim, FIELD_VECTOR ), // Don't save/restore - this is recomputed
+	//DEFINE_FIELD( m_lastx, FIELD_INTEGER ),
+	//DEFINE_FIELD( m_lasty, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CBasePlayer, m_iFrags, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_iDeaths, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_flNextDecalTime, FIELD_TIME ),
-	//DEFINE_AUTO_ARRAY( CBasePlayer, m_szTeamName, FIELD_STRING ), // mp
+	DEFINE_FIELD( m_iFrags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iDeaths, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flNextDecalTime, FIELD_TIME ),
+	//DEFINE_AUTO_ARRAY( m_szTeamName, FIELD_STRING ), // mp
 
-	//DEFINE_FIELD( CBasePlayer, m_bConnected, FIELD_BOOLEAN ),
+	//DEFINE_FIELD( m_bConnected, FIELD_BOOLEAN ),
 	// from edict_t
-	DEFINE_FIELD( CBasePlayer, m_ArmorValue, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_DmgOrigin, FIELD_VECTOR ),
-	DEFINE_FIELD( CBasePlayer, m_DmgTake, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_DmgSave, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_AirFinished, FIELD_TIME ),
-	DEFINE_FIELD( CBasePlayer, m_PainFinished, FIELD_TIME ),
+	DEFINE_FIELD( m_ArmorValue, FIELD_INTEGER ),
+	DEFINE_FIELD( m_DmgOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_DmgTake, FIELD_FLOAT ),
+	DEFINE_FIELD( m_DmgSave, FIELD_FLOAT ),
+	DEFINE_FIELD( m_AirFinished, FIELD_TIME ),
+	DEFINE_FIELD( m_PainFinished, FIELD_TIME ),
 	
-	DEFINE_FIELD( CBasePlayer, m_iPlayerLocked, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iPlayerLocked, FIELD_INTEGER ),
 
-	DEFINE_AUTO_ARRAY( CBasePlayer, m_hViewModel, FIELD_EHANDLE ),
-	DEFINE_FIELD( CBasePlayer, m_flMaxspeed, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_flWaterJumpTime, FIELD_TIME ),
-	DEFINE_FIELD( CBasePlayer, m_vecWaterJumpVel, FIELD_VECTOR ),
-	DEFINE_FIELD( CBasePlayer, m_nImpulse, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_flStepSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CBasePlayer, m_flSwimSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CBasePlayer, m_vecLadderNormal, FIELD_VECTOR ),
+	DEFINE_AUTO_ARRAY( m_hViewModel, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_flMaxspeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flWaterJumpTime, FIELD_TIME ),
+	DEFINE_FIELD( m_vecWaterJumpVel, FIELD_VECTOR ),
+	DEFINE_FIELD( m_nImpulse, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flStepSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flSwimSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_vecLadderNormal, FIELD_VECTOR ),
 
-	DEFINE_FIELD( CBasePlayer, m_flFlashTime, FIELD_TIME ),
-	DEFINE_FIELD( CBasePlayer, m_nDrownDmgRate, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flFlashTime, FIELD_TIME ),
+	DEFINE_FIELD( m_nDrownDmgRate, FIELD_INTEGER ),
 
 	// NOT SAVED
-	//DEFINE_FIELD( CBasePlayer, m_vForcedOrigin, FIELD_VECTOR ),
-	//DEFINE_FIELD( CBasePlayer, m_bForceOrigin, FIELD_BOOLEAN ),
-	//DEFINE_FIELD( CBasePlayer, m_nTickBase, FIELD_INTEGER ),
-	//DEFINE_FIELD( CBasePlayer, m_LastCmd, FIELD_ ),
-	// DEFINE_FIELD( CBasePlayer, m_pCurrentCommand, CUserCmd ),
+	//DEFINE_FIELD( m_vForcedOrigin, FIELD_VECTOR ),
+	//DEFINE_FIELD( m_bForceOrigin, FIELD_BOOLEAN ),
+	//DEFINE_FIELD( m_nTickBase, FIELD_INTEGER ),
+	//DEFINE_FIELD( m_LastCmd, FIELD_ ),
+	// DEFINE_FIELD( m_pCurrentCommand, CUserCmd ),
 
-	DEFINE_FIELD( CBasePlayer, m_bitsDamageType, FIELD_INTEGER ),
-	DEFINE_AUTO_ARRAY( CBasePlayer, m_rgbTimeBasedDamage, FIELD_CHARACTER ),
-	DEFINE_FIELD( CBasePlayer, m_hLastWeapon, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_bitsDamageType, FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY( m_rgbTimeBasedDamage, FIELD_CHARACTER ),
+	DEFINE_FIELD( m_hLastWeapon, FIELD_EHANDLE ),
 
-	// DEFINE_FIELD( CBasePlayer, m_SimulatedByThisPlayer, CUtlVector < CHandle < CBaseEntity > > ),
-	DEFINE_FIELD( CBasePlayer, m_nExplosionFX, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_flExplosionFXEndTime, FIELD_TIME ),
-	DEFINE_FIELD( CBasePlayer, m_flOldPlayerZ, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_bPlayerUnderwater, FIELD_BOOLEAN ),
+	// DEFINE_FIELD( m_SimulatedByThisPlayer, CUtlVector < CHandle < CBaseEntity > > ),
+	DEFINE_FIELD( m_nExplosionFX, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flExplosionFXEndTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flOldPlayerZ, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bPlayerUnderwater, FIELD_BOOLEAN ),
 
-	DEFINE_FIELD( CBasePlayer, m_vecConstraintCenter, FIELD_VECTOR ),
-	DEFINE_FIELD( CBasePlayer, m_flConstraintRadius, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_flConstraintWidth, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_flConstraintSpeedFactor, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecConstraintCenter, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flConstraintRadius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flConstraintWidth, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flConstraintSpeedFactor, FIELD_FLOAT ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CBasePlayer, PlayerDeathThink ),
+	DEFINE_FUNCTION( PlayerDeathThink ),
 
 END_DATADESC()
 
@@ -258,94 +258,94 @@ END_DATADESC()
 // pl
 BEGIN_PREDICTION_DATA_NO_BASE( CPlayerState )
 
-	// DEFINE_FIELD( CPlayerState, netname, FIELD_STRING ),
-	// DEFINE_FIELD( CPlayerState, v_angle, FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayerState, deadflag, FIELD_BOOLEAN ),
+	// DEFINE_FIELD( netname, FIELD_STRING ),
+	// DEFINE_FIELD( v_angle, FIELD_VECTOR ),
+	DEFINE_FIELD( deadflag, FIELD_BOOLEAN ),
 	// this is always set to true on restore, don't bother saving it.
-	// DEFINE_FIELD( CPlayerState, fixangle, FIELD_INTEGER ),
-	// DEFINE_FIELD( CPlayerState, anglechange, FIELD_FLOAT ),
+	// DEFINE_FIELD( fixangle, FIELD_INTEGER ),
+	// DEFINE_FIELD( anglechange, FIELD_FLOAT ),
 
 END_PREDICTION_DATA()
 
 BEGIN_PREDICTION_DATA( CBasePlayer )
 
-	DEFINE_EMBEDDED( CBasePlayer, m_Local ),
-	DEFINE_PRED_TYPEDESCRIPTION( CBasePlayer, pl, CPlayerState ),
+	DEFINE_EMBEDDED( m_Local ),
+	DEFINE_PRED_TYPEDESCRIPTION( pl, CPlayerState ),
 
 	// UNDONE: Should this be FIELD_STRING or FIELD_CHARACTER?
-	DEFINE_FIELD( CBasePlayer, m_szAnimExtension, FIELD_STRING ),
-	DEFINE_FIELD( CBasePlayer, m_iPlayerSound, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_iTargetVolume, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_afButtonLast, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_afButtonPressed, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_afButtonReleased, FIELD_INTEGER ),
-	DEFINE_AUTO_ARRAY( CBasePlayer, m_rgItems, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_afPhysicsFlags, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_fNextSuicideTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_flTimeStepSound, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_flSwimTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_flDuckTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_flSuitUpdate, FIELD_FLOAT ),
-	DEFINE_AUTO_ARRAY( CBasePlayer, m_rgSuitPlayList, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_iSuitPlayNext, FIELD_INTEGER ),
-	DEFINE_AUTO_ARRAY( CBasePlayer, m_rgiSuitNoRepeat, FIELD_INTEGER ),
-	DEFINE_AUTO_ARRAY( CBasePlayer, m_rgflSuitNoRepeatTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_lastDamageAmount, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_tbdPrev, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_flgeigerRange, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_flgeigerDelay, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_igeigerRangePrev, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_iStepLeft, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_chTextureType, FIELD_CHARACTER ),
-	DEFINE_FIELD( CBasePlayer, m_idrowndmg, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_idrownrestored, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_bitsHUDDamage, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_fInitHUD, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBasePlayer, m_fGameHUDInitialized, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBasePlayer, m_iTrain, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_fWeapon, FIELD_BOOLEAN ),
-	// DEFINE_FIELD( CBasePlayer, m_hUseEntity, EHANDLE ),
-	DEFINE_FIELD( CBasePlayer, m_fDeadTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_fNoPlayerSound, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBasePlayer, m_iUpdateTime, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_iClientBattery, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_vecAutoAim, FIELD_VECTOR ),
-	DEFINE_FIELD( CBasePlayer, m_fOnTarget, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBasePlayer, m_iObserverMode, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_iObserverLastMode, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_hObserverTarget, FIELD_EHANDLE ),
-	DEFINE_FIELD( CBasePlayer, m_lastx, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_lasty, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_iFrags, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_iDeaths, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_iRespawnFrames, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_flNextDecalTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_szAnimExtension, FIELD_STRING ),
+	DEFINE_FIELD( m_iPlayerSound, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iTargetVolume, FIELD_INTEGER ),
+	DEFINE_FIELD( m_afButtonLast, FIELD_INTEGER ),
+	DEFINE_FIELD( m_afButtonPressed, FIELD_INTEGER ),
+	DEFINE_FIELD( m_afButtonReleased, FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY( m_rgItems, FIELD_INTEGER ),
+	DEFINE_FIELD( m_afPhysicsFlags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fNextSuicideTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flTimeStepSound, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flSwimTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDuckTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flSuitUpdate, FIELD_FLOAT ),
+	DEFINE_AUTO_ARRAY( m_rgSuitPlayList, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iSuitPlayNext, FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY( m_rgiSuitNoRepeat, FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY( m_rgflSuitNoRepeatTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_lastDamageAmount, FIELD_INTEGER ),
+	DEFINE_FIELD( m_tbdPrev, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flgeigerRange, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flgeigerDelay, FIELD_FLOAT ),
+	DEFINE_FIELD( m_igeigerRangePrev, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iStepLeft, FIELD_INTEGER ),
+	DEFINE_FIELD( m_chTextureType, FIELD_CHARACTER ),
+	DEFINE_FIELD( m_idrowndmg, FIELD_INTEGER ),
+	DEFINE_FIELD( m_idrownrestored, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bitsHUDDamage, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fInitHUD, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fGameHUDInitialized, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iTrain, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fWeapon, FIELD_BOOLEAN ),
+	// DEFINE_FIELD( m_hUseEntity, EHANDLE ),
+	DEFINE_FIELD( m_fDeadTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_fNoPlayerSound, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iUpdateTime, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iClientBattery, FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecAutoAim, FIELD_VECTOR ),
+	DEFINE_FIELD( m_fOnTarget, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iObserverMode, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iObserverLastMode, FIELD_INTEGER ),
+	DEFINE_FIELD( m_hObserverTarget, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_lastx, FIELD_INTEGER ),
+	DEFINE_FIELD( m_lasty, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iFrags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iDeaths, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iRespawnFrames, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flNextDecalTime, FIELD_FLOAT ),
 	// UNDONE: Should this be FIELD_STRING or auto array of FIELD_CHARACTER?
-	DEFINE_FIELD( CBasePlayer, m_szTeamName, FIELD_STRING ),
-	DEFINE_FIELD( CBasePlayer, m_bConnected, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBasePlayer, m_vecAdditionalPVSOrigin, FIELD_VECTOR ),
-	DEFINE_FIELD( CBasePlayer, m_vecCameraPVSOrigin, FIELD_VECTOR ),
-	DEFINE_FIELD( CBasePlayer, m_ArmorValue, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_DmgOrigin, FIELD_VECTOR ),
-	DEFINE_FIELD( CBasePlayer, m_DmgTake, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_DmgSave, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_AirFinished, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_PainFinished, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_iPlayerLocked, FIELD_INTEGER ),
-	DEFINE_AUTO_ARRAY( CBasePlayer, m_hViewModel, FIELD_EHANDLE ),
-	DEFINE_FIELD( CBasePlayer, m_flMaxspeed, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_nButtons, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_flWaterJumpTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_nImpulse, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_flStepSoundTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_flSwimSoundTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_vecLadderNormal, FIELD_VECTOR ),
-	DEFINE_FIELD( CBasePlayer, m_flFlashTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBasePlayer, m_nDrownDmgRate, FIELD_INTEGER ),
-	DEFINE_FIELD( CBasePlayer, m_vForcedOrigin, FIELD_VECTOR ),
-	DEFINE_FIELD( CBasePlayer, m_bForceOrigin, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBasePlayer, m_nTickBase, FIELD_INTEGER ),
-	// DEFINE_FIELD( CBasePlayer, m_LastCmd, CUserCmd ),
+	DEFINE_FIELD( m_szTeamName, FIELD_STRING ),
+	DEFINE_FIELD( m_bConnected, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vecAdditionalPVSOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecCameraPVSOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_ArmorValue, FIELD_INTEGER ),
+	DEFINE_FIELD( m_DmgOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_DmgTake, FIELD_FLOAT ),
+	DEFINE_FIELD( m_DmgSave, FIELD_FLOAT ),
+	DEFINE_FIELD( m_AirFinished, FIELD_FLOAT ),
+	DEFINE_FIELD( m_PainFinished, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iPlayerLocked, FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY( m_hViewModel, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_flMaxspeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nButtons, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flWaterJumpTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nImpulse, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flStepSoundTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flSwimSoundTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecLadderNormal, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flFlashTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nDrownDmgRate, FIELD_INTEGER ),
+	DEFINE_FIELD( m_vForcedOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_bForceOrigin, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nTickBase, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_LastCmd, CUserCmd ),
 
 END_PREDICTION_DATA()
 
@@ -5672,15 +5672,15 @@ LINK_ENTITY_TO_CLASS( player_loadsaved, CRevertSaved );
 
 BEGIN_DATADESC( CRevertSaved )
 
-	DEFINE_KEYFIELD( CRevertSaved, m_loadTime, FIELD_FLOAT, "loadtime" ),
-	DEFINE_KEYFIELD( CRevertSaved, m_Duration, FIELD_FLOAT, "duration" ),
-	DEFINE_KEYFIELD( CRevertSaved, m_HoldTime, FIELD_FLOAT, "holdtime" ),
+	DEFINE_KEYFIELD( m_loadTime, FIELD_FLOAT, "loadtime" ),
+	DEFINE_KEYFIELD( m_Duration, FIELD_FLOAT, "duration" ),
+	DEFINE_KEYFIELD( m_HoldTime, FIELD_FLOAT, "holdtime" ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CRevertSaved, LoadThink ),
+	DEFINE_FUNCTION( LoadThink ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CRevertSaved, FIELD_VOID, "Reload", InputReload ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Reload", InputReload ),
 
 END_DATADESC()
 

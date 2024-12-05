@@ -43,8 +43,8 @@ END_NETWORK_TABLE()
 
 BEGIN_PREDICTION_DATA( CWeaponShield  )
 
-	DEFINE_FIELD( CWeaponShield, m_bIsDeployed, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponShield, m_bShieldPositionLocked, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bIsDeployed, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bShieldPositionLocked, FIELD_BOOLEAN ),
 
 END_PREDICTION_DATA()
 

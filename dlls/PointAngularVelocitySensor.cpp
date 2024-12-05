@@ -61,21 +61,21 @@ LINK_ENTITY_TO_CLASS(point_angularvelocitysensor, CPointAngularVelocitySensor);
 BEGIN_DATADESC( CPointAngularVelocitySensor )
 
 	// Fields
-	DEFINE_FIELD( CPointAngularVelocitySensor, m_hTargetEntity, FIELD_EHANDLE ),
-	DEFINE_KEYFIELD(CPointAngularVelocitySensor, m_flThreshold, FIELD_FLOAT, "threshold"),
-	DEFINE_FIELD(CPointAngularVelocitySensor, m_nLastCompareResult, FIELD_INTEGER),
-	DEFINE_FIELD( CPointAngularVelocitySensor, m_flFireTime, FIELD_TIME ),
-	DEFINE_FIELD( CPointAngularVelocitySensor, m_flSustainTime, FIELD_TIME ),
+	DEFINE_FIELD( m_hTargetEntity, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD(m_flThreshold, FIELD_FLOAT, "threshold"),
+	DEFINE_FIELD(m_nLastCompareResult, FIELD_INTEGER),
+	DEFINE_FIELD( m_flFireTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flSustainTime, FIELD_TIME ),
 	
 	// Inputs
-	DEFINE_INPUTFUNC(CPointAngularVelocitySensor, FIELD_VOID, "Test", InputTest),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Test", InputTest),
 
 	// Outputs
-	DEFINE_OUTPUT(CPointAngularVelocitySensor, m_OnLessThan, "OnLessThan"),
-	DEFINE_OUTPUT(CPointAngularVelocitySensor, m_OnLessThanOrEqualTo, "OnLessThanOrEqualTo"),
-	DEFINE_OUTPUT(CPointAngularVelocitySensor, m_OnGreaterThan, "OnGreaterThan"),
-	DEFINE_OUTPUT(CPointAngularVelocitySensor, m_OnGreaterThanOrEqualTo, "OnGreaterThanOrEqualTo"),
-	DEFINE_OUTPUT(CPointAngularVelocitySensor, m_OnEqualTo, "OnEqualTo"),
+	DEFINE_OUTPUT(m_OnLessThan, "OnLessThan"),
+	DEFINE_OUTPUT(m_OnLessThanOrEqualTo, "OnLessThanOrEqualTo"),
+	DEFINE_OUTPUT(m_OnGreaterThan, "OnGreaterThan"),
+	DEFINE_OUTPUT(m_OnGreaterThanOrEqualTo, "OnGreaterThanOrEqualTo"),
+	DEFINE_OUTPUT(m_OnEqualTo, "OnEqualTo"),
 
 END_DATADESC()
 

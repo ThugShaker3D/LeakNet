@@ -34,16 +34,16 @@ static CSoundEnt *g_pSoundEnt = NULL;
 
 BEGIN_SIMPLE_DATADESC( CSound )
 
-	DEFINE_FIELD( CSound, m_hOwner,				FIELD_EHANDLE ),
-	DEFINE_FIELD( CSound, m_iVolume,			FIELD_INTEGER ),
-	DEFINE_FIELD( CSound, m_iType,				FIELD_INTEGER ),
-//	DEFINE_FIELD( CSound, m_iNextAudible,		FIELD_INTEGER ),
-	DEFINE_FIELD( CSound, m_bNoExpirationTime,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( CSound, m_flExpireTime,		FIELD_TIME ),
-	DEFINE_FIELD( CSound, m_iNext,				FIELD_SHORT ),
-	DEFINE_FIELD( CSound, m_ownerChannelIndex,	FIELD_INTEGER ),
-	DEFINE_FIELD( CSound, m_vecOrigin,			FIELD_POSITION_VECTOR ),
-//	DEFINE_FIELD( CSound, m_iMyIndex,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_hOwner,				FIELD_EHANDLE ),
+	DEFINE_FIELD( m_iVolume,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_iType,				FIELD_INTEGER ),
+//	DEFINE_FIELD( m_iNextAudible,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_bNoExpirationTime,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flExpireTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_iNext,				FIELD_SHORT ),
+	DEFINE_FIELD( m_ownerChannelIndex,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecOrigin,			FIELD_POSITION_VECTOR ),
+//	DEFINE_FIELD( m_iMyIndex,			FIELD_INTEGER ),
 
 END_DATADESC()
 
@@ -161,11 +161,11 @@ const Vector &CSound::GetSoundReactOrigin( void )
 //-----------------------------------------------------------------------------
 BEGIN_DATADESC( CSoundEnt )
 
-	DEFINE_FIELD( CSoundEnt, m_iFreeSound,			FIELD_INTEGER ),
-	DEFINE_FIELD( CSoundEnt, m_iActiveSound,		FIELD_INTEGER ),
-	DEFINE_FIELD( CSoundEnt, m_cLastActiveSounds,	FIELD_INTEGER ),
-	DEFINE_FIELD( CSoundEnt, m_fShowReport,			FIELD_BOOLEAN ),
-	DEFINE_EMBEDDED_ARRAY( CSoundEnt, m_SoundPool, MAX_WORLD_SOUNDS ),
+	DEFINE_FIELD( m_iFreeSound,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_iActiveSound,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_cLastActiveSounds,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_fShowReport,			FIELD_BOOLEAN ),
+	DEFINE_EMBEDDED_ARRAY( m_SoundPool, MAX_WORLD_SOUNDS ),
 
 END_DATADESC()
 
@@ -651,9 +651,9 @@ LINK_ENTITY_TO_CLASS( ai_sound, CAISound );
 
 BEGIN_DATADESC( CAISound )
 
-	DEFINE_KEYFIELD( CAISound, m_iSoundType, FIELD_INTEGER, "soundtype" ),
+	DEFINE_KEYFIELD( m_iSoundType, FIELD_INTEGER, "soundtype" ),
 
-	DEFINE_INPUTFUNC( CAISound, FIELD_INTEGER, "InsertSound", InputInsertSound ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "InsertSound", InputInsertSound ),
 
 END_DATADESC()
 

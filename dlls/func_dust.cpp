@@ -93,19 +93,19 @@ END_SEND_TABLE()
 
 BEGIN_DATADESC( CFunc_Dust )
 
-	DEFINE_FIELD( CFunc_Dust,		m_DustFlags,FIELD_INTEGER ),
+	DEFINE_FIELD( m_DustFlags,FIELD_INTEGER ),
 
-	DEFINE_KEYFIELD( CFunc_Dust,	m_Color,		FIELD_COLOR32,	"Color" ),
-	DEFINE_KEYFIELD( CFunc_Dust,	m_SpawnRate,	FIELD_INTEGER,	"SpawnRate" ),
-	DEFINE_KEYFIELD( CFunc_Dust,	m_flSizeMin,	FIELD_FLOAT,	"SizeMin" ),
-	DEFINE_KEYFIELD( CFunc_Dust,	m_flSizeMax,	FIELD_FLOAT,	"SizeMax" ),
-	DEFINE_KEYFIELD( CFunc_Dust,	m_SpeedMax,		FIELD_INTEGER,	"SpeedMax" ),
-	DEFINE_KEYFIELD( CFunc_Dust,	m_LifetimeMin,	FIELD_INTEGER,	"LifetimeMin" ),
-	DEFINE_KEYFIELD( CFunc_Dust,	m_LifetimeMax,	FIELD_INTEGER,	"LifetimeMax" ),
-	DEFINE_KEYFIELD( CFunc_Dust,	m_DistMax,		FIELD_INTEGER,	"DistMax" ),
+	DEFINE_KEYFIELD( m_Color,		FIELD_COLOR32,	"Color" ),
+	DEFINE_KEYFIELD( m_SpawnRate,	FIELD_INTEGER,	"SpawnRate" ),
+	DEFINE_KEYFIELD( m_flSizeMin,	FIELD_FLOAT,	"SizeMin" ),
+	DEFINE_KEYFIELD( m_flSizeMax,	FIELD_FLOAT,	"SizeMax" ),
+	DEFINE_KEYFIELD( m_SpeedMax,		FIELD_INTEGER,	"SpeedMax" ),
+	DEFINE_KEYFIELD( m_LifetimeMin,	FIELD_INTEGER,	"LifetimeMin" ),
+	DEFINE_KEYFIELD( m_LifetimeMax,	FIELD_INTEGER,	"LifetimeMax" ),
+	DEFINE_KEYFIELD( m_DistMax,		FIELD_INTEGER,	"DistMax" ),
 
-	DEFINE_INPUTFUNC( CFunc_Dust, FIELD_VOID, "TurnOn",  InputTurnOn ),
-	DEFINE_INPUTFUNC( CFunc_Dust, FIELD_VOID, "TurnOff", InputTurnOff )
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn",  InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff )
 
 
 END_DATADESC()
@@ -300,11 +300,11 @@ LINK_ENTITY_TO_CLASS( env_dustpuff, CEnvDustPuff );
 
 BEGIN_DATADESC( CEnvDustPuff )
 
-	DEFINE_KEYFIELD( CEnvDustPuff, m_flScale, FIELD_FLOAT, "scale" ),
-	DEFINE_KEYFIELD( CEnvDustPuff, m_rgbaColor, FIELD_COLOR32, "color" ),
+	DEFINE_KEYFIELD( m_flScale, FIELD_FLOAT, "scale" ),
+	DEFINE_KEYFIELD( m_rgbaColor, FIELD_COLOR32, "color" ),
 
 	// Function Pointers
-	DEFINE_INPUTFUNC( CEnvDustPuff, FIELD_VOID, "SpawnDust", InputSpawnDust ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SpawnDust", InputSpawnDust ),
 
 END_DATADESC()
 

@@ -488,8 +488,8 @@ LINK_ENTITY_TO_CLASS( weapon_combat_plasmarifle_base, CWeaponCombatPlasmaRifle )
 
 BEGIN_PREDICTION_DATA( CWeaponCombatPlasmaRifle  )
 
-	DEFINE_PRED_FIELD_TOL( CWeaponCombatPlasmaRifle, m_flPower, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, 0.05f ),
-	DEFINE_PRED_FIELD( CWeaponCombatPlasmaRifle, m_bCharging, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD_TOL( m_flPower, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, 0.05f ),
+	DEFINE_PRED_FIELD( m_bCharging, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
 
 END_PREDICTION_DATA()
 
@@ -498,7 +498,7 @@ END_PREDICTION_DATA()
 BEGIN_DATADESC( CWeaponCombatPlasmaRifle )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CWeaponCombatPlasmaRifle, ChargeThink ),
+	DEFINE_FUNCTION( ChargeThink ),
 
 END_DATADESC()
 

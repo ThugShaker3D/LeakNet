@@ -244,25 +244,25 @@ private:
 
 BEGIN_DATADESC_NO_BASE( CMinigun )
 
-	DEFINE_FIELD( CMinigun, m_enable,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CMinigun, m_minigunState,		FIELD_INTEGER ),
-	DEFINE_FIELD( CMinigun, m_nextStateTime,	FIELD_TIME ),
-	DEFINE_FIELD( CMinigun, m_nextShootTime,	FIELD_TIME ),
-	DEFINE_FIELD( CMinigun, m_shootDuration,	FIELD_FLOAT ),
-	DEFINE_FIELD( CMinigun, m_nextTwitchTime,	FIELD_TIME ),
-	DEFINE_FIELD( CMinigun, m_randomState,		FIELD_INTEGER ),
-	DEFINE_FIELD( CMinigun, m_hTarget,			FIELD_EHANDLE ),
+	DEFINE_FIELD( m_enable,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_minigunState,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_nextStateTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_nextShootTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_shootDuration,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_nextTwitchTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_randomState,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_hTarget,			FIELD_EHANDLE ),
 
 	// Silence, Classcheck!
-	// DEFINE_FIELD( CMinigun, m_yaw, animcontroller_t ),
-	// DEFINE_FIELD( CMinigun, m_pitch, animcontroller_t ),
+	// DEFINE_FIELD( m_yaw, animcontroller_t ),
+	// DEFINE_FIELD( m_pitch, animcontroller_t ),
 	
-	DEFINE_FIELD( CMinigun, m_yaw.current,		FIELD_FLOAT ),
-	DEFINE_FIELD( CMinigun, m_yaw.target,		FIELD_FLOAT ),
-	DEFINE_FIELD( CMinigun, m_yaw.rate,			FIELD_FLOAT ),
-	DEFINE_FIELD( CMinigun, m_pitch.current,	FIELD_FLOAT ),
-	DEFINE_FIELD( CMinigun, m_pitch.target,		FIELD_FLOAT ),
-	DEFINE_FIELD( CMinigun, m_pitch.rate,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_yaw.current,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_yaw.target,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_yaw.rate,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_pitch.current,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_pitch.target,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_pitch.rate,		FIELD_FLOAT ),
 
 END_DATADESC()
 
@@ -873,36 +873,36 @@ LINK_ENTITY_TO_CLASS( npc_strider, CNPC_Strider );
 
 BEGIN_DATADESC( CNPC_Strider )
 
-	DEFINE_EMBEDDED( CNPC_Strider, m_ServerVehicle ),
-	DEFINE_EMBEDDED( CNPC_Strider, m_miniGun ),
-	DEFINE_FIELD( CNPC_Strider, m_miniGunAmmo,			FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Strider, m_nextStompTime,		FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Strider, m_nextTouchTime,		FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Strider, m_nextShootTime,		FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Strider, m_ragdollTime,			FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Strider, m_miniGunShootDuration, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Strider, m_aimYaw,				FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Strider, m_aimPitch,				FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Strider, m_blastHit,				FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_Strider, m_blastNormal,			FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_Strider, m_savedViewOffset,		FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_Strider, m_vecHitPos,			FIELD_VECTOR ),
+	DEFINE_EMBEDDED( m_ServerVehicle ),
+	DEFINE_EMBEDDED( m_miniGun ),
+	DEFINE_FIELD( m_miniGunAmmo,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_nextStompTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_nextTouchTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_nextShootTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_ragdollTime,			FIELD_TIME ),
+	DEFINE_FIELD( m_miniGunShootDuration, FIELD_FLOAT ),
+	DEFINE_FIELD( m_aimYaw,				FIELD_FLOAT ),
+	DEFINE_FIELD( m_aimPitch,				FIELD_FLOAT ),
+	DEFINE_FIELD( m_blastHit,				FIELD_VECTOR ),
+	DEFINE_FIELD( m_blastNormal,			FIELD_VECTOR ),
+	DEFINE_FIELD( m_savedViewOffset,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecHitPos,			FIELD_VECTOR ),
 
 	// This is reconstructed in CreateVPhysics
-	// DEFINE_EMBEDDED( CNPC_Strider, m_BoneFollowerManager ),
+	// DEFINE_EMBEDDED( m_BoneFollowerManager ),
 
-	DEFINE_FIELD( CNPC_Strider, m_hRagdoll,				FIELD_EHANDLE ),
-	DEFINE_FIELD( CNPC_Strider, m_hCannonTarget,		FIELD_EHANDLE ),
-	DEFINE_FIELD( CNPC_Strider, m_BodyTargetBone,		FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Strider, m_hPlayer,				FIELD_EHANDLE ),
-	DEFINE_FIELD( CNPC_Strider, m_isHatchOpen,			FIELD_BOOLEAN ),	
-	// DEFINE_FIELD( CNPC_Strider, m_bPathDirty, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hRagdoll,				FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hCannonTarget,		FIELD_EHANDLE ),
+	DEFINE_FIELD( m_BodyTargetBone,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_hPlayer,				FIELD_EHANDLE ),
+	DEFINE_FIELD( m_isHatchOpen,			FIELD_BOOLEAN ),	
+	// DEFINE_FIELD( m_bPathDirty, FIELD_BOOLEAN ),
 
 	// inputs
-	DEFINE_INPUTFUNC( CNPC_Strider, FIELD_FLOAT, "SetMinigunTime", InputSetMinigunTime ),
-	DEFINE_INPUTFUNC( CNPC_Strider, FIELD_STRING, "SetMinigunTarget", InputSetMinigunTarget ),
-	DEFINE_INPUTFUNC( CNPC_Strider, FIELD_STRING, "SetCannonTarget", InputSetCannonTarget ),
-	DEFINE_INPUTFUNC( CNPC_Strider, FIELD_STRING, "FlickRagdoll", InputFlickRagdoll ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetMinigunTime", InputSetMinigunTime ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SetMinigunTarget", InputSetMinigunTarget ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SetCannonTarget", InputSetCannonTarget ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "FlickRagdoll", InputFlickRagdoll ),
 
 	// Function Pointers
 //	DEFINE_FUNCTION( CNPC_Strider, JumpTouch ),

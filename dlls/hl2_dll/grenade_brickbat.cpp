@@ -18,13 +18,13 @@
 // Global Savedata for changelevel trigger
 BEGIN_DATADESC( CGrenade_Brickbat )
 
-	DEFINE_FIELD( CGrenade_Brickbat, m_nType, FIELD_INTEGER ),
-	DEFINE_FIELD( CGrenade_Brickbat, m_bExplodes, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CGrenade_Brickbat, m_bBounceToFlat, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bExplodes, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bBounceToFlat, FIELD_BOOLEAN ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CGrenade_Brickbat, BrickbatTouch ),
-	DEFINE_FUNCTION( CGrenade_Brickbat, BrickbatThink ),
+	DEFINE_FUNCTION( BrickbatTouch ),
+	DEFINE_FUNCTION( BrickbatThink ),
 
 END_DATADESC()
 

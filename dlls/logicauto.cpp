@@ -49,14 +49,14 @@ LINK_ENTITY_TO_CLASS(logic_auto, CLogicAuto);
 
 BEGIN_DATADESC( CLogicAuto )
 
-	DEFINE_KEYFIELD(CLogicAuto, m_globalstate, FIELD_STRING, "globalstate"),
+	DEFINE_KEYFIELD(m_globalstate, FIELD_STRING, "globalstate"),
 
 	// Outputs
-	DEFINE_OUTPUT(CLogicAuto, m_OnMapSpawn, "OnMapSpawn"),
-	DEFINE_OUTPUT(CLogicAuto, m_OnNewGame, "OnNewGame"),
-	DEFINE_OUTPUT(CLogicAuto, m_OnLoadGame, "OnLoadGame"),
-	DEFINE_OUTPUT(CLogicAuto, m_OnMapTransition, "OnMapTransition"),
-	DEFINE_OUTPUT(CLogicAuto, m_OnBackgroundMap, "OnBackgroundMap"),
+	DEFINE_OUTPUT(m_OnMapSpawn, "OnMapSpawn"),
+	DEFINE_OUTPUT(m_OnNewGame, "OnNewGame"),
+	DEFINE_OUTPUT(m_OnLoadGame, "OnLoadGame"),
+	DEFINE_OUTPUT(m_OnMapTransition, "OnMapTransition"),
+	DEFINE_OUTPUT(m_OnBackgroundMap, "OnBackgroundMap"),
 
 END_DATADESC()
 

@@ -30,10 +30,10 @@ LINK_ENTITY_TO_CLASS( point_teleport, CPointTeleport );
 
 BEGIN_DATADESC( CPointTeleport )
 
-	DEFINE_FIELD( CPointTeleport, m_vSaveOrigin, FIELD_VECTOR ),
-	DEFINE_FIELD( CPointTeleport, m_vSaveAngles, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vSaveOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vSaveAngles, FIELD_VECTOR ),
 
-	DEFINE_INPUTFUNC( CPointTeleport, FIELD_VOID, "Teleport", InputTeleport ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Teleport", InputTeleport ),
 
 END_DATADESC()
 

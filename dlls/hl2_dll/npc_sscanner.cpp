@@ -98,18 +98,18 @@ enum SScanner_Conds
 
 BEGIN_DATADESC( CNPC_SScanner )
 
-	DEFINE_FIELD( CNPC_SScanner,	m_lastHurtTime,				FIELD_FLOAT ),
+	DEFINE_FIELD( m_lastHurtTime,				FIELD_FLOAT ),
 
-	DEFINE_FIELD( CNPC_SScanner,	m_nState,					FIELD_INTEGER),
-	DEFINE_FIELD( CNPC_SScanner,	m_bShieldsDisabled,			FIELD_BOOLEAN),
-	DEFINE_FIELD( CNPC_SScanner,	m_pShield,					FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_SScanner,	m_pShieldBeamL,				FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_SScanner,	m_pShieldBeamR,				FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_SScanner,	m_fNextShieldCheckTime,		FIELD_TIME),
+	DEFINE_FIELD( m_nState,					FIELD_INTEGER),
+	DEFINE_FIELD( m_bShieldsDisabled,			FIELD_BOOLEAN),
+	DEFINE_FIELD( m_pShield,					FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pShieldBeamL,				FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pShieldBeamR,				FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_fNextShieldCheckTime,		FIELD_TIME),
 
-	DEFINE_FIELD( CNPC_SScanner,	m_fNextFlySoundTime,		FIELD_TIME),
+	DEFINE_FIELD( m_fNextFlySoundTime,		FIELD_TIME),
 
-	DEFINE_FIELD( CNPC_SScanner,	m_vCoverPosition,			FIELD_POSITION_VECTOR),
+	DEFINE_FIELD( m_vCoverPosition,			FIELD_POSITION_VECTOR),
 
 END_DATADESC()
 

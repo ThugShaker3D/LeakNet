@@ -67,10 +67,10 @@ ConVar	sk_barney_health( "sk_barney_health","35");
 // Save/Restore
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_Barney )
-	DEFINE_FIELD( CNPC_Barney, m_fGunDrawn, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Barney, m_flPainTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Barney, m_flCheckAttackTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Barney, m_fLastAttackCheck, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fGunDrawn, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flPainTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flCheckAttackTime, FIELD_TIME ),
+	DEFINE_FIELD( m_fLastAttackCheck, FIELD_BOOLEAN ),
 END_DATADESC()
 
 
@@ -828,7 +828,7 @@ LINK_ENTITY_TO_CLASS( monster_barney_dead, CNPC_DeadBarney );
 
 BEGIN_DATADESC( CNPC_DeadBarney )
 	// Function Pointers
-	DEFINE_THINKFUNC( CNPC_DeadBarney, StartRagdoll ),
+	DEFINE_THINKFUNC( StartRagdoll ),
 END_DATADESC()
 
 //=========================================================

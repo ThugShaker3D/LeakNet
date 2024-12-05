@@ -24,11 +24,11 @@ ConVar	  sk_wscanner_grenade_radius	( "sk_wscanner_grenade_radius","0");
 
 BEGIN_DATADESC( CGrenadeScanner )
 
-	DEFINE_FUNCTION( CGrenadeScanner, AimThink ),
-	DEFINE_FIELD( CGrenadeScanner, m_pSmokeTrail, FIELD_CLASSPTR ),
+	DEFINE_FUNCTION( AimThink ),
+	DEFINE_FIELD( m_pSmokeTrail, FIELD_CLASSPTR ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CGrenadeScanner, GrenadeScannerTouch ),
+	DEFINE_FUNCTION( GrenadeScannerTouch ),
 
 END_DATADESC()
 

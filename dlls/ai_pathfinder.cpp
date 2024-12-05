@@ -35,7 +35,7 @@ const float MAX_LOCAL_NAV = 50 * 12;
 BEGIN_SIMPLE_DATADESC( CAI_Pathfinder )
 
 	//								m_TriDebugOverlay
-  	DEFINE_FIELD( CAI_Pathfinder,	m_flLastStaleLinkCheckTime,		FIELD_TIME ),
+  	DEFINE_FIELD(					m_flLastStaleLinkCheckTime,		FIELD_TIME ),
 	//								m_pNetwork
 
 END_DATADESC()

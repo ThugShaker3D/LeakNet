@@ -92,10 +92,10 @@ static const char *pCodeSounds[] =
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_RollerBuddy )
 
-	DEFINE_FIELD( CNPC_RollerBuddy, m_iMode,				FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_RollerBuddy, m_vecCommandLocation,	FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_RollerBuddy, m_hCommandEntity,		FIELD_EHANDLE ),
-	DEFINE_FIELD( CNPC_RollerBuddy, m_pMaster,				FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_iMode,				FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecCommandLocation,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_hCommandEntity,		FIELD_EHANDLE ),
+	DEFINE_FIELD( m_pMaster,				FIELD_CLASSPTR ),
 
 END_DATADESC()
 

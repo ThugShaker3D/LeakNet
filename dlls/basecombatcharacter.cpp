@@ -48,59 +48,59 @@ proficiencyinfo_t g_WeaponProficiencyTable[] =
 BEGIN_DATADESC( CBaseCombatCharacter )
 
 #ifdef TF2_DLL
-	DEFINE_FIELD( CBaseCombatCharacter, m_iPowerups, FIELD_INTEGER ),
-	DEFINE_ARRAY( CBaseCombatCharacter, m_flPowerupAttemptTimes, FIELD_TIME, MAX_POWERUPS ),
-	DEFINE_ARRAY( CBaseCombatCharacter, m_flPowerupEndTimes, FIELD_TIME, MAX_POWERUPS ),
-	DEFINE_FIELD( CBaseCombatCharacter, m_flFractionalBoost, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iPowerups, FIELD_INTEGER ),
+	DEFINE_ARRAY( m_flPowerupAttemptTimes, FIELD_TIME, MAX_POWERUPS ),
+	DEFINE_ARRAY( m_flPowerupEndTimes, FIELD_TIME, MAX_POWERUPS ),
+	DEFINE_FIELD( m_flFractionalBoost, FIELD_FLOAT ),
 #endif
 
-	DEFINE_FIELD( CBaseCombatCharacter, m_flNextAttack, FIELD_TIME ),
-	DEFINE_FIELD( CBaseCombatCharacter, m_eHull, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseCombatCharacter, m_bloodColor, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flNextAttack, FIELD_TIME ),
+	DEFINE_FIELD( m_eHull, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bloodColor, FIELD_INTEGER ),
 	
-	DEFINE_FIELD( CBaseCombatCharacter, m_flFieldOfView, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseCombatCharacter, m_HackedGunPos, FIELD_VECTOR ),
-	DEFINE_KEYFIELD( CBaseCombatCharacter, m_RelationshipString, FIELD_STRING, "Relationship" ),
+	DEFINE_FIELD( m_flFieldOfView, FIELD_FLOAT ),
+	DEFINE_FIELD( m_HackedGunPos, FIELD_VECTOR ),
+	DEFINE_KEYFIELD( m_RelationshipString, FIELD_STRING, "Relationship" ),
 
-	DEFINE_FIELD( CBaseCombatCharacter, m_LastHitGroup, FIELD_INTEGER ),
-	DEFINE_INPUT( CBaseCombatCharacter, m_impactEnergyScale, FIELD_FLOAT, "physdamagescale" ),
-	DEFINE_FIELD( CBaseCombatCharacter, m_CurrentWeaponProficiency, FIELD_INTEGER),
+	DEFINE_FIELD( m_LastHitGroup, FIELD_INTEGER ),
+	DEFINE_INPUT( m_impactEnergyScale, FIELD_FLOAT, "physdamagescale" ),
+	DEFINE_FIELD( m_CurrentWeaponProficiency, FIELD_INTEGER),
 
-	DEFINE_UTLVECTOR( CBaseCombatCharacter, m_Relationship,	FIELD_EMBEDDED),
+	DEFINE_UTLVECTOR( m_Relationship,	FIELD_EMBEDDED),
 
-	DEFINE_AUTO_ARRAY( CBaseCombatCharacter, m_iAmmo, FIELD_INTEGER ),
-	DEFINE_AUTO_ARRAY( CBaseCombatCharacter, m_hMyWeapons, FIELD_EHANDLE ),
-	DEFINE_FIELD( CBaseCombatCharacter, m_hActiveWeapon, FIELD_EHANDLE ),
+	DEFINE_AUTO_ARRAY( m_iAmmo, FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY( m_hMyWeapons, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hActiveWeapon, FIELD_EHANDLE ),
 
-	DEFINE_INPUTFUNC( CBaseCombatCharacter, FIELD_VOID, "KilledNPC", InputKilledNPC ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "KilledNPC", InputKilledNPC ),
 
 END_DATADESC()
 
 
 BEGIN_PREDICTION_DATA( CBaseCombatCharacter )
 
-	DEFINE_FIELD( CBaseCombatCharacter, m_flNextAttack, FIELD_FLOAT ),
-	//DEFINE_FIELD( CBaseCombatCharacter, m_eHull, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseCombatCharacter, m_bloodColor, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseCombatCharacter, m_LastHitGroup, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseCombatCharacter, m_impactEnergyScale, FIELD_FLOAT ),
-	// DEFINE_FIELD( CBaseCombatCharacter, m_Relationship, Relationship_t ),
-	// DEFINE_FIELD( CBaseCombatCharacter, m_RelationshipString, string_t ),
-	DEFINE_FIELD( CBaseCombatCharacter, m_flFieldOfView, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseCombatCharacter, m_HackedGunPos, FIELD_VECTOR ),
-	// DEFINE_ARRAY( CBaseCombatCharacter, m_hMyWeapons, CHandle < CBaseCombatWeapon >, MAX_WEAPONS ),
-	// DEFINE_FIELD( CBaseCombatCharacter, m_hActiveWeapon, CHandle < CBaseCombatWeapon > ),
-	// DEFINE_FIELD( CBaseCombatCharacter, m_hLastWeapon, CHandle < CBaseCombatWeapon > ),
-	DEFINE_AUTO_ARRAY( CBaseCombatCharacter, m_iAmmo, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flNextAttack, FIELD_FLOAT ),
+	//DEFINE_FIELD( m_eHull, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bloodColor, FIELD_INTEGER ),
+	DEFINE_FIELD( m_LastHitGroup, FIELD_INTEGER ),
+	DEFINE_FIELD( m_impactEnergyScale, FIELD_FLOAT ),
+	// DEFINE_FIELD( m_Relationship, Relationship_t ),
+	// DEFINE_FIELD( m_RelationshipString, string_t ),
+	DEFINE_FIELD( m_flFieldOfView, FIELD_FLOAT ),
+	DEFINE_FIELD( m_HackedGunPos, FIELD_VECTOR ),
+	// DEFINE_ARRAY( m_hMyWeapons, CHandle < CBaseCombatWeapon >, MAX_WEAPONS ),
+	// DEFINE_FIELD( m_hActiveWeapon, CHandle < CBaseCombatWeapon > ),
+	// DEFINE_FIELD( m_hLastWeapon, CHandle < CBaseCombatWeapon > ),
+	DEFINE_AUTO_ARRAY( m_iAmmo, FIELD_INTEGER ),
 
 END_PREDICTION_DATA()
 
 
 BEGIN_SIMPLE_DATADESC( Relationship_t )
-	DEFINE_FIELD( Relationship_t,		entity,			FIELD_EHANDLE ),
-	DEFINE_FIELD( Relationship_t,		classType,		FIELD_INTEGER ),
-	DEFINE_FIELD( Relationship_t,		disposition,	FIELD_INTEGER ),
-	DEFINE_FIELD( Relationship_t,		priority,	FIELD_INTEGER ),
+	DEFINE_FIELD( entity,			FIELD_EHANDLE ),
+	DEFINE_FIELD( classType,		FIELD_INTEGER ),
+	DEFINE_FIELD( disposition,		FIELD_INTEGER ),
+	DEFINE_FIELD( priority,			FIELD_INTEGER ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------

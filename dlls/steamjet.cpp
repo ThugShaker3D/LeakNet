@@ -29,24 +29,24 @@ LINK_ENTITY_TO_CLASS( env_steamjet, CSteamJet ); // For support of legacy env_st
 BEGIN_DATADESC( CSteamJet )
 
 	//Keyvalue fields
-	DEFINE_KEYFIELD( CSteamJet, m_StartSize,	FIELD_FLOAT,	"StartSize" ),
-	DEFINE_KEYFIELD( CSteamJet, m_EndSize,		FIELD_FLOAT,	"EndSize" ),
-	DEFINE_KEYFIELD( CSteamJet, m_InitialState,	FIELD_BOOLEAN,	"InitialState" ),
-	DEFINE_KEYFIELD( CSteamJet, m_nType,		FIELD_INTEGER,	"Type" ),
+	DEFINE_KEYFIELD( m_StartSize,	FIELD_FLOAT,	"StartSize" ),
+	DEFINE_KEYFIELD( m_EndSize,		FIELD_FLOAT,	"EndSize" ),
+	DEFINE_KEYFIELD( m_InitialState,	FIELD_BOOLEAN,	"InitialState" ),
+	DEFINE_KEYFIELD( m_nType,		FIELD_INTEGER,	"Type" ),
 
 	//Regular fields
-	DEFINE_FIELD( CSteamJet, m_bEmit, FIELD_INTEGER ),
-	DEFINE_FIELD( CSteamJet, m_bFaceLeft, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bEmit, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bFaceLeft, FIELD_BOOLEAN ),
 
 	// Inputs
-	DEFINE_INPUT( CSteamJet, m_JetLength, FIELD_FLOAT, "JetLength" ),
-	DEFINE_INPUT( CSteamJet, m_SpreadSpeed, FIELD_FLOAT, "SpreadSpeed" ),
-	DEFINE_INPUT( CSteamJet, m_Speed, FIELD_FLOAT, "Speed" ),
-	DEFINE_INPUT( CSteamJet, m_Rate, FIELD_FLOAT, "Rate" ),
+	DEFINE_INPUT( m_JetLength, FIELD_FLOAT, "JetLength" ),
+	DEFINE_INPUT( m_SpreadSpeed, FIELD_FLOAT, "SpreadSpeed" ),
+	DEFINE_INPUT( m_Speed, FIELD_FLOAT, "Speed" ),
+	DEFINE_INPUT( m_Rate, FIELD_FLOAT, "Rate" ),
 
-	DEFINE_INPUTFUNC( CSteamJet, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CSteamJet, FIELD_VOID, "TurnOff", InputTurnOff ),
-	DEFINE_INPUTFUNC( CSteamJet, FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
 
 END_DATADESC()
 

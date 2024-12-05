@@ -36,14 +36,14 @@ void TE_BeamFollow( IRecipientFilter& filter, float delay,
 
 
 BEGIN_DATADESC( CRpgRocket )
-	DEFINE_FIELD( CRpgRocket, m_hOwner,			FIELD_EHANDLE ),
-	DEFINE_FIELD( CRpgRocket, m_vecAbsVelocity,	FIELD_VECTOR ),
-	DEFINE_FIELD( CRpgRocket, m_flIgniteTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_hOwner,			FIELD_EHANDLE ),
+	DEFINE_FIELD( m_vecAbsVelocity,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_flIgniteTime,	FIELD_TIME ),
 	
 	// Function Pointers
-	DEFINE_FUNCTION( CRpgRocket, RocketTouch ),
-	DEFINE_FUNCTION( CRpgRocket, IgniteThink ),
-	DEFINE_FUNCTION( CRpgRocket, SeekThink ),
+	DEFINE_FUNCTION( RocketTouch ),
+	DEFINE_FUNCTION( IgniteThink ),
+	DEFINE_FUNCTION( SeekThink ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( rpg_rocket, CRpgRocket );
@@ -383,12 +383,12 @@ IMPLEMENT_SERVERCLASS_ST( CWeaponRPG, DT_WeaponRPG )
 END_SEND_TABLE()
 
 BEGIN_DATADESC( CWeaponRPG )
-	DEFINE_FIELD( CWeaponRPG,	m_bIntialStateUpdate,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponRPG,	m_bGuiding,					FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponRPG,	m_hLaserDot,				FIELD_EHANDLE ),
-	DEFINE_FIELD( CWeaponRPG,	m_hMissile,					FIELD_EHANDLE ),
-	DEFINE_FIELD( CWeaponRPG,	m_bLaserDotSuspended,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponRPG,	m_flLaserDotReviveTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_bIntialStateUpdate,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bGuiding,					FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hLaserDot,				FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hMissile,					FIELD_EHANDLE ),
+	DEFINE_FIELD( m_bLaserDotSuspended,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flLaserDotReviveTime,		FIELD_TIME ),
 END_DATADESC()
 
 

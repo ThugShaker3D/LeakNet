@@ -122,8 +122,8 @@ void CAI_SquadManager::DeleteAllSquads(void)
 #ifdef PER_ENEMY_SQUADSLOTS
 BEGIN_SIMPLE_DATADESC( AISquadEnemyInfo_t )
 
-	DEFINE_FIELD( AISquadEnemyInfo_t,		hEnemy,	FIELD_EHANDLE ),
-	DEFINE_BITSTRING( AISquadEnemyInfo_t,	slots),
+	DEFINE_FIELD( hEnemy,	FIELD_EHANDLE ),
+	DEFINE_BITSTRING( slots ),
 
 END_DATADESC()
 #endif
@@ -134,14 +134,14 @@ BEGIN_SIMPLE_DATADESC( CAI_Squad )
 	// 							m_Name				(rebuilt)
 	// 							m_hSquadMember		(rebuilt)
   	// 			 				m_nNumMembers		(rebuilt)
- 	DEFINE_FIELD( CAI_Squad,	m_flSquadSoundWaitTime,		FIELD_TIME ),
+ 	DEFINE_FIELD(				m_flSquadSoundWaitTime,		FIELD_TIME ),
  	//							m_pLastFoundEnemyInfo  (think transient)
 
 #ifdef PER_ENEMY_SQUADSLOTS
-	DEFINE_UTLVECTOR(CAI_Squad,	m_EnemyInfos,				FIELD_EMBEDDED ),
-	DEFINE_FIELD( CAI_Squad,	m_flEnemyInfoCleanupTime,	FIELD_TIME ),
+	DEFINE_UTLVECTOR(			m_EnemyInfos,				FIELD_EMBEDDED ),
+	DEFINE_FIELD(				m_flEnemyInfoCleanupTime,	FIELD_TIME ),
 #else
-	DEFINE_EMBEDDED( CAI_Squad,	m_squadSlotsUsed ),
+	DEFINE_EMBEDDED(			m_squadSlotsUsed ),
 #endif
 
 END_DATADESC()

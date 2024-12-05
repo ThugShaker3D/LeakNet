@@ -88,7 +88,7 @@ public:
 	void			Reset( void );
 	int				Save( ISave &save );
 	int				Restore( IRestore &restore );
-	static typedescription_t m_SaveData[];
+	DECLARE_SIMPLE_DATADESC();
 
 //#ifdef _DEBUG
 	void			DumpGlobals( void );
@@ -158,23 +158,22 @@ void CGlobalState :: DumpGlobals( void )
 
 
 // Global state Savedata 
-typedescription_t CGlobalState::m_SaveData[] = 
-{
-	DEFINE_UTLVECTOR( CGlobalState, m_list, FIELD_EMBEDDED ),
-	// DEFINE_FIELD( CGlobalState, m_nameList, CUtlSymbolTable ),
-	// DEFINE_FIELD( CGlobalState, m_disableStateUpdates, FIELD_BOOLEAN ),
-};
+BEGIN_SIMPLE_DATADESC( CGlobalState )
+	DEFINE_UTLVECTOR( m_list, FIELD_EMBEDDED ),
+	// DEFINE_FIELD( m_nameList, CUtlSymbolTable ),
+	// DEFINE_FIELD( m_disableStateUpdates, FIELD_BOOLEAN ),
+END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC( globalentity_t )
-	DEFINE_CUSTOM_FIELD( globalentity_t, name, &g_GlobalSymbolDataOps ),
-	DEFINE_CUSTOM_FIELD( globalentity_t, levelName, &g_GlobalSymbolDataOps ),
-	DEFINE_FIELD( globalentity_t, state, FIELD_INTEGER ),
+	DEFINE_CUSTOM_FIELD( name, &g_GlobalSymbolDataOps ),
+	DEFINE_CUSTOM_FIELD( levelName, &g_GlobalSymbolDataOps ),
+	DEFINE_FIELD( state, FIELD_INTEGER ),
 END_DATADESC()
 
 
 int CGlobalState::Save( ISave &save )
 {
-	if ( !save.WriteFields( "GLOBAL", this, NULL, m_SaveData, ARRAYSIZE(m_SaveData) ) )
+	if ( !save.WriteFields( "GLOBAL", this, NULL, m_DataMap.dataDesc, m_DataMap.dataNumFields ) )
 		return 0;
 	
 	return 1;
@@ -183,7 +182,7 @@ int CGlobalState::Save( ISave &save )
 int CGlobalState::Restore( IRestore &restore )
 {
 	Reset();
-	if ( !restore.ReadFields( "GLOBAL", this, NULL, m_SaveData, ARRAYSIZE(m_SaveData) ) )
+	if ( !restore.ReadFields( "GLOBAL", this, NULL, m_DataMap.dataDesc, m_DataMap.dataNumFields ) )
 		return 0;
 	
 	return 1;

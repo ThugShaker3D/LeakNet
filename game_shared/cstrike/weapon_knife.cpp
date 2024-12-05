@@ -45,7 +45,7 @@ PRECACHE_WEAPON_REGISTER( weapon_knife );
 #ifndef CLIENT_DLL
 
 	BEGIN_DATADESC( CKnife )
-		DEFINE_FUNCTION( CKnife, Smack )
+		DEFINE_FUNCTION( Smack )
 	END_DATADESC()
 
 #endif

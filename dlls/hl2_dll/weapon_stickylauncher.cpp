@@ -117,10 +117,10 @@ END_SEND_TABLE()
 //---------------------------------------------------------
 BEGIN_DATADESC( CStickyBomb )
 
-	DEFINE_FIELD( CStickyBomb, m_hOperator,			FIELD_EHANDLE ),
-	DEFINE_FIELD( CStickyBomb, m_boneIndexAttached,	FIELD_INTEGER ),
-	DEFINE_FIELD( CStickyBomb, m_bonePosition,		FIELD_VECTOR ),
-	DEFINE_FIELD( CStickyBomb, m_boneAngles,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_hOperator,			FIELD_EHANDLE ),
+	DEFINE_FIELD( m_boneIndexAttached,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_bonePosition,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_boneAngles,		FIELD_VECTOR ),
 
 END_DATADESC()
 

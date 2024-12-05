@@ -46,13 +46,13 @@ private:
 };
 
 BEGIN_DATADESC( CTetherHook )
-	DEFINE_FIELD( CTetherHook, m_hTetheredOwner, FIELD_EHANDLE ),
-	DEFINE_PHYSPTR( CTetherHook, m_pSpring ),
-	DEFINE_FIELD( CTetherHook, m_pRope, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CTetherHook, m_pGlow, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CTetherHook, m_pBeam, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CTetherHook, m_bAttached, FIELD_BOOLEAN ),
-	DEFINE_FUNCTION( CTetherHook, HookThink ),
+	DEFINE_FIELD( m_hTetheredOwner, FIELD_EHANDLE ),
+	DEFINE_PHYSPTR( m_pSpring ),
+	DEFINE_FIELD( m_pRope, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pGlow, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pBeam, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_bAttached, FIELD_BOOLEAN ),
+	DEFINE_FUNCTION( HookThink ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( tetherhook, CTetherHook );
@@ -232,11 +232,11 @@ CTetherHook	*CTetherHook::Create( const Vector &origin, const QAngle &angles, CG
 #define GRENADE_MODEL "models/Weapons/w_hopwire.mdl"
 
 BEGIN_DATADESC( CGrenadeHopWire )
-	DEFINE_FIELD( CGrenadeHopWire, m_nHooksShot, FIELD_INTEGER ),
-	DEFINE_FIELD( CGrenadeHopWire, m_pGlow, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_nHooksShot, FIELD_INTEGER ),
+	DEFINE_FIELD( m_pGlow, FIELD_CLASSPTR ),
 
-	DEFINE_FUNCTION( CGrenadeHopWire, TetherThink ),
-	DEFINE_FUNCTION( CGrenadeHopWire, CombatThink ),
+	DEFINE_FUNCTION( TetherThink ),
+	DEFINE_FUNCTION( CombatThink ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( npc_grenade_hopwire, CGrenadeHopWire );

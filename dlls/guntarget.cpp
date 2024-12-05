@@ -63,21 +63,21 @@ LINK_ENTITY_TO_CLASS( func_guntarget, CGunTarget );
 
 BEGIN_DATADESC( CGunTarget )
 
-	DEFINE_FIELD( CGunTarget, m_on, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CGunTarget, m_hTargetEnt, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_on, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hTargetEnt, FIELD_EHANDLE ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CGunTarget, Next ),
-	DEFINE_FUNCTION( CGunTarget, Start ),
-	DEFINE_FUNCTION( CGunTarget, Wait ),
+	DEFINE_FUNCTION( Next ),
+	DEFINE_FUNCTION( Start ),
+	DEFINE_FUNCTION( Wait ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CGunTarget, FIELD_VOID, "Start", InputStart ),
-	DEFINE_INPUTFUNC( CGunTarget, FIELD_VOID, "Stop", InputStop ),
-	DEFINE_INPUTFUNC( CGunTarget, FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Start", InputStart ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Stop", InputStop ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
 
 	// Outputs
-	DEFINE_OUTPUT(CGunTarget, m_OnDeath, "OnDeath"),
+	DEFINE_OUTPUT(m_OnDeath, "OnDeath"),
 
 END_DATADESC()
 

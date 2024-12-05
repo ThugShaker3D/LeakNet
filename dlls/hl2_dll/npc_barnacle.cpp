@@ -77,27 +77,27 @@ CNPC_Barnacle::~CNPC_Barnacle( void )
 
 BEGIN_DATADESC( CNPC_Barnacle )
 
-	DEFINE_FIELD( CNPC_Barnacle, m_flAltitude, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Barnacle, m_cGibs, FIELD_INTEGER ),// barnacle loads up on gibs each time it kills something.
-	DEFINE_FIELD( CNPC_Barnacle, m_fTongueExtended, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Barnacle, m_bLiftingPrey, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Barnacle, m_bSwallowingPrey, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Barnacle, m_flDigestFinish, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Barnacle, m_bPlayedPullSound, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Barnacle, m_flVictimHeight, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Barnacle, m_iGrabbedBoneIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flAltitude, FIELD_FLOAT ),
+	DEFINE_FIELD( m_cGibs, FIELD_INTEGER ),// barnacle loads up on gibs each time it kills something.
+	DEFINE_FIELD( m_fTongueExtended, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bLiftingPrey, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bSwallowingPrey, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flDigestFinish, FIELD_TIME ),
+	DEFINE_FIELD( m_bPlayedPullSound, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flVictimHeight, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iGrabbedBoneIndex, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CNPC_Barnacle, m_vecRoot, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CNPC_Barnacle, m_vecTip, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CNPC_Barnacle, m_hTongueRoot, FIELD_EHANDLE ),
-	DEFINE_FIELD( CNPC_Barnacle, m_hTongueTip, FIELD_EHANDLE ),
-	DEFINE_FIELD( CNPC_Barnacle, m_hRagdoll, FIELD_EHANDLE ),
-	DEFINE_AUTO_ARRAY( CNPC_Barnacle, m_pRagdollBones, FIELD_MATRIX3X4_WORLDSPACE ),
-	DEFINE_PHYSPTR( CNPC_Barnacle, m_pConstraint ),
+	DEFINE_FIELD( m_vecRoot, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vecTip, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_hTongueRoot, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hTongueTip, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hRagdoll, FIELD_EHANDLE ),
+	DEFINE_AUTO_ARRAY( m_pRagdollBones, FIELD_MATRIX3X4_WORLDSPACE ),
+	DEFINE_PHYSPTR( m_pConstraint ),
 
 	// Function pointers
-	DEFINE_THINKFUNC( CNPC_Barnacle, BarnacleThink ),
-	DEFINE_THINKFUNC( CNPC_Barnacle, WaitTillDead ),
+	DEFINE_THINKFUNC( BarnacleThink ),
+	DEFINE_THINKFUNC( WaitTillDead ),
 
 END_DATADESC()
 
@@ -984,7 +984,7 @@ LINK_ENTITY_TO_CLASS( npc_barnacle_tongue_tip, CBarnacleTongueTip );
 
 BEGIN_DATADESC( CBarnacleTongueTip )
 
-	DEFINE_PHYSPTR( CBarnacleTongueTip, m_pSpring ),
+	DEFINE_PHYSPTR( m_pSpring ),
 
 END_DATADESC()
 

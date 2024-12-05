@@ -150,21 +150,21 @@ const Vector CNPC_Ichthyosaur::m_vecAccelerationMin	= Vector( -256, -1024, -512 
 BEGIN_DATADESC( CNPC_Ichthyosaur )
 
 // Silence classcheck
-//	DEFINE_FIELD( CNPC_Ichthyosaur, m_LastSteer, FIELD_VECTOR ),
+//	DEFINE_FIELD( m_LastSteer, FIELD_VECTOR ),
 
-	DEFINE_FIELD( CNPC_Ichthyosaur, m_pVictim,				FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_Ichthyosaur, m_vecLastMoveTarget,	FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_Ichthyosaur, m_flNextBiteTime,		FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Ichthyosaur, m_flHoldTime,			FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Ichthyosaur, m_flSwimSpeed,			FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Ichthyosaur, m_flTailYaw,			FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Ichthyosaur, m_flTailPitch,			FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Ichthyosaur, m_flNextPingTime,		FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Ichthyosaur, m_flNextGrowlTime,		FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Ichthyosaur, m_bHasMoveTarget,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Ichthyosaur, m_bIgnoreSurface,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_pVictim,				FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_vecLastMoveTarget,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_flNextBiteTime,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flHoldTime,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_flSwimSpeed,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_flTailYaw,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_flTailPitch,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_flNextPingTime,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flNextGrowlTime,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_bHasMoveTarget,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bIgnoreSurface,		FIELD_BOOLEAN ),
 
-	//DEFINE_FUNCTION( CNPC_Ichthyosaur, IchTouch ),
+	//DEFINE_FUNCTION( IchTouch ),
 
 END_DATADESC()
 

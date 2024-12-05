@@ -30,8 +30,8 @@ LINK_ENTITY_TO_CLASS( target_cdaudio, CTargetCDAudioRep );
 
 BEGIN_DATADESC( CTargetCDAudioRep )
 
-	DEFINE_KEYFIELD( CTargetCDAudioRep, m_iTrack, FIELD_INTEGER, "track" ),
-	DEFINE_INPUTFUNC( CTargetCDAudioRep, FIELD_VOID, "ChangeCDTrack", InputChangeCDTrack ),
+	DEFINE_KEYFIELD( m_iTrack, FIELD_INTEGER, "track" ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ChangeCDTrack", InputChangeCDTrack ),
 
 END_DATADESC()
 
@@ -93,10 +93,10 @@ LINK_ENTITY_TO_CLASS( target_changegravity, CTargetChangeGravity );
 
 BEGIN_DATADESC( CTargetChangeGravity )
 
-	DEFINE_KEYFIELD( CTargetChangeGravity, m_iGravity, FIELD_INTEGER, "gravity" ),
-	DEFINE_FIELD( CTargetChangeGravity, m_iOldGrav, FIELD_INTEGER ),
-	DEFINE_INPUTFUNC( CTargetChangeGravity, FIELD_VOID, "ChangeGrav", InputChangeGrav ),
-	DEFINE_INPUTFUNC( CTargetChangeGravity, FIELD_VOID, "ResetGrav", InputResetGrav ),
+	DEFINE_KEYFIELD( m_iGravity, FIELD_INTEGER, "gravity" ),
+	DEFINE_FIELD( m_iOldGrav, FIELD_INTEGER ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ChangeGrav", InputChangeGrav ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ResetGrav", InputResetGrav ),
 
 END_DATADESC()
 

@@ -52,15 +52,15 @@ LINK_ENTITY_TO_CLASS( speaker, CSpeakerOld );
 
 BEGIN_DATADESC( CSpeakerOld )
 
-	DEFINE_FIELD( CSpeakerOld, m_preset, FIELD_INTEGER ),
-	DEFINE_KEYFIELD( CSpeakerOld, m_delayMin, FIELD_FLOAT, "delaymin" ),
-	DEFINE_KEYFIELD( CSpeakerOld, m_delayMax, FIELD_FLOAT, "delaymax" ),
-	DEFINE_KEYFIELD( CSpeakerOld, m_iszMessage, FIELD_STRING, "message" ),
+	DEFINE_FIELD( m_preset, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_delayMin, FIELD_FLOAT, "delaymin" ),
+	DEFINE_KEYFIELD( m_delayMax, FIELD_FLOAT, "delaymax" ),
+	DEFINE_KEYFIELD( m_iszMessage, FIELD_STRING, "message" ),
 
 	// Function Pointers
-	DEFINE_THINKFUNC( CSpeakerOld, SpeakerThink ),
+	DEFINE_THINKFUNC( SpeakerThink ),
 
-	DEFINE_USEFUNC( CSpeakerOld, ToggleUse ),
+	DEFINE_USEFUNC( ToggleUse ),
 
 END_DATADESC()
 
@@ -259,7 +259,7 @@ public:
 };
 
 BEGIN_DATADESC( CRenderFxManager )
-DEFINE_INPUTFUNC( CRenderFxManager, FIELD_VOID, "Activate", InputActivate ),
+DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( env_render, CRenderFxManager );

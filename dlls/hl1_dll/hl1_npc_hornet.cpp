@@ -31,15 +31,15 @@ extern ConVar sk_npc_dmg_hornet;
 extern ConVar sk_plr_dmg_hornet;
 
 BEGIN_DATADESC( CNPC_Hornet )
-	DEFINE_FIELD( CNPC_Hornet, m_flStopAttack, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Hornet, m_iHornetType, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Hornet, m_flFlySpeed, FIELD_FLOAT ),
-	DEFINE_ENTITYFUNC( CNPC_Hornet, DieTouch ),
-	DEFINE_THINKFUNC( CNPC_Hornet, StartDart ),
-	DEFINE_THINKFUNC( CNPC_Hornet, StartTrack ),
-	DEFINE_ENTITYFUNC( CNPC_Hornet, DartTouch ),
-	DEFINE_ENTITYFUNC( CNPC_Hornet, TrackTouch ),
-	DEFINE_THINKFUNC( CNPC_Hornet, TrackTarget ),
+	DEFINE_FIELD( m_flStopAttack, FIELD_TIME ),
+	DEFINE_FIELD( m_iHornetType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flFlySpeed, FIELD_FLOAT ),
+	DEFINE_ENTITYFUNC( DieTouch ),
+	DEFINE_THINKFUNC( StartDart ),
+	DEFINE_THINKFUNC( StartTrack ),
+	DEFINE_ENTITYFUNC( DartTouch ),
+	DEFINE_ENTITYFUNC( TrackTouch ),
+	DEFINE_THINKFUNC( TrackTarget ),
 END_DATADESC()
 
 //=========================================================

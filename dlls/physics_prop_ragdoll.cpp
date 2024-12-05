@@ -29,20 +29,20 @@ IMPLEMENT_SERVERCLASS_ST(CRagdollProp, DT_Ragdoll)
 END_SEND_TABLE()
 
 BEGIN_DATADESC(CRagdollProp)
-//	DEFINE_PHYSPTR_ARRAY( CRagdollProp,	m_ragdoll						),
-	DEFINE_AUTO_ARRAY	( CRagdollProp,	m_ragdoll.boneIndex,	FIELD_INTEGER	),
-	DEFINE_AUTO_ARRAY	( CRagdollProp,	m_ragPos,		FIELD_VECTOR	),
-	DEFINE_AUTO_ARRAY	( CRagdollProp,	m_ragAngles,	FIELD_VECTOR	),
+//	DEFINE_PHYSPTR_ARRAY( m_ragdoll						),
+	DEFINE_AUTO_ARRAY	( m_ragdoll.boneIndex,	FIELD_INTEGER	),
+	DEFINE_AUTO_ARRAY	( m_ragPos,		FIELD_VECTOR	),
+	DEFINE_AUTO_ARRAY	( m_ragAngles,	FIELD_VECTOR	),
 	// store these to recreate the initial state of the ragdoll
-	DEFINE_FIELD		( CRagdollProp,	m_savedListCount,	FIELD_INTEGER	),
-//	DEFINE_FIELD		( CRagdollProp,	m_savedESMins,	FIELD_VECTOR	),
-//	DEFINE_FIELD		( CRagdollProp,	m_savedESMaxs,	FIELD_VECTOR	),
-	DEFINE_FIELD( CRagdollProp, m_lastUpdateTickCount, FIELD_INTEGER ),
-	DEFINE_FIELD( CRagdollProp, m_allAsleep, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CRagdollProp, m_hDamageEntity, FIELD_EHANDLE ),
+	DEFINE_FIELD		( m_savedListCount,	FIELD_INTEGER	),
+//	DEFINE_FIELD		( m_savedESMins,	FIELD_VECTOR	),
+//	DEFINE_FIELD		( m_savedESMaxs,	FIELD_VECTOR	),
+	DEFINE_FIELD( m_lastUpdateTickCount, FIELD_INTEGER ),
+	DEFINE_FIELD( m_allAsleep, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hDamageEntity, FIELD_EHANDLE ),
 
 	// think functions
-	DEFINE_FUNCTION( CRagdollProp, SetDebrisThink ),
+	DEFINE_FUNCTION( SetDebrisThink ),
 
 END_DATADESC()
 
@@ -525,12 +525,12 @@ IMPLEMENT_SERVERCLASS_ST(CRagdollPropAttached, DT_Ragdoll_Attached)
 END_SEND_TABLE()
 
 BEGIN_DATADESC(CRagdollPropAttached)
-	DEFINE_FIELD( CRagdollPropAttached,	m_boneIndexAttached,	FIELD_INTEGER ),
-	DEFINE_FIELD( CRagdollPropAttached, m_ragdollAttachedObjectIndex, FIELD_INTEGER ),
-	DEFINE_FIELD( CRagdollPropAttached,	m_attachmentPointBoneSpace,	FIELD_VECTOR ),
-	DEFINE_FIELD( CRagdollPropAttached, m_attachmentPointRagdollSpace, FIELD_VECTOR ),
-	DEFINE_FIELD( CRagdollPropAttached, m_bShouldDetach, FIELD_BOOLEAN ),
-	DEFINE_PHYSPTR( CRagdollPropAttached, m_pAttachConstraint ),
+	DEFINE_FIELD( m_boneIndexAttached,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_ragdollAttachedObjectIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( m_attachmentPointBoneSpace,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_attachmentPointRagdollSpace, FIELD_VECTOR ),
+	DEFINE_FIELD( m_bShouldDetach, FIELD_BOOLEAN ),
+	DEFINE_PHYSPTR( m_pAttachConstraint ),
 END_DATADESC()
 
 

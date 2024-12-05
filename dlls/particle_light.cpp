@@ -16,9 +16,9 @@ LINK_ENTITY_TO_CLASS( env_particlelight, CParticleLight );
 BEGIN_DATADESC( CParticleLight )
 
 	//Keyvalue fields
-	DEFINE_KEYFIELD( CParticleLight, m_flIntensity,		FIELD_FLOAT,	"Intensity" ),
-	DEFINE_KEYFIELD( CParticleLight, m_vColor,			FIELD_VECTOR,	"Color" ),
-	DEFINE_KEYFIELD( CParticleLight, m_PSName,			FIELD_STRING,	"PSName" )
+	DEFINE_KEYFIELD( m_flIntensity,		FIELD_FLOAT,	"Intensity" ),
+	DEFINE_KEYFIELD( m_vColor,			FIELD_VECTOR,	"Color" ),
+	DEFINE_KEYFIELD( m_PSName,			FIELD_STRING,	"PSName" )
 
 END_DATADESC()
 

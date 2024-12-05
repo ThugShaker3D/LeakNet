@@ -149,19 +149,19 @@ void AI_CriteriaSet::Describe()
 }
 
 BEGIN_SIMPLE_DATADESC( AI_ResponseParams )
-	DEFINE_FIELD( AI_ResponseParams,	flags,	FIELD_INTEGER ),
-	DEFINE_FIELD( AI_ResponseParams,	odds,	FIELD_INTEGER ),	
-	DEFINE_FIELD( AI_ResponseParams,	soundlevel,	FIELD_INTEGER ),	
-	DEFINE_FIELD( AI_ResponseParams,	delay,	FIELD_INTERVAL ),	
-	DEFINE_FIELD( AI_ResponseParams,	respeakdelay,	FIELD_INTERVAL ),	
+	DEFINE_FIELD( flags,	FIELD_INTEGER ),
+	DEFINE_FIELD( odds,	FIELD_INTEGER ),	
+	DEFINE_FIELD( soundlevel,	FIELD_INTEGER ),	
+	DEFINE_FIELD( delay,	FIELD_INTERVAL ),	
+	DEFINE_FIELD( respeakdelay,	FIELD_INTERVAL ),	
 END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC( AI_Response )
-	DEFINE_FIELD( AI_Response,	m_Type,	FIELD_INTEGER ),
-	DEFINE_ARRAY( AI_Response,	m_szResponseName, FIELD_CHARACTER, AI_Response::MAX_RESPONSE_NAME ),	
-	DEFINE_ARRAY( AI_Response,	m_szMatchingRule, FIELD_CHARACTER, AI_Response::MAX_RULE_NAME ),	
-	// DEFINE_FIELD( AI_Response, m_pCriteria, FIELD_??? ), // Don't need to save this probably
-	DEFINE_EMBEDDED( AI_Response, m_Params ),
+	DEFINE_FIELD( m_Type,	FIELD_INTEGER ),
+	DEFINE_ARRAY( m_szResponseName, FIELD_CHARACTER, AI_Response::MAX_RESPONSE_NAME ),	
+	DEFINE_ARRAY( m_szMatchingRule, FIELD_CHARACTER, AI_Response::MAX_RULE_NAME ),	
+	// DEFINE_FIELD( m_pCriteria, FIELD_??? ), // Don't need to save this probably
+	DEFINE_EMBEDDED( m_Params ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------

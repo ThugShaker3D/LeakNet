@@ -553,19 +553,19 @@ LINK_ENTITY_TO_CLASS(obj_tunnel_trigger,CObjectTunnelTrigger);
 
 BEGIN_DATADESC( CObjectTunnelTrigger )
 	// inputs
-	DEFINE_INPUTFUNC( CObjectTunnelTrigger, FIELD_VOID, "SetActive", InputSetActive ),
-	DEFINE_INPUTFUNC( CObjectTunnelTrigger, FIELD_VOID, "SetInactive", InputSetInactive ),
-	DEFINE_INPUTFUNC( CObjectTunnelTrigger, FIELD_VOID, "ToggleActive", InputToggleActive ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetActive", InputSetActive ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetInactive", InputSetInactive ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ToggleActive", InputToggleActive ),
 
-	DEFINE_INPUTFUNC( CObjectTunnelTrigger, FIELD_STRING, "SetTarget", InputSetTarget ),
-	DEFINE_INPUTFUNC( CObjectTunnelTrigger, FIELD_FLOAT, "SetTeleportDuration", InputSetTeleportDuration ),
-	DEFINE_INPUTFUNC( CObjectTunnelTrigger, FIELD_FLOAT, "SetTeleportVelocity", InputSetTeleportVelocity ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SetTarget", InputSetTarget ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetTeleportDuration", InputSetTeleportDuration ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetTeleportVelocity", InputSetTeleportVelocity ),
 
 	// outputs
-	DEFINE_OUTPUT( CObjectTunnelTrigger, OnTunnelTriggerStart, "OnTunnelTriggerStart" ),
-	DEFINE_OUTPUT( CObjectTunnelTrigger, OnTunnelTriggerEnd, "OnTunnelTriggerEnd" ),
+	DEFINE_OUTPUT( OnTunnelTriggerStart, "OnTunnelTriggerStart" ),
+	DEFINE_OUTPUT( OnTunnelTriggerEnd, "OnTunnelTriggerEnd" ),
 
 	// keyvalues
-	DEFINE_KEYFIELD_NOT_SAVED( CObjectTunnelTrigger, m_flTeleportDuration, FIELD_FLOAT, "TeleportDuration" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CObjectTunnelTrigger, m_flTeleportVelocity, FIELD_FLOAT, "TeleportVelocity" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_flTeleportDuration, FIELD_FLOAT, "TeleportDuration" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_flTeleportVelocity, FIELD_FLOAT, "TeleportVelocity" ),
 END_DATADESC()

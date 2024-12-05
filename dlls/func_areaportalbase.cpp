@@ -22,8 +22,8 @@ CUtlLinkedList<CFuncAreaPortalBase*, unsigned short> g_AreaPortals;
 //---------------------------------------------------------
 BEGIN_DATADESC( CFuncAreaPortalBase )
 
-	DEFINE_FIELD( CFuncAreaPortalBase, m_portalNumber,			FIELD_INTEGER ),
-//	DEFINE_FIELD( CFuncAreaPortalBase, m_AreaPortalsElement,	FIELD_SHORT ),
+	DEFINE_FIELD( m_portalNumber,			FIELD_INTEGER ),
+//	DEFINE_FIELD( m_AreaPortalsElement,	FIELD_SHORT ),
 
 END_DATADESC()
 

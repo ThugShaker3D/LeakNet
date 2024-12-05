@@ -39,7 +39,7 @@ LINK_ENTITY_TO_CLASS( filter_act, FilterAct );
 BEGIN_DATADESC( FilterAct )
 
 	// Keyfields
-	DEFINE_KEYFIELD( FilterAct, m_iFilterAct,	FIELD_INTEGER,	"filteract" ),
+	DEFINE_KEYFIELD( m_iFilterAct,	FIELD_INTEGER,	"filteract" ),
 
 END_DATADESC()
 

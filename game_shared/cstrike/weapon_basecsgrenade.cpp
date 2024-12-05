@@ -39,7 +39,7 @@ LINK_ENTITY_TO_CLASS( weapon_basecsgrenade, CBaseCSGrenade );
 #ifndef CLIENT_DLL
 
 	BEGIN_DATADESC( CBaseCSGrenade )
-		DEFINE_FIELD( CBaseCSGrenade, m_bRedraw, FIELD_BOOLEAN ),
+		DEFINE_FIELD( m_bRedraw, FIELD_BOOLEAN ),
 	END_DATADESC()
 
 	//-----------------------------------------------------------------------------

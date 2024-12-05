@@ -242,19 +242,19 @@ LINK_ENTITY_TO_CLASS( npc_poisonzombie, CNPC_PoisonZombie );
 
 BEGIN_DATADESC( CNPC_PoisonZombie )
 
-	DEFINE_SOUNDPATCH( CNPC_PoisonZombie, m_pFastBreathSound ),
-	DEFINE_SOUNDPATCH( CNPC_PoisonZombie, m_pSlowBreathSound ),
-	DEFINE_KEYFIELD( CNPC_PoisonZombie, m_nCrabCount, FIELD_INTEGER, "crabcount" ),
-	DEFINE_ARRAY( CNPC_PoisonZombie, m_bCrabs, FIELD_BOOLEAN, MAX_CRABS ),
-	DEFINE_FIELD( CNPC_PoisonZombie, m_flNextCrabThrowTime, FIELD_TIME ),
+	DEFINE_SOUNDPATCH( m_pFastBreathSound ),
+	DEFINE_SOUNDPATCH( m_pSlowBreathSound ),
+	DEFINE_KEYFIELD( m_nCrabCount, FIELD_INTEGER, "crabcount" ),
+	DEFINE_ARRAY( m_bCrabs, FIELD_BOOLEAN, MAX_CRABS ),
+	DEFINE_FIELD( m_flNextCrabThrowTime, FIELD_TIME ),
 
-	DEFINE_FIELD( CNPC_PoisonZombie, m_flNextPainSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_PoisonZombie, m_flNextFlinchTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextPainSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextFlinchTime, FIELD_TIME ),
 
-	DEFINE_FIELD( CNPC_PoisonZombie, m_bNearEnemy, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bNearEnemy, FIELD_BOOLEAN ),
 
 	// NOT serialized:
-	//DEFINE_FIELD( CNPC_PoisonZombie, m_nThrowCrab, FIELD_INTEGER ),
+	//DEFINE_FIELD( m_nThrowCrab, FIELD_INTEGER ),
 
 END_DATADESC()
 

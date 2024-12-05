@@ -69,9 +69,9 @@ PRECACHE_WEAPON_REGISTER(weapon_shotgun);
 
 BEGIN_DATADESC( CWeaponShotgun )
 
-	DEFINE_FIELD( CWeaponShotgun, m_bNeedPump, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponShotgun, m_bDelayedFire1, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponShotgun, m_bDelayedFire2, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bNeedPump, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bDelayedFire1, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bDelayedFire2, FIELD_BOOLEAN ),
 
 END_DATADESC()
 

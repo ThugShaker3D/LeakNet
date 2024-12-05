@@ -111,7 +111,7 @@ IMPLEMENT_ACTTABLE(CWeaponAR1);
 //---------------------------------------------------------
 BEGIN_DATADESC( CWeaponAR1 )
 
-	DEFINE_FIELD( CWeaponAR1, m_ROF,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_ROF,			FIELD_INTEGER ),
 
 END_DATADESC()
 

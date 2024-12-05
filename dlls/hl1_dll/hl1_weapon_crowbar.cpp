@@ -67,7 +67,7 @@ BEGIN_DATADESC( CWeaponCrowbar )
 //	Activity		m_nHitActivity;
 
 	// Function Pointers
-	DEFINE_FUNCTION( CWeaponCrowbar, Hit ),
+	DEFINE_FUNCTION( Hit ),
 
 END_DATADESC()
 

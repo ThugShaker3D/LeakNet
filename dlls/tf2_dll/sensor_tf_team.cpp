@@ -53,13 +53,13 @@ LINK_ENTITY_TO_CLASS( sensor_tf_team, CSensorTFTeam );
 
 BEGIN_DATADESC( CSensorTFTeam )
 
-	DEFINE_OUTPUT( CSensorTFTeam, m_OnRespawnCountChanged, "OnRespawnCountChanged" ),
-	DEFINE_OUTPUT( CSensorTFTeam, m_OnResourceCountChanged, "OnResourceCountChanged" ),
-	DEFINE_OUTPUT( CSensorTFTeam, m_OnMemberCountChanged, "OnMemberCountChanged" ),
-	DEFINE_OUTPUT( CSensorTFTeam, m_OnRespawnCountChangedDelta, "OnRespawnCountChangedDelta" ),
-	DEFINE_OUTPUT( CSensorTFTeam, m_OnResourceCountChangedDelta, "OnResourceCountChangedDelta" ),
-	DEFINE_OUTPUT( CSensorTFTeam, m_OnMemberCountChangedDelta, "OnMemberCountChangedDelta" ),
-	DEFINE_KEYFIELD( CSensorTFTeam, m_nTeam, FIELD_INTEGER, "team"),
+	DEFINE_OUTPUT( m_OnRespawnCountChanged, "OnRespawnCountChanged" ),
+	DEFINE_OUTPUT( m_OnResourceCountChanged, "OnResourceCountChanged" ),
+	DEFINE_OUTPUT( m_OnMemberCountChanged, "OnMemberCountChanged" ),
+	DEFINE_OUTPUT( m_OnRespawnCountChangedDelta, "OnRespawnCountChangedDelta" ),
+	DEFINE_OUTPUT( m_OnResourceCountChangedDelta, "OnResourceCountChangedDelta" ),
+	DEFINE_OUTPUT( m_OnMemberCountChangedDelta, "OnMemberCountChangedDelta" ),
+	DEFINE_KEYFIELD( m_nTeam, FIELD_INTEGER, "team"),
 
 END_DATADESC()
 

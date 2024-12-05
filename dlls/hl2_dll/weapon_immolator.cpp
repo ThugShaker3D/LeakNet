@@ -68,12 +68,12 @@ PRECACHE_WEAPON_REGISTER( weapon_immolator );
 
 BEGIN_DATADESC( CWeaponImmolator )
 
-	DEFINE_FIELD( CWeaponImmolator, m_beamIndex, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponImmolator, m_flBurnRadius, FIELD_FLOAT ),
-	DEFINE_FIELD( CWeaponImmolator, m_flTimeLastUpdatedRadius, FIELD_TIME ),
-	DEFINE_FIELD( CWeaponImmolator, m_vecImmolatorTarget, FIELD_VECTOR ),
+	DEFINE_FIELD( m_beamIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flBurnRadius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flTimeLastUpdatedRadius, FIELD_TIME ),
+	DEFINE_FIELD( m_vecImmolatorTarget, FIELD_VECTOR ),
 
-	DEFINE_ENTITYFUNC( CWeaponImmolator, UpdateThink ),
+	DEFINE_ENTITYFUNC( UpdateThink ),
 END_DATADESC()
 
 

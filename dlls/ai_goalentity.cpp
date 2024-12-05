@@ -17,21 +17,21 @@
 
 BEGIN_DATADESC( CAI_GoalEntity )
 
-	DEFINE_KEYFIELD(	CAI_GoalEntity, m_iszActor,				FIELD_STRING, 	"Actor"					),
-	DEFINE_KEYFIELD(	CAI_GoalEntity, m_iszGoal,				FIELD_STRING, 	"Goal"					),
-	DEFINE_KEYFIELD(	CAI_GoalEntity, m_fStartActive,			FIELD_BOOLEAN,  "StartActive"			),
-	DEFINE_KEYFIELD(	CAI_GoalEntity, m_iszConceptModifiers,	FIELD_STRING, 	"BaseConceptModifiers"	),
-	DEFINE_KEYFIELD(	CAI_GoalEntity, m_SearchType,			FIELD_INTEGER, 	"SearchType"			),
-	DEFINE_UTLVECTOR(	CAI_GoalEntity, m_actors, 				FIELD_EHANDLE 							),
-	DEFINE_FIELD(		CAI_GoalEntity, m_hGoalEntity, 			FIELD_EHANDLE 							),
-	DEFINE_FIELD(		CAI_GoalEntity, m_flags, 				FIELD_INTEGER 							),
+	DEFINE_KEYFIELD(	m_iszActor,				FIELD_STRING, 	"Actor"					),
+	DEFINE_KEYFIELD(	m_iszGoal,				FIELD_STRING, 	"Goal"					),
+	DEFINE_KEYFIELD(	m_fStartActive,			FIELD_BOOLEAN,  "StartActive"			),
+	DEFINE_KEYFIELD(	m_iszConceptModifiers,	FIELD_STRING, 	"BaseConceptModifiers"	),
+	DEFINE_KEYFIELD(	m_SearchType,			FIELD_INTEGER, 	"SearchType"			),
+	DEFINE_UTLVECTOR(	m_actors, 				FIELD_EHANDLE 							),
+	DEFINE_FIELD(		m_hGoalEntity, 			FIELD_EHANDLE 							),
+	DEFINE_FIELD(		m_flags, 				FIELD_INTEGER 							),
 
-	DEFINE_THINKFUNC( CAI_GoalEntity, DelayedRefresh ),
+	DEFINE_THINKFUNC( DelayedRefresh ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAI_GoalEntity, FIELD_VOID, "Activate", 		InputActivate ),
-	DEFINE_INPUTFUNC( CAI_GoalEntity, FIELD_VOID, "UpdateActors",	InputUpdateActors ),
-	DEFINE_INPUTFUNC( CAI_GoalEntity, FIELD_VOID, "Deactivate",		InputDeactivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", 		InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "UpdateActors",	InputUpdateActors ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Deactivate",		InputDeactivate ),
 
 END_DATADESC()
 

@@ -14,9 +14,9 @@ LINK_ENTITY_TO_CLASS( env_particlesmokegrenade, ParticleSmokeGrenade );
 
 BEGIN_DATADESC( ParticleSmokeGrenade )
 
-	DEFINE_FIELD( ParticleSmokeGrenade, m_CurrentStage, FIELD_CHARACTER ),
-	DEFINE_FIELD( ParticleSmokeGrenade, m_FadeStartTime, FIELD_TIME ),
-	DEFINE_FIELD( ParticleSmokeGrenade, m_FadeEndTime, FIELD_TIME ),
+	DEFINE_FIELD( m_CurrentStage, FIELD_CHARACTER ),
+	DEFINE_FIELD( m_FadeStartTime, FIELD_TIME ),
+	DEFINE_FIELD( m_FadeEndTime, FIELD_TIME ),
 
 END_DATADESC()
 

@@ -88,14 +88,14 @@ IMPLEMENT_SERVERCLASS_ST( CWeaponEgon, DT_WeaponEgon )
 END_SEND_TABLE()
 
 BEGIN_DATADESC( CWeaponEgon )
-	DEFINE_FIELD( CWeaponEgon, m_fireState, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponEgon, m_flAmmoUseTime, FIELD_TIME ),
-	DEFINE_FIELD( CWeaponEgon, m_flShakeTime, FIELD_TIME ),
-	DEFINE_FIELD( CWeaponEgon, m_flStartFireTime, FIELD_TIME ),
-	DEFINE_FIELD( CWeaponEgon, m_flDmgTime, FIELD_TIME ),
-	DEFINE_FIELD( CWeaponEgon, m_hSprite, FIELD_EHANDLE ),
-	DEFINE_FIELD( CWeaponEgon, m_hBeam, FIELD_EHANDLE ),
-	DEFINE_FIELD( CWeaponEgon, m_hNoise, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_fireState, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flAmmoUseTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flShakeTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flStartFireTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flDmgTime, FIELD_TIME ),
+	DEFINE_FIELD( m_hSprite, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hBeam, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hNoise, FIELD_EHANDLE ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------

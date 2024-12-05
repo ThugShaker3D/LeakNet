@@ -47,11 +47,11 @@ public:
 };
 
 BEGIN_SIMPLE_DATADESC( CConstantForceController )
-	DEFINE_FIELD( CConstantForceController,	m_controlType,	FIELD_INTEGER ),
-	DEFINE_FIELD( CConstantForceController,	m_linear,		FIELD_VECTOR ),
-	DEFINE_FIELD( CConstantForceController,	m_angular,		FIELD_VECTOR ),
-	DEFINE_FIELD( CConstantForceController,	m_linearSave,	FIELD_VECTOR ),
-	DEFINE_FIELD( CConstantForceController,	m_angularSave,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_controlType,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_linear,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_angular,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_linearSave,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_angularSave,	FIELD_VECTOR ),
 END_DATADESC()
 
 
@@ -129,20 +129,20 @@ protected:
 
 BEGIN_DATADESC( CPhysForce )
 
-	DEFINE_PHYSPTR( CPhysForce, m_pController ),
-	DEFINE_KEYFIELD( CPhysForce, m_nameAttach, FIELD_STRING, "attach1" ),
-	DEFINE_KEYFIELD( CPhysForce, m_force, FIELD_FLOAT, "force" ),
-	DEFINE_KEYFIELD( CPhysForce, m_forceTime, FIELD_FLOAT, "forcetime" ),
+	DEFINE_PHYSPTR( m_pController ),
+	DEFINE_KEYFIELD( m_nameAttach, FIELD_STRING, "attach1" ),
+	DEFINE_KEYFIELD( m_force, FIELD_FLOAT, "force" ),
+	DEFINE_KEYFIELD( m_forceTime, FIELD_FLOAT, "forcetime" ),
 
-	DEFINE_FIELD( CPhysForce, m_attachedObject, FIELD_EHANDLE ),
-	DEFINE_EMBEDDED( CPhysForce, m_integrator ),
+	DEFINE_FIELD( m_attachedObject, FIELD_EHANDLE ),
+	DEFINE_EMBEDDED( m_integrator ),
 	
-	DEFINE_INPUTFUNC( CPhysForce, FIELD_VOID, "Activate", InputActivate ),
-	DEFINE_INPUTFUNC( CPhysForce, FIELD_VOID, "Deactivate", InputDeactivate ),
-	DEFINE_INPUTFUNC( CPhysForce, FIELD_FLOAT, "scale", InputForceScale ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Deactivate", InputDeactivate ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "scale", InputForceScale ),
 	
 	// Function Pointers
-	DEFINE_FUNCTION( CPhysForce, ForceOff ),
+	DEFINE_FUNCTION( ForceOff ),
 
 END_DATADESC()
 
@@ -328,7 +328,7 @@ LINK_ENTITY_TO_CLASS( phys_thruster, CPhysThruster );
 
 BEGIN_DATADESC( CPhysThruster )
 
-	DEFINE_FIELD( CPhysThruster, m_localOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_localOrigin, FIELD_VECTOR ),
 
 END_DATADESC()
 
@@ -407,7 +407,7 @@ private:
 
 BEGIN_DATADESC( CPhysTorque )
 
-	DEFINE_KEYFIELD( CPhysTorque, m_axis, FIELD_VECTOR, "axis" ),
+	DEFINE_KEYFIELD( m_axis, FIELD_VECTOR, "axis" ),
 
 END_DATADESC()
 
@@ -466,14 +466,14 @@ public:
 
 BEGIN_SIMPLE_DATADESC( CMotorController )
 
-	DEFINE_FIELD( CMotorController,	m_speed,				FIELD_FLOAT ),
-	DEFINE_FIELD( CMotorController,	m_maxTorque,			FIELD_FLOAT ),
-	DEFINE_KEYFIELD( CMotorController, m_axis,				FIELD_VECTOR, "axis" ),
-	DEFINE_KEYFIELD( CMotorController, m_inertiaFactor,		FIELD_FLOAT, "inertiafactor" ),
-	DEFINE_FIELD( CMotorController,	m_lastSpeed,			FIELD_FLOAT ),
-	DEFINE_FIELD( CMotorController,	m_lastAcceleration,		FIELD_FLOAT ),
-	DEFINE_FIELD( CMotorController,	m_lastForce,			FIELD_FLOAT ),
-	DEFINE_FIELD( CMotorController,	m_restistanceDamping,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_speed,				FIELD_FLOAT ),
+	DEFINE_FIELD( m_maxTorque,			FIELD_FLOAT ),
+	DEFINE_KEYFIELD( m_axis,				FIELD_VECTOR, "axis" ),
+	DEFINE_KEYFIELD( m_inertiaFactor,		FIELD_FLOAT, "inertiafactor" ),
+	DEFINE_FIELD( m_lastSpeed,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_lastAcceleration,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_lastForce,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_restistanceDamping,	FIELD_FLOAT ),
 
 END_DATADESC()
 
@@ -593,21 +593,21 @@ public:
 
 BEGIN_DATADESC( CPhysMotor )
 
-	DEFINE_KEYFIELD( CPhysMotor, m_nameAttach, FIELD_STRING, "attach1" ),
-	DEFINE_FIELD( CPhysMotor, m_attachedObject, FIELD_EHANDLE ),
-	DEFINE_KEYFIELD( CPhysMotor, m_spinUp, FIELD_FLOAT, "spinup" ),
-	DEFINE_KEYFIELD( CPhysMotor, m_additionalAcceleration, FIELD_FLOAT, "addangaccel" ),
-	DEFINE_KEYFIELD( CPhysMotor, m_targetSpeed, FIELD_FLOAT, "speed" ),
-	DEFINE_FIELD( CPhysMotor, m_angularAcceleration, FIELD_FLOAT ),
-	DEFINE_FIELD( CPhysMotor, m_lastTime, FIELD_TIME ),
-	DEFINE_PHYSPTR( CPhysMotor, m_pHinge ),
-	DEFINE_PHYSPTR( CPhysMotor, m_pController ),
+	DEFINE_KEYFIELD( m_nameAttach, FIELD_STRING, "attach1" ),
+	DEFINE_FIELD( m_attachedObject, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_spinUp, FIELD_FLOAT, "spinup" ),
+	DEFINE_KEYFIELD( m_additionalAcceleration, FIELD_FLOAT, "addangaccel" ),
+	DEFINE_KEYFIELD( m_targetSpeed, FIELD_FLOAT, "speed" ),
+	DEFINE_FIELD( m_angularAcceleration, FIELD_FLOAT ),
+	DEFINE_FIELD( m_lastTime, FIELD_TIME ),
+	DEFINE_PHYSPTR( m_pHinge ),
+	DEFINE_PHYSPTR( m_pController ),
 	
-	DEFINE_INPUTFUNC( CPhysMotor, FIELD_FLOAT, "SetSpeed", InputSetTargetSpeed ),
-	DEFINE_INPUTFUNC( CPhysMotor, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CPhysMotor, FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetSpeed", InputSetTargetSpeed ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
 
-	DEFINE_EMBEDDED( CPhysMotor, m_motor ),
+	DEFINE_EMBEDDED( m_motor ),
 
 END_DATADESC()
 
@@ -793,16 +793,16 @@ LINK_ENTITY_TO_CLASS( phys_keepupright, CKeepUpright );
 
 BEGIN_DATADESC( CKeepUpright )
 
-	DEFINE_FIELD( CKeepUpright, m_worldGoalAxis, FIELD_VECTOR ),
-	DEFINE_FIELD( CKeepUpright, m_localTestAxis, FIELD_VECTOR ),
-	DEFINE_PHYSPTR( CKeepUpright, m_pController ),
-	DEFINE_KEYFIELD( CKeepUpright, m_nameAttach, FIELD_STRING, "attach1" ),
-	DEFINE_FIELD( CKeepUpright, m_attachedObject, FIELD_EHANDLE ),
-	DEFINE_KEYFIELD( CKeepUpright, m_angularLimit, FIELD_FLOAT, "angularlimit" ),
-	DEFINE_FIELD( CKeepUpright, m_bActive, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_worldGoalAxis, FIELD_VECTOR ),
+	DEFINE_FIELD( m_localTestAxis, FIELD_VECTOR ),
+	DEFINE_PHYSPTR( m_pController ),
+	DEFINE_KEYFIELD( m_nameAttach, FIELD_STRING, "attach1" ),
+	DEFINE_FIELD( m_attachedObject, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_angularLimit, FIELD_FLOAT, "angularlimit" ),
+	DEFINE_FIELD( m_bActive, FIELD_BOOLEAN ),
 
-	DEFINE_INPUTFUNC( CKeepUpright, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CKeepUpright, FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
 
 END_DATADESC()
 

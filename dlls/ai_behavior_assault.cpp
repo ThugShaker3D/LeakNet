@@ -10,35 +10,35 @@
 
 
 BEGIN_DATADESC( CRallyPoint )
-	DEFINE_KEYFIELD( CRallyPoint, m_AssaultPointName, FIELD_STRING, "assaultpoint" ),
-	DEFINE_KEYFIELD( CRallyPoint, m_RallySequenceName, FIELD_STRING, "rallysequence" ),
-	DEFINE_KEYFIELD( CRallyPoint, m_flAssaultDelay, FIELD_FLOAT, "assaultdelay" ),
-	DEFINE_KEYFIELD( CRallyPoint, m_iPriority, FIELD_INTEGER, "priority" ),
-	DEFINE_FIELD( CRallyPoint, m_IsLocked, FIELD_BOOLEAN ),
+	DEFINE_KEYFIELD( m_AssaultPointName, FIELD_STRING, "assaultpoint" ),
+	DEFINE_KEYFIELD( m_RallySequenceName, FIELD_STRING, "rallysequence" ),
+	DEFINE_KEYFIELD( m_flAssaultDelay, FIELD_FLOAT, "assaultdelay" ),
+	DEFINE_KEYFIELD( m_iPriority, FIELD_INTEGER, "priority" ),
+	DEFINE_FIELD( m_IsLocked, FIELD_BOOLEAN ),
 
-	DEFINE_OUTPUT( CRallyPoint, m_OnArrival, "OnArrival" ),
+	DEFINE_OUTPUT( m_OnArrival, "OnArrival" ),
 END_DATADESC();
 
 BEGIN_DATADESC( CAssaultPoint )
-	DEFINE_KEYFIELD( CAssaultPoint, m_AssaultHintGroup, FIELD_STRING, "assaultgroup" ),
-	DEFINE_KEYFIELD( CAssaultPoint, m_NextAssaultPointName, FIELD_STRING, "nextassaultpoint" ),
-	DEFINE_KEYFIELD( CAssaultPoint, m_flAssaultTimeout, FIELD_FLOAT, "assaulttimeout" ),
+	DEFINE_KEYFIELD( m_AssaultHintGroup, FIELD_STRING, "assaultgroup" ),
+	DEFINE_KEYFIELD( m_NextAssaultPointName, FIELD_STRING, "nextassaultpoint" ),
+	DEFINE_KEYFIELD( m_flAssaultTimeout, FIELD_FLOAT, "assaulttimeout" ),
 
-	DEFINE_OUTPUT( CAssaultPoint, m_OnArrival, "OnArrival" ),
-	DEFINE_OUTPUT( CAssaultPoint, m_OnAssaultClear, "OnAssaultClear" ),
+	DEFINE_OUTPUT( m_OnArrival, "OnArrival" ),
+	DEFINE_OUTPUT( m_OnAssaultClear, "OnAssaultClear" ),
 END_DATADESC();
 
 LINK_ENTITY_TO_CLASS( assault_rallypoint, CRallyPoint );	// just a copy of info_target for now
 LINK_ENTITY_TO_CLASS( assault_assaultpoint, CAssaultPoint ); // has its own class because it needs the entity I/O
 
 BEGIN_DATADESC( CAI_AssaultBehavior )
-	DEFINE_FIELD( CAI_AssaultBehavior, m_hAssaultPoint, FIELD_EHANDLE ),
-	DEFINE_FIELD( CAI_AssaultBehavior, m_hRallyPoint, FIELD_EHANDLE ),
-	DEFINE_EMBEDDED( CAI_AssaultBehavior, m_ShotRegulator ),
-	DEFINE_FIELD( CAI_AssaultBehavior, m_AssaultCue, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_AssaultBehavior, m_ReceivedAssaultCue, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_AssaultBehavior, m_bHitRallyPoint, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_AssaultBehavior, m_bHitAssaultPoint, FIELD_BOOLEAN )
+	DEFINE_FIELD( m_hAssaultPoint, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hRallyPoint, FIELD_EHANDLE ),
+	DEFINE_EMBEDDED( m_ShotRegulator ),
+	DEFINE_FIELD( m_AssaultCue, FIELD_INTEGER ),
+	DEFINE_FIELD( m_ReceivedAssaultCue, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bHitRallyPoint, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bHitAssaultPoint, FIELD_BOOLEAN )
 END_DATADESC();
 
 //-----------------------------------------------------------------------------
@@ -699,10 +699,10 @@ class CAI_AssaultGoal : public CAI_GoalEntity
 };
 
 BEGIN_DATADESC( CAI_AssaultGoal )
-	DEFINE_KEYFIELD( CAI_AssaultGoal, m_RallyPoint, FIELD_STRING, "rallypoint" ),
-	DEFINE_KEYFIELD( CAI_AssaultGoal, m_AssaultCue, FIELD_INTEGER, "AssaultCue" ),
+	DEFINE_KEYFIELD( m_RallyPoint, FIELD_STRING, "rallypoint" ),
+	DEFINE_KEYFIELD( m_AssaultCue, FIELD_INTEGER, "AssaultCue" ),
 
-	DEFINE_INPUTFUNC( CAI_AssaultGoal, FIELD_VOID, "BeginAssault", InputBeginAssault ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "BeginAssault", InputBeginAssault ),
 END_DATADESC();
 
 

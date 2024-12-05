@@ -43,7 +43,7 @@ LINK_ENTITY_TO_CLASS(func_lod, CFunc_LOD);
 //---------------------------------------------------------
 BEGIN_DATADESC( CFunc_LOD )
 
-	DEFINE_FIELD( CFunc_LOD, m_fDisappearDist,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_fDisappearDist,	FIELD_FLOAT ),
 
 END_DATADESC()
 

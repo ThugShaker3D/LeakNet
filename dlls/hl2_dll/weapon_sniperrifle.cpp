@@ -85,8 +85,8 @@ PRECACHE_WEAPON_REGISTER(weapon_sniperrifle);
 
 BEGIN_DATADESC( CWeaponSniperRifle )
 
-	DEFINE_FIELD( CWeaponSniperRifle, m_fNextZoom, FIELD_FLOAT ),
-	DEFINE_FIELD( CWeaponSniperRifle, m_nZoomLevel, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fNextZoom, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nZoomLevel, FIELD_INTEGER ),
 
 END_DATADESC()
 

@@ -76,28 +76,28 @@ ConVar  object_deterioration_time( "object_deterioration_time", "30", 0, "Time i
 
 BEGIN_DATADESC( CBaseObject )
 	// keys 
-	DEFINE_KEYFIELD_NOT_SAVED( CBaseObject, m_bInvulnerable,		FIELD_BOOLEAN, "Invulnerable" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CBaseObject, m_flRepairMultiplier,	FIELD_FLOAT, "RepairMult" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CBaseObject, m_iszUnderAttackSound,	FIELD_STRING, "AttackNotify" ), 
-	DEFINE_KEYFIELD_NOT_SAVED( CBaseObject, m_flMinDisableHealth,	FIELD_FLOAT, "MinDisabledHealth" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CBaseObject, m_SolidToPlayers,		FIELD_INTEGER, "SolidToPlayer" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CBaseObject, m_iszDisabledModel,		FIELD_STRING, "DisabledModel" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CBaseObject, m_bCantDie,				FIELD_BOOLEAN, "CantDie" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_bInvulnerable,		FIELD_BOOLEAN, "Invulnerable" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_flRepairMultiplier,	FIELD_FLOAT, "RepairMult" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_iszUnderAttackSound,	FIELD_STRING, "AttackNotify" ), 
+	DEFINE_KEYFIELD_NOT_SAVED( m_flMinDisableHealth,	FIELD_FLOAT, "MinDisabledHealth" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_SolidToPlayers,		FIELD_INTEGER, "SolidToPlayer" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_iszDisabledModel,		FIELD_STRING, "DisabledModel" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_bCantDie,				FIELD_BOOLEAN, "CantDie" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CBaseObject, FIELD_INTEGER, "SetHealth", InputSetHealth ),
-	DEFINE_INPUTFUNC( CBaseObject, FIELD_INTEGER, "AddHealth", InputAddHealth ),
-	DEFINE_INPUTFUNC( CBaseObject, FIELD_INTEGER, "RemoveHealth", InputRemoveHealth ),
-	DEFINE_INPUTFUNC( CBaseObject, FIELD_INTEGER, "SetMinDisabledHealth", InputSetMinDisabledHealth ),
-	DEFINE_INPUTFUNC( CBaseObject, FIELD_INTEGER, "SetSolidToPlayer", InputSetSolidToPlayer ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetHealth", InputSetHealth ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "AddHealth", InputAddHealth ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "RemoveHealth", InputRemoveHealth ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetMinDisabledHealth", InputSetMinDisabledHealth ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetSolidToPlayer", InputSetSolidToPlayer ),
 
 	// Outputs
-	DEFINE_OUTPUT( CBaseObject, m_OnDestroyed, "OnDestroyed" ),
-	DEFINE_OUTPUT( CBaseObject, m_OnDamaged, "OnDamaged" ),
-	DEFINE_OUTPUT( CBaseObject, m_OnRepaired, "OnRepaired" ),
-	DEFINE_OUTPUT( CBaseObject, m_OnBecomingDisabled, "OnDisabled" ),
-	DEFINE_OUTPUT( CBaseObject, m_OnBecomingReenabled, "OnReenabled" ),
-	DEFINE_OUTPUT( CBaseObject, m_OnObjectHealthChanged, "OnObjectHealthChanged" )
+	DEFINE_OUTPUT( m_OnDestroyed, "OnDestroyed" ),
+	DEFINE_OUTPUT( m_OnDamaged, "OnDamaged" ),
+	DEFINE_OUTPUT( m_OnRepaired, "OnRepaired" ),
+	DEFINE_OUTPUT( m_OnBecomingDisabled, "OnDisabled" ),
+	DEFINE_OUTPUT( m_OnBecomingReenabled, "OnReenabled" ),
+	DEFINE_OUTPUT( m_OnObjectHealthChanged, "OnObjectHealthChanged" )
 END_DATADESC()
 
 

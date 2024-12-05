@@ -139,57 +139,57 @@ public:
 BEGIN_DATADESC( CNPC_BaseTurret )
 
 	//FIELDS
-	DEFINE_FIELD( CNPC_BaseTurret, m_flMaxSpin, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_BaseTurret, m_iSpin, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flMaxSpin, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iSpin, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CNPC_BaseTurret, m_pEyeGlow, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_BaseTurret, m_eyeBrightness, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_BaseTurret, m_iDeployHeight, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_BaseTurret, m_iRetractHeight, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_BaseTurret, m_iMinPitch, FIELD_INTEGER ),
+	DEFINE_FIELD( m_pEyeGlow, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_eyeBrightness, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iDeployHeight, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iRetractHeight, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iMinPitch, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CNPC_BaseTurret, m_fTurnRate, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_BaseTurret, m_iOn, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_BaseTurret, m_fBeserk, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_BaseTurret, m_iAutoStart, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fTurnRate, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iOn, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fBeserk, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iAutoStart, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CNPC_BaseTurret, m_vecLastSight, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CNPC_BaseTurret, m_flLastSight, FIELD_TIME ),
+	DEFINE_FIELD( m_vecLastSight, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_flLastSight, FIELD_TIME ),
 
-	DEFINE_FIELD( CNPC_BaseTurret, m_flStartYaw, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_BaseTurret, m_vecCurAngles, FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_BaseTurret, m_vecGoalAngles, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flStartYaw, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecCurAngles, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecGoalAngles, FIELD_VECTOR ),
 
-	DEFINE_FIELD( CNPC_BaseTurret, m_flPingTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_BaseTurret, m_flSpinUpTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flPingTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flSpinUpTime, FIELD_TIME ),
 
 	//KEYFIELDS
-	DEFINE_KEYFIELD( CNPC_BaseTurret, m_flMaxWait, FIELD_FLOAT, "maxsleep" ),
-	DEFINE_KEYFIELD( CNPC_BaseTurret, m_iOrientation, FIELD_INTEGER, "orientation" ),
-	DEFINE_KEYFIELD( CNPC_BaseTurret, m_iSearchSpeed, FIELD_INTEGER, "searchspeed" ),
-	DEFINE_KEYFIELD( CNPC_BaseTurret, m_iBaseTurnRate, FIELD_INTEGER, "turnrate" ),
+	DEFINE_KEYFIELD( m_flMaxWait, FIELD_FLOAT, "maxsleep" ),
+	DEFINE_KEYFIELD( m_iOrientation, FIELD_INTEGER, "orientation" ),
+	DEFINE_KEYFIELD( m_iSearchSpeed, FIELD_INTEGER, "searchspeed" ),
+	DEFINE_KEYFIELD( m_iBaseTurnRate, FIELD_INTEGER, "turnrate" ),
 	
 	//Use
-	DEFINE_USEFUNC( CNPC_BaseTurret, TurretUse ),
+	DEFINE_USEFUNC( TurretUse ),
 
 	//Thinks
-	DEFINE_THINKFUNC( CNPC_BaseTurret, ActiveThink ),
-	DEFINE_THINKFUNC( CNPC_BaseTurret, SearchThink ),
-	DEFINE_THINKFUNC( CNPC_BaseTurret, AutoSearchThink ),
-	DEFINE_THINKFUNC( CNPC_BaseTurret, TurretDeath ),
-	DEFINE_THINKFUNC( CNPC_BaseTurret, SpinDownCall ),
-	DEFINE_THINKFUNC( CNPC_BaseTurret, SpinUpCall ),
-	DEFINE_THINKFUNC( CNPC_BaseTurret, Deploy ),
-	DEFINE_THINKFUNC( CNPC_BaseTurret, Retire ),
-	DEFINE_THINKFUNC( CNPC_BaseTurret, Initialize ),
+	DEFINE_THINKFUNC( ActiveThink ),
+	DEFINE_THINKFUNC( SearchThink ),
+	DEFINE_THINKFUNC( AutoSearchThink ),
+	DEFINE_THINKFUNC( TurretDeath ),
+	DEFINE_THINKFUNC( SpinDownCall ),
+	DEFINE_THINKFUNC( SpinUpCall ),
+	DEFINE_THINKFUNC( Deploy ),
+	DEFINE_THINKFUNC( Retire ),
+	DEFINE_THINKFUNC( Initialize ),
 
 	//Inputs
-	DEFINE_INPUTFUNC( CNPC_BaseTurret, FIELD_VOID, "Activate",	InputActivate ),
-	DEFINE_INPUTFUNC( CNPC_BaseTurret, FIELD_VOID, "Deactivate",	InputDeactivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate",	InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Deactivate",	InputDeactivate ),
 
 	//Outputs
-	DEFINE_OUTPUT( CNPC_BaseTurret, m_OnActivate,	"OnActivate"),
-	DEFINE_OUTPUT( CNPC_BaseTurret, m_OnDeactivate,	"OnDeactivate"),
+	DEFINE_OUTPUT( m_OnActivate,	"OnActivate"),
+	DEFINE_OUTPUT( m_OnDeactivate,	"OnDeactivate"),
 
 END_DATADESC()
 
@@ -1383,7 +1383,7 @@ public:
 };
 
 BEGIN_DATADESC( CNPC_Sentry )
-	DEFINE_ENTITYFUNC( CNPC_Sentry, SentryTouch ),
+	DEFINE_ENTITYFUNC( SentryTouch ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( monster_sentry, CNPC_Sentry );

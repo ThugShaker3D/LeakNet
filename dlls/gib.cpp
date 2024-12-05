@@ -24,16 +24,16 @@ extern Vector			g_vecAttackDir;		// In globals.cpp
 BEGIN_DATADESC( CGib )
 
 	// gibs are not saved/restored
-//	DEFINE_FIELD( CGib, m_bloodColor, FIELD_INTEGER ),
-//	DEFINE_FIELD( CGib, m_cBloodDecals, FIELD_INTEGER ),
-//	DEFINE_FIELD( CGib, m_material, FIELD_INTEGER ),
-//	DEFINE_FIELD( CGib, m_lifeTime, FIELD_TIME ),
-//	DEFINE_FIELD( CGib, m_pSprite, CSprite ),
+//	DEFINE_FIELD( m_bloodColor, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_cBloodDecals, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_material, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_lifeTime, FIELD_TIME ),
+//	DEFINE_FIELD( m_pSprite, CSprite ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CGib, BounceGibTouch ),
-	DEFINE_FUNCTION( CGib, StickyGibTouch ),
-	DEFINE_FUNCTION( CGib, WaitTillLand ),
+	DEFINE_FUNCTION( BounceGibTouch ),
+	DEFINE_FUNCTION( StickyGibTouch ),
+	DEFINE_FUNCTION( WaitTillLand ),
 
 END_DATADESC()
 

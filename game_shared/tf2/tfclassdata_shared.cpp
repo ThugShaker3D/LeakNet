@@ -9,27 +9,27 @@
 
 BEGIN_PREDICTION_DATA_NO_BASE( PlayerClassCommandoData_t )
 
-	DEFINE_PRED_FIELD( PlayerClassCommandoData_t, m_bCanBullRush, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( PlayerClassCommandoData_t, m_bBullRush, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( PlayerClassCommandoData_t, m_vecBullRushDir, FIELD_VECTOR, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( PlayerClassCommandoData_t, m_vecBullRushViewDir, FIELD_VECTOR, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( PlayerClassCommandoData_t, m_vecBullRushViewGoalDir, FIELD_VECTOR, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( PlayerClassCommandoData_t, m_flBullRushTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( PlayerClassCommandoData_t, m_flDoubleTapForwardTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_bCanBullRush, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_bBullRush, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_vecBullRushDir, FIELD_VECTOR, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_vecBullRushViewDir, FIELD_VECTOR, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_vecBullRushViewGoalDir, FIELD_VECTOR, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flBullRushTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flDoubleTapForwardTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
 
 END_PREDICTION_DATA()
 
 BEGIN_PREDICTION_DATA_NO_BASE( PlayerClassReconData_t )
 
-	DEFINE_FIELD( PlayerClassReconData_t, m_nJumpCount, FIELD_INTEGER ),
-	DEFINE_FIELD( PlayerClassReconData_t, m_flSuppressionJumpTime, FIELD_FLOAT ),
-	DEFINE_FIELD( PlayerClassReconData_t, m_flSuppressionImpactTime, FIELD_FLOAT ),
-	DEFINE_FIELD( PlayerClassReconData_t, m_flActiveJumpTime, FIELD_FLOAT ),
-	DEFINE_FIELD( PlayerClassReconData_t, m_flStickTime, FIELD_FLOAT ),
-	DEFINE_FIELD( PlayerClassReconData_t, m_vecImpactNormal, FIELD_VECTOR ),
-	DEFINE_FIELD( PlayerClassReconData_t, m_flImpactDist, FIELD_FLOAT ),
-	DEFINE_FIELD( PlayerClassReconData_t, m_vecUnstickVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( PlayerClassReconData_t, m_bTrailParticles, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nJumpCount, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flSuppressionJumpTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flSuppressionImpactTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flActiveJumpTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flStickTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecImpactNormal, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flImpactDist, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecUnstickVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_bTrailParticles, FIELD_BOOLEAN ),
 
 END_PREDICTION_DATA()
 

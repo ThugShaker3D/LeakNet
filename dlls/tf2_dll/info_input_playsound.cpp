@@ -50,17 +50,17 @@ private:
 BEGIN_DATADESC( CInfoInputPlaySound )
 
 	// variables
-	DEFINE_KEYFIELD( CInfoInputPlaySound, m_iszSound, FIELD_SOUNDNAME, "Sound" ),
-	DEFINE_KEYFIELD( CInfoInputPlaySound, m_flVolume, FIELD_FLOAT, "Volume" ),
-	DEFINE_KEYFIELD( CInfoInputPlaySound, m_flAttenuation, FIELD_FLOAT, "Attenuation" ),
-	DEFINE_KEYFIELD( CInfoInputPlaySound, m_iszTestVolumeName, FIELD_STRING, "TestVolume" ),
+	DEFINE_KEYFIELD( m_iszSound, FIELD_SOUNDNAME, "Sound" ),
+	DEFINE_KEYFIELD( m_flVolume, FIELD_FLOAT, "Volume" ),
+	DEFINE_KEYFIELD( m_flAttenuation, FIELD_FLOAT, "Attenuation" ),
+	DEFINE_KEYFIELD( m_iszTestVolumeName, FIELD_STRING, "TestVolume" ),
 
 	// inputs
-	DEFINE_INPUTFUNC( CInfoInputPlaySound, FIELD_STRING, "SetSound", InputSetSound ),
-	DEFINE_INPUTFUNC( CInfoInputPlaySound, FIELD_VOID, "PlaySoundToAll", InputPlaySoundToAll ),
-	DEFINE_INPUTFUNC( CInfoInputPlaySound, FIELD_VOID, "PlaySoundToTeam1", InputPlaySoundToTeam1 ),
-	DEFINE_INPUTFUNC( CInfoInputPlaySound, FIELD_VOID, "PlaySoundToTeam2", InputPlaySoundToTeam2 ),
-	DEFINE_INPUTFUNC( CInfoInputPlaySound, FIELD_EHANDLE, "PlaySoundToPlayer", InputPlaySoundToPlayer ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SetSound", InputSetSound ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "PlaySoundToAll", InputPlaySoundToAll ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "PlaySoundToTeam1", InputPlaySoundToTeam1 ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "PlaySoundToTeam2", InputPlaySoundToTeam2 ),
+	DEFINE_INPUTFUNC( FIELD_EHANDLE, "PlaySoundToPlayer", InputPlaySoundToPlayer ),
 
 END_DATADESC()
 

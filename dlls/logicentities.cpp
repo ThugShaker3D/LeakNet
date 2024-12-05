@@ -47,16 +47,16 @@ LINK_ENTITY_TO_CLASS( logic_multicompare, CLogicCompareInteger );
 
 BEGIN_DATADESC( CLogicCompareInteger )
 
-	DEFINE_OUTPUT( CLogicCompareInteger, m_OnEqual, "OnEqual" ),
-	DEFINE_OUTPUT( CLogicCompareInteger, m_OnNotEqual, "OnNotEqual" ),
+	DEFINE_OUTPUT( m_OnEqual, "OnEqual" ),
+	DEFINE_OUTPUT( m_OnNotEqual, "OnNotEqual" ),
 
-	DEFINE_KEYFIELD( CLogicCompareInteger, m_iIntegerValue, FIELD_INTEGER, "IntegerValue" ),
-	DEFINE_KEYFIELD( CLogicCompareInteger, m_iShouldCompareToValue, FIELD_INTEGER, "ShouldComparetoValue" ),
+	DEFINE_KEYFIELD( m_iIntegerValue, FIELD_INTEGER, "IntegerValue" ),
+	DEFINE_KEYFIELD( m_iShouldCompareToValue, FIELD_INTEGER, "ShouldComparetoValue" ),
 
-	DEFINE_FIELD( CLogicCompareInteger, m_AllIntCompares, FIELD_INPUT ),
+	DEFINE_FIELD( m_AllIntCompares, FIELD_INPUT ),
 
-	DEFINE_INPUTFUNC( CLogicCompareInteger, FIELD_INPUT, "InputValue", InputValue ),
-	DEFINE_INPUTFUNC( CLogicCompareInteger, FIELD_INPUT, "CompareValues", InputCompareValues ),
+	DEFINE_INPUTFUNC( FIELD_INPUT, "InputValue", InputValue ),
+	DEFINE_INPUTFUNC( FIELD_INPUT, "CompareValues", InputCompareValues ),
 
 END_DATADESC()
 
@@ -172,26 +172,26 @@ LINK_ENTITY_TO_CLASS( logic_timer, CTimerEntity );
 BEGIN_DATADESC( CTimerEntity )
 
 	// Keys
-	DEFINE_KEYFIELD( CTimerEntity, m_iDisabled, FIELD_INTEGER, "StartDisabled" ),
-	DEFINE_KEYFIELD( CTimerEntity, m_flRefireTime, FIELD_FLOAT, "RefireTime" ),
+	DEFINE_KEYFIELD( m_iDisabled, FIELD_INTEGER, "StartDisabled" ),
+	DEFINE_KEYFIELD( m_flRefireTime, FIELD_FLOAT, "RefireTime" ),
 
-	DEFINE_FIELD( CTimerEntity, m_bUpDownState, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bUpDownState, FIELD_BOOLEAN ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CTimerEntity, FIELD_FLOAT, "RefireTime", InputRefireTime ),
-	DEFINE_INPUTFUNC( CTimerEntity, FIELD_VOID, "FireTimer", InputFireTimer ),
-	DEFINE_INPUTFUNC( CTimerEntity, FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CTimerEntity, FIELD_VOID, "Disable", InputDisable ),
-	DEFINE_INPUTFUNC( CTimerEntity, FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "RefireTime", InputRefireTime ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "FireTimer", InputFireTimer ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
 
-	DEFINE_INPUT( CTimerEntity, m_iUseRandomTime, FIELD_INTEGER, "UseRandomTime" ),
-	DEFINE_INPUT( CTimerEntity, m_flLowerRandomBound, FIELD_FLOAT, "LowerRandomBound" ),
-	DEFINE_INPUT( CTimerEntity, m_flUpperRandomBound, FIELD_FLOAT, "UpperRandomBound" ),
+	DEFINE_INPUT( m_iUseRandomTime, FIELD_INTEGER, "UseRandomTime" ),
+	DEFINE_INPUT( m_flLowerRandomBound, FIELD_FLOAT, "LowerRandomBound" ),
+	DEFINE_INPUT( m_flUpperRandomBound, FIELD_FLOAT, "UpperRandomBound" ),
 
 	// Outputs
-	DEFINE_OUTPUT( CTimerEntity, m_OnTimer, "OnTimer" ),
-	DEFINE_OUTPUT( CTimerEntity, m_OnTimerHigh, "OnTimerHigh" ),
-	DEFINE_OUTPUT( CTimerEntity, m_OnTimerLow, "OnTimerLow" ),
+	DEFINE_OUTPUT( m_OnTimer, "OnTimer" ),
+	DEFINE_OUTPUT( m_OnTimerHigh, "OnTimerHigh" ),
+	DEFINE_OUTPUT( m_OnTimerLow, "OnTimerLow" ),
 
 END_DATADESC()
 
@@ -400,12 +400,12 @@ BEGIN_DATADESC( CLogicLineToEntity )
 
 	// Keys
 	// target is handled in the base class, stored in field m_target
-	DEFINE_KEYFIELD( CLogicLineToEntity, m_SourceName, FIELD_STRING, "source" ),
- 	DEFINE_FIELD( CLogicLineToEntity, m_StartEntity, FIELD_EHANDLE ),
-	DEFINE_FIELD( CLogicLineToEntity, m_EndEntity, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_SourceName, FIELD_STRING, "source" ),
+ 	DEFINE_FIELD( m_StartEntity, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_EndEntity, FIELD_EHANDLE ),
 
 	// Outputs
-	DEFINE_OUTPUT( CLogicLineToEntity, m_Line, "Line" ),
+	DEFINE_OUTPUT( m_Line, "Line" ),
 
 END_DATADESC()
 
@@ -521,14 +521,14 @@ LINK_ENTITY_TO_CLASS(math_remap, CMathRemap);
 
 BEGIN_DATADESC( CMathRemap )
 
-	DEFINE_INPUTFUNC(CMathRemap, FIELD_FLOAT, "InValue", InputValue ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "InValue", InputValue ),
 
-	DEFINE_OUTPUT(CMathRemap, m_OutValue, "OutValue"),
+	DEFINE_OUTPUT(m_OutValue, "OutValue"),
 
-	DEFINE_KEYFIELD(CMathRemap, m_flInMin, FIELD_FLOAT, "in1"),
-	DEFINE_KEYFIELD(CMathRemap, m_flInMax, FIELD_FLOAT, "in2"),
-	DEFINE_KEYFIELD(CMathRemap, m_flOut1, FIELD_FLOAT, "out1"),
-	DEFINE_KEYFIELD(CMathRemap, m_flOut2, FIELD_FLOAT, "out2"),
+	DEFINE_KEYFIELD(m_flInMin, FIELD_FLOAT, "in1"),
+	DEFINE_KEYFIELD(m_flInMax, FIELD_FLOAT, "in2"),
+	DEFINE_KEYFIELD(m_flOut1, FIELD_FLOAT, "out1"),
+	DEFINE_KEYFIELD(m_flOut2, FIELD_FLOAT, "out2"),
 
 END_DATADESC()
 
@@ -617,14 +617,14 @@ LINK_ENTITY_TO_CLASS(math_colorblend, CMathColorBlend);
 
 BEGIN_DATADESC( CMathColorBlend )
 
-	DEFINE_INPUTFUNC(CMathColorBlend, FIELD_FLOAT, "InValue", InputValue ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "InValue", InputValue ),
 
-	DEFINE_OUTPUT(CMathColorBlend, m_OutValue, "OutColor"),
+	DEFINE_OUTPUT(m_OutValue, "OutColor"),
 
-	DEFINE_KEYFIELD(CMathColorBlend, m_flInMin, FIELD_FLOAT, "inmin"),
-	DEFINE_KEYFIELD(CMathColorBlend, m_flInMax, FIELD_FLOAT, "inmax"),
-	DEFINE_KEYFIELD(CMathColorBlend, m_OutColor1, FIELD_COLOR32, "colormin"),
-	DEFINE_KEYFIELD(CMathColorBlend, m_OutColor2, FIELD_COLOR32, "colormax"),
+	DEFINE_KEYFIELD(m_flInMin, FIELD_FLOAT, "inmin"),
+	DEFINE_KEYFIELD(m_flInMax, FIELD_FLOAT, "inmax"),
+	DEFINE_KEYFIELD(m_OutColor1, FIELD_COLOR32, "colormin"),
+	DEFINE_KEYFIELD(m_OutColor2, FIELD_COLOR32, "colormax"),
 
 END_DATADESC()
 
@@ -715,15 +715,15 @@ public:
 
 BEGIN_DATADESC( CEnvGlobal )
 
-	DEFINE_KEYFIELD( CEnvGlobal, m_globalstate, FIELD_STRING, "globalstate" ),
-	DEFINE_FIELD( CEnvGlobal, m_triggermode, FIELD_INTEGER ),
-	DEFINE_KEYFIELD( CEnvGlobal, m_initialstate, FIELD_INTEGER, "initialstate" ),
+	DEFINE_KEYFIELD( m_globalstate, FIELD_STRING, "globalstate" ),
+	DEFINE_FIELD( m_triggermode, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_initialstate, FIELD_INTEGER, "initialstate" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CEnvGlobal, FIELD_VOID, "TurnOn",	InputTurnOn ),
-	DEFINE_INPUTFUNC( CEnvGlobal, FIELD_VOID, "TurnOff", InputTurnOff ),
-	DEFINE_INPUTFUNC( CEnvGlobal, FIELD_VOID, "Remove",	InputRemove ),
-	DEFINE_INPUTFUNC( CEnvGlobal, FIELD_VOID, "Toggle",	InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn",	InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Remove",	InputRemove ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle",	InputToggle ),
 
 END_DATADESC()
 
@@ -900,17 +900,17 @@ public:
 BEGIN_DATADESC( CMultiSource )
 
 	//!!!BUGBUG FIX
-	DEFINE_ARRAY( CMultiSource, m_rgEntities, FIELD_EHANDLE, MS_MAX_TARGETS ),
-	DEFINE_ARRAY( CMultiSource, m_rgTriggered, FIELD_INTEGER, MS_MAX_TARGETS ),
-	DEFINE_FIELD( CMultiSource, m_iTotal, FIELD_INTEGER ),
+	DEFINE_ARRAY( m_rgEntities, FIELD_EHANDLE, MS_MAX_TARGETS ),
+	DEFINE_ARRAY( m_rgTriggered, FIELD_INTEGER, MS_MAX_TARGETS ),
+	DEFINE_FIELD( m_iTotal, FIELD_INTEGER ),
 
-	DEFINE_KEYFIELD( CMultiSource, m_globalstate, FIELD_STRING, "globalstate" ),
+	DEFINE_KEYFIELD( m_globalstate, FIELD_STRING, "globalstate" ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CMultiSource, Register ),
+	DEFINE_FUNCTION( Register ),
 
 	// Outputs
-	DEFINE_OUTPUT(CMultiSource, m_OnTrigger, "OnTrigger"),
+	DEFINE_OUTPUT(m_OnTrigger, "OnTrigger"),
 
 END_DATADESC()
 
@@ -1098,24 +1098,24 @@ LINK_ENTITY_TO_CLASS(math_counter, CMathCounter);
 
 BEGIN_DATADESC( CMathCounter )
 
-	DEFINE_FIELD(CMathCounter, m_bHitMax, FIELD_BOOLEAN),
-	DEFINE_FIELD(CMathCounter, m_bHitMin, FIELD_BOOLEAN),
+	DEFINE_FIELD(m_bHitMax, FIELD_BOOLEAN),
+	DEFINE_FIELD(m_bHitMin, FIELD_BOOLEAN),
 
 	// Keys
-	DEFINE_KEYFIELD(CMathCounter, m_flMin, FIELD_FLOAT, "min"),
-	DEFINE_KEYFIELD(CMathCounter, m_flMax, FIELD_FLOAT, "max"),
+	DEFINE_KEYFIELD(m_flMin, FIELD_FLOAT, "min"),
+	DEFINE_KEYFIELD(m_flMax, FIELD_FLOAT, "max"),
 
 	// Inputs
-	DEFINE_INPUTFUNC(CMathCounter, FIELD_FLOAT, "Add", InputAdd),
-	DEFINE_INPUTFUNC(CMathCounter, FIELD_FLOAT, "Divide", InputDivide),
-	DEFINE_INPUTFUNC(CMathCounter, FIELD_FLOAT, "Multiply", InputMultiply),
-	DEFINE_INPUTFUNC(CMathCounter, FIELD_FLOAT, "SetValue", InputSetValue),
-	DEFINE_INPUTFUNC(CMathCounter, FIELD_FLOAT, "Subtract", InputSubtract),
+	DEFINE_INPUTFUNC(FIELD_FLOAT, "Add", InputAdd),
+	DEFINE_INPUTFUNC(FIELD_FLOAT, "Divide", InputDivide),
+	DEFINE_INPUTFUNC(FIELD_FLOAT, "Multiply", InputMultiply),
+	DEFINE_INPUTFUNC(FIELD_FLOAT, "SetValue", InputSetValue),
+	DEFINE_INPUTFUNC(FIELD_FLOAT, "Subtract", InputSubtract),
 
 	// Outputs
-	DEFINE_OUTPUT(CMathCounter, m_OutValue, "OutValue"),
-	DEFINE_OUTPUT(CMathCounter, m_OnHitMin, "OnHitMin"),
-	DEFINE_OUTPUT(CMathCounter, m_OnHitMax, "OnHitMax"),
+	DEFINE_OUTPUT(m_OutValue, "OutValue"),
+	DEFINE_OUTPUT(m_OnHitMin, "OnHitMin"),
+	DEFINE_OUTPUT(m_OnHitMax, "OnHitMax"),
 
 END_DATADESC()
 
@@ -1310,49 +1310,49 @@ LINK_ENTITY_TO_CLASS(logic_case, CLogicCase);
 BEGIN_DATADESC( CLogicCase )
 
 // Silence, Classcheck!
-//	DEFINE_ARRAY( CLogicCase, m_nCase, FIELD_STRING, MAX_LOGIC_CASES ),
+//	DEFINE_ARRAY( m_nCase, FIELD_STRING, MAX_LOGIC_CASES ),
 
 	// Keys
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[0], FIELD_STRING, "Case01"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[1], FIELD_STRING, "Case02"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[2], FIELD_STRING, "Case03"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[3], FIELD_STRING, "Case04"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[4], FIELD_STRING, "Case05"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[5], FIELD_STRING, "Case06"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[6], FIELD_STRING, "Case07"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[7], FIELD_STRING, "Case08"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[8], FIELD_STRING, "Case09"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[9], FIELD_STRING, "Case10"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[10], FIELD_STRING, "Case11"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[11], FIELD_STRING, "Case12"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[12], FIELD_STRING, "Case13"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[13], FIELD_STRING, "Case14"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[14], FIELD_STRING, "Case15"),
-	DEFINE_KEYFIELD(CLogicCase, m_nCase[15], FIELD_STRING, "Case16"),
+	DEFINE_KEYFIELD(m_nCase[0], FIELD_STRING, "Case01"),
+	DEFINE_KEYFIELD(m_nCase[1], FIELD_STRING, "Case02"),
+	DEFINE_KEYFIELD(m_nCase[2], FIELD_STRING, "Case03"),
+	DEFINE_KEYFIELD(m_nCase[3], FIELD_STRING, "Case04"),
+	DEFINE_KEYFIELD(m_nCase[4], FIELD_STRING, "Case05"),
+	DEFINE_KEYFIELD(m_nCase[5], FIELD_STRING, "Case06"),
+	DEFINE_KEYFIELD(m_nCase[6], FIELD_STRING, "Case07"),
+	DEFINE_KEYFIELD(m_nCase[7], FIELD_STRING, "Case08"),
+	DEFINE_KEYFIELD(m_nCase[8], FIELD_STRING, "Case09"),
+	DEFINE_KEYFIELD(m_nCase[9], FIELD_STRING, "Case10"),
+	DEFINE_KEYFIELD(m_nCase[10], FIELD_STRING, "Case11"),
+	DEFINE_KEYFIELD(m_nCase[11], FIELD_STRING, "Case12"),
+	DEFINE_KEYFIELD(m_nCase[12], FIELD_STRING, "Case13"),
+	DEFINE_KEYFIELD(m_nCase[13], FIELD_STRING, "Case14"),
+	DEFINE_KEYFIELD(m_nCase[14], FIELD_STRING, "Case15"),
+	DEFINE_KEYFIELD(m_nCase[15], FIELD_STRING, "Case16"),
 
 	// Inputs
-	DEFINE_INPUTFUNC(CLogicCase, FIELD_INPUT, "InValue", InputValue),
-	DEFINE_INPUTFUNC(CLogicCase, FIELD_VOID, "PickRandom", InputPickRandom),
+	DEFINE_INPUTFUNC(FIELD_INPUT, "InValue", InputValue),
+	DEFINE_INPUTFUNC(FIELD_VOID, "PickRandom", InputPickRandom),
 
 	// Outputs
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[0], "OnCase01"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[1], "OnCase02"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[2], "OnCase03"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[3], "OnCase04"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[4], "OnCase05"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[5], "OnCase06"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[6], "OnCase07"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[7], "OnCase08"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[8], "OnCase09"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[9], "OnCase10"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[10], "OnCase11"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[11], "OnCase12"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[12], "OnCase13"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[13], "OnCase14"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[14], "OnCase15"),
-	DEFINE_OUTPUT(CLogicCase, m_OnCase[15], "OnCase16"),
+	DEFINE_OUTPUT(m_OnCase[0], "OnCase01"),
+	DEFINE_OUTPUT(m_OnCase[1], "OnCase02"),
+	DEFINE_OUTPUT(m_OnCase[2], "OnCase03"),
+	DEFINE_OUTPUT(m_OnCase[3], "OnCase04"),
+	DEFINE_OUTPUT(m_OnCase[4], "OnCase05"),
+	DEFINE_OUTPUT(m_OnCase[5], "OnCase06"),
+	DEFINE_OUTPUT(m_OnCase[6], "OnCase07"),
+	DEFINE_OUTPUT(m_OnCase[7], "OnCase08"),
+	DEFINE_OUTPUT(m_OnCase[8], "OnCase09"),
+	DEFINE_OUTPUT(m_OnCase[9], "OnCase10"),
+	DEFINE_OUTPUT(m_OnCase[10], "OnCase11"),
+	DEFINE_OUTPUT(m_OnCase[11], "OnCase12"),
+	DEFINE_OUTPUT(m_OnCase[12], "OnCase13"),
+	DEFINE_OUTPUT(m_OnCase[13], "OnCase14"),
+	DEFINE_OUTPUT(m_OnCase[14], "OnCase15"),
+	DEFINE_OUTPUT(m_OnCase[15], "OnCase16"),
 
-	DEFINE_OUTPUT(CLogicCase, m_OnDefault, "OnDefault"),
+	DEFINE_OUTPUT(m_OnDefault, "OnDefault"),
 
 END_DATADESC()
 
@@ -1469,20 +1469,20 @@ LINK_ENTITY_TO_CLASS(logic_compare, CLogicCompare);
 BEGIN_DATADESC( CLogicCompare )
 
 	// Keys
-	DEFINE_KEYFIELD(CLogicCompare, m_flCompareValue, FIELD_FLOAT, "CompareValue"),
-	DEFINE_KEYFIELD(CLogicCompare, m_flInValue, FIELD_FLOAT, "InitialValue"),
+	DEFINE_KEYFIELD(m_flCompareValue, FIELD_FLOAT, "CompareValue"),
+	DEFINE_KEYFIELD(m_flInValue, FIELD_FLOAT, "InitialValue"),
 
 	// Inputs
-	DEFINE_INPUTFUNC(CLogicCompare, FIELD_FLOAT, "SetValue", InputSetValue),
-	DEFINE_INPUTFUNC(CLogicCompare, FIELD_FLOAT, "SetValueCompare", InputSetValueCompare),
-	DEFINE_INPUTFUNC(CLogicCompare, FIELD_FLOAT, "SetCompareValue", InputSetCompareValue),
-	DEFINE_INPUTFUNC(CLogicCompare, FIELD_VOID, "Compare", InputCompare),
+	DEFINE_INPUTFUNC(FIELD_FLOAT, "SetValue", InputSetValue),
+	DEFINE_INPUTFUNC(FIELD_FLOAT, "SetValueCompare", InputSetValueCompare),
+	DEFINE_INPUTFUNC(FIELD_FLOAT, "SetCompareValue", InputSetCompareValue),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Compare", InputCompare),
 
 	// Outputs
-	DEFINE_OUTPUT(CLogicCompare, m_OnEqualTo, "OnEqualTo"),
-	DEFINE_OUTPUT(CLogicCompare, m_OnNotEqualTo, "OnNotEqualTo"),
-	DEFINE_OUTPUT(CLogicCompare, m_OnGreaterThan, "OnGreaterThan"),
-	DEFINE_OUTPUT(CLogicCompare, m_OnLessThan, "OnLessThan"),
+	DEFINE_OUTPUT(m_OnEqualTo, "OnEqualTo"),
+	DEFINE_OUTPUT(m_OnNotEqualTo, "OnNotEqualTo"),
+	DEFINE_OUTPUT(m_OnGreaterThan, "OnGreaterThan"),
+	DEFINE_OUTPUT(m_OnLessThan, "OnLessThan"),
 
 END_DATADESC()
 
@@ -1582,16 +1582,16 @@ LINK_ENTITY_TO_CLASS(logic_branch, CLogicBranch);
 BEGIN_DATADESC( CLogicBranch )
 
 	// Keys
-	DEFINE_KEYFIELD(CLogicBranch, m_bInValue, FIELD_BOOLEAN, "InitialValue"),
+	DEFINE_KEYFIELD(m_bInValue, FIELD_BOOLEAN, "InitialValue"),
 
 	// Inputs
-	DEFINE_INPUT(CLogicBranch, m_bInValue, FIELD_BOOLEAN, "SetValue"),
-	DEFINE_INPUTFUNC(CLogicBranch, FIELD_BOOLEAN, "SetValueTest", InputSetValueTest),
-	DEFINE_INPUTFUNC(CLogicBranch, FIELD_VOID, "Test", InputTest),
+	DEFINE_INPUT(m_bInValue, FIELD_BOOLEAN, "SetValue"),
+	DEFINE_INPUTFUNC(FIELD_BOOLEAN, "SetValueTest", InputSetValueTest),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Test", InputTest),
 
 	// Outputs
-	DEFINE_OUTPUT(CLogicBranch, m_OnTrue, "OnTrue"),
-	DEFINE_OUTPUT(CLogicBranch, m_OnFalse, "OnFalse"),
+	DEFINE_OUTPUT(m_OnTrue, "OnTrue"),
+	DEFINE_OUTPUT(m_OnFalse, "OnFalse"),
 
 END_DATADESC()
 
@@ -1653,7 +1653,7 @@ LINK_ENTITY_TO_CLASS(logic_autosave, CLogicAutosave);
 
 BEGIN_DATADESC( CLogicAutosave )
 	// Inputs
-	DEFINE_INPUTFUNC( CLogicAutosave, FIELD_VOID, "Save", InputSave ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Save", InputSave ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------

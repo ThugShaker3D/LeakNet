@@ -18,7 +18,7 @@ LINK_ENTITY_TO_CLASS( func_door_weldable, CWeldableDoor );
 BEGIN_DATADESC( CWeldableDoor )
 
 	// keys 
-	DEFINE_KEYFIELD( CWeldableDoor, m_iszWeldPoints, FIELD_STRING, "weldpoints" ),
+	DEFINE_KEYFIELD( m_iszWeldPoints, FIELD_STRING, "weldpoints" ),
 
 END_DATADESC()
 

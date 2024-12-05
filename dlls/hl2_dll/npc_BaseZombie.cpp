@@ -176,20 +176,20 @@ int ZOMBIE_AE_POUND         = 22; // pounding walls/doors/obstacles
 //=========================================================
 BEGIN_DATADESC( CNPC_BaseZombie )
 
-	DEFINE_SOUNDPATCH( CNPC_BaseZombie, m_pMoanSound ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_fIsTorso, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_fIsHeadless, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_flNextFlinch, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_bHeadShot, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_flBurnDamage, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_flBurnDamageResetTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_hPhysicsEnt, FIELD_EHANDLE ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_flNextMoanSound, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_flNextSwat, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_flNextSwatScan, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_crabHealth, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_flMoanPitch, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_BaseZombie, m_iMoanSound, FIELD_INTEGER ),
+	DEFINE_SOUNDPATCH( m_pMoanSound ),
+	DEFINE_FIELD( m_fIsTorso, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fIsHeadless, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flNextFlinch, FIELD_TIME ),
+	DEFINE_FIELD( m_bHeadShot, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flBurnDamage, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flBurnDamageResetTime, FIELD_TIME ),
+	DEFINE_FIELD( m_hPhysicsEnt, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_flNextMoanSound, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextSwat, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextSwatScan, FIELD_TIME ),
+	DEFINE_FIELD( m_crabHealth, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flMoanPitch, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iMoanSound, FIELD_INTEGER ),
 
 END_DATADESC()
 

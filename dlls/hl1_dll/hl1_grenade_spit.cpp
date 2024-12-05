@@ -26,8 +26,8 @@ ConVar sk_bullsquid_dmg_spit ( "sk_bullsquid_dmg_spit", "0" );
 BEGIN_DATADESC( CGrenadeSpit )
 
 	// Function pointers
-	DEFINE_FUNCTION( CGrenadeSpit, SpitThink ),
-	DEFINE_FUNCTION( CGrenadeSpit, GrenadeSpitTouch ),
+	DEFINE_FUNCTION( SpitThink ),
+	DEFINE_FUNCTION( GrenadeSpitTouch ),
 
 END_DATADESC()
 

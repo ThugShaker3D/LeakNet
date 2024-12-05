@@ -27,24 +27,24 @@ extern ConVar    sk_plr_dmg_grenade;
 // Global Savedata for friction modifier
 BEGIN_DATADESC( CBaseGrenade )
 	//					nextGrenade
-	DEFINE_FIELD( CBaseGrenade, m_hOwner, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hOwner, FIELD_EHANDLE ),
 	//					m_fRegisteredSound ???
-	DEFINE_FIELD( CBaseGrenade, m_bIsLive, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseGrenade, m_DmgRadius, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseGrenade, m_flDetonateTime, FIELD_TIME ),
-	DEFINE_FIELD( CBaseGrenade, m_flDamage, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseGrenade, m_iszBounceSound, FIELD_STRING ),
+	DEFINE_FIELD( m_bIsLive, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_DmgRadius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDetonateTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flDamage, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iszBounceSound, FIELD_STRING ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CBaseGrenade, Smoke ),
-	DEFINE_FUNCTION( CBaseGrenade, BounceTouch ),
-	DEFINE_FUNCTION( CBaseGrenade, SlideTouch ),
-	DEFINE_FUNCTION( CBaseGrenade, ExplodeTouch ),
-	DEFINE_FUNCTION( CBaseGrenade, DangerSoundThink ),
-	DEFINE_FUNCTION( CBaseGrenade, PreDetonate ),
-	DEFINE_FUNCTION( CBaseGrenade, Detonate ),
-	DEFINE_FUNCTION( CBaseGrenade, DetonateUse ),
-	DEFINE_FUNCTION( CBaseGrenade, TumbleThink ),
+	DEFINE_FUNCTION( Smoke ),
+	DEFINE_FUNCTION( BounceTouch ),
+	DEFINE_FUNCTION( SlideTouch ),
+	DEFINE_FUNCTION( ExplodeTouch ),
+	DEFINE_FUNCTION( DangerSoundThink ),
+	DEFINE_FUNCTION( PreDetonate ),
+	DEFINE_FUNCTION( Detonate ),
+	DEFINE_FUNCTION( DetonateUse ),
+	DEFINE_FUNCTION( TumbleThink ),
 
 END_DATADESC()
 
@@ -88,17 +88,17 @@ LINK_ENTITY_TO_CLASS( grenade, CBaseGrenade );
 
 BEGIN_PREDICTION_DATA( CBaseGrenade  )
 
-	DEFINE_PRED_FIELD( CBaseGrenade, m_hOwner, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CBaseGrenade, m_bIsLive, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CBaseGrenade, m_DmgRadius, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
-//	DEFINE_PRED_FIELD_TOL( CBaseGrenade, m_flDetonateTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),
-	DEFINE_PRED_FIELD( CBaseGrenade, m_flDamage, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_hOwner, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_bIsLive, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_DmgRadius, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
+//	DEFINE_PRED_FIELD_TOL( m_flDetonateTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),
+	DEFINE_PRED_FIELD( m_flDamage, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
 
-	DEFINE_PRED_FIELD_TOL( CBaseGrenade, m_vecVelocity, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 0.5f ),
-	DEFINE_PRED_FIELD_TOL( CBaseGrenade, m_flNextAttack, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),
+	DEFINE_PRED_FIELD_TOL( m_vecVelocity, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 0.5f ),
+	DEFINE_PRED_FIELD_TOL( m_flNextAttack, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),
 
-//	DEFINE_FIELD( CBaseGrenade, m_fRegisteredSound, FIELD_BOOLEAN ),
-//	DEFINE_FIELD( CBaseGrenade, m_iszBounceSound, FIELD_STRING ),
+//	DEFINE_FIELD( m_fRegisteredSound, FIELD_BOOLEAN ),
+//	DEFINE_FIELD( m_iszBounceSound, FIELD_STRING ),
 
 END_PREDICTION_DATA()
 

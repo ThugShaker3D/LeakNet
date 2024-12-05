@@ -56,22 +56,22 @@ LINK_ENTITY_TO_CLASS(point_anglesensor, CPointAngleSensor);
 BEGIN_DATADESC(CPointAngleSensor)
 
 	// Keys
-	DEFINE_KEYFIELD(CPointAngleSensor, m_nLookAtName, FIELD_STRING, "lookatname"),
-	DEFINE_FIELD(CPointAngleSensor, m_hTargetEntity, FIELD_EHANDLE),
-	DEFINE_FIELD(CPointAngleSensor, m_hLookAtEntity, FIELD_EHANDLE),
-	DEFINE_KEYFIELD(CPointAngleSensor, m_flDuration, FIELD_FLOAT, "duration"),
-	DEFINE_FIELD(CPointAngleSensor, m_flDotTolerance, FIELD_FLOAT),
-	DEFINE_FIELD(CPointAngleSensor, m_flFacingTime, FIELD_TIME),
-	DEFINE_FIELD(CPointAngleSensor, m_bFired, FIELD_BOOLEAN),
+	DEFINE_KEYFIELD(m_nLookAtName, FIELD_STRING, "lookatname"),
+	DEFINE_FIELD(m_hTargetEntity, FIELD_EHANDLE),
+	DEFINE_FIELD(m_hLookAtEntity, FIELD_EHANDLE),
+	DEFINE_KEYFIELD(m_flDuration, FIELD_FLOAT, "duration"),
+	DEFINE_FIELD(m_flDotTolerance, FIELD_FLOAT),
+	DEFINE_FIELD(m_flFacingTime, FIELD_TIME),
+	DEFINE_FIELD(m_bFired, FIELD_BOOLEAN),
 
 	// Outputs
-	DEFINE_OUTPUT(CPointAngleSensor, m_OnFacingLookat, "OnFacingLookat"),
-	DEFINE_OUTPUT(CPointAngleSensor, m_OnNotFacingLookat, "OnNotFacingLookat"),
-	DEFINE_OUTPUT(CPointAngleSensor, m_TargetDir, "TargetDir"),
+	DEFINE_OUTPUT(m_OnFacingLookat, "OnFacingLookat"),
+	DEFINE_OUTPUT(m_OnNotFacingLookat, "OnNotFacingLookat"),
+	DEFINE_OUTPUT(m_TargetDir, "TargetDir"),
 
 	// Inputs
-	DEFINE_INPUTFUNC(CPointAngleSensor, FIELD_VOID, "Test", InputTest),
-	DEFINE_INPUTFUNC(CPointAngleSensor, FIELD_STRING, "SetTargetEntity", InputSetTargetEntity),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Test", InputTest),
+	DEFINE_INPUTFUNC(FIELD_STRING, "SetTargetEntity", InputSetTargetEntity),
 
 END_DATADESC()
 

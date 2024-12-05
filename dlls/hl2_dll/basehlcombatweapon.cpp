@@ -183,10 +183,10 @@ END_SEND_TABLE()
 //=========================================================
 BEGIN_DATADESC( CHLSelectFireMachineGun )
 
-	DEFINE_FIELD( CHLSelectFireMachineGun, m_iBurstSize, FIELD_INTEGER ),
-	DEFINE_FIELD( CHLSelectFireMachineGun, m_iFireMode, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iBurstSize, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iFireMode, FIELD_INTEGER ),
 	// Function pinters
-	DEFINE_FUNCTION( CHLSelectFireMachineGun, BurstThink ),
+	DEFINE_FUNCTION( BurstThink ),
 
 END_DATADESC()
 

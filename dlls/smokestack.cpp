@@ -42,40 +42,40 @@ LINK_ENTITY_TO_CLASS( env_smokestack, CSmokeStack );
 //Save/restore
 
 BEGIN_SIMPLE_DATADESC( CSmokeStackLightInfo )
-	DEFINE_FIELD( CSmokeStackLightInfo,		m_vPos,			FIELD_POSITION_VECTOR	),
-	DEFINE_FIELD( CSmokeStackLightInfo,		m_vColor,		FIELD_VECTOR	),
-	DEFINE_FIELD( CSmokeStackLightInfo,		m_flIntensity,	FIELD_FLOAT	),
+	DEFINE_FIELD( m_vPos,			FIELD_POSITION_VECTOR	),
+	DEFINE_FIELD( m_vColor,			FIELD_VECTOR	),
+	DEFINE_FIELD( m_flIntensity,	FIELD_FLOAT	),
 END_DATADESC()
 
 BEGIN_DATADESC( CSmokeStack )
 
 	//Keyvalue fields
-	DEFINE_KEYFIELD( CSmokeStack, m_StartSize,		FIELD_FLOAT,	"StartSize" ),
-	DEFINE_KEYFIELD( CSmokeStack, m_EndSize,		FIELD_FLOAT,	"EndSize" ),
-	DEFINE_KEYFIELD( CSmokeStack, m_InitialState,	FIELD_BOOLEAN,	"InitialState" ),
-	DEFINE_KEYFIELD( CSmokeStack, m_flBaseSpread,	FIELD_FLOAT,	"BaseSpread" ),
-	DEFINE_KEYFIELD( CSmokeStack, m_flTwist,		FIELD_FLOAT,	"Twist" ),
-	DEFINE_KEYFIELD( CSmokeStack, m_DirLightColor,	FIELD_VECTOR,	"DirLightColor" ),
-	DEFINE_KEYFIELD( CSmokeStack, m_DirLightSource, FIELD_INTEGER,	"DirLightSource" ),
+	DEFINE_KEYFIELD( m_StartSize,		FIELD_FLOAT,	"StartSize" ),
+	DEFINE_KEYFIELD( m_EndSize,			FIELD_FLOAT,	"EndSize" ),
+	DEFINE_KEYFIELD( m_InitialState,	FIELD_BOOLEAN,	"InitialState" ),
+	DEFINE_KEYFIELD( m_flBaseSpread,	FIELD_FLOAT,	"BaseSpread" ),
+	DEFINE_KEYFIELD( m_flTwist,			FIELD_FLOAT,	"Twist" ),
+	DEFINE_KEYFIELD( m_DirLightColor,	FIELD_VECTOR,	"DirLightColor" ),
+	DEFINE_KEYFIELD( m_DirLightSource,	FIELD_INTEGER,	"DirLightSource" ),
 
-	DEFINE_KEYFIELD( CSmokeStack, m_WindAngle, FIELD_INTEGER,	"WindAngle" ),
-	DEFINE_KEYFIELD( CSmokeStack, m_WindSpeed, FIELD_INTEGER,	"WindSpeed" ),
+	DEFINE_KEYFIELD( m_WindAngle, FIELD_INTEGER,	"WindAngle" ),
+	DEFINE_KEYFIELD( m_WindSpeed, FIELD_INTEGER,	"WindSpeed" ),
 
 	//Regular fields
-	DEFINE_FIELD( CSmokeStack,	m_nLights,	FIELD_INTEGER ),
-	DEFINE_FIELD( CSmokeStack,	m_vWind,	FIELD_VECTOR ),
-	DEFINE_FIELD( CSmokeStack,	m_bEmit,	FIELD_INTEGER ),
-	DEFINE_EMBEDDED_AUTO_ARRAY( CSmokeStack, m_Lights ),
+	DEFINE_FIELD( m_nLights,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_vWind,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_bEmit,		FIELD_INTEGER ),
+	DEFINE_EMBEDDED_AUTO_ARRAY( m_Lights ),
 
 	// Inputs
-	DEFINE_INPUT( CSmokeStack, m_JetLength, FIELD_FLOAT, "JetLength" ),
-	DEFINE_INPUT( CSmokeStack, m_SpreadSpeed, FIELD_FLOAT, "SpreadSpeed" ),
-	DEFINE_INPUT( CSmokeStack, m_Speed, FIELD_FLOAT, "Speed" ),
-	DEFINE_INPUT( CSmokeStack, m_Rate, FIELD_FLOAT, "Rate" ),
+	DEFINE_INPUT( m_JetLength, FIELD_FLOAT, "JetLength" ),
+	DEFINE_INPUT( m_SpreadSpeed, FIELD_FLOAT, "SpreadSpeed" ),
+	DEFINE_INPUT( m_Speed, FIELD_FLOAT, "Speed" ),
+	DEFINE_INPUT( m_Rate, FIELD_FLOAT, "Rate" ),
 
-	DEFINE_INPUTFUNC( CSmokeStack, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CSmokeStack, FIELD_VOID, "TurnOff", InputTurnOff ),
-	DEFINE_INPUTFUNC( CSmokeStack, FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
 
 END_DATADESC()
 

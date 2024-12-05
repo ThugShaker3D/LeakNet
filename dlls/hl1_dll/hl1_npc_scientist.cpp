@@ -74,9 +74,9 @@ LINK_ENTITY_TO_CLASS( monster_scientist, CNPC_Scientist );
 // Save/Restore
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_Scientist )
-	DEFINE_FIELD( CNPC_Scientist, m_flFearTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Scientist, m_flHealTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Scientist, m_flPainTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flFearTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flHealTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flPainTime, FIELD_TIME ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------
@@ -886,10 +886,10 @@ LINK_ENTITY_TO_CLASS( monster_sitting_scientist, CNPC_SittingScientist );
 // Save/Restore
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_SittingScientist )
-	DEFINE_FIELD( CNPC_SittingScientist, m_iHeadTurn, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_SittingScientist, m_flResponseDelay, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iHeadTurn, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flResponseDelay, FIELD_FLOAT ),
 
-	DEFINE_THINKFUNC( CNPC_SittingScientist, SittingThink ),
+	DEFINE_THINKFUNC( SittingThink ),
 END_DATADESC()
 
 

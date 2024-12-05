@@ -26,7 +26,7 @@ LINK_ENTITY_TO_CLASS( shieldbeam_node, CShieldBeamNode );
 
 BEGIN_DATADESC( CShieldBeamNode )
 
-	DEFINE_FIELD( CShieldBeamNode, m_pNextNode,			FIELD_CLASSPTR	),
+	DEFINE_FIELD( m_pNextNode,			FIELD_CLASSPTR	),
 
 END_DATADESC()
 
@@ -114,23 +114,23 @@ CShieldBeamNode* CShieldBeam::GetNewNode( void )
 
 BEGIN_DATADESC( CShieldBeam )
 
-	DEFINE_FIELD( CShieldBeam, m_hHead,				FIELD_EHANDLE ),
-	DEFINE_FIELD( CShieldBeam, m_nHeadAttachment,	FIELD_INTEGER ),
-	DEFINE_FIELD( CShieldBeam, m_hTail,				FIELD_EHANDLE ),
-	DEFINE_FIELD( CShieldBeam, m_vTailOffset,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_hHead,				FIELD_EHANDLE ),
+	DEFINE_FIELD( m_nHeadAttachment,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_hTail,				FIELD_EHANDLE ),
+	DEFINE_FIELD( m_vTailOffset,		FIELD_VECTOR ),
 
-	DEFINE_FIELD( CShieldBeam, m_fSpeed,			FIELD_FLOAT ),
-	DEFINE_FIELD( CShieldBeam, m_pBeamNode,			FIELD_CLASSPTR ),
-	DEFINE_FIELD( CShieldBeam, m_fNextNodeTime,		FIELD_FLOAT ),
-	DEFINE_FIELD( CShieldBeam, m_bKillBeam,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CShieldBeam, m_bReachedTail,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CShieldBeam, m_fBrightness,		FIELD_FLOAT ),
-	DEFINE_FIELD( CShieldBeam, m_fNoise,			FIELD_FLOAT ),
-	DEFINE_FIELD( CShieldBeam, m_vInitialVelocity,	FIELD_VECTOR ),
-	DEFINE_FIELD( CShieldBeam, m_pBeam,				FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_fSpeed,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_pBeamNode,			FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_fNextNodeTime,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_bKillBeam,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bReachedTail,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fBrightness,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_fNoise,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_vInitialVelocity,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_pBeam,				FIELD_CLASSPTR ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CShieldBeam, ShieldBeamThink ),
+	DEFINE_FUNCTION( ShieldBeamThink ),
 
 END_DATADESC()
 
