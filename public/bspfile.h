@@ -59,7 +59,7 @@
 #endif
 #define	MAX_MAP_ENTSTRING	(256*1024)
 
-#define	MAX_MAP_TEXINFO		12288
+#define	MAX_MAP_TEXINFO		24576 // 12288
 #define MAX_MAP_TEXDATA		2048
 
 #define MIN_MAP_DISP_POWER		2	// Minimum and maximum power a displacement can be.
