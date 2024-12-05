@@ -10,6 +10,7 @@
 #if defined( CLIENT_DLL )
 #include "iprediction.h"
 #include "prediction.h"
+extern ConVar cl_oldvmbob;
 #else
 #include "vguiscreen.h"
 #endif
@@ -370,6 +371,11 @@ void CBaseViewModel::CalcViewModelView( CBasePlayer *owner, const Vector& eyePos
 //-----------------------------------------------------------------------------
 void CBaseViewModel::CalcViewModelLag( Vector& origin, QAngle& angles, QAngle& original_angles )
 {
+#if defined( CLIENT_DLL )
+	if( cl_oldvmbob.GetBool() )
+		return;
+#endif
+
 	// Calculate our drift
 	Vector	forward;
 	AngleVectors( angles, &forward, NULL, NULL );

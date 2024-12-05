@@ -144,7 +144,7 @@ void CBaseHLCombatWeapon::WeaponIdle( void )
 float	g_lateralBob;
 float	g_verticalBob;
 
-static ConVar	cl_oldvmbob( "cl_oldvmbob", "0" );
+ConVar	cl_oldvmbob( "cl_oldvmbob", "0" );
 
 static ConVar	cl_bobcycle( "cl_bobcycle","0.8" );
 static ConVar	cl_bob( "cl_bob","0.002" );
