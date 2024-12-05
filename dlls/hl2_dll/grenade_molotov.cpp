@@ -213,7 +213,7 @@ void CGrenade_Molotov::Detonate( void )
 	UTIL_DecalTrace( &trace, "BeerSplash" );
 #endif // MOLOTOV_EXPLOSION
 
-	CSoundEnt::InsertSound ( SOUND_DANGER, GetAbsOrigin(), BASEGRENADE_EXPLOSION_VOLUME, 3.0 );
+	CSoundEnt::InsertSound ( SOUND_DANGER, GetAbsOrigin(), sk_molotov_radius.GetInt(), 3.0 );
 
 #ifdef MOLOTOV_EXPLOSION
 	RadiusDamage( CTakeDamageInfo( this, pOwner, m_flDamage, DMG_BLAST ), GetAbsOrigin(), m_DmgRadius, CLASS_NONE, NULL );
