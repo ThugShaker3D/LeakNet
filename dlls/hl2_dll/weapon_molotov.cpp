@@ -152,11 +152,17 @@ void CWeaponMolotov::Operator_HandleAnimEvent( animevent_t *pEvent, CBaseCombatC
 			// If owner has a hand, set position to the hand bone position
 			Vector launchPos;
 			int iBIndex = pNPC->LookupBone("Bip01 R Hand");
+
+			// Check if we have a biped right hand
+			if( iBIndex == -1 )
+				iBIndex = pNPC->LookupBone("ValveBiped.Bip01_R_Hand");
+
 			if (iBIndex != -1) 
 			{
 				Vector origin;
 				QAngle angles;
 				pNPC->GetBonePosition( iBIndex, launchPos, angles);
+				launchPos.y += 10.0f; // put it a bit forward
 			}
 			// Otherwise just set to in front of the owner
 			else 
