@@ -482,16 +482,25 @@ void CHL2_Player::Spawn(void)
 {
 //	SetModel( "models/player.mdl" );
 //	SetModel( "models/player/male_03.mdl" );
-	
+
 	// VXP: Maybe it's a hack
 	const char *szModelName = NULL;
 	szModelName = engine->InfoKeyValue( engine->GetInfoKeyBuffer( this->edict() ), "model" );
-
+	bool bValidModel = true;
 	int modelIndex = modelinfo->GetModelIndex( szModelName );
 
-	if ( ( modelIndex == -1 ) || ( Q_strcmp( szModelName, "" ) == 0 ) )
+	if( !Q_strcmp( szModelName, "" ) || Q_strstr( szModelName, "models/player" ) == NULL )
+		bValidModel = false;
+
+	if( !bValidModel )
 	{
 		szModelName = "models/player.mdl";
+	}
+	else
+	{
+		// Precache the non-standard playermodel
+		if( modelIndex == -1 )
+			engine->PrecacheModel( szModelName );
 	}
 
 #ifdef _DEBUG
