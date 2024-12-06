@@ -28,7 +28,7 @@
 #include "soundflags.h"
 #include "filesystem_engine.h"
 #include "igame.h"
-#include "dinput.h"
+#include "in_dinput.h"
 #include "con_nprint.h"
 #include "vgui_DebugSystemPanel.h"
 #include "tier0/vprof.h"

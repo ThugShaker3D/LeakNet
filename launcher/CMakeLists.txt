@@ -67,8 +67,5 @@ target_link_libraries(
 	"$<${IS_WINDOWS}:wsock32.lib>"
 	"$<${IS_WINDOWS}:odbc32.lib>"
 	"$<${IS_WINDOWS}:odbccp32.lib>"
-
-	#"$<${IS_WINDOWS}:${SRCDIR}/dx8sdk/lib/dinput8.lib>"
-	#"$<${IS_WINDOWS}:${SRCDIR}/dx8sdk/lib/ddraw.lib>"
 )
 

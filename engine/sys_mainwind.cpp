@@ -31,7 +31,7 @@
 #include "cdll_int.h"
 #include "vgui_int.h"
 #include "sound.h"
-#include "dinput.h"
+#include "in_dinput.h"
 #include "conprint.h"
 #include "utllinkedlist.h"
 #include "tier0/vcrmode.h"

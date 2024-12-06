@@ -28,29 +28,31 @@ BEGIN_SRC( SHADERAPIDX8_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/dx8sdk/include/d3d8.h"
-			"${SRCDIR}/dx8sdk/include/d3d8caps.h"
-			"${SRCDIR}/dx8sdk/include/d3d8types.h"
-			"${SRCDIR}/dx8sdk/include/d3dx8.h"
-			"${SRCDIR}/dx8sdk/include/d3dx8core.h"
-			"${SRCDIR}/dx8sdk/include/d3dx8effect.h"
-			"${SRCDIR}/dx8sdk/include/d3dx8math.h"
-			"${SRCDIR}/dx8sdk/include/d3dx8mesh.h"
-			"${SRCDIR}/dx8sdk/include/d3dx8shape.h"
-			"${SRCDIR}/dx8sdk/include/d3dx8tex.h"
-
-			#"${SRCDIR}/dx9sdk/include/d3d9.h"
-			#"${SRCDIR}/dx9sdk/include/d3d9caps.h"
-			#"${SRCDIR}/dx9sdk/include/d3d9types.h"
-			#"${SRCDIR}/dx9sdk/include/d3dx9.h"
-			#"${SRCDIR}/dx9sdk/include/d3dx9anim.h"
-			#"${SRCDIR}/dx9sdk/include/d3dx9core.h"
-			#"${SRCDIR}/dx9sdk/include/d3dx9effect.h"
-			#"${SRCDIR}/dx9sdk/include/d3dx9math.h"
-			#"${SRCDIR}/dx9sdk/include/d3dx9mesh.h"
-			#"${SRCDIR}/dx9sdk/include/d3dx9shader.h"
-			#"${SRCDIR}/dx9sdk/include/d3dx9shape.h"
-			#"${SRCDIR}/dx9sdk/include/d3dx9tex.h"
+			"${SRCDIR}/dx9sdk/include/D3DX10.h"
+			"${SRCDIR}/dx9sdk/include/D3DX10core.h"
+			"${SRCDIR}/dx9sdk/include/D3DX10math.h"
+			"${SRCDIR}/dx9sdk/include/D3DX10math.inl"
+			"${SRCDIR}/dx9sdk/include/D3DX10mesh.h"
+			"${SRCDIR}/dx9sdk/include/D3DX10tex.h"
+			"${SRCDIR}/dx9sdk/include/D3DX11.h"
+			"${SRCDIR}/dx9sdk/include/D3DX11async.h"
+			"${SRCDIR}/dx9sdk/include/D3DX11core.h"
+			"${SRCDIR}/dx9sdk/include/D3DX11tex.h"
+			"${SRCDIR}/dx9sdk/include/D3DX_DXGIFormatConvert.inl"
+			"${SRCDIR}/dx9sdk/include/d3dx10async.h"
+			"${SRCDIR}/dx9sdk/include/d3dx9.h"
+			"${SRCDIR}/dx9sdk/include/d3dx9anim.h"
+			"${SRCDIR}/dx9sdk/include/d3dx9core.h"
+			"${SRCDIR}/dx9sdk/include/d3dx9effect.h"
+			"${SRCDIR}/dx9sdk/include/d3dx9math.h"
+			"${SRCDIR}/dx9sdk/include/d3dx9math.inl"
+			"${SRCDIR}/dx9sdk/include/d3dx9mesh.h"
+			"${SRCDIR}/dx9sdk/include/d3dx9shader.h"
+			"${SRCDIR}/dx9sdk/include/d3dx9shape.h"
+			"${SRCDIR}/dx9sdk/include/d3dx9tex.h"
+			"${SRCDIR}/dx9sdk/include/d3dx9xof.h"
+			"${SRCDIR}/dx9sdk/include/rmxfguid.h"
+			"${SRCDIR}/dx9sdk/include/rmxftmpl.h"
 
 			"${SRCDIR}/utils/scenemanager/workspace.h"
 
@@ -69,9 +71,6 @@ BEGIN_SRC( SHADERAPIDX8_HEADER_FILES "Header Files" )
 			"TransitionTable.h"
 			"vertexdecl.h"
 			"vertexshaderdx8.h"
-
-			"${SRCDIR}/dx8sdk/include/d3dx8math.inl"
-			"${SRCDIR}/dx9sdk/include/d3dx9math.inl"
 		#}
 	)
 END_SRC( SHADERAPIDX8_HEADER_FILES "Header Files" )
@@ -109,8 +108,6 @@ target_link_libraries(
 	"$<${IS_WINDOWS}:odbc32>"
 	"$<${IS_WINDOWS}:odbccp32>"
 
-	#"${SRCDIR}/dx9sdk/lib/d3d9.lib"
-	#"${SRCDIR}/dx9sdk/lib/d3dx9.lib"
 	d3d9 # Windows SDK
 	$<$<CONFIG:Release>:${SRCDIR}/dx9sdk/native/release/lib/x86/d3dx9.lib>
 	$<$<CONFIG:Debug>:${SRCDIR}/dx9sdk/native/debug/lib/x86/d3dx9d.lib>

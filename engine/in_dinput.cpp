@@ -9,11 +9,11 @@
 #include <windows.h>
 #include "tier0/dbg.h"
 #define DIRECTINPUT_VERSION 0x0800
-#include "..\dx8sdk\include\dinput.h"
+#include "dinput.h"
 #include "iengine.h"
 #include "ivideomode.h"
 #include "keydefs.h"
-#include "dinput.h"
+#include "in_dinput.h"
 #include "tier0/vcrmode.h"
 //#define USE_DI_MOUSE
 //#define USE_DI_KEYBOARD

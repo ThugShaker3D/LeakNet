@@ -68,7 +68,7 @@ BEGIN_SRC( ENGINE_SOURCE_FILES "Source Files" )
 			"debug_leafvis.cpp" # Precomp: glquake.h
 			"decals.cpp"
 			"decal_clip.cpp"
-			"$<$<NOT:${IS_DEDICATED}>:dinput.cpp>" # !DEDICATED
+			"$<$<NOT:${IS_DEDICATED}>:in_dinput.cpp>" # !DEDICATED
 			"disp.cpp" # Precomp: glquake.h
 			"$<$<NOT:${IS_DEDICATED}>:dispbuild.cpp>" # !DEDICATED
 			"dispchain.cpp" # Precomp: glquake.h
@@ -528,7 +528,7 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"decal_clip.h"
 			"decal_private.h"
 			"demo.h"
-			"dinput.h"
+			"in_dinput.h"
 			"disp.h"
 			"dispbuild.h"
 			"dispchain.h"
@@ -711,11 +711,11 @@ target_link_libraries(
 	engine PRIVATE
 
 	"$<${IS_WINDOWS}:dinput8>"
+	"$<${IS_WINDOWS}:dsound>"
+	"$<${IS_WINDOWS}:dxguid>"
+
 	"$<${IS_WINDOWS}:winmm>"
 	"$<${IS_WINDOWS}:wsock32>"
-
-	"$<${IS_WINDOWS}:${SRCDIR}/dx8sdk/lib/dsound.lib>"
-	"$<${IS_WINDOWS}:${SRCDIR}/dx8sdk/lib/dxguid.lib>"
 
 	"$<${IS_WINDOWS}:${LIBCOMMON}/s3tc.lib>"
 
