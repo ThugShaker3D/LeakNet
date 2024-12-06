@@ -139,7 +139,7 @@ hudelement_hidden_t sHudHiddenArray[] =
 	{ "CHudAmmo", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD | HIDEHUD_NEEDSUIT },
 	{ "CHudSecondaryAmmo", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD | HIDEHUD_NEEDSUIT },
 	{ "CHudZoom", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD | HIDEHUD_NEEDSUIT },
-	{ "CHUDQuickInfo", 0 },
+	{ "CHUDQuickInfo", HIDEHUD_CROSSHAIR },
 
 	// TF2 hud elements
 	{ "CHudResources", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD },
@@ -160,7 +160,7 @@ hudelement_hidden_t sHudHiddenArray[] =
 	{ "CHudAmmoSecondary", HIDEHUD_HEALTH | HIDEHUD_PLAYERDEAD },
 
 	{ "CHudVehicle", HIDEHUD_PLAYERDEAD },
-	{ "CHudCrosshair", HIDEHUD_PLAYERDEAD },
+	{ "CHudCrosshair", HIDEHUD_PLAYERDEAD | HIDEHUD_CROSSHAIR },
 	{ "CHudWeapon", HIDEHUD_PLAYERDEAD | HIDEHUD_WEAPONS },
 	{ "CHudProgressBar", HIDEHUD_PLAYERDEAD | HIDEHUD_WEAPONS },
 	

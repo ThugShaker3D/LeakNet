@@ -227,6 +227,7 @@ public:
 	virtual void			ViewPunch( const QAngle &angleOffset );
 	void					ViewPunchReset( float tolerance = 0 );
 	void					ShowViewModel(bool bShow);
+	void					ShowCrosshair(bool bShow);
 
 	// View model prediction setup
 	void					CalcPlayerView( Vector& eyeOrigin, QAngle& eyeAngles, float& fov );

@@ -257,15 +257,23 @@ void CBaseServerVehicle::SetPassenger( int nRole, CBasePlayer *pPassenger )
 	// Baseclass only handles vehicles with a single passenger
 	Assert( nRole == VEHICLE_DRIVER ); 
 	
+	CBasePlayer *pPlayer = ToBasePlayer( pPassenger );
+
 	// IVehicle is clearing the driver
 	if ( pPassenger != NULL )
 	{
 		GetDrivableVehicle()->EnterVehicle( pPassenger );
+
+		if( pPlayer )
+			pPlayer->ShowCrosshair( false );
 	}
 	else
 	{
 		GetDrivableVehicle()->ExitVehicle( nRole );
 	//	GetDrivableVehicle()->SetVehicleEntryAnim( false );
+
+		if( pPlayer )
+			pPlayer->ShowCrosshair( true );
 	}
 }
 	

@@ -4371,7 +4371,12 @@ void CBasePlayer::LeaveVehicle( const Vector &vecExitPoint, const QAngle &vecExi
 	m_hVehicle = NULL;
 	pVehicle->SetPassenger(nRole, NULL);
 
-	Weapon_Switch( m_hLastWeapon.Get() );
+	// Re-deploy our weapon
+	if ( IsAlive() )
+	{
+		Weapon_Switch( m_hLastWeapon.Get() );
+		ShowCrosshair( true );
+	}
 }
 
 
@@ -5331,6 +5336,22 @@ bool CBasePlayer::RemovePlayerItem( CBaseCombatWeapon *pItem )
 void CBasePlayer::ShowViewModel(bool bShow)
 {
 	m_Local.m_bDrawViewmodel = bShow;
+}
+
+//-----------------------------------------------------------------------------
+// Purpose:
+// Input  : bDraw -
+//-----------------------------------------------------------------------------
+void CBasePlayer::ShowCrosshair( bool bShow )
+{
+	if ( bShow )
+	{
+		m_Local.m_iHideHUD &= ~HIDEHUD_CROSSHAIR;
+	}
+	else
+	{
+		m_Local.m_iHideHUD |= HIDEHUD_CROSSHAIR;
+	}
 }
 
 //-----------------------------------------------------------------------------

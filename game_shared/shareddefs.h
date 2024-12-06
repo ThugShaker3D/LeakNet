@@ -60,6 +60,7 @@
 #define HIDEHUD_NEEDSUIT	( 1<<5 )	// Hide when the local player doesn't have the HEV suit
 #define HIDEHUD_MISCSTATUS	( 1<<6 )	// Hide miscellaneous status elements (trains, pickup history, death notices, etc)
 #define HIDEHUD_CHAT		( 1<<7 )	// Hide all communication elements (saytext, voice icon, etc)
+#define HIDEHUD_CROSSHAIR	( 1<<8 )	// Hide crosshairs
 
 //===================================================================================================================
 // Player Defines
