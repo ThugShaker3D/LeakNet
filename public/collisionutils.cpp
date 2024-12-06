@@ -820,7 +820,7 @@ float IntersectAABoxSweptTriangle( const Vector &boxStart, const Vector &boxEnd,
 	for( int i = 0; i < 3; i++ )
 	{
 		if( triNormal[i] > 0.1f && triNormal[i] < 0.9 )
-			_asm int 3;
+			DebuggerBreak();
 	}
 #endif
 

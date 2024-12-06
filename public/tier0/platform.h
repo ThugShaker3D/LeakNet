@@ -183,9 +183,9 @@ typedef void *HINSTANCE;
 
 // Used to step into the debugger
 #if defined( _WIN32 )
-#define  DebuggerBreak()  __debugbreak() //__asm { int 3 }
+#define  DebuggerBreak()  __debugbreak()
 #elif defined( _LINUX )
-#define  DebuggerBreak()  raise( SIGTRAP ) //__asm__ __volatile__( "int $3;" );
+#define  DebuggerBreak()  raise( SIGTRAP )
 #endif // _LINUX
 
 

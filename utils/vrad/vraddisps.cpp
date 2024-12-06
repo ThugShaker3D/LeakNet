@@ -1527,7 +1527,7 @@ bool CVRadDispMgr::BuildDispSamples( lightinfo_t *pLightInfo, facelight_t *pFace
 	if ( ( bUMajor && ( height > width ) ) || 
 		 ( !bUMajor && ( width > height ) ) )
 	{
-		_asm int 3;
+		DebuggerBreak();
 		width = pLightInfo->face->m_LightmapTextureSizeInLuxels[1]+1;
 		height = pLightInfo->face->m_LightmapTextureSizeInLuxels[0]+1;
 	}
@@ -1674,7 +1674,7 @@ bool CVRadDispMgr::BuildDispLuxels( lightinfo_t *pLightInfo, facelight_t *pFaceL
 	if ( ( bUMajor && ( height > width ) ) || 
 		 ( !bUMajor && ( width > height ) ) )
 	{
-		_asm int 3;
+		DebuggerBreak();
 		width = pLightInfo->face->m_LightmapTextureSizeInLuxels[1]+1;
 		height = pLightInfo->face->m_LightmapTextureSizeInLuxels[0]+1;
 	}
