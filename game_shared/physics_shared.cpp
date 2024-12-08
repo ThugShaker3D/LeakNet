@@ -67,13 +67,8 @@ ConVar phys_rolling_drag( "phys_rolling_drag", "1", FCVAR_REPLICATED );
 //			&maxs - 
 // Output : CPhysCollide
 //-----------------------------------------------------------------------------
-CPhysCollide *PhysCreateBbox( const Vector &minsIn, const Vector &maxsIn )
+CPhysCollide *PhysCreateBbox( const Vector &mins, const Vector &maxs )
 {
-	// VXP: FIXME: This is definitely a hack, but it works
-	float radius = 2.0 - DIST_EPSILON;
-	Vector mins = minsIn + Vector(radius, radius, radius);
-	Vector maxs = maxsIn - Vector(radius, radius, radius);
-
 	// VPHYSICS caches/cleans up these
 	CPhysCollide *pResult = physcollision->BBoxToCollide( mins, maxs );
 
