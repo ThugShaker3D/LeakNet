@@ -626,6 +626,11 @@ int CNPC_MetroPolice::SelectSchedule( void )
 						return SCHED_METROPOLICE_DRAW_PISTOL;
 					}
 
+					if( HasCondition( COND_TOO_CLOSE_TO_ATTACK ) )
+					{
+						return SCHED_BACK_AWAY_FROM_ENEMY;
+					}
+
 					if( HasCondition( COND_CAN_RANGE_ATTACK1 ) )
 					{
 						if( ( m_LastShootSlot != SQUAD_SLOT_POLICE_ATTACK_PISTOL1 ||
@@ -666,6 +671,11 @@ int CNPC_MetroPolice::SelectSchedule( void )
 					else if( !HasCondition( COND_SEE_ENEMY ) && flEnemyDist <= 512 )
 					{
 						return SCHED_METROPOLICE_OVERWATCH_LOS;
+					}
+					// If you can swing, do it!
+					else if( HasCondition( COND_CAN_MELEE_ATTACK1 ) )
+					{
+						return SCHED_MELEE_ATTACK1;
 					}
 					else
 					{
@@ -1298,8 +1308,9 @@ DEFINE_SCHEDULE
 	"		TASK_SET_TOLERANCE_DISTANCE		24"
 	"		TASK_GET_PATH_TO_ENEMY			0"
 //	"		TASK_RUN_PATH_TIMED				1"	
-	"		TASK_RUN_PATH_WITHIN_DIST		512"
-//	"		TASK_WAIT_FOR_MOVEMENT			0"
+	"		TASK_RUN_PATH				0"
+	"		TASK_WAIT_FOR_MOVEMENT			0"
+	"		TASK_FACE_ENEMY				0"
 	"	"
 	"	Interrupts"
 	"		COND_NEW_ENEMY"
