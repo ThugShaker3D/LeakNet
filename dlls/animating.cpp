@@ -1568,12 +1568,21 @@ void CBaseAnimating::InitBoneControllers ( void ) // FIXME: rename
 
 	int i;
 
-	for (i = 0; i < pStudioHdr->numbonecontrollers; i++)
+	// UAVXP: player.mdl from HL1 has 5 bonecontrollers,
+	// which caused assert in CBaseAnimating::SetBoneController.
+	// On the other hand, other models could have less than 4 bonecontrollers,
+	// so I think this below would be the best solution.
+	int numbonecontrollers = min(pStudioHdr->numbonecontrollers, NUM_BONECTRLS);
+
+	// UAVXP: Do the same thing for poseparameters, just in case.
+	int numposeparameters = min(pStudioHdr->numposeparameters, NUM_POSEPAREMETERS);
+
+	for (i = 0; i < numbonecontrollers; i++)
 	{
 		SetBoneController( i, 0.0 );
 	}
 
-	for (i = 0; i < pStudioHdr->numposeparameters; i++)
+	for (i = 0; i < numposeparameters; i++)
 	{
 		SetPoseParameter( i, 0.0 );
 	}
