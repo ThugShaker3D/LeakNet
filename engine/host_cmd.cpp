@@ -1578,7 +1578,6 @@ static ConCommand killserver("killserver", Host_KillServer_f);
 static ConCommand status("status", Host_Status_f);
 static ConCommand quit("quit", Host_Quit_f);
 static ConCommand cmd_exit("exit", Host_Quit_f);
-static ConCommand quti("quti", Host_Quit_f);
 static ConCommand _restart("_restart", Host_Quit_Restart_f );
 
 #ifndef SWDS
