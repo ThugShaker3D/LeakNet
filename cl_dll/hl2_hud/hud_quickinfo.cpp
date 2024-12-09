@@ -25,6 +25,8 @@
 
 #define	HEALTH_WARNING_THRESHOLD	25
 
+extern ConVar crosshair;
+
 //static ConVar	hud_quickinfo( "hud_quickinfo", "0", FCVAR_ARCHIVE );
 static ConVar	hud_quickinfo( "hud_quickinfo", "1", FCVAR_ARCHIVE );
 
@@ -154,6 +156,9 @@ Draw
 
 bool CHUDQuickInfo::ShouldDraw( void )
 {
+	if( !crosshair.GetBool() )
+		return false;
+
 	return ( CHudElement::ShouldDraw() && hud_quickinfo.GetInt() );
 }
 
