@@ -6,6 +6,7 @@
 //=============================================================================
 
 #include "stdafx.h"
+#include <direct.h>
 #include <shlobj.h>
 #include "EditGameConfigs.h"
 #include "worldcraft.h"
@@ -76,7 +77,7 @@ BEGIN_MESSAGE_MAP(COPTConfigs, CPropertyPage)
 	ON_BN_CLICKED(IDC_GDFILE_EDIT, OnGdfileEdit)
 	ON_BN_CLICKED(IDC_GDFILE_REMOVE, OnGdfileRemove)
 	ON_CBN_SELCHANGE(IDC_CONFIGURATIONS, OnSelchangeConfigurations)
-	ON_BN_CLICKED(IDC_BROWSEMAPDIR, OnBrowsemapdir)
+	ON_BN_CLICKED(IDC_BROWSEMAPDIR, OnBrowseMapDir)
 	ON_BN_CLICKED(IDC_BROWSEGAMEDIR, OnBrowseGameDir)
 	ON_BN_CLICKED(IDC_BROWSEGAMEEXEDIR, OnBrowseGameExeDir)
 	ON_BN_CLICKED(IDC_BROWSEMODDIR, OnBrowseModDir)
@@ -485,24 +486,15 @@ BOOL COPTConfigs::OnApply(void)
 //			*pszDirectory - 
 // Output : Returns TRUE on success, FALSE on failure.
 //-----------------------------------------------------------------------------
-BOOL COPTConfigs::BrowseForFolder(char *pszTitle, char *pszDirectory)
+BOOL COPTConfigs::BrowseForFolder(const char *pszTitle, char *pszDirectory, size_t nOutSize)
 {
-	char szTmp[MAX_PATH];
+	CFolderPickerDialog dlg( NULL, OFN_HIDEREADONLY, this );
+	dlg.m_ofn.lpstrTitle = pszTitle;
 
-	BROWSEINFO bi;
-	memset(&bi, 0, sizeof bi);
-	bi.hwndOwner = m_hWnd;
-	bi.pszDisplayName = szTmp;
-	bi.lpszTitle = pszTitle;
-	bi.ulFlags = BIF_RETURNONLYFSDIRS;
-
-	LPITEMIDLIST idl = SHBrowseForFolder(&bi);
-
-	if(idl == NULL)
+	if(dlg.DoModal() == IDCANCEL)
 		return FALSE;
 
-	SHGetPathFromIDList(idl, pszDirectory);
-	CoTaskMemFree(idl);
+	Q_strncpy( pszDirectory, dlg.GetPathName().GetString(), nOutSize );
 
 	return TRUE;
 }
@@ -550,7 +542,7 @@ void COPTConfigs::OnBrowseCordonTexture(void)
 void COPTConfigs::OnBrowseGameDir(void)
 {
 	char szTmp[MAX_PATH];
-	if (!BrowseForFolder("Select Game Directory", szTmp))
+	if (!BrowseForFolder("Select Game Directory", szTmp, sizeof(szTmp)) )
 	{
 		return;
 	}
@@ -564,7 +556,7 @@ void COPTConfigs::OnBrowseGameDir(void)
 void COPTConfigs::OnBrowseGameExeDir(void)
 {
 	char szTmp[MAX_PATH];
-	if (!BrowseForFolder("Select Game Executable Directory", szTmp))
+	if (!BrowseForFolder("Select Game Executable Directory", szTmp, sizeof(szTmp)) )
 	{
 		return;
 	}
@@ -578,7 +570,7 @@ void COPTConfigs::OnBrowseGameExeDir(void)
 void COPTConfigs::OnBrowseModDir(void)
 {
 	char szTmp[MAX_PATH];
-	if (!BrowseForFolder("Select Mod Directory", szTmp))
+	if (!BrowseForFolder("Select Mod Directory", szTmp, sizeof(szTmp)) )
 	{
 		return;
 	}
@@ -589,10 +581,12 @@ void COPTConfigs::OnBrowseModDir(void)
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void COPTConfigs::OnBrowsemapdir(void)
+void COPTConfigs::OnBrowseMapDir(void)
 {
 	char szTmp[MAX_PATH];
-	if(!BrowseForFolder("Select Map Directory", szTmp))
+	if(!BrowseForFolder("Select Map Directory", szTmp, sizeof(szTmp)) )
+	{
 		return;
+	}
 	m_cMapDir.SetWindowText(szTmp);
 }

@@ -289,24 +289,15 @@ void COPTTextures::OnAddtexfile2()
 //			*pszDirectory - 
 // Output : Returns TRUE on success, FALSE on failure.
 //-----------------------------------------------------------------------------
-BOOL COPTTextures::BrowseForFolder( char *pszTitle, char *pszDirectory )
+BOOL COPTTextures::BrowseForFolder( const char *pszTitle, char *pszDirectory, size_t nOutSize )
 {
-	char szTmp[MAX_PATH];
+	CFolderPickerDialog dlg( NULL, OFN_HIDEREADONLY, this );
+	dlg.m_ofn.lpstrTitle = pszTitle;
 
-	BROWSEINFO bi;
-	memset( &bi, 0, sizeof( bi ) );
-	bi.hwndOwner = m_hWnd;
-	bi.pszDisplayName = szTmp;
-	bi.lpszTitle = pszTitle;
-	bi.ulFlags = BIF_RETURNONLYFSDIRS;
-
-	LPITEMIDLIST idl = SHBrowseForFolder( &bi );
-
-	if( idl == NULL )
+	if(dlg.DoModal() == IDCANCEL)
 		return FALSE;
 
-	SHGetPathFromIDList( idl, pszDirectory );
-	CoTaskMemFree( idl );
+	Q_strncpy( pszDirectory, dlg.GetPathName().GetString(), nOutSize );
 
 	return TRUE;
 }
@@ -399,7 +390,7 @@ void COPTTextures::OnMaterialExcludeAdd( void )
 	// get the directory path to exclude
 	//
 	char szTmp[MAX_PATH];
-	if( !BrowseForFolder( "Select Game Executable Directory", szTmp ) )
+	if( !BrowseForFolder( "Select Game Executable Directory", szTmp, sizeof( szTmp ) ) )
 		return;
 
 	// strip off the material directory
