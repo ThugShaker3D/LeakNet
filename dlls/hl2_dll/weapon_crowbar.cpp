@@ -42,6 +42,7 @@ public:
 	float		GetDamageForActivity( Activity hitActivity );
 
 	void		SecondaryAttack( void )	{	return;	}
+	DECLARE_ACTTABLE();
 };
 
 IMPLEMENT_SERVERCLASS_ST(CWeaponCrowbar, DT_WeaponCrowbar)
@@ -49,6 +50,13 @@ END_SEND_TABLE()
 
 LINK_ENTITY_TO_CLASS( weapon_crowbar, CWeaponCrowbar );
 PRECACHE_WEAPON_REGISTER( weapon_crowbar );
+
+acttable_t CWeaponCrowbar::m_acttable[] =
+{
+        { ACT_MELEE_ATTACK1, ACT_MELEE_ATTACK_SWING, true },
+};
+
+IMPLEMENT_ACTTABLE(CWeaponCrowbar);
 
 //-----------------------------------------------------------------------------
 // Constructor

@@ -43,6 +43,7 @@ public:
 
 	void		AddViewKick( void );
 	float		GetDamageForActivity( Activity hitActivity );
+	DECLARE_ACTTABLE();
 };
 
 IMPLEMENT_SERVERCLASS_ST(CWeaponIceAxe, DT_WeaponIceAxe)
@@ -50,6 +51,13 @@ END_SEND_TABLE()
 
 LINK_ENTITY_TO_CLASS( weapon_iceaxe, CWeaponIceAxe );
 PRECACHE_WEAPON_REGISTER( weapon_iceaxe );
+
+acttable_t CWeaponIceAxe::m_acttable[] =
+{
+        { ACT_MELEE_ATTACK1, ACT_MELEE_ATTACK_SWING, true },
+};
+
+IMPLEMENT_ACTTABLE(CWeaponIceAxe);
 
 //-----------------------------------------------------------------------------
 // Constructor
