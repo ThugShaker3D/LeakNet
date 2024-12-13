@@ -278,6 +278,8 @@ private:
 	Dar<VPANEL> _popupList;			// list of panels that have their own win32 window
 	HICON _currentCursor;
 
+	CUtlVector< CUtlSymbol > m_CustomFontFileNames;
+
 	Dar<HtmlWindow *> _htmlWindows;
 
 	OSVERSIONINFO m_WindowsVersion;
@@ -684,6 +686,13 @@ void CWin32Surface::Shutdown()
 
 	// free the fonts
 	FontManager().ClearAllFonts();
+
+	// release any custom font files
+	{for (int i = 0; i < m_CustomFontFileNames.Count(); i++)
+	{
+		::RemoveFontResource(m_CustomFontFileNames[i].String());
+	}}
+	m_CustomFontFileNames.RemoveAll();
 
 	// ensure we don't try and process windows messages during Shutdown
 	staticSurfaceAvailable = false;
@@ -2852,12 +2861,7 @@ bool CWin32Surface::AddCustomFontFile(const char *fontFileName)
 //	char fullPath[ MAX_PATH ];
 	char *fullPath = (char *)_alloca(filesystem()->GetLocalPathLen(fontFileName) + 1);
 	filesystem()->GetLocalPath(fontFileName, fullPath);
-#ifdef LATER
-	if ( m_WindowsVersion.dwMajorVersion >= 5 )
-	{
-		return (::AddFontResourceEx( fullpath, FR_PRIVATE, 0 ) > 0 );
-	}
-#endif
+	m_CustomFontFileNames.AddToTail( fontFileName );
 	return (::AddFontResource(fullPath) > 0);
 }
 
