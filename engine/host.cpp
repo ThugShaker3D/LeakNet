@@ -426,6 +426,7 @@ void Host_ReadConfiguration( void )
 
 	Key_SetBinding ( K_ESCAPE, "cancelselect" );
 	// Make sure console key is always bound
+	Key_SetBinding( '~', "toggleconsole" );
 	Key_SetBinding( '`', "toggleconsole" );
 	g_bConfigCfgExecuted = true;
 }

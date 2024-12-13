@@ -20,6 +20,8 @@
 extern	char		*keybindings[256];
 extern	int			key_repeats[256];
 
+extern	int			toggleconsole_key;
+
 void		Key_Event (int key, bool down);
 void		Key_ClearStates (void);
 

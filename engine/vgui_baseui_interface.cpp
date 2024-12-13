@@ -546,7 +546,7 @@ bool CBaseUI::IsInBackgroundLevel()
 int CBaseUI::Key_Event(int down, int keynum, const char *pszCurrentBinding)
 {
 	// let the engine handle the console keys
-	if (keynum == '~' || keynum == '`')
+	if ( toggleconsole_key && toggleconsole_key == keynum )
 		return 0;
 
 	// ESCAPE toggles game ui
