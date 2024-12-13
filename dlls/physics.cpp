@@ -427,8 +427,8 @@ int CCollisionEvent::ShouldCollide( IPhysicsObject *pObj0, IPhysicsObject *pObj1
 
 	if ( pEntity0->GetMoveParent() || pEntity1->GetMoveParent() )
 	{
-		CBaseEntity *pParent0 = GetHighestParent( pEntity0 );
-		CBaseEntity *pParent1 = GetHighestParent( pEntity1 );
+		CBaseEntity *pParent0 = pEntity0->GetRootMoveParent();
+		CBaseEntity *pParent1 = pEntity1->GetRootMoveParent();
 		
 		// NOTE: Don't let siblings/parents collide.  If you want this behavior, do it
 		// with constraints, not hierarchy!

@@ -1142,7 +1142,7 @@ int CChangeLevel::InTransitionVolume( CBaseEntity *pEntity, char *pVolumeName )
 		return TRANSITION_VOLUME_PASSED;
 
 	// If you're following another entity, follow it through the transition (weapons follow the player)
-	pEntity = GetHighestParent( pEntity );
+	pEntity = pEntity->GetRootMoveParent();
 
 	int inVolume = TRANSITION_VOLUME_NOT_FOUND;	// Unless we find a trigger_transition, everything is in the volume
 

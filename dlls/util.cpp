@@ -579,7 +579,7 @@ void UTIL_ScreenShakeObject( CBaseEntity *pEnt, const Vector &center, float ampl
 	int			i;
 	float		localAmplitude;
 
-	CBaseEntity *pHighestParent = GetHighestParent( pEnt );
+	CBaseEntity *pHighestParent = pEnt->GetRootMoveParent();
 	for ( i = 1; i <= gpGlobals->maxClients; i++ )
 	{
 		CBaseEntity *pPlayer = UTIL_PlayerByIndex( i );
@@ -588,11 +588,11 @@ void UTIL_ScreenShakeObject( CBaseEntity *pEnt, const Vector &center, float ampl
 
 		// Shake the object, or anything hierarchically attached to it at maximum amplitude
 		localAmplitude = 0;
-		if (pHighestParent == GetHighestParent(pPlayer))
+		if (pHighestParent == pPlayer->GetRootMoveParent())
 		{
 			localAmplitude = amplitude;
 		}
-		else if ((pPlayer->GetFlags() & FL_ONGROUND) && (GetHighestParent(pPlayer->GetGroundEntity()) == pHighestParent))
+		else if ((pPlayer->GetFlags() & FL_ONGROUND) && (pPlayer->GetGroundEntity()->GetRootMoveParent() == pHighestParent))
 		{
 			// If the player is standing on the object, use maximum amplitude
 			localAmplitude = amplitude;
@@ -1678,7 +1678,7 @@ int UTIL_EntityInSolid( CBaseEntity *ent )
 		if ( pParent->IsPlayer() )
 			return 0;
 
-		ent = GetHighestParent( ent );
+		ent = ent->GetRootMoveParent();
 	}
 
 	point = 0.5f * ( ent->GetAbsMins() + ent->GetAbsMaxs() );
@@ -1967,7 +1967,7 @@ CBaseEntity *UTIL_EntitiesInPVS( CBaseEntity *pPVSEntity, CBaseEntity *pStarting
 		if ( !pEntity->edict() )
 			continue;
 
-		CBaseEntity *pParent = GetHighestParent( pEntity );
+		CBaseEntity *pParent = pEntity->GetRootMoveParent();
 
 		if ( !engine->CheckBoxInPVS( pParent->GetAbsMins(), pParent->GetAbsMaxs(), pvs ) )
 			continue;

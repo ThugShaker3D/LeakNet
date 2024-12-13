@@ -1040,6 +1040,21 @@ void CBaseEntity::SetName( string_t newName )
 	m_iName = newName;
 }
 
+//-----------------------------------------------------------------------------
+// Returns the highest parent of an entity
+//-----------------------------------------------------------------------------
+CBaseEntity *CBaseEntity::GetRootMoveParent()
+{
+	CBaseEntity *pEntity = this;
+	CBaseEntity *pParent = this->GetMoveParent();
+	while ( pParent )
+	{
+		pEntity = pParent;
+		pParent = pEntity->GetMoveParent();
+	}
+
+	return pEntity;
+}
 
 void CBaseEntity::SetParent( string_t newParent, CBaseEntity *pActivator )
 {
