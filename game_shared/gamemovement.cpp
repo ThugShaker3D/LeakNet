@@ -2614,7 +2614,7 @@ int CGameMovement::CheckStuck( void )
 	bool isServer = player->IsServer();
 	MoveHelper()->Con_NPrintf( isServer ? 1 : 0, "%s stuck on object %i/%s", 
 		isServer ? "server" : "client",
-		hitent,
+		hitent.GetEntryIndex(),
 		MoveHelper()->GetName(hitent) );
 
 	VectorCopy( mv->m_vecOrigin, base );
