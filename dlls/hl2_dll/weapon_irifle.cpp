@@ -90,6 +90,10 @@ void CWeaponIRifle::PrimaryAttack( void )
 		return;
 
 	m_iClip1 = m_iClip1 - 1;
+	if ( m_iClip1 <= 0 )
+	{
+		Reload();
+	}
 
 	SendWeaponAnim( ACT_VM_PRIMARYATTACK );
 	pOwner->m_flNextAttack = gpGlobals->curtime + 1;
