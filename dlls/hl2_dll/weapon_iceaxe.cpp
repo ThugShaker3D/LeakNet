@@ -15,6 +15,7 @@
 #include "soundent.h"
 #include "BaseBludgeonWeapon.h"
 #include "vstdlib/random.h"
+#include "npcevent.h"
 
 #define	ICEAXE_RANGE	60
 #define	ICEAXE_REFIRE	0.25f
@@ -44,6 +45,8 @@ public:
 	void		AddViewKick( void );
 	float		GetDamageForActivity( Activity hitActivity );
 	DECLARE_ACTTABLE();
+	
+	void Operator_HandleAnimEvent( animevent_t *pEvent, CBaseCombatCharacter *pOperator );
 };
 
 IMPLEMENT_SERVERCLASS_ST(CWeaponIceAxe, DT_WeaponIceAxe)
@@ -111,4 +114,36 @@ void CWeaponIceAxe::ImpactSound( bool isWorld )
 		filter.UsePredictionRules();
 	}
 	EmitSound( filter, entindex(), shootsound, NULL, 0.0f );
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CWeaponIceAxe::Operator_HandleAnimEvent( animevent_t *pEvent, CBaseCombatCharacter *pOperator )
+{
+	switch( pEvent->event )
+	{
+		case EVENT_WEAPON_MELEE_HIT:
+		{
+			Vector vecShootOrigin = pOperator->Weapon_ShootPosition();
+			CBaseEntity *pHurt = pOperator->CheckTraceHullAttack( 70, Vector(-16,-16,-16), Vector(16,16,16), sk_npc_dmg_iceaxe.GetFloat(), DMG_CLUB );
+			
+			// did I hit someone?
+			if ( pHurt )
+			{
+				// play sound
+				WeaponSound( MELEE_HIT );
+				// punch angles
+				// do effect?
+			}
+			else
+			{
+				WeaponSound( MELEE_MISS );
+			}
+		}
+		break;
+		default:
+			BaseClass::Operator_HandleAnimEvent( pEvent, pOperator );
+			break;
+	}
 }
