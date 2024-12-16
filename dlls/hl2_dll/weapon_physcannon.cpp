@@ -34,6 +34,8 @@ ConVar physcannon_tracelength( "physcannon_tracelength", "200" );
 ConVar physcannon_chargetime("physcannon_chargetime", "2" );
 ConVar physcannon_pullforce( "physcannon_pullforce", "4000" );
 
+ConVar sk_dmg_physcannon( "sk_dmg_physcannon","10")
+
 extern ConVar hl2_normspeed;
 extern ConVar hl2_walkspeed;
 
@@ -793,7 +795,7 @@ void CWeaponPhysCannon::PrimaryAttack( void )
 
 					info.SetAttacker( GetOwner() );
 					info.SetInflictor( this );
-					info.SetDamage( 15.0f );
+					info.SetDamage( sk_dmg_physcannon.GetInt() );
 					info.SetDamageType( DMG_CRUSH | DMG_PHYSGUN );
 
 					pEntity->DispatchTraceAttack( info, forward, &tr );
