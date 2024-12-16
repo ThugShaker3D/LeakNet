@@ -71,7 +71,7 @@ void CWeaponMolotov::Spawn( void )
 	// Call base class first
 	BaseClass::Spawn();
 
-	m_bNeedDraw		= true;
+	m_bNeedDraw		= false;
 
 	SetModel( GetWorldModel() );
 	UTIL_SetSize(this, Vector( -6, -6, -2), Vector(6, 6, 2));
