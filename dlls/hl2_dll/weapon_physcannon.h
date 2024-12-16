@@ -59,6 +59,10 @@ private:
 #define	NUM_BEAMS	4
 #define	NUM_SPRITES	6
 #define PHYSCANNON_BEAM_SPRITE "sprites/orangelight1.vmt"
+#define PHYSCANNON_GLOW_SPRITE "sprites/glow04_noz.vmt"
+#define PHYSCANNON_ENDCAP_SPRITE "sprites/orangeflare1.vmt"
+#define PHYSCANNON_CENTER_GLOW "sprites/orangecore1.vmt"
+#define PHYSCANNON_BLAST_SPRITE "sprites/orangecore2.vmt"
 
 class CWeaponPhysCannon : public CBaseHLCombatWeapon
 {

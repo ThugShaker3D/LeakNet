@@ -34,7 +34,7 @@ ConVar physcannon_tracelength( "physcannon_tracelength", "200" );
 ConVar physcannon_chargetime("physcannon_chargetime", "2" );
 ConVar physcannon_pullforce( "physcannon_pullforce", "4000" );
 
-ConVar sk_dmg_physcannon( "sk_dmg_physcannon","10")
+ConVar sk_dmg_physcannon( "sk_dmg_physcannon","10");
 
 extern ConVar hl2_normspeed;
 extern ConVar hl2_walkspeed;
@@ -639,6 +639,12 @@ CWeaponPhysCannon::CWeaponPhysCannon( void )
 //-----------------------------------------------------------------------------
 void CWeaponPhysCannon::Precache( void )
 {
+	PrecacheModel( PHYSCANNON_BEAM_SPRITE );
+	PrecacheModel( PHYSCANNON_GLOW_SPRITE );
+	PrecacheModel( PHYSCANNON_ENDCAP_SPRITE );
+	PrecacheModel( PHYSCANNON_CENTER_GLOW );
+	PrecacheModel( PHYSCANNON_BLAST_SPRITE );
+
 	enginesound->PrecacheSound( HOLDSOUND );
 	BaseClass::Precache();
 }
@@ -1565,7 +1571,7 @@ void CWeaponPhysCannon::StartEffects( void )
 				"fork2t"
 			};
 
-			m_pGlowSprites[i] = CSprite::SpriteCreate( "sprites/glow04_noz.vmt", GetAbsOrigin(), false );
+			m_pGlowSprites[i] = CSprite::SpriteCreate( PHYSCANNON_GLOW_SPRITE, GetAbsOrigin(), false );
 
 			m_pGlowSprites[i]->SetAttachment( pOwner->GetViewModel(), LookupAttachment( attachNames[i] ) );
 			m_pGlowSprites[i]->SetTransparency( kRenderGlow, 255, 128, 0, 64, kRenderFxNoDissipation );
@@ -1585,7 +1591,7 @@ void CWeaponPhysCannon::StartEffects( void )
 				"fork2t"
 			};
 
-			m_pEndSprites[i] = CSprite::SpriteCreate( "sprites/orangeflare1.vmt", GetAbsOrigin(), false );
+			m_pEndSprites[i] = CSprite::SpriteCreate( PHYSCANNON_ENDCAP_SPRITE, GetAbsOrigin(), false );
 
 			m_pEndSprites[i]->SetAttachment( pOwner->GetViewModel(), LookupAttachment( attachNames[i] ) );
 			m_pEndSprites[i]->SetTransparency( kRenderGlow, 255, 255, 255, 255, kRenderFxNoDissipation );
@@ -1598,7 +1604,7 @@ void CWeaponPhysCannon::StartEffects( void )
 	//Create the center glow
 	if ( m_pCenterSprite == NULL )
 	{
-		m_pCenterSprite = CSprite::SpriteCreate( "sprites/orangecore1.vmt", GetAbsOrigin(), false );
+		m_pCenterSprite = CSprite::SpriteCreate( PHYSCANNON_CENTER_GLOW, GetAbsOrigin(), false );
 
 		m_pCenterSprite->SetAttachment( pOwner->GetViewModel(), 1 );
 		m_pCenterSprite->SetTransparency( kRenderTransAdd, 255, 255, 255, 255, kRenderFxNone );
@@ -1609,7 +1615,7 @@ void CWeaponPhysCannon::StartEffects( void )
 	//Create the blast sprite
 	if ( m_pBlastSprite == NULL )
 	{
-		m_pBlastSprite = CSprite::SpriteCreate( "sprites/orangecore2.vmt", GetAbsOrigin(), false );
+		m_pBlastSprite = CSprite::SpriteCreate( PHYSCANNON_BLAST_SPRITE, GetAbsOrigin(), false );
 
 		m_pBlastSprite->SetAttachment( pOwner->GetViewModel(), 1 );
 		m_pBlastSprite->SetTransparency( kRenderTransAdd, 255, 255, 255, 255, kRenderFxNone );
