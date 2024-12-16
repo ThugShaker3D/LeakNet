@@ -31,8 +31,9 @@ extern short	g_sModelIndexFireball;
 extern ConVar    sk_plr_dmg_molotov;
 extern ConVar    sk_npc_dmg_molotov;
 ConVar    sk_molotov_radius			( "sk_molotov_radius","0");
+ConVar    sk_molotov_explode			( "sk_molotov_explode","0");
+ConVar    sk_molotov_smoke			( "sk_molotov_smoke","0");
 
-//#define MOLOTOV_EXPLOSION			1
 #define MOLOTOV_EXPLOSION_VOLUME	1024
 
 BEGIN_DATADESC( CGrenade_Molotov )
@@ -183,43 +184,52 @@ void CGrenade_Molotov::Detonate( void )
 	//	Msg( "Scale for %f offset is: %f\n", offset, scale );
 		if( firetrace.fraction != 1.0 )
 		{
-		//	FireSystem_StartFire( firetrace.endpos, scale, growth, 30.0f, (SF_FIRE_START_ON|SF_FIRE_SMOKELESS|SF_FIRE_NO_GLOW), (CBaseEntity*) this, FIRE_NATURAL );
-			FireSystem_StartFire( firetrace.endpos, scale, growth, 30.0f, (SF_FIRE_START_ON|SF_FIRE_SMOKELESS|SF_FIRE_NO_GLOW|SF_FIRE_EMIT_SOUND), (CBaseEntity*) this, FIRE_NATURAL );
+			int flags = SF_FIRE_START_ON|SF_FIRE_NO_GLOW;
+
+			if( !sk_molotov_smoke.GetBool() )
+				flags |= SF_FIRE_SMOKELESS;
+
+			// ~50% of the fire has sound
+			if( random->RandomInt(0,1) )
+				flags |= SF_FIRE_EMIT_SOUND;
+
+			FireSystem_StartFire( firetrace.endpos, scale, growth, 30.0f, flags, (CBaseEntity*) this, FIRE_NATURAL );
 		}
 	}
 // End Start some fires
 	
-#ifdef MOLOTOV_EXPLOSION
-	CPASFilter filter2( trace.endpos );
+	if( sk_molotov_explode.GetBool() )
+	{
+		CPASFilter filter2( trace.endpos );
 
-	te->Explosion( filter2, 0.0,
-		&trace.endpos, 
-		g_sModelIndexFireball,
-		2.0, 
-		15,
-		TE_EXPLFLAG_NOPARTICLES,
-		m_DmgRadius,
-		m_flDamage );
-#endif // MOLOTOV_EXPLOSION
+		te->Explosion( filter2, 0.0,
+			&trace.endpos, 
+			g_sModelIndexFireball,
+			2.0, 
+			15,
+			TE_EXPLFLAG_NOPARTICLES,
+			m_DmgRadius,
+			m_flDamage );
+	}
 
 	CBaseEntity *pOwner;
 	pOwner = GetOwnerEntity();
 	SetOwnerEntity( NULL ); // can't traceline attack owner if this is set
 
-#ifdef MOLOTOV_EXPLOSION
-	UTIL_DecalTrace( &trace, "Scorch" );
-	UTIL_ScreenShake( GetAbsOrigin(), 25.0, 150.0, 1.0, 750, SHAKE_START );
-#else
-	UTIL_DecalTrace( &trace, "BeerSplash" );
-#endif // MOLOTOV_EXPLOSION
+	if( sk_molotov_explode.GetBool() )
+	{
+		UTIL_DecalTrace( &trace, "Scorch" );
+		UTIL_ScreenShake( GetAbsOrigin(), 25.0, 150.0, 1.0, 750, SHAKE_START );
+	}
+	else
+		UTIL_DecalTrace( &trace, "BeerSplash" );
 
 	CSoundEnt::InsertSound ( SOUND_DANGER, GetAbsOrigin(), sk_molotov_radius.GetInt(), 3.0 );
 
-#ifdef MOLOTOV_EXPLOSION
-	RadiusDamage( CTakeDamageInfo( this, pOwner, m_flDamage, DMG_BLAST ), GetAbsOrigin(), m_DmgRadius, CLASS_NONE, NULL );
-#else
-	RadiusDamage( CTakeDamageInfo( this, pOwner, m_flDamage, DMG_BURN ), GetAbsOrigin(), m_DmgRadius, CLASS_NONE, NULL );
-#endif // MOLOTOV_EXPLOSION
+	if( sk_molotov_explode.GetBool() )
+		RadiusDamage( CTakeDamageInfo( this, pOwner, m_flDamage, DMG_BLAST ), GetAbsOrigin(), m_DmgRadius, CLASS_NONE, NULL );
+	else
+		RadiusDamage( CTakeDamageInfo( this, pOwner, m_flDamage, DMG_BURN ), GetAbsOrigin(), m_DmgRadius, CLASS_NONE, NULL );
 
 	m_fEffects |= EF_NODRAW;
 	SetAbsVelocity( vec3_origin );
