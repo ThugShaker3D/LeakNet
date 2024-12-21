@@ -240,11 +240,12 @@ void Host_Status_f (void)
 		print ( "tcp/ip  :  %s\n", NET_AdrToString (net_local_adr) );
 	}
 
-	print (" map     :  %s at: %d x, %d y, %d z\n", sv.name, (int)r_origin[0], (int)r_origin[1], (int)r_origin[2]);
+	print ("map     :  %s at: %d x, %d y, %d z\n", sv.name, (int)r_origin[0], (int)r_origin[1], (int)r_origin[2]);
 
 	SV_CountPlayers( &nClients );
 
-	print (" players: %i active (%i max)\n\n", nClients, svs.maxclients);
+	print ("players: %i active (%i max)\n", nClients, svs.maxclients);
+	print ("edicts : %d used of %d max\n\n", sv.num_edicts, sv.max_edicts );
 // ============================================================
 
 	// Early exit for this server.
