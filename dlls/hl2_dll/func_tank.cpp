@@ -28,6 +28,7 @@
 #include "EntityList.h"
 
 ConVar mortar_visualize("mortar_visualize", "0" );
+ConVar mortar_beamring("mortar_beamring", "1" );
 
 #define SF_TANK_ACTIVE			0x0001
 #define SF_TANK_PLAYER			0x0002
@@ -1557,39 +1558,42 @@ void CMortarShell::Spawn()
 //---------------------------------------------------------
 void CMortarShell::WarnThink()
 {
-#if 0
-	ParticleSmokeGrenade *pSmoke = dynamic_cast<ParticleSmokeGrenade*>( CreateEntityByName(PARTICLESMOKEGRENADE_ENTITYNAME) );
-	if ( pSmoke )
+	if( !mortar_beamring.GetBool() )
 	{
-		pSmoke->SetLocalOrigin( GetLocalOrigin() );
-		pSmoke->SetFadeTime( 4, 6);	// 
-		pSmoke->Activate();
-		pSmoke->SetLifetime(2);
-		pSmoke->FillVolume();
+		ParticleSmokeGrenade *pSmoke = dynamic_cast<ParticleSmokeGrenade*>( CreateEntityByName(PARTICLESMOKEGRENADE_ENTITYNAME) );
+		if ( pSmoke )
+		{
+			pSmoke->SetLocalOrigin( GetLocalOrigin() );
+			pSmoke->SetFadeTime( 4, 6);	// 
+			pSmoke->Activate();
+			pSmoke->SetLifetime(2);
+			pSmoke->FillVolume();
+		}
 	}
-#else
-	float life = m_flImpactTime - m_flWarnTime;
+	else
+	{
+		float life = m_flImpactTime - m_flWarnTime;
 
-	CBroadcastRecipientFilter filter;
-	te->BeamRingPoint( filter, 0.0, 
-		GetAbsOrigin(),						//origin
-		300,								//start radius
-		16,									//end radius
-		m_iSpriteTexture,					//texture
-		0,									//halo index
-		0,									//start frame
-		0,									//framerate
-		life,								//life
-		24,									//width
-		8,									//spread
-		0,									//amplitude
-		255,								//r
-		255,								//g
-		255,								//b
-		100,								//a
-		0									//speed
-		);
-#endif
+		CBroadcastRecipientFilter filter;
+		te->BeamRingPoint( filter, 0.0, 
+			GetAbsOrigin(),						//origin
+			300,								//start radius
+			16,									//end radius
+			m_iSpriteTexture,					//texture
+			0,									//halo index
+			0,									//start frame
+			0,									//framerate
+			life,								//life
+			24,									//width
+			8,									//spread
+			0,									//amplitude
+			255,								//r
+			255,								//g
+			255,								//b
+			100,								//a
+			0									//speed
+			);
+	}
 
 	if ( m_warnSound != NULL_STRING )
 	{
