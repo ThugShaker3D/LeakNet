@@ -17,7 +17,7 @@ BEGIN_VS_SHADER( Water,
 		SHADER_PARAM( REFLECTTEXTURE, SHADER_PARAM_TYPE_TEXTURE, "_rt_WaterReflection", "" )
 		SHADER_PARAM( REFRACTAMOUNT, SHADER_PARAM_TYPE_FLOAT, "0", "" )
 		SHADER_PARAM( REFRACTTINT, SHADER_PARAM_TYPE_COLOR, "[1 1 1]", "refraction tint" )
-		SHADER_PARAM( REFLECTAMOUNT, SHADER_PARAM_TYPE_FLOAT, "0", "" )
+		SHADER_PARAM( REFLECTAMOUNT, SHADER_PARAM_TYPE_FLOAT, "0.8", "" )
 		SHADER_PARAM( REFLECTTINT, SHADER_PARAM_TYPE_COLOR, "[1 1 1]", "reflection tint" )
 		SHADER_PARAM( NORMALMAP, SHADER_PARAM_TYPE_TEXTURE, "dev/water_normal", "normal map" )
 		SHADER_PARAM( BUMPFRAME, SHADER_PARAM_TYPE_INTEGER, "0", "frame number for $bumpmap" )
@@ -59,9 +59,10 @@ BEGIN_VS_SHADER( Water,
 		{
 			params[REFLECTENTITIES]->SetIntValue( 0 );
 		}
+		// By default, we're force expensive on dx9
 		if( !params[FORCEEXPENSIVE]->IsDefined() )
 		{
-			params[FORCEEXPENSIVE]->SetIntValue( 0 );
+			params[FORCEEXPENSIVE]->SetIntValue( 1 );
 		}
 		if( g_pConfig->bEditMode )
 		{

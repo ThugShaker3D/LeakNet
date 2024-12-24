@@ -63,7 +63,7 @@ HALF4 main( PS_INPUT i ) : COLOR
 	float2 vRefractTexCoordNoWarp = i.vRefractXYW.xy * ooW;
 	float2 vRefractTexCoord = tangentSpaceNormal.xy;
 	HALF scale = vNormalSample.a * g_RefractScale;
-	vRefractTexCoord = vRefractTexCoord * scale;
+	vRefractTexCoord *= scale;
 	vRefractTexCoord += vRefractTexCoordNoWarp;
 
 #if (BLUR==1)  // use polyphase magic to convert 9 lookups into 4
@@ -118,8 +118,9 @@ HALF4 main( PS_INPUT i ) : COLOR
 	float3 unblurredColor = tex2D( RefractSampler, vRefractTexCoordNoWarp.xy );
 	result = lerp( unblurredColor, result * refractTintColor, blend );
 #else
-	float3 colorWarp = refractTintColor * tex2D( RefractSampler, vRefractTexCoord.xy );
+	float3 colorWarp = tex2D( RefractSampler, vRefractTexCoord.xy );
 	float3 colorNoWarp = tex2D( RefractSampler, vRefractTexCoordNoWarp.xy );
+	colorWarp *= refractTintColor;
 	result = lerp( colorNoWarp, colorWarp, blend );
 #endif
 	
