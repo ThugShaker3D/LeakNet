@@ -19,9 +19,23 @@
 
 CBaseFileSystem* CBaseFileSystem::CSearchPath::m_fs = 0;
 
-static void FixSlashes( char *str );
-static void FixPath( char *str );
-static void StripFilename (char *path);
+//-----------------------------------------------------------------------------
+// Make sure that slashes are of the right kind and that there is a slash at the 
+// end of the filename.
+// WARNING!!: assumes that you have an extra byte allocated in the case that you need
+// a slash at the end.
+//-----------------------------------------------------------------------------
+static void FixPath( char *str )
+{
+	char *lastChar = &str[strlen( str ) - 1];
+	if ( *lastChar != CORRECT_PATH_SEPARATOR && *lastChar != INCORRECT_PATH_SEPARATOR )
+	{
+		lastChar[1] = CORRECT_PATH_SEPARATOR;
+		lastChar[2] = '\0';
+	}
+	V_FixSlashes( str );
+}
+
 static char s_pScratchFileName[ MAX_PATH ];
 
 
@@ -135,7 +149,7 @@ inline void CBaseFileSystem::ComputeFullWritePath( char* pDest, const char *pRel
 {
 	strcpy( pDest, GetWritePath(pWritePathID) );
 	strcat( pDest, pRelativePath );
-	FixSlashes( pDest );
+	V_FixSlashes( pDest );
 }
 
 
@@ -411,7 +425,7 @@ void CBaseFileSystem::AddPackFiles( const char *pPath, SearchPathAdd_t addType )
 		sprintf( pakfile, "zip%i.zip", i );
 		sprintf( fullpath, "%s%s", pPath, pakfile );
 
-		FixSlashes( fullpath );
+		V_FixSlashes( fullpath );
 
 		struct	_stat buf;
 		if( FS_stat( fullpath, &buf ) == -1 )
@@ -430,7 +444,7 @@ void CBaseFileSystem::AddPackFiles( const char *pPath, SearchPathAdd_t addType )
 		sprintf( pakfile, "zip%i.zip", i );
 		sprintf( fullpath, "%s%s", pPath, pakfile );
 
-		FixSlashes( fullpath );
+		V_FixSlashes( fullpath );
 
 		struct	_stat buf;
 		// Should never happen
@@ -505,7 +519,7 @@ void CBaseFileSystem::AddMapPackFile( const char *pPath, SearchPathAdd_t addType
 	newPath = ( char * )_alloca( strlen( pPath ) + 2 );
 	strcpy( newPath, pPath );
 	Q_strlower( newPath );
-	FixSlashes( newPath );
+	V_FixSlashes( newPath );
 
 	// Open the .bsp and find the map lump
 	char fullpath[ 512 ];
@@ -834,7 +848,7 @@ FileHandle_t CBaseFileSystem::FindFile( const CSearchPath *path, const char *pFi
 			pTmpFileName = ( char * )_alloca( strlen( path->GetPathString() ) + strlen( pFileName ) + 1 );
 			strcpy( pTmpFileName, path->GetPathString() );
 			strcat( pTmpFileName, pFileName );
-			FixSlashes( pTmpFileName );
+			V_FixSlashes( pTmpFileName );
 		}
 
 		FILE *fp = Trace_FOpen( pTmpFileName, pOptions );
@@ -849,7 +863,7 @@ FileHandle_t CBaseFileSystem::FindFile( const CSearchPath *path, const char *pFi
 				sprintf( buf, "copy \"\\srcdir\\%s\" \"\\targetdir\\%s\"\n", pTmpFileName, pTmpFileName );
 				char *tmp = ( char * )_alloca( strlen( pTmpFileName ) + 1 );
 				strcpy( tmp, pTmpFileName );
-				StripFilename( tmp );
+				V_StripFilename( tmp );
 				fprintf( m_pLogFile, "perl u:\\hl2\\bin\\makedirhier.pl \"\\targetdir\\%s\"\n", tmp ); // STEAM OK
 #endif
 				fprintf( m_pLogFile, "%s", buf ); // STEAM OK
@@ -1029,7 +1043,7 @@ FileHandle_t CBaseFileSystem::Open( const char *pFileName, const char *pOptions,
 	// VXP: Call createdirhierarchy upon opening for write.
 	char tempPathName[MAX_PATH];
 	Q_snprintf( tempPathName, MAX_PATH, "%s", pFileName );
-	StripFilename( tempPathName );
+	V_StripFilename( tempPathName );
 
 	if ( Q_strncmp( tempPathName, "", MAX_PATH ) != 0 )
 	{
@@ -1246,7 +1260,7 @@ int CBaseFileSystem::FastFindFile( const CSearchPath *path, const char *pFileNam
 			pTmpFileName = ( char * )_alloca( strlen( path->GetPathString() ) + strlen( pFileName ) + 1 );
 			strcpy( pTmpFileName, path->GetPathString() );
 			strcat( pTmpFileName, pFileName );
-			FixSlashes( pTmpFileName );
+			V_FixSlashes( pTmpFileName );
 		}
 
 		if( _stat( pTmpFileName, &buf ) != -1 )
@@ -1579,7 +1593,7 @@ bool CBaseFileSystem::IsFileWritable( char const *pFileName, char const *pPathID
 		pTmpFileName = ( char * )_alloca( strlen( m_SearchPaths[i].GetPathString() ) + strlen( pFileName ) + 1 );
 		strcpy( pTmpFileName, m_SearchPaths[i].GetPathString() );
 		strcat( pTmpFileName, pFileName );
-		FixSlashes( pTmpFileName );
+		V_FixSlashes( pTmpFileName );
 		if( FS_stat( pTmpFileName, &buf ) != -1 )
 		{
 #ifdef WIN32
@@ -1626,7 +1640,7 @@ bool CBaseFileSystem::IsDirectory( const char *pFileName, const char *pathID )
 		pTmpFileName = ( char * )_alloca( strlen( m_SearchPaths[i].GetPathString() ) + strlen( pFileName ) + 1 );
 		strcpy( pTmpFileName, m_SearchPaths[i].GetPathString() );
 		strcat( pTmpFileName, pFileName );
-		FixSlashes( pTmpFileName );
+		V_FixSlashes( pTmpFileName );
 		if( FS_stat( pTmpFileName, &buf ) != -1 )
 		{
 			if( buf.st_mode & _S_IFDIR )
@@ -1701,7 +1715,7 @@ const char *CBaseFileSystem::FindFirst( const char *pWildCard, FileFindHandle_t 
 	
 	pFindData->wildCardString.AddMultipleToTail( strlen( pWildCard ) + 1 );
 	strcpy( pFindData->wildCardString.Base(), pWildCard );
-	FixSlashes( pFindData->wildCardString.Base() );
+	V_FixSlashes( pFindData->wildCardString.Base() );
 	
 	for(	pFindData->currentSearchPathID = 0; 
 			pFindData->currentSearchPathID < m_SearchPaths.Count(); 
@@ -1717,7 +1731,7 @@ const char *CBaseFileSystem::FindFirst( const char *pWildCard, FileFindHandle_t 
 		pTmpFileName = ( char * )_alloca( size + 1 ); // don't need two NULL terminators.
 		strcpy( pTmpFileName, m_SearchPaths[pFindData->currentSearchPathID].GetPathString() );
 		strcat( pTmpFileName, pFindData->wildCardString.Base() );
-		FixSlashes( pTmpFileName );
+		V_FixSlashes( pTmpFileName );
 		
 		pFindData->findHandle = FS_FindFirstFile( pTmpFileName, &pFindData->findData );
 		
@@ -1819,7 +1833,7 @@ bool CBaseFileSystem::FindNextFileHelper( FindData_t *pFindData )
 			pFindData->wildCardString.Count() ); // don't need two NULL terminators.
 		strcpy( pTmpFileName, m_SearchPaths[pFindData->currentSearchPathID].GetPathString() );
 		strcat( pTmpFileName, pFindData->wildCardString.Base() );
-		FixSlashes( pTmpFileName );
+		V_FixSlashes( pTmpFileName );
 		
 		pFindData->findHandle = FS_FindFirstFile( pTmpFileName, &pFindData->findData );
 		if( pFindData->findHandle != INVALID_HANDLE_VALUE )
@@ -1920,7 +1934,7 @@ int CBaseFileSystem::GetLocalPathLen( const char *pFileName )
 		pTmpFileName = ( char * )_alloca( len + 1 );
 		strcpy( pTmpFileName, m_SearchPaths[i].GetPathString() );
 		strcat( pTmpFileName, pFileName );
-		FixSlashes( pTmpFileName );
+		V_FixSlashes( pTmpFileName );
 		if( FS_stat( pTmpFileName, &buf ) != -1 )
 		{
 			return len;
@@ -1950,7 +1964,7 @@ const char *CBaseFileSystem::GetLocalPath( const char *pFileName, char *pLocalPa
 		pTmpFileName = ( char * )_alloca( len + 1 );
 		strcpy( pTmpFileName, m_SearchPaths[i].GetPathString() );
 		strcat( pTmpFileName, pFileName );
-		FixSlashes( pTmpFileName );
+		V_FixSlashes( pTmpFileName );
 		if( FS_stat( pTmpFileName, &buf ) != -1 )
 		{
 			strcpy( pLocalPath, pTmpFileName );
@@ -1984,7 +1998,7 @@ bool CBaseFileSystem::FullPathToRelativePath( const char *pFullpath, char *pRela
 	char *inpath = (char *)_alloca( inlen + 1 );
 	Assert( inpath );
 	strcpy( inpath, pFullpath );
-	FixSlashes( inpath );
+	V_FixSlashes( inpath );
 #ifdef _WIN32
 	Q_strlower( inpath );
 #endif
@@ -1998,7 +2012,7 @@ bool CBaseFileSystem::FullPathToRelativePath( const char *pFullpath, char *pRela
 		char *searchbase = new char[ strlen( m_SearchPaths[i].GetPathString() ) + 1 ];
 		Assert( searchbase );
 		strcpy( searchbase, m_SearchPaths[i].GetPathString() );
-		FixSlashes( searchbase );
+		V_FixSlashes( searchbase );
 #ifdef _WIN32
 		Q_strlower( searchbase );
 #endif
@@ -2069,7 +2083,7 @@ bool CBaseFileSystem::GetCurrentDirectory( char* pDirectory, int maxlen )
 #endif
 		return false;
 
-	FixSlashes(pDirectory);
+	V_FixSlashes(pDirectory);
 
 	// Strip the last slash
 	int len = strlen(pDirectory);
@@ -2268,54 +2282,3 @@ void CBaseFileSystem::UnloadModule( CSysModule *pModule )
 {
 	Sys_UnloadModule( pModule );
 }
-
-
-//-----------------------------------------------------------------------------
-// Fixes slashes in the directory name
-//-----------------------------------------------------------------------------
-static void FixSlashes( char *str )
-{
-	while( *str )
-	{
-		if( *str == INCORRECT_PATH_SEPARATOR )
-		{
-			*str = CORRECT_PATH_SEPARATOR;
-		}
-		str++;
-	}
-}
-
-//-----------------------------------------------------------------------------
-// Make sure that slashes are of the right kind and that there is a slash at the 
-// end of the filename.
-// WARNING!!: assumes that you have an extra byte allocated in the case that you need
-// a slash at the end.
-//-----------------------------------------------------------------------------
-
-static void FixPath( char *str )
-{
-	char *lastChar = &str[strlen( str ) - 1];
-	if( *lastChar != CORRECT_PATH_SEPARATOR && *lastChar != INCORRECT_PATH_SEPARATOR )
-	{
-		lastChar[1] = CORRECT_PATH_SEPARATOR;
-		lastChar[2] = '\0';
-	}
-	FixSlashes( str );
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-// Input  : *path - 
-// Output : static void StripFilename
-//-----------------------------------------------------------------------------
-static void StripFilename (char *path)
-{
-	int             length;
-
-	length = strlen(path)-1;
-	while (length > 0 && !PATHSEPARATOR(path[length]))
-		length--;
-	path[length] = 0;
-}
-
