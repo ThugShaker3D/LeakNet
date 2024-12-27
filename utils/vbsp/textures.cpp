@@ -22,8 +22,6 @@ void LoadSurfaceProperties( void );
 
 IPhysicsSurfaceProps *physprops = NULL;
 
-extern void V_FixSlashes( char *pname );
-
 int		nummiptex;
 textureref_t	textureref[MAX_MAP_TEXTURES];
 

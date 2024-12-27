@@ -160,18 +160,6 @@ MatEditPanel::MatEditPanel( mxWindow *parent )
 	g_MatEditPanel = this;
 }
 
-static void FixSlashes( char *str )
-{
-	while( *str )
-	{
-		if( *str == '\\' )
-		{
-			*str = '/';
-		}
-		str++;
-	}
-}
-
 static mxTreeViewItem *TreeAddUnique( mxTreeView *pTree, mxTreeViewItem *parent, 
 						   const char *item )
 {
@@ -225,7 +213,7 @@ void MatEditPanel::AddToMaterialTree( const char *pName )
 {
 	char *tmpString = ( char * )_alloca( strlen( pName ) + 1 );
 	strcpy( tmpString, pName );
-	FixSlashes( tmpString );
+	V_FixSlashes( tmpString );
 //	TreeCreatePathedFile( tmpString, m_MaterialTreeView );
 }
 

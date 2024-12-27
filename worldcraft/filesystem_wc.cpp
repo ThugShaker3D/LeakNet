@@ -15,38 +15,6 @@ IFileSystem *g_pFileSystem;
 
 static CreateInterfaceFn g_pFileSystemFactory = NULL;
 
-static void FixSlashes( char *pname )
-{
-	while ( *pname ) {
-		if ( *pname == '/' )
-			*pname = '\\';
-		pname++;
-	}
-}
-
-// strip off the last directory from dirName
-static bool StripLastDir( char *dirName )
-{
-	int len = strlen( dirName );
-
-	// skip trailing slash
-	if ( dirName[len-1] == '/' || dirName[len-1] == '\\' )
-		len--;
-
-	while ( len > 0 )
-	{
-		if ( dirName[len-1] == '/' || dirName[len-1] == '\\' )
-		{
-			dirName[len] = 0;
-			FixSlashes( dirName );
-			return true;
-		}
-		len--;
-	}
-
-	return false;
-}
-
 static bool FileSystem_LoadDLL( const char *basegamedir )
 {
 	CSysModule *pModule;
