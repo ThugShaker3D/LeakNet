@@ -241,19 +241,6 @@ static bool LoadFile( char const* pFileName, CUtlBuffer& buf )
 }
 
 //-----------------------------------------------------------------------------
-// Constructs the file name from the model name
-// VXP: FIXME: Make the usage of this a bit more simple
-//-----------------------------------------------------------------------------
-
-static char const* ConstructFileName( char const* pModelName, char *directory )
-{
-	static char buf[1024];
-	sprintf( buf, "%s%s", directory, pModelName );
-	return buf;
-}
-
-
-//-----------------------------------------------------------------------------
 // Computes a convex hull from a studio mesh
 //-----------------------------------------------------------------------------
 static CPhysConvex* ComputeConvexHull( mstudiomesh_t* pMesh )
@@ -305,10 +292,13 @@ CPhysCollide* ComputeConvexHull( studiohdr_t* pStudioHdr )
 
 bool CVradStaticPropMgr::LoadStudioModelVtx( char const* pModelName, CUtlBuffer& buf )
 {
-	char tempFileName[256];
+	char pFileNameModDir[MAX_PATH];
+	char pFileNameBaseGameDir[MAX_PATH];
+	char tempFileName[MAX_PATH];
 
-	char const* pFileNameModDir = ConstructFileName( pModelName, gamedir );
-	char const *pFileNameBaseGameDir = ConstructFileName( pModelName, basegamedir );
+	// UAVXP: Construct paths for mod and game directories
+	Q_snprintf( pFileNameModDir, sizeof(pFileNameModDir), "%s%s", gamedir, pModelName );
+	Q_snprintf( pFileNameBaseGameDir, sizeof(pFileNameBaseGameDir), "%s%s", basegamedir, pModelName );
 
 	strcpy( tempFileName, pFileNameModDir );
 	char* pTex = strrchr( tempFileName, '.' );
@@ -336,11 +326,13 @@ bool CVradStaticPropMgr::LoadStudioModelVtx( char const* pModelName, CUtlBuffer&
 
 bool LoadStudioModel( char const* pModelName, CUtlBuffer& buf )
 {
-	// No luck, gotta build it	
-	// Construct the file name...
-	char const* pFileNameModDir = ConstructFileName( pModelName, gamedir );
-	char const *pFileNameBaseGameDir = ConstructFileName( pModelName, basegamedir );
-	char pFilenameFound[256]; // VXP: Store the correct filename for the next warning messages
+	char pFileNameModDir[MAX_PATH];
+	char pFileNameBaseGameDir[MAX_PATH];
+	char pFilenameFound[MAX_PATH]; // UAVXP: Store the correct filename for the next warning messages
+
+	// UAVXP: Construct paths for mod and game directories
+	Q_snprintf( pFileNameModDir, sizeof(pFileNameModDir), "%s%s", gamedir, pModelName );
+	Q_snprintf( pFileNameBaseGameDir, sizeof(pFileNameBaseGameDir), "%s%s", basegamedir, pModelName );
 
 	if (!LoadFile( pFileNameModDir, buf ))
 	{
@@ -390,10 +382,14 @@ bool LoadStudioCollisionModel( char const* pModelName, CUtlBuffer& buf )
 {
 	char tmp[1024];
 	SetExtension( tmp, pModelName, ".phy" );
-	// No luck, gotta build it	
-	// Construct the file name...
-	char const* pFileNameModDir = ConstructFileName( tmp, gamedir );
-	char const *pFileNameBaseGameDir = ConstructFileName( tmp, basegamedir );
+
+	char pFileNameModDir[MAX_PATH];
+	char pFileNameBaseGameDir[MAX_PATH];
+
+	// UAVXP: Construct paths for mod and game directories
+	Q_snprintf( pFileNameModDir, sizeof(pFileNameModDir), "%s%s", gamedir, tmp );
+	Q_snprintf( pFileNameBaseGameDir, sizeof(pFileNameBaseGameDir), "%s%s", basegamedir, tmp );
+
 	if (!LoadFile( pFileNameModDir, buf ))
 	{
 		if ( !LoadFile( pFileNameBaseGameDir, buf ) )

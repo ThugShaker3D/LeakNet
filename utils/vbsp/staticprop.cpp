@@ -133,29 +133,18 @@ static int AddStaticPropDictLump( char const* pModelName )
 	return s_StaticPropDictLump.AddToTail( dictLump );
 }
 
-
-//-----------------------------------------------------------------------------
-// Constructs the file name from the model name
-// VXP: FIXME: Make the usage of this a bit more simple
-//-----------------------------------------------------------------------------
-static char const* ConstructFileName( char const* pModelName, char* directory )
-{
-	static char buf[1024];
-	sprintf( buf, "%s%s", directory, pModelName );
-	return buf;
-}
-
-
 //-----------------------------------------------------------------------------
 // Load studio model vertex data from a file...
 //-----------------------------------------------------------------------------
 bool LoadStudioModel( char const* pModelName, char const* pEntityType, CUtlBuffer& buf )
 {
-	// No luck, gotta build it	
-	// Construct the file name...
-	char const* pFileNameModDir = ConstructFileName( pModelName, gamedir );
-	char const *pFileNameBaseGameDir = ConstructFileName( pModelName, basegamedir );
-	char pFilenameFound[256]; // VXP: Store the correct filename for the next warning messages
+	char pFileNameModDir[MAX_PATH];
+	char pFileNameBaseGameDir[MAX_PATH];
+	char pFilenameFound[MAX_PATH]; // UAVXP: Store the correct filename for the next warning messages
+
+	// UAVXP: Construct paths for mod and game directories
+	Q_snprintf( pFileNameModDir, sizeof(pFileNameModDir), "%s%s", gamedir, pModelName);
+	Q_snprintf( pFileNameBaseGameDir, sizeof(pFileNameBaseGameDir), "%s%s", basegamedir, pModelName );
 
 	FILE* fp;
 
@@ -164,9 +153,9 @@ bool LoadStudioModel( char const* pModelName, char const* pEntityType, CUtlBuffe
 		if ( ( fp = fopen( pFileNameBaseGameDir, "rb" ) ) == NULL ) // VXP: If we cannot get the model from the mod directory - try the base game directory (hl2)
 			return false;
 		else
-			Q_strncpy( pFilenameFound, pFileNameBaseGameDir, 256 );
+			Q_strncpy( pFilenameFound, pFileNameBaseGameDir, MAX_PATH );
 	else
-		Q_strncpy( pFilenameFound, pFileNameModDir, 256 );
+		Q_strncpy( pFilenameFound, pFileNameModDir, MAX_PATH );
 
 	// Get the file size
 	fseek( fp, 0, SEEK_END );
