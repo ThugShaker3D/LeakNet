@@ -531,12 +531,12 @@ int CPhysicsSurfaceProps::ParseSurfaceData( const char *pFileName, const char *p
 					CUtlSymbol sym = m_strings.AddString( value );
 					stringlists[STRING_STEP_RIGHT].AddToTail( sym );
 				}
-				else if ( !Q_stricmp( key, "impact" ) )
+				else if ( !Q_stricmp( key, "impact" ) || !Q_stricmp( key, "impacthard" ) ) // UAVXP: No impactsoft
 				{
 					CUtlSymbol sym = m_strings.AddString( value );
 					stringlists[STRING_IMPACT_SOUND].AddToTail( sym );
 				}
-				else if ( !Q_stricmp( key, "scrape" ) )
+				else if ( !Q_stricmp( key, "scrape" ) || !Q_stricmp( key, "scraperough" ) ) // UAVXP: No scrapesmooth
 				{
 					CUtlSymbol sym = m_strings.AddString( value );
 					stringlists[STRING_SCRAPE_SOUND].AddToTail( sym );
