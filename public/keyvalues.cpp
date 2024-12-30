@@ -1586,7 +1586,7 @@ bool KeyValues::LoadFromBuffer( char const *resourceName, const char *pBuffer, I
 		}
 		else
 		{
-			DevMsg( "KeyValues::LoadFromBuffer: missing { in %s\n", resourceName);
+			DevMsg( "KeyValues::LoadFromBuffer: missing { (consistency fail) in %s somewhere near %s\n", resourceName, s);
 		}
 
 		pPreviousKey = pCurrentKey;
