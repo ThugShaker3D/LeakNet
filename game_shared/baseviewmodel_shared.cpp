@@ -10,7 +10,9 @@
 #if defined( CLIENT_DLL )
 #include "iprediction.h"
 #include "prediction.h"
+#if defined( HL2_CLIENT_DLL )
 extern ConVar cl_oldvmbob;
+#endif // HL2_CLIENT_DLL
 #else
 #include "vguiscreen.h"
 #endif
@@ -371,10 +373,10 @@ void CBaseViewModel::CalcViewModelView( CBasePlayer *owner, const Vector& eyePos
 //-----------------------------------------------------------------------------
 void CBaseViewModel::CalcViewModelLag( Vector& origin, QAngle& angles, QAngle& original_angles )
 {
-#if defined( CLIENT_DLL )
+#if defined( CLIENT_DLL ) && defined( HL2_CLIENT_DLL )
 	if( cl_oldvmbob.GetBool() )
 		return;
-#endif
+#endif // CLIENT_DLL && HL2_CLIENT_DLL
 
 	// Calculate our drift
 	Vector	forward;
