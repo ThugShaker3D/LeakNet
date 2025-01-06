@@ -36,8 +36,7 @@ build-job:       # This job runs in the build stage, which runs first.
     - echo "Compiling the code..."
     - Import-Module "$env:ProgramFiles\Microsoft Visual Studio\2022\Community\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
     - Enter-VsDevShell -VsInstallPath "$env:ProgramFiles\Microsoft Visual Studio\2022\Community"
-    - echo $pwd
-    - cd $pwd
+    - cd $CI_PROJECT_DIR
     - cmake -S . -B build -A Win32 -DBUILD_GROUP="everything"
     - cmake --build build --config "Release"
     - cmake --install build --config "Release"
