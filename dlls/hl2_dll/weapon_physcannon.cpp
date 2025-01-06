@@ -103,19 +103,24 @@ static void TraceCollideAgainstBBox( const CPhysCollide *pCollide, const Vector 
 	}
 }
 
+
+BEGIN_SIMPLE_DATADESC( game_shadowcontrol_params_t )
+
+	DEFINE_FIELD( game_shadowcontrol_params_t, targetPosition,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( game_shadowcontrol_params_t, targetRotation,		FIELD_VECTOR ),
+	DEFINE_FIELD( game_shadowcontrol_params_t, maxSpeed,			FIELD_VECTOR ),
+	DEFINE_FIELD( game_shadowcontrol_params_t, maxAngular,			FIELD_VECTOR ),
+	DEFINE_FIELD( game_shadowcontrol_params_t, dampFactor,			FIELD_FLOAT ),
+	DEFINE_FIELD( game_shadowcontrol_params_t, teleportDistance,	FIELD_FLOAT ),
+
+END_DATADESC()
+
+
 //-----------------------------------------------------------------------------
 
 BEGIN_SIMPLE_DATADESC( CGrabController )
 
-// Silence, classcheck!
-//	DEFINE_EMBEDDED( CGrabController, m_shadow ),
-
-	DEFINE_FIELD( CGrabController, m_shadow.targetPosition,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CGrabController, m_shadow.targetRotation,		FIELD_VECTOR ),
-	DEFINE_FIELD( CGrabController, m_shadow.maxSpeed,			FIELD_VECTOR ),
-	DEFINE_FIELD( CGrabController, m_shadow.maxAngular,			FIELD_VECTOR ),
-	DEFINE_FIELD( CGrabController, m_shadow.dampFactor,			FIELD_FLOAT ),
-	DEFINE_FIELD( CGrabController, m_shadow.teleportDistance,	FIELD_FLOAT ),
+	DEFINE_EMBEDDED( CGrabController, m_shadow ),
 
 	DEFINE_FIELD( CGrabController, m_timeToArrive,		FIELD_FLOAT ),
 	DEFINE_FIELD( CGrabController, m_errorTime,			FIELD_FLOAT ),
