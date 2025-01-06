@@ -26,7 +26,7 @@
 #include "iservervehicle.h"
 
 #if _DEBUG
-//#define DEBUG_LEVELTRANSITION 1
+#define DEBUG_LEVELTRANSITION 1
 #endif
 
 // Global list of triggers that care about weapon fire
