@@ -131,6 +131,8 @@ protected:
 	CGrabController		m_grabController;
 	QAngle				m_attachedAnglesPlayerSpace;
 	Vector				m_attachedPositionObjectSpace;
+
+	int					m_EffectState;		// Current state of the effects on the gun
 };
 
 #endif // WEAPON_PHYSCANNON_H

@@ -547,6 +547,7 @@ BEGIN_DATADESC( CWeaponPhysCannon )
 	DEFINE_FIELD( CWeaponPhysCannon, m_flElementDebounce, FIELD_TIME ),
 	DEFINE_FIELD( CWeaponPhysCannon, m_flElementPosition, FIELD_FLOAT ),
 	DEFINE_FIELD( CWeaponPhysCannon, m_flElementDestination, FIELD_FLOAT ),
+	DEFINE_FIELD( CWeaponPhysCannon, m_EffectState, FIELD_INTEGER ),
 
 	DEFINE_FIELD( CWeaponPhysCannon, m_flObjectRadius, FIELD_FLOAT ),
 	DEFINE_AUTO_ARRAY( CWeaponPhysCannon, m_pBeams, FIELD_CLASSPTR ),
@@ -594,6 +595,7 @@ CWeaponPhysCannon::CWeaponPhysCannon( void )
 	m_bOpen					= false;
 	m_nChangeState			= ELEMENT_STATE_NONE;
 	m_flCheckSuppressTime	= 0.0f;
+	m_EffectState			= EFFECT_NONE;
 	ClearLaunch();
 }
 
@@ -612,9 +614,11 @@ void CWeaponPhysCannon::Precache( void )
 void CWeaponPhysCannon::OnRestore()
 {
 	BaseClass::OnRestore();
-	if ( m_grabController.m_controller )
+	m_grabController.OnRestore();
+
+	if ( m_EffectState != EFFECT_NONE )
 	{
-		m_grabController.m_controller->SetEventHandler( &m_grabController );
+		DoEffect( m_EffectState, NULL );
 	}
 }
 
@@ -1237,10 +1241,13 @@ void CWeaponPhysCannon::ItemPostFrame()
 
 	//Make the end points flicker as fast as possible
 	//FIXME: Make this a property of the CSprite class!
-	for ( int i = 0; i < 2; i++ )
+	if ( ( m_pEndSprites[0] != NULL ) && ( m_pEndSprites[1] != NULL ) )
 	{
-		m_pEndSprites[i]->SetBrightness( random->RandomInt( 200, 255 ) );
-		m_pEndSprites[i]->SetScale( random->RandomFloat( 0.15, 0.2 ) );
+		for ( int i = 0; i < 2; i++ )
+		{
+			m_pEndSprites[i]->SetBrightness(random->RandomInt(200, 255));
+			m_pEndSprites[i]->SetScale(random->RandomFloat(0.15, 0.2));
+		}
 	}
 }
 
@@ -1574,6 +1581,8 @@ void CWeaponPhysCannon::StartEffects( void )
 void CWeaponPhysCannon::DoEffect( int effectType, Vector *pos )
 {
 	StartEffects();
+
+	m_EffectState = effectType;
 
 	switch( effectType )
 	{
