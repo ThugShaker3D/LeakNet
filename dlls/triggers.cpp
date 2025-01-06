@@ -1204,76 +1204,81 @@ int CChangeLevel::ChangeList( levellist_t *pLevelList, int maxList )
 		pentChangelevel = gEntList.FindEntityByClassname( pentChangelevel, "trigger_changelevel" );
 	}
 
-	if ( gpGlobals->pSaveData && ((CSaveRestoreData *)gpGlobals->pSaveData)->NumEntities() )
+	if ( !gpGlobals->pSaveData || ((CSaveRestoreData *)gpGlobals->pSaveData)->NumEntities() <= 0 )
+		return count;
+
+	CSave saveHelper( (CSaveRestoreData *)gpGlobals->pSaveData );
+
+	for ( i = 0; i < count; i++ )
 	{
-		CSave saveHelper( (CSaveRestoreData *)gpGlobals->pSaveData );
+		int j, iEntity = 0;
+		CBaseEntity *pEntList[ MAX_ENTITY ];
+		int			 entityFlags[ MAX_ENTITY ];
 
-		for ( i = 0; i < count; i++ )
+		// Follow the linked list of entities in the PVS of the transition landmark
+		CBaseEntity *pEntity = NULL; 
+		CBaseEntity *pLandmarkEntity = CBaseEntity::Instance( pLevelList[i].pentLandmark );
+		while ( (pEntity = UTIL_EntitiesInPVS( pLandmarkEntity, pEntity)) != NULL )
 		{
-			int j, iEntity = 0;
-			CBaseEntity *pEntList[ MAX_ENTITY ];
-			int			 entityFlags[ MAX_ENTITY ];
-
-			// Follow the linked list of entities in the PVS of the transition landmark
-			CBaseEntity *pEntity = NULL; 
-			CBaseEntity *pLandmarkEntity = CBaseEntity::Instance( pLevelList[i].pentLandmark );
-			while ( (pEntity = UTIL_EntitiesInPVS( pLandmarkEntity, pEntity)) != NULL )
+#if DEBUG_LEVELTRANSITION
+			Msg( "Trying %s\n", pEntity->GetClassname() );
+#endif
+			int caps = pEntity->ObjectCaps();
+			if ( caps & FCAP_DONT_SAVE )
 			{
 #if DEBUG_LEVELTRANSITION
-				Msg( "Trying %s\n", pEntity->GetClassname() );
+				Msg("DON'T SAVE %s\n", pEntity->GetClassname());
 #endif
-				int caps = pEntity->ObjectCaps();
-				if ( !(caps & FCAP_DONT_SAVE) )
-				{
-					int flags = 0;
-
-					// If this entity can be moved or is global, mark it
-					if ( caps & FCAP_ACROSS_TRANSITION )
-					{
-						flags |= FENTTABLE_MOVEABLE;
-					}
-					if ( pEntity->m_iGlobalname != NULL_STRING && !pEntity->IsDormant() )
-					{
-						flags |= FENTTABLE_GLOBAL;
-					}
-
-					if ( flags )
-					{
-						if ( iEntity >= MAX_ENTITY )
-						{
-							Warning( "Too many entities across a transition!" );
-							Assert( 0 );
-							break;
-						}
-
-						pEntList[ iEntity ] = pEntity;
-						entityFlags[ iEntity ] = flags;
-						iEntity++;
-					}
-#if DEBUG_LEVELTRANSITION
-					else
-						Msg( "Failed %s\n", pEntity->GetClassname() );
-#endif
-				}
-#if DEBUG_LEVELTRANSITION
-				else
-					Msg( "DON'T SAVE %s\n", pEntity->GetClassname() );
-#endif
+				continue;
 			}
 
-			for ( j = 0; j < iEntity; j++ )
+			int flags = 0;
+
+			// If this entity can be moved or is global, mark it
+			if ( caps & FCAP_ACROSS_TRANSITION )
 			{
-				// Check to make sure the entity isn't screened out by a trigger_transition
-				if ( entityFlags[j] && InTransitionVolume( pEntList[j], pLevelList[i].landmarkName ) )
+				flags |= FENTTABLE_MOVEABLE;
+			}
+			if ( pEntity->m_iGlobalname != NULL_STRING && !pEntity->IsDormant() )
+			{
+				flags |= FENTTABLE_GLOBAL;
+			}
+
+			if ( flags )
+			{
+				if ( iEntity >= MAX_ENTITY )
 				{
-					// Mark entity table with 1<<i
-					int index = saveHelper.EntityIndex( pEntList[j] );
-					// Flag it with the level number
-					saveHelper.EntityFlagsSet( index, entityFlags[j] | (1<<i) );
+					Warning( "Too many entities across a transition!" );
+					Assert( 0 );
+					break;
 				}
+
+				pEntList[ iEntity ] = pEntity;
+				entityFlags[ iEntity ] = flags;
+				iEntity++;
+			}
+			else
+			{
 #if DEBUG_LEVELTRANSITION
-				else
-					Msg( "Screened out %s\n", pEntList[j]->GetClassname() );
+				Msg("Failed %s\n", pEntity->GetClassname());
+#endif
+			}
+		}
+
+		for ( j = 0; j < iEntity; j++ )
+		{
+			// Check to make sure the entity isn't screened out by a trigger_transition
+			if ( entityFlags[j] && InTransitionVolume( pEntList[j], pLevelList[i].landmarkName ) )
+			{
+				// Mark entity table with 1<<i
+				int index = saveHelper.EntityIndex( pEntList[j] );
+				// Flag it with the level number
+				saveHelper.EntityFlagsSet( index, entityFlags[j] | (1<<i) );
+			}
+			else
+			{
+#if DEBUG_LEVELTRANSITION
+				Msg("Screened out %s\n", pEntList[j]->GetClassname());
 #endif
 			}
 		}
