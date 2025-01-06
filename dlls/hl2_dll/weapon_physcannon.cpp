@@ -556,8 +556,12 @@ BEGIN_DATADESC( CWeaponPhysCannon )
 	DEFINE_FIELD( CWeaponPhysCannon, m_pBlastSprite, FIELD_CLASSPTR ),
 	DEFINE_SOUNDPATCH( CWeaponPhysCannon, m_sndMotor ),
 
-	// BUGBUG: SAVE THIS PLEASE!
-	//DEFINE_FIELD( CWeaponPhysCannon, m_grabController, FIELD_EMBEDDED ),
+	// UAVXP: Hold grabbed object even after transition or save/load
+	DEFINE_EMBEDDED( CWeaponPhysCannon, m_grabController ),
+
+	// Physptrs can't be inside embedded classes
+	DEFINE_PHYSPTR( CWeaponPhysCannon, m_grabController.m_controller ),
+
 	DEFINE_FIELD( CWeaponPhysCannon, m_attachedAnglesPlayerSpace, FIELD_VECTOR ),
 	DEFINE_FIELD( CWeaponPhysCannon, m_attachedPositionObjectSpace, FIELD_VECTOR ),
 
