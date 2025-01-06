@@ -881,7 +881,7 @@ public:
 
 	char m_szMapName[cchMapNameMost];		// trigger_changelevel only:  next map
 	char m_szLandmarkName[cchMapNameMost];		// trigger_changelevel only:  landmark on next map
-	float	m_touchTime;
+	bool m_bTouched;
 
 	// Outputs
 	COutputEvent m_OnChangeLevel;
@@ -975,6 +975,8 @@ void CChangeLevel::Activate( void )
 					"This will break level transitions!\n", m_szMapName ); 
 		}
 	}
+
+	m_bTouched = false;
 }
 
 
@@ -1024,10 +1026,10 @@ void CChangeLevel::ChangeLevelNow( CBaseEntity *pActivator )
 		return;
 
 	// Some people are firing these multiple times in a frame, disable
-	if ( gpGlobals->curtime == m_touchTime )
+	if ( m_bTouched )
 		return;
 
-	m_touchTime = gpGlobals->curtime;
+	m_bTouched = true;
 
 
 	CBaseEntity *pPlayer = (pActivator && pActivator->IsPlayer()) ? pActivator : UTIL_PlayerByIndex(1);
