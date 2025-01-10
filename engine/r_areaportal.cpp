@@ -488,6 +488,8 @@ bool R_CullNode( mnode_t *pNode, int& nClipMask )
 }
 
 
+static ConVar r_portalsopenall( "r_portalsopenall", "0", FCVAR_CHEAT, "Open all portals" );
+
 void R_SetupAreaBits( int iForceViewLeaf )
 {
 	IncrementGlobalCounter();
@@ -523,9 +525,10 @@ void R_SetupAreaBits( int iForceViewLeaf )
 		else
 			leaf = iForceViewLeaf;
 
-		if( host_state.worldmodel->brush.leafs[leaf].contents & CONTENTS_SOLID )
+		if( host_state.worldmodel->brush.leafs[leaf].contents & CONTENTS_SOLID ||
+			r_portalsopenall.GetBool() )
 		{
-			// Draw everything if we're in solid space.
+			// Draw everything if we're in solid space or if r_portalsopenall is true (used for building cubemaps)
 			g_bViewerInSolidSpace = true;
 		}
 		else

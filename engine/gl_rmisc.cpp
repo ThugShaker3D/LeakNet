@@ -428,6 +428,14 @@ void R_BuildCubemapSamples( int numIterations )
 	}
 	
 	building_cubemaps.SetValue( 1 );
+
+	ConVar *r_portalsopenall = (ConVar *)cv->FindVar( "r_portalsopenall" );
+	bool bSavePortalsOpenAll = true;
+	if ( r_portalsopenall )
+	{
+		bSavePortalsOpenAll = r_portalsopenall->GetBool();
+		r_portalsopenall->SetValue( 1 );
+	}
 	
 	int bounce;
 	for( bounce = 0; bounce < numIterations; bounce++ )
@@ -682,6 +690,11 @@ void R_BuildCubemapSamples( int numIterations )
 	if( r_drawtranslucentrenderables )
 	{
 		r_drawtranslucentrenderables->SetValue( bSaveDrawTranslucentRenderables );
+	}
+
+	if ( r_portalsopenall )
+	{
+		r_portalsopenall->SetValue( bSavePortalsOpenAll );
 	}
 
 	building_cubemaps.SetValue( 0 );

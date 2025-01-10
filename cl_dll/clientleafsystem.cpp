@@ -26,6 +26,7 @@
 
 static ConVar cl_drawleaf("cl_drawleaf", "-1");
 static ConVar r_PortalTestEnts( "r_PortalTestEnts", "0", 0, "Clip entities against portal frustums." );
+static ConVar r_portalsopenall( "r_portalsopenall", "0", FCVAR_CHEAT, "Open all portals" );
 		    
 //-----------------------------------------------------------------------------
 // The client leaf system
@@ -996,6 +997,8 @@ void CClientLeafSystem::CollateRenderablesInViewModelRenderGroup( CUtlVector< IC
 
 void CClientLeafSystem::CollateRenderablesInLeaf( int leaf, int worldListLeafIndex,	SetupRenderInfo_t &info )
 {
+	bool portalTestEnts = r_PortalTestEnts.GetBool() && !r_portalsopenall.GetBool();
+
 	// Collate everything.
 	unsigned short idx = m_RenderablesInLeaf.FirstElement(leaf);
 	for ( ;idx != m_RenderablesInLeaf.InvalidIndex(); idx = m_RenderablesInLeaf.NextElement(idx) )
@@ -1036,13 +1039,16 @@ void CClientLeafSystem::CollateRenderablesInLeaf( int leaf, int worldListLeafInd
 		maxs += vOrigin;
 
 		// If the renderable is inside an area, cull it using the frustum for that area.
-		if ( r_PortalTestEnts.GetInt() )
+		if ( portalTestEnts && renderable.m_Area != -1 )
 		{
-			if ( renderable.m_Area != -1 )
-			{
-				if ( !engine->DoesBoxTouchAreaFrustum( mins, maxs, renderable.m_Area ) )
-					continue;
-			}
+			if ( !engine->DoesBoxTouchAreaFrustum( mins, maxs, renderable.m_Area ) )
+				continue;
+		}
+		else
+		{
+			// cull with main frustum
+			if ( engine->CullBox( mins, maxs ) )
+				continue;
 		}
 
 #ifdef TF2_CLIENT_DLL
