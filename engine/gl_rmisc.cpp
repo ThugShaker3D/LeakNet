@@ -632,17 +632,18 @@ void R_BuildCubemapSamples( int numIterations )
 		
 		// Cram the textures into the bsp.
 		Q_snprintf( matDir, sizeof(matDir), "materials/maps/%s", mapName );
-		for ( i=0 ; i < pWorldModel->brush.m_nCubemapSamples ; i++ )
+		for ( i = 0; i < pWorldModel->brush.m_nCubemapSamples; i++ )
 		{
 			mcubemapsample_t *pSample = &pWorldModel->brush.m_pCubemapSamples[i];
 			char textureName[512];
-			Q_snprintf( textureName, sizeof( textureName ), "%s/c%d_%d_%d.vtf", matDir, ( int )pSample->origin[0], 
-				( int )pSample->origin[1], ( int )pSample->origin[2] );
+			Q_snprintf( textureName, sizeof( textureName ), "%s/c%d_%d_%d.vtf", matDir, (int)pSample->origin[0],
+						(int)pSample->origin[1], (int)pSample->origin[2] );
 			int pathLen = g_pFileSystem->GetLocalPathLen( textureName );
-			if( !pathLen )
+			if ( !pathLen )
 			{
-				Con_Printf( "Error getting pathLength for %s\n", textureName );
-				assert( 0 );
+				AssertMsg( 0, "pathLen for %s is 0", textureName );
+				Warning( "vtex failed to compile cubemap or two or more env_cubemaps are in the same place!\n" );
+				Warning( "\tCannot open %s\n", textureName );
 				continue;
 			}
 			char localPath[1024];
