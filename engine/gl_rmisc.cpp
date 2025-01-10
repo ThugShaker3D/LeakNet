@@ -624,8 +624,11 @@ void R_BuildCubemapSamples( int numIterations )
 		}
 
 		char mapPath[1024];
-		Q_snprintf( mapPath, sizeof( mapPath ), "%s/maps/%s.bsp", gameDir, mapName );
-		iBSPPack->LoadBSPFile( mapPath );
+		Q_snprintf( mapPath, sizeof( mapPath ), "maps/%s.bsp", mapName );
+		char localMapPath[1024];
+		g_pFileSystem->GetLocalPath( mapPath, localMapPath );
+		COM_FixSlashes( localMapPath );
+		iBSPPack->LoadBSPFile( localMapPath );
 		
 		// Cram the textures into the bsp.
 		Q_snprintf( matDir, sizeof(matDir), "materials/maps/%s", mapName );
@@ -653,7 +656,7 @@ void R_BuildCubemapSamples( int numIterations )
 
 		Cubemap_CreateDefaultCubemap( mapName, iBSPPack );
 		
-		iBSPPack->WriteBSPFile( mapPath );
+		iBSPPack->WriteBSPFile( localMapPath );
 		iBSPPack->ClearPackFile();
 		FileSystem_UnloadModule( pmodule );
 
