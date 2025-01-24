@@ -123,7 +123,7 @@ public:
 
 #define FILESYSTEM_INTERFACE_VERSION			"VFileSystem009"
 
-class IFileSystem : public IBaseFileSystem, public IAppSystem
+class IFileSystem : public IAppSystem, public IBaseFileSystem
 {
 public:
 	// Remove all search paths (including write path?)

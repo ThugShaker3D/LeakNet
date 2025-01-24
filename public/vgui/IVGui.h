@@ -39,7 +39,7 @@ typedef unsigned long HPanel;
 //-----------------------------------------------------------------------------
 // Purpose: Interface to core vgui components
 //-----------------------------------------------------------------------------
-class IVGui : public IBaseInterface, public IAppSystem
+class IVGui : public IAppSystem, public IBaseInterface
 {
 public:
 	// must be called first - provides interfaces for vgui to access

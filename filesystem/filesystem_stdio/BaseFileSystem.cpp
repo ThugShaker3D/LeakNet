@@ -70,6 +70,10 @@ void CBaseFileSystem::Disconnect()
 
 void *CBaseFileSystem::QueryInterface( const char *pInterfaceName )
 {
+	// We also implement the IMatSystemSurface interface
+	if (!Q_strncmp(	pInterfaceName, BASEFILESYSTEM_INTERFACE_VERSION, Q_strlen(BASEFILESYSTEM_INTERFACE_VERSION) + 1))
+		return (IBaseFileSystem*)this;
+
 	return NULL;
 }
 

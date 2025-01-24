@@ -723,7 +723,7 @@ CreateInterfaceFn CMaterialSystem::CreateShaderAPI( char const* pShaderDLL )
 	DestroyShaderAPI();
 
 	// Load the new shader
-	m_ShaderHInst = g_pFileSystem->LoadModule(pShaderDLL);
+	m_ShaderHInst = Sys_LoadModule( pShaderDLL );
 
 	// Error loading the shader
 	if (!m_ShaderHInst)

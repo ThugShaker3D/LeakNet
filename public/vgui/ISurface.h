@@ -110,7 +110,7 @@ struct CharRenderInfo
 //-----------------------------------------------------------------------------
 // Purpose: Wraps contextless windows system functions
 //-----------------------------------------------------------------------------
-class ISurface : public IBaseInterface, public IAppSystem
+class ISurface : public IAppSystem, public IBaseInterface
 {
 public:
 	// call to Shutdown surface; surface can no longer be used after this is called

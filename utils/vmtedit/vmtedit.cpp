@@ -75,17 +75,17 @@ DEFINE_APPLICATION_OBJECT_GLOBALVAR( g_ApplicationObject );
 //-----------------------------------------------------------------------------
 bool CVMTEditApp::Create( IAppSystemGroup *pAppSystemGroup )
 {
-	AppModule_t fileSystemModule = pAppSystemGroup->LoadModule( "filesystem_stdio.dll" );
+	AppModule_t fileSystemModule = pAppSystemGroup->LoadModule( "filesystem_stdio" );
 	g_pFileSystem = (IFileSystem*)pAppSystemGroup->AddSystem( fileSystemModule, FILESYSTEM_INTERFACE_VERSION );
 
-	AppModule_t materialSystemModule = pAppSystemGroup->LoadModule( "materialsystem.dll" );
+	AppModule_t materialSystemModule = pAppSystemGroup->LoadModule( "materialsystem" );
 	g_pMaterialSystem = (IMaterialSystem*)pAppSystemGroup->AddSystem( materialSystemModule, MATERIAL_SYSTEM_INTERFACE_VERSION );
 
-	AppModule_t vguiModule = pAppSystemGroup->LoadModule( "vgui2.dll" );
+	AppModule_t vguiModule = pAppSystemGroup->LoadModule( "vgui2" );
 	g_pVGui = (vgui::IVGui*)pAppSystemGroup->AddSystem( vguiModule, VGUI_IVGUI_INTERFACE_VERSION );
 
 	// This is the surface we will be rendering on 
-	AppModule_t vguiMatSurfaceModule = pAppSystemGroup->LoadModule( "vguimatsurface.dll" );
+	AppModule_t vguiMatSurfaceModule = pAppSystemGroup->LoadModule( "vguimatsurface" );
 	g_pVGuiSurface = (vgui::ISurface*)pAppSystemGroup->AddSystem( vguiMatSurfaceModule, VGUI_SURFACE_INTERFACE_VERSION );
 
 	// NOTE: To render on a regular windows surface, we'd do this:
