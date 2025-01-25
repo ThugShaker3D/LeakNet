@@ -5,6 +5,7 @@ BEGIN_SRC( VMTEDIT_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
+			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/public/utlbuffer.cpp"
 
 			"mateditpanel.cpp"
@@ -62,6 +63,6 @@ target_link_libraries(
 	"$<${IS_WINDOWS}:odbccp32>"
 
 	"${LIBCOMMON}/s3tc.lib"
-	appframework
 	vgui_controls
+	vgui_surfacelib
 )

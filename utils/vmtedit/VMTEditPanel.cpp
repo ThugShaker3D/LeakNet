@@ -12,6 +12,7 @@
 #include "materialsystem/IMaterial.h"
 #include "tier0/dbg.h"
 #include "vgui_controls/Panel.h"
+#include "vgui_controls/Frame.h"
 #include "VMTEdit.h"
 #include "vgui_controls/MenuBar.h"
 #include "vgui/ISurface.h"
@@ -27,42 +28,19 @@ using namespace vgui;
 //-----------------------------------------------------------------------------
 
 
-//-----------------------------------------------------------------------------
-// main editor panel
-//-----------------------------------------------------------------------------
-class CVMTEditPanel : public vgui::Panel
-{
-public:
-	CVMTEditPanel();
 
-	// Resize this panel to match its parent
-	virtual void PerformLayout();
-
-private:
-	vgui::MenuBar *m_pMenuBar;
-
-	// FIXME: Is there a better way?
-	// A panel that represents all area under the menu bar
-	vgui::Panel *m_pClientArea;
-
-	// Maintains various important configuration state
-//	CUtlSymbol	m_RootPath;
-//	CUtlSymbol	m_ModPath;
-
-	CMaterialEditorPanel *m_pMatEditPanel;
-};
 
 vgui::Panel *CreateVMTEditPanel()
 {
 	// add our main window
 	vgui::Panel *pVMTEdit = new CVMTEditPanel;
 //	pVMTEdit->SetParent(parent);
-	g_pVGuiSurface->CreatePopup(pVMTEdit->GetVPanel(), false);
+	vgui::surface()->CreatePopup(pVMTEdit->GetVPanel(), false);
 	return pVMTEdit;
 }
 
 
-CVMTEditPanel::CVMTEditPanel()  : vgui::Panel(NULL, "VMTEdit")
+CVMTEditPanel::CVMTEditPanel()  : vgui::Frame(NULL, "VMTEdit")
 {
 	m_pMenuBar = new vgui::MenuBar( this, "Main Menu Bar" );
 //	m_pMenuBar->SetSize( 10, 28 );

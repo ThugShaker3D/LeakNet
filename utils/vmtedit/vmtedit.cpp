@@ -11,6 +11,7 @@
 // Material editor
 //=============================================================================
 #include <windows.h>
+#include "interface.h"
 #include "appframework/AppFramework.h"
 #include "FileSystem.h"
 #include "materialsystem/IMaterialSystem.h"
@@ -44,7 +45,7 @@ public:
 	// Methods of IApplication
 	virtual bool Create( IAppSystemGroup *pAppSystemGroup );
 	virtual bool PreInit( IAppSystemGroup *pAppSystemGroup );
-	virtual void Main();
+//	virtual void Main();
 	virtual void PostShutdown();
 	virtual void Destroy();
 
@@ -56,8 +57,8 @@ private:
 	bool SetVideoMode( );
 
 	// Windproc
-	static LONG WINAPI WinAppWindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
-	LONG WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
+//	static LONG WINAPI WinAppWindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
+//	LONG WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 
 	HWND m_HWnd;
 };
@@ -66,8 +67,8 @@ private:
 //-----------------------------------------------------------------------------
 // Define the application object
 //-----------------------------------------------------------------------------
-CVMTEditApp	g_ApplicationObject;
-DEFINE_APPLICATION_OBJECT_GLOBALVAR( g_ApplicationObject );
+//CVMTEditApp	g_ApplicationObject;
+//DEFINE_APPLICATION_OBJECT_GLOBALVAR( g_ApplicationObject );
 
 
 //-----------------------------------------------------------------------------
@@ -106,6 +107,7 @@ void CVMTEditApp::Destroy()
 //-----------------------------------------------------------------------------
 bool CVMTEditApp::CreateAppWindow( char const *pTitle, bool bWindowed, int w, int h )
 {
+#if 0
 	WNDCLASSEX		wc;
 	memset( &wc, 0, sizeof( wc ) );
 	wc.cbSize		 = sizeof( wc );
@@ -158,7 +160,7 @@ bool CVMTEditApp::CreateAppWindow( char const *pTitle, bool bWindowed, int w, in
 	// In VCR modes, keep it in the upper left so mouse coordinates are always relative to the window.
 	SetWindowPos (m_HWnd, NULL, CenterX, CenterY, 0, 0,
 				  SWP_NOSIZE | SWP_NOZORDER | SWP_SHOWWINDOW | SWP_DRAWFRAME);
-
+#endif // 0
 	return true;
 }
 
@@ -182,11 +184,7 @@ void CVMTEditApp::AppPumpMessages()
 //-----------------------------------------------------------------------------
 bool CVMTEditApp::PreInit( IAppSystemGroup *pAppSystemGroup )
 {	
-	g_pFileSystem->AddSearchPath( "D:\\Games\\HL2Leak\\AHL2_Rewrite", "EXECUTABLE_PATH" );
-	g_pFileSystem->AddSearchPath( "D:\\Games\\HL2Leak\\AHL2_Rewrite\\bin", "EXECUTABLE_PATH" );
-	g_pFileSystem->AddSearchPath( "D:\\Games\\HL2Leak\\AHL2_Rewrite\\hl2", "GAME" );
-	g_pFileSystem->AddSearchPath( "D:\\Games\\HL2Leak\\AHL2_Rewrite\\platform", "PLATFORM" );
-
+#if 0
 	// initialize interfaces
 	CreateInterfaceFn appFactory = pAppSystemGroup->GetFactory(); 
 	if (!vgui::VGui_InitInterfacesList( "VMTEDIT", &appFactory, 1 ))
@@ -214,7 +212,7 @@ bool CVMTEditApp::PreInit( IAppSystemGroup *pAppSystemGroup )
 
 	// NOTE: If we specifically wanted to use a particular shader DLL, we set it here...
 	//g_pMaterialSystem->SetShader( "shaderapidx8" );
-	
+#endif // 0
 	return true; 
 }
 
@@ -468,13 +466,173 @@ void VGui_DrawHierarchy( void )
 //-----------------------------------------------------------------------------
 // main application
 //-----------------------------------------------------------------------------
-void CVMTEditApp::Main()
+int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow )
 {
-	if (!SetVideoMode())
-		return;
+	bool bWindowed = true;
+	int iWidth = 1024;
+	int iHeight = 768;
+	char const *pTitle = "VMTEdit";
+
+	WNDCLASSEX		wc;
+	memset( &wc, 0, sizeof( wc ) );
+	wc.cbSize = sizeof( wc );
+	wc.style = CS_OWNDC | CS_DBLCLKS;
+	wc.lpfnWndProc = DefWindowProc;
+	wc.hInstance = hInstance;
+	wc.lpszClassName = "Valve001";
+	wc.hIcon = NULL; //LoadIcon( s_HInstance, MAKEINTRESOURCE( IDI_LAUNCHER ) );
+	wc.hIconSm = wc.hIcon;
+
+	RegisterClassEx( &wc );
+
+	// Note, it's hidden
+	DWORD style = WS_POPUP | WS_CLIPSIBLINGS;
+
+	if ( bWindowed )
+	{
+		// Give it a frame
+		style |= WS_OVERLAPPEDWINDOW;
+		style &= ~WS_THICKFRAME;
+	}
+
+	// Never a max box
+	style &= ~WS_MAXIMIZEBOX;
+
+	RECT windowRect;
+	windowRect.top = 0;
+	windowRect.left = 0;
+	windowRect.right = iWidth;
+	windowRect.bottom = iHeight;
+
+	// Compute rect needed for that size client area based on window style
+	AdjustWindowRectEx( &windowRect, style, FALSE, 0 );
+	HWND m_HWnd = CreateWindow( wc.lpszClassName, pTitle, style, 0, 0,
+								windowRect.right - windowRect.left, windowRect.bottom - windowRect.top,
+								NULL, NULL, hInstance, NULL );
+
+	if ( !m_HWnd )
+		return false;
+
+	//	if (!SetVideoMode())
+	//		return;
+
+		//AppModule_t fileSystemModule = pAppSystemGroup->LoadModule( "filesystem_stdio" );
+		//g_pFileSystem = (IFileSystem *)pAppSystemGroup->AddSystem( fileSystemModule, FILESYSTEM_INTERFACE_VERSION );
+
+		//AppModule_t materialSystemModule = pAppSystemGroup->LoadModule( "materialsystem" );
+		//g_pMaterialSystem = (IMaterialSystem *)pAppSystemGroup->AddSystem( materialSystemModule, MATERIAL_SYSTEM_INTERFACE_VERSION );
+
+		//AppModule_t vguiModule = pAppSystemGroup->LoadModule( "vgui2" );
+		//g_pVGui = (vgui::IVGui *)pAppSystemGroup->AddSystem( vguiModule, VGUI_IVGUI_INTERFACE_VERSION );
+
+		//// This is the surface we will be rendering on 
+		//AppModule_t vguiMatSurfaceModule = pAppSystemGroup->LoadModule( "vguimatsurface" );
+		//g_pVGuiSurface = (vgui::ISurface *)pAppSystemGroup->AddSystem( vguiMatSurfaceModule, VGUI_SURFACE_INTERFACE_VERSION );
+
+	CSysModule *vguiModule = Sys_LoadModule( "vgui2" DLL_EXT_STRING );
+	CreateInterfaceFn vguiFactory = Sys_GetFactory( vguiModule );
+	if ( !vguiFactory )
+	{
+		printf( "Fatal error: Could not load vgui\n" );
+		return 2;
+	}
+	g_pVGui = (vgui::IVGui *)vguiFactory( VGUI_IVGUI_INTERFACE_VERSION, NULL );
+
+	CSysModule *filesystemModule = Sys_LoadModule( "filesystem_stdio" DLL_EXT_STRING );
+	CreateInterfaceFn filesystemFactory = Sys_GetFactory( filesystemModule );
+	if ( !filesystemFactory )
+	{
+		printf( "Fatal error: Could not load filesystem\n" );
+		return 2;
+	}
+	g_pFileSystem = (IFileSystem *)filesystemFactory( FILESYSTEM_INTERFACE_VERSION, NULL );
+
+	CSysModule *matsysModule = Sys_LoadModule( "materialsystem" DLL_EXT_STRING );
+	CreateInterfaceFn matsysFactory = Sys_GetFactory( matsysModule );
+	if ( !matsysFactory )
+	{
+		printf( "Fatal error: Could not load matsys\n" );
+		return 2;
+	}
+	g_pMaterialSystem = (IMaterialSystem *)matsysFactory( MATERIAL_SYSTEM_INTERFACE_VERSION, NULL );
+
+	CSysModule *matsurfaceModule = Sys_LoadModule( "vguimatsurface" DLL_EXT_STRING );
+	CreateInterfaceFn matsurfaceFactory = Sys_GetFactory( matsurfaceModule );
+	if ( !matsurfaceFactory )
+	{
+		printf( "Fatal error: Could not load matsurface\n" );
+		return 2;
+	}
+	g_pVGuiSurface = (vgui::ISurface *)matsurfaceFactory( VGUI_SURFACE_INTERFACE_VERSION, NULL );
+
+	g_pMaterialSystem->Init( NULL, NULL, filesystemFactory, NULL );
+
+	int modeFlags = 0;
+	modeFlags |= MATERIAL_VIDEO_MODE_WINDOWED;
+	int adapter = 0;
+	g_pMaterialSystem->SetAdapter( adapter, modeFlags );
+
+	MaterialVideoMode_t mode;
+	mode.m_Width = mode.m_Height = 0;
+	bool modeSet = g_pMaterialSystem->SetMode( m_HWnd, mode, modeFlags );
+	if ( !modeSet )
+	{
+		printf( "Unable to set mode\n" );
+		return 5;
+	}
+
+	// Initialize interfaces
+	CreateInterfaceFn factories[4];
+	factories[0] = vguiFactory;
+	factories[1] = filesystemFactory;
+	factories[2] = matsysFactory;
+	factories[3] = matsurfaceFactory;
+
+	if ( !vgui::VGui_InitInterfacesList( "VMTEdit", factories, 4 ) )
+	{
+		printf( "Fatal error: Could not initalize vgui2%s\n", DLL_EXT_STRING );
+		return 3;
+	}
+
+	//	pVGuiSurface->Connect( g_AppSystemFactory );
+	//	vgui::surface()->Connect(g_AppSystemFactory);
+
+	/*
+		vgui::ISurface *pVGuiSurface = (vgui::ISurface *)matsurfaceFactory( VGUI_SURFACE_INTERFACE_VERSION, NULL );
+
+		g_pMatSystemSurface = (IMatSystemSurface *)pVGuiSurface->QueryInterface( MAT_SYSTEM_SURFACE_INTERFACE_VERSION );
+		if ( !g_pMatSystemSurface )
+		{
+			printf( "Could not get IMatSystemSurface interface %s\n", MAT_SYSTEM_SURFACE_INTERFACE_VERSION );
+			return 4;
+		}
+
+		g_pMatSystemSurface->Connect( vguiFactory );
+
+		if ( g_pMatSystemSurface->Init() != INIT_OK )
+		{
+			printf( "IMatSystemSurface Init != INIT_OK\n" );
+			return 4;
+		}
+	*/
+
+	g_pMatSystemSurface = (IMatSystemSurface *)g_pVGuiSurface->QueryInterface( MAT_SYSTEM_SURFACE_INTERFACE_VERSION );
+	if ( !g_pMatSystemSurface )
+	{
+		printf( "Could not get IMatSystemSurface interface %s\n", MAT_SYSTEM_SURFACE_INTERFACE_VERSION );
+		return 4;
+	}
+	g_pMatSystemSurface->AttachToWindow( m_HWnd );
+	
+
+	vgui::filesystem()->AddSearchPath( "D:\\Games\\HL2Leak\\AHL2_Rewrite", "EXECUTABLE_PATH" );
+	vgui::filesystem()->AddSearchPath( "D:\\Games\\HL2Leak\\AHL2_Rewrite\\bin", "EXECUTABLE_PATH" );
+	vgui::filesystem()->AddSearchPath( "D:\\Games\\HL2Leak\\AHL2_Rewrite\\hl2", "GAME" );
+	vgui::filesystem()->AddSearchPath( "D:\\Games\\HL2Leak\\AHL2_Rewrite\\platform", "PLATFORM" );
 
 	// g_pFileSystem && g_pMaterialSystem && g_pVGui && g_pVGuiSurface;
 	g_pVGuiSurface->Init();
+	vgui::surface()->Init();
 
 	// load scheme
 	if (!vgui::scheme()->LoadSchemeFromFile("resource/TrackerScheme.res", "VMTEDIT" ))
@@ -482,30 +640,45 @@ void CVMTEditApp::Main()
 		Assert( 0 );
 	}
 
+//	vgui::Panel *mainPanel = CreateVMTEditPanel();
+//	//	vgui::Panel *panel = new vgui::Panel( NULL, "TopPanel" );
+//	vgui::surface()->SetEmbeddedPanel( mainPanel->GetVPanel() );
+
+	// Make a embedded panel
+	vgui::Panel *panel = new vgui::Panel( NULL, "TopPanel" );
+	vgui::surface()->SetEmbeddedPanel( panel->GetVPanel() );
+
+	CVMTEditPanel *panelZoo = new CVMTEditPanel();
+	panelZoo->Activate();
+
 	// start vgui
-	g_pVGui->Start();
+	vgui::ivgui()->Start();
 
 	g_pMaterialSystem->SetForceBindWhiteLightmaps( true );
 
 	// add our main window
-	vgui::Panel *mainPanel = CreateVMTEditPanel();
+	
+	
+	// ZALUPA
+	
+//	mainPanel->Activate();
 
 	// run app frame loop
-	while (g_pVGui->IsRunning())
+	while ( vgui::ivgui()->IsRunning())
 	{
-		AppPumpMessages();
+	//	AppPumpMessages();
 	
-		g_pMaterialSystem->ClearBuffers( true, true );
+	//	g_pMaterialSystem->ClearBuffers( true, true );
 
-		g_pVGui->RunFrame();
+		vgui::ivgui()->RunFrame();
 
-		g_pVGuiSurface->PaintTraverse( mainPanel->GetVPanel() );
+	//	g_pVGuiSurface->PaintTraverse( mainPanel->GetVPanel() );
 
-		g_pMaterialSystem->SwapBuffers();
+	//	g_pMaterialSystem->SwapBuffers();
 
 		// Some debugging helpers
-		VGui_DrawHierarchy();
-		VGui_DrawPopups();
+	//	VGui_DrawHierarchy();
+	//	VGui_DrawPopups();
 	}
 }
 

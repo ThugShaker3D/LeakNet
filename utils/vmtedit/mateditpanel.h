@@ -14,6 +14,7 @@
 
 #include "materialsystem/IMaterial.h"
 #include "vgui_controls/Panel.h"
+#include "vgui_controls/Frame.h"
 #include "materialsystem/IMesh.h"
 #include "UtlSymbol.h"
 
@@ -21,6 +22,9 @@
 //{
 //	class Panel;
 //}
+
+
+
 
 
 //-----------------------------------------------------------------------------
@@ -126,6 +130,32 @@ private:
 	bool m_bMaterialDirty;
 
 	DECLARE_PANELMAP();
+};
+
+
+//-----------------------------------------------------------------------------
+// main editor panel
+//-----------------------------------------------------------------------------
+class CVMTEditPanel : public vgui::Frame
+{
+public:
+	CVMTEditPanel();
+
+	// Resize this panel to match its parent
+	virtual void PerformLayout();
+
+private:
+	vgui::MenuBar *m_pMenuBar;
+
+	// FIXME: Is there a better way?
+	// A panel that represents all area under the menu bar
+	vgui::Panel *m_pClientArea;
+
+	// Maintains various important configuration state
+//	CUtlSymbol	m_RootPath;
+//	CUtlSymbol	m_ModPath;
+
+	CMaterialEditorPanel *m_pMatEditPanel;
 };
 
 
