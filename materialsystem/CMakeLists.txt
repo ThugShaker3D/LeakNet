@@ -7,6 +7,7 @@ BEGIN_SRC( MATERIALSYSTEM_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
+			"${SRCDIR}/public/filesystem_tools.cpp"
 			"${SRCDIR}/public/imageloader.cpp"
 			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/public/keyvalues.cpp"
@@ -113,7 +114,7 @@ add_object(
 target_compile_definitions(
 	materialsystem PRIVATE
 
-	"$<$<CONFIG:Debug>:fopen=dont_use_fopen>"
+	#"$<$<CONFIG:Debug>:fopen=dont_use_fopen>"
 
 	DEFINE_MATERIALSYSTEM_INTERFACE
 	MATERIALSYSTEM_EXPORTS

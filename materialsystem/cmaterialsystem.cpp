@@ -33,7 +33,7 @@
 #include "utlsymbol.h"
 #include "utlrbtree.h"
 #include <malloc.h>
-#include "filesystem.h"
+#include "filesystem_tools.h"
 #include "pixelwriter.h"
 #include "itextureinternal.h"
 #include "tier0/fasttimer.h"
@@ -738,7 +738,7 @@ void CMaterialSystem::DestroyShaderAPI()
 	if (m_ShaderHInst)
 	{
 		// NOTE: By unloading the library, this will destroy m_pShaderAPI
-		g_pFileSystem->UnloadModule( m_ShaderHInst );
+		g_pFullFileSystem->UnloadModule( m_ShaderHInst );
 		g_pShaderAPI = 0;
 		g_pHWConfig = 0;
 		g_pShaderShadow = 0;
@@ -755,8 +755,8 @@ bool CMaterialSystem::Connect( CreateInterfaceFn factory )
 	if ( !factory )
 		return false;
 
-	g_pFileSystem = (IFileSystem *)factory( BASEFILESYSTEM_INTERFACE_VERSION, NULL );
-	if( !g_pFileSystem )
+	FileSystem_Init( true );
+	if ( !g_pFullFileSystem )
 	{
 		Warning( "The material system requires the filesystem to run!\n" );
 		return false;
@@ -769,7 +769,7 @@ bool CMaterialSystem::Connect( CreateInterfaceFn factory )
 
 void CMaterialSystem::Disconnect()
 {
-	g_pFileSystem = NULL;
+//	g_pFileSystem = NULL;
 }
 
 
@@ -814,6 +814,8 @@ InitReturnVal_t CMaterialSystem::Init()
 {
 	MathLib_Init( 2.2f, 2.2f, 0.0f, 2, false, false, true );	// NJS: Why no SSE?
 
+	FileSystem_Init( true );
+
 	CreateInterfaceFn clientFactory = CreateShaderAPI( m_pShaderDLL ? m_pShaderDLL : "shaderapidx9" );
 	if (!clientFactory)
 	{
@@ -834,7 +836,7 @@ InitReturnVal_t CMaterialSystem::Init()
 	}
 
 	// Hook it in...
-	if (!g_pShaderAPI->Init( this, g_pFileSystem, m_nAdapter, m_nAdapterFlags ))
+	if (!g_pShaderAPI->Init( this, g_pFullFileSystem, m_nAdapter, m_nAdapterFlags ))
 	{
 		DestroyShaderAPI();
 		return INIT_FAILED;
@@ -1665,7 +1667,7 @@ IMaterial* CMaterialSystem::FindMaterial( char const *pMaterialName, bool *pFoun
 		FixSlashes( vmtName );
 		Assert( len >= (int)strlen( vmtName ) + 1 );
 		
-		if( g_pFileSystem->GetFileTime( vmtName ) )
+		if( g_pFullFileSystem->GetFileTime( vmtName ) )
 		{
 			if( pFound )
 			{

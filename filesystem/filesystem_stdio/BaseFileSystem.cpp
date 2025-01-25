@@ -36,6 +36,8 @@ CUtlSymbolTable g_PathIDTable( 0, 32, true );
 CBaseFileSystem::CBaseFileSystem()
 //: m_OpenedFiles( 0, 32, OpenedFileLessFunc )
 {
+	g_pFullFileSystem = this;
+
 	// Clear out statistics
 	memset(&m_Stats,0,sizeof(m_Stats));
 

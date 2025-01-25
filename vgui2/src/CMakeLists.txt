@@ -7,6 +7,7 @@ BEGIN_SRC( VGUI_DLL_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
+			"${SRCDIR}/public/filesystem_tools.cpp"
 			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/public/keyvalues.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"

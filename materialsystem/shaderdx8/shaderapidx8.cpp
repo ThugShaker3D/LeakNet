@@ -75,6 +75,10 @@ mat_fullbright 1 doesn't work properly on alpha materials in testroom_standards
 #include "stubd3ddevice.h"
 #endif // STUBD3D
 
+
+#include "filesystem_tools.h"
+
+
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
@@ -1278,7 +1282,6 @@ EXPOSE_SINGLE_INTERFACE_GLOBALVAR( CMaterialSystemStatsDX8, IMaterialSystemStats
 // Accessors for major interfaces
 //-----------------------------------------------------------------------------
 IShaderUtil* g_pShaderUtil = 0;
-IBaseFileSystem* g_pFileSystem = 0;
 
 IDirect3DDevice* D3DDevice()
 {
@@ -1344,6 +1347,8 @@ bool CShaderAPIDX8::Init( IShaderUtil* pShaderUtil, IBaseFileSystem* pFileSystem
 	// So others can access it
 	g_pShaderUtil = pShaderUtil;
 	g_pFileSystem = pFileSystem;
+
+	FileSystem_Init( true );
 
 	// Read dx support levels
 	ReadDXSupportLevels();
@@ -2482,7 +2487,7 @@ void CShaderAPIDX8::ReadDXSupportLevels()
 	}
 	
 	KeyValues * cfg = new KeyValues("dxsupport");
-	if (!cfg->LoadFromFile( g_pFileSystem, SUPPORT_CFG_FILE, "EXECUTABLE_PATH" ))
+	if (!cfg->LoadFromFile( g_pFullFileSystem, SUPPORT_CFG_FILE, "EXECUTABLE_PATH" ))
 		return;
 
 	KeyValues *pGroup = cfg->GetFirstSubKey();

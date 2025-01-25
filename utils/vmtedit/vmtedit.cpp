@@ -182,6 +182,11 @@ void CVMTEditApp::AppPumpMessages()
 //-----------------------------------------------------------------------------
 bool CVMTEditApp::PreInit( IAppSystemGroup *pAppSystemGroup )
 {	
+	g_pFileSystem->AddSearchPath( "D:\\Games\\HL2Leak\\AHL2_Rewrite", "EXECUTABLE_PATH" );
+	g_pFileSystem->AddSearchPath( "D:\\Games\\HL2Leak\\AHL2_Rewrite\\bin", "EXECUTABLE_PATH" );
+	g_pFileSystem->AddSearchPath( "D:\\Games\\HL2Leak\\AHL2_Rewrite\\hl2", "GAME" );
+	g_pFileSystem->AddSearchPath( "D:\\Games\\HL2Leak\\AHL2_Rewrite\\platform", "PLATFORM" );
+
 	// initialize interfaces
 	CreateInterfaceFn appFactory = pAppSystemGroup->GetFactory(); 
 	if (!vgui::VGui_InitInterfacesList( "VMTEDIT", &appFactory, 1 ))
@@ -468,6 +473,9 @@ void CVMTEditApp::Main()
 	if (!SetVideoMode())
 		return;
 
+	// g_pFileSystem && g_pMaterialSystem && g_pVGui && g_pVGuiSurface;
+	g_pVGuiSurface->Init();
+
 	// load scheme
 	if (!vgui::scheme()->LoadSchemeFromFile("resource/TrackerScheme.res", "VMTEDIT" ))
 	{
@@ -491,7 +499,7 @@ void CVMTEditApp::Main()
 
 		g_pVGui->RunFrame();
 
-		g_pVGuiSurface->PaintTraverse( NULL );
+		g_pVGuiSurface->PaintTraverse( mainPanel->GetVPanel() );
 
 		g_pMaterialSystem->SwapBuffers();
 

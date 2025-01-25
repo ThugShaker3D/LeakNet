@@ -60,7 +60,6 @@ extern int				g_FrameNum;
 
 extern IShaderAPI*	g_pShaderAPI;
 extern IShaderShadow* g_pShaderShadow;
-extern IFileSystem *g_pFileSystem;
 
 IShaderSystemInternal* ShaderSystem();
 inline IShaderSystemInternal* ShaderSystem()

@@ -1177,15 +1177,15 @@ void CTexture::Precache()
 	unsigned char *pMem = (unsigned char *)stackalloc( nHeaderSize );
 	CUtlBuffer buf( pMem, nHeaderSize );
 
-	FileHandle_t fileHandle = g_pFileSystem->Open( pCacheFileName, "rb" );
+	FileHandle_t fileHandle = g_pFullFileSystem->Open( pCacheFileName, "rb" );
 	if ( fileHandle == FILESYSTEM_INVALID_HANDLE )
 	{
 		goto precacheFailed;
 	}
 	
 	// read the header first.. it's faster!!
-	g_pFileSystem->Read( buf.Base(), nHeaderSize, fileHandle );
-	g_pFileSystem->Close(fileHandle);
+	g_pFullFileSystem->Read( buf.Base(), nHeaderSize, fileHandle );
+	g_pFullFileSystem->Close(fileHandle);
 
 	// Unserialize the header
 	if (!pVTFTexture->Unserialize( buf, true ))
@@ -1393,7 +1393,7 @@ IVTFTexture *CTexture::LoadTextureBitsFromFile( )
 	Q_snprintf( pCacheFileName, MATERIAL_MAX_PATH, "materials/%s.vtf", m_Name.String() );
 
 	CUtlBuffer buf;
-	FileHandle_t fileHandle = g_pFileSystem->Open( pCacheFileName, "rb" );
+	FileHandle_t fileHandle = g_pFullFileSystem->Open( pCacheFileName, "rb" );
 	if ( fileHandle == FILESYSTEM_INVALID_HANDLE )
 	{
 		if (Q_strnicmp( m_Name.String(), "env_cubemap", 12 ))
@@ -1407,14 +1407,14 @@ IVTFTexture *CTexture::LoadTextureBitsFromFile( )
 	buf.EnsureCapacity( nHeaderSize );
 
 	// read the header first.. it's faster!!
-	g_pFileSystem->Read( buf.Base(), nHeaderSize, fileHandle );
+	g_pFullFileSystem->Read( buf.Base(), nHeaderSize, fileHandle );
 	buf.SeekPut( CUtlBuffer::SEEK_HEAD, nHeaderSize );
 
 	// Unserialize the header
 	if (!pVTFTexture->Unserialize( buf, true ))
 	{
 		Warning( "Error reading material \"%s\"\n", pCacheFileName );
-		g_pFileSystem->Close(fileHandle);
+		g_pFullFileSystem->Close(fileHandle);
 		goto fileLoadFailed;
 	}
 
@@ -1434,8 +1434,8 @@ IVTFTexture *CTexture::LoadTextureBitsFromFile( )
 	buf.EnsureCapacity( nFileSize );
 
 	// Here, the rest of the file (that we care about) gets read in
-	g_pFileSystem->Read( buf.PeekPut(), nFileSize - nHeaderSize, fileHandle );
-	g_pFileSystem->Close(fileHandle);
+	g_pFullFileSystem->Read( buf.PeekPut(), nFileSize - nHeaderSize, fileHandle );
+	g_pFullFileSystem->Close(fileHandle);
 
 	// Read in that much of the file...
 	// NOTE: Skipping mip levels here will cause the size to be changed...

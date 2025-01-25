@@ -36,53 +36,7 @@ enum
 	WINDOW_BORDER_WIDTH=2 // the width of the window's border
 };
 
-//-----------------------------------------------------------------------------
-// Material Viewer Panel
-//-----------------------------------------------------------------------------
-class CMaterialViewPanel : public vgui::Panel
-{
-	typedef vgui::Panel BaseClass;
-public:
-	// constructor, destructor
-	CMaterialViewPanel( vgui::Panel *pParent, const char *pName );
-	virtual ~CMaterialViewPanel();
 
-	// Set the material to draw
-	void SetMaterial( IMaterial *pMaterial );
-
-	// Set rendering mode (stretch to full screen, or use actual size)
-	void RenderUsingActualSize( bool bEnable );
-
-	// performs the layout
-	virtual void PerformLayout();
-
-	// paint it!
-	virtual void Paint();
-
-	virtual void	ApplySchemeSettings( vgui::IScheme *pScheme );
-
-private:
-	// paint it stretched to the window size
-	void DrawStretchedToPanel( CMeshBuilder &meshBuilder );
-
-	// paint it actual size
-	void DrawActualSize( CMeshBuilder &meshBuilder );
-
-private:
-	// The material to draw
-	IMaterial *m_pMaterial;
-
-	// Are we using actual size or not?
-	bool m_bUseActualSize;
-
-	// Scroll bars
-	vgui::ScrollBar *m_pHorizontalBar;
-	vgui::ScrollBar *m_pVerticalBar;
-
-	// The viewable size
-	int	m_iViewableWidth;
-	int m_iViewableHeight;
-};
 
 
 //-----------------------------------------------------------------------------
@@ -367,62 +321,7 @@ private:
 };
 
 
-//-----------------------------------------------------------------------------
-// main editor panel
-//-----------------------------------------------------------------------------
-class CMaterialEditorPanel : public vgui::Panel
-{
-public:
-	CMaterialEditorPanel( vgui::Panel *pParent );
 
-	// performs the layout
-	virtual void PerformLayout();
-
-	// Creates a new material to edit
-	void NewMaterial( );
-
-	// Opens a particular material...
-	void OpenMaterial( const char *pMaterialName );
-
-private:
-	// Sets up the shader listbox
-	void PopulateShaderList();
-
-	// Sets up the shader param editbox
-	void PopulateShaderParameters();
-
-	// Begin editing a particular material
-	void BeginEditingMaterial( const char *pMaterialName, IMaterial *pMaterial );
-
-	// Used to save dirty materials, returns false
-	// if we should abort the operation that forced us to want to save
-	// (like creating a new material, etc.)
-	bool SaveDirtyMaterial();
-
-	// Changes the shader associated with the current material
-	void OnShaderSelected( const char *pShaderName );
-
-private:
-	// Child panels
-	CMaterialViewPanel *m_pMaterialViewer;
-	vgui::Label *m_pTitleLabel;
-	vgui::ComboBox *m_pShaderList;
-	vgui::PanelListPanel *m_pEditorPanel;
-
-	// Name of the material being edited...
-	CUtlSymbol m_EditedMaterial;
-
-	// The shader index
-	int	m_nShaderIndex;
-
-	// Pointer to the material being edited...
-	IMaterial *m_pMaterial;
-
-	// Has the material been changed?
-	bool m_bMaterialDirty;
-
-	DECLARE_PANELMAP();
-};
 
 
 MessageMapItem_t CMaterialEditorPanel::m_MessageMap[] =
@@ -433,10 +332,10 @@ MessageMapItem_t CMaterialEditorPanel::m_MessageMap[] =
 IMPLEMENT_PANELMAP( CMaterialEditorPanel, Panel );
 
 
-void CreateMaterialEditorPanel( vgui::Panel *pParent )
+CMaterialEditorPanel *CreateMaterialEditorPanel( vgui::Panel *pParent )
 {
 	// add our main window
-	vgui::Panel *pMaterialEditor = new CMaterialEditorPanel(pParent);
+	return new CMaterialEditorPanel(pParent);
 }
 
 
@@ -502,6 +401,16 @@ void CMaterialEditorPanel::PopulateShaderList()
 	m_pShaderList->SortItems();
 	m_nShaderIndex = 0;
 #endif
+	int iShaderCount = 1;
+	m_pShaderList = new vgui::ComboBox( this, "Shader List", 12, false );
+
+	for ( int i = 0; i < iShaderCount; ++i )
+	{
+		m_pShaderList->AddItem( "LightmappedGeneric", NULL);
+	}
+
+	m_pShaderList->SortItems();
+	m_nShaderIndex = 0;
 }
 
 
@@ -583,6 +492,77 @@ void CMaterialEditorPanel::PopulateShaderParameters()
 		m_pEditorPanel->AddItem( pLabel, pEditPanel );
 	}
 #endif
+	Assert( m_nShaderIndex >= 0 );
+	m_pEditorPanel->RemoveAll();
+	int nCount = 1;//g_pMaterialSystem->GetNumParams( m_nShaderIndex ); //1;
+	for ( int i = 0; i < nCount; ++i )
+	{
+		const char *pParamName = "$basetexture";
+
+		char tempBuf[512];
+		Q_strncpy( tempBuf, pParamName, 512 );
+		Q_strnlwr( tempBuf, 512 );
+
+		// build a control & label (strip off '$' prefix)
+		Label *pLabel = new Label( this, NULL, tempBuf + 1 );
+		pLabel->SetSize( 128, 24 );
+
+		// Set up the tooltip for this puppy...
+		pLabel->SetTooltipText( "zalupa" );
+
+		// Get at the material var
+		bool bFound;
+		IMaterialVar *pMaterialVar = m_pMaterial->FindVar( pParamName, &bFound );
+		Assert( bFound );
+
+		Panel *pEditPanel;
+		switch ( SHADER_PARAM_TYPE_TEXTURE )
+		{
+		case SHADER_PARAM_TYPE_TEXTURE:
+			pEditPanel = new Label( this, NULL, "texture" );
+			break;
+
+		case SHADER_PARAM_TYPE_INTEGER:
+		{
+			TextEntry *pTextEntry = new TextEntry( this, "Shader Param Integer" );
+			Q_snprintf( tempBuf, 512, "%d", pMaterialVar->GetIntValue() );
+			pTextEntry->SetText( tempBuf );
+			pTextEntry->SetEditable( true );
+
+			pEditPanel = pTextEntry;
+		}
+		break;
+
+		case SHADER_PARAM_TYPE_COLOR:
+			pEditPanel = new Label( this, NULL, "color" );
+			break;
+		case SHADER_PARAM_TYPE_VEC2:
+			pEditPanel = new Label( this, NULL, "vec2" );
+			break;
+		case SHADER_PARAM_TYPE_VEC3:
+			pEditPanel = new Label( this, NULL, "vec3" );
+			break;
+
+		case SHADER_PARAM_TYPE_FLOAT:
+		{
+			TextEntry *pTextEntry = new TextEntry( this, "Shader Param Float" );
+			Q_snprintf( tempBuf, 512, "%f", pMaterialVar->GetIntValue() );
+			pTextEntry->SetText( tempBuf );
+			pTextEntry->SetEditable( true );
+
+			pEditPanel = pTextEntry;
+		}
+		break;
+
+		default:
+			pEditPanel = new Label( this, NULL, "other" );
+			break;
+		}
+
+		pEditPanel->SetSize( 128, 24 );
+		//		pEditPanel->SetContentAlignment( Label::a_east );
+		m_pEditorPanel->AddItem( pLabel, pEditPanel );
+	}
 }
 
 
@@ -665,6 +645,16 @@ void CMaterialEditorPanel::OnShaderSelected( const char *pShaderName )
 	}
 	Assert( m_nShaderIndex >= 0 );
 #endif
+	for ( int i = 1; --i >= 0; )
+	{
+		if ( !Q_strnicmp( pShaderName, "LightmappedGeneric", 128) )
+		{
+			m_nShaderIndex = i;
+			break;
+		}
+	}
+	Assert( m_nShaderIndex >= 0 );
+
 	PopulateShaderParameters();
 
 	InvalidateLayout();

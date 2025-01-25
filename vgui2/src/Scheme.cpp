@@ -22,6 +22,8 @@
 #include "vgui_border.h"
 #include "vgui_internal.h"
 #include "bitmap.h"
+#include "filesystem_tools.h"
+#include "filesystem.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
@@ -180,6 +182,8 @@ ISchemeManager *scheme()
 //-----------------------------------------------------------------------------
 CSchemeManager::CSchemeManager()
 {
+	FileSystem_Init( true );
+
 	// 0th element is null, since that would be an invalid handle
 	CScheme *nullScheme = new CScheme();
 	_scheme.AddToTail(nullScheme);
@@ -272,7 +276,7 @@ HScheme CSchemeManager::LoadSchemeFromFile(const char *fileName, const char *tag
 
 	data->UsesEscapeSequences( true );	// VGUI uses this
 	
-	bool result = data->LoadFromFile((IBaseFileSystem*)filesystem(), fileName );
+	bool result = data->LoadFromFile(g_pFullFileSystem, fileName );
 	if (!result)
 	{
 		data->deleteThis();

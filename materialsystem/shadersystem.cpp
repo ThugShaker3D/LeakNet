@@ -332,7 +332,7 @@ bool CShaderSystem::LoadShaderDLL( const char *pFullPath )
 		return true;
 
 	// Load the new shader
-	CSysModule *hInstance = g_pFileSystem->LoadModule(pFullPath);
+	CSysModule *hInstance = g_pFullFileSystem->LoadModule(pFullPath);
 	if ( !hInstance )
 		return false;
 
@@ -340,21 +340,21 @@ bool CShaderSystem::LoadShaderDLL( const char *pFullPath )
 	CreateInterfaceFn factory = Sys_GetFactory( hInstance );
 	if (!factory)
 	{
-		g_pFileSystem->UnloadModule( hInstance );
+		g_pFullFileSystem->UnloadModule( hInstance );
 		return false;
 	}
 
 	IShaderDLLInternal *pShaderDLL = (IShaderDLLInternal*)factory( SHADER_DLL_INTERFACE_VERSION, NULL );
 	if ( !pShaderDLL )
 	{
-		g_pFileSystem->UnloadModule( hInstance );
+		g_pFullFileSystem->UnloadModule( hInstance );
 		return false;
 	}
 
 	// Allow the DLL to try to connect to interfaces it needs
 	if ( !pShaderDLL->Connect( Sys_GetFactoryThis() ) )
 	{
-		g_pFileSystem->UnloadModule( hInstance );
+		g_pFullFileSystem->UnloadModule( hInstance );
 		return false;
 	}
 
@@ -417,7 +417,7 @@ void CShaderSystem::UnloadShaderDLL( int nShaderDLLIndex )
 	m_ShaderDLLs[nShaderDLLIndex].m_pShaderDLL->Disconnect();
 	if ( m_ShaderDLLs[nShaderDLLIndex].m_hInstance )
 	{
-		g_pFileSystem->UnloadModule( m_ShaderDLLs[nShaderDLLIndex].m_hInstance );
+		g_pFullFileSystem->UnloadModule( m_ShaderDLLs[nShaderDLLIndex].m_hInstance );
 	}
 }
 

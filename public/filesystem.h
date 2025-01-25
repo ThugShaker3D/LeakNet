@@ -213,4 +213,7 @@ public:
 };
 
 
+extern IFileSystem *g_pFullFileSystem;
+
+
 #endif // FILESYSTEM_H

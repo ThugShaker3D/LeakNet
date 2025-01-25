@@ -48,12 +48,15 @@ private:
 	// Maintains various important configuration state
 //	CUtlSymbol	m_RootPath;
 //	CUtlSymbol	m_ModPath;
+
+	CMaterialEditorPanel *m_pMatEditPanel;
 };
 
 vgui::Panel *CreateVMTEditPanel()
 {
 	// add our main window
 	vgui::Panel *pVMTEdit = new CVMTEditPanel;
+//	pVMTEdit->SetParent(parent);
 	g_pVGuiSurface->CreatePopup(pVMTEdit->GetVPanel(), false);
 	return pVMTEdit;
 }
@@ -62,7 +65,8 @@ vgui::Panel *CreateVMTEditPanel()
 CVMTEditPanel::CVMTEditPanel()  : vgui::Panel(NULL, "VMTEdit")
 {
 	m_pMenuBar = new vgui::MenuBar( this, "Main Menu Bar" );
-	m_pMenuBar->SetSize( 10, 28 );
+//	m_pMenuBar->SetSize( 10, 28 );
+	m_pMenuBar->SetSize( 1000, 28 );
 
 	// Next create a menu
 	Menu *pMenu = new Menu(NULL, "File Menu");
@@ -73,12 +77,13 @@ CVMTEditPanel::CVMTEditPanel()  : vgui::Panel(NULL, "VMTEdit")
 	pMenu->AddMenuItem("E&xit", new KeyValues ("OnExit"), this);
 
 //	// Make the menu a popup window
-//	pMenu->MakePopup();
+	pMenu->MakePopup();
 
 	m_pMenuBar->AddMenu( "&File", pMenu );
 
 	m_pClientArea = new vgui::Panel( this, "VMTEdit Client Area ");
-	CreateMaterialEditorPanel( m_pClientArea );
+	m_pMatEditPanel = CreateMaterialEditorPanel( m_pClientArea );
+	m_pMatEditPanel->OpenMaterial("brick/brickfloor001a");
 }
 
 
@@ -88,8 +93,11 @@ CVMTEditPanel::CVMTEditPanel()  : vgui::Panel(NULL, "VMTEdit")
 void CVMTEditPanel::PerformLayout()
 {
 	// Make the editor panel fill the space
-	int iWidth, iHeight;
-	GetParent()->GetSize( iWidth, iHeight );
+//	int iWidth, iHeight;
+//	GetParent()->GetSize( iWidth, iHeight );
+
+	int iWidth = 1024;
+	int iHeight = 768;
 	SetSize( iWidth, iHeight );
 
 	// Make the client area also fill the space not used by the menu bar

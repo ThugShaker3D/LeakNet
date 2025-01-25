@@ -1710,7 +1710,7 @@ PreviewImageRetVal_t CMaterial::GetPreviewImageProperties( int *width, int *heig
 	CUtlBuffer buf( pMem, nHeaderSize );
 
 	FileHandle_t fileHandle;
-	fileHandle = g_pFileSystem->Open( pFileName, "rb" );
+	fileHandle = g_pFullFileSystem->Open( pFileName, "rb" );
 	if( !fileHandle )
 	{
 		Warning( "\"%s\": cached version doesn't exist\n", pFileName );
@@ -1718,8 +1718,8 @@ PreviewImageRetVal_t CMaterial::GetPreviewImageProperties( int *width, int *heig
 	}
 	
 	// read the header only.. it's faster!!
-	g_pFileSystem->Read( buf.Base(), nHeaderSize, fileHandle );
-	g_pFileSystem->Close( fileHandle );
+	g_pFullFileSystem->Read( buf.Base(), nHeaderSize, fileHandle );
+	g_pFullFileSystem->Close( fileHandle );
 
 	IVTFTexture *pVTFTexture = CreateVTFTexture();
 	if (!pVTFTexture->Unserialize( buf, true ))
@@ -1749,7 +1749,7 @@ PreviewImageRetVal_t CMaterial::GetPreviewImage( unsigned char *pData, int width
 		return MATERIAL_NO_PREVIEW_IMAGE;
 
 	IVTFTexture *pVTFTexture = CreateVTFTexture();
-	FileHandle_t fileHandle = g_pFileSystem->Open( pFileName, "rb" );
+	FileHandle_t fileHandle = g_pFullFileSystem->Open( pFileName, "rb" );
 	if( !fileHandle )
 	{
 		Warning( "\"%s\": cached version doesn't exist\n", pFileName );
@@ -1760,7 +1760,7 @@ PreviewImageRetVal_t CMaterial::GetPreviewImage( unsigned char *pData, int width
 	buf.EnsureCapacity( nHeaderSize );
 	
 	// read the header first.. it's faster!!
-	g_pFileSystem->Read( buf.Base(), nHeaderSize, fileHandle );
+	g_pFullFileSystem->Read( buf.Base(), nHeaderSize, fileHandle );
 		
 	// Unserialize the header
 	if (!pVTFTexture->Unserialize( buf, true ))
@@ -1781,9 +1781,9 @@ PreviewImageRetVal_t CMaterial::GetPreviewImage( unsigned char *pData, int width
 	buf.SeekPut( CUtlBuffer::SEEK_HEAD, 0 );
 		
 	// Read in the bits at the specified location
-	g_pFileSystem->Seek( fileHandle, nImageOffset, FILESYSTEM_SEEK_HEAD );
-	g_pFileSystem->Read( buf.Base(), nImageSize, fileHandle );
-	g_pFileSystem->Close( fileHandle );
+	g_pFullFileSystem->Seek( fileHandle, nImageOffset, FILESYSTEM_SEEK_HEAD );
+	g_pFullFileSystem->Read( buf.Base(), nImageSize, fileHandle );
+	g_pFullFileSystem->Close( fileHandle );
 		
 	// Convert from the format read in to the requested format
 	ImageLoader::ConvertImageFormat( (unsigned char*)buf.Base(), pVTFTexture->Format(), 
@@ -1795,7 +1795,7 @@ PreviewImageRetVal_t CMaterial::GetPreviewImage( unsigned char *pData, int width
 fail:
 	if( fileHandle )
 	{
-		g_pFileSystem->Close( fileHandle );
+		g_pFullFileSystem->Close( fileHandle );
 	}
 	int nSize = ImageLoader::GetMemRequired( width, height, imageFormat, false );
 	memset( pData, 0xff, nSize );
@@ -2169,7 +2169,7 @@ static void InsertKeyValues( KeyValues& dst, KeyValues& src )
 
 static void WriteKeyValuesToFile( const char *pFileName, KeyValues& keyValues )
 {
-	keyValues.SaveToFile( g_pFileSystem, pFileName );
+	keyValues.SaveToFile( g_pFullFileSystem, pFileName );
 }
 
 static void ExpandPatchFile( KeyValues& keyValues )
@@ -2185,7 +2185,7 @@ static void ExpandPatchFile( KeyValues& keyValues )
 			char *pFileName = ( char * )_alloca( strlen( pIncludeFileName ) + 
 												 strlen( "materials/.vmt" ) + 1 );
 			sprintf( pFileName, "%s", pIncludeFileName );
-			bool success = includeKeyValues->LoadFromFile( g_pFileSystem, pFileName );
+			bool success = includeKeyValues->LoadFromFile( g_pFullFileSystem, pFileName );
 			if( success )
 			{
 //				WriteKeyValuesToFile( "include.txt", includeKeyValues );
@@ -2223,7 +2223,7 @@ bool CMaterial::LoadVMTFile( KeyValues& vmtKeyValues )
 {
 	char pFileName[256];
 	sprintf( pFileName, "materials/%s.vmt", GetName() );
-	if (!vmtKeyValues.LoadFromFile( g_pFileSystem, pFileName))
+	if (!vmtKeyValues.LoadFromFile( g_pFullFileSystem, pFileName))
 	{
 		Warning( "CMaterial::LoadVMTFile: can't open \"%s\"\n", pFileName );
 		return false;

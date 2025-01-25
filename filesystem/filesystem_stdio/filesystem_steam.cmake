@@ -10,6 +10,7 @@ BEGIN_SRC( FILESYSTEM_STEAM_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/public/interface.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
 			"${SRCDIR}/public/utlsymbol.cpp"
+			"${SRCDIR}/public/filesystem_tools.cpp"
 
 			"${FILESYSTEM_STEAM_DIR}/BaseFileSystem.cpp"
 			"${FILESYSTEM_STEAM_DIR}/filesystem_steam.cpp"
