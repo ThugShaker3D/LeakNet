@@ -33,3 +33,6 @@ materialsystem/stdshaders/shit.txt
 materialsystem/stdshaders/tmpshader.h
 utils/hlmviewer/src/hlmv.exe
 utils/hlmviewer/src/hlmv.lib
+
+# CI/CD (just in case)
+build/
