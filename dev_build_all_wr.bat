@@ -10,6 +10,7 @@
 call build_hl2.bat		%1 %2 %3
 call build_tf2_game.bat %1 %2 %3
 call build_hl1_game.bat %1 %2 %3
+call build_cs_game.bat %1 %2 %3
 
 
 @rem
