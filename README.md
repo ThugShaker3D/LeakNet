@@ -27,3 +27,7 @@ Debug build:
 
 Release build:
 - `dev_build_all_wr.bat`
+
+#### Clean
+Removes all the compiled binaries from game directory (hopefully nothing else, lol)
+- `clean.bat`
