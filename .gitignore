@@ -26,11 +26,10 @@ materialsystem_fixed_green_shader
 ## Beta related stuff
 # libs better stay in it's original state, because they're rebuildable
 lib/
-materialsystem/stdshaders/fxctmp9/
-materialsystem/stdshaders/fxctmp9_nv3x/
-materialsystem/stdshaders/fxctmp9_nv3x_ps20/
+materialsystem/stdshaders/fxctmp9*/
 materialsystem/stdshaders/pshtmp9/
 materialsystem/stdshaders/vshtmp9/
 materialsystem/stdshaders/shit.txt
+materialsystem/stdshaders/tmpshader.h
 utils/hlmviewer/src/hlmv.exe
 utils/hlmviewer/src/hlmv.lib
