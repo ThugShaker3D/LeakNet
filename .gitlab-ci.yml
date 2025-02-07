@@ -36,9 +36,13 @@ build-job:       # This job runs in the build stage, which runs first.
     - echo "Compiling the code..."
     - echo $pwd
     - cd $pwd
+    - md -Force "src_main"
+    - Move-Item -Path "*" -Destination "src_main" -Force -Exclude "src_main"
+    - cd "src_main"
     - .\dev_build_all.bat
+    - md -Force "build"
     - echo "Copying binaries into build folder"
-    - md -Force "build"&&Copy-Item -Path "../*" -Destination "build/" -Recurse -Force -Exclude "LeakNet*"
+    - Move-Item -Path "../*" -Destination "build/" -Force -Exclude "src_main"
     - echo "Compile complete!"
   artifacts:
     name: "$CI_PROJECT_NAME-$CI_COMMIT_SHORT_SHA-$CI_JOB_NAME"
