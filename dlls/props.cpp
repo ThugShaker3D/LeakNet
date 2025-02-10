@@ -1508,6 +1508,13 @@ void PropBreakablePrecacheAll( string_t modelName )
 	if ( g_BreakModelsPrecached.IsInList( modelName ) )
 		return;
 
+	if ( modelName == NULL_STRING )
+	{
+		Warning("Trying to precache breakable prop, but has no model name.\nProbably cause of unsupported retail breakmodel keyvalue \"ragdoll\"\n");
+		Assert( 0 );
+		return;
+	}
+
 	g_BreakModelsPrecached.AddToList( modelName );
 	int modelIndex = engine->PrecacheModel( STRING(modelName) );
 
