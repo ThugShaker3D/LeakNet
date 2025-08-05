@@ -29,6 +29,14 @@ $vTangentT			= "v12";
 $vUserData			= "v14";
 
 
+# Win9x systems fails to redirect to &1. They just write a "&1" file
+$redirect_stderr = "";
+if( defined $ENV{'OS'} ) # If "OS" envvar is defined - it's Windows NT-based OS
+{
+	$redirect_stderr = " 2>&1";
+}
+
+
 sub ReadInputFile
 {
 	local( $filename ) = shift;
@@ -475,13 +483,13 @@ for( $g_numBones = 0; $g_numBones <= $maxNumBones; $g_numBones++ )
 				if( $debug )
 				{
 #					print "$vsadebug $outfilename 2>&1\n";
-					@vsaoutput = `$vsadebug $outfilename 2>&1`;
+					@vsaoutput = `$vsadebug $outfilename$redirect_stderr`;
 					print @vsaoutput;
 				}
 				else
 				{
 #					print "$vsanodebug $outfilename 2>&1\n";
-					@vsaoutput = `$vsanodebug $outfilename 2>&1`;
+					@vsaoutput = `$vsanodebug $outfilename$redirect_stderr`;
 #					print @vsaoutput;
 				}
 				&TranslateErrorMessages( @vsaoutput );

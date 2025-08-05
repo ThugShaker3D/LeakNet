@@ -23,6 +23,15 @@ while( 1 )
 $debug = 0;
 $forcehalf = 0;
 
+
+# Win9x systems fails to redirect to &1. They just write a "&1" file
+$redirect_stderr = "";
+if( defined $ENV{'OS'} ) # If "OS" envvar is defined - it's Windows NT-based OS
+{
+	$redirect_stderr = " 2>&1";
+}
+
+
 sub WriteHelperVar
 {
 	local( $name ) = shift;
@@ -506,9 +515,11 @@ for( $i = 0; $i < $numCombos; $i++ )
 		$cmd .= "$fxc_filename";
 		print $i . "/" . $numCombos . " " . $cmd . "\n";
 
+
 		# GROSS!!  Have to suppress stderr output by redirecting to a file. . has to be a better way.
 	#	@out = `$cmd 1<&2`;
-		system "$cmd > shit.txt 2>&1";
+
+		system "$cmd > shit.txt$redirect_stderr";
 		@out = `type shit.txt`;
 		print @out;
 		
