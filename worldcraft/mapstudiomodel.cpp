@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -19,7 +19,7 @@
 #include "Material.h"
 
 
-#define STUDIO_RENDER_DISTANCE		400
+#define STUDIO_RENDER_DISTANCE		500000
 
 
 IMPLEMENT_MAPCLASS(CMapStudioModel)
@@ -432,10 +432,15 @@ void CMapStudioModel::Render3D(CRender3D *pRender)
 	}
 
 	//
-	// If we have a model, render it if it is close enough to the camera.
+	// UPGRADE: Check for infinite render distance (Yellow Box Fix).
+	// If m_fRenderDistance is very large (set by MapView3D), skip the math checks 
+	// and force the model to render.
 	//
-	if (m_pStudioModel != NULL)
+	bool bShouldRenderModel = (m_fRenderDistance > 100000.0f);
+
+	if (m_pStudioModel != NULL && !bShouldRenderModel)
 	{
+		// Fallback to legacy distance check for low settings
 		Vector ViewPoint;
 		pRender->GetViewPoint(ViewPoint);
 
@@ -443,31 +448,30 @@ void CMapStudioModel::Render3D(CRender3D *pRender)
 			(fabs(ViewPoint[1] - m_Origin[1]) < m_fRenderDistance) &&
 			(fabs(ViewPoint[2] - m_Origin[2]) < m_fRenderDistance))
 		{
-			//
-			// Move the model to the proper place and orient it.
-			//
-			m_pStudioModel->SetAngles(vecAngles);
-			m_pStudioModel->SetOrigin(m_Origin[0], m_Origin[1], m_Origin[2]);
-			m_pStudioModel->SetSkin(m_Skin);
-
-			pRender->BeginRenderHitTarget(this);
-			m_pStudioModel->DrawModel(pRender);
-			pRender->EndRenderHitTarget();
-
-			if (IsSelected())
-			{
-				pRender->RenderWireframeBox(m_Render2DBox.bmins, m_Render2DBox.bmaxs, 255, 255, 0);
-			}
+			bShouldRenderModel = true;
 		}
-		else
+	}
+
+	if (m_pStudioModel != NULL && bShouldRenderModel)
+	{
+		//
+		// Move the model to the proper place and orient it.
+		//
+		m_pStudioModel->SetAngles(vecAngles);
+		m_pStudioModel->SetOrigin(m_Origin[0], m_Origin[1], m_Origin[2]);
+		m_pStudioModel->SetSkin(m_Skin);
+
+		pRender->BeginRenderHitTarget(this);
+		m_pStudioModel->DrawModel(pRender);
+		pRender->EndRenderHitTarget();
+
+		if (IsSelected())
 		{
-			pRender->BeginRenderHitTarget(this);
-			pRender->RenderBox(m_Render2DBox.bmins, m_Render2DBox.bmaxs, r, g, b, GetSelectionState());
-			pRender->EndRenderHitTarget();
+			pRender->RenderWireframeBox(m_Render2DBox.bmins, m_Render2DBox.bmaxs, 255, 255, 0);
 		}
 	}
 	//
-	// Else no model, render as a bounding box.
+	// Else no model (or too far away), render as a bounding box.
 	//
 	else
 	{
