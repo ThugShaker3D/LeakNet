@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: Implements the 3D view message handling. This class is responsible
 //			for 3D camera control, activating tools in the 3D view, calling
@@ -588,9 +588,10 @@ void CMapView3D::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		case '1':
 		{
 			float fBack = m_pCamera->GetFarClip();
-			if (fBack >= 2000)
+			// Allow much larger adjustments
+			if (fBack >= 10000)
 			{
-				m_pCamera->SetFarClip(fBack - 1000);
+				m_pCamera->SetFarClip(fBack - 5000); // Faster step
 				Options.view3d.iBackPlane = fBack;
 			}
 			else if (fBack > 500)
@@ -607,15 +608,15 @@ void CMapView3D::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		case '2':
 		{
 			float fBack = m_pCamera->GetFarClip();
-			if ((fBack <= 9000) && (fBack > 1000))
+			
+			// Increased limit from 10,000 to 500,000 (Infinite View)
+			if (fBack < 500000) 
 			{
-				m_pCamera->SetFarClip(fBack + 1000);
-				Options.view3d.iBackPlane = fBack;
-			}
-			else if (fBack < 10000)
-			{
-				m_pCamera->SetFarClip(fBack + 250);
-				Options.view3d.iBackPlane = fBack;
+				float fNewBack = fBack + 5000; // Increase step size for speed
+				if (fNewBack < 5000) fNewBack = 5000;
+				
+				m_pCamera->SetFarClip(fNewBack);
+				Options.view3d.iBackPlane = fNewBack;
 			}
 			break;
 		}
@@ -1003,13 +1004,20 @@ void CMapView3D::OnInitialUpdate(void)
 	//
 	// Set up the frustum. We set the vertical FOV to zero because the renderer
 	// only uses the horizontal FOV.
-	//
-	m_pCamera->SetFrustum(CAMERA_HORIZONTAL_FOV, 0, CAMERA_FRONT_PLANE_DISTANCE, Options.view3d.iBackPlane);
+	// 
+	// Force 300,000 unit draw distance on startup. 
+	// The original Options.view3d.iBackPlane likely defaults to 5000.
+	float fInfinity = 300000.0f; 
+	m_pCamera->SetFrustum(CAMERA_HORIZONTAL_FOV, 0, CAMERA_FRONT_PLANE_DISTANCE, fInfinity);
+	
+	// Update the option variable so it doesn't snap back immediately
+	Options.view3d.iBackPlane = fInfinity;
 
 	//
 	// Set the distance at which studio models become bounding boxes.
 	//
-	CMapStudioModel::SetRenderDistance(Options.view3d.nModelDistance);
+	// Force models to render at infinity too.
+	CMapStudioModel::SetRenderDistance(fInfinity); 
 	CMapStudioModel::EnableAnimation(Options.view3d.bAnimateModels);
 
 	//
@@ -1167,8 +1175,15 @@ void CMapView3D::OnUpdate(CView *pSender, LPARAM lHint, CObject *pHint)
 	{
 		InitializeKeyMap();
 
-		m_pCamera->SetFrustum(CAMERA_HORIZONTAL_FOV, 0, CAMERA_FRONT_PLANE_DISTANCE, Options.view3d.iBackPlane);
-		CMapStudioModel::SetRenderDistance(Options.view3d.nModelDistance);
+		// Keep view infinite even if options change
+		// Use the MAX of the option setting OR 300,000
+		float fFarZ = Options.view3d.iBackPlane;
+		if (fFarZ < 300000.0f) fFarZ = 300000.0f;
+
+		m_pCamera->SetFrustum(CAMERA_HORIZONTAL_FOV, 0, CAMERA_FRONT_PLANE_DISTANCE, fFarZ);
+		
+		// Ensure models render far away too
+		CMapStudioModel::SetRenderDistance(fFarZ);
 		CMapStudioModel::EnableAnimation(Options.view3d.bAnimateModels);
 
 		m_pRender->RenderEnable(RENDER_REVERSE_SELECTION, (Options.view3d.bReverseSelection == TRUE));
@@ -1572,7 +1587,9 @@ void CMapView3D::ProcessKeys(float fElapsedTime)
 
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: Handles camera movement logic.
+// Uses "Drift" logic. We no longer reset the cursor to center
+// every frame (which breaks at high FPS). We only reset it if it hits the edge.
 //-----------------------------------------------------------------------------
 bool CMapView3D::ControlCamera(void)
 {
@@ -1590,18 +1607,14 @@ bool CMapView3D::ControlCamera(void)
 
 	bool bShift = ((GetAsyncKeyState(VK_SHIFT) & 0x8000) != 0);
 
-	CRect rect;
-	GetClientRect(&rect);
-
-	CPoint WindowCenter = rect.CenterPoint();
-	CSize MouseLookDelta = point - WindowCenter;
+	//
+	// Calculate Delta based on where the mouse was LAST frame.
+	// This allows sub-pixel movements to accumulate naturally at high FPS.
+	//
+	CSize MouseLookDelta = point - m_ptLastMouseMovement;
 
 	//
-	// If strafing, left-right movement moves the camera from side to side.
-	// Up-down movement either moves the camera forward and back if the SHIFT
-	// key is held down, or up and down if the SHIFT key is not held down.
-	// If rotating and strafing simultaneously, the behavior is as if SHIFT is
-	// held down.
+	// If strafing...
 	//
 	if (m_bStrafing)
 	{
@@ -1617,8 +1630,7 @@ bool CMapView3D::ControlCamera(void)
 		MoveRight(MouseLookDelta.cx * 2);
 	}
 	//
-	// If mouse looking, left-right movement controls yaw, and up-down
-	// movement controls pitch.
+	// If mouse looking...
 	//
 	else
 	{
@@ -1646,13 +1658,37 @@ bool CMapView3D::ControlCamera(void)
 		}
 	}
 
-	if (MouseLookDelta.cx || MouseLookDelta.cy)
-	{
-		CWnd::ClientToScreen(&WindowCenter);
-		SetCursorPos(WindowCenter.x, WindowCenter.y);
-	}
+	//
+	// Mouse Drift Logic (High FPS Fix)
+	// Only reset the cursor if it wanders too close to the window edge.
+	//
+	CRect rect;
+	GetClientRect(&rect);
+	
+	// Define a safe zone (border margin)
+	int nMargin = 100;
+	if (rect.Width() < 300 || rect.Height() < 300) nMargin = 10; // Handle small windows
 
-	m_ptLastMouseMovement = point;
+	CRect rectSafe = rect;
+	rectSafe.DeflateRect(nMargin, nMargin);
+
+	if (!rectSafe.PtInRect(point))
+	{
+		// We hit the edge! Snap back to center to ensure continuous movement.
+		CPoint Center = rect.CenterPoint();
+		
+		CPoint ScreenCenter = Center;
+		CWnd::ClientToScreen(&ScreenCenter);
+		SetCursorPos(ScreenCenter.x, ScreenCenter.y);
+
+		// Reset our tracker to the center
+		m_ptLastMouseMovement = Center;
+	}
+	else
+	{
+		// We are safe. Just record where the mouse is now.
+		m_ptLastMouseMovement = point;
+	}
 
 	return true;
 }
@@ -1828,6 +1864,11 @@ void CMapView3D::EnableCrosshair(bool bEnable)
 	if (bEnable)
 	{
 		ClipCursor(&Rect);
+		
+		// Sync the tracking variable immediately when enabling mode.
+		// This prevents a "jump" on the very first frame of camera movement.
+		ScreenToClient(&Point);
+		m_ptLastMouseMovement = Point;
 	}
 	else
 	{
