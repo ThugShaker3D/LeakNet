@@ -8,117 +8,84 @@ include_guard( GLOBAL )
 
 set( CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE )
 
-# Set of helper functions to add defintions/options/libs for each target in a filtered way
-function( add_compile_definitions_filtered target definitions exclude_list )
-	foreach( additional_definition IN LISTS ${definitions} )
-		set( SHOULD_EXCLUDE 0 )
+function( install_library )
+	cmake_parse_arguments(
+		ARGS
+		""
+		"TARGET;EXECUTABLE;INSTALL_OUTNAME;INSTALL_DEST"
+		""
+		${ARGN}
+	)
 
-		# Exclude the compile definition if target defines an exclude list
-		foreach( exclude IN LISTS exclude_list )
-			if( ${additional_definition} STREQUAL ${exclude} )
-				set( SHOULD_EXCLUDE 1 )
-				break()
-			endif()
-		endforeach()
+	# use ARGS_TARGET if OUTNAME is not set
+	if( NOT ARGS_INSTALL_OUTNAME )
+		set( ARGS_INSTALL_OUTNAME "${ARGS_TARGET}" )
+	endif()
 
-		if( NOT ${SHOULD_EXCLUDE} )
-			target_compile_definitions( ${target} PRIVATE ${additional_definition} )
+	# append executable subname for executables
+	if( ARGS_EXECUTABLE )
+		set( ARGS_INSTALL_OUTNAME "${ARGS_INSTALL_OUTNAME}${EXECUTABLE_SUBNAME}" )
+	endif()
+
+	set_target_properties( ${ARGS_TARGET} PROPERTIES OUTPUT_NAME "${ARGS_INSTALL_OUTNAME}" )
+
+	# Set VS debugger stuff here (ignored by non-VS generators)
+	if( ARGS_EXECUTABLE )
+		set_target_properties( ${ARGS_TARGET} PROPERTIES
+			VS_DEBUGGER_COMMAND		"${ARGS_INSTALL_DEST}/${ARGS_INSTALL_OUTNAME}"
+			VS_DEBUGGER_COMMAND_ARGUMENTS	"-novid -console +developer 5" # always run game with console and developer enabled
+			VS_DEBUGGER_WORKING_DIRECTORY	"${ARGS_INSTALL_DEST}"
+		)
+	endif()
+
+	if( NOT MSVC )
+		install(
+			TARGETS ${ARGS_TARGET}
+			DESTINATION ${ARGS_INSTALL_DEST}
+
+			PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE	#
+				    GROUP_READ GROUP_EXECUTE			# chmod 755
+				    WORLD_READ WORLD_EXECUTE			#
+		)
+
+		if( NOT ARGS_NO_STRIP AND NOT ARGS_STATIC )
+			# DBG
+			install(
+				FILES "$<TARGET_FILE:${ARGS_TARGET}>.dbg"
+				DESTINATION ${ARGS_INSTALL_DEST}
+
+				PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE	#
+					    GROUP_READ GROUP_EXECUTE			# chmod 755
+					    WORLD_READ WORLD_EXECUTE			#
+			)
 		endif()
-	endforeach()
-endfunction()
+	else()
+		install(
+			TARGETS ${ARGS_TARGET}
+			RUNTIME DESTINATION ${ARGS_INSTALL_DEST}
+			LIBRARY DESTINATION ${ARGS_INSTALL_DEST}
+		)
 
-function( add_compile_options_filtered target options exclude_list )
-	foreach( additional_option IN LISTS ${options} )
-		set( SHOULD_EXCLUDE 0 )
-
-		# Exclude the compile options if target defines an exclude list
-		foreach( exclude IN LISTS exclude_list )
-			if( ${additional_option} STREQUAL ${exclude} )
-				set( SHOULD_EXCLUDE 1 )
-				break()
-			endif()
-		endforeach()
-
-		if( NOT ${SHOULD_EXCLUDE} )
-			target_compile_options( ${target} PRIVATE "$<$<COMPILE_LANGUAGE:C,CXX>:${additional_option}>" )
-		endif()
-	endforeach()
-endfunction()
-
-function( add_sources_filtered target sources exclude_list )
-	foreach( additional_source IN LISTS ${sources} )
-		set( SHOULD_EXCLUDE 0 )
-
-		# Exclude the source if target defines an exclude list
-		foreach( exclude IN LISTS exclude_list )
-			if( ${additional_source} STREQUAL ${exclude} )
-				set( SHOULD_EXCLUDE 1 )
-				break()
-			endif()
-		endforeach()
-
-		if( NOT ${SHOULD_EXCLUDE} )
-			target_sources( ${target} PRIVATE ${additional_source} )
-		endif()
-	endforeach()
-endfunction()
-
-function( add_include_dirs_filtered target includes exclude_list )
-	foreach( additional_include_dir IN LISTS ${includes} )
-		set( SHOULD_EXCLUDE 0 )
-
-		# Exclude the source if target defines an exclude list
-		foreach( exclude IN LISTS exclude_list )
-			if( ${additional_include_dir} STREQUAL ${exclude} )
-				set( SHOULD_EXCLUDE 1 )
-				break()
-			endif()
-		endforeach()
-
-		if( NOT ${SHOULD_EXCLUDE} )
-			target_include_directories( ${target} PRIVATE ${additional_include_dir} )
-		endif()
-	endforeach()
-endfunction()
-
-function( add_libraries_filtered target libraries exclude_list )
-	foreach( additional_lib IN LISTS ${libraries} )
-		set( SHOULD_EXCLUDE 0 )
-
-		# Exclude the lib if target defines an exclude list
-		foreach( exclude IN LISTS exclude_list )
-			if( ${additional_lib} STREQUAL ${exclude} )
-				set( SHOULD_EXCLUDE 1 )
-				break()
-			endif()
-		endforeach()
-
-		if( NOT ${SHOULD_EXCLUDE} )
-			get_target_property( libraries ${target} LINK_LIBRARIES )
-			# Don't bother adding it if the target already links it manually
-			foreach( lib IN LISTS libraries )
-				if( ${additional_lib} STREQUAL ${lib} )
-					set( SHOULD_EXCLUDE 1 )
-					break()
-				endif()
-			endforeach()
-		endif()
-
-		if( NOT ${SHOULD_EXCLUDE} )
-			target_link_libraries( ${target} PRIVATE ${additional_lib} )
-		endif()
-	endforeach()
+		# PDB
+		install(
+			FILES $<TARGET_PDB_FILE:${ARGS_TARGET}>
+			DESTINATION ${ARGS_INSTALL_DEST}
+		)
+	endif()
 endfunction()
 
 # WARNING! SOURCES SHOULD BE LAST
 function( add_object )
 	cmake_parse_arguments(
 		SHARED_ARGS
-		"DEBUGLOG;EXECUTABLE;SHARED;MODULE;STATIC;NO_LIB_PREFIX;NO_STRIP"
-		"TARGET;PROPERTY_FOLDER;INSTALL_OUTNAME;INSTALL_DEST"
+		"DEBUGLOG;EXECUTABLE;SHARED;MODULE;STATIC;NO_LIB_PREFIX;NO_STRIP;INSTALL_FOR_EACH_GAME"
+		"TARGET;PROPERTY_FOLDER;INSTALL_OUTNAME;INSTALL_DEST;INSTALL_BASEDIR"
 		"EXCLUDE_COMPILE_DEFINITIONS;EXCLUDE_COMPILE_OPTIONS;EXCLUDE_SOURCE;EXCLUDE_INCLUDE_DIRS;EXCLUDE_LIB;SOURCES"
 		${ARGN}
 	)
+
+	# SanyaSho: moved from pch_skip.cmake
+	set_source_files_properties( "${SRCDIR}/public/tier0/memoverride.cpp" PROPERTIES SKIP_PRECOMPILE_HEADERS ON )
 
 	if( SHARED_ARGS_DEBUGLOG )
 		message( "SHARED_ARGS_DEBUGLOG: ${SHARED_ARGS_DEBUGLOG}" )
@@ -127,22 +94,37 @@ function( add_object )
 		message( "SHARED_ARGS_MODULE: ${SHARED_ARGS_MODULE}" )
 		message( "SHARED_ARGS_STATIC: ${SHARED_ARGS_STATIC}" )
 		message( "SHARED_ARGS_NO_LIB_PREFIX: ${SHARED_ARGS_NO_LIB_PREFIX}" )
+		message( "SHARED_ARGS_NO_STRIP: ${SHARED_ARGS_NO_STRIP}" )
+		message( "SHARED_ARGS_INSTALL_FOR_EACH_GAME: ${SHARED_ARGS_INSTALL_FOR_EACH_GAME}" )
+
 		message( "SHARED_ARGS_TARGET: ${SHARED_ARGS_TARGET}" )
 		message( "SHARED_ARGS_PROPERTY_FOLDER: ${SHARED_ARGS_PROPERTY_FOLDER}" )
 		message( "SHARED_ARGS_INSTALL_OUTNAME: ${SHARED_ARGS_INSTALL_OUTNAME}" )
 		message( "SHARED_ARGS_INSTALL_DEST: ${SHARED_ARGS_INSTALL_DEST}" )
-		message( "SHARED_ARGS_SOURCES: ${SHARED_ARGS_SOURCES}" )
+		message( "SHARED_ARGS_INSTALL_BASEDIR: ${SHARED_ARGS_INSTALL_BASEDIR}" )
 
 		message( "SHARED_ARGS_EXCLUDE_COMPILE_DEFINITIONS: ${SHARED_ARGS_EXCLUDE_COMPILE_DEFINITIONS}" )
 		message( "SHARED_ARGS_EXCLUDE_COMPILE_OPTIONS: ${SHARED_ARGS_EXCLUDE_COMPILE_OPTIONS}" )
 		message( "SHARED_ARGS_EXCLUDE_SOURCE: ${SHARED_ARGS_EXCLUDE_SOURCE}" )
 		message( "SHARED_ARGS_EXCLUDE_INCLUDE_DIRS: ${SHARED_ARGS_EXCLUDE_INCLUDE_DIRS}" )
 		message( "SHARED_ARGS_EXCLUDE_LIB: ${SHARED_ARGS_EXCLUDE_LIB}" )
+		message( "SHARED_ARGS_SOURCES: ${SHARED_ARGS_SOURCES}" )
 	endif()
 
 	if( NOT SHARED_ARGS_TARGET )
 		message( FATAL_ERROR "Missing TARGET!" )
 	endif()
+
+	# BASEDIR is set only with INSTALL_FOR_EACH_GAME
+	if( NOT SHARED_ARGS_INSTALL_BASEDIR )
+		set( SHARED_ARGS_INSTALL_BASEDIR "${GAMEDIR}" )
+	endif()
+
+	set_property( GLOBAL PROPERTY ${SHARED_ARGS_TARGET}_exclude_compile_definitions "${SHARED_ARGS_EXCLUDE_COMPILE_DEFINITIONS}" )
+	set_property( GLOBAL PROPERTY ${SHARED_ARGS_TARGET}_exclude_compile_options "${SHARED_ARGS_EXCLUDE_COMPILE_OPTIONS}" )
+	set_property( GLOBAL PROPERTY ${SHARED_ARGS_TARGET}_exclude_source "${SHARED_ARGS_EXCLUDE_SOURCE}" )
+	set_property( GLOBAL PROPERTY ${SHARED_ARGS_TARGET}_exclude_include_dirs "${SHARED_ARGS_EXCLUDE_INCLUDE_DIRS}" )
+	set_property( GLOBAL PROPERTY ${SHARED_ARGS_TARGET}_exclude_lib "${SHARED_ARGS_EXCLUDE_LIB}" )
 
 	if( SHARED_ARGS_EXECUTABLE )
 		# add_executable
@@ -158,13 +140,13 @@ function( add_object )
 			message( "ADD_EXECUTABLE_ARGS_WIN32: ${ADD_EXECUTABLE_ARGS_WIN32}" )
 		endif()
 
-		set( _INSTALL_WIN32 )
+		set( EXEWIN32 )
 		if( ADD_EXECUTABLE_ARGS_WIN32 )
-			set( _INSTALL_WIN32 WIN32 )
+			set( EXEWIN32 WIN32 )
 		endif()
 
 		add_executable(
-			${SHARED_ARGS_TARGET} ${_INSTALL_WIN32}
+			${SHARED_ARGS_TARGET} ${EXEWIN32}
 			${SHARED_ARGS_SOURCES}
 		)
 
@@ -175,48 +157,24 @@ function( add_object )
 			target_strip_symbols( ${SHARED_ARGS_TARGET} )
 		endif()
 
-		add_compile_options_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_COMPILE_OPTIONS_EXE "${SHARED_ARGS_EXCLUDE_COMPILE_OPTIONS}" )
-		add_libraries_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_LINK_LIBRARIES_EXE "${SHARED_ARGS_EXCLUDE_LIB}" )
-		add_sources_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_SOURCES_EXE "${SHARED_ARGS_EXCLUDE_SOURCE}" )
-		add_include_dirs_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_INCLUDES_EXE "${SHARED_ARGS_EXCLUDE_INCLUDE_DIRS}" )
-		add_compile_definitions_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_COMPILE_DEFINITIONS_EXE "${SHARED_ARGS_EXCLUDE_COMPILE_DEFINITIONS}" )
-		target_link_options( ${SHARED_ARGS_TARGET} PRIVATE ${ADDITIONAL_LINK_OPTIONS_EXE} )
-		target_compile_definitions( ${SHARED_ARGS_TARGET} PRIVATE MEMOVERRIDE_MODULE=$<TARGET_NAME_IF_EXISTS:${SHARED_ARGS_TARGET}> )
-
 	elseif( SHARED_ARGS_SHARED OR SHARED_ARGS_MODULE OR SHARED_ARGS_STATIC )
 		# add_library
-		set( _TYPE "" ) # this is shit
 		if( SHARED_ARGS_SHARED )
-			set( _TYPE SHARED )
+			set( LIBTYPE SHARED )
 		elseif( SHARED_ARGS_MODULE )
-			set( _TYPE MODULE )
+			set( LIBTYPE MODULE )
 		elseif( SHARED_ARGS_STATIC )
-			set( _TYPE STATIC )
-		else()
+			set( LIBTYPE STATIC )
+		endif()
+
+		if( NOT LIBTYPE )
 			message( FATAL_ERROR "Missing library type for ${SHARED_ARGS_TARGET}" )
 		endif()
 
 		add_library(
-			${SHARED_ARGS_TARGET} ${_TYPE}
+			${SHARED_ARGS_TARGET} ${LIBTYPE}
 			${SHARED_ARGS_SOURCES}
 		)
-
-		if( SHARED_ARGS_SHARED OR SHARED_ARGS_MODULE )
-			add_compile_options_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_COMPILE_OPTIONS_DLL "${SHARED_ARGS_EXCLUDE_COMPILE_OPTIONS}" )
-			add_libraries_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_LINK_LIBRARIES_DLL "${SHARED_ARGS_EXCLUDE_LIB}" )
-			add_sources_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_SOURCES_DLL "${SHARED_ARGS_EXCLUDE_SOURCE}" )
-			add_include_dirs_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_INCLUDES_DLL "${SHARED_ARGS_EXCLUDE_INCLUDE_DIRS}" )
-			add_compile_definitions_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_COMPILE_DEFINITIONS_DLL "${SHARED_ARGS_EXCLUDE_COMPILE_DEFINITIONS}" )
-			target_link_options( ${SHARED_ARGS_TARGET} PRIVATE ${ADDITIONAL_LINK_OPTIONS_DLL} )
-			target_compile_definitions( ${SHARED_ARGS_TARGET} PRIVATE MEMOVERRIDE_MODULE=$<TARGET_NAME_IF_EXISTS:${SHARED_ARGS_TARGET}> DLLNAME=$<TARGET_NAME_IF_EXISTS:${SHARED_ARGS_TARGET}> )
-		elseif( SHARED_ARGS_STATIC )
-			add_compile_options_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_COMPILE_OPTIONS_LIB "${SHARED_ARGS_EXCLUDE_COMPILE_OPTIONS}" )
-			add_sources_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_SOURCES_LIB "${SHARED_ARGS_EXCLUDE_SOURCE}" )
-			add_include_dirs_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_INCLUDES_LIB "${SHARED_ARGS_EXCLUDE_INCLUDE_DIRS}" )
-			add_compile_definitions_filtered( ${SHARED_ARGS_TARGET} ADDITIONAL_COMPILE_DEFINITIONS_LIB "${SHARED_ARGS_EXCLUDE_COMPILE_DEFINITIONS}" )
-			target_link_options( ${SHARED_ARGS_TARGET} PRIVATE ${ADDITIONAL_LINK_OPTIONS_LIB} )
-			target_compile_definitions( ${SHARED_ARGS_TARGET} PRIVATE LIBNAME=$<TARGET_NAME_IF_EXISTS:${SHARED_ARGS_TARGET}> )
-		endif()
 
 		if( SHARED_ARGS_MODULE OR SHARED_ARGS_NO_LIB_PREFIX ) # disable lib- prefix for all modules (from this time any new shared library should be MODULE)
 			set_target_properties( ${SHARED_ARGS_TARGET} PROPERTIES PREFIX "" )
@@ -236,65 +194,42 @@ function( add_object )
 		message( FATAL_ERROR "${SHARED_ARGS_TARGET} has unknown object type!" )
 	endif()
 
+	# Override property folder
 	if( SHARED_ARGS_PROPERTY_FOLDER )
 		set( NEW_PROPERTY_FOLDER ${SHARED_ARGS_PROPERTY_FOLDER} )
 	endif()
 
-	if( NEW_PROPERTY_FOLDER )
-		set_property(
-			TARGET ${SHARED_ARGS_TARGET} PROPERTY FOLDER ${NEW_PROPERTY_FOLDER}
-		)
+	if ( NOT ${IS_LINUX} )
+		set_property( TARGET ${SHARED_ARGS_TARGET} PROPERTY FOLDER ${NEW_PROPERTY_FOLDER} )
 	endif()
 
-
 	## Merged set_install_properties into add_object
-	# Don't install if DESTINATION is not set
-	if( NOT "${SHARED_ARGS_INSTALL_DEST}" STREQUAL "" )
-		# use SHARED_ARGS_TARGET if OUTNAME is not set
-		if( NOT SHARED_ARGS_INSTALL_OUTNAME )
-			#message( "WARNING! ${SHARED_ARGS_TARGET} is missing OUTNAME!" )
-			set( SHARED_ARGS_INSTALL_OUTNAME "${SHARED_ARGS_TARGET}" )
-		endif()
+	if( SHARED_ARGS_INSTALL_FOR_EACH_GAME )
+		foreach( GAME IN LISTS GAMES_TO_BUILD_LIST )
+			override_game_name( GAME )
 
-		# append executable subname for executables
-		if( SHARED_ARGS_EXECUTABLE )
-			set( SHARED_ARGS_INSTALL_OUTNAME "${SHARED_ARGS_INSTALL_OUTNAME}${EXECUTABLE_SUBNAME}" )
-		endif()
+			set( LIB_INSTALL_PATH_FOR_GAME "${SHARED_ARGS_INSTALL_BASEDIR}/${GAME}/${SHARED_ARGS_INSTALL_DEST}" )
 
-		set_target_properties( ${SHARED_ARGS_TARGET} PROPERTIES OUTPUT_NAME "${SHARED_ARGS_INSTALL_OUTNAME}" )
-
-		if( NOT MSVC )
-			install(
-				TARGETS ${SHARED_ARGS_TARGET}
-				DESTINATION ${SHARED_ARGS_INSTALL_DEST}
-
-				PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE	#
-					    GROUP_READ GROUP_EXECUTE			# chmod 755
-					    WORLD_READ WORLD_EXECUTE			#
+			install_library(
+				TARGET ${SHARED_ARGS_TARGET}
+				EXECUTABLE ${SHARED_ARGS_EXECUTABLE}
+				INSTALL_OUTNAME ${SHARED_ARGS_INSTALL_OUTNAME}
+				INSTALL_DEST ${LIB_INSTALL_PATH_FOR_GAME}
 			)
-
-			if( NOT SHARED_ARGS_NO_STRIP AND NOT SHARED_ARGS_STATIC )
-				# DBG
-				install(
-					FILES "$<TARGET_FILE:${SHARED_ARGS_TARGET}>.dbg"
-					DESTINATION ${SHARED_ARGS_INSTALL_DEST}
-
-					PERMISSIONS OWNER_READ OWNER_WRITE OWNER_EXECUTE	#
-						    GROUP_READ GROUP_EXECUTE			# chmod 755
-						    WORLD_READ WORLD_EXECUTE			#
-				)
+		endforeach()
+	else()
+		# Don't install if DESTINATION is not set
+		if( NOT "${SHARED_ARGS_INSTALL_DEST}" STREQUAL "" )
+			# Install DLLS as _srv.so for Linux SRCDS
+			if( ( SHARED_ARGS_SHARED OR SHARED_ARGS_MODULE ) AND ( ${IS_DEDICATED} AND ${IS_LINUX} ) )
+				set( SHARED_ARGS_INSTALL_OUTNAME "${SHARED_ARGS_INSTALL_OUTNAME}_srv" )
 			endif()
-		else()
-			install(
-				TARGETS ${SHARED_ARGS_TARGET}
-				RUNTIME DESTINATION ${SHARED_ARGS_INSTALL_DEST}
-				LIBRARY DESTINATION ${SHARED_ARGS_INSTALL_DEST}
-			)
 
-			# PDB
-			install(
-				FILES $<TARGET_PDB_FILE:${SHARED_ARGS_TARGET}>
-				DESTINATION ${SHARED_ARGS_INSTALL_DEST}
+			install_library(
+				TARGET ${SHARED_ARGS_TARGET}
+				EXECUTABLE ${SHARED_ARGS_EXECUTABLE}
+				INSTALL_OUTNAME ${SHARED_ARGS_INSTALL_OUTNAME}
+				INSTALL_DEST ${SHARED_ARGS_INSTALL_DEST}
 			)
 		endif()
 	endif()

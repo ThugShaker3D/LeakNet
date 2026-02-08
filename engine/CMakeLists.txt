@@ -528,7 +528,7 @@ BEGIN_SRC( ENGINE_HEADER_FILES "Header Files" )
 			"cmd.h"
 			"cmodel_engine.h"
 			"cmodel_private.h"
-			"color.h"
+			#"color.h" # SanyaSho: Removed 2026-02-08
 			"colorquant.h"
 			"conprint.h"
 			"conproc.h"
