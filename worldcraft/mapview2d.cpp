@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -523,19 +523,28 @@ void CMapView2D::DrawGrid(CDC *pDC)
 		return;
 	}
 
-	//
-	// Check for too small grid.
-	//
 	int nGridSpacing = pDoc->GetGridSpacing();
-	BOOL bNoSmallGrid = FALSE;
-	if ((((float)nGridSpacing * m_fZoom) < 4.0f) && Options.view2d.bHideSmallGrid)
-	{
-		bNoSmallGrid = TRUE;
-	}
 
 	//
-	// No dots if too close together.
+	// Adaptive Grid Spacing
+	// Instead of hiding the grid when it gets too small (vanishing grid bug),
+	// we automatically double the spacing until it's visible (at least 4 pixels).
+	// This ensures you always have a grid, even when fully zoomed out.
 	//
+	int nVisibleSpacing = nGridSpacing;
+	while ( ((float)nVisibleSpacing * m_fZoom) < 4.0f )
+	{
+		nVisibleSpacing *= 2;
+		
+		// Safety check to prevent infinite loop or crazy overflow
+		if (nVisibleSpacing > 65536) 
+		{
+			nVisibleSpacing = 65536;
+			break;
+		}
+	}
+
+	// No dots if too close together (redundant with adaptive spacing, but good safety)
 	BOOL bGridDots = Options.view2d.bGridDots;
 
 	int iWindowWidth  = m_rectClient.Width();
@@ -549,14 +558,13 @@ void CMapView2D::DrawGrid(CDC *pDC)
 	CPoint ptOrg = pDC->GetWindowOrg();
 
 	//
-	// Find the window extents snapped to the nearest grid that is just outside the view,
-	// and clamped to the legal world coordinates.
+	// Find the window extents snapped to the nearest VISIBLE grid that is just outside the view
 	//
-	int x1 = _Snap(ptOrg.x - nGridSpacing);
-	int x2 = x1 + iWindowWidth / m_fZoom + nGridSpacing * 3;
+	int x1 = (ptOrg.x / nVisibleSpacing) * nVisibleSpacing - nVisibleSpacing;
+	int x2 = x1 + iWindowWidth / m_fZoom + nVisibleSpacing * 3;
 
-	int y1 = _Snap(ptOrg.y - nGridSpacing);
-	int y2 = y1 + iWindowHeight / m_fZoom + nGridSpacing * 3;
+	int y1 = (ptOrg.y / nVisibleSpacing) * nVisibleSpacing - nVisibleSpacing;
+	int y2 = y1 + iWindowHeight / m_fZoom + nVisibleSpacing * 3;
 
 	x1  = clamp(x1, g_MIN_MAP_COORD, g_MAX_MAP_COORD);
 	x2  = clamp(x2, g_MIN_MAP_COORD, g_MAX_MAP_COORD);
@@ -576,7 +584,8 @@ void CMapView2D::DrawGrid(CDC *pDC)
 	//
 	BOOL bSel = FALSE;
 
-	for (int y = y1; y <= y2; y += nGridSpacing)
+	// Iterate by nVisibleSpacing, not nGridSpacing
+	for (int y = y1; y <= y2; y += nVisibleSpacing)
 	{
 		//
 		// Don't draw outside the map bounds.
@@ -628,25 +637,17 @@ void CMapView2D::DrawGrid(CDC *pDC)
 		}
 
 		//
-		// Don't draw the base grid if it is too small.
-		//
-		if (!bSel && bNoSmallGrid)
-		{
-			continue;
-		}
-
-		//
 		// Always draw lines for the axes and map boundaries.
 		//
-		if ((!bGridDots) || (bSel) || (y == g_MAX_MAP_COORD) || (y == g_MIN_MAP_COORD))
+		if ((!bGridDots) || (bSel) || (y == g_MAX_MAP_COORD) || (y == g_MIN_MAP_COORD) || !Options.view2d.bHideSmallGrid)
 		{
 			pDC->MoveTo(x1 * m_fZoom, y * m_fZoom);
 			pDC->LineTo(x2 * m_fZoom, y * m_fZoom);
 		}
 
-		if (bGridDots && !bNoSmallGrid)
+		if (bGridDots)
 		{
-			for (int xx = x1; xx <= x2; xx += nGridSpacing)
+			for (int xx = x1; xx <= x2; xx += nVisibleSpacing)
 			{
 				pDC->SetPixel(xx * m_fZoom, y * m_fZoom, m_dwDotColor);
 			}
@@ -664,7 +665,7 @@ void CMapView2D::DrawGrid(CDC *pDC)
 	//
 	bSel = FALSE;
 
-	for (int x = x1; x <= x2; x += nGridSpacing)
+	for (int x = x1; x <= x2; x += nVisibleSpacing)
 	{
 		//
 		// Don't draw outside the map bounds.
@@ -716,25 +717,17 @@ void CMapView2D::DrawGrid(CDC *pDC)
 		}
 
 		//
-		// Don't draw the base grid if it is too small.
-		//
-		if (!bSel && bNoSmallGrid)
-		{
-			continue;
-		}
-
-		//
 		// Always draw lines for the axes and map boundaries.
 		//
-		if ((!bGridDots) || (bSel) || (x == g_MAX_MAP_COORD) || (x == g_MIN_MAP_COORD))
+		if ((!bGridDots) || (bSel) || (x == g_MAX_MAP_COORD) || (x == g_MIN_MAP_COORD) || !Options.view2d.bHideSmallGrid)
 		{
 			pDC->MoveTo(x * m_fZoom, y1 * m_fZoom);
 			pDC->LineTo(x * m_fZoom, y2 * m_fZoom);
 		}
 
-		if (bGridDots && !bNoSmallGrid)
+		if (bGridDots)
 		{
-			for (int yy = y1; yy <= y2; yy += nGridSpacing)
+			for (int yy = y1; yy <= y2; yy += nVisibleSpacing)
 			{
 				pDC->SetPixel(x * m_fZoom, yy * m_fZoom, m_dwDotColor);
 			}
