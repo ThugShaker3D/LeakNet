@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: The document. Exposes functions for object creation, deletion, and
 //			manipulation. Holds the current tool. Handles GUI messages that are
@@ -1491,6 +1491,13 @@ void CMapDoc::Postload(void)
 	AssignToGroups();
 	UpdateVisibilityAll();
 
+	// Force the 3D View to recognize the Skybox immediately.
+	// The standard load process updates Objects, but not Display Settings (where Skybox lives).
+	UpdateAllViews(NULL, MAPVIEW_UPDATE_DISPLAY);
+	
+	// Notify the main window so toolbars and properties update correctly
+	GetMainWnd()->GlobalNotify(WM_MAPDOC_CHANGED);
+
 	// update displacement neighbors
 	IWorldEditDispMgr *pDispMgr = GetActiveWorldEditDispManager();
 	if( pDispMgr )
@@ -1895,51 +1902,15 @@ BOOL CMapDoc::OnOpenDocument(LPCTSTR lpszPathName)
 		return FALSE;
 	}
 
-	//
-	// Look for either the RMF or MAP extension to indicate an old file format.
-	//
-	BOOL bRMF = FALSE;
-	BOOL bMAP = FALSE;
-
-	if (!_stricmp(lpszPathName + strlen(lpszPathName) - 3, "rmf"))
+	// Direct VMF Load
+	if (!LoadVMF(lpszPathName))
 	{
-		bRMF = TRUE;
-	}
-	else if (!_stricmp(lpszPathName + strlen(lpszPathName) - 3, "map"))
-	{
-		bMAP = TRUE;
-	}
-
-	//
-	// Call any per-class PreloadWorld functions here.
-	//
-	CMapSolid::PreloadWorld();
-
-	if ((bRMF) || (bMAP))
-	{
-		std::fstream file(lpszPathName, std::ios::in | std::ios::binary /*| ios::nocreate*/);
-		if (!file.is_open())
-		{
-			return(FALSE);
-		}
-
-		if (!Serialize(file, FALSE, bRMF))
-		{
-			return(FALSE);
-		}
-	}
-	else
-	{
-		if (!LoadVMF(lpszPathName))
-		{
-			return(FALSE);
-		}
+		return(FALSE);
 	}
 
 	SetModifiedFlag(FALSE);
 	Msg(mwStatus, "Opened %s", lpszPathName);
 	SetActiveMapDoc(this);
-
 
 	return(TRUE);
 }
@@ -1985,90 +1956,29 @@ BOOL CMapDoc::OnSaveDocument(LPCTSTR lpszPathName)
 	if( m_pBSPLighting )
 		m_pBSPLighting->Serialize();
 
-	// UNDONE: prefab serialization must be redone
-	if (m_bEditingPrefab)
-	{
-		std::fstream file;
-		Serialize(file, 0, 0);
-		SetModifiedFlag(FALSE);
-		OnCloseDocument();
-		return(TRUE);
-	}
-
-	//
-	// If a file with the same name exists, back it up before saving the new one.
-	//
+	// If a file with the same name exists, back it up.
 	char szFile[MAX_PATH];
 	strcpy(szFile, lpszPathName);
-	szFile[strlen(szFile) - 1] = 'x';
+	szFile[strlen(szFile) - 1] = 'x'; // Change .vmf to .vmx backup
 
 	if (_access(lpszPathName, 0) != -1)
 	{
-		if (!CopyFile(lpszPathName, szFile, FALSE))
-		{
-			DWORD dwError = GetLastError();
-
-			char szError[_MAX_PATH];
-			wsprintf(szError, "Worldcraft was unable to backup the existing file \"%s\" (Error: 0x%lX). Please verify that the there is space on the hard drive and that the path still exists.", lpszPathName, dwError);
-			AfxMessageBox(szError);
-			return(FALSE);
-		}
+		CopyFile(lpszPathName, szFile, FALSE);
 	}
 
-	//
-	// Use the file extension to determine how to save the file.
-	//
-	BOOL bRMF = FALSE;
-	BOOL bMAP = FALSE;
-	if (!_stricmp(lpszPathName + strlen(lpszPathName) - 3, "rmf"))
-	{
-		bRMF = TRUE;
-	}
-	else if (!_stricmp(lpszPathName + strlen(lpszPathName) - 3, "map"))
-	{
-		bMAP = TRUE;
-	}
-
-	//
-	// HalfLife 2 and beyond use heirarchical chunk files.
-	//
-	if (((m_pGame->mapformat == mfHalfLife2) || (m_pGame->mapformat == mfTeamFortress2)) && (!bRMF) && (!bMAP))
-	{
-		BOOL bSaved = FALSE;
-
-		BeginWaitCursor();
-		if (SaveVMF(lpszPathName, 0))
-		{
-			bSaved = TRUE;
-			SetModifiedFlag(FALSE);
-		}
-		EndWaitCursor();
-
-		return(bSaved);
-	}
-
-	//
-	// Half-Life used RMFs and MAPs.
-	//
-	std::fstream file(lpszPathName, std::ios::out | std::ios::binary);
-	if (!file.is_open())
-	{
-		char szError[_MAX_PATH];
-		wsprintf(szError, "Worldcraft was unable to open the file \"%s\" for writing. Please verify that the file is writable and that the path exists.", lpszPathName);
-		AfxMessageBox(szError);
-		return(FALSE);
-	}
+	// Simplified saving logic. Always VMF.
+	BOOL bSaved = FALSE;
 
 	BeginWaitCursor();
-	if (!Serialize(file, TRUE, bRMF))
+	// Use internal VMF saver (SaveVMF)
+	if (SaveVMF(lpszPathName, 0))
 	{
-		EndWaitCursor();
-		return(FALSE);
+		bSaved = TRUE;
+		SetModifiedFlag(FALSE);
 	}
 	EndWaitCursor();
 
-	SetModifiedFlag(FALSE);
-	return(TRUE);
+	return(bSaved);
 }
 
 
@@ -3793,16 +3703,8 @@ char *StripFileName(char *szPathName)
 //-----------------------------------------------------------------------------
 void CMapDoc::OnFileSaveAs(void)
 {
-	CWorldcraft *pApp = (CWorldcraft *)AfxGetApp();
-
 	static char szBaseDir[MAX_PATH] = "";
 
-	//
-	// The default directory for the Save As dialog is either:
-	// 1. The directory from which the document was loaded.
-	// 2. The last directory they saved any document into.
-	// 3. The maps directory as set up in Options | Game Configurations.
-	//
 	CString str = GetPathName();
 	if (str.Find('.') != -1)
 	{
@@ -3815,15 +3717,8 @@ void CMapDoc::OnFileSaveAs(void)
 		strcpy(szBaseDir, m_pGame->szMapDir);
 	}
 
-	char *pszFilter;
-	if ((m_pGame->mapformat == mfHalfLife2) || (m_pGame->mapformat == mfTeamFortress2))
-	{
-		pszFilter = "Valve Map Files (*.vmf)|*.vmf||";
-	}
-	else
-	{
-		pszFilter = "Worldcraft Maps (*.rmf)|*.rmf|Game Maps (*.map)|*.map||";
-	}
+	// Force VMF filter
+	char *pszFilter = "Valve Map Files (*.vmf)|*.vmf||";
 
 	CFileDialog dlg(FALSE, NULL, str, OFN_LONGNAMES | OFN_NOCHANGEDIR |	OFN_HIDEREADONLY, pszFilter);
 	dlg.m_ofn.lpstrInitialDir = szBaseDir;
@@ -3836,39 +3731,15 @@ void CMapDoc::OnFileSaveAs(void)
 
 	str = dlg.GetPathName();
 
-	//
-	// Save the default directory for next time.
-	//
 	strcpy(szBaseDir, str);
 	StripFileName(szBaseDir);
 
+	// Always append .vmf
 	if (str.Find('.') == -1)
 	{
-		if ((m_pGame->mapformat == mfHalfLife2) || (m_pGame->mapformat == mfTeamFortress2))
-		{
-			str += ".vmf";
-		}
-		else
-		{
-			switch (dlg.m_ofn.nFilterIndex)
-			{
-				case 1:
-				{
-					str += ".rmf";
-					break;
-				}
-				case 2:
-				{
-					str += ".map";
-					break;
-				}
-			}
-		}
+		str += ".vmf";
 	}
 
-	// VXP: NOTE: >VS2015 fails to SetPathName because of _AfxSHCreateItemFromParsingName in CRecentFileList::Add throws ERROR_FILE_NOT_FOUND
-	// https://stackoverflow.com/questions/46951257/cdocumentsetpathname-crash-in-vs2015
-//	SetPathName(str);
 	OnSaveDocument(str);
 	SetPathName(str);
 }
@@ -4123,8 +3994,7 @@ void CMapDoc::OnUpdateFileConvertWAD( CCmdUI * pCmdUI )
 //-----------------------------------------------------------------------------
 void CMapDoc::OnFileRunmap(void)
 {
-	// check for texture wads first.. can only run if some
-	// texture wads are defined!
+	// Check for texture wads first
 	if (!Options.textures.nTextureFiles)
 	{
 		AfxMessageBox("There are no texture files defined yet. Add some texture files before you run the map.");
@@ -4137,7 +4007,7 @@ void CMapDoc::OnFileRunmap(void)
 
 	CString strFile = GetPathName();
 
-	// make sure it is saved first
+	// Make sure it is saved first
 	if (strFile.IsEmpty())
 	{
 		OnFileSave();
@@ -4149,42 +4019,22 @@ void CMapDoc::OnFileRunmap(void)
 	}
 	
 	strFile.MakeLower();
-	int iPos;
 	BOOL bSave = IsModified();
 
-	if ((iPos = strFile.Find(".rmf")) != -1)
-	{
-		if (bSave)
-		{	// save RMF file.
-			OnSaveDocument(strFile);
-		}
-
-		strcpy(strFile.GetBuffer(0)+iPos, ".map");
-		strFile.ReleaseBuffer();
-		bSave = TRUE;
-	}
-	
-	// make "bsp" string
-	CString strBspFile(strFile);
-	iPos = strBspFile.Find(".map");
-	strcpy(strBspFile.GetBuffer(0)+iPos, ".bsp");
-	strBspFile.ReleaseBuffer();
-	
-	// if no bsp file, make sure it's checked
-	if (GetFileAttributes(strBspFile) == 0xFFFFFFFF)
-	{
-		dlg.m_iCSG = 1;
-		dlg.m_iQBSP = 1;
-	}
-
+	// Check if we are running in simple or expert mode
 	while (1)
 	{
 		if (AfxGetApp()->GetProfileInt("Run Map", "Mode", 0) == 0)
 		{
-			// run normal dialog
+			// Force defaults for Source Engine if invalid
+			if (dlg.m_iCSG == 0) dlg.m_iCSG = 1; // VBSP
+			if (dlg.m_iQBSP == 0) dlg.m_iQBSP = 1; // VVIS 
+			if (dlg.m_iVis == 0) dlg.m_iVis = 1; // Redundant
+
+			// Run normal dialog
 			if(dlg.DoModal() == IDCANCEL)
 				return;
-			// switching mode?
+			
 			if(dlg.m_bSwitchMode)
 			{
 				dlg.m_bSwitchMode = FALSE;
@@ -4193,56 +4043,39 @@ void CMapDoc::OnFileRunmap(void)
 			else 
 			{
 				dlg.SaveToIni();
-				break;	// clicked OK
+				break;
 			}
 		}
 		else
 		{
-			// run expert dialog
+			// Run expert dialog
 			if(dlgExpert.DoModal() == IDCANCEL)
 				return;
-			// switching mode?
+			
 			if(dlgExpert.m_bSwitchMode)
 			{
 				AfxGetApp()->WriteProfileInt("Run Map", "Mode", 0);
 				dlgExpert.m_bSwitchMode = FALSE;
 			}
-			else if(dlgExpert.m_pActiveSequence) // clicked ok
+			else if(dlgExpert.m_pActiveSequence) 
 			{
-				// run the commands in the active sequence
 				bSaveVisiblesOnly = dlgExpert.m_bVisibleOnly;
 				OnSaveDocument(strFile);
-				RunCommands(dlgExpert.m_pActiveSequence->m_Commands, 
-					strFile);
+				RunCommands(dlgExpert.m_pActiveSequence->m_Commands, strFile);
 				return;
 			}
 			else return;
 		}
 	}
 
-	if (GetFileAttributes(strBspFile) == 0xFFFFFFFF)
-	{
-		if (!dlg.m_iCSG)
-		{
-			dlg.m_iCSG = 1;
-		}
-
-		if (!dlg.m_iQBSP)
-		{
-			dlg.m_iQBSP = 1;
-		}
-	}
-
 	bSaveVisiblesOnly = dlg.m_bSaveVisiblesOnly;
 
-	// save MAP document.
-	if ((dlg.m_iCSG) || (dlg.m_iQBSP))
-	{
-		OnSaveDocument(strFile);
-	}
+	// Always save before compile
+	OnSaveDocument(strFile);
 
 	bSaveVisiblesOnly = FALSE;
 
+	// Prepare Default Commands
 	CCOMMAND cmd;
 	memset(&cmd, 0, sizeof cmd);
 	cmd.bEnable = TRUE;
@@ -4251,64 +4084,66 @@ void CMapDoc::OnFileRunmap(void)
 
 	CCommandArray cmds;
 
-	// Change to the game drive and directory.
+	// 1. Change Dir
 	cmd.iSpecialCmd = CCChangeDir;
 	strcpy(cmd.szParms, m_pGame->m_szGameExeDir);
 	strcpy(cmd.szRun, "Change Directory");
 	cmds.Add(cmd);
 	cmd.iSpecialCmd = 0;
 
-	// Copy MAP file to BSP directory in game for compilation.
-	cmd.iSpecialCmd = CCCopyFile;
-	strcpy(cmd.szRun, "Copy File");
-	sprintf(cmd.szParms, "$path\\$file.map $bspdir\\$file.map");
-	cmds.Add(cmd);
-	cmd.iSpecialCmd = 0;
-
-	// csg
+	// --------------------------------------------------------------------------------
+	// 2. VBSP (Geometry)
+	// --------------------------------------------------------------------------------
+	bool bVBSPAdded = false;
 	if ((dlg.m_iCSG) && (m_pGame->m_szCSG[0] != '\0'))
 	{
-		strcpy(cmd.szRun, m_pGame->m_szCSG);
-		sprintf(cmd.szParms, "%s$bspdir\\$file", dlg.m_iCSG == 2 ? "-onlyents " : "");
+		strcpy(cmd.szRun, m_pGame->m_szCSG); 
+		sprintf(cmd.szParms, "%s\"$path\\$file.vmf\"", dlg.m_iCSG == 2 ? "-onlyents " : "");
 		cmds.Add(cmd);
+		bVBSPAdded = true;
 	}
-
-	// bsp
-	if ((dlg.m_iQBSP) && (m_pGame->szBSP[0] != '\0'))
+	// Fallback to "BSP" slot if CSG empty
+	else if ((dlg.m_iCSG) && (m_pGame->szBSP[0] != '\0') && strstr(m_pGame->szBSP, "vbsp"))
 	{
-		strcpy(cmd.szRun, m_pGame->szBSP);
-		strcpy(cmd.szParms, "$bspdir\\$file");
-
-		// check for bsp existence only in quake maps, because
-		//  we're using worldcraft's utilities
-		if (g_pGameConfig->mapformat == mfQuake)
-		{
-			cmd.bEnsureCheck = TRUE;
-			strcpy(cmd.szEnsureFn, "$bspdir\\$file.bsp");
-		}
-
+		strcpy(cmd.szRun, m_pGame->szBSP); 
+		sprintf(cmd.szParms, "%s\"$path\\$file.vmf\"", dlg.m_iCSG == 2 ? "-onlyents " : "");
 		cmds.Add(cmd);
- 
-		cmd.bEnsureCheck = FALSE;
+		bVBSPAdded = true;
 	}
 
-	// vis
-	if ((dlg.m_iVis) && (m_pGame->szVIS[0] != '\0'))
+	if (!bVBSPAdded && dlg.m_iCSG)
+	{
+		AfxMessageBox("Error: VBSP (CSG) compiler path missing in Tools->Options.");
+		return;
+	}
+
+	// --------------------------------------------------------------------------------
+	// 3. VVIS (Visibility)
+	// --------------------------------------------------------------------------------
+	if ((dlg.m_iQBSP) && (m_pGame->szVIS[0] != '\0'))
 	{
 		strcpy(cmd.szRun, m_pGame->szVIS);
-		sprintf(cmd.szParms, "%s$bspdir\\$file", dlg.m_iVis == 2 ? "-fast " : "");
+		sprintf(cmd.szParms, "%s\"$path\\$file\"", dlg.m_iQBSP == 2 ? "-fast " : "");
 		cmds.Add(cmd);
 	}
 
-	// rad
+	// --------------------------------------------------------------------------------
+	// 4. VRAD (Lighting)
+	// UPGRADE: FORCED -red2black flag
+	// --------------------------------------------------------------------------------
 	if ((dlg.m_iLight) && (m_pGame->szLIGHT[0] != '\0'))
 	{
 		strcpy(cmd.szRun, m_pGame->szLIGHT);
-		sprintf(cmd.szParms, "%s$bspdir\\$file", dlg.m_iLight == 2 ? "-extra " : "");
+		
+		// The format includes -red2black. 
+		// If 'Normal' (-extra is empty), it results in: -red2black "$path\$file"
+		// If 'Extra', it results in: -extra -red2black "$path\$file"
+		sprintf(cmd.szParms, "%s-red2black \"$path\\$file\"", dlg.m_iLight == 2 ? "-extra " : "");
+		
 		cmds.Add(cmd);
 	}
 
-	// Run the game.
+	// 5. Run Game
 	if (dlg.m_bNoQuake == FALSE)
 	{
 		cmd.bUseProcessWnd = FALSE;
@@ -4322,6 +4157,7 @@ void CMapDoc::OnFileRunmap(void)
 	RunCommands(cmds, GetPathName());
 	APP()->Enable3DRender(true);
 }
+
 
 
 //-----------------------------------------------------------------------------
