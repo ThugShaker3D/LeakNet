@@ -1,4 +1,4 @@
-//====== Copyright © 1996-2003, Valve Corporation, All rights reserved. =======
+//====== Copyright Â© 1996-2003, Valve Corporation, All rights reserved. =======
 //
 // Purpose: 
 //
@@ -470,10 +470,12 @@ void CMainFrame::DockControlBarLeftOf(CControlBar* Bar, CControlBar* LeftOf)
 
 BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
 {
-	cs.style |= WS_MAXIMIZE;
-	cs.lpszClass = "VALVEWORLDCRAFT";
+	if( !CMDIFrameWnd::PreCreateWindow(cs) )
+		return FALSE;
 
-	return CMDIFrameWnd::PreCreateWindow(cs);
+    cs.lpszName = "VALVEWORLDCRAFT";
+
+	return TRUE;
 }
 
 /////////////////////////////////////////////////////////////////////////////
