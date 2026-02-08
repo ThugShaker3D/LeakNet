@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: The application object.
 //
@@ -9,6 +9,8 @@
 #include <io.h>
 #include <stdlib.h>
 #include <direct.h>
+#include <mmsystem.h>
+#pragma comment(lib, "winmm.lib")
 #include "BuildNum.h"
 #include "Splash.h"
 #include "Options.h"
@@ -530,6 +532,14 @@ static SpewRetval_t WorldcraftDbgOutput( SpewType_t spewType, char const *pMsg )
 //-----------------------------------------------------------------------------
 BOOL CWorldcraft::InitInstance(void)
 {
+	// Enable memory leak detection in Debug builds
+#ifdef _DEBUG
+	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+#endif
+
+	// Increase timer resolution to 1ms for smoother uncapped FPS
+	timeBeginPeriod(1);
+
 	SpewOutputFunc( WorldcraftDbgOutput );
 	MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f, false, false, false );
 	int nSize = sizeof(CMapClass);
@@ -725,10 +735,13 @@ int CWorldcraft::ExitInstance()
 	//
 	CToolManager::Shutdown();
 
-	if ( GetSpewOutputFunc() == WorldcraftDbgOutput ) // VXP: FIXME: Let's just hope this wouldn't fuck up something
+	if ( GetSpewOutputFunc() == WorldcraftDbgOutput ) 
 	{
-		SpewOutputFunc( NULL ); // VXP: Will prevent MaterialSystem to spew into the void after quitting from BSP lighting preview enabled
+		SpewOutputFunc( NULL ); 
 	}
+
+	// Reset timer resolution
+	timeEndPeriod(1);
 
    return CWinApp::ExitInstance();
 }
@@ -940,8 +953,8 @@ void CWorldcraft::OnFileOpen(void)
 		strcpy(szInitialDir, g_pGameConfig->szMapDir);
 	}
 
-	// TODO: need to prevent (or handle) opening VMF files when using old map file formats
-	CFileDialog dlg(TRUE, NULL, NULL, OFN_LONGNAMES | OFN_HIDEREADONLY | OFN_NOCHANGEDIR, "Valve Map Files (*.vmf)|*.vmf|Worldcraft RMFs (*.rmf)|*.rmf|Worldcraft Maps (*.map)|*.map||");
+	// Filter changed to VMF only
+	CFileDialog dlg(TRUE, NULL, NULL, OFN_LONGNAMES | OFN_HIDEREADONLY | OFN_NOCHANGEDIR, "Valve Map Files (*.vmf)|*.vmf||");
 	dlg.m_ofn.lpstrInitialDir = szInitialDir;
 	int iRvl = dlg.DoModal();
 
@@ -950,9 +963,6 @@ void CWorldcraft::OnFileOpen(void)
 		return;
 	}
 
-	//
-	// Get the directory they browsed to for next time.
-	//
 	CString str = dlg.GetPathName();
 	int nSlash = str.ReverseFind('\\');
 	if (nSlash != -1)
@@ -960,28 +970,10 @@ void CWorldcraft::OnFileOpen(void)
 		strcpy(szInitialDir, str.Left(nSlash));
 	}
 
+	// Ensure extension is VMF
 	if (str.Find('.') == -1)
 	{
-		switch (dlg.m_ofn.nFilterIndex)
-		{
-			case 1:
-			{
-				str += ".vmf";
-				break;
-			}
-
-			case 2:
-			{
-				str += ".rmf";
-				break;
-			}
-
-			case 3:
-			{
-				str += ".map";
-				break;
-			}
-		}
+		str += ".vmf";
 	}
 
 	OpenDocumentFile(str);
@@ -1216,7 +1208,7 @@ void CWorldcraft::RunFrame(void)
 
 
 //-----------------------------------------------------------------------------
-// Purpose: Overloaded Run so that we can control the frameratefor realtime
+// Purpose: Overloaded Run so that we can control the framerate for realtime
 //			rendering in the 3D view.
 // Output : As MFC CWinApp::Run.
 //-----------------------------------------------------------------------------
@@ -1235,21 +1227,9 @@ int CWorldcraft::Run(void)
 	//
 	for (;;)
 	{
-		if (!IsActiveApp())
-		{
-			Sleep(50);
-		}
-
-		RunFrame();
-
-		if (bIdle && !OnIdle(lIdleCount++))
-		{
-			bIdle = false;
-		}
-
-		//
+		// We prioritize message processing, then immediately Render.
+		
 		// Pump messages until the message queue is empty.
-		//
 		while (::PeekMessage(&msg, NULL, NULL, NULL, PM_REMOVE))
 		{
 			if (msg.message == WM_QUIT)
@@ -1271,6 +1251,27 @@ int CWorldcraft::Run(void)
 				bIdle = true;
 				lIdleCount = 0;
 			}
+		}
+
+		//
+		// Render Logic
+		//
+		if (IsActiveApp())
+		{
+			// If active, Render immediately (Uncapped).
+			// This will consume 100% of one CPU core, but provides max smoothness.
+			RunFrame();
+		}
+		else
+		{
+			// If we are minimized or in the background, Sleep to save CPU.
+			Sleep(10);
+		}
+
+		// Perform idle processing if needed (MFC internal cleanup etc)
+		if (bIdle && !OnIdle(lIdleCount++))
+		{
+			bIdle = false;
 		}
 	}
 
@@ -1351,4 +1352,3 @@ bool CWorldcraft::CanAllocateVideo() const
 {
 	return !m_SuppressVideoAllocation;
 }
-
