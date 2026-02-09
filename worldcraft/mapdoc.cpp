@@ -3321,27 +3321,117 @@ void CMapDoc::GetBestVisiblePoint(Vector& ptOrg)
 }
 
 
+static CView *GetActiveMapView()
+{
+	CFrameWnd *pFrame = (CFrameWnd *)AfxGetMainWnd();
+	if (!pFrame) return NULL;
+	
+	// Get the MDI Child frame (the map window)
+	CFrameWnd *pActiveFrame = pFrame->GetActiveFrame();
+	if (!pActiveFrame || pActiveFrame == pFrame) return NULL; 
+	
+	return pActiveFrame->GetActiveView();
+}
+
 //-----------------------------------------------------------------------------
-// Purpose: Gets a point on the screen to paste to. Functionalized because it
-//			is called from OnEditPaste and OnEditPasteSpecial.
+// Purpose: Gets a point on the screen to paste to. 
+// FKOS UPGRADE: Context-Aware Pasting.
+// - 3D View: Pastes in front of the camera (Raycasted or projected).
+// - 2D View: Pastes at the mouse cursor location.
 //-----------------------------------------------------------------------------
 void CMapDoc::GetBestPastePoint(Vector &vecPasteOrigin)
 {
-	//
-	// Start with a visible grid point near the center of the screen.
-	//
-	vecPasteOrigin = Vector(COORD_NOTINIT, COORD_NOTINIT, COORD_NOTINIT);
-	GetBestVisiblePoint(vecPasteOrigin);
+	// Initialize with invalid coords
+	vecPasteOrigin.Init(COORD_NOTINIT, COORD_NOTINIT, COORD_NOTINIT);
+
+	CView *pActiveView = GetActiveMapView();
+
+	// Case 1: Active View is 3D
+	if (pActiveView && pActiveView->IsKindOf(RUNTIME_CLASS(CMapView3D)))
+	{
+		CMapView3D *pView3D = (CMapView3D*)pActiveView;
+		
+		// FIX: Added 'const' to match the function signature
+		const CCamera *cam = pView3D->GetCamera();
+		if (cam)
+		{
+			Vector pos, fwd;
+			cam->GetViewPoint(pos);
+			cam->GetViewForward(fwd);
+			
+			// Paste 256 units in front of the camera
+			vecPasteOrigin = pos + (fwd * 256.0f);
+		}
+	}
+	// Case 2: Active View is 2D
+	else if (pActiveView && pActiveView->IsKindOf(RUNTIME_CLASS(CMapView2D)))
+	{
+		CMapView2D *pView2D = (CMapView2D*)pActiveView;
+		
+		// Get Mouse Cursor Position
+		CPoint ptCursor;
+		GetCursorPos(&ptCursor);
+		pView2D->ScreenToClient(&ptCursor);
+
+		// Check if mouse is actually inside the view window
+		CRect rect;
+		pView2D->GetClientRect(&rect);
+		if (rect.PtInRect(ptCursor))
+		{
+			// Convert Cursor(Pixels) to World(Units)
+			Vector vecWorldCursor;
+			pView2D->ClientToWorld(vecWorldCursor, ptCursor);
+
+			// MapView2D's ClientToWorld sets the relevant axes and leaves the 3rd as 0 or undefined.
+			// We determine which axes are valid based on the View Type.
+			switch (pView2D->GetDrawType())
+			{
+			case VIEW2D_XY: // Top (X/Y valid)
+				vecPasteOrigin[0] = vecWorldCursor[0];
+				vecPasteOrigin[1] = vecWorldCursor[1];
+				break;
+			case VIEW2D_YZ: // Front (Y/Z valid)
+				vecPasteOrigin[1] = vecWorldCursor[1];
+				vecPasteOrigin[2] = vecWorldCursor[2];
+				break;
+			case VIEW2D_XZ: // Side (X/Z valid)
+				vecPasteOrigin[0] = vecWorldCursor[0];
+				vecPasteOrigin[2] = vecWorldCursor[2];
+				break;
+			}
+		}
+	}
+
+	// Case 3: Fallback filling
+	// If any axis is still missing (COORD_NOTINIT) -- e.g. we pasted in Top view (X/Y) so we need Z --
+	// fill it using the center of the current screen view(s) instead of global zero.
+	
+	Vector vecScreenCenter(COORD_NOTINIT, COORD_NOTINIT, COORD_NOTINIT);
+	GetBestVisiblePoint(vecScreenCenter); 
+
+	for (int i=0; i<3; i++)
+	{
+		if (vecPasteOrigin[i] == COORD_NOTINIT)
+		{
+			// Use the center of the screen for the missing depth
+			if (vecScreenCenter[i] != COORD_NOTINIT)
+				vecPasteOrigin[i] = vecScreenCenter[i];
+			else
+				vecPasteOrigin[i] = 0.0f; // Last resort
+		}
+	}
+
+	// Snap final result to grid
 	Snap(vecPasteOrigin);
 
 	//
 	// Offset the center relative to the grid the same as it was originally.
+	// This preserves the relative alignment of objects that were off-grid.
 	//
 	Vector vecSnappedOriginalCenter = s_Clipboard.vecOriginalCenter;
 	Snap(vecSnappedOriginalCenter);
 	vecPasteOrigin += s_Clipboard.vecOriginalCenter - vecSnappedOriginalCenter;
 }
-
 
 //-----------------------------------------------------------------------------
 // Purpose: 
