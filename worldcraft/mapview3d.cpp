@@ -620,6 +620,17 @@ void CMapView3D::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 			}
 			break;
 		}
+		
+	// Upgrade: Toggle Hide Nodraw
+		case VK_F5:
+		{
+			bool bCurrent = m_pRender->IsEnabled(RENDER_HIDE_NODRAW);
+			m_pRender->RenderEnable(RENDER_HIDE_NODRAW, !bCurrent);
+			
+			// Force redraw immediately
+			Invalidate(false);
+			break;
+		}
 
 		case 'O':
 		case 'o':
@@ -1315,6 +1326,7 @@ void CMapView3D::GetHitPos(CPoint point, PLANE &plane, Vector &pos)
 //-----------------------------------------------------------------------------
 // Purpose: Casts a ray from the viewpoint through the given plane and determines
 //			the point of intersection of the ray on the plane.
+// UPGRADE: Increased Ray Length from 8192 to 500,000 to match new FarZ.
 // Input  : point - Point in client screen coordinates.
 //			plane - Plane being 'clicked' on.
 //			pos - Returns the point on the plane that projects to the given point.
@@ -1344,9 +1356,11 @@ void CMapView3D::BuildRay(CPoint point, Vector &start, Vector &end)
 	Ray = ClickPoint - ViewPoint;
 	VectorNormalize( Ray );
 
-	Ray = Ray * 8192;
+	// FIX: Was 8192. Increased to match the new View Distance.
+	// This ensures you can actually CLICK on things you can SEE in large maps.
+	Ray = Ray * 500000.0f; 
+	
 	start = ClickPoint;
-
 	end = ClickPoint + Ray;
 }
 
@@ -1588,8 +1602,9 @@ void CMapView3D::ProcessKeys(float fElapsedTime)
 
 //-----------------------------------------------------------------------------
 // Purpose: Handles camera movement logic.
-// Uses "Drift" logic. We no longer reset the cursor to center
-// every frame (which breaks at high FPS). We only reset it if it hits the edge.
+// FKOS-GACHA UPGRADE: High FPS Fix. Uses "Drift" logic.
+// We no longer reset the cursor to center every frame (which eats input at high FPS).
+// We only reset it if it hits the edge of the view.
 //-----------------------------------------------------------------------------
 bool CMapView3D::ControlCamera(void)
 {
@@ -1609,7 +1624,7 @@ bool CMapView3D::ControlCamera(void)
 
 	//
 	// Calculate Delta based on where the mouse was LAST frame.
-	// This allows sub-pixel movements to accumulate naturally at high FPS.
+	// This creates smooth movement regardless of FPS.
 	//
 	CSize MouseLookDelta = point - m_ptLastMouseMovement;
 
@@ -1665,28 +1680,30 @@ bool CMapView3D::ControlCamera(void)
 	CRect rect;
 	GetClientRect(&rect);
 	
-	// Define a safe zone (border margin)
+	// Define a safe zone. If we leave this, we snap back.
+	// 100 pixels border buffer.
 	int nMargin = 100;
-	if (rect.Width() < 300 || rect.Height() < 300) nMargin = 10; // Handle small windows
+	if (rect.Width() < 300 || rect.Height() < 300) nMargin = 10; // Safety for small windows
 
 	CRect rectSafe = rect;
 	rectSafe.DeflateRect(nMargin, nMargin);
 
 	if (!rectSafe.PtInRect(point))
 	{
-		// We hit the edge! Snap back to center to ensure continuous movement.
+		// We hit the edge! Snap back to center to ensure we don't hit the screen border.
 		CPoint Center = rect.CenterPoint();
 		
 		CPoint ScreenCenter = Center;
 		CWnd::ClientToScreen(&ScreenCenter);
 		SetCursorPos(ScreenCenter.x, ScreenCenter.y);
 
-		// Reset our tracker to the center
+		// Important: Reset our tracker to the center so next frame calculates delta correctly
 		m_ptLastMouseMovement = Center;
 	}
 	else
 	{
-		// We are safe. Just record where the mouse is now.
+		// We are safe inside the window. Just record where the mouse is now.
+		// Next frame, we will compare against this new position.
 		m_ptLastMouseMovement = point;
 	}
 
@@ -1865,8 +1882,8 @@ void CMapView3D::EnableCrosshair(bool bEnable)
 	{
 		ClipCursor(&Rect);
 		
-		// Sync the tracking variable immediately when enabling mode.
-		// This prevents a "jump" on the very first frame of camera movement.
+		// FIX: Sync the tracking variable immediately when enabling mode.
+		// This prevents a view snap on the very first frame.
 		ScreenToClient(&Point);
 		m_ptLastMouseMovement = Point;
 	}
@@ -2055,4 +2072,3 @@ void CMapView3D::Yaw(float flDegrees)
 		m_pCamera->Yaw(flDegrees);
 	}
 }
-
