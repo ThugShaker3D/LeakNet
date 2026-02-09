@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2003, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2003, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -1177,6 +1177,7 @@ void CMapSolid::SetRenderColor(unsigned char uchRed, unsigned char uchGreen, uns
 	int nFaces = Faces.GetCount();
 	for (int i = 0; i < nFaces; i++)
 	{
+
 		Faces[i].SetRenderColor(uchRed, uchGreen, uchBlue);
 	}
 }
@@ -1833,32 +1834,27 @@ bool CMapSolid::ShouldRenderLast()
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Renders the solid using the default render mode. If the solid is
-//			currently selected, it will be rendered with a yellow wireframe
-//			in a second pass.
-// Input  : pRender - Rendering interface.
+// Purpose: Renders the solid using the default render mode.
+// UPGRADE: Added support for Hiding Nodraw faces.
 //-----------------------------------------------------------------------------
 void CMapSolid::Render3D(CRender3D *pRender)
 {
 	pRender->SetRenderMode(RENDER_MODE_DEFAULT);
 
-	//
-	// determine whether or not this is a displacement solid - i.e. one of the faces
-	// on this solid is displaced
-	//
 	CMapDoc *pDoc = CMapDoc::GetActiveMapDoc();
 	if( !pDoc )
 		return;
 
 	bool bMaskFaces = pDoc->IsDispSolidDrawMask() && HasDisp();
+	
+	// FILIPKOS-GACHA FIX: Check if we should hide nodraw
+	bool bHideNodraw = pRender->IsEnabled(RENDER_HIDE_NODRAW);
 
-	//
-	// Determine whether we need to render in one or two passes. If we are selected,
-	// and rendering in flat or textured mode, we need to render using two passes.
-	//
 	int nPasses;
 	SelectionState_t eSolidSelectionState = GetSelectionState();
 	RenderMode_t eDefaultRenderMode = pRender->GetDefaultRenderMode();
+	
+	// 2 passes for selected objects (Normal + Wireframe)
 	if ((eSolidSelectionState != SELECT_NONE) && (eDefaultRenderMode != RENDER_MODE_WIREFRAME))
 	{
 		nPasses = 2;
@@ -1871,9 +1867,6 @@ void CMapSolid::Render3D(CRender3D *pRender)
 	int iStartPass = 1;
 	for (int nPass = iStartPass; nPass <= nPasses; nPass++)
 	{
-		//
-		// Render the second pass in wireframe.
-		//
 		if (nPass == 2)
 		{
 			pRender->SetRenderMode(RENDER_MODE_WIREFRAME);
@@ -1881,11 +1874,30 @@ void CMapSolid::Render3D(CRender3D *pRender)
 
 		for (int nFace = 0; nFace < GetFaceCount(); nFace++)
 		{
-			CMapFace *pFace = GetFace(nFace);
+			CMapFace* pFace = GetFace(nFace);
 
-			// only render displaced faces on a displaced solid when the displacement
-			// solid render mask is set
-			if( bMaskFaces && !pFace->HasDisp() )
+			// FIX: Skip rendering if Nodraw is hidden
+			if (bHideNodraw)
+			{
+				char szTexName[260];
+				// FIX: Access the raw string name directly
+				const char* pszFaceTex = pFace->texture.texture;
+
+				if (pszFaceTex)
+				{
+					strncpy(szTexName, pszFaceTex, sizeof(szTexName));
+					szTexName[sizeof(szTexName) - 1] = 0;
+					_strlwr(szTexName);
+
+					if (strstr(szTexName, "nodraw") != NULL)
+					{
+						continue; // Skip
+					}
+				}
+			}
+
+			// only render displaced faces on a displaced solid when the displacement solid render mask is set
+			if (bMaskFaces && !pFace->HasDisp())
 				continue;
 
 			if( pRender->IsInLightingPreview() )
@@ -1913,9 +1925,6 @@ void CMapSolid::Render3D(CRender3D *pRender)
 		}
 	}
 	
-	//
-	// Put the original render mode back.
-	//
 	pRender->SetRenderMode(RENDER_MODE_DEFAULT);
 }
 
@@ -2302,4 +2311,3 @@ void CMapSolid::Render2D(CRender2D *pRender)
 	pRender->MoveTo(ptCenter.x + 3, ptCenter.y - 3);
 	pRender->LineTo(ptCenter.x - 4, ptCenter.y + 4);
 }
-
