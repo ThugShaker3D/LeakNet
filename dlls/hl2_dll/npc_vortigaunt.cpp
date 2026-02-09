@@ -143,32 +143,32 @@ int	g_interactionVortigauntClaw			= 0;
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_Vortigaunt )
 
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_flNextNPCThink,		FIELD_TIME),
-	DEFINE_ARRAY( CNPC_Vortigaunt,	m_pBeam,				FIELD_CLASSPTR,		VORTIGAUNT_MAX_BEAMS ),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_iBeams,				FIELD_INTEGER),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_nLightningSprite,		FIELD_INTEGER),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_fGlowAge,				FIELD_FLOAT),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_fGlowScale,			FIELD_FLOAT),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_fGlowChangeTime,		FIELD_FLOAT),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_bGlowTurningOn,		FIELD_BOOLEAN),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_nCurGlowIndex,		FIELD_INTEGER),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_pLeftHandGlow,		FIELD_CLASSPTR),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_pRightHandGlow,		FIELD_CLASSPTR),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_flNextHealTime,		FIELD_TIME),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_flNextHealStepTime,	FIELD_FLOAT),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_nCurrentHealAmt,		FIELD_INTEGER),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_nLastArmorAmt,		FIELD_INTEGER),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_iSuitSound,			FIELD_INTEGER),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_flSuitSoundTime,		FIELD_TIME),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_painTime,				FIELD_TIME),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_nextLineFireTime,		FIELD_TIME),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_bInBarnacleMouth,		FIELD_BOOLEAN),
-	DEFINE_FIELD( CNPC_Vortigaunt,	m_hVictim,				FIELD_EHANDLE ),
+	DEFINE_FIELD( m_flNextNPCThink,		FIELD_TIME),
+	DEFINE_ARRAY( m_pBeam,				FIELD_CLASSPTR,		VORTIGAUNT_MAX_BEAMS ),
+	DEFINE_FIELD( m_iBeams,				FIELD_INTEGER),
+	DEFINE_FIELD( m_nLightningSprite,		FIELD_INTEGER),
+	DEFINE_FIELD( m_fGlowAge,				FIELD_FLOAT),
+	DEFINE_FIELD( m_fGlowScale,			FIELD_FLOAT),
+	DEFINE_FIELD( m_fGlowChangeTime,		FIELD_FLOAT),
+	DEFINE_FIELD( m_bGlowTurningOn,		FIELD_BOOLEAN),
+	DEFINE_FIELD( m_nCurGlowIndex,		FIELD_INTEGER),
+	DEFINE_FIELD( m_pLeftHandGlow,		FIELD_CLASSPTR),
+	DEFINE_FIELD( m_pRightHandGlow,		FIELD_CLASSPTR),
+	DEFINE_FIELD( m_flNextHealTime,		FIELD_TIME),
+	DEFINE_FIELD( m_flNextHealStepTime,	FIELD_FLOAT),
+	DEFINE_FIELD( m_nCurrentHealAmt,		FIELD_INTEGER),
+	DEFINE_FIELD( m_nLastArmorAmt,		FIELD_INTEGER),
+	DEFINE_FIELD( m_iSuitSound,			FIELD_INTEGER),
+	DEFINE_FIELD( m_flSuitSoundTime,		FIELD_TIME),
+	DEFINE_FIELD( m_painTime,				FIELD_TIME),
+	DEFINE_FIELD( m_nextLineFireTime,		FIELD_TIME),
+	DEFINE_FIELD( m_bInBarnacleMouth,		FIELD_BOOLEAN),
+	DEFINE_FIELD( m_hVictim,				FIELD_EHANDLE ),
 	//								m_StandoffBehavior	(auto saved by AI)
 	//								m_AssaultBehavior	(auto saved by AI)
 
 	// Function Pointers
-	DEFINE_THINKFUNC( CNPC_Vortigaunt, VortigauntThink ),
+	DEFINE_THINKFUNC( VortigauntThink ),
 
 END_DATADESC()
 LINK_ENTITY_TO_CLASS( npc_vortigaunt, CNPC_Vortigaunt );

@@ -407,7 +407,7 @@ void TeamFortressViewport::DisplayVGUIMenu( int iMenu )
 		m_pSpectatorGUI->Deactivate();
 	}
 
-	m_pClientDllInterface->COM_FileBase( const_cast<char *>(m_pClientDllInterface->GetLevelName()), mapName );
+	m_pClientDllInterface->COM_FileBase( const_cast<char *>(m_pClientDllInterface->GetLevelName()), mapName, sizeof( mapName ) );
 
 	switch ( iMenu )
 	{

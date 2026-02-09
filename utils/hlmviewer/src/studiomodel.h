@@ -11,7 +11,7 @@
 #ifndef INCLUDED_STUDIOMODEL
 #define INCLUDED_STUDIOMODEL
 
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "studio.h"
 #include "mouthinfo.h"
 #include "UtlLinkedList.h"

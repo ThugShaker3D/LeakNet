@@ -32,9 +32,9 @@
 
 BEGIN_SIMPLE_DATADESC( CThrustController )
 
-	DEFINE_FIELD( CThrustController, m_thrustVector,	FIELD_VECTOR ),
-	DEFINE_FIELD( CThrustController, m_torqueVector,	FIELD_VECTOR ),
-	DEFINE_KEYFIELD( CThrustController, m_thrust,		FIELD_FLOAT, "thrust" ),
+	DEFINE_FIELD( m_thrustVector,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_torqueVector,	FIELD_VECTOR ),
+	DEFINE_KEYFIELD( m_thrust,		FIELD_FLOAT, "thrust" ),
 
 END_DATADESC()
 
@@ -43,27 +43,27 @@ LINK_ENTITY_TO_CLASS( physics_cannister, CPhysicsCannister );
 
 BEGIN_DATADESC( CPhysicsCannister )
 
-	DEFINE_OUTPUT( CPhysicsCannister,	m_onActivate, "OnActivate" ),
+	DEFINE_OUTPUT( m_onActivate, "OnActivate" ),
 
-	DEFINE_FIELD( CPhysicsCannister,	m_thrustOrigin, FIELD_VECTOR ),	// this is a position, but in local space
-	DEFINE_EMBEDDED( CPhysicsCannister, m_thruster ),
-	DEFINE_PHYSPTR( CPhysicsCannister,	m_pController ),
-	DEFINE_FIELD( CPhysicsCannister,	m_pJet, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CPhysicsCannister,	m_active, FIELD_BOOLEAN ),
-	DEFINE_KEYFIELD( CPhysicsCannister, m_thrustTime, FIELD_FLOAT, "fuel" ),
-	DEFINE_KEYFIELD( CPhysicsCannister, m_damage, FIELD_FLOAT, "expdamage" ),
-	DEFINE_KEYFIELD( CPhysicsCannister, m_damageRadius, FIELD_FLOAT, "expradius" ),
-	DEFINE_FIELD( CPhysicsCannister,	m_activateTime, FIELD_TIME ),
-	DEFINE_KEYFIELD( CPhysicsCannister, m_gasSound, FIELD_SOUNDNAME, "gassound" ),
-	DEFINE_FIELD( CPhysicsCannister,	m_bFired, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_thrustOrigin, FIELD_VECTOR ),	// this is a position, but in local space
+	DEFINE_EMBEDDED( m_thruster ),
+	DEFINE_PHYSPTR( m_pController ),
+	DEFINE_FIELD( m_pJet, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_active, FIELD_BOOLEAN ),
+	DEFINE_KEYFIELD( m_thrustTime, FIELD_FLOAT, "fuel" ),
+	DEFINE_KEYFIELD( m_damage, FIELD_FLOAT, "expdamage" ),
+	DEFINE_KEYFIELD( m_damageRadius, FIELD_FLOAT, "expradius" ),
+	DEFINE_FIELD( m_activateTime, FIELD_TIME ),
+	DEFINE_KEYFIELD( m_gasSound, FIELD_SOUNDNAME, "gassound" ),
+	DEFINE_FIELD( m_bFired, FIELD_BOOLEAN ),
 
-	DEFINE_INPUTFUNC( CPhysicsCannister, FIELD_VOID, "Activate", InputActivate ),
-	DEFINE_INPUTFUNC( CPhysicsCannister, FIELD_VOID, "Deactivate", InputDeactivate ),
-	DEFINE_INPUTFUNC( CPhysicsCannister, FIELD_VOID, "Explode", InputExplode ),
-	DEFINE_INPUTFUNC( CPhysicsCannister, FIELD_VOID, "Wake", InputWake ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Deactivate", InputDeactivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Explode", InputExplode ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Wake", InputWake ),
 
-	DEFINE_THINKFUNC( CPhysicsCannister, BeginShutdownThink ),
-	DEFINE_ENTITYFUNC( CPhysicsCannister, ExplodeTouch ),
+	DEFINE_THINKFUNC( BeginShutdownThink ),
+	DEFINE_ENTITYFUNC( ExplodeTouch ),
 
 END_DATADESC()
 

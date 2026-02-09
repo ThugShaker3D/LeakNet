@@ -39,7 +39,7 @@ END_SEND_TABLE()
 
 BEGIN_DATADESC( CLightGlow )
 
-	DEFINE_KEYFIELD( CLightGlow, m_Size,		FIELD_INTEGER,	"GlowSize" ),
+	DEFINE_KEYFIELD( m_Size,		FIELD_INTEGER,	"GlowSize" ),
 
 END_DATADESC()
 

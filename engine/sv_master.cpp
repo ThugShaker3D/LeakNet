@@ -143,7 +143,7 @@ void CMaster::SendHeartbeat ( adrlist_t *p )
 	SV_CountBots( &bots );
 	
 	// get current mod directory
-	COM_FileBase( com_gamedir, szGD );
+	Q_FileBase( com_gamedir, szGD, sizeof( szGD ) );
 
 	memset( string, 0, sizeof( string ) );
 

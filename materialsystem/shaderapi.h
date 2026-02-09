@@ -18,7 +18,7 @@
 #pragma once
 #endif
 
-#include "vector4d.h"
+#include "mathlib/vector4d.h"
 #include "materialsystem/ishaderapi.h"
 #include "materialsystem/imaterial.h"
 

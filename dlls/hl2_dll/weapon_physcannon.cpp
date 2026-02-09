@@ -108,24 +108,24 @@ static void TraceCollideAgainstBBox( const CPhysCollide *pCollide, const Vector 
 BEGIN_SIMPLE_DATADESC( CGrabController )
 
 // Silence, classcheck!
-//	DEFINE_EMBEDDED( CGrabController, m_shadow ),
+//	DEFINE_EMBEDDED( m_shadow ),
 
-	DEFINE_FIELD( CGrabController, m_shadow.targetPosition,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CGrabController, m_shadow.targetRotation,		FIELD_VECTOR ),
-	DEFINE_FIELD( CGrabController, m_shadow.maxSpeed,			FIELD_VECTOR ),
-	DEFINE_FIELD( CGrabController, m_shadow.maxAngular,			FIELD_VECTOR ),
-	DEFINE_FIELD( CGrabController, m_shadow.dampFactor,			FIELD_FLOAT ),
-	DEFINE_FIELD( CGrabController, m_shadow.teleportDistance,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_shadow.targetPosition,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_shadow.targetRotation,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_shadow.maxSpeed,			FIELD_VECTOR ),
+	DEFINE_FIELD( m_shadow.maxAngular,			FIELD_VECTOR ),
+	DEFINE_FIELD( m_shadow.dampFactor,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_shadow.teleportDistance,	FIELD_FLOAT ),
 
-	DEFINE_FIELD( CGrabController, m_timeToArrive,		FIELD_FLOAT ),
-	DEFINE_FIELD( CGrabController, m_errorTime,			FIELD_FLOAT ),
-	DEFINE_FIELD( CGrabController, m_error,				FIELD_FLOAT ),
-	DEFINE_FIELD( CGrabController, m_saveRotDamping,	FIELD_FLOAT ),
-	DEFINE_FIELD( CGrabController, m_flLoadWeight,		FIELD_FLOAT ),
-	DEFINE_FIELD( CGrabController, m_attachedEntity,	FIELD_EHANDLE ),
+	DEFINE_FIELD( m_timeToArrive,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_errorTime,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_error,				FIELD_FLOAT ),
+	DEFINE_FIELD( m_saveRotDamping,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_flLoadWeight,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_attachedEntity,	FIELD_EHANDLE ),
 
 	// Physptrs can't be inside embedded classes
-	// DEFINE_PHYSPTR( CGrabController, m_controller ),
+	// DEFINE_PHYSPTR( m_controller ),
 
 END_DATADESC()
 
@@ -297,14 +297,14 @@ LINK_ENTITY_TO_CLASS( player_pickup, CPlayerPickupController );
 //---------------------------------------------------------
 BEGIN_DATADESC( CPlayerPickupController )
 
-	DEFINE_EMBEDDED( CPlayerPickupController, m_grabController ),
+	DEFINE_EMBEDDED( m_grabController ),
 
 	// Physptrs can't be inside embedded classes
-	DEFINE_PHYSPTR( CPlayerPickupController, m_grabController.m_controller ),
+	DEFINE_PHYSPTR( m_grabController.m_controller ),
 
-	DEFINE_FIELD( CPlayerPickupController, m_pPlayer,		FIELD_CLASSPTR ),
-	DEFINE_FIELD( CPlayerPickupController, m_positionPlayerSpace, FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayerPickupController, m_anglesPlayerSpace, FIELD_VECTOR ),
+	DEFINE_FIELD( m_pPlayer,		FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_positionPlayerSpace, FIELD_VECTOR ),
+	DEFINE_FIELD( m_anglesPlayerSpace, FIELD_VECTOR ),
 
 END_DATADESC()
 
@@ -539,27 +539,27 @@ PRECACHE_WEAPON_REGISTER( weapon_physcannon );
 
 BEGIN_DATADESC( CWeaponPhysCannon )
 
-	DEFINE_FIELD( CWeaponPhysCannon, m_bOpen, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponPhysCannon, m_bActive, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bOpen, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bActive, FIELD_BOOLEAN ),
 
-	DEFINE_FIELD( CWeaponPhysCannon, m_nChangeState, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponPhysCannon, m_flCheckSuppressTime, FIELD_TIME ),
-	DEFINE_FIELD( CWeaponPhysCannon, m_flElementDebounce, FIELD_TIME ),
-	DEFINE_FIELD( CWeaponPhysCannon, m_flElementPosition, FIELD_FLOAT ),
-	DEFINE_FIELD( CWeaponPhysCannon, m_flElementDestination, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nChangeState, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flCheckSuppressTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flElementDebounce, FIELD_TIME ),
+	DEFINE_FIELD( m_flElementPosition, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flElementDestination, FIELD_FLOAT ),
 
-	DEFINE_FIELD( CWeaponPhysCannon, m_flObjectRadius, FIELD_FLOAT ),
-	DEFINE_AUTO_ARRAY( CWeaponPhysCannon, m_pBeams, FIELD_CLASSPTR ),
-	DEFINE_AUTO_ARRAY( CWeaponPhysCannon, m_pGlowSprites, FIELD_CLASSPTR ),
-	DEFINE_AUTO_ARRAY( CWeaponPhysCannon, m_pEndSprites, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CWeaponPhysCannon, m_pCenterSprite, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CWeaponPhysCannon, m_pBlastSprite, FIELD_CLASSPTR ),
-	DEFINE_SOUNDPATCH( CWeaponPhysCannon, m_sndMotor ),
+	DEFINE_FIELD( m_flObjectRadius, FIELD_FLOAT ),
+	DEFINE_AUTO_ARRAY( m_pBeams, FIELD_CLASSPTR ),
+	DEFINE_AUTO_ARRAY( m_pGlowSprites, FIELD_CLASSPTR ),
+	DEFINE_AUTO_ARRAY( m_pEndSprites, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pCenterSprite, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pBlastSprite, FIELD_CLASSPTR ),
+	DEFINE_SOUNDPATCH( m_sndMotor ),
 
 	// BUGBUG: SAVE THIS PLEASE!
-	//DEFINE_FIELD( CWeaponPhysCannon, m_grabController, FIELD_EMBEDDED ),
-	DEFINE_FIELD( CWeaponPhysCannon, m_attachedAnglesPlayerSpace, FIELD_VECTOR ),
-	DEFINE_FIELD( CWeaponPhysCannon, m_attachedPositionObjectSpace, FIELD_VECTOR ),
+	//DEFINE_FIELD( m_grabController, FIELD_EMBEDDED ),
+	DEFINE_FIELD( m_attachedAnglesPlayerSpace, FIELD_VECTOR ),
+	DEFINE_FIELD( m_attachedPositionObjectSpace, FIELD_VECTOR ),
 
 END_DATADESC()
 

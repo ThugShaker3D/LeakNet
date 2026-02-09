@@ -47,7 +47,7 @@ public:
 	static void *operator new( size_t stAllocateBlock, int nBlockUse, const char *pFileName, int nLine );
 	static void operator delete( void *pMem );
 
-	static typedescription_t m_SaveData[];
+	DECLARE_SIMPLE_DATADESC();
 };
 
 
@@ -74,7 +74,8 @@ public:
 protected:
 	variant_t m_Value;
 	CEventAction *m_ActionList;
-	static typedescription_t m_SaveData[];
+	
+	DECLARE_SIMPLE_DATADESC();
 
 	CBaseEntityOutput() {} // this class cannot be created, only it's children
 	void FireOutput( variant_t Value, CBaseEntity *pActivator, CBaseEntity *pCaller, float fDelay = 0 );

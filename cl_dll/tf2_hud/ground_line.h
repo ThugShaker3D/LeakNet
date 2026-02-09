@@ -12,7 +12,7 @@
 #endif
 
 
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "hud_minimap.h"
 
 

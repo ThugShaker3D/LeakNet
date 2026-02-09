@@ -28,8 +28,8 @@
 #include "basenetworkable.h"
 #include "baseentity.h"
 #include "collisionutils.h"
-#include "coordsize.h"
-#include "vstdlib/strtools.h"
+#include "mathlib/coordsize.h"
+#include "tier1/strtools.h"
 #include "engine/IEngineSound.h"
 #include "physics_saverestore.h"
 #include "saverestore_utlvector.h"
@@ -348,75 +348,75 @@ CBaseEntity::~CBaseEntity( )
 
 BEGIN_PREDICTION_DATA_NO_BASE( CBaseEntity )
 
-	DEFINE_FIELD( CBaseEntity, m_fEffects, FIELD_INTEGER ),
-	// DEFINE_FIELD( CBaseEntity, m_pfnThink, void (CBaseEntity::*m_pfnThink ),
-	// DEFINE_FIELD( CBaseEntity, m_pfnMoveDone, void (CBaseEntity::*m_pfnMoveDone ),
-	// DEFINE_FIELD( CBaseEntity, m_iClassname, string_t ),
-	// DEFINE_FIELD( CBaseEntity, m_iGlobalname, string_t ),
-	// DEFINE_FIELD( CBaseEntity, m_iParent, string_t ),
-	DEFINE_FIELD( CBaseEntity, m_iEFlags, FIELD_INTEGER ),
-	// DEFINE_FIELD( CBaseEntity, m_pParent, EHANDLE ),
-	DEFINE_FIELD( CBaseEntity, m_nWaterLevel, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseEntity, m_nWaterType, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseEntity, m_pBlocker, FIELD_EHANDLE ),
-	// DEFINE_FIELD( CBaseEntity, m_pMoveParent, CBaseEntity ),
-	// DEFINE_FIELD( CBaseEntity, m_pMoveChild, CBaseEntity ),
-	// DEFINE_FIELD( CBaseEntity, m_pMovePeer, CBaseEntity ),
-	DEFINE_FIELD( CBaseEntity, m_flLocalTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseEntity, m_flVPhysicsUpdateLocalTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseEntity, m_flMoveDoneTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseEntity, m_flGravity, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseEntity, m_flFriction, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseEntity, m_flSpeed, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseEntity, m_nRenderFX, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseEntity, m_nRenderMode, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseEntity, m_vecAngVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CBaseEntity, m_flPrevAnimTime, FIELD_TIME ),
-	DEFINE_FIELD( CBaseEntity, m_flAnimTime, FIELD_TIME ),
-	DEFINE_FIELD( CBaseEntity, m_nLastThinkTick, FIELD_TICK ),
-	DEFINE_FIELD( CBaseEntity, m_nNextThinkTick, FIELD_TICK ),
-	DEFINE_FIELD( CBaseEntity, m_vecViewOffset, FIELD_VECTOR ),
-	DEFINE_FIELD( CBaseEntity, m_vecBaseVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CBaseEntity, m_vecVelocity, FIELD_VECTOR ),
-	DEFINE_PRED_TYPEDESCRIPTION( CBaseEntity, m_Collision, CCollisionProperty ),
-	// DEFINE_FIELD( CBaseEntity, m_clrRender, color32 ),
-	// DEFINE_FIELD( CBaseEntity, m_PredictableID, CPredictableId ),
-	// DEFINE_FIELD( CBaseEntity, m_EntitiesTouched, touchlink_t ),
+	DEFINE_FIELD( m_fEffects, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_pfnThink, void (CBaseEntity::*m_pfnThink ),
+	// DEFINE_FIELD( m_pfnMoveDone, void (CBaseEntity::*m_pfnMoveDone ),
+	// DEFINE_FIELD( m_iClassname, string_t ),
+	// DEFINE_FIELD( m_iGlobalname, string_t ),
+	// DEFINE_FIELD( m_iParent, string_t ),
+	DEFINE_FIELD( m_iEFlags, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_pParent, EHANDLE ),
+	DEFINE_FIELD( m_nWaterLevel, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nWaterType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_pBlocker, FIELD_EHANDLE ),
+	// DEFINE_FIELD( m_pMoveParent, CBaseEntity ),
+	// DEFINE_FIELD( m_pMoveChild, CBaseEntity ),
+	// DEFINE_FIELD( m_pMovePeer, CBaseEntity ),
+	DEFINE_FIELD( m_flLocalTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flVPhysicsUpdateLocalTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flMoveDoneTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flGravity, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flFriction, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flSpeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nRenderFX, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nRenderMode, FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecAngVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flPrevAnimTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flAnimTime, FIELD_TIME ),
+	DEFINE_FIELD( m_nLastThinkTick, FIELD_TICK ),
+	DEFINE_FIELD( m_nNextThinkTick, FIELD_TICK ),
+	DEFINE_FIELD( m_vecViewOffset, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecBaseVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecVelocity, FIELD_VECTOR ),
+	DEFINE_PRED_TYPEDESCRIPTION( m_Collision, CCollisionProperty ),
+	// DEFINE_FIELD( m_clrRender, color32 ),
+	// DEFINE_FIELD( m_PredictableID, CPredictableId ),
+	// DEFINE_FIELD( m_EntitiesTouched, touchlink_t ),
 	// DEFINE_FIELD( CBaseEntity, touchStamp, FIELD_INTEGER ),
-	// DEFINE_FIELD( CBaseEntity, m_NetStateMgr, CNetStateMgr ),
+	// DEFINE_FIELD( m_NetStateMgr, CNetStateMgr ),
 	// DEFINE_FIELD( CBaseEntity, pev, edict_t ),
 
-	// DEFINE_FIELD( CBaseEntity, m_NetStateMgr, CNetStateMgr ),
-	// DEFINE_FIELD( CBaseEntity, m_listentry, CSerialEntity ),
+	// DEFINE_FIELD( m_NetStateMgr, CNetStateMgr ),
+	// DEFINE_FIELD( m_listentry, CSerialEntity ),
 	// DEFINE_FIELD( CBaseEntity, CGlobalEntityList, friend class ),
-	// DEFINE_FIELD( CBaseEntity, m_pfnTouch, void (CBaseEntity ::*m_pfnTouch ),
-	// DEFINE_FIELD( CBaseEntity, m_pfnUse, void (CBaseEntity ::*m_pfnUse ),
-	// DEFINE_FIELD( CBaseEntity, m_pfnBlocked, void (CBaseEntity ::*m_pfnBlocked ),
+	// DEFINE_FIELD( m_pfnTouch, void (CBaseEntity ::*m_pfnTouch ),
+	// DEFINE_FIELD( m_pfnUse, void (CBaseEntity ::*m_pfnUse ),
+	// DEFINE_FIELD( m_pfnBlocked, void (CBaseEntity ::*m_pfnBlocked ),
 	// DEFINE_FIELD( CBaseEntity, CAI_Senses, friend class ),
-	// DEFINE_FIELD( CBaseEntity, m_pLink, CBaseEntity ),
-	DEFINE_FIELD( CBaseEntity, m_takedamage, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseEntity, m_lifeState, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseEntity, m_spawnflags, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseEntity, m_iMaxHealth, FIELD_INTEGER ),
-	// DEFINE_FIELD( CBaseEntity, m_target, string_t ),
-	DEFINE_FIELD( CBaseEntity, m_iHealth, FIELD_INTEGER ),
-	//DEFINE_FIELD( CBaseEntity, m_debugOverlays, FIELD_INTEGER ),
-	// DEFINE_FIELD( CBaseEntity, m_pTimedOverlay, TimedOverlay_t* ),
-	// DEFINE_FIELD( CBaseEntity, m_iName, string_t ),
-	// DEFINE_FIELD( CBaseEntity, m_MoveType, MoveType_t ),
-	// DEFINE_FIELD( CBaseEntity, m_MoveCollide, MoveCollide_t ),
-	// DEFINE_FIELD( CBaseEntity, m_hOwnerEntity, FIELD_EHANDLE ),
-	DEFINE_FIELD( CBaseEntity, m_CollisionGroup, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseEntity, m_flElasticity, FIELD_FLOAT ),
-	//DEFINE_FIELD( CBaseEntity, m_flShadowCastDistance, FIELD_FLOAT ),
-	// DEFINE_FIELD( CBaseEntity, m_pPhysicsObject, IPhysicsObject ),
-	DEFINE_FIELD( CBaseEntity, m_iInitialTeamNum, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseEntity, m_iTeamNum, FIELD_INTEGER ),
-	// DEFINE_FIELD( CBaseEntity, m_hAimEnt, EHANDLE ),
+	// DEFINE_FIELD( m_pLink, CBaseEntity ),
+	DEFINE_FIELD( m_takedamage, FIELD_INTEGER ),
+	DEFINE_FIELD( m_lifeState, FIELD_INTEGER ),
+	DEFINE_FIELD( m_spawnflags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iMaxHealth, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_target, string_t ),
+	DEFINE_FIELD( m_iHealth, FIELD_INTEGER ),
+	//DEFINE_FIELD( m_debugOverlays, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_pTimedOverlay, TimedOverlay_t* ),
+	// DEFINE_FIELD( m_iName, string_t ),
+	// DEFINE_FIELD( m_MoveType, MoveType_t ),
+	// DEFINE_FIELD( m_MoveCollide, MoveCollide_t ),
+	// DEFINE_FIELD( m_hOwnerEntity, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_CollisionGroup, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flElasticity, FIELD_FLOAT ),
+	//DEFINE_FIELD( m_flShadowCastDistance, FIELD_FLOAT ),
+	// DEFINE_FIELD( m_pPhysicsObject, IPhysicsObject ),
+	DEFINE_FIELD( m_iInitialTeamNum, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iTeamNum, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_hAimEnt, EHANDLE ),
 	// DEFINE_FIELD( CBaseEntity, CCollisionEvent, friend class ),
 	//							m_debugOverlays
 	// DEFINE_FIELD( CBaseEntity, CDamageModifier, friend class ),
-	// DEFINE_FIELD( CBaseEntity, m_DamageModifiers, CUtlLinkedList < CDamageModifier* , int > ),
+	// DEFINE_FIELD( m_DamageModifiers, CUtlLinkedList < CDamageModifier* , int > ),
 
 END_PREDICTION_DATA()
 
@@ -1040,6 +1040,21 @@ void CBaseEntity::SetName( string_t newName )
 	m_iName = newName;
 }
 
+//-----------------------------------------------------------------------------
+// Returns the highest parent of an entity
+//-----------------------------------------------------------------------------
+CBaseEntity *CBaseEntity::GetRootMoveParent()
+{
+	CBaseEntity *pEntity = this;
+	CBaseEntity *pParent = this->GetMoveParent();
+	while ( pParent )
+	{
+		pEntity = pParent;
+		pParent = pEntity->GetMoveParent();
+	}
+
+	return pEntity;
+}
 
 void CBaseEntity::SetParent( string_t newParent, CBaseEntity *pActivator )
 {
@@ -1416,184 +1431,184 @@ ISaveRestoreOps *thinkcontextFuncs = &g_ThinkContextsSaveDataOps;
 
 BEGIN_SIMPLE_DATADESC( thinkfunc_t )
 
-	DEFINE_ARRAY( thinkfunc_t,		m_pszContext,	FIELD_CHARACTER, MAX_CONTEXT_LENGTH ),
-	// DEFINE_FIELD( thinkfunc_t,		m_pfnThink,		FIELD_FUNCTION ),		// Manually written
+	DEFINE_ARRAY( m_pszContext,	FIELD_CHARACTER, MAX_CONTEXT_LENGTH ),
+	// DEFINE_FIELD( m_pfnThink,		FIELD_FUNCTION ),		// Manually written
 
 	// NOTE:  If these are ever save/restored in single player, they should probably be encoded
 	//  as FIELD_TICK/FIELD_TIME
-	DEFINE_FIELD( thinkfunc_t,		m_nNextThinkTick,	FIELD_INTEGER	),
-	DEFINE_FIELD( thinkfunc_t,		m_nLastThinkTick,	FIELD_INTEGER	),
+	DEFINE_FIELD( m_nNextThinkTick,	FIELD_INTEGER	),
+	DEFINE_FIELD( m_nLastThinkTick,	FIELD_INTEGER	),
 
 END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC( ResponseContext_t )
 
-	DEFINE_FIELD( ResponseContext_t, m_iszName,	 FIELD_STRING ),
-	DEFINE_FIELD( ResponseContext_t, m_iszValue, FIELD_STRING ),
+	DEFINE_FIELD( m_iszName,	 FIELD_STRING ),
+	DEFINE_FIELD( m_iszValue, FIELD_STRING ),
 
 END_DATADESC()
 
 BEGIN_DATADESC_NO_BASE( CBaseEntity )
 
-	DEFINE_KEYFIELD( CBaseEntity, m_iClassname, FIELD_STRING, "classname" ),
-	DEFINE_GLOBAL_KEYFIELD( CBaseEntity, m_iGlobalname, FIELD_STRING, "globalname" ),
-	DEFINE_KEYFIELD( CBaseEntity, m_iParent, FIELD_STRING, "parentname" ),
+	DEFINE_KEYFIELD( m_iClassname, FIELD_STRING, "classname" ),
+	DEFINE_GLOBAL_KEYFIELD( m_iGlobalname, FIELD_STRING, "globalname" ),
+	DEFINE_KEYFIELD( m_iParent, FIELD_STRING, "parentname" ),
 
-	DEFINE_KEYFIELD( CBaseEntity, m_flSpeed, FIELD_FLOAT, "speed" ),
-	DEFINE_KEYFIELD( CBaseEntity, m_nRenderFX, FIELD_INTEGER, "renderfx" ),
-	DEFINE_KEYFIELD( CBaseEntity, m_nRenderMode, FIELD_INTEGER, "rendermode" ),
+	DEFINE_KEYFIELD( m_flSpeed, FIELD_FLOAT, "speed" ),
+	DEFINE_KEYFIELD( m_nRenderFX, FIELD_INTEGER, "renderfx" ),
+	DEFINE_KEYFIELD( m_nRenderMode, FIELD_INTEGER, "rendermode" ),
 
 	// Consider moving to CBaseAnimating?
-	DEFINE_FIELD( CBaseEntity, m_flPrevAnimTime, FIELD_TIME ),
-	DEFINE_FIELD( CBaseEntity, m_flAnimTime, FIELD_TIME ),
-	DEFINE_FIELD( CBaseEntity, m_flSimulationTime, FIELD_TIME ),
-	DEFINE_FIELD( CBaseEntity, m_nLastThinkTick, FIELD_TICK ),
+	DEFINE_FIELD( m_flPrevAnimTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flAnimTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flSimulationTime, FIELD_TIME ),
+	DEFINE_FIELD( m_nLastThinkTick, FIELD_TICK ),
 
-	DEFINE_KEYFIELD( CBaseEntity, m_nNextThinkTick, FIELD_TICK, "nextthink" ),
-	DEFINE_KEYFIELD( CBaseEntity, m_fEffects, FIELD_INTEGER, "effects" ),
-	DEFINE_KEYFIELD( CBaseEntity, m_clrRender, FIELD_COLOR32, "rendercolor" ),
-	DEFINE_GLOBAL_KEYFIELD( CBaseEntity, m_nModelIndex, FIELD_INTEGER, "modelindex" ),
-	// DEFINE_FIELD( CBaseEntity, m_PredictableID, CPredictableId ),
-	// DEFINE_FIELD( CBaseEntity, m_EntitiesTouched, touchlink_t ),
-	DEFINE_FIELD( CBaseEntity, touchStamp, FIELD_INTEGER ),
-	// DEFINE_EMBEDDED( CBaseEntity, m_NetStateMgr ),
+	DEFINE_KEYFIELD( m_nNextThinkTick, FIELD_TICK, "nextthink" ),
+	DEFINE_KEYFIELD( m_fEffects, FIELD_INTEGER, "effects" ),
+	DEFINE_KEYFIELD( m_clrRender, FIELD_COLOR32, "rendercolor" ),
+	DEFINE_GLOBAL_KEYFIELD( m_nModelIndex, FIELD_INTEGER, "modelindex" ),
+	// DEFINE_FIELD( m_PredictableID, CPredictableId ),
+	// DEFINE_FIELD( m_EntitiesTouched, touchlink_t ),
+	DEFINE_FIELD( touchStamp, FIELD_INTEGER ),
+	// DEFINE_EMBEDDED( m_NetStateMgr ),
 	// DEFINE_FIELD( CBaseEntity, pev, edict_t ),
 
-	DEFINE_CUSTOM_FIELD( CBaseEntity, m_aThinkFunctions, thinkcontextFuncs ),
+	DEFINE_CUSTOM_FIELD( m_aThinkFunctions, thinkcontextFuncs ),
 	//								m_iCurrentThinkContext (not saved, debug field only, and think transient to boot)
 
-	DEFINE_UTLVECTOR(CBaseEntity, m_ResponseContexts,		FIELD_EMBEDDED),
-	DEFINE_KEYFIELD( CBaseEntity, m_iszContext, FIELD_STRING, "ResponseContext" ),
+	DEFINE_UTLVECTOR(m_ResponseContexts,		FIELD_EMBEDDED),
+	DEFINE_KEYFIELD( m_iszContext, FIELD_STRING, "ResponseContext" ),
 
 	// Needs to be set up in the Activate methods of derived classes
-	// DEFINE_FIELD( CBaseEntity, m_pInstancedResponseSystem, IResponseSystem ),
+	// DEFINE_FIELD( m_pInstancedResponseSystem, IResponseSystem ),
 
-	DEFINE_FIELD( CBaseEntity, m_pfnThink, FIELD_FUNCTION ),
-	DEFINE_FIELD( CBaseEntity, m_pfnTouch, FIELD_FUNCTION ),
-	DEFINE_FIELD( CBaseEntity, m_pfnUse, FIELD_FUNCTION ),
-	DEFINE_FIELD( CBaseEntity, m_pfnBlocked, FIELD_FUNCTION ),
-	DEFINE_FIELD( CBaseEntity, m_pfnMoveDone, FIELD_FUNCTION ),
+	DEFINE_FIELD( m_pfnThink, FIELD_FUNCTION ),
+	DEFINE_FIELD( m_pfnTouch, FIELD_FUNCTION ),
+	DEFINE_FIELD( m_pfnUse, FIELD_FUNCTION ),
+	DEFINE_FIELD( m_pfnBlocked, FIELD_FUNCTION ),
+	DEFINE_FIELD( m_pfnMoveDone, FIELD_FUNCTION ),
 
-	DEFINE_FIELD( CBaseEntity, m_lifeState, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseEntity, m_takedamage, FIELD_INTEGER ),
-	DEFINE_KEYFIELD( CBaseEntity, m_iMaxHealth, FIELD_INTEGER, "max_health" ),
-	DEFINE_KEYFIELD( CBaseEntity, m_iHealth, FIELD_INTEGER, "health" ),
-	// DEFINE_FIELD( CBaseEntity, m_pLink, FIELD_CLASSPTR ),
-	DEFINE_KEYFIELD( CBaseEntity, m_target, FIELD_STRING, "target" ),
+	DEFINE_FIELD( m_lifeState, FIELD_INTEGER ),
+	DEFINE_FIELD( m_takedamage, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_iMaxHealth, FIELD_INTEGER, "max_health" ),
+	DEFINE_KEYFIELD( m_iHealth, FIELD_INTEGER, "health" ),
+	// DEFINE_FIELD( m_pLink, FIELD_CLASSPTR ),
+	DEFINE_KEYFIELD( m_target, FIELD_STRING, "target" ),
 
-	DEFINE_KEYFIELD( CBaseEntity, m_iszDamageFilterName, FIELD_STRING, "damagefilter" ),
-	DEFINE_FIELD( CBaseEntity, m_hDamageFilter, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_iszDamageFilterName, FIELD_STRING, "damagefilter" ),
+	DEFINE_FIELD( m_hDamageFilter, FIELD_EHANDLE ),
 	
-	// DEFINE_FIELD( CBaseEntity, m_debugOverlays, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_debugOverlays, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CBaseEntity, m_pParent, FIELD_EHANDLE ),
-	DEFINE_FIELD( CBaseEntity, m_iParentAttachment, FIELD_CHARACTER ),
-	DEFINE_FIELD( CBaseEntity, m_hMoveParent, FIELD_EHANDLE ),
-	DEFINE_FIELD( CBaseEntity, m_hMoveChild, FIELD_EHANDLE ),
-	DEFINE_FIELD( CBaseEntity, m_hMovePeer, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_pParent, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_iParentAttachment, FIELD_CHARACTER ),
+	DEFINE_FIELD( m_hMoveParent, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hMoveChild, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hMovePeer, FIELD_EHANDLE ),
 	
-	DEFINE_FIELD( CBaseEntity, m_iEFlags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iEFlags, FIELD_INTEGER ),
 
-	DEFINE_KEYFIELD( CBaseEntity, m_iName, FIELD_STRING, "targetname" ),
-	DEFINE_EMBEDDED( CBaseEntity, m_Collision ),
+	DEFINE_KEYFIELD( m_iName, FIELD_STRING, "targetname" ),
+	DEFINE_EMBEDDED( m_Collision ),
 
-	DEFINE_FIELD( CBaseEntity, m_MoveType, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseEntity, m_MoveCollide, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseEntity, m_hOwnerEntity, FIELD_EHANDLE ),
-	DEFINE_FIELD( CBaseEntity, m_CollisionGroup, FIELD_INTEGER ),
-	DEFINE_PHYSPTR( CBaseEntity, m_pPhysicsObject),
-	DEFINE_FIELD( CBaseEntity, m_flElasticity, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseEntity, m_flShadowCastDistance, FIELD_FLOAT ),
+	DEFINE_FIELD( m_MoveType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_MoveCollide, FIELD_INTEGER ),
+	DEFINE_FIELD( m_hOwnerEntity, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_CollisionGroup, FIELD_INTEGER ),
+	DEFINE_PHYSPTR( m_pPhysicsObject),
+	DEFINE_FIELD( m_flElasticity, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flShadowCastDistance, FIELD_FLOAT ),
 
-	DEFINE_INPUT( CBaseEntity, m_iInitialTeamNum, FIELD_INTEGER, "TeamNum" ),
-	DEFINE_FIELD( CBaseEntity, m_iTeamNum, FIELD_INTEGER ),
+	DEFINE_INPUT( m_iInitialTeamNum, FIELD_INTEGER, "TeamNum" ),
+	DEFINE_FIELD( m_iTeamNum, FIELD_INTEGER ),
 
-//	DEFINE_FIELD( CBaseEntity, m_bCheckUntouch, FIELD_INTEGER ),
-//	DEFINE_FIELD( CBaseEntity, m_bSentLastFrame, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_bCheckUntouch, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_bSentLastFrame, FIELD_INTEGER ),
 
 
-	DEFINE_FIELD( CBaseEntity, m_hGroundEntity, FIELD_EHANDLE ),
-	DEFINE_GLOBAL_KEYFIELD( CBaseEntity, m_ModelName, FIELD_MODELNAME, "model" ),
+	DEFINE_FIELD( m_hGroundEntity, FIELD_EHANDLE ),
+	DEFINE_GLOBAL_KEYFIELD( m_ModelName, FIELD_MODELNAME, "model" ),
 	
-	DEFINE_KEYFIELD( CBaseEntity, m_vecAbsMins, FIELD_POSITION_VECTOR, "absmin" ),
-	DEFINE_KEYFIELD( CBaseEntity, m_vecAbsMaxs, FIELD_POSITION_VECTOR, "absmax" ),
+	DEFINE_KEYFIELD( m_vecAbsMins, FIELD_POSITION_VECTOR, "absmin" ),
+	DEFINE_KEYFIELD( m_vecAbsMaxs, FIELD_POSITION_VECTOR, "absmax" ),
 
-	DEFINE_KEYFIELD( CBaseEntity, m_vecBaseVelocity, FIELD_VECTOR, "basevelocity" ),
-	DEFINE_FIELD( CBaseEntity, m_vecAbsVelocity, FIELD_VECTOR ),
-	DEFINE_KEYFIELD( CBaseEntity, m_vecAngVelocity, FIELD_VECTOR, "avelocity" ),
-//	DEFINE_FIELD( CBaseEntity, m_vecAbsAngVelocity, FIELD_VECTOR ),
-	DEFINE_ARRAY( CBaseEntity, m_rgflCoordinateFrame, FIELD_FLOAT, 12 ), // NOTE: MUST BE IN LOCAL SPACE, NOT POSITION_VECTOR!!! (see CBaseEntity::Restore)
+	DEFINE_KEYFIELD( m_vecBaseVelocity, FIELD_VECTOR, "basevelocity" ),
+	DEFINE_FIELD( m_vecAbsVelocity, FIELD_VECTOR ),
+	DEFINE_KEYFIELD( m_vecAngVelocity, FIELD_VECTOR, "avelocity" ),
+//	DEFINE_FIELD( m_vecAbsAngVelocity, FIELD_VECTOR ),
+	DEFINE_ARRAY( m_rgflCoordinateFrame, FIELD_FLOAT, 12 ), // NOTE: MUST BE IN LOCAL SPACE, NOT POSITION_VECTOR!!! (see CBaseEntity::Restore)
 
-	DEFINE_KEYFIELD( CBaseEntity, m_nWaterLevel, FIELD_INTEGER, "waterlevel" ),
-	DEFINE_KEYFIELD( CBaseEntity, m_nWaterType, FIELD_INTEGER, "watertype" ),
-	DEFINE_FIELD( CBaseEntity, m_pBlocker, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_nWaterLevel, FIELD_INTEGER, "waterlevel" ),
+	DEFINE_KEYFIELD( m_nWaterType, FIELD_INTEGER, "watertype" ),
+	DEFINE_FIELD( m_pBlocker, FIELD_EHANDLE ),
 
-	DEFINE_KEYFIELD( CBaseEntity, m_flGravity, FIELD_FLOAT, "gravity" ),
-	DEFINE_KEYFIELD( CBaseEntity, m_flFriction, FIELD_FLOAT, "friction" ),
+	DEFINE_KEYFIELD( m_flGravity, FIELD_FLOAT, "gravity" ),
+	DEFINE_KEYFIELD( m_flFriction, FIELD_FLOAT, "friction" ),
 
 	// Local time is local to each object.  It doesn't need to be re-based if the clock
 	// changes.  Therefore it is saved as a FIELD_FLOAT, not a FIELD_TIME
-	DEFINE_KEYFIELD( CBaseEntity, m_flLocalTime, FIELD_FLOAT, "ltime" ),
-	DEFINE_FIELD( CBaseEntity, m_flVPhysicsUpdateLocalTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseEntity, m_flMoveDoneTime, FIELD_FLOAT ),
+	DEFINE_KEYFIELD( m_flLocalTime, FIELD_FLOAT, "ltime" ),
+	DEFINE_FIELD( m_flVPhysicsUpdateLocalTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flMoveDoneTime, FIELD_FLOAT ),
 
-//	DEFINE_FIELD( CBaseEntity, m_nPushEnumCount, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_nPushEnumCount, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CBaseEntity, m_vecAbsOrigin, FIELD_POSITION_VECTOR ),
-	DEFINE_KEYFIELD( CBaseEntity, m_vecVelocity, FIELD_VECTOR, "velocity" ),
-	DEFINE_KEYFIELD( CBaseEntity, m_iTextureFrameIndex, FIELD_INTEGER, "texframeindex" ),
-	DEFINE_FIELD( CBaseEntity, m_bSimulatedEveryTick, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseEntity, m_bAnimatedEveryTick, FIELD_BOOLEAN ),
-	DEFINE_KEYFIELD( CBaseEntity, m_spawnflags, FIELD_INTEGER, "spawnflags" ),
+	DEFINE_FIELD( m_vecAbsOrigin, FIELD_POSITION_VECTOR ),
+	DEFINE_KEYFIELD( m_vecVelocity, FIELD_VECTOR, "velocity" ),
+	DEFINE_KEYFIELD( m_iTextureFrameIndex, FIELD_INTEGER, "texframeindex" ),
+	DEFINE_FIELD( m_bSimulatedEveryTick, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bAnimatedEveryTick, FIELD_BOOLEAN ),
+	DEFINE_KEYFIELD( m_spawnflags, FIELD_INTEGER, "spawnflags" ),
 
-//	DEFINE_FIELD( CBaseEntity, m_pTransmitProxy, FIELD_???? ),
+//	DEFINE_FIELD( m_pTransmitProxy, FIELD_???? ),
 
-	DEFINE_FIELD( CBaseEntity, m_angAbsRotation, FIELD_VECTOR ),
-	DEFINE_FIELD( CBaseEntity, m_vecOrigin, FIELD_VECTOR ),			// NOTE: MUST BE IN LOCAL SPACE, NOT POSITION_VECTOR!!! (see CBaseEntity::Restore)
-	DEFINE_FIELD( CBaseEntity, m_angRotation, FIELD_VECTOR ),
+	DEFINE_FIELD( m_angAbsRotation, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecOrigin, FIELD_VECTOR ),			// NOTE: MUST BE IN LOCAL SPACE, NOT POSITION_VECTOR!!! (see CBaseEntity::Restore)
+	DEFINE_FIELD( m_angRotation, FIELD_VECTOR ),
 
-	DEFINE_KEYFIELD( CBaseEntity, m_vecViewOffset, FIELD_VECTOR, "view_ofs" ),
+	DEFINE_KEYFIELD( m_vecViewOffset, FIELD_VECTOR, "view_ofs" ),
 
-	DEFINE_KEYFIELD( CBaseEntity, m_fFlags, FIELD_INTEGER, "flags" ),
+	DEFINE_KEYFIELD( m_fFlags, FIELD_INTEGER, "flags" ),
 
-//	DEFINE_FIELD( CBaseEntity, m_bIsPlayerSimulated, FIELD_INTEGER ),
-//	DEFINE_FIELD( CBaseEntity, m_hPlayerSimulationOwner, FIELD_EHANDLE ),
+//	DEFINE_FIELD( m_bIsPlayerSimulated, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_hPlayerSimulationOwner, FIELD_EHANDLE ),
 
-	// DEFINE_FIELD( CBaseEntity, m_pTimedOverlay, TimedOverlay_t* ),
-	DEFINE_FIELD( CBaseEntity, m_nSimulationTick, FIELD_TICK ),
-	// DEFINE_FIELD( CBaseEntity, m_RefEHandle, CBaseHandle ),
+	// DEFINE_FIELD( m_pTimedOverlay, TimedOverlay_t* ),
+	DEFINE_FIELD( m_nSimulationTick, FIELD_TICK ),
+	// DEFINE_FIELD( m_RefEHandle, CBaseHandle ),
 
 	// NOTE: This is tricky. TeamNum must be saved, but we can't directly
 	// read it in, because we can only set it after the team entity has been read in,
 	// which may or may not actually occur before the entity is parsed.
 	// Therefore, we set the TeamNum from the InitialTeamNum in Activate
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_INTEGER, "SetTeam", InputSetTeam ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetTeam", InputSetTeam ),
 
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_VOID, "Kill", InputKill ),
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_VOID, "Use", InputUse ),
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_INTEGER, "Alpha", InputAlpha ),
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_COLOR32, "Color", InputColor ),
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_STRING, "SetParent", InputSetParent ),
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_VOID, "ClearParent", InputClearParent ),
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_STRING, "SetDamageFilter", InputSetDamageFilter ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Kill", InputKill ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Use", InputUse ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "Alpha", InputAlpha ),
+	DEFINE_INPUTFUNC( FIELD_COLOR32, "Color", InputColor ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SetParent", InputSetParent ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ClearParent", InputClearParent ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SetDamageFilter", InputSetDamageFilter ),
 
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_STRING, "DispatchEffect", InputDispatchEffect ),
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_STRING, "DispatchResponse", InputDispatchResponse ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "DispatchEffect", InputDispatchEffect ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "DispatchResponse", InputDispatchResponse ),
 
 	// Entity I/O methods to alter context
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_STRING, "AddContext", InputAddContext ),
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_STRING, "RemoveContext", InputRemoveContext ),
-	DEFINE_INPUTFUNC( CBaseEntity, FIELD_STRING, "ClearContext", InputClearContext ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "AddContext", InputAddContext ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "RemoveContext", InputRemoveContext ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "ClearContext", InputClearContext ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CBaseEntity, SUB_Remove ),
-	DEFINE_FUNCTION( CBaseEntity, SUB_DoNothing ),
-	DEFINE_FUNCTION( CBaseEntity, SUB_StartFadeOut ),
-	DEFINE_FUNCTION( CBaseEntity, SUB_FadeOut ),
-	DEFINE_FUNCTION( CBaseEntity, SUB_Vanish ),
-	DEFINE_FUNCTION( CBaseEntity, SUB_CallUseToggle ),
+	DEFINE_FUNCTION( SUB_Remove ),
+	DEFINE_FUNCTION( SUB_DoNothing ),
+	DEFINE_FUNCTION( SUB_StartFadeOut ),
+	DEFINE_FUNCTION( SUB_FadeOut ),
+	DEFINE_FUNCTION( SUB_Vanish ),
+	DEFINE_FUNCTION( SUB_CallUseToggle ),
 
-	//DEFINE_FIELD( CBaseEntity, m_DamageModifiers, FIELD_?? ), // can't save?
+	//DEFINE_FIELD( m_DamageModifiers, FIELD_?? ), // can't save?
 
 END_DATADESC()
 

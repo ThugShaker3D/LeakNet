@@ -16,7 +16,7 @@ END_RECV_TABLE()
 
 BEGIN_PREDICTION_DATA_NO_BASE( C_PlayerClassDefender )
 
-	DEFINE_PRED_TYPEDESCRIPTION( C_PlayerClassDefender, m_ClassData, PlayerClassDefenderData_t ),
+	DEFINE_PRED_TYPEDESCRIPTION( m_ClassData, PlayerClassDefenderData_t ),
 
 END_PREDICTION_DATA()
 

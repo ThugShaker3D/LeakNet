@@ -7,7 +7,7 @@
 #include "hlfaceposer.h"
 #include "faceposertoolwindow.h"
 #include "UtlVector.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "MDLViewer.h"
 #include "choreowidgetdrawhelper.h"
 #include "StudioModel.h"

@@ -64,9 +64,9 @@ static const char *pCodeSounds[] =
 
 BEGIN_SIMPLE_DATADESC( CRollerController )
 
-	DEFINE_FIELD( CRollerController, m_vecAngular, FIELD_VECTOR ),
-	DEFINE_FIELD( CRollerController, m_vecLinear, FIELD_VECTOR ),
-	DEFINE_FIELD( CRollerController, m_fIsStopped, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vecAngular, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecLinear, FIELD_VECTOR ),
+	DEFINE_FIELD( m_fIsStopped, FIELD_BOOLEAN ),
 
 END_DATADESC()
 
@@ -96,18 +96,18 @@ IMPLEMENT_CUSTOM_AI( npc_roller, CNPC_Roller );
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_Roller )
 
-	DEFINE_FIELD( CNPC_Roller, m_flTimeMarcoSound, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Roller, m_flTimePoloSound, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Roller, m_fHACKJustSpawned, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Roller, m_vecUnstickDirection, FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_Roller, m_flLastZPos, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Roller, m_iFail, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Roller, m_flForwardSpeed, FIELD_FLOAT ),
-	DEFINE_ARRAY( CNPC_Roller, m_iAccessCode, FIELD_CHARACTER,  ROLLER_CODE_DIGITS  ),
-	DEFINE_FIELD( CNPC_Roller, m_iCodeProgress, FIELD_INTEGER ),
-	DEFINE_EMBEDDED( CNPC_Roller, m_RollerController ),
-	DEFINE_PHYSPTR( CNPC_Roller, m_pMotionController ),
-	DEFINE_SOUNDPATCH( CNPC_Roller,  m_pRollSound ),
+	DEFINE_FIELD( m_flTimeMarcoSound, FIELD_TIME ),
+	DEFINE_FIELD( m_flTimePoloSound, FIELD_TIME ),
+	DEFINE_FIELD( m_fHACKJustSpawned, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vecUnstickDirection, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flLastZPos, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iFail, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flForwardSpeed, FIELD_FLOAT ),
+	DEFINE_ARRAY( m_iAccessCode, FIELD_CHARACTER,  ROLLER_CODE_DIGITS  ),
+	DEFINE_FIELD( m_iCodeProgress, FIELD_INTEGER ),
+	DEFINE_EMBEDDED( m_RollerController ),
+	DEFINE_PHYSPTR( m_pMotionController ),
+	DEFINE_SOUNDPATCH( m_pRollSound ),
 
 END_DATADESC()
 

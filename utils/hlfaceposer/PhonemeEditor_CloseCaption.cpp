@@ -28,7 +28,7 @@
 #include "viewerSettings.h"
 #include "ControlPanel.h"
 #include "faceposer_models.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "tabwindow.h"
 #include "MatSysWin.h"
 #include "iclosecaptionmanager.h"

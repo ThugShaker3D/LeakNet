@@ -10,7 +10,7 @@
 #include "entityoutput.h"
 #include "../common/keyframe/keyframe.h" // BUG: this needs to move if keyframe is a standard thing
 
-#include "mathlib.h"	// FIXME: why do we still need this?
+#include "mathlib/mathlib.h"	// FIXME: why do we still need this?
 
 
 // Hack, sort of. These interpolators don't get to hold state, but the ones
@@ -88,15 +88,15 @@ LINK_ENTITY_TO_CLASS( keyframe_track, CPathKeyFrame );
 
 BEGIN_DATADESC( CPathKeyFrame )
 
-	DEFINE_FIELD( CPathKeyFrame, m_Origin, FIELD_VECTOR ),
-	DEFINE_FIELD( CPathKeyFrame, m_Angles, FIELD_VECTOR ),
-	DEFINE_FIELD( CPathKeyFrame, m_qAngle, FIELD_QUATERNION ),
+	DEFINE_FIELD( m_Origin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_Angles, FIELD_VECTOR ),
+	DEFINE_FIELD( m_qAngle, FIELD_QUATERNION ),
 
-	DEFINE_KEYFIELD( CPathKeyFrame, m_iNextKey, FIELD_STRING, "NextKey" ),
-	DEFINE_FIELD( CPathKeyFrame, m_flNextTime, FIELD_FLOAT ),	// derived from speed
-	DEFINE_KEYFIELD( CPathKeyFrame, m_flSpeed, FIELD_FLOAT, "MoveSpeed" ),
-	DEFINE_FIELD( CPathKeyFrame, m_pNextKey, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CPathKeyFrame, m_pPrevKey, FIELD_CLASSPTR ),
+	DEFINE_KEYFIELD( m_iNextKey, FIELD_STRING, "NextKey" ),
+	DEFINE_FIELD( m_flNextTime, FIELD_FLOAT ),	// derived from speed
+	DEFINE_KEYFIELD( m_flSpeed, FIELD_FLOAT, "MoveSpeed" ),
+	DEFINE_FIELD( m_pNextKey, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pPrevKey, FIELD_CLASSPTR ),
 
 END_DATADESC()
 
@@ -309,20 +309,20 @@ LINK_ENTITY_TO_CLASS( move_keyframed, CBaseMoveBehavior );
 
 BEGIN_DATADESC( CBaseMoveBehavior )
 
-//	DEFINE_KEYFIELD( CBaseMoveBehavior, m_iTimeModifier, FIELD_INTEGER, "TimeModifier" ),
-	DEFINE_KEYFIELD( CBaseMoveBehavior, m_iPositionInterpolator, FIELD_INTEGER, "PositionInterpolator" ),
-	DEFINE_KEYFIELD( CBaseMoveBehavior, m_iRotationInterpolator, FIELD_INTEGER, "RotationInterpolator" ),
+//	DEFINE_KEYFIELD( m_iTimeModifier, FIELD_INTEGER, "TimeModifier" ),
+	DEFINE_KEYFIELD( m_iPositionInterpolator, FIELD_INTEGER, "PositionInterpolator" ),
+	DEFINE_KEYFIELD( m_iRotationInterpolator, FIELD_INTEGER, "RotationInterpolator" ),
 
-	DEFINE_FIELD( CBaseMoveBehavior, m_pCurrentKeyFrame, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CBaseMoveBehavior, m_pTargetKeyFrame, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CBaseMoveBehavior, m_pPreKeyFrame, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CBaseMoveBehavior, m_pPostKeyFrame, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pCurrentKeyFrame, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pTargetKeyFrame, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pPreKeyFrame, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pPostKeyFrame, FIELD_CLASSPTR ),
 	
-	DEFINE_FIELD( CBaseMoveBehavior, m_flAnimStartTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseMoveBehavior, m_flAnimEndTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseMoveBehavior, m_flAverageSpeedAcrossFrame, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseMoveBehavior, m_flTimeIntoFrame, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseMoveBehavior, m_iDirection, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flAnimStartTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flAnimEndTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flAverageSpeedAcrossFrame, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flTimeIntoFrame, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iDirection, FIELD_INTEGER ),
 
 END_DATADESC()
 

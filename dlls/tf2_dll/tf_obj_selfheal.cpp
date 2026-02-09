@@ -20,7 +20,7 @@
 
 BEGIN_DATADESC( CObjectSelfHeal )
 
-	DEFINE_THINKFUNC( CObjectSelfHeal, SelfHealThink ),
+	DEFINE_THINKFUNC( SelfHealThink ),
 
 END_DATADESC()
 

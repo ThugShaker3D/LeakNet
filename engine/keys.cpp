@@ -33,6 +33,8 @@
 // In other C files.
 extern int giActive;
 
+int toggleconsole_key = 0;
+
 /*
 key up events are sent even if in console mode
 */
@@ -244,6 +246,9 @@ void Key_SetBinding (int keynum, const char *binding)
 	Q_strcpy (newbinding, binding);
 	newbinding[l] = 0;
 	keybindings[keynum] = newbinding;	
+
+	if( !Q_stricmp( binding, "toggleconsole" ) )
+		toggleconsole_key = keynum;
 }
 
 /*
@@ -336,10 +341,6 @@ void Key_Bind_f (void)
 	if ( b == K_ESCAPE )
 	{
 		strcpy( cmd, "cancelselect" );
-	}
-	else if ( b == '`' )
-	{
-		strcpy( cmd, "toggleconsole" );
 	}
 	else
 	{	

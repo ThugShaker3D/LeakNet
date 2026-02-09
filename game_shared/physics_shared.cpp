@@ -12,7 +12,7 @@
 #include "solidsetdefaults.h"
 #include "model_types.h"
 #include "bone_setup.h"
-#include "coordsize.h"
+#include "mathlib/coordsize.h"
 
 #ifndef CLIENT_DLL
 #include "physics_saverestore.h"
@@ -67,13 +67,8 @@ ConVar phys_rolling_drag( "phys_rolling_drag", "1", FCVAR_REPLICATED );
 //			&maxs - 
 // Output : CPhysCollide
 //-----------------------------------------------------------------------------
-CPhysCollide *PhysCreateBbox( const Vector &minsIn, const Vector &maxsIn )
+CPhysCollide *PhysCreateBbox( const Vector &mins, const Vector &maxs )
 {
-	// VXP: FIXME: This is definitely a hack, but it works
-	float radius = 2.0 - DIST_EPSILON;
-	Vector mins = minsIn + Vector(radius, radius, radius);
-	Vector maxs = maxsIn - Vector(radius, radius, radius);
-
 	// VPHYSICS caches/cleans up these
 	CPhysCollide *pResult = physcollision->BBoxToCollide( mins, maxs );
 
@@ -392,7 +387,7 @@ void PhysGetDefaultAABBSolid( solid_t &solid )
 {
 	solid.params = g_PhysDefaultObjectParams;
 	solid.params.mass = 85.0f;
-	solid.params.inertia = VPHYSICS_MAX_INERTIA; // VXP: FIXME: Originally was 1e24f, and then 1e16f - watch GL#211
+	solid.params.inertia = 1e24f;
 	strcpy( solid.surfaceprop, "default" );
 }
 

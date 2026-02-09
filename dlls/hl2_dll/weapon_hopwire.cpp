@@ -46,7 +46,7 @@ private:
 };
 
 BEGIN_DATADESC( CWeaponHopWire )
-	DEFINE_FIELD( CWeaponHopWire, m_bRedraw, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bRedraw, FIELD_BOOLEAN ),
 END_DATADESC()
 
 /*acttable_t	CWeaponHopWire::m_acttable[] = 

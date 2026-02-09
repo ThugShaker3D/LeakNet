@@ -14,13 +14,13 @@
 //-----------------------------------------------------------------------------
 
 BEGIN_SIMPLE_DATADESC( CAI_MoveAndShootOverlay )
-	DEFINE_FIELD( CAI_MoveAndShootOverlay, m_bMovingAndShooting, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_MoveAndShootOverlay, m_nMoveShots, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_MoveAndShootOverlay, m_flNextMoveShootTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CAI_MoveAndShootOverlay, m_minBurst, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_MoveAndShootOverlay, m_maxBurst, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_MoveAndShootOverlay, m_minPause, FIELD_FLOAT ),
-	DEFINE_FIELD( CAI_MoveAndShootOverlay, m_maxPause, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bMovingAndShooting, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nMoveShots, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flNextMoveShootTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_minBurst, FIELD_INTEGER ),
+	DEFINE_FIELD( m_maxBurst, FIELD_INTEGER ),
+	DEFINE_FIELD( m_minPause, FIELD_FLOAT ),
+	DEFINE_FIELD( m_maxPause, FIELD_FLOAT ),
 END_DATADESC()
 
 //-------------------------------------

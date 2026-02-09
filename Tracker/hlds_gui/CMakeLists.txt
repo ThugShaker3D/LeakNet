@@ -5,8 +5,6 @@ BEGIN_SRC( HLDS_GUI_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.cpp"
-
 			"CreateMultiplayerGameServerPage.cpp"
 			"gameserver.cpp"
 			"hlds.cpp"
@@ -21,7 +19,7 @@ BEGIN_SRC( HLDS_GUI_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 
 			"CreateMultiplayerGameServerPage.h"
 			"gameserver.h"

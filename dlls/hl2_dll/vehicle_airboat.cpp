@@ -68,9 +68,9 @@ LINK_ENTITY_TO_CLASS( prop_vehicle_airboat, CPropAirboat );
 // Save/Restore
 //---------------------------------------------------------
 BEGIN_DATADESC( CPropAirboat )
-	DEFINE_FIELD( CPropAirboat, m_flHandbrakeTime,			FIELD_TIME ),
-	DEFINE_FIELD( CPropAirboat, m_bInitialHandbrake,		FIELD_BOOLEAN ),
-	DEFINE_PHYSPTR( CPropAirboat, m_pVehicle ),
+	DEFINE_FIELD( m_flHandbrakeTime,			FIELD_TIME ),
+	DEFINE_FIELD( m_bInitialHandbrake,		FIELD_BOOLEAN ),
+	DEFINE_PHYSPTR( m_pVehicle ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------

@@ -28,21 +28,21 @@ LINK_ENTITY_TO_CLASS( trigger_resourcezone, CResourceZone);
 BEGIN_DATADESC( CResourceZone )
 
 	// keys 
-	DEFINE_KEYFIELD_NOT_SAVED( CResourceZone, m_nResourcesLeft, FIELD_INTEGER, "ResourceAmount" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CResourceZone, m_iMaxChunks, FIELD_INTEGER, "ResourceChunks" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CResourceZone, m_flResourceRate, FIELD_FLOAT, "ResourceRate" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CResourceZone, m_flChunkValueMin, FIELD_FLOAT, "ChunkValueMin" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CResourceZone, m_flChunkValueMax, FIELD_FLOAT, "ChunkValueMax" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_nResourcesLeft, FIELD_INTEGER, "ResourceAmount" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_iMaxChunks, FIELD_INTEGER, "ResourceChunks" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_flResourceRate, FIELD_FLOAT, "ResourceRate" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_flChunkValueMin, FIELD_FLOAT, "ChunkValueMin" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_flChunkValueMax, FIELD_FLOAT, "ChunkValueMax" ),
 
 	// inputs
-	DEFINE_INPUTFUNC( CResourceZone, FIELD_INTEGER, "SetAmount", InputSetAmount ),
-	DEFINE_INPUTFUNC( CResourceZone, FIELD_VOID, "ResetAmount", InputResetAmount ),
-	DEFINE_INPUTFUNC( CResourceZone, FIELD_VOID, "SetActive", InputSetActive ),
-	DEFINE_INPUTFUNC( CResourceZone, FIELD_VOID, "SetInactive", InputSetInactive ),
-	DEFINE_INPUTFUNC( CResourceZone, FIELD_VOID, "ToggleActive", InputToggleActive ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetAmount", InputSetAmount ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ResetAmount", InputResetAmount ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetActive", InputSetActive ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetInactive", InputSetInactive ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ToggleActive", InputToggleActive ),
 
 	// outputs
-	DEFINE_OUTPUT( CResourceZone, m_OnEmpty, "OnEmpty" ),
+	DEFINE_OUTPUT( m_OnEmpty, "OnEmpty" ),
 
 END_DATADESC()
 
@@ -555,7 +555,7 @@ PRECACHE_REGISTER( env_resourcespawner );
 BEGIN_DATADESC( CResourceSpawner )
 
 	// functions
-	DEFINE_FUNCTION( CResourceSpawner, SpawnChunkThink ),
+	DEFINE_FUNCTION( SpawnChunkThink ),
 
 END_DATADESC()
 

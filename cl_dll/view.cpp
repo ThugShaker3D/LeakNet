@@ -27,7 +27,7 @@
 #include "tier0/vprof.h"
 #include "iclientvehicle.h"
 #include "engine/IEngineTrace.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "rendertexture.h"
 #include "c_world.h"
 #include <keyvalues.h>

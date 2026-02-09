@@ -1964,14 +1964,14 @@ void Panel::GetSettings( KeyValues *outResourceData )
 	{
 		x = screenWide - x;
 		char xstr[32];
-		Q_sprintf_safe(xstr, "r%d", x);
+		V_sprintf_safe(xstr, "r%d", x);
 		outResourceData->SetString( "xpos", xstr );
 	}
 	else if (_buildModeFlags & BUILDMODE_SAVE_XPOS_CENTERALIGNED)
 	{
 		x = (screenWide / 2) + x;
 		char xstr[32];
-		Q_sprintf_safe(xstr, "c%d", x);
+		V_sprintf_safe(xstr, "c%d", x);
 		outResourceData->SetString( "xpos", xstr );
 	}
 	else
@@ -1982,14 +1982,14 @@ void Panel::GetSettings( KeyValues *outResourceData )
 	{
 		y = screenTall - y;
 		char ystr[32];
-		Q_sprintf_safe(ystr, "r%d", y);
+		V_sprintf_safe(ystr, "r%d", y);
 		outResourceData->SetString( "ypos", ystr );
 	}
 	else if (_buildModeFlags & BUILDMODE_SAVE_YPOS_CENTERALIGNED)
 	{
 		y = (screenTall / 2) + y;
 		char ystr[32];
-		Q_sprintf_safe(ystr, "c%d", y);
+		V_sprintf_safe(ystr, "c%d", y);
 		outResourceData->SetString( "ypos", ystr );
 	}
 	else

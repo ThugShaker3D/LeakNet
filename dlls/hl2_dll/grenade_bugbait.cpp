@@ -72,15 +72,15 @@ protected:
 
 BEGIN_DATADESC( CBugBaitSensor )
 
-	DEFINE_KEYFIELD( CBugBaitSensor, m_bEnabled, FIELD_BOOLEAN, "Enabled" ),
-	DEFINE_KEYFIELD( CBugBaitSensor, m_flRadius, FIELD_FLOAT, "radius" ),
+	DEFINE_KEYFIELD( m_bEnabled, FIELD_BOOLEAN, "Enabled" ),
+	DEFINE_KEYFIELD( m_flRadius, FIELD_FLOAT, "radius" ),
 
-	DEFINE_INPUTFUNC( CBugBaitSensor, FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CBugBaitSensor, FIELD_VOID, "Disable", InputDisable ),
-	DEFINE_INPUTFUNC( CBugBaitSensor, FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
 
 	// Function Pointers
-	DEFINE_OUTPUT( CBugBaitSensor, m_OnBaited, "OnBaited" ),
+	DEFINE_OUTPUT( m_OnBaited, "OnBaited" ),
 
 END_DATADESC()
 
@@ -94,10 +94,10 @@ LINK_ENTITY_TO_CLASS( point_bugbait, CBugBaitSensor );
 
 BEGIN_DATADESC( CGrenadeBugBait )
 
-	DEFINE_FIELD( CGrenadeBugBait, m_pSporeTrail, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pSporeTrail, FIELD_CLASSPTR ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CGrenadeBugBait, BugBaitTouch ),
+	DEFINE_FUNCTION( BugBaitTouch ),
 
 END_DATADESC()
 

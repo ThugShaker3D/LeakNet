@@ -16,7 +16,7 @@ END_RECV_TABLE()
 
 BEGIN_PREDICTION_DATA_NO_BASE( C_PlayerClassSniper )
 
-	DEFINE_PRED_TYPEDESCRIPTION( C_PlayerClassSniper, m_ClassData, PlayerClassSniperData_t ),
+	DEFINE_PRED_TYPEDESCRIPTION( m_ClassData, PlayerClassSniperData_t ),
 
 END_PREDICTION_DATA()
 

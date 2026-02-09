@@ -36,7 +36,7 @@ LINK_ENTITY_TO_CLASS( test_traceline, CTestTraceline );
 BEGIN_DATADESC( CTestTraceline )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CTestTraceline, Spin ),
+	DEFINE_FUNCTION( Spin ),
 
 END_DATADESC()
 

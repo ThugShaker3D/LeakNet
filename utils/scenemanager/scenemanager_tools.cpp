@@ -294,7 +294,7 @@ int Sys_Exec( const char *pProgName, const char *pCmdLine, bool verbose )
 	char tmp[1024];
 	sprintf( tmp, "%s %s\n", pProgName, pCmdLine );
 
-	_strlwr( tmp );
+	Q_strlower( tmp );
 
 	int iret = system( tmp );
 	if ( iret != 0 && verbose )
@@ -631,8 +631,8 @@ bool SceneManager_SaveSentenceToWavFile( char const *wavfile, CSentence& sentenc
 
 	Q_strcpy( tempfile, wavfile );
 
-	StripExtension( tempfile );
-	DefaultExtension( tempfile, ".tmp" );
+	Q_StripExtension( tempfile, tempfile, sizeof( tempfile ) );
+	Q_DefaultExtension( tempfile, ".tmp", sizeof( tempfile ) );
 
 	if ( filesystem->FileExists( tempfile, NULL ) )
 	{

@@ -29,12 +29,12 @@ END_SEND_TABLE()
 
 BEGIN_DATADESC( CFuncAreaPortalWindow )
 
-	DEFINE_KEYFIELD( CFuncAreaPortalWindow, m_portalNumber, FIELD_INTEGER,	"portalnumber" ),
-	DEFINE_KEYFIELD( CFuncAreaPortalWindow, m_flFadeStartDist,	FIELD_FLOAT,	"FadeStartDist" ),
-	DEFINE_KEYFIELD( CFuncAreaPortalWindow, m_flFadeDist,	FIELD_FLOAT,	"FadeDist" ),
-	DEFINE_KEYFIELD( CFuncAreaPortalWindow, m_flTranslucencyLimit,	FIELD_FLOAT,	"TranslucencyLimit" ),
-	DEFINE_KEYFIELD( CFuncAreaPortalWindow,	m_iBackgroundBModelName,FIELD_STRING,	"BackgroundBModel" ),
-//	DEFINE_KEYFIELD( CFuncAreaPortalWindow,	m_iBackgroundModelIndex,FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_portalNumber, FIELD_INTEGER,	"portalnumber" ),
+	DEFINE_KEYFIELD( m_flFadeStartDist,	FIELD_FLOAT,	"FadeStartDist" ),
+	DEFINE_KEYFIELD( m_flFadeDist,	FIELD_FLOAT,	"FadeDist" ),
+	DEFINE_KEYFIELD( m_flTranslucencyLimit,	FIELD_FLOAT,	"TranslucencyLimit" ),
+	DEFINE_KEYFIELD( m_iBackgroundBModelName,FIELD_STRING,	"BackgroundBModel" ),
+//	DEFINE_KEYFIELD( m_iBackgroundModelIndex,FIELD_INTEGER ),
 
 END_DATADESC()
 

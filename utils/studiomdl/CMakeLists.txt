@@ -7,14 +7,10 @@ BEGIN_SRC( STUDIOMDL_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/game_shared/bone_setup.cpp"
 
-			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/collisionutils.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/FileSystem_Tools.cpp"
-			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/physdll.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
 
 			"${SRCDIR}/utils/common/cmdlib.cpp"
 			"${SRCDIR}/utils/common/mstristrip.cpp"
@@ -49,7 +45,7 @@ BEGIN_SRC( STUDIOMDL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/basehandle.h"
 			"${SRCDIR}/public/basetypes.h"
 			"${SRCDIR}/public/bspflags.h"
-			"${SRCDIR}/public/characterset.h"
+			"${SRCDIR}/public/tier1/characterset.h"
 			"${SRCDIR}/public/cmodel.h"
 			"${SRCDIR}/public/collisionutils.h"
 			"${SRCDIR}/public/commonmacros.h"
@@ -59,13 +55,13 @@ BEGIN_SRC( STUDIOMDL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/FileSystem_Tools.h"
 			"${SRCDIR}/public/gametrace.h"
 			"${SRCDIR}/public/ihandleentity.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/public/istudiorender.h"
 			"${SRCDIR}/public/materialsystem/imaterial.h"
 			"${SRCDIR}/public/materialsystem/imaterialsystem.h"
 			"${SRCDIR}/public/materialsystem/imaterialvar.h"
 			"${SRCDIR}/public/materialsystem/materialsystem_config.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/phyfile.h"
 			"${SRCDIR}/public/physdll.h"
 			"${SRCDIR}/public/protected_things.h"
@@ -75,21 +71,21 @@ BEGIN_SRC( STUDIOMDL_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier0/fasttimer.h"
 			"${SRCDIR}/public/tier0/platform.h"
 			"${SRCDIR}/public/tier0/vprof.h"
-			"${SRCDIR}/public/utlbuffer.h"
-			"${SRCDIR}/public/utllinkedlist.h"
-			"${SRCDIR}/public/utlmemory.h"
-			"${SRCDIR}/public/utlrbtree.h"
-			"${SRCDIR}/public/utlsymbol.h"
-			"${SRCDIR}/public/utlvector.h"
+			"${SRCDIR}/public/tier1/utlbuffer.h"
+			"${SRCDIR}/public/tier1/utllinkedlist.h"
+			"${SRCDIR}/public/tier1/utlmemory.h"
+			"${SRCDIR}/public/tier1/utlrbtree.h"
+			"${SRCDIR}/public/tier1/utlsymbol.h"
+			"${SRCDIR}/public/tier1/utlvector.h"
 			"${SRCDIR}/public/vcollide.h"
 			"${SRCDIR}/public/vcollide_parse.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
-			"${SRCDIR}/public/vector4d.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector4d.h"
 			"${SRCDIR}/public/vphysics/constraints.h"
 			"${SRCDIR}/public/vphysics_interface.h"
 			"${SRCDIR}/public/vstdlib/random.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 
 			"${SRCDIR}/utils/common/cmdlib.h"
@@ -136,4 +132,6 @@ target_link_libraries(
 	studiomdl PRIVATE
 
 	nvtristrip
+
+	mathlib
 )

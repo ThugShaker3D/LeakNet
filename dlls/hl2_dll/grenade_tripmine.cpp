@@ -22,20 +22,20 @@ LINK_ENTITY_TO_CLASS( npc_tripmine, CTripmineGrenade );
 
 BEGIN_DATADESC( CTripmineGrenade )
 
-	DEFINE_FIELD( CTripmineGrenade, m_hOwner,		FIELD_EHANDLE ),
-	DEFINE_FIELD( CTripmineGrenade, m_flPowerUp,	FIELD_TIME ),
-	DEFINE_FIELD( CTripmineGrenade, m_vecDir,		FIELD_VECTOR ),
-	DEFINE_FIELD( CTripmineGrenade, m_vecEnd,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CTripmineGrenade, m_flBeamLength, FIELD_FLOAT ),
-	DEFINE_FIELD( CTripmineGrenade, m_pBeam,		FIELD_CLASSPTR ),
-	DEFINE_FIELD( CTripmineGrenade, m_posOwner,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CTripmineGrenade, m_angleOwner,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_hOwner,		FIELD_EHANDLE ),
+	DEFINE_FIELD( m_flPowerUp,	FIELD_TIME ),
+	DEFINE_FIELD( m_vecDir,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecEnd,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_flBeamLength, FIELD_FLOAT ),
+	DEFINE_FIELD( m_pBeam,		FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_posOwner,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_angleOwner,	FIELD_VECTOR ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CTripmineGrenade, WarningThink ),
-	DEFINE_FUNCTION( CTripmineGrenade, PowerupThink ),
-	DEFINE_FUNCTION( CTripmineGrenade, BeamBreakThink ),
-	DEFINE_FUNCTION( CTripmineGrenade, DelayDeathThink ),
+	DEFINE_FUNCTION( WarningThink ),
+	DEFINE_FUNCTION( PowerupThink ),
+	DEFINE_FUNCTION( BeamBreakThink ),
+	DEFINE_FUNCTION( DelayDeathThink ),
 
 END_DATADESC()
 

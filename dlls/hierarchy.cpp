@@ -111,20 +111,6 @@ void UnlinkAllChildren( CBaseEntity *pParent )
 	}
 }
 
-
-CBaseEntity *GetHighestParent( CBaseEntity *pEntity )
-{
-	if (!pEntity)
-		return NULL;
-
-	while ( pEntity->GetMoveParent() )
-	{
-		pEntity = pEntity->GetMoveParent();
-	}
-
-	return pEntity;
-}
-
 bool EntityIsParentOf( CBaseEntity *pParent, CBaseEntity *pEntity )
 {
 	while ( pEntity->GetMoveParent() )

@@ -19,7 +19,7 @@
 #include "server.h" // VXP
 #include "sys.h"
 #include "edict.h"
-#include "coordsize.h"
+#include "mathlib/coordsize.h"
 #include "characterset.h"
 #include "gl_texture.h"
 #include "bitbuf.h"
@@ -95,114 +95,6 @@ quality sound edition.  Because they are added at the end, they will not overrid
 an explicit setting on the original command line.
 */
 
-
-/*
-==============================
-Q_FileNameCmp
-
-this is a specific string compare to use for filenames.  
- it treats all slashes as the same character. so you can compare
-paths.  (Quake uses / internally, while NT uses \ for it's path-seperator thing)
-NOTE: this function uses the same return value conventions as strcmp.
-so 0 signals a match.
-==============================
-*/
-int Q_FileNameCmp(const char* file1,const char* file2)
-{
-	do
-	{
-		if (*file1 == '/' && *file2=='\\')
-			continue;
-		if (*file2 == '/' && *file1=='\\')
-			continue;
-		if (tolower(*file1) != tolower(*file2))
-			return -1;			
-		if (!*file1)
-			return 0;
-	} while (*file1++ && *file2++);
-	return 0; // fixed bogus warning
-}
-
-
-
-/*
-==================
-COM_Nibble
-
-Returns the 4 bit nibble for a hex character
-==================
-*/
-unsigned char COM_Nibble( char c )
-{
-	if ( ( c >= '0' ) &&
-		 ( c <= '9' ) )
-	{
-		 return (unsigned char)(c - '0');
-	}
-
-	if ( ( c >= 'A' ) &&
-		 ( c <= 'F' ) )
-	{
-		 return (unsigned char)(c - 'A' + 0x0a);
-	}
-
-	if ( ( c >= 'a' ) &&
-		 ( c <= 'f' ) )
-	{
-		 return (unsigned char)(c - 'a' + 0x0a);
-	}
-
-	return '0';
-}
-
-/*
-==================
-COM_HexConvert
-
-Converts pszInput Hex string to nInputLength/2 binary
-==================
-*/
-void COM_HexConvert( const char *pszInput, int nInputLength, unsigned char *pOutput )
-{
-	unsigned char *p;
-	int i;
-	const char *pIn;
-
-	p = pOutput;
-	for (i = 0; i < nInputLength; i+=2 )
-	{
-		pIn = &pszInput[i];
-
-		*p = COM_Nibble( pIn[0] ) << 4 | COM_Nibble( pIn[1] );		
-
-		p++;
-	}
-}
-
-/*
-==============================
-COM_BinPrintf
-
-==============================
-*/
-char *COM_BinPrintf( unsigned char *buf, int nLen )
-{
-	static char szReturn[4096];
-	unsigned char c;
-	char szChunk[10];
-	int i;
-
-	Q_memset(szReturn, 0, sizeof( szReturn ) );
-
-	for (i = 0; i < nLen; i++)
-	{
-		c = (unsigned char)buf[i];
-		Q_snprintf(szChunk, sizeof( szChunk ), "%02x", c);
-		Q_strcat(szReturn, szChunk);
-	}
-
-	return szReturn;
-}
 
 /*
 ==============================
@@ -680,125 +572,6 @@ char *COM_SkipPath (char *pathname)
 	return last;
 }
 
-/*
-============
-COM_StripExtension
-============
-*/
-void COM_StripExtension( const char *in, char *out, int outSize )
-{
-	// Find the last dot.
-	const char *pLastExt = in;
-	while( 1 )
-	{
-		const char *pTest = strchr( pLastExt, '.' );
-		if ( !pTest )
-			break;
-
-		pLastExt = pTest + 1;
-	}
-
-	// Copy up to the last dot.
-	if ( pLastExt > in )
-	{
-		int nChars = pLastExt - in - 1;
-		nChars = min( nChars, outSize-1 );
-		memcpy( out, in, nChars );
-		out[nChars] = 0;
-	}
-	else
-	{
-		Q_strncpy( out, in, outSize );
-	}
-}
-
-
-/*
-============
-COM_FileExtension
-============
-*/
-const char *COM_FileExtension (const char *in)
-{
-	static char exten[8];
-	int             i;
-
-	while (*in && *in != '.')
-		in++;
-	if (!*in)
-		return "";
-	in++;
-	for (i=0 ; i<7 && *in ; i++,in++)
-		exten[i] = *in;
-	exten[i] = 0;
-	return exten;
-}
-
-/*
-============
-COM_FileBase
-============
-*/
-// Extracts the base name of a file (no path, no extension, assumes '/' as path separator)
-void COM_FileBase (const char *in, char *out)
-{
-	int len, start, end;
-
-	len = strlen( in );
-	
-	// scan backward for '.'
-	end = len - 1;
-	while ( end && in[end] != '.' && in[end] != '/' && in[end] != '\\' )
-		end--;
-	
-	if ( in[end] != '.' )		// no '.', copy to end
-		end = len-1;
-	else 
-		end--;					// Found ',', copy to left of '.'
-
-
-	// Scan backward for '/'
-	start = len-1;
-	while ( start >= 0 && in[start] != '/' && in[start] != '\\' )
-		start--;
-
-	if ( start < 0 || ( in[start] != '/' && in[start] != '\\' ) )
-		start = 0;
-	else 
-		start++;
-
-	// Length of new sting
-	len = end - start + 1;
-
-	// Copy partial string
-	Q_strncpy( out, &in[start], len+1 );
-}
-
-
-/*
-==================
-COM_DefaultExtension
-==================
-*/
-void COM_DefaultExtension( char *path, const char *extension, int pathStringLength )
-{
-	char    *src;
-//
-// if path doesn't have a .EXT, append extension
-// (extension should include the .)
-//
-	src = path + strlen(path) - 1;
-
-	while (*src != '/' && src != path)
-	{
-		if (*src == '.')
-			return;                 // it has an extension
-		src--;
-	}
-
-	Q_strncat( path, extension, pathStringLength );
-}
-
 
 /*
 ==============
@@ -1076,7 +849,7 @@ void COM_WriteFile (char *filename, void *data, int len)
 
 	Q_snprintf( pName, nameLen, "%s", filename);
 
-	COM_FixSlashes( pName );
+	V_FixSlashes( pName );
 	COM_CreatePath( pName );
 
 	handle = g_pFileSystem->Open( pName, "wb" );
@@ -1088,30 +861,6 @@ void COM_WriteFile (char *filename, void *data, int len)
 	
 	g_pFileSystem->Write( data, len, handle );
 	g_pFileSystem->Close( handle );
-}
-
-/*
-============
-COM_FixSlashes
-
-Changes all '/' characters into '\' characters, in place.
-============
-*/
-void COM_FixSlashes( char *pname )
-{
-#ifdef _WIN32
-	while ( *pname ) {
-		if ( *pname == '/' )
-			*pname = '\\';
-		pname++;
-	}
-#else
-	while ( *pname ) {
-		if ( *pname == '\\' )
-			*pname = '/';
-		pname++;
-	}
-#endif
 }
 
 /*
@@ -1290,7 +1039,7 @@ byte *COM_LoadFile (const char *path, int usehunk, int *pLength)
 	}
 
 	// Extract the filename base name for hunk tag
-	COM_FileBase( path, base );
+	Q_FileBase( path, base, sizeof( base ) );
 	
 	switch ( usehunk )
 	{
@@ -1558,20 +1307,6 @@ void COM_SetupLogDir( const char *mapname )
 }
 
 
-void COM_StripTrailingSlash( char *ppath )
-{
-	int len;
-
-	len = strlen( ppath );
-
-	if ( len > 0 )
-	{
-		if ( (ppath[len-1] == '\\') || (ppath[len-1] == '/'))
-			ppath[len-1] = 0;
-	}
-}
-
-
 void COM_ParseDirectoryFromCmd( const char *pCmdName, char *pDirName, const char *pDefault )
 {
 	const char *pParameter = CommandLine()->ParmValue( pCmdName );
@@ -1593,7 +1328,7 @@ void COM_ParseDirectoryFromCmd( const char *pCmdName, char *pDirName, const char
 		pDirName[0] = 0;
 	}
 
-	COM_StripTrailingSlash( pDirName );
+	V_StripTrailingSlash( pDirName );
 }
 
 /*
@@ -1613,7 +1348,7 @@ void COM_InitFilesystem (void)
 	// Adds basedir/gamedir as an override game, only if it's different from the default, of course
 	const char *pModDir;
 	const char *pGameDir = CommandLine()->ParmValue("-game", com_defaultgamedir );
-	if ( _stricmp( pGameDir, com_defaultgamedir ) )
+	if ( Q_stricmp( pGameDir, com_defaultgamedir ) )
 	{
 		COM_AddGameDirectory ( host_parms.basedir, pGameDir );
 		pModDir = pGameDir;

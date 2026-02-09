@@ -5,8 +5,6 @@ BEGIN_SRC( VRAD_LAUNCHER_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.cpp" # Noprecomp?
-
 			"StdAfx.cpp" # Create precomp: stdafx.h
 
 			"vrad_launcher.cpp"
@@ -21,7 +19,7 @@ BEGIN_SRC( VRAD_LAUNCHER_HEADER_FILES "Header Files" )
 		#{
 			"${SRCDIR}/common/ivraddll.h"
 
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 
 			"StdAfx.h"
 		#}

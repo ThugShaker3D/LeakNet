@@ -298,24 +298,24 @@ LINK_ENTITY_TO_CLASS( npc_fastzombie, CFastZombie );
 
 BEGIN_DATADESC( CFastZombie )
 
-	DEFINE_FIELD( CFastZombie, m_flDistFactor, FIELD_FLOAT ),
-	DEFINE_FIELD( CFastZombie, m_iClimbCount, FIELD_CHARACTER ),
-	DEFINE_FIELD( CFastZombie, m_fIsNavJumping, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CFastZombie, m_fIsAttackJumping, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CFastZombie, m_fHitApex, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CFastZombie, m_flJumpDist, FIELD_FLOAT ),
-	DEFINE_FIELD( CFastZombie, m_flSineFrequency, FIELD_FLOAT ),
-	DEFINE_FIELD( CFastZombie, m_fHasScreamed, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CFastZombie, m_flTimeUpdateSine, FIELD_TIME ),
-	DEFINE_FIELD( CFastZombie, m_fSineTrendUp, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CFastZombie, m_flNextMeleeAttack, FIELD_TIME ),
-	DEFINE_FIELD( CFastZombie, m_fJustJumped, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CFastZombie, m_flJumpStartAltitude, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDistFactor, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iClimbCount, FIELD_CHARACTER ),
+	DEFINE_FIELD( m_fIsNavJumping, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fIsAttackJumping, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fHitApex, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flJumpDist, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flSineFrequency, FIELD_FLOAT ),
+	DEFINE_FIELD( m_fHasScreamed, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flTimeUpdateSine, FIELD_TIME ),
+	DEFINE_FIELD( m_fSineTrendUp, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flNextMeleeAttack, FIELD_TIME ),
+	DEFINE_FIELD( m_fJustJumped, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flJumpStartAltitude, FIELD_FLOAT ),
 
 	// Function Pointers
-	DEFINE_ENTITYFUNC( CFastZombie, LeapAttackTouch ),
-	DEFINE_ENTITYFUNC( CFastZombie, ClimbTouch ),
-	DEFINE_SOUNDPATCH( CFastZombie, m_pLayer2 ),
+	DEFINE_ENTITYFUNC( LeapAttackTouch ),
+	DEFINE_ENTITYFUNC( ClimbTouch ),
+	DEFINE_SOUNDPATCH( m_pLayer2 ),
 
 END_DATADESC()
 

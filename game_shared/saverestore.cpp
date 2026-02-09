@@ -14,7 +14,7 @@
 #include "decals.h"
 #include "gamerules.h"
 #include "bspfile.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "engine/IEngineSound.h"
 #include "saverestoretypes.h"
 #include "saverestore_utlvector.h"
@@ -2038,19 +2038,18 @@ int CRestore::ReadFunction( datamap_t *pMap, void **pValue, int count, int nByte
 //
 //-----------------------------------------------------------------------------
 
-static typedescription_t gEntityTableDescription[] = 
-{
-	DEFINE_FIELD( entitytable_t, id, FIELD_INTEGER ),
-	DEFINE_FIELD( entitytable_t, edictindex, FIELD_INTEGER ),
-	DEFINE_FIELD( entitytable_t, saveentityindex, FIELD_INTEGER ),
-//	DEFINE_FIELD( entitytable_t, restoreentityindex, FIELD_INTEGER ),
-	DEFINE_FIELD( entitytable_t, location, FIELD_INTEGER ),
-	DEFINE_FIELD( entitytable_t, size, FIELD_INTEGER ),
-	DEFINE_FIELD( entitytable_t, flags, FIELD_INTEGER ),
-	DEFINE_FIELD( entitytable_t, classname, FIELD_STRING ),
-	DEFINE_FIELD( entitytable_t, globalname, FIELD_STRING ),
-	DEFINE_FIELD( entitytable_t, landmarkModelSpace, FIELD_VECTOR ),
-};
+BEGIN_SIMPLE_DATADESC(entitytable_t)
+	DEFINE_FIELD( id, FIELD_INTEGER ),
+	DEFINE_FIELD( edictindex, FIELD_INTEGER ),
+	DEFINE_FIELD( saveentityindex, FIELD_INTEGER ),
+	//DEFINE_FIELD( restoreentityindex, FIELD_INTEGER ),
+	DEFINE_FIELD( location, FIELD_INTEGER ),
+	DEFINE_FIELD( size, FIELD_INTEGER ),
+	DEFINE_FIELD( flags, FIELD_INTEGER ),
+	DEFINE_FIELD( classname, FIELD_STRING ),
+	DEFINE_FIELD( globalname, FIELD_STRING ),
+	DEFINE_FIELD( landmarkModelSpace, FIELD_VECTOR ),
+END_DATADESC()
 
 class CEntitiySaveRestoreBlockHandler : public ISaveRestoreBlockHandler
 {
@@ -2135,7 +2134,7 @@ public:
 		pSave->WriteInt( &nEntities );
 		
 		for ( int i = 0; i < pSaveData->NumEntities(); i++ )
-			pSave->WriteFields( "ETABLE", pSaveData->GetEntityInfo( i ), NULL, gEntityTableDescription, ARRAYSIZE(gEntityTableDescription) );
+			pSave->WriteFields( "ETABLE", pSaveData->GetEntityInfo( i ), NULL, entitytable_t::m_DataMap.dataDesc, entitytable_t::m_DataMap.dataNumFields );
 	}
 	
 	//---------------------------------
@@ -2164,7 +2163,7 @@ public:
 		pSaveData->InitEntityTable( pEntityTable, nEntities );
 		
 		for ( int i = 0; i < pSaveData->NumEntities(); i++ )
-			pRestore->ReadFields( "ETABLE", pSaveData->GetEntityInfo( i ), NULL, gEntityTableDescription, ARRAYSIZE(gEntityTableDescription) );
+			pRestore->ReadFields( "ETABLE", pSaveData->GetEntityInfo( i ), NULL, entitytable_t::m_DataMap.dataDesc, entitytable_t::m_DataMap.dataNumFields );
 
 	}
 
@@ -2830,9 +2829,9 @@ private:
 //-------------------------------------
 
 BEGIN_SIMPLE_DATADESC( SaveRestoreBlockHeader_t )
-	DEFINE_ARRAY(SaveRestoreBlockHeader_t, szName,		FIELD_CHARACTER, MAX_BLOCK_NAME_LEN + 1), 
-	DEFINE_FIELD(SaveRestoreBlockHeader_t, locHeader,	FIELD_INTEGER), 
-	DEFINE_FIELD(SaveRestoreBlockHeader_t, locBody,		FIELD_INTEGER), 
+	DEFINE_ARRAY(szName,		FIELD_CHARACTER, MAX_BLOCK_NAME_LEN + 1), 
+	DEFINE_FIELD(locHeader,		FIELD_INTEGER),
+	DEFINE_FIELD(locBody,		FIELD_INTEGER), 
 END_DATADESC()
 
 //-------------------------------------

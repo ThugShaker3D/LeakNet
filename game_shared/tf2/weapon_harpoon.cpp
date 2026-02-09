@@ -76,9 +76,9 @@ END_SEND_TABLE()
 
 BEGIN_DATADESC( CHarpoon )
 	// Function Pointers
-	DEFINE_FUNCTION( CHarpoon, HarpoonTouch ),
-	DEFINE_FUNCTION( CHarpoon, FlyThink ),
-	DEFINE_FUNCTION( CHarpoon, ConstrainThink ),
+	DEFINE_FUNCTION( HarpoonTouch ),
+	DEFINE_FUNCTION( FlyThink ),
+	DEFINE_FUNCTION( ConstrainThink ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------
@@ -407,7 +407,7 @@ END_NETWORK_TABLE()
 
 BEGIN_PREDICTION_DATA( CWeaponHarpoon  )
 
-	DEFINE_PRED_FIELD_TOL( CWeaponHarpoon, m_flStartedThrowAt, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),
+	DEFINE_PRED_FIELD_TOL( m_flStartedThrowAt, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),
 
 END_PREDICTION_DATA()
 

@@ -23,13 +23,13 @@ extern ConVar tf_fastbuild;
 
 BEGIN_DATADESC( CBaseTFFourWheelVehicle )
 
-	DEFINE_EMBEDDED( CBaseTFFourWheelVehicle, m_VehiclePhysics ),
+	DEFINE_EMBEDDED( m_VehiclePhysics ),
 
-	DEFINE_INPUTFUNC( CBaseTFFourWheelVehicle, FIELD_FLOAT, "Throttle", InputThrottle ),
-	DEFINE_INPUTFUNC( CBaseTFFourWheelVehicle, FIELD_FLOAT, "Steer", InputSteering ),
-	DEFINE_INPUTFUNC( CBaseTFFourWheelVehicle, FIELD_FLOAT, "Action", InputAction ),
-	DEFINE_INPUTFUNC( CBaseTFFourWheelVehicle, FIELD_VOID, "TurnOn",	InputTurnOn ),
-	DEFINE_INPUTFUNC( CBaseTFFourWheelVehicle, FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Throttle", InputThrottle ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Steer", InputSteering ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Action", InputAction ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn",	InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
 
 END_DATADESC()
 

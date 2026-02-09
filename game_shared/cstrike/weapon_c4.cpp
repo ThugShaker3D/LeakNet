@@ -37,8 +37,8 @@ int g_sModelIndexC4Glow = -1;
 	PRECACHE_REGISTER( planted_c4 );
 
 	BEGIN_DATADESC( CPlantedC4 )
-		DEFINE_FUNCTION( CPlantedC4, C4Think ),
-		DEFINE_FUNCTION( CPlantedC4, Detonate2 )
+		DEFINE_FUNCTION( C4Think ),
+		DEFINE_FUNCTION( Detonate2 )
 	END_DATADESC()
 
 	CUtlVector< CPlantedC4* > g_PlantedC4s;

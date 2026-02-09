@@ -8,7 +8,7 @@
 #include "cbase.h"
 #include "playerlocaldata.h"
 #include "player.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "entitylist.h"
 #include "skycamera.h"
 #include "playernet_vars.h"
@@ -72,82 +72,82 @@ END_SEND_TABLE()
 
 BEGIN_DATADESC_NO_BASE( fogparams_t )
 
-	DEFINE_FIELD( fogparams_t, enable, FIELD_BOOLEAN ),
-	DEFINE_FIELD( fogparams_t, blend, FIELD_BOOLEAN ),
-	DEFINE_FIELD( fogparams_t, dirPrimary, FIELD_VECTOR ),
-	DEFINE_FIELD( fogparams_t, colorPrimary, FIELD_COLOR32 ),
-	DEFINE_FIELD( fogparams_t, colorSecondary, FIELD_COLOR32 ),
-	DEFINE_FIELD( fogparams_t, start, FIELD_FLOAT ),
-	DEFINE_FIELD( fogparams_t, end, FIELD_FLOAT ),
+	DEFINE_FIELD( enable, FIELD_BOOLEAN ),
+	DEFINE_FIELD( blend, FIELD_BOOLEAN ),
+	DEFINE_FIELD( dirPrimary, FIELD_VECTOR ),
+	DEFINE_FIELD( colorPrimary, FIELD_COLOR32 ),
+	DEFINE_FIELD( colorSecondary, FIELD_COLOR32 ),
+	DEFINE_FIELD( start, FIELD_FLOAT ),
+	DEFINE_FIELD( end, FIELD_FLOAT ),
 
 END_DATADESC()
 
 BEGIN_DATADESC_NO_BASE( sky3dparams_t )
 
-	DEFINE_FIELD( sky3dparams_t, scale, FIELD_INTEGER ),
-	DEFINE_FIELD( sky3dparams_t, origin, FIELD_VECTOR ),
-	DEFINE_FIELD( sky3dparams_t, area, FIELD_INTEGER ),
-	DEFINE_EMBEDDED( sky3dparams_t, fog ),
+	DEFINE_FIELD( scale, FIELD_INTEGER ),
+	DEFINE_FIELD( origin, FIELD_VECTOR ),
+	DEFINE_FIELD( area, FIELD_INTEGER ),
+	DEFINE_EMBEDDED( fog ),
 
 END_DATADESC()
 
 BEGIN_DATADESC_NO_BASE( audioparams_t )
 
-	DEFINE_ARRAY( audioparams_t, localSound, FIELD_VECTOR, 4 ),
-	DEFINE_FIELD( audioparams_t, soundscapeIndex, FIELD_INTEGER ),
-	DEFINE_FIELD( audioparams_t, localBits, FIELD_INTEGER ),
-	DEFINE_FIELD( audioparams_t, ent, FIELD_EHANDLE ),
+	DEFINE_ARRAY( localSound, FIELD_VECTOR, 4 ),
+	DEFINE_FIELD( soundscapeIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( localBits, FIELD_INTEGER ),
+	DEFINE_FIELD( ent, FIELD_EHANDLE ),
 
 END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC( CPlayerLocalData )
-	DEFINE_ARRAY( CPlayerLocalData, m_chAreaBits, FIELD_CHARACTER, 32 ),
-	DEFINE_FIELD( CPlayerLocalData, m_iHideHUD, FIELD_INTEGER ),
-	DEFINE_FIELD( CPlayerLocalData, m_iFOV, FIELD_INTEGER ),
-	DEFINE_FIELD( CPlayerLocalData, m_flFOVRate, FIELD_FLOAT ),
-	DEFINE_FIELD( CPlayerLocalData, m_vecOverViewpoint, FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayerLocalData, m_bDucked, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPlayerLocalData, m_bDucking, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPlayerLocalData, m_flDucktime, FIELD_TIME ),
-	DEFINE_FIELD( CPlayerLocalData, m_nStepside, FIELD_INTEGER ),
-	DEFINE_FIELD( CPlayerLocalData, m_flFallVelocity, FIELD_FLOAT ),
-	DEFINE_FIELD( CPlayerLocalData, m_nOldButtons, FIELD_INTEGER ),
-	DEFINE_FIELD( CPlayerLocalData, m_vecClientBaseVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayerLocalData, m_vecPunchAngle, FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayerLocalData, m_vecPunchAngleVel, FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayerLocalData, m_bDrawViewmodel, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPlayerLocalData, m_bWearingSuit, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPlayerLocalData, m_flStepSize, FIELD_FLOAT ),
-	DEFINE_FIELD( CPlayerLocalData, m_bAllowAutoMovement, FIELD_BOOLEAN ),
-	DEFINE_EMBEDDED( CPlayerLocalData, m_skybox3d ),
-	DEFINE_EMBEDDED( CPlayerLocalData, m_fog ),
-	DEFINE_EMBEDDED( CPlayerLocalData, m_audio ),
+	DEFINE_ARRAY( m_chAreaBits, FIELD_CHARACTER, 32 ),
+	DEFINE_FIELD( m_iHideHUD, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iFOV, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flFOVRate, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecOverViewpoint, FIELD_VECTOR ),
+	DEFINE_FIELD( m_bDucked, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bDucking, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flDucktime, FIELD_TIME ),
+	DEFINE_FIELD( m_nStepside, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flFallVelocity, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nOldButtons, FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecClientBaseVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecPunchAngle, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecPunchAngleVel, FIELD_VECTOR ),
+	DEFINE_FIELD( m_bDrawViewmodel, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bWearingSuit, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flStepSize, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bAllowAutoMovement, FIELD_BOOLEAN ),
+	DEFINE_EMBEDDED( m_skybox3d ),
+	DEFINE_EMBEDDED( m_fog ),
+	DEFINE_EMBEDDED( m_audio ),
 	
 END_DATADESC()
 
 BEGIN_PREDICTION_DATA_NO_BASE( CPlayerLocalData )
 
-	// DEFINE_PRED_TYPEDESCRIPTION( CPlayerLocalData, m_skybox3d, sky3dparams_t ),
-	// DEFINE_PRED_TYPEDESCRIPTION( CPlayerLocalData, m_fog, fogparams_t ),
-	// DEFINE_PRED_TYPEDESCRIPTION( CPlayerLocalData, m_audio, audioparams_t ),
+	// DEFINE_PRED_TYPEDESCRIPTION( m_skybox3d, sky3dparams_t ),
+	// DEFINE_PRED_TYPEDESCRIPTION( m_fog, fogparams_t ),
+	// DEFINE_PRED_TYPEDESCRIPTION( m_audio, audioparams_t ),
 
-	DEFINE_FIELD( CPlayerLocalData, m_iHideHUD, FIELD_INTEGER ),
-	DEFINE_FIELD( CPlayerLocalData, m_iFOV, FIELD_INTEGER ),
-	DEFINE_FIELD( CPlayerLocalData, m_flFallVelocity, FIELD_FLOAT ),
-	DEFINE_FIELD( CPlayerLocalData, m_vecPunchAngle, FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayerLocalData, m_vecPunchAngleVel, FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayerLocalData, m_bDrawViewmodel, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPlayerLocalData, m_bWearingSuit, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iHideHUD, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iFOV, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flFallVelocity, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecPunchAngle, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecPunchAngleVel, FIELD_VECTOR ),
+	DEFINE_FIELD( m_bDrawViewmodel, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bWearingSuit, FIELD_BOOLEAN ),
 
-	DEFINE_FIELD( CPlayerLocalData, m_vecOverViewpoint, FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayerLocalData, m_bDucked, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPlayerLocalData, m_bDucking, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPlayerLocalData, m_flDucktime, FIELD_FLOAT ),
-	DEFINE_FIELD( CPlayerLocalData, m_nStepside, FIELD_INTEGER ),
-	DEFINE_FIELD( CPlayerLocalData, m_nOldButtons, FIELD_INTEGER ),
-	DEFINE_FIELD( CPlayerLocalData, m_vecClientBaseVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayerLocalData, m_flStepSize, FIELD_FLOAT ),
-	DEFINE_FIELD( CPlayerLocalData, m_bAllowAutoMovement, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vecOverViewpoint, FIELD_VECTOR ),
+	DEFINE_FIELD( m_bDucked, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bDucking, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flDucktime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nStepside, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nOldButtons, FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecClientBaseVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flStepSize, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bAllowAutoMovement, FIELD_BOOLEAN ),
 
 END_PREDICTION_DATA()
 

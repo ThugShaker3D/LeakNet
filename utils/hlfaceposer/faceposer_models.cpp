@@ -19,9 +19,8 @@ IFaceposerModels::CFacePoserModel::CFacePoserModel( char const *modelfile, Studi
 
 	studiohdr_t *hdr = model->getStudioHeader();
 	if ( hdr )
-	{	
-		strcpy( m_szShortName, hdr->name );
-		StripExtension( m_szShortName );
+	{
+		Q_StripExtension( hdr->name, m_szShortName, sizeof( m_szShortName ) );
 	}
 
 	m_bVisibileIn3DView = false;

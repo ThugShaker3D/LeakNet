@@ -202,7 +202,7 @@ class CMapDoc : public CDocument
 		};
 
 		// SelectObject/SelectFace parameters:
-		typedef enum
+		enum
 		{
 			scToggle = 0x01,
 			scSelect = 0x02,

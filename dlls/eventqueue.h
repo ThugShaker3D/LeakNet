@@ -16,6 +16,26 @@
 
 #include "mempool.h"
 
+struct EventQueuePrioritizedEvent_t
+{
+	float m_flFireTime;
+	string_t m_iTarget;
+	string_t m_iTargetInput;
+	EHANDLE m_pActivator;
+	EHANDLE m_pCaller;
+	int m_iOutputID;
+	EHANDLE m_pEntTarget;  // a pointer to the entity to target; overrides m_iTarget
+
+	variant_t m_VariantValue;	// variable-type parameter
+
+	EventQueuePrioritizedEvent_t *m_pNext;
+	EventQueuePrioritizedEvent_t *m_pPrev;
+
+	DECLARE_SIMPLE_DATADESC();
+
+	DECLARE_FIXEDSIZE_ALLOCATOR( PrioritizedEvent_t );
+};
+
 class CEventQueue
 {
 public:
@@ -43,31 +63,12 @@ public:
 	void Clear( void ); // resets the list
 
 private:
-	struct PrioritizedEvent_t
-	{
-		float m_flFireTime;
-		string_t m_iTarget;
-		string_t m_iTargetInput;
-		EHANDLE m_pActivator;
-		EHANDLE m_pCaller;
-		int m_iOutputID;
-		EHANDLE m_pEntTarget;  // a pointer to the entity to target; overrides m_iTarget
+	void AddEvent( EventQueuePrioritizedEvent_t *event );
+	void RemoveEvent( EventQueuePrioritizedEvent_t *pe );
 
-		variant_t m_VariantValue;	// variable-type parameter
+	DECLARE_SIMPLE_DATADESC();
 
-		PrioritizedEvent_t *m_pNext;
-		PrioritizedEvent_t *m_pPrev;
-
-		static typedescription_t m_SaveData[];
-
-		DECLARE_FIXEDSIZE_ALLOCATOR( PrioritizedEvent_t );
-	};
-
-	void AddEvent( PrioritizedEvent_t *event );
-	void RemoveEvent( PrioritizedEvent_t *pe );
-
-	static typedescription_t m_SaveData[];
-	PrioritizedEvent_t m_Events;
+	EventQueuePrioritizedEvent_t m_Events;
 	int m_iListCount;
 };
 

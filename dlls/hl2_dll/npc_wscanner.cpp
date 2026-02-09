@@ -97,26 +97,26 @@ int	g_interactionWScannerBomb		= 0;
 
 BEGIN_DATADESC( CNPC_WScanner )
 
-	DEFINE_KEYFIELD( CNPC_WScanner, m_nPodSize,					FIELD_INTEGER, "NumberOfPods" ),
+	DEFINE_KEYFIELD( m_nPodSize,					FIELD_INTEGER, "NumberOfPods" ),
 
-	DEFINE_FIELD( CNPC_WScanner,	m_hHelper,					FIELD_EHANDLE),
-	DEFINE_FIELD( CNPC_WScanner,	m_nWScannerState,			FIELD_INTEGER),
-	DEFINE_ARRAY( CNPC_WScanner,	m_pBeam,					FIELD_CLASSPTR,		WSCANNER_NUM_BEAMS ),
-	DEFINE_ARRAY( CNPC_WScanner,	m_pLaserGlow,				FIELD_CLASSPTR,		WSCANNER_NUM_GLOWS ),
-	DEFINE_FIELD( CNPC_WScanner,	m_bBankFace,				FIELD_BOOLEAN),
-	DEFINE_FIELD( CNPC_WScanner,	m_fNextGrenadeTime,			FIELD_TIME),
-	DEFINE_FIELD( CNPC_WScanner,	m_fNextLaserTime,			FIELD_TIME),
+	DEFINE_FIELD( m_hHelper,					FIELD_EHANDLE),
+	DEFINE_FIELD( m_nWScannerState,			FIELD_INTEGER),
+	DEFINE_ARRAY( m_pBeam,					FIELD_CLASSPTR,		WSCANNER_NUM_BEAMS ),
+	DEFINE_ARRAY( m_pLaserGlow,				FIELD_CLASSPTR,		WSCANNER_NUM_GLOWS ),
+	DEFINE_FIELD( m_bBankFace,				FIELD_BOOLEAN),
+	DEFINE_FIELD( m_fNextGrenadeTime,			FIELD_TIME),
+	DEFINE_FIELD( m_fNextLaserTime,			FIELD_TIME),
 
-	DEFINE_FIELD( CNPC_WScanner,	m_fNextMoveEvadeTime,		FIELD_TIME),
-	DEFINE_FIELD( CNPC_WScanner,	m_fNextAlarmSoundTime,		FIELD_TIME),
-	DEFINE_FIELD( CNPC_WScanner,	m_fNextFlySoundTime,		FIELD_TIME),
-	DEFINE_FIELD( CNPC_WScanner,	m_fStartJoinTime,			FIELD_TIME),
-	DEFINE_FIELD( CNPC_WScanner,	m_fSwitchToHelpTime,		FIELD_TIME),
+	DEFINE_FIELD( m_fNextMoveEvadeTime,		FIELD_TIME),
+	DEFINE_FIELD( m_fNextAlarmSoundTime,		FIELD_TIME),
+	DEFINE_FIELD( m_fNextFlySoundTime,		FIELD_TIME),
+	DEFINE_FIELD( m_fStartJoinTime,			FIELD_TIME),
+	DEFINE_FIELD( m_fSwitchToHelpTime,		FIELD_TIME),
 
-	DEFINE_FIELD( CNPC_WScanner,	m_fAntennaPos,				FIELD_FLOAT),
-	DEFINE_FIELD( CNPC_WScanner,	m_fAntennaTarget,			FIELD_FLOAT),
+	DEFINE_FIELD( m_fAntennaPos,				FIELD_FLOAT),
+	DEFINE_FIELD( m_fAntennaTarget,			FIELD_FLOAT),
 
-	DEFINE_FIELD( CNPC_WScanner,	m_pLightGlow,				FIELD_CLASSPTR),
+	DEFINE_FIELD( m_pLightGlow,				FIELD_CLASSPTR),
 
 END_DATADESC()
 

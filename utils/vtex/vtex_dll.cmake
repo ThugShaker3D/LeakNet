@@ -5,15 +5,11 @@ BEGIN_SRC( VTEX_DLL_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/TGALoader.cpp"
 			"${SRCDIR}/public/tgawriter.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
 
 			"${SRCDIR}/utils/common/cmdlib.cpp"
 
@@ -61,4 +57,5 @@ target_link_libraries(
 	vtex_dll PRIVATE
 
 	vtf
+	mathlib
 )

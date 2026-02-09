@@ -2,9 +2,10 @@
 #include "vphysics_interface.h"
 #include "physics_object.h"
 #include "convert.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "vcollide_parse.h"
 
+#include "utlvector.h"
 #include "ivp_physics.hxx"
 #include "ivp_listener_object.hxx"
 #include "tier0/dbg.h"
@@ -169,7 +170,7 @@ struct vphysics_save_cphysicsconstraintgroup_t
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_cphysicsconstraintgroup_t )
-	DEFINE_FIELD( vphysics_save_cphysicsconstraintgroup_t,	isActive,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( isActive,	FIELD_BOOLEAN ),
 END_DATADESC()
 
 // a little list that holds active groups so they can activate after 
@@ -238,10 +239,10 @@ struct vphysics_save_cphysicsconstraint_t
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_cphysicsconstraint_t )
-	DEFINE_FIELD( vphysics_save_cphysicsconstraint_t,		constraintType,		FIELD_INTEGER ),
-	DEFINE_VPHYSPTR( vphysics_save_cphysicsconstraint_t, pGroup ),
-	DEFINE_VPHYSPTR( vphysics_save_cphysicsconstraint_t, pObjReference ),
-	DEFINE_VPHYSPTR( vphysics_save_cphysicsconstraint_t, pObjAttached ),
+	DEFINE_FIELD( constraintType,		FIELD_INTEGER ),
+	DEFINE_VPHYSPTR( pGroup ),
+	DEFINE_VPHYSPTR( pObjReference ),
+	DEFINE_VPHYSPTR( pObjAttached ),
 END_DATADESC()
 
 struct vphysics_save_constraintbreakable_t : public constraint_breakableparams_t
@@ -250,10 +251,10 @@ struct vphysics_save_constraintbreakable_t : public constraint_breakableparams_t
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_constraintbreakable_t )
-	DEFINE_FIELD( vphysics_save_constraintbreakable_t,		strength,		FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_constraintbreakable_t,		forceLimit,		FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_constraintbreakable_t,		torqueLimit,		FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_constraintbreakable_t,		isActive,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( strength,		FIELD_FLOAT ),
+	DEFINE_FIELD( forceLimit,		FIELD_FLOAT ),
+	DEFINE_FIELD( torqueLimit,		FIELD_FLOAT ),
+	DEFINE_FIELD( isActive,		FIELD_BOOLEAN ),
 END_DATADESC()
 
 struct vphysics_save_constraintaxislimit_t : public constraint_axislimit_t
@@ -262,10 +263,10 @@ struct vphysics_save_constraintaxislimit_t : public constraint_axislimit_t
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_constraintaxislimit_t )
-	DEFINE_FIELD( vphysics_save_constraintaxislimit_t,		minRotation,		FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_constraintaxislimit_t,		maxRotation,		FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_constraintaxislimit_t,		angularVelocity,		FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_constraintaxislimit_t,		torque,		FIELD_FLOAT ),
+	DEFINE_FIELD( minRotation,		FIELD_FLOAT ),
+	DEFINE_FIELD( maxRotation,		FIELD_FLOAT ),
+	DEFINE_FIELD( angularVelocity,		FIELD_FLOAT ),
+	DEFINE_FIELD( torque,		FIELD_FLOAT ),
 END_DATADESC()
 
 struct vphysics_save_constraintfixed_t : public constraint_fixedparams_t
@@ -274,8 +275,8 @@ struct vphysics_save_constraintfixed_t : public constraint_fixedparams_t
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_constraintfixed_t )
-	DEFINE_AUTO_ARRAY2D( vphysics_save_constraintfixed_t, attachedRefXform, FIELD_FLOAT ),
-	DEFINE_EMBEDDED_OVERRIDE( vphysics_save_constraintfixed_t, constraint, vphysics_save_constraintbreakable_t ),
+	DEFINE_AUTO_ARRAY2D( attachedRefXform, FIELD_FLOAT ),
+	DEFINE_EMBEDDED_OVERRIDE( constraint, vphysics_save_constraintbreakable_t ),
 END_DATADESC()
 
 struct vphysics_save_constrainthinge_t : public constraint_hingeparams_t
@@ -284,10 +285,10 @@ struct vphysics_save_constrainthinge_t : public constraint_hingeparams_t
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_constrainthinge_t )
-	DEFINE_FIELD( vphysics_save_constrainthinge_t, worldPosition, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( vphysics_save_constrainthinge_t, worldAxisDirection, FIELD_VECTOR ),
-	DEFINE_EMBEDDED_OVERRIDE( vphysics_save_constrainthinge_t, constraint, vphysics_save_constraintbreakable_t ),
-	DEFINE_EMBEDDED_OVERRIDE( vphysics_save_constrainthinge_t, hingeAxis, vphysics_save_constraintaxislimit_t ),
+	DEFINE_FIELD( worldPosition, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( worldAxisDirection, FIELD_VECTOR ),
+	DEFINE_EMBEDDED_OVERRIDE( constraint, vphysics_save_constraintbreakable_t ),
+	DEFINE_EMBEDDED_OVERRIDE( hingeAxis, vphysics_save_constraintaxislimit_t ),
 END_DATADESC()
 
 struct vphysics_save_constraintsliding_t : public constraint_slidingparams_t
@@ -296,12 +297,12 @@ struct vphysics_save_constraintsliding_t : public constraint_slidingparams_t
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_constraintsliding_t )
-	DEFINE_AUTO_ARRAY2D( vphysics_save_constraintsliding_t, attachedRefXform, FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_constraintsliding_t, slideAxisRef, FIELD_VECTOR ),
-	DEFINE_FIELD( vphysics_save_constraintsliding_t, limitMin, FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_constraintsliding_t, limitMax, FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_constraintsliding_t, friction, FIELD_FLOAT ),
-	DEFINE_EMBEDDED_OVERRIDE( vphysics_save_constraintsliding_t, constraint, vphysics_save_constraintbreakable_t ),
+	DEFINE_AUTO_ARRAY2D( attachedRefXform, FIELD_FLOAT ),
+	DEFINE_FIELD( slideAxisRef, FIELD_VECTOR ),
+	DEFINE_FIELD( limitMin, FIELD_FLOAT ),
+	DEFINE_FIELD( limitMax, FIELD_FLOAT ),
+	DEFINE_FIELD( friction, FIELD_FLOAT ),
+	DEFINE_EMBEDDED_OVERRIDE( constraint, vphysics_save_constraintbreakable_t ),
 END_DATADESC()
 
 struct vphysics_save_constraintpulley_t : public constraint_pulleyparams_t
@@ -310,12 +311,12 @@ struct vphysics_save_constraintpulley_t : public constraint_pulleyparams_t
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_constraintpulley_t )
-	DEFINE_AUTO_ARRAY( vphysics_save_constraintpulley_t, pulleyPosition, FIELD_POSITION_VECTOR ),
-	DEFINE_AUTO_ARRAY( vphysics_save_constraintpulley_t, objectPosition, FIELD_VECTOR ),
-	DEFINE_FIELD( vphysics_save_constraintpulley_t, totalLength, FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_constraintpulley_t, gearRatio, FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_constraintpulley_t, isRigid, FIELD_BOOLEAN ),
-	DEFINE_EMBEDDED_OVERRIDE( vphysics_save_constraintpulley_t, constraint, vphysics_save_constraintbreakable_t ),
+	DEFINE_AUTO_ARRAY( pulleyPosition, FIELD_POSITION_VECTOR ),
+	DEFINE_AUTO_ARRAY( objectPosition, FIELD_VECTOR ),
+	DEFINE_FIELD( totalLength, FIELD_FLOAT ),
+	DEFINE_FIELD( gearRatio, FIELD_FLOAT ),
+	DEFINE_FIELD( isRigid, FIELD_BOOLEAN ),
+	DEFINE_EMBEDDED_OVERRIDE( constraint, vphysics_save_constraintbreakable_t ),
 END_DATADESC()
 
 struct vphysics_save_constraintlength_t : public constraint_lengthparams_t
@@ -324,10 +325,10 @@ struct vphysics_save_constraintlength_t : public constraint_lengthparams_t
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_constraintlength_t )
-	DEFINE_AUTO_ARRAY( vphysics_save_constraintlength_t, objectPosition, FIELD_VECTOR ),
-	DEFINE_FIELD( vphysics_save_constraintlength_t, totalLength, FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_constraintlength_t, isRigid, FIELD_BOOLEAN ),
-	DEFINE_EMBEDDED_OVERRIDE( vphysics_save_constraintlength_t, constraint, vphysics_save_constraintbreakable_t ),
+	DEFINE_AUTO_ARRAY( objectPosition, FIELD_VECTOR ),
+	DEFINE_FIELD( totalLength, FIELD_FLOAT ),
+	DEFINE_FIELD( isRigid, FIELD_BOOLEAN ),
+	DEFINE_EMBEDDED_OVERRIDE( constraint, vphysics_save_constraintbreakable_t ),
 END_DATADESC()
 
 struct vphysics_save_constraintballsocket_t : public constraint_ballsocketparams_t
@@ -336,8 +337,8 @@ struct vphysics_save_constraintballsocket_t : public constraint_ballsocketparams
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_constraintballsocket_t )
-	DEFINE_AUTO_ARRAY( vphysics_save_constraintballsocket_t, constraintPosition, FIELD_VECTOR ),
-	DEFINE_EMBEDDED_OVERRIDE( vphysics_save_constraintballsocket_t, constraint, vphysics_save_constraintbreakable_t ),
+	DEFINE_AUTO_ARRAY( constraintPosition, FIELD_VECTOR ),
+	DEFINE_EMBEDDED_OVERRIDE( constraint, vphysics_save_constraintbreakable_t ),
 END_DATADESC()
 
 struct vphysics_save_constraintragdoll_t : public constraint_ragdollparams_t
@@ -346,11 +347,11 @@ struct vphysics_save_constraintragdoll_t : public constraint_ragdollparams_t
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_constraintragdoll_t )
-	DEFINE_AUTO_ARRAY2D( vphysics_save_constraintragdoll_t, constraintToReference, FIELD_FLOAT ),
-	DEFINE_AUTO_ARRAY2D( vphysics_save_constraintragdoll_t, constraintToAttached, FIELD_FLOAT ),
-	DEFINE_EMBEDDED_OVERRIDE( vphysics_save_constraintragdoll_t, axes[0], vphysics_save_constraintaxislimit_t ),
-	DEFINE_EMBEDDED_OVERRIDE( vphysics_save_constraintragdoll_t, axes[1], vphysics_save_constraintaxislimit_t ),
-	DEFINE_EMBEDDED_OVERRIDE( vphysics_save_constraintragdoll_t, axes[2], vphysics_save_constraintaxislimit_t ),
+	DEFINE_AUTO_ARRAY2D( constraintToReference, FIELD_FLOAT ),
+	DEFINE_AUTO_ARRAY2D( constraintToAttached, FIELD_FLOAT ),
+	DEFINE_EMBEDDED_OVERRIDE( axes[0], vphysics_save_constraintaxislimit_t ),
+	DEFINE_EMBEDDED_OVERRIDE( axes[1], vphysics_save_constraintaxislimit_t ),
+	DEFINE_EMBEDDED_OVERRIDE( axes[2], vphysics_save_constraintaxislimit_t ),
 END_DATADESC()
 
 struct vphysics_save_constraint_t

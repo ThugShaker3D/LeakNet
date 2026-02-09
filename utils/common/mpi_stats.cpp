@@ -7,7 +7,7 @@
 
 // Nasty headers!
 #include "MySqlDatabase.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vmpi.h"
 #include "vmpi_dispatch.h"
 #include "mpi_stats.h"
@@ -553,7 +553,7 @@ void GetDBInfo( const char *pDBInfoFilename, CDBInfo *pInfo )
 	// Look for the info file in the same directory as the exe.
 	char dbInfoFilename[512];
 	Q_strncpy( dbInfoFilename, baseExeFilename, sizeof( dbInfoFilename ) );
-	StripFilename( dbInfoFilename );
+	Q_StripFilename( dbInfoFilename );
 
 	if ( dbInfoFilename[0] == 0 )
 		Q_strncpy( dbInfoFilename, ".", sizeof( dbInfoFilename ) );

@@ -37,10 +37,10 @@
 #include "pixelwriter.h"
 #include "itextureinternal.h"
 #include "tier0/fasttimer.h"
-#include "vmatrix.h"
-#include "vstdlib/strtools.h"
+#include "mathlib/vmatrix.h"
+#include "tier1/strtools.h"
 #include "tier0/vprof.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "icvar.h"
 #include "stdshaders/common_hlsl_cpp_consts.h" // hack hack hack!
 #include "vstdlib/icommandline.h"
@@ -577,23 +577,9 @@ static void *GetICVar()
 }
 EXPOSE_INTERFACE_FN( GetICVar, ICVar, VENGINE_CVAR_INTERFACE_VERSION );
 
-
-static void FixSlashes( char *str )
-{
-	while( *str )
-	{
-		if( *str == '\\' )
-		{
-			*str = '/';
-		}
-		str++;
-	}
-}
-
 //-----------------------------------------------------------------------------
 // Accessor to get at the material system
 //-----------------------------------------------------------------------------
-
 IMaterialSystemInternal* MaterialSystem()
 {
 	return &g_MaterialSystem;
@@ -1637,7 +1623,7 @@ IMaterial* CMaterialSystem::FindMaterial( char const *pMaterialName, bool *pFoun
 	char *pTemp = (char*)_alloca( len );
 	strcpy( pTemp, pMaterialName );
 	Q_strlower( pTemp );
-	FixSlashes( pTemp );
+	V_FixSlashes( pTemp );
 	Assert( len == strlen( pTemp ) + 1 );
 
 	MaterialLookup_t lookup;
@@ -1662,7 +1648,7 @@ IMaterial* CMaterialSystem::FindMaterial( char const *pMaterialName, bool *pFoun
 			strcat( vmtName, ".vmt" );
 		}
 		Q_strlower( vmtName );
-		FixSlashes( vmtName );
+		V_FixSlashes( vmtName );
 		Assert( len >= (int)strlen( vmtName ) + 1 );
 		
 		if( g_pFileSystem->GetFileTime( vmtName ) )

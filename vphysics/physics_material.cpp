@@ -7,7 +7,7 @@
 #include "ivp_material.hxx"
 #include "utlsymbol.h"
 #include "commonmacros.h"
-#include "vstdlib/strtools.h" 
+#include "tier1/strtools.h"
 #include "vcollide_parse_private.h"
 
 static int Limit( int value, int low, int high )

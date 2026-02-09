@@ -106,12 +106,12 @@ PRECACHE_WEAPON_REGISTER(weapon_binoculars);
 //---------------------------------------------------------
 BEGIN_DATADESC( CWeaponBinoculars )
 
-	DEFINE_FIELD( CWeaponBinoculars, m_NextCacheTime, FIELD_TIME ),
-	DEFINE_SOUNDPATCH( CWeaponBinoculars, m_pSoundSignal ),
-	DEFINE_SOUNDPATCH( CWeaponBinoculars, m_pSoundStatic ),
-	DEFINE_FIELD( CWeaponBinoculars, m_fNextZoom, FIELD_FLOAT ),
-	DEFINE_FIELD( CWeaponBinoculars, m_nZoomLevel, FIELD_INTEGER ),
-	DEFINE_ARRAY( CWeaponBinoculars, m_hSources, FIELD_EHANDLE, BINOCULARS_MAXSOURCES ),
+	DEFINE_FIELD( m_NextCacheTime, FIELD_TIME ),
+	DEFINE_SOUNDPATCH( m_pSoundSignal ),
+	DEFINE_SOUNDPATCH( m_pSoundStatic ),
+	DEFINE_FIELD( m_fNextZoom, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nZoomLevel, FIELD_INTEGER ),
+	DEFINE_ARRAY( m_hSources, FIELD_EHANDLE, BINOCULARS_MAXSOURCES ),
 
 END_DATADESC()
 

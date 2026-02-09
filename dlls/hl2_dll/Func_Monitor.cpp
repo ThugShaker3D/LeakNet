@@ -11,11 +11,11 @@
 
 BEGIN_DATADESC( CFuncMonitor )
 
-	DEFINE_FIELD( CFuncMonitor, m_TargetIndex, FIELD_INTEGER ),
-	DEFINE_FIELD( CFuncMonitor, m_pCamera, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_TargetIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( m_pCamera, FIELD_CLASSPTR ),
 
 	// Outputs
-	DEFINE_INPUTFUNC( CFuncMonitor, FIELD_STRING, "SetCamera", InputSetCamera ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SetCamera", InputSetCamera ),
 
 END_DATADESC()
 

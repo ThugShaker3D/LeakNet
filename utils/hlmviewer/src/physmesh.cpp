@@ -3,12 +3,12 @@
 #include "phyfile.h"
 #include "physdll.h"
 #include "physmesh.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include <stddef.h>
 #include "utlvector.h"
 #include "commonmacros.h"
 #include "studiomodel.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "bone_setup.h"
 
 int FindPhysprop( const char *pPropname );
@@ -94,16 +94,18 @@ IStudioPhysics *LoadPhysics( studiohdr_t *pstudiohdr, const char *pFilename )
 void CStudioPhysics::Load( studiohdr_t *pstudiohdr, const char *pFilename )
 {
 	char phyName[512];
-	SetExtension( phyName, pFilename, ".PHY" );
-	FILE *fp = fopen( phyName, "rb" );
+	V_strcpy_safe( phyName, pFilename );
 
+	Q_SetExtension( phyName, ".phy", sizeof( phyName ) );
+
+	FILE *fp = fopen( phyName, "rb" );
 	if ( !fp )
 		return;
 
 	CmdLib_InitFileSystem( pFilename, true );
 	char dirname[512];
 	strcpy( dirname, basegamedir );
-	StripLastDir( dirname );
+	V_StripLastDir( dirname, sizeof( dirname ) );
 
 	strcat( dirname, "VPHYSICS.DLL" );
 	PhysicsDLLPath( dirname );
@@ -227,7 +229,7 @@ public:
 		}
 		else
 		{
-			printf("Bad key %s!!\n");
+			printf("Bad key %s!!\n", pKey);
 		}
 	}
 	virtual void SetDefaults( void *pCustom )

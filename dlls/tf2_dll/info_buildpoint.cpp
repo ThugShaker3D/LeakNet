@@ -19,7 +19,7 @@ const int SF_BUILDPOINT_ALLOW_VEHICLES		= 0x02;	// Allow all vehicles to be buil
 BEGIN_DATADESC( CInfoBuildPoint )
 
 	// keys 
-	DEFINE_KEYFIELD_NOT_SAVED( CInfoBuildPoint, m_iszAllowedObject, FIELD_STRING, "AllowedObject" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_iszAllowedObject, FIELD_STRING, "AllowedObject" ),
 
 END_DATADESC()
 

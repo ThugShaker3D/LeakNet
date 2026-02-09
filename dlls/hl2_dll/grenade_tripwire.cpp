@@ -30,19 +30,19 @@ LINK_ENTITY_TO_CLASS( npc_tripwire, CTripwireGrenade );
 
 BEGIN_DATADESC( CTripwireGrenade )
 
-	DEFINE_FIELD( CTripwireGrenade, m_flPowerUp,		FIELD_TIME ),
-	DEFINE_FIELD( CTripwireGrenade, m_nMissileCount,	FIELD_INTEGER ),
-	DEFINE_FIELD( CTripwireGrenade, m_vecDir,			FIELD_VECTOR ),
-	DEFINE_FIELD( CTripwireGrenade, m_vTargetPos,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CTripwireGrenade, m_vTargetOffset,	FIELD_VECTOR ),
-	DEFINE_FIELD( CTripwireGrenade, m_pRope,			FIELD_CLASSPTR ),
-	DEFINE_FIELD( CTripwireGrenade, m_pHook,			FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_flPowerUp,		FIELD_TIME ),
+	DEFINE_FIELD( m_nMissileCount,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecDir,			FIELD_VECTOR ),
+	DEFINE_FIELD( m_vTargetPos,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vTargetOffset,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_pRope,			FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pHook,			FIELD_CLASSPTR ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CTripwireGrenade, WarningThink ),
-	DEFINE_FUNCTION( CTripwireGrenade, PowerupThink ),
-	DEFINE_FUNCTION( CTripwireGrenade, RopeBreakThink ),
-	DEFINE_FUNCTION( CTripwireGrenade, FireThink ),
+	DEFINE_FUNCTION( WarningThink ),
+	DEFINE_FUNCTION( PowerupThink ),
+	DEFINE_FUNCTION( RopeBreakThink ),
+	DEFINE_FUNCTION( FireThink ),
 
 END_DATADESC()
 
@@ -328,8 +328,8 @@ LINK_ENTITY_TO_CLASS( tripwire_hook, CTripwireHook );
 //---------------------------------------------------------
 BEGIN_DATADESC( CTripwireHook )
 
-	DEFINE_FIELD( CTripwireHook, m_hGrenade, FIELD_EHANDLE ),
-	DEFINE_FIELD( CTripwireHook, m_bAttached, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hGrenade, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_bAttached, FIELD_BOOLEAN ),
 
 END_DATADESC()
 

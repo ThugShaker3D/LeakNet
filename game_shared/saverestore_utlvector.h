@@ -220,7 +220,7 @@ public:
 
 //-------------------------------------
 
-#define DEFINE_UTLVECTOR(type,name,fieldtype) \
-	{ FIELD_CUSTOM, #name, { offsetof(type,name), 0 }, 1, FTYPEDESC_SAVE, NULL, CDataopsInstantiator<fieldtype>::GetDataOps(&(((type *)0)->name)), NULL }
+#define DEFINE_UTLVECTOR(name,fieldtype) \
+	{ FIELD_CUSTOM, #name, { offsetof(classNameTypedef,name), 0 }, 1, FTYPEDESC_SAVE, NULL, CDataopsInstantiator<fieldtype>::GetDataOps(&(((classNameTypedef *)0)->name)), NULL }
 	
 #endif // SAVERESTORE_UTLVECTOR_H

@@ -26,6 +26,10 @@
 #define DLLExtTokenPaste2(x) DLLExtTokenPaste(x)
 #define DLL_EXT_STRING DLLExtTokenPaste2( _DLL_EXT )
 
+#include "annotations.h"
+
+#include "wchartypes.h"
+
 // need this for _alloca
 #include <malloc.h>
 
@@ -179,9 +183,9 @@ typedef void *HINSTANCE;
 
 // Used to step into the debugger
 #if defined( _WIN32 )
-#define  DebuggerBreak()  __debugbreak() //__asm { int 3 }
+#define  DebuggerBreak()  __debugbreak()
 #elif defined( _LINUX )
-#define  DebuggerBreak()  raise( SIGTRAP ) //__asm__ __volatile__( "int $3;" );
+#define  DebuggerBreak()  raise( SIGTRAP )
 #endif // _LINUX
 
 
@@ -192,6 +196,27 @@ typedef void *HINSTANCE;
 	#else
 		#define EXPORT	/* */
 	#endif
+#endif
+
+#if defined(_MSC_VER)
+#define SELECTANY __declspec(selectany)
+#define RESTRICT __restrict
+#define RESTRICT_FUNC __declspec(restrict)
+#define FMTFUNCTION( a, b )
+#elif defined(GNUC)
+#define SELECTANY __attribute__((weak))
+#if defined(LINUX) && !defined(DEDICATED)
+#define RESTRICT
+#else
+#define RESTRICT __restrict
+#endif
+#define RESTRICT_FUNC
+#define FMTFUNCTION( fmtargnumber, firstvarargnumber ) __attribute__ (( format( __printf__, fmtargnumber, firstvarargnumber )))
+#else
+#define SELECTANY static
+#define RESTRICT
+#define RESTRICT_FUNC
+#define FMTFUNCTION( a, b )
 #endif
 
 #ifdef _WIN32

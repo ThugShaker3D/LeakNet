@@ -39,12 +39,12 @@ LINK_ENTITY_TO_CLASS( env_fade, CEnvFade );
 
 BEGIN_DATADESC( CEnvFade )
 
-	DEFINE_KEYFIELD( CEnvFade, m_Duration, FIELD_FLOAT, "duration" ),
-	DEFINE_KEYFIELD( CEnvFade, m_HoldTime, FIELD_FLOAT, "holdtime" ),
+	DEFINE_KEYFIELD( m_Duration, FIELD_FLOAT, "duration" ),
+	DEFINE_KEYFIELD( m_HoldTime, FIELD_FLOAT, "holdtime" ),
 
-	DEFINE_INPUTFUNC( CEnvFade, FIELD_VOID, "Fade", InputFade ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Fade", InputFade ),
 
-	DEFINE_OUTPUT( CEnvFade, m_OnBeginFade, "OnBeginFade"),
+	DEFINE_OUTPUT( m_OnBeginFade, "OnBeginFade"),
 
 END_DATADESC()
 

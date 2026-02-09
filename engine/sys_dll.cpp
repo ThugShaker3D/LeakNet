@@ -173,7 +173,7 @@ void Sys_mkdir ( const char *path )
 //			*basename - 
 // Output : char *Sys_FindFirst
 //-----------------------------------------------------------------------------
-const char *Sys_FindFirst (const char *path, char *basename)
+const char *Sys_FindFirst (const char *path, char *basename, int maxlen)
 {
 	if (g_hfind != FILESYSTEM_INVALID_FIND_HANDLE)
 	{
@@ -184,7 +184,7 @@ const char *Sys_FindFirst (const char *path, char *basename)
 	const char* psz = g_pFileSystem->FindFirst(path, &g_hfind);
 	if (basename && psz)
 	{
-		COM_FileBase(psz, basename);
+		Q_FileBase(psz, basename, maxlen);
 	}
 
 	return psz;
@@ -195,12 +195,12 @@ const char *Sys_FindFirst (const char *path, char *basename)
 // Input  : *basename - 
 // Output : char *Sys_FindNext
 //-----------------------------------------------------------------------------
-const char* Sys_FindNext (char *basename)
+const char* Sys_FindNext (char *basename, int maxlen)
 {
 	const char *psz = g_pFileSystem->FindNext(g_hfind);
 	if ( basename && psz )
 	{
-		COM_FileBase(psz, basename);
+		Q_FileBase(psz, basename, maxlen);
 	}
 
 	return psz;
@@ -870,6 +870,49 @@ void DLL_SetModKey( modinfo_t *pinfo, char *pkey, char *pvalue )
 	}
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: Parse liblist.gam to get current game name
+//-----------------------------------------------------------------------------
+void GetWindowNameFromGameDir( char *output, int outputBufferSize )
+{
+	FileHandle_t hLiblist = g_pFileSystem->Open( "scripts/" GAME_LIST_FILE, "rt" );
+
+	if( hLiblist )
+	{
+		char line[ 512 ];
+
+		while( !g_pFileSystem->EndOfFile( hLiblist ) )
+		{
+			*line = '\0';
+			g_pFileSystem->ReadLine( line, sizeof( line ) - 1, hLiblist );
+
+			if( !strnicmp( line, "game", 4 ) )
+			{
+				char *pszStart = strchr( line, '"' );
+
+				if( pszStart )
+				{
+					char *pszEnd = strchr( pszStart + 1, '"' );
+
+					if( pszEnd )
+					{
+						int uiLength = (pszEnd - pszStart);
+
+						if( ( uiLength - 1 ) < outputBufferSize )
+						{
+							strncpy( output, pszStart + 1, uiLength - 1 );
+							output[ uiLength - 1 ] = '\0';
+						}
+					}
+				}
+				break;
+			}
+		}
+
+		g_pFileSystem->Close( hLiblist );
+	}
+}
+
 //
 // Scan DLL directory, load all DLLs that conform to spec.
 //
@@ -1154,14 +1197,14 @@ void Sys_CreateFileAssociations( int count, FileAssociationInfo *list )
 	char appname[ 512 ];
 
 	GetModuleFileName( 0, appname, sizeof( appname ) );
-	COM_FixSlashes( appname );
+	V_FixSlashes( appname );
 	Q_strlower( appname );
 
 	char quoted_appname_with_arg[ 512 ];
 	Q_snprintf( quoted_appname_with_arg, sizeof( quoted_appname_with_arg ), "\"%s\" \"%%1\"", appname );
 	char base_exe_name[ 256 ];
-	COM_FileBase( appname, base_exe_name );
-	COM_DefaultExtension( base_exe_name, ".exe", sizeof( base_exe_name ) );
+	Q_FileBase( appname, base_exe_name, sizeof( base_exe_name ) );
+	Q_DefaultExtension( base_exe_name, ".exe", sizeof( base_exe_name ) );
 
 	// HKEY_CLASSES_ROOT/LeakNet.Source/shell/open/command == "u:\tf2\hl2.exe" "%1" quoted
 	Sys_SetRegKeyValueUnderRoot( HKEY_CLASSES_ROOT, va( "%s\\shell\\open\\command", SOURCE_ENGINE_APP_CLASS ), "", quoted_appname_with_arg );

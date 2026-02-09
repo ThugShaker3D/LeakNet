@@ -48,7 +48,7 @@
 #include "choiceproperties.h"
 #include "choreoscene.h"
 #include "choreoactor.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "InputProperties.h"
 #include "GestureTool.h"
 #include "SoundEmitterSystemBase.h"
@@ -1477,9 +1477,8 @@ int MDLViewer::handleEvent (mxEvent *event)
 					if ( filename && filename[ 0 ] )
 					{
 						char classfile[ 512 ];
-						strcpy( classfile, filename );
-						StripExtension( classfile );
-						DefaultExtension( classfile, ".txt" );
+						Q_StripExtension( filename, classfile, sizeof( classfile ) );
+						Q_DefaultExtension( classfile, ".txt", sizeof( classfile ) );
 						
 						expressions->CreateNewClass( classfile );
 					}

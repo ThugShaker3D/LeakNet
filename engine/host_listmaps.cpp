@@ -240,7 +240,7 @@ void CMapListManager::RefreshList( void )
 	// Search the directory structure.
 	char mapwild[MAX_QPATH];
 	strcpy(mapwild,"maps/*.bsp");
-	char const *findfn = Sys_FindFirst( mapwild, NULL );
+	char const *findfn = Sys_FindFirst( mapwild, NULL, 0 );
 	while ( findfn )
 	{
 		char sz[ MAX_QPATH ];
@@ -273,7 +273,7 @@ void CMapListManager::RefreshList( void )
 			}
 		}
 
-		findfn = Sys_FindNext( NULL );
+		findfn = Sys_FindNext( NULL, 0 );
 	}
 
 	Sys_FindClose();
@@ -337,7 +337,7 @@ void CMapListManager::BuildList( void )
 	// Search the directory structure.
 	char mapwild[MAX_QPATH];
 	strcpy(mapwild,"maps/*.bsp");
-	char const *findfn = Sys_FindFirst( mapwild, NULL );
+	char const *findfn = Sys_FindFirst( mapwild, NULL, 0 );
 	while ( findfn )
 	{
 		char sz[ MAX_QPATH ];
@@ -350,7 +350,7 @@ void CMapListManager::BuildList( void )
 		// Insert into dictionary
 		m_Items.Insert( sz, item );
 
-		findfn = Sys_FindNext( NULL );
+		findfn = Sys_FindNext( NULL, 0 );
 	}
 
 	Sys_FindClose();

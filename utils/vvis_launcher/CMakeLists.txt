@@ -5,7 +5,6 @@ BEGIN_SRC( VVIS_LAUNCHER_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.cpp" # Noprecomp?
 			"StdAfx.cpp" # Create precomp: stdafx.h
 			"vvis_launcher.cpp"
 		#}
@@ -17,7 +16,7 @@ BEGIN_SRC( VVIS_LAUNCHER_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"StdAfx.h"
 		#}
 	)
@@ -29,7 +28,6 @@ add_object(
 	PROPERTY_FOLDER "Utils//Executables"
 	INSTALL_DEST "${GAMEDIR}/bin"
 	INSTALL_OUTNAME "vvis"
-	EXCLUDE_LIB tier0
 	SOURCES ${VVIS_LAUNCHER_SOURCE_FILES} ${VVIS_LAUNCHER_HEADER_FILES}
 )
 

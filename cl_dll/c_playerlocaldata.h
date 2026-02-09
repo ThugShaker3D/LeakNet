@@ -13,7 +13,7 @@
 #endif
 
 #include "basetypes.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "playernet_vars.h"
 
 //-----------------------------------------------------------------------------

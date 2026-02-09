@@ -489,7 +489,7 @@ END_NETWORK_TABLE()
 BEGIN_PREDICTION_DATA( CBaseTFCombatWeapon )
 
 	// If true, reflect and weapon animations to all view models
-	DEFINE_PRED_FIELD( CBaseTFCombatWeapon , m_bReflectViewModelAnimations, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
-	DEFINE_FIELD( CBaseTFCombatWeapon , m_iLastReflectedActivity, FIELD_INTEGER )
+	DEFINE_PRED_FIELD( m_bReflectViewModelAnimations, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
+	DEFINE_FIELD( m_iLastReflectedActivity, FIELD_INTEGER )
 
 END_PREDICTION_DATA()

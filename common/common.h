@@ -22,7 +22,7 @@
 #include "basetypes.h"
 #include "filesystem.h"
 
-#include "vector.h" // @Note (toml 05-01-02): solely for definition of QAngle
+#include "mathlib/vector.h" // @Note (toml 05-01-02): solely for definition of QAngle
 
 #include "qlimits.h"
 
@@ -221,21 +221,11 @@ short MSG_ReadSBitShort( int numbits );
 int MSG_ReadSBitLong( int numbits );
 float MSG_ReadBitAngle( int numbits );
 
-#include "vstdlib/strtools.h"
-
-
-//============================================================================
-
-unsigned char COM_Nibble( char c );
-void COM_HexConvert( const char *pszInput, int nInputLength, unsigned char *pOutput );
-char *COM_BinPrintf( unsigned char *buf, int nLen );
-
-//============================================================================
+#include "tier1/strtools.h"
 
 extern	char		com_token[1024];
 extern	qboolean	com_eof;
 
-extern void COM_FileBase (const char *in, char *out);
 extern void COM_WriteFile (char *filename, void *data, int len);
 extern int COM_OpenFile( const char *filename, FileHandle_t* file );
 extern void COM_CloseFile( FileHandle_t hFile );
@@ -267,11 +257,8 @@ extern com_breaksets com_breakset;
 void COM_Init (void);
 void COM_Shutdown( void );
 void COM_ParseDirectoryFromCmd( const char *pCmdName, char *pDirName, const char *pDefault );
-void COM_StripTrailingSlash( char *ppath );
 
 char *COM_SkipPath (char *pathname);
-void COM_StripExtension ( const char *in, char *out, int outLen );
-void COM_DefaultExtension (char *path, const char *extension, int pathStringLength);
 
 // does a varargs printf into a temp buffer
 char	*va(char *format, ...);
@@ -299,7 +286,6 @@ byte* COM_LoadFile(const char *path, int usehunk, int *pLength);
 bool COM_DoesFileExist(const char *path);
 
 void COM_CopyFileChunk( FileHandle_t dst, FileHandle_t src, int nSize );
-void COM_FixSlashes( char *pname );
 
 void COM_ChangeGameDir( const char *pszGameDir );
 void COM_SetupLogDir( const char *mapname );

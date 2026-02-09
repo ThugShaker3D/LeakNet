@@ -174,15 +174,15 @@ LINK_ENTITY_TO_CLASS(func_healthcharger, CWallHealth);
 
 BEGIN_DATADESC( CWallHealth )
 
-	DEFINE_FIELD( CWallHealth, m_flNextCharge, FIELD_TIME),
-	DEFINE_FIELD( CWallHealth, m_iReactivate, FIELD_INTEGER),
-	DEFINE_FIELD( CWallHealth, m_iJuice, FIELD_INTEGER),
-	DEFINE_FIELD( CWallHealth, m_iOn, FIELD_INTEGER),
-	DEFINE_FIELD( CWallHealth, m_flSoundTime, FIELD_TIME),
+	DEFINE_FIELD( m_flNextCharge, FIELD_TIME),
+	DEFINE_FIELD( m_iReactivate, FIELD_INTEGER),
+	DEFINE_FIELD( m_iJuice, FIELD_INTEGER),
+	DEFINE_FIELD( m_iOn, FIELD_INTEGER),
+	DEFINE_FIELD( m_flSoundTime, FIELD_TIME),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CWallHealth, Off ),
-	DEFINE_FUNCTION( CWallHealth, Recharge ),
+	DEFINE_FUNCTION( Off ),
+	DEFINE_FUNCTION( Recharge ),
 
 END_DATADESC()
 

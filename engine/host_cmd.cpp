@@ -749,8 +749,8 @@ void Host_Tell_f(void)
 	if (Cmd_Argc () < 3)
 		return;
 
-	Q_strcpy(text, host_client->name);
-	Q_strcat(text, ": ");
+	Q_strncpy(text, host_client->name, sizeof(text));
+	Q_strncat(text, ": ", sizeof(text), COPY_ALL_CHARACTERS);
 
 	p = (char*)Cmd_Args();
 	if (!p)

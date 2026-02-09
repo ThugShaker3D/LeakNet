@@ -7,7 +7,7 @@
 
 #include "cbase.h"
 #include "effect_dispatch_data.h"
-#include "coordsize.h"
+#include "mathlib/coordsize.h"
 
 
 #ifdef CLIENT_DLL

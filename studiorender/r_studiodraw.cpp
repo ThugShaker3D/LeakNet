@@ -17,8 +17,8 @@
 #include "materialsystem/imaterialvar.h"
 #include "materialsystem/imaterial.h"
 #include "optimize.h"
-#include "mathlib.h"
-#include "vector.h"
+#include "mathlib/mathlib.h"
+#include "mathlib/vector.h"
 #include "studiostats.h"
 #include <malloc.h>
 #include <xmmintrin.h>

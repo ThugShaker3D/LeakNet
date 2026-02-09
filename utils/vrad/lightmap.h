@@ -20,7 +20,7 @@
 #define LIGHTMAP_H
 #pragma once
 
-#include "bumpvects.h"
+#include "mathlib/bumpvects.h"
 #include "bsplib.h"
 
 typedef struct

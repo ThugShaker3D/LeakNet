@@ -18,7 +18,7 @@ static ConVar	weapon_objectsapper_damage( "weapon_objectsapper_damage","50", FCV
 BEGIN_DATADESC( CGrenadeObjectSapper )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CGrenadeObjectSapper, SapperThink ),
+	DEFINE_FUNCTION( SapperThink ),
 
 END_DATADESC()
 

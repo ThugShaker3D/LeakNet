@@ -18,28 +18,28 @@
 
 BEGIN_DATADESC( CBaseNPCMaker )
 
-	DEFINE_KEYFIELD( CBaseNPCMaker, m_nMaxNumNPCs,			FIELD_INTEGER,	"MaxNPCCount" ),
-	DEFINE_KEYFIELD( CBaseNPCMaker, m_nMaxLiveChildren,		FIELD_INTEGER,	"MaxLiveChildren" ),
-	DEFINE_KEYFIELD( CBaseNPCMaker, m_flSpawnFrequency,		FIELD_FLOAT,	"SpawnFrequency" ),
-	DEFINE_KEYFIELD( CBaseNPCMaker, m_bDisabled,			FIELD_BOOLEAN,	"StartDisabled" ),
+	DEFINE_KEYFIELD( m_nMaxNumNPCs,			FIELD_INTEGER,	"MaxNPCCount" ),
+	DEFINE_KEYFIELD( m_nMaxLiveChildren,		FIELD_INTEGER,	"MaxLiveChildren" ),
+	DEFINE_KEYFIELD( m_flSpawnFrequency,		FIELD_FLOAT,	"SpawnFrequency" ),
+	DEFINE_KEYFIELD( m_bDisabled,			FIELD_BOOLEAN,	"StartDisabled" ),
 
-	DEFINE_FIELD(	CBaseNPCMaker,	m_nLiveChildren,		FIELD_INTEGER ),
-	DEFINE_FIELD(	CBaseNPCMaker,	m_flGround,				FIELD_FLOAT ),
+	DEFINE_FIELD(	m_nLiveChildren,		FIELD_INTEGER ),
+	DEFINE_FIELD(	m_flGround,				FIELD_FLOAT ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CBaseNPCMaker, FIELD_VOID,	"Spawn",	InputSpawnNPC ),
-	DEFINE_INPUTFUNC( CBaseNPCMaker, FIELD_VOID,	"Enable",	InputEnable ),
-	DEFINE_INPUTFUNC( CBaseNPCMaker, FIELD_VOID,	"Disable",	InputDisable ),
-	DEFINE_INPUTFUNC( CBaseNPCMaker, FIELD_VOID,	"Toggle",	InputToggle ),
-	DEFINE_INPUTFUNC( CBaseNPCMaker, FIELD_INTEGER, "SetMaxChildren", InputSetMaxChildren ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"Spawn",	InputSpawnNPC ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"Enable",	InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"Disable",	InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"Toggle",	InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetMaxChildren", InputSetMaxChildren ),
 
 	// Outputs
-	DEFINE_OUTPUT( CBaseNPCMaker, m_OnAllSpawned,		"OnAllSpawned" ),
-	DEFINE_OUTPUT( CBaseNPCMaker, m_OnAllSpawnedDead,	"OnAllSpawnedDead" ),
-	DEFINE_OUTPUT( CBaseNPCMaker, m_OnSpawnNPC,			"OnSpawnNPC" ),
+	DEFINE_OUTPUT( m_OnAllSpawned,		"OnAllSpawned" ),
+	DEFINE_OUTPUT( m_OnAllSpawnedDead,	"OnAllSpawnedDead" ),
+	DEFINE_OUTPUT( m_OnSpawnNPC,			"OnSpawnNPC" ),
 
 	// Function Pointers
-	DEFINE_THINKFUNC( CBaseNPCMaker, MakerThink ),
+	DEFINE_THINKFUNC( MakerThink ),
 
 END_DATADESC()
 
@@ -237,12 +237,12 @@ LINK_ENTITY_TO_CLASS( npc_maker, CNPCMaker );
 
 BEGIN_DATADESC( CNPCMaker )
 
-	DEFINE_KEYFIELD( CNPCMaker, m_iszNPCClassname,		FIELD_STRING,	"NPCType" ),
-	DEFINE_KEYFIELD( CNPCMaker, m_ChildTargetName,		FIELD_STRING,	"NPCTargetname" ),
-	DEFINE_KEYFIELD( CNPCMaker, m_SquadName,			FIELD_STRING,	"NPCSquadName" ),
-	DEFINE_KEYFIELD( CNPCMaker, m_spawnEquipment,		FIELD_STRING,	"additionalequipment" ),
-	DEFINE_KEYFIELD( CNPCMaker, m_strHintGroup,			FIELD_STRING,	"NPCHintGroup" ),
-	DEFINE_KEYFIELD( CNPCMaker, m_RelationshipString,	FIELD_STRING,	"Relationship" ),
+	DEFINE_KEYFIELD( m_iszNPCClassname,		FIELD_STRING,	"NPCType" ),
+	DEFINE_KEYFIELD( m_ChildTargetName,		FIELD_STRING,	"NPCTargetname" ),
+	DEFINE_KEYFIELD( m_SquadName,			FIELD_STRING,	"NPCSquadName" ),
+	DEFINE_KEYFIELD( m_spawnEquipment,		FIELD_STRING,	"additionalequipment" ),
+	DEFINE_KEYFIELD( m_strHintGroup,			FIELD_STRING,	"NPCHintGroup" ),
+	DEFINE_KEYFIELD( m_RelationshipString,	FIELD_STRING,	"Relationship" ),
 
 END_DATADESC()
 
@@ -380,12 +380,12 @@ LINK_ENTITY_TO_CLASS( npc_template_maker, CTemplateNPCMaker );
 
 BEGIN_DATADESC( CTemplateNPCMaker )
 
-	DEFINE_KEYFIELD( CTemplateNPCMaker, m_iszTemplateName, FIELD_STRING, "TemplateName" ),
-	DEFINE_KEYFIELD( CTemplateNPCMaker, m_flRadius, FIELD_FLOAT, "radius" ),
-	DEFINE_FIELD( CTemplateNPCMaker, m_iszTemplateData, FIELD_STRING ),
+	DEFINE_KEYFIELD( m_iszTemplateName, FIELD_STRING, "TemplateName" ),
+	DEFINE_KEYFIELD( m_flRadius, FIELD_FLOAT, "radius" ),
+	DEFINE_FIELD( m_iszTemplateData, FIELD_STRING ),
 
-	DEFINE_INPUTFUNC( CTemplateNPCMaker, FIELD_VOID, "SpawnNPCInRadius", InputSpawnInRadius ),
-	DEFINE_INPUTFUNC( CTemplateNPCMaker, FIELD_VOID, "SpawnNPCInLine", InputSpawnInLine ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SpawnNPCInRadius", InputSpawnInRadius ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SpawnNPCInLine", InputSpawnInLine ),
 
 END_DATADESC()
 

@@ -306,22 +306,11 @@ void COPTBuild::OnParmsVis()
 
 void COPTBuild::OnBrowseBspdir() 
 {
-	char szTmp[MAX_PATH];
+	CFolderPickerDialog dlg( NULL, OFN_HIDEREADONLY, this );
+	dlg.m_ofn.lpstrTitle = "Select BSP file directory";
 
-	BROWSEINFO bi;
-	memset(&bi, 0, sizeof bi);
-	bi.hwndOwner = m_hWnd;
-	bi.pszDisplayName = szTmp;
-	bi.lpszTitle = "Select BSP file directory";
-	bi.ulFlags = BIF_RETURNONLYFSDIRS;
-
-	LPITEMIDLIST idl = SHBrowseForFolder(&bi);
-
-	if(idl == NULL)
+	if(dlg.DoModal() == IDCANCEL)
 		return;
 
-	SHGetPathFromIDList(idl, szTmp);
-	CoTaskMemFree(idl);
-
-	m_cBSPDir.SetWindowText(szTmp);
+	m_cBSPDir.SetWindowText(dlg.GetPathName().GetString());
 }

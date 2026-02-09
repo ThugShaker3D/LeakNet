@@ -20,10 +20,10 @@ extern short		g_sModelIndexSmoke; // (in combatweapon.cpp) holds the index for t
 BEGIN_DATADESC( CCycler )
 
 	// Fields
-	DEFINE_FIELD( CCycler, m_animate, FIELD_INTEGER ),
+	DEFINE_FIELD( m_animate, FIELD_INTEGER ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CCycler, FIELD_INTEGER, "SetSequence", InputSetSequence ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetSequence", InputSetSequence ),
 
 END_DATADESC()
 
@@ -221,8 +221,8 @@ LINK_ENTITY_TO_CLASS( cycler_weapon, CWeaponCycler );
 //---------------------------------------------------------
 BEGIN_DATADESC( CWeaponCycler )
 
-	DEFINE_FIELD( CWeaponCycler, m_iszModel,	FIELD_STRING ),
-	DEFINE_FIELD( CWeaponCycler, m_iModel,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_iszModel,	FIELD_STRING ),
+	DEFINE_FIELD( m_iModel,		FIELD_INTEGER ),
 
 END_DATADESC()
 
@@ -322,8 +322,8 @@ public:
 
 BEGIN_DATADESC( CWreckage )
 
-	DEFINE_FIELD( CWreckage, m_flStartTime, FIELD_TIME ),
-	DEFINE_FIELD( CWreckage, m_flDieTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flStartTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flDieTime, FIELD_TIME ),
 
 END_DATADESC()
 
@@ -411,11 +411,11 @@ LINK_ENTITY_TO_CLASS( cycler_blender, CBlendingCycler );
 //---------------------------------------------------------
 BEGIN_DATADESC( CBlendingCycler )
 
-	DEFINE_FIELD( CBlendingCycler, m_iLowerBound,	FIELD_INTEGER ),
-	DEFINE_FIELD( CBlendingCycler, m_iUpperBound,	FIELD_INTEGER ),
-	DEFINE_FIELD( CBlendingCycler, m_iCurrent,		FIELD_INTEGER ),
-	DEFINE_FIELD( CBlendingCycler, m_iBlendspeed,	FIELD_INTEGER ),
-	DEFINE_FIELD( CBlendingCycler, m_iszSequence,	FIELD_STRING ),
+	DEFINE_FIELD( m_iLowerBound,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_iUpperBound,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_iCurrent,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_iBlendspeed,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_iszSequence,	FIELD_STRING ),
 
 END_DATADESC()
 

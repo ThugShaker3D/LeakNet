@@ -6,7 +6,7 @@
 //=============================================================================
 #include "cbase.h"
 #include "checksum_crc.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 //-----------------------------------------------------------------------------
 // Purpose: Helper class for resetting instance numbers, etc.

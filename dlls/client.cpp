@@ -34,7 +34,7 @@
 #include "ndebugoverlay.h"
 #include "engine/IEngineSound.h"
 #include <ctype.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "te_effect_dispatch.h"
 #include "globals.h"
 

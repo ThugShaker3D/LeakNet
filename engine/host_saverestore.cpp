@@ -247,9 +247,9 @@ int	SaveRestore_SaveGame( const char *pszSlot, const char *pszComment )
 
 BEGIN_SIMPLE_DATADESC( GAME_HEADER )
 
-	DEFINE_FIELD( GAME_HEADER, mapCount, FIELD_INTEGER ),
-	DEFINE_ARRAY( GAME_HEADER, mapName, FIELD_CHARACTER, 32 ),
-	DEFINE_ARRAY( GAME_HEADER, comment, FIELD_CHARACTER, 80 ),
+	DEFINE_FIELD( mapCount, FIELD_INTEGER ),
+	DEFINE_ARRAY( mapName, FIELD_CHARACTER, 32 ),
+	DEFINE_ARRAY( comment, FIELD_CHARACTER, 80 ),
 
 END_DATADESC()
 
@@ -262,34 +262,34 @@ END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC( SAVE_HEADER )
 
-//	DEFINE_FIELD( SAVE_HEADER, saveId, FIELD_INTEGER ),
-//	DEFINE_FIELD( SAVE_HEADER, version, FIELD_INTEGER ),
-	DEFINE_FIELD( SAVE_HEADER, skillLevel, FIELD_INTEGER ),
-	DEFINE_FIELD( SAVE_HEADER, connectionCount, FIELD_INTEGER ),
-	DEFINE_FIELD( SAVE_HEADER, lightStyleCount, FIELD_INTEGER ),
-	DEFINE_FIELD( SAVE_HEADER, time, FIELD_TIME ),
-	DEFINE_ARRAY( SAVE_HEADER, mapName, FIELD_CHARACTER, 32 ),
-	DEFINE_ARRAY( SAVE_HEADER, skyName, FIELD_CHARACTER, 32 ),
+//	DEFINE_FIELD( saveId, FIELD_INTEGER ),
+//	DEFINE_FIELD( version, FIELD_INTEGER ),
+	DEFINE_FIELD( skillLevel, FIELD_INTEGER ),
+	DEFINE_FIELD( connectionCount, FIELD_INTEGER ),
+	DEFINE_FIELD( lightStyleCount, FIELD_INTEGER ),
+	DEFINE_FIELD( time, FIELD_TIME ),
+	DEFINE_ARRAY( mapName, FIELD_CHARACTER, 32 ),
+	DEFINE_ARRAY( skyName, FIELD_CHARACTER, 32 ),
 
-//	DEFINE_FIELD( SAVE_HEADER, skyColor_r, FIELD_INTEGER ),
-//	DEFINE_FIELD( SAVE_HEADER, skyColor_g, FIELD_INTEGER ),
-//	DEFINE_FIELD( SAVE_HEADER, skyColor_b, FIELD_INTEGER ),
-//	DEFINE_FIELD( SAVE_HEADER, skyVec_x, FIELD_FLOAT ),
-//	DEFINE_FIELD( SAVE_HEADER, skyVec_y, FIELD_FLOAT ),
-//	DEFINE_FIELD( SAVE_HEADER, skyVec_z, FIELD_FLOAT ),
-//	DEFINE_ARRAY( SAVE_HEADER, comment, FIELD_CHARACTER, 80 ),
+//	DEFINE_FIELD( skyColor_r, FIELD_INTEGER ),
+//	DEFINE_FIELD( skyColor_g, FIELD_INTEGER ),
+//	DEFINE_FIELD( skyColor_b, FIELD_INTEGER ),
+//	DEFINE_FIELD( skyVec_x, FIELD_FLOAT ),
+//	DEFINE_FIELD( skyVec_y, FIELD_FLOAT ),
+//	DEFINE_FIELD( skyVec_z, FIELD_FLOAT ),
+//	DEFINE_ARRAY( comment, FIELD_CHARACTER, 80 ),
 END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC( levellist_t )
-	DEFINE_ARRAY( levellist_t, mapName, FIELD_CHARACTER, 32 ),
-	DEFINE_ARRAY( levellist_t, landmarkName, FIELD_CHARACTER, 32 ),
-	DEFINE_FIELD( levellist_t, pentLandmark, FIELD_EDICT ),
-	DEFINE_FIELD( levellist_t, vecLandmarkOrigin, FIELD_VECTOR ),
+	DEFINE_ARRAY( mapName, FIELD_CHARACTER, 32 ),
+	DEFINE_ARRAY( landmarkName, FIELD_CHARACTER, 32 ),
+	DEFINE_FIELD( pentLandmark, FIELD_EDICT ),
+	DEFINE_FIELD( vecLandmarkOrigin, FIELD_VECTOR ),
 END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC( SAVELIGHTSTYLE )
-	DEFINE_FIELD( SAVELIGHTSTYLE, index, FIELD_INTEGER ),
-	DEFINE_ARRAY( SAVELIGHTSTYLE, style, FIELD_CHARACTER, 64 ),
+	DEFINE_FIELD( index, FIELD_INTEGER ),
+	DEFINE_ARRAY( style, FIELD_CHARACTER, 64 ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------
@@ -308,7 +308,7 @@ const char *CSaveRestore::FindRecentSave( char *pNameBuf, int nameBufLen )
 	Q_snprintf( pNameBuf, nameBufLen, "%s*.sav", GetSaveDir() );
 	Q_snprintf( szPath, sizeof( szPath ), "%s", GetSaveDir() );
 
-	findfn = Sys_FindFirst(pNameBuf, basefilename);
+	findfn = Sys_FindFirst(pNameBuf, basefilename, sizeof(basefilename));
 	
 	found = 0;
 
@@ -334,7 +334,7 @@ const char *CSaveRestore::FindRecentSave( char *pNameBuf, int nameBufLen )
 		}
 
 		// Any more save files
-		findfn = Sys_FindNext( basefilename );
+		findfn = Sys_FindNext( basefilename, sizeof( basefilename ) );
 	}
 
 	Sys_FindClose();
@@ -371,7 +371,7 @@ void CSaveRestore::AgeSaveList( const char *pName, int count )
 
 
 	Q_snprintf( newName, sizeof( newName ), "%s%s%02d.sav", GetSaveDir(), pName, count );
-	COM_FixSlashes( newName );
+	V_FixSlashes( newName );
 	g_pFileSystem->RemoveFile( newName, "GAME" );
 
 	while ( count > 0 )
@@ -381,9 +381,9 @@ void CSaveRestore::AgeSaveList( const char *pName, int count )
 		else
 			Q_snprintf( oldName, sizeof( oldName ), "%s%s%02d.sav", GetSaveDir(), pName, count-1 );	// quick04.sav, etc.
 
-		COM_FixSlashes( oldName );
+		V_FixSlashes( oldName );
 		Q_snprintf( newName, sizeof( newName ), "%s%s%02d.sav", GetSaveDir(), pName, count );
-		COM_FixSlashes( newName );
+		V_FixSlashes( newName );
 
 		// Scroll the name list down (rename quick04.sav to quick05.sav)
 		g_pFileSystem->RenameFile( oldName, newName, "GAME" );
@@ -468,7 +468,7 @@ int CSaveRestore::SaveGameSlot( const char *pSaveName, const char *pSaveComment 
 	pSaveData = serverGameDLL->SaveInit( 0 );
 
 	Q_snprintf( hlPath, sizeof( hlPath ), "%s*.HL?", GetSaveDir() );
-	COM_FixSlashes( hlPath );
+	V_FixSlashes( hlPath );
 	gameHeader.mapCount = DirectoryCount( hlPath );
 	strcpy( gameHeader.mapName, sv.name );
 	strcpy( gameHeader.comment, pSaveComment );
@@ -492,8 +492,8 @@ int CSaveRestore::SaveGameSlot( const char *pSaveName, const char *pSaveComment 
 	pSaveData->Rewind( tokenSize );
 
 	Q_snprintf( name, sizeof( name ), "%s%s", GetSaveDir(), pSaveName );
-	COM_DefaultExtension( name, ".sav", sizeof( name ) );
-	COM_FixSlashes( name );
+	Q_DefaultExtension( name, ".sav", sizeof( name ) );
+	V_FixSlashes( name );
 	Con_DPrintf( "Saving game to %s...\n", name );
 	// Output to disk
 	if ( _stricmp(pSaveName, "quick") || _stricmp(pSaveName,"autosave") )
@@ -630,8 +630,8 @@ bool CSaveRestore::CalcSaveGameName( const char *pName, char *output, int output
 		return false;
 
 	Q_snprintf( output, outputStringLength, "%s%s", GetSaveDir(), pName );
-	COM_DefaultExtension( output, ".sav", outputStringLength );
-	COM_FixSlashes( output );
+	Q_DefaultExtension( output, ".sav", outputStringLength );
+	V_FixSlashes( output );
 
 	return true;
 }
@@ -742,7 +742,7 @@ FileHandle_t CSaveRestore::OpenGameStateSaveFile( void )
 	FileHandle_t	pFile;
 	
 	Q_snprintf( name, sizeof( name ), "%s%s.HL1", GetSaveDir(), sv.name);
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	COM_CreatePath( name );
 
 	pFile = g_pFileSystem->Open( name, "wb" );
@@ -880,7 +880,7 @@ CSaveRestoreData *CSaveRestore::SaveGameState( void )
 
 	char name[256];
 	Q_snprintf(name, sizeof( name ), "%s%s.HL2", GetSaveDir(), sv.name);
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	// Let the client see the server entity to id lookup tables, etc.
 	SaveClientState( pSaveData, name );
 
@@ -909,12 +909,12 @@ void CSaveRestore::Finish( CSaveRestoreData *save )
 
 BEGIN_SIMPLE_DATADESC( decallist_t )
 
-	DEFINE_FIELD( decallist_t, position, FIELD_POSITION_VECTOR ),
-	DEFINE_ARRAY( decallist_t, name, FIELD_CHARACTER, 128 ),
-	DEFINE_FIELD( decallist_t, entityIndex, FIELD_SHORT ),
-	//	DEFINE_FIELD( decallist_t, depth, FIELD_CHARACTER ),
-	DEFINE_FIELD( decallist_t, flags, FIELD_CHARACTER ),
-	DEFINE_FIELD( decallist_t, impactPlaneNormal, FIELD_VECTOR ),
+	DEFINE_FIELD( position, FIELD_POSITION_VECTOR ),
+	DEFINE_ARRAY( name, FIELD_CHARACTER, 128 ),
+	DEFINE_FIELD( entityIndex, FIELD_SHORT ),
+	//	DEFINE_FIELD( depth, FIELD_CHARACTER ),
+	DEFINE_FIELD( flags, FIELD_CHARACTER ),
+	DEFINE_FIELD( impactPlaneNormal, FIELD_VECTOR ),
 
 END_DATADESC()
 
@@ -1090,8 +1090,8 @@ void CSaveRestore::RestoreClientState( char const *fileName, bool adjacent )
 	pSaveData->Rebase();
 
 	char name[256];
-	COM_FileBase( fileName, name );
-	_strlwr( name );
+	Q_FileBase( fileName, name, sizeof( name ) );
+	Q_strlower( name );
 
 	RestoreLookupTable *table = FindOrAddRestoreLookupTable( name );
 
@@ -1130,7 +1130,7 @@ void CSaveRestore::RestoreAdjacenClientState( char const *map )
 	char name[256];
 
 	Q_snprintf( name, sizeof( name ), "%s%s.HL2", GetSaveDir(), map );
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	COM_CreatePath( name );
 
 // FIXME:  Need to get this working
@@ -1251,7 +1251,7 @@ CSaveRestoreData *CSaveRestore::LoadSaveData( const char *level )
 	FileHandle_t	pFile;
 
 	Q_snprintf( name, sizeof( name ), "%s%s.HL1", GetSaveDir(), level);
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	Con_Printf ("Loading game from %s...\n", name);
 
 	pFile = g_pFileSystem->Open( name, "rb" );
@@ -1375,7 +1375,7 @@ void CSaveRestore::EntityPatchWrite( CSaveRestoreData *pSaveData, const char *le
 	int				i, size;
 
 	Q_snprintf( name, sizeof( name ), "%s%s.HL3", GetSaveDir(), level);
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 
 	pFile = g_pFileSystem->Open( name, "wb" );
 	if ( pFile )
@@ -1410,7 +1410,7 @@ void CSaveRestore::EntityPatchRead( CSaveRestoreData *pSaveData, const char *lev
 	int				i, size, entityId;
 
 	Q_snprintf(name, sizeof( name ), "%s%s.HL3", GetSaveDir(), level);
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 
 	pFile = g_pFileSystem->Open( name, "rb" );
 	if ( pFile )
@@ -1482,8 +1482,8 @@ CSaveRestore::RestoreLookupTable *CSaveRestore::FindOrAddRestoreLookupTable( cha
 void CSaveRestore::BuildRestoredIndexTranslationTable( char const *mapname, CSaveRestoreData *pSaveData, bool verbose )
 {
 	char name[ 256 ];
-	COM_FileBase( mapname, name );
-	_strlwr( name );
+	Q_FileBase( mapname, name, sizeof( name ) );
+	Q_strlower( name );
 
 	// Build Translation Lookup
 	RestoreLookupTable *table = FindOrAddRestoreLookupTable( name );
@@ -1690,11 +1690,11 @@ void CSaveRestore::DirectoryCopy( const char *pPath, FileHandle_t pFile )
 	FileHandle_t	pCopy;
 	char			szName[MAX_OSPATH];
 
-	findfn = Sys_FindFirst(pPath, basefindfn);
+	findfn = Sys_FindFirst(pPath, basefindfn, sizeof(basefindfn));
 	while ( findfn )
 	{
 		Q_snprintf( szName, sizeof( szName ), "%s%s", GetSaveDir(), findfn );
-		COM_FixSlashes( szName );
+		V_FixSlashes( szName );
 		pCopy = g_pFileSystem->Open( szName, "rb" );
 		fileSize = FileSize( pCopy );
 		g_pFileSystem->Write( findfn, MAX_OSPATH, pFile );		// Filename can only be as long as a map name + extension
@@ -1703,7 +1703,7 @@ void CSaveRestore::DirectoryCopy( const char *pPath, FileHandle_t pFile )
 		g_pFileSystem->Close( pCopy );
 
 		// Any more save files?
-		findfn = Sys_FindNext( basefindfn );
+		findfn = Sys_FindNext( basefindfn, sizeof( basefindfn ) );
 	}
 
 	Sys_FindClose();
@@ -1725,7 +1725,7 @@ void CSaveRestore::DirectoryExtract( FileHandle_t pFile, int fileCount )
 		g_pFileSystem->Read( fileName, MAX_OSPATH, pFile );		// Filename can only be as long as a map name + extension
 		g_pFileSystem->Read( &fileSize, sizeof(int), pFile );
 		Q_snprintf( szName, sizeof( szName ), "%s%s", GetSaveDir(), fileName );
-		COM_FixSlashes( szName );
+		V_FixSlashes( szName );
 		pCopy = g_pFileSystem->Open( szName, "wb" );
 		FileCopy( pCopy, pFile, fileSize );
 		g_pFileSystem->Close( pCopy );
@@ -1744,13 +1744,13 @@ int CSaveRestore::DirectoryCount( const char *pPath )
 
 
 	count = 0;
-	findfn = Sys_FindFirst( pPath, NULL );
+	findfn = Sys_FindFirst( pPath, NULL, 0 );
 
 	while ( findfn != NULL )
 	{
 		count++;
 		// Any more save files
-		findfn = Sys_FindNext(NULL);
+		findfn = Sys_FindNext(NULL, 0);
 	}
 	Sys_FindClose();
 
@@ -1766,7 +1766,7 @@ void CSaveRestore::DirectoryClear( const char *pPath )
 	char const	*findfn;
 	char			szPath[ MAX_OSPATH ];
 
-	findfn = Sys_FindFirst( pPath, NULL );
+	findfn = Sys_FindFirst( pPath, NULL, 0 );
 
 	while ( findfn != NULL )
 	{
@@ -1776,7 +1776,7 @@ void CSaveRestore::DirectoryClear( const char *pPath )
 		g_pFileSystem->RemoveFile( szPath, "GAME" );
 
 		// Any more save files
-		findfn = Sys_FindNext(NULL);
+		findfn = Sys_FindNext(NULL, 0);
 	}
 	Sys_FindClose();
 }
@@ -1790,7 +1790,7 @@ void CSaveRestore::ClearSaveDir( void )
 	char			szName[MAX_OSPATH];
 
 	Q_snprintf(szName, sizeof( szName ), "%s", GetSaveDir() );
-	COM_FixSlashes( szName );
+	V_FixSlashes( szName );
 	// Create save directory if it doesn't exist
 	Sys_mkdir( szName );
 

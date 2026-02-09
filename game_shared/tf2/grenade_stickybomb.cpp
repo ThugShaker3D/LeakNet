@@ -42,7 +42,7 @@ private:
 BEGIN_DATADESC( CGrenadeStickyBomb )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CGrenadeStickyBomb, StickyTouch ),
+	DEFINE_FUNCTION( StickyTouch ),
 
 END_DATADESC()
 

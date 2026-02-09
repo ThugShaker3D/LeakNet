@@ -19,7 +19,7 @@
 #pragma once
 #endif
 
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "interface.h"
 #include "imovehelper.h"
 #include "const.h"

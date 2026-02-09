@@ -13,14 +13,9 @@ BEGIN_SRC( WORLDCRAFT_SOURCE_FILES "Source Files" )
 			"../public/ChunkFile.cpp" # Noprecomp?
 			"../public/collisionutils.cpp" # Noprecomp?
 			"../public/imageloader.cpp" # Noprecomp?
-			"../public/interface.cpp" # Noprecomp?
-			"../public/mathlib.cpp" # Noprecomp?
 			"../public/rope_physics.cpp" # Noprecomp?
 			"../public/simple_physics.cpp" # Noprecomp?
 			"../public/TGALoader.cpp" # Noprecomp?
-			"../public/TokenReader.cpp" # Noprecomp?
-			"../public/utlbuffer.cpp" # Noprecomp?
-			"../public/vmatrix.cpp" # Noprecomp?
 			"AngleBox.cpp"
 			"ArchDlg.cpp"
 			"AutoSelCombo.cpp"
@@ -226,7 +221,7 @@ BEGIN_SRC( WORLDCRAFT_HEADER_FILES "Header Files" )
 			"../public/basetypes.h"
 			"../public/bspfile.h"
 			"../public/bspflags.h"
-			"../public/bumpvects.h"
+			"../public/mathlib/bumpvects.h"
 			"../public/cache_user.h"
 			"../public/ChunkFile.h"
 			"../public/cmodel.h"
@@ -234,24 +229,24 @@ BEGIN_SRC( WORLDCRAFT_HEADER_FILES "Header Files" )
 			"../public/const.h"
 			"../public/filesystem.h"
 			"../public/imageloader.h"
-			"../public/interface.h"
-			"../public/mathlib.h"
+			"../public/tier1/interface.h"
+			"../public/mathlib/mathlib.h"
 			"../public/NTree.h"
 			"../public/plane.h"
 			"../public/s3_intrf.h"
 			"../public/studio.h"
 			"../public/tgaloader.h"
-			"../public/TokenReader.h"
-			"../public/utlbuffer.h"
-			"../public/utllinkedlist.h"
-			"../public/utlmemory.h"
-			"../public/utlrbtree.h"
-			"../public/utlvector.h"
-			"../public/vector.h"
-			"../public/vector2d.h"
-			"../public/vector4d.h"
-			"../public/vmatrix.h"
-			"../public/vplane.h"
+			"../public/tier1/TokenReader.h"
+			"../public/tier1/utlbuffer.h"
+			"../public/tier1/utllinkedlist.h"
+			"../public/tier1/utlmemory.h"
+			"../public/tier1/utlrbtree.h"
+			"../public/tier1/utlvector.h"
+			"../public/mathlib/vector.h"
+			"../public/mathlib/vector2d.h"
+			"../public/mathlib/vector4d.h"
+			"../public/mathlib/vmatrix.h"
+			"../public/mathlib/vplane.h"
 			"../public/wadtypes.h"
 			"../public/worldsize.h"
 			"ActiveItemList.h"
@@ -505,4 +500,6 @@ target_link_libraries(
 	"$<$<AND:$<CONFIG:Release>,${IS_WINDOWS}>:Libcmt>"
 	"$<$<AND:$<CONFIG:Debug>,${IS_WINDOWS}>:nafxcwd>"
 	"$<$<AND:$<CONFIG:Debug>,${IS_WINDOWS}>:Libcmtd>"
+
+	mathlib
 )

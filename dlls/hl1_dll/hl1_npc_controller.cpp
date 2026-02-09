@@ -223,13 +223,13 @@ LINK_ENTITY_TO_CLASS( monster_alien_controller, CNPC_Controller );
 
 BEGIN_DATADESC( CNPC_Controller )
 
-	DEFINE_ARRAY( CNPC_Controller, m_pBall, FIELD_CLASSPTR, 2 ),
-	DEFINE_ARRAY( CNPC_Controller, m_iBall, FIELD_INTEGER, 2 ),
-	DEFINE_ARRAY( CNPC_Controller, m_iBallTime, FIELD_TIME, 2 ),
-	DEFINE_ARRAY( CNPC_Controller, m_iBallCurrent, FIELD_INTEGER, 2 ),
-	DEFINE_FIELD( CNPC_Controller, m_vecEstVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_Controller, m_velocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_Controller, m_fInCombat, FIELD_BOOLEAN ),
+	DEFINE_ARRAY( m_pBall, FIELD_CLASSPTR, 2 ),
+	DEFINE_ARRAY( m_iBall, FIELD_INTEGER, 2 ),
+	DEFINE_ARRAY( m_iBallTime, FIELD_TIME, 2 ),
+	DEFINE_ARRAY( m_iBallCurrent, FIELD_INTEGER, 2 ),
+	DEFINE_FIELD( m_vecEstVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_velocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_fInCombat, FIELD_BOOLEAN ),
 
 END_DATADESC()
 
@@ -1070,9 +1070,9 @@ LINK_ENTITY_TO_CLASS( controller_head_ball, CNPC_ControllerHeadBall );
 
 BEGIN_DATADESC( CNPC_ControllerHeadBall )
 
-	DEFINE_THINKFUNC( CNPC_ControllerHeadBall, HuntThink ),
-	DEFINE_THINKFUNC( CNPC_ControllerHeadBall, KillThink ),
-	DEFINE_ENTITYFUNC( CNPC_ControllerHeadBall, BounceTouch ),
+	DEFINE_THINKFUNC( HuntThink ),
+	DEFINE_THINKFUNC( KillThink ),
+	DEFINE_ENTITYFUNC( BounceTouch ),
 
 END_DATADESC()
 
@@ -1225,8 +1225,8 @@ LINK_ENTITY_TO_CLASS( controller_energy_ball, CNPC_ControllerZapBall );
 
 BEGIN_DATADESC( CNPC_ControllerZapBall )
 
-	DEFINE_THINKFUNC( CNPC_ControllerZapBall, AnimateThink ),
-	DEFINE_ENTITYFUNC( CNPC_ControllerZapBall, ExplodeTouch ),
+	DEFINE_THINKFUNC( AnimateThink ),
+	DEFINE_ENTITYFUNC( ExplodeTouch ),
 
 END_DATADESC()
 

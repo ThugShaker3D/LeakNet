@@ -483,11 +483,13 @@ void CL_CheckForLogo( CRC32_t& crc )
 		return;
 	}
 
+	// Make hex string from our CRC32_t
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&crc, sizeof( crc ), hex, sizeof( hex ) );
+
 	// See if we already have this logo in our cache...
 	char crcfilename[ 512 ];
-
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf",
-		COM_BinPrintf( (byte *)&crc, 4 ) );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", hex );
 
 	if ( g_pFileSystem->FileExists( crcfilename ) )
 	{
@@ -535,7 +537,7 @@ void CL_UpdateUserinfo (void)
 		if ( s && s[ 0 ] )
 		{	
 			// Get CRC32_t from raw data
-			COM_HexConvert( s, 8, (byte *)&player->logo );
+			Q_hextobinary( s, 8, (byte *)&player->logo, sizeof( player->logo ) );
 			// Remove the start key
 			Info_RemoveKey( player->userinfo, "*logo" );
 			// See if we need to request a download from server.
@@ -786,7 +788,7 @@ void CL_CheckGameDirectory( char *gamedir )
 	}
 
 	// Rip out the current gamedir.
-	COM_FileBase( com_gamedir, szGD );
+	Q_FileBase( com_gamedir, szGD, sizeof( szGD ) );
 
 	if ( _stricmp( szGD, gamedir ) )
 	{
@@ -892,7 +894,7 @@ void CL_ParseServerInfo (void)
 	if( cl.maxclients > 1 )
 	{
 		char lvl[ 256 ];
-		COM_FileBase( cl.levelname, lvl );
+		Q_FileBase( cl.levelname, lvl, sizeof( lvl ) );
 
 		VGuiWrap2_LoadingStarted( "level", lvl );
 	}
@@ -1809,11 +1811,13 @@ void CL_ParseSendLogo( void )
 	CRC32_t crc;
 	crc = (CRC32_t)MSG_ReadLong();
 
+	// Make hex string from our CRC32_t
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&crc, sizeof( crc ), hex, sizeof( hex ) );
+
 	// Find file and send it
 	char crcfilename[ 512 ];
-
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf",
-		COM_BinPrintf( (byte *)&crc, 4 ) );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", hex );
 
 	// We don't have it, so just ignore
 	if ( !g_pFileSystem->FileExists( crcfilename ) )
@@ -1998,7 +2002,7 @@ void CL_WriteErrorMessage( int current_count, sizebuf_t *msg )
 	const char *buffer_file = "buffer.dat";
 
 	Q_snprintf( name, sizeof( name ), "%s", buffer_file );
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	COM_CreatePath( name );
 
 	fp = g_pFileSystem->Open( name, "wb" );

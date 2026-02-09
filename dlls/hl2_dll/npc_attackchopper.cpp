@@ -93,17 +93,17 @@ LINK_ENTITY_TO_CLASS( npc_helicopter, CNPC_AttackHelicopter );
 
 BEGIN_DATADESC( CNPC_AttackHelicopter )
 
-	DEFINE_ENTITYFUNC( CNPC_AttackHelicopter, FlyTouch ),
+	DEFINE_ENTITYFUNC( FlyTouch ),
 
-	DEFINE_FIELD( CNPC_AttackHelicopter, m_flForce,				FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_AttackHelicopter, m_fHelicopterFlags,	FIELD_INTEGER),
-	DEFINE_FIELD( CNPC_AttackHelicopter, m_vecTarget,			FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_AttackHelicopter, m_angGun,				FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_AttackHelicopter, m_flLastSeen,			FIELD_TIME ),
-	DEFINE_FIELD( CNPC_AttackHelicopter, m_flPrevSeen,			FIELD_TIME ),
-	DEFINE_FIELD( CNPC_AttackHelicopter, m_flGoalSpeed,			FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_AttackHelicopter, m_iAmmoType,			FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_AttackHelicopter, m_flLastCorpseFall,	FIELD_TIME ),
+	DEFINE_FIELD( m_flForce,				FIELD_FLOAT ),
+	DEFINE_FIELD( m_fHelicopterFlags,	FIELD_INTEGER),
+	DEFINE_FIELD( m_vecTarget,			FIELD_VECTOR ),
+	DEFINE_FIELD( m_angGun,				FIELD_VECTOR ),
+	DEFINE_FIELD( m_flLastSeen,			FIELD_TIME ),
+	DEFINE_FIELD( m_flPrevSeen,			FIELD_TIME ),
+	DEFINE_FIELD( m_flGoalSpeed,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_iAmmoType,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_flLastCorpseFall,	FIELD_TIME ),
 
 END_DATADESC()
 

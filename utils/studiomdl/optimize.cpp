@@ -23,7 +23,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <float.h>
-#include <mathlib.h>
+#include <mathlib/mathlib.h>
 #include "cmdlib.h"
 #include "studio.h"
 #include "studiomdl.h"
@@ -3832,7 +3832,7 @@ void WriteOptimizedFiles( studiohdr_t *phdr, s_bodypart_t *pSrcBodyParts )
 	}
 	strcat( filename, "models/" );	
 	strcat( filename, outname );
-	StripExtension( filename );
+	Q_StripExtension( filename, filename, sizeof( filename ) );
 
 	strcpy( tmpFileName, filename );
 	strcat( tmpFileName, ".dx7_2bone.vtx" );

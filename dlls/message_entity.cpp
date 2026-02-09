@@ -47,10 +47,10 @@ LINK_ENTITY_TO_CLASS( point_message, CMessageEntity );
 
 BEGIN_DATADESC( CMessageEntity )
 
-	DEFINE_KEYFIELD( CMessageEntity, m_radius, FIELD_INTEGER, "radius" ),
-	DEFINE_KEYFIELD( CMessageEntity, m_messageText, FIELD_STRING, "message" ),
-	DEFINE_KEYFIELD( CMessageEntity, m_bDeveloperOnly, FIELD_BOOLEAN, "developeronly" ),
-	DEFINE_FIELD( CMessageEntity, m_drawText, FIELD_BOOLEAN ),
+	DEFINE_KEYFIELD( m_radius, FIELD_INTEGER, "radius" ),
+	DEFINE_KEYFIELD( m_messageText, FIELD_STRING, "message" ),
+	DEFINE_KEYFIELD( m_bDeveloperOnly, FIELD_BOOLEAN, "developeronly" ),
+	DEFINE_FIELD( m_drawText, FIELD_BOOLEAN ),
 
 END_DATADESC()
 

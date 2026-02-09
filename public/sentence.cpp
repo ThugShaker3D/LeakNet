@@ -4,8 +4,8 @@
 #include "sentence.h"
 #include "utlbuffer.h"
 #include <stdlib.h>
-#include "vector.h"
-#include "mathlib.h"
+#include "mathlib/vector.h"
+#include "mathlib/mathlib.h"
 #include <ctype.h>
 
 //-----------------------------------------------------------------------------

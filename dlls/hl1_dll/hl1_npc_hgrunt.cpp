@@ -204,18 +204,18 @@ int ACT_GRUNT_SHOTGUN_CROUCHING;
 // Save/Restore
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_HGrunt )
-	DEFINE_FIELD( CNPC_HGrunt, m_flNextGrenadeCheck, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_HGrunt, m_flNextPainTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_HGrunt, m_flCheckAttackTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_HGrunt, m_vecTossVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_HGrunt, m_iLastGrenadeCondition, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_HGrunt, m_fStanding, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_HGrunt, m_fFirstEncounter, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_HGrunt, m_iClipSize, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_HGrunt, m_voicePitch, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_HGrunt, m_iSentence, FIELD_INTEGER ),
-	DEFINE_KEYFIELD( CNPC_HGrunt, m_iWeapons, FIELD_INTEGER, "weapons" ),
-	DEFINE_KEYFIELD( CNPC_HGrunt, m_SquadName, FIELD_STRING, "netname" ),
+	DEFINE_FIELD( m_flNextGrenadeCheck, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextPainTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flCheckAttackTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecTossVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_iLastGrenadeCondition, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fStanding, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fFirstEncounter, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iClipSize, FIELD_INTEGER ),
+	DEFINE_FIELD( m_voicePitch, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iSentence, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_iWeapons, FIELD_INTEGER, "weapons" ),
+	DEFINE_KEYFIELD( m_SquadName, FIELD_STRING, "netname" ),
 END_DATADESC()
 
 
@@ -1914,7 +1914,7 @@ LINK_ENTITY_TO_CLASS( monster_grunt_repel, CNPC_HGruntRepel );
 // Save/Restore
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_HGruntRepel )
-	DEFINE_USEFUNC( CNPC_HGruntRepel, RepelUse ),
+	DEFINE_USEFUNC( RepelUse ),
 END_DATADESC()
 
 void CNPC_HGruntRepel::Spawn( void )

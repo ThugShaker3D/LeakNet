@@ -35,7 +35,7 @@ const float MAX_LOCAL_NAV = 50 * 12;
 BEGIN_SIMPLE_DATADESC( CAI_Pathfinder )
 
 	//								m_TriDebugOverlay
-  	DEFINE_FIELD( CAI_Pathfinder,	m_flLastStaleLinkCheckTime,		FIELD_TIME ),
+  	DEFINE_FIELD(					m_flLastStaleLinkCheckTime,		FIELD_TIME ),
 	//								m_pNetwork
 
 END_DATADESC()
@@ -1059,7 +1059,7 @@ AI_Waypoint_t *CAI_Pathfinder::BuildRadialRoute(const Vector &vStartPos, const V
 		vNextPos.x		+= flRadius * fCos;
 		vNextPos.y		+= flRadius * fSin;
 
-		pNextRoute = BuildLocalRoute(vLastPos,vNextPos,NULL,NULL, NO_NODE, bAirRoute ? bits_BUILD_FLY : bits_BUILD_GROUND, goalTolerance);
+		pNextRoute = BuildLocalRoute(vLastPos, vNextPos, NULL, 0, NO_NODE, bAirRoute ? bits_BUILD_FLY : bits_BUILD_GROUND, goalTolerance);
 		if (!pNextRoute)
 		{
 			// Mark last node as the goal

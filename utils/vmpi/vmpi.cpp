@@ -15,7 +15,7 @@
 #include "utllinkedlist.h"
 #include "vmpi.h"
 #include "bitbuf.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "threadhelpers.h"
 #include "IThreadedTCPSocket.h"
 #include "vstdlib/random.h"
@@ -327,7 +327,7 @@ void SetupDependencyFilename( CDependencyInfo *pInfo )
 		strcpy( pInfo->m_OriginalExeDir, "." );
 	}
 
-	_strupr( pInfo->m_OriginalExeDir );
+	V_strupr( pInfo->m_OriginalExeDir );
 }
 
 

@@ -24,19 +24,19 @@ LINK_ENTITY_TO_CLASS(logic_relay, CLogicRelay);
 
 BEGIN_DATADESC( CLogicRelay )
 
-	DEFINE_FIELD(CLogicRelay, m_bWaitForRefire, FIELD_BOOLEAN),
-	DEFINE_KEYFIELD(CLogicRelay, m_bDisabled, FIELD_BOOLEAN, "StartDisabled"),
+	DEFINE_FIELD(m_bWaitForRefire, FIELD_BOOLEAN),
+	DEFINE_KEYFIELD(m_bDisabled, FIELD_BOOLEAN, "StartDisabled"),
 
 	// Inputs
-	DEFINE_INPUTFUNC(CLogicRelay, FIELD_VOID, "Enable", InputEnable),
-	DEFINE_INPUTFUNC(CLogicRelay, FIELD_VOID, "EnableRefire", InputEnableRefire),
-	DEFINE_INPUTFUNC(CLogicRelay, FIELD_VOID, "Disable", InputDisable),
-	DEFINE_INPUTFUNC(CLogicRelay, FIELD_VOID, "Toggle", InputToggle),
-	DEFINE_INPUTFUNC(CLogicRelay, FIELD_VOID, "Trigger", InputTrigger),
-	DEFINE_INPUTFUNC(CLogicRelay, FIELD_VOID, "CancelPending", InputCancelPending),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Enable", InputEnable),
+	DEFINE_INPUTFUNC(FIELD_VOID, "EnableRefire", InputEnableRefire),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Disable", InputDisable),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Toggle", InputToggle),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Trigger", InputTrigger),
+	DEFINE_INPUTFUNC(FIELD_VOID, "CancelPending", InputCancelPending),
 
 	// Outputs
-	DEFINE_OUTPUT(CLogicRelay, m_OnTrigger, "OnTrigger"),
+	DEFINE_OUTPUT(m_OnTrigger, "OnTrigger"),
 
 END_DATADESC()
 

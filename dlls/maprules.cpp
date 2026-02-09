@@ -33,7 +33,7 @@ private:
 
 BEGIN_DATADESC( CRuleEntity )
 
-	DEFINE_KEYFIELD( CRuleEntity, m_iszMaster, FIELD_STRING, "master" ),
+	DEFINE_KEYFIELD( m_iszMaster, FIELD_STRING, "master" ),
 
 END_DATADESC()
 
@@ -78,7 +78,7 @@ public:
 //---------------------------------------------------------
 BEGIN_DATADESC( CRulePointEntity )
 
-	DEFINE_FIELD( CRulePointEntity, m_Score,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_Score,	FIELD_INTEGER ),
 
 END_DATADESC()
 
@@ -197,7 +197,7 @@ private:
 BEGIN_DATADESC( CGameEnd )
 
 	// inputs
-	DEFINE_INPUTFUNC( CGameEnd, FIELD_VOID, "EndGame", InputGameEnd ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "EndGame", InputGameEnd ),
 
 END_DATADESC()
 
@@ -258,21 +258,21 @@ LINK_ENTITY_TO_CLASS( game_text, CGameText );
 // it can't impact saved Half-Life games.
 BEGIN_DATADESC( CGameText )
 
-	DEFINE_KEYFIELD( CGameText, m_iszMessage, FIELD_STRING, "message" ),
+	DEFINE_KEYFIELD( m_iszMessage, FIELD_STRING, "message" ),
 
-	DEFINE_KEYFIELD( CGameText, m_textParms.channel, FIELD_INTEGER, "channel" ),
-	DEFINE_KEYFIELD( CGameText, m_textParms.x, FIELD_FLOAT, "x" ),
-	DEFINE_KEYFIELD( CGameText, m_textParms.y, FIELD_FLOAT, "y" ),
-	DEFINE_KEYFIELD( CGameText, m_textParms.effect, FIELD_INTEGER, "effect" ),
-	DEFINE_KEYFIELD( CGameText, m_textParms.fadeinTime, FIELD_FLOAT, "fadein" ),
-	DEFINE_KEYFIELD( CGameText, m_textParms.fadeoutTime, FIELD_FLOAT, "fadeout" ),
-	DEFINE_KEYFIELD( CGameText, m_textParms.holdTime, FIELD_FLOAT, "holdtime" ),
-	DEFINE_KEYFIELD( CGameText, m_textParms.fxTime, FIELD_FLOAT, "fxtime" ),
+	DEFINE_KEYFIELD( m_textParms.channel, FIELD_INTEGER, "channel" ),
+	DEFINE_KEYFIELD( m_textParms.x, FIELD_FLOAT, "x" ),
+	DEFINE_KEYFIELD( m_textParms.y, FIELD_FLOAT, "y" ),
+	DEFINE_KEYFIELD( m_textParms.effect, FIELD_INTEGER, "effect" ),
+	DEFINE_KEYFIELD( m_textParms.fadeinTime, FIELD_FLOAT, "fadein" ),
+	DEFINE_KEYFIELD( m_textParms.fadeoutTime, FIELD_FLOAT, "fadeout" ),
+	DEFINE_KEYFIELD( m_textParms.holdTime, FIELD_FLOAT, "holdtime" ),
+	DEFINE_KEYFIELD( m_textParms.fxTime, FIELD_FLOAT, "fxtime" ),
 
-	DEFINE_ARRAY( CGameText, m_textParms, FIELD_CHARACTER, sizeof(hudtextparms_t) ),
+	DEFINE_ARRAY( m_textParms, FIELD_CHARACTER, sizeof(hudtextparms_t) ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CGameText, FIELD_VOID, "Display", InputDisplay ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Display", InputDisplay ),
 
 END_DATADESC()
 
@@ -538,16 +538,16 @@ private:
 LINK_ENTITY_TO_CLASS( game_zone_player, CGamePlayerZone );
 BEGIN_DATADESC( CGamePlayerZone )
 
-	DEFINE_FIELD( CGamePlayerZone, m_iszInTarget, FIELD_STRING ),
-	DEFINE_FIELD( CGamePlayerZone, m_iszOutTarget, FIELD_STRING ),
-	DEFINE_FIELD( CGamePlayerZone, m_iszInCount, FIELD_STRING ),
-	DEFINE_FIELD( CGamePlayerZone, m_iszOutCount, FIELD_STRING ),
+	DEFINE_FIELD( m_iszInTarget, FIELD_STRING ),
+	DEFINE_FIELD( m_iszOutTarget, FIELD_STRING ),
+	DEFINE_FIELD( m_iszInCount, FIELD_STRING ),
+	DEFINE_FIELD( m_iszOutCount, FIELD_STRING ),
 
 	// Outputs
-	DEFINE_OUTPUT(CGamePlayerZone, m_OnPlayerInZone, "OnPlayerInZone"),
-	DEFINE_OUTPUT(CGamePlayerZone, m_OnPlayerOutZone, "OnPlayerOutZone"),
-	DEFINE_OUTPUT(CGamePlayerZone, m_PlayersInCount, "PlayersInCount"),
-	DEFINE_OUTPUT(CGamePlayerZone, m_PlayersOutCount, "PlayersOutCount"),
+	DEFINE_OUTPUT(m_OnPlayerInZone, "OnPlayerInZone"),
+	DEFINE_OUTPUT(m_OnPlayerOutZone, "OnPlayerOutZone"),
+	DEFINE_OUTPUT(m_PlayersInCount, "PlayersInCount"),
+	DEFINE_OUTPUT(m_PlayersOutCount, "PlayersOutCount"),
 
 END_DATADESC()
 
@@ -737,8 +737,8 @@ LINK_ENTITY_TO_CLASS( game_player_equip, CGamePlayerEquip );
 //---------------------------------------------------------
 BEGIN_DATADESC( CGamePlayerEquip )
 
-	DEFINE_AUTO_ARRAY( CGamePlayerEquip, m_weaponNames,		FIELD_STRING ),
-	DEFINE_AUTO_ARRAY( CGamePlayerEquip, m_weaponCount,		FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY( m_weaponNames,		FIELD_STRING ),
+	DEFINE_AUTO_ARRAY( m_weaponCount,		FIELD_INTEGER ),
 
 END_DATADESC()
 

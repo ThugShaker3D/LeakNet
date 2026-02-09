@@ -5,8 +5,6 @@ BEGIN_SRC( VMTEDIT_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/utlbuffer.cpp"
-
 			"mateditpanel.cpp"
 			"vmtedit.cpp"
 			"VMTEditPanel.cpp"
@@ -20,7 +18,7 @@ BEGIN_SRC( VMTEDIT_HEADER_FILES "Header Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/public/filesystem.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 
 			"${SRCDIR}/utils/common/cmdlib.h"
 

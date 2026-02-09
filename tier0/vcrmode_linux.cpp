@@ -46,9 +46,7 @@ static void VCR_RuntimeAssertFn(int bAssert, char const *pStr)
 		char str[256];
 
 		#ifdef _DEBUG
-			__asm__ __volatile__(
-				"int $3;"
-			);
+			DebuggerBreak();
 		#endif
 
 		

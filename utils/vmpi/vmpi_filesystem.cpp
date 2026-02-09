@@ -3,7 +3,7 @@
 #include "filesystem.h"
 #include "vmpi_filesystem.h"
 #include "tier0/dbg.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vstdlib/random.h"
 #include "messbuf.h"
 #include "vmpi_dispatch.h"

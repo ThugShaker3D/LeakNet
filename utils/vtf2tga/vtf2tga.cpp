@@ -5,9 +5,9 @@
 // $NoKeywords: $
 //=============================================================================
 
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "tgawriter.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vtf/vtf.h"
 #include "UtlBuffer.h"
 #include "tier0/dbg.h"

@@ -9,7 +9,7 @@
 #include "materialsystem/imaterial.h"
 #include "materialsystem/imaterialvar.h"
 #include <keyvalues.h>
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 
 // $textureScrollVar
 // $textureScrollRate

@@ -706,8 +706,8 @@ void CWorkspaceManager::OnNewWorkspace()
 	char workspace_name[ 512 ];
 	filesystem->FullPathToRelativePath( fullpath, workspace_name );
 
-	StripExtension( workspace_name );
-	DefaultExtension( workspace_name, ".vsw" );
+	Q_StripExtension( workspace_name, workspace_name, sizeof( workspace_name ) );
+	Q_DefaultExtension( workspace_name, ".vsw", sizeof( workspace_name ) );
 
 	if ( filesystem->FileExists( workspace_name ) )
 	{
@@ -915,8 +915,8 @@ void CWorkspaceManager::OnNewProject()
 	char project_name[ 512 ];
 	filesystem->FullPathToRelativePath( fullpath, project_name );
 
-	StripExtension( project_name );
-	DefaultExtension( project_name, ".vsp" );
+	Q_StripExtension( project_name, project_name, sizeof( project_name ) );
+	Q_DefaultExtension( project_name, ".vsp", sizeof( project_name ) );
 
 	if ( filesystem->FileExists( project_name ) )
 	{
@@ -932,8 +932,8 @@ void CWorkspaceManager::OnNewProject()
 		char workspace_name[ 512 ];
 		Q_strcpy( workspace_name, project_name );
 
-		StripExtension( workspace_name );
-		DefaultExtension( workspace_name, ".vsw" );
+		Q_StripExtension( workspace_name, workspace_name, sizeof( workspace_name ) );
+		Q_DefaultExtension( workspace_name, ".vsw", sizeof( workspace_name ) );
 
 		if ( !filesystem->FileExists( workspace_name ) )
 		{
@@ -993,8 +993,8 @@ void CWorkspaceManager::OnInsertProject()
 	char project_name[ 512 ];
 	filesystem->FullPathToRelativePath( fullpath, project_name );
 
-	StripExtension( project_name );
-	DefaultExtension( project_name, ".vsp" );
+	Q_StripExtension( project_name, project_name, sizeof( project_name ) );
+	Q_DefaultExtension( project_name, ".vsp", sizeof( project_name ) );
 
 	CWorkspace *ws = GetBrowser()->GetWorkspace();
 	if ( !ws )
@@ -1003,8 +1003,8 @@ void CWorkspaceManager::OnInsertProject()
 		char workspace_name[ 512 ];
 		Q_strcpy( workspace_name, project_name );
 
-		StripExtension( workspace_name );
-		DefaultExtension( workspace_name, ".vsw" );
+		Q_StripExtension( workspace_name, workspace_name, sizeof( workspace_name ) );
+		Q_DefaultExtension( workspace_name, ".vsw", sizeof( workspace_name ) );
 
 		if ( !filesystem->FileExists( workspace_name ) )
 		{
@@ -1290,8 +1290,8 @@ void CWorkspaceManager::OnSceneAddVCD()
 	char vcd_name[ 512 ];
 	filesystem->FullPathToRelativePath( fullpath, vcd_name );
 
-	StripExtension( vcd_name );
-	DefaultExtension( vcd_name, ".vcd" );
+	Q_StripExtension( vcd_name, vcd_name, sizeof( vcd_name ) );
+	Q_DefaultExtension( vcd_name, ".vcd", sizeof( vcd_name ) );
 
 	if ( scene->FindVCD( vcd_name ) )
 	{

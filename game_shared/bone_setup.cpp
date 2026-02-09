@@ -1,6 +1,6 @@
 
 #include "tier0/dbg.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "bone_setup.h"
 #include <string.h>
 

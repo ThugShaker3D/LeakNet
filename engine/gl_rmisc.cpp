@@ -179,7 +179,7 @@ void R_Envmap_f (void)
 
 	if( world && world->GetModel() )
 	{
-		COM_FileBase( modelloader->GetName( ( model_t *)world->GetModel() ), base );
+		Q_FileBase( modelloader->GetName( world->GetModel() ), base, sizeof( base ) );
 	}
 	else
 	{
@@ -456,11 +456,11 @@ void R_BuildCubemapSamples( int numIterations )
 				Q_stristr( pModelName, "maps\\" ) == pModelName )
 			{
 				Q_strncpy( mapName, &pModelName[5], sizeof( mapName ) );
-				COM_StripExtension( mapName, mapName, sizeof( mapName ) );
+				Q_StripExtension( mapName, mapName, sizeof( mapName ) );
 			}
 			else
 			{
-				COM_FileBase( pModelName, mapName );
+				Q_FileBase( pModelName, mapName, sizeof( mapName ) );
 			}
 		}
 		else
@@ -504,7 +504,7 @@ void R_BuildCubemapSamples( int numIterations )
 		
 		char gameDir[MAX_OSPATH];
 		COM_GetGameDir( gameDir );
-		COM_FileBase( gameDir, gameDir );
+		Q_FileBase( gameDir, gameDir, sizeof( gameDir ) );
 		
 		model_t *pWorldModel = ( model_t *)world->GetModel();
 		int i;
@@ -636,7 +636,7 @@ void R_BuildCubemapSamples( int numIterations )
 			}
 			char localPath[1024];
 			g_pFileSystem->GetLocalPath( textureName, localPath );
-			COM_FixSlashes( localPath );
+			V_FixSlashes( localPath );
 			iBSPPack->AddFileToPack( textureName, localPath );
 			g_pFileSystem->RemoveFile( textureName, "GAME" );
 		}

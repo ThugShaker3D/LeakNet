@@ -48,7 +48,7 @@
 #include "commonmacros.h"
 #include "worldsize.h"
 #include "cmdlib.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "bsplib.h"
 #include "polylib.h"
 #include "threads.h"

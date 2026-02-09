@@ -26,10 +26,10 @@ public:
 BEGIN_DATADESC( CTriggerFall )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CTriggerFall, FallTouch ),
+	DEFINE_FUNCTION( FallTouch ),
 
 	// Outputs
-	DEFINE_OUTPUT( CTriggerFall, m_OnFallingObject, "OnFallingObject" ),
+	DEFINE_OUTPUT( m_OnFallingObject, "OnFallingObject" ),
 
 END_DATADESC()
 

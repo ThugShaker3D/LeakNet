@@ -31,13 +31,14 @@
 #include "cdll_int.h"
 #include "vgui_int.h"
 #include "sound.h"
-#include "dinput.h"
+#include "in_dinput.h"
 #include "conprint.h"
 #include "utllinkedlist.h"
 #include "tier0/vcrmode.h"
 #include "gl_matsysiface.h"
 #include "filesystem_engine.h"
 #include "keydefs.h"
+#include "sys_dll.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -803,8 +804,13 @@ bool CGame::CreateGameWindow( void )
 	w = GetSystemMetrics( SM_CXSCREEN );
 	h = GetSystemMetrics( SM_CYSCREEN );
 
+	char gameWindowName[ MAX_PATH ];
+	Q_strncpy( gameWindowName, "Half-Life", sizeof( gameWindowName ) );
+
+	GetWindowNameFromGameDir( gameWindowName, sizeof( gameWindowName ) );
+
 	// Create the window
-	HWND hwnd = CreateWindow( CLASSNAME, "Half-Life", style, 
+	HWND hwnd = CreateWindow( CLASSNAME, gameWindowName, style, 
 		0, 0, w, h, NULL, NULL, m_hInstance, NULL );
 
 	g_Game.SetMainWindow( hwnd );

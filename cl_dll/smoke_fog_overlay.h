@@ -4,7 +4,7 @@
 
 
 #include "basetypes.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 
 
 void InitSmokeFogOverlay();

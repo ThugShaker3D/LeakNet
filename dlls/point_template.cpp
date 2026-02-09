@@ -19,41 +19,41 @@
 LINK_ENTITY_TO_CLASS(point_template, CPointTemplate);
 
 BEGIN_SIMPLE_DATADESC( template_t )
-	DEFINE_FIELD( template_t,	iTemplateIndex,	FIELD_INTEGER ),
-	DEFINE_FIELD( template_t,	matEntityToTemplate, FIELD_VMATRIX ),
+	DEFINE_FIELD( iTemplateIndex,	FIELD_INTEGER ),
+	DEFINE_FIELD( matEntityToTemplate, FIELD_VMATRIX ),
 END_DATADESC()
 
 BEGIN_DATADESC( CPointTemplate )
 	// Keys
 
 	// Silence, Classcheck!
-	// DEFINE_ARRAY( CPointTemplate, m_iszTemplateEntityNames, FIELD_STRING, MAX_NUM_TEMPLATES ),
+	// DEFINE_ARRAY( m_iszTemplateEntityNames, FIELD_STRING, MAX_NUM_TEMPLATES ),
 
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[0], FIELD_STRING, "Template01"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[1], FIELD_STRING, "Template02"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[2], FIELD_STRING, "Template03"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[3], FIELD_STRING, "Template04"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[4], FIELD_STRING, "Template05"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[5], FIELD_STRING, "Template06"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[6], FIELD_STRING, "Template07"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[7], FIELD_STRING, "Template08"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[8], FIELD_STRING, "Template09"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[9], FIELD_STRING, "Template10"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[10], FIELD_STRING, "Template11"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[11], FIELD_STRING, "Template12"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[12], FIELD_STRING, "Template13"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[13], FIELD_STRING, "Template14"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[14], FIELD_STRING, "Template15"),
-	DEFINE_KEYFIELD( CPointTemplate, m_iszTemplateEntityNames[15], FIELD_STRING, "Template16"),
-	DEFINE_UTLVECTOR( CPointTemplate, m_hTemplateEntities, FIELD_CLASSPTR ),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[0], FIELD_STRING, "Template01"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[1], FIELD_STRING, "Template02"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[2], FIELD_STRING, "Template03"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[3], FIELD_STRING, "Template04"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[4], FIELD_STRING, "Template05"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[5], FIELD_STRING, "Template06"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[6], FIELD_STRING, "Template07"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[7], FIELD_STRING, "Template08"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[8], FIELD_STRING, "Template09"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[9], FIELD_STRING, "Template10"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[10], FIELD_STRING, "Template11"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[11], FIELD_STRING, "Template12"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[12], FIELD_STRING, "Template13"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[13], FIELD_STRING, "Template14"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[14], FIELD_STRING, "Template15"),
+	DEFINE_KEYFIELD( m_iszTemplateEntityNames[15], FIELD_STRING, "Template16"),
+	DEFINE_UTLVECTOR( m_hTemplateEntities, FIELD_CLASSPTR ),
 
-	DEFINE_UTLVECTOR( CPointTemplate, m_hTemplates, FIELD_EMBEDDED ),
+	DEFINE_UTLVECTOR( m_hTemplates, FIELD_EMBEDDED ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CPointTemplate, FIELD_VOID, "ForceSpawn", InputForceSpawn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ForceSpawn", InputForceSpawn ),
 
 	// Outputs
-	DEFINE_OUTPUT( CPointTemplate, m_pOutputOnSpawned, "OnEntitySpawned" ),
+	DEFINE_OUTPUT( m_pOutputOnSpawned, "OnEntitySpawned" ),
 
 END_DATADESC()
 

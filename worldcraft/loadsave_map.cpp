@@ -344,7 +344,7 @@ int CMapFace::SerializeMAP(std::fstream& file, BOOL fIsStoring)
 		char szTexture[sizeof(texture.texture)+1];
 		szTexture[sizeof(texture.texture)] = 0;
 		memcpy(szTexture, texture.texture, sizeof texture.texture);
-		_strlwr(szTexture);
+		Q_strlower(szTexture);
 
 		if (MapFormat == mfQuake2)
 		{
@@ -368,7 +368,7 @@ int CMapFace::SerializeMAP(std::fstream& file, BOOL fIsStoring)
 			pszTexture = szTexture;
 		}
 
-		_strupr(szTexture);
+		V_strupr(szTexture);
 
 
 		//

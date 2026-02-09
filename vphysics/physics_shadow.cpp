@@ -17,7 +17,7 @@
 #include "ivp_core.hxx"
 #include "ivp_friction.hxx"
 
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "tier0/dbg.h"
 
 
@@ -629,7 +629,7 @@ void CShadowController::AttachObject( void )
 	{
 		// VXP: Initial thing was a huge 1e15f! Why? IVP_Core::calc_calc() was struggling a big time about it.
 		// get_rot_inertia() returned inf! There was fucking huge numbers!
-		IVP_U_Float_Point ri( VPHYSICS_MAX_INERTIA, VPHYSICS_MAX_INERTIA, VPHYSICS_MAX_INERTIA );
+		IVP_U_Float_Point ri( 1e13f, 1e13f, 1e13f );
 		pCore->set_rotation_inertia( &ri );
 	}
 	if ( !m_allowPhysicsMovement )
@@ -793,12 +793,12 @@ struct vphysics_save_shadowcontrolparams_t : public hlshadowcontrol_params_t
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_shadowcontrolparams_t )
-	DEFINE_FIELD( vphysics_save_shadowcontrolparams_t,		targetPosition,		FIELD_POSITION_VECTOR	),
-	DEFINE_FIELD( vphysics_save_shadowcontrolparams_t,		targetRotation,		FIELD_VECTOR	),
-	DEFINE_FIELD( vphysics_save_shadowcontrolparams_t,		maxSpeed,			FIELD_VECTOR	),
-	DEFINE_FIELD( vphysics_save_shadowcontrolparams_t,		maxAngular,			FIELD_VECTOR	),
-	DEFINE_FIELD( vphysics_save_shadowcontrolparams_t,		dampFactor,			FIELD_FLOAT	),
-	DEFINE_FIELD( vphysics_save_shadowcontrolparams_t,		teleportDistance,	FIELD_FLOAT	),
+	DEFINE_FIELD(	targetPosition,		FIELD_POSITION_VECTOR	),
+	DEFINE_FIELD(	targetRotation,		FIELD_VECTOR	),
+	DEFINE_FIELD(	maxSpeed,			FIELD_VECTOR	),
+	DEFINE_FIELD(	maxAngular,			FIELD_VECTOR	),
+	DEFINE_FIELD(	dampFactor,			FIELD_FLOAT	),
+	DEFINE_FIELD(	teleportDistance,	FIELD_FLOAT	),
 END_DATADESC()
 
 struct vphysics_save_cshadowcontroller_t
@@ -822,18 +822,18 @@ struct vphysics_save_cshadowcontroller_t
 
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_cshadowcontroller_t )
-	//DEFINE_VPHYSPTR( vphysics_save_cshadowcontroller_t,	pObject ),
-	DEFINE_FIELD( vphysics_save_cshadowcontroller_t,		secondsToArrival,		FIELD_FLOAT	),
-	DEFINE_ARRAY( vphysics_save_cshadowcontroller_t,		saveRot.k,				FIELD_FLOAT, 3 ),
-	DEFINE_ARRAY( vphysics_save_cshadowcontroller_t,		savedRI.k,				FIELD_FLOAT, 3 ),
-	DEFINE_ARRAY( vphysics_save_cshadowcontroller_t,		currentSpeed.k,			FIELD_FLOAT, 3 ),
-	DEFINE_FIELD( vphysics_save_cshadowcontroller_t,		savedMass,				FIELD_FLOAT	),
-	DEFINE_CUSTOM_FIELD( vphysics_save_cshadowcontroller_t, savedMaterial, MaterialIndexDataOps() ),
-	DEFINE_FIELD( vphysics_save_cshadowcontroller_t,		enable,						FIELD_BOOLEAN	),
-	DEFINE_FIELD( vphysics_save_cshadowcontroller_t,		allowPhysicsMovement,		FIELD_BOOLEAN	),
-	DEFINE_FIELD( vphysics_save_cshadowcontroller_t,		allowPhysicsRotation,		FIELD_BOOLEAN	),
+	//DEFINE_VPHYSPTR(pObject ),
+	DEFINE_FIELD(	secondsToArrival,		FIELD_FLOAT	),
+	DEFINE_ARRAY(	saveRot.k,				FIELD_FLOAT, 3 ),
+	DEFINE_ARRAY(	savedRI.k,				FIELD_FLOAT, 3 ),
+	DEFINE_ARRAY(	currentSpeed.k,			FIELD_FLOAT, 3 ),
+	DEFINE_FIELD(	savedMass,				FIELD_FLOAT	),
+	DEFINE_CUSTOM_FIELD( savedMaterial, MaterialIndexDataOps() ),
+	DEFINE_FIELD(	enable,						FIELD_BOOLEAN	),
+	DEFINE_FIELD(	allowPhysicsMovement,		FIELD_BOOLEAN	),
+	DEFINE_FIELD(	allowPhysicsRotation,		FIELD_BOOLEAN	),
 
-	DEFINE_EMBEDDED_OVERRIDE( vphysics_save_cshadowcontroller_t, shadowParams, vphysics_save_shadowcontrolparams_t ),
+	DEFINE_EMBEDDED_OVERRIDE( shadowParams, vphysics_save_shadowcontrolparams_t ),
 END_DATADESC()
 
 void CShadowController::WriteToTemplate( vphysics_save_cshadowcontroller_t &controllerTemplate )

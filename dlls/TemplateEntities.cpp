@@ -42,13 +42,13 @@ struct TemplateEntityData_t
 };
 
 BEGIN_SIMPLE_DATADESC( TemplateEntityData_t )
-	//DEFINE_FIELD( TemplateEntityData_t,	pszName,			FIELD_STRING	),		// Saved custom, see below
-	//DEFINE_FIELD( TemplateEntityData_t,	pszMapData,			FIELD_STRING	),		// Saved custom, see below
-	DEFINE_FIELD( TemplateEntityData_t,	iszMapData,				FIELD_STRING	),
-	DEFINE_FIELD( TemplateEntityData_t,	iMapDataLength,			FIELD_INTEGER	),
-	DEFINE_FIELD( TemplateEntityData_t,	bNeedsEntityIOFixup,	FIELD_BOOLEAN	),
+	//DEFINE_FIELD( pszName,			FIELD_STRING	),		// Saved custom, see below
+	//DEFINE_FIELD( pszMapData,			FIELD_STRING	),		// Saved custom, see below
+	DEFINE_FIELD( iszMapData,				FIELD_STRING	),
+	DEFINE_FIELD( iMapDataLength,			FIELD_INTEGER	),
+	DEFINE_FIELD( bNeedsEntityIOFixup,	FIELD_BOOLEAN	),
 
-	//DEFINE_FIELD( TemplateEntityData_t,	pszFixedMapData,	FIELD_STRING	),		// Not saved at all
+	//DEFINE_FIELD( pszFixedMapData,	FIELD_STRING	),		// Not saved at all
 END_DATADESC()
 
 struct grouptemplate_t

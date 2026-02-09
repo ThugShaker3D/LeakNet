@@ -15,7 +15,7 @@
 #include "tier0/dbg.h"
 #include "sentence.h"
 #include "PhonemeConverter.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "cmdlib.h"
 
 static IImsHelper *talkback = NULL;
@@ -281,7 +281,7 @@ bool CPhonemeExtractorLipSinc::InitLipSinc( void )
 	char coreDataDir[ 512 ];
 	Q_snprintf( coreDataDir, sizeof( coreDataDir ), "%sbin\\lipsinc_data\\",
 		basedir );
-	COM_FixSlashes( coreDataDir );
+	V_FixSlashes( coreDataDir );
 	TALKBACK_ERR err;
 	
 	err = talkback->TalkBackStartupLibrary( coreDataDir );

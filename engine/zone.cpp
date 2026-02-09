@@ -26,7 +26,7 @@
 #include "filesystem.h"
 #include "filesystem_engine.h"
 #include "sound.h" // just to get at MAX_SFX
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vstdlib/icommandline.h"
 
 

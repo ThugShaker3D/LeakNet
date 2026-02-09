@@ -31,7 +31,7 @@
 #include "materialsystem/imaterialsystem.h"
 #include "parsemsg.h"
 #include "soundinfo.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "isaverestore.h"
 #include "interval.h"
 
@@ -3403,85 +3403,85 @@ bool C_BaseEntity::PostNetworkDataReceived( int commands_acknowledged )
 BEGIN_PREDICTION_DATA_NO_BASE( C_BaseEntity )
 
 	// These have a special proxy to handle send/receive
-	DEFINE_PRED_TYPEDESCRIPTION( C_BaseEntity, m_Collision, CCollisionProperty ),
+	DEFINE_PRED_TYPEDESCRIPTION( m_Collision, CCollisionProperty ),
 
-	DEFINE_PRED_FIELD( C_BaseEntity, m_MoveType, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( C_BaseEntity, m_MoveCollide, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_MoveType, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_MoveCollide, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
 
-	DEFINE_FIELD( C_BaseEntity, m_vecAbsVelocity, FIELD_VECTOR ),
-	DEFINE_PRED_FIELD_TOL( C_BaseEntity, m_vecVelocity, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 0.5f ),
-//	DEFINE_PRED_FIELD( C_BaseEntity, m_fEffects, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( C_BaseEntity, m_nRenderMode, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( C_BaseEntity, m_nRenderFX, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
-//	DEFINE_PRED_FIELD( C_BaseEntity, m_flAnimTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
-//	DEFINE_PRED_FIELD( C_BaseEntity, m_flSimulationTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( C_BaseEntity, m_fFlags, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD_TOL( C_BaseEntity, m_vecViewOffset, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 0.25f ),
-	DEFINE_PRED_FIELD( C_BaseEntity, m_nModelIndex, FIELD_INTEGER, FTYPEDESC_INSENDTABLE | FTYPEDESC_MODELINDEX ),
-	DEFINE_PRED_FIELD( C_BaseEntity, m_flFriction, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( C_BaseEntity, m_iTeamNum, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( C_BaseEntity, m_hOwnerEntity, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
+	DEFINE_FIELD( m_vecAbsVelocity, FIELD_VECTOR ),
+	DEFINE_PRED_FIELD_TOL( m_vecVelocity, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 0.5f ),
+//	DEFINE_PRED_FIELD( m_fEffects, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_nRenderMode, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_nRenderFX, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+//	DEFINE_PRED_FIELD( m_flAnimTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+//	DEFINE_PRED_FIELD( m_flSimulationTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_fFlags, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD_TOL( m_vecViewOffset, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 0.25f ),
+	DEFINE_PRED_FIELD( m_nModelIndex, FIELD_INTEGER, FTYPEDESC_INSENDTABLE | FTYPEDESC_MODELINDEX ),
+	DEFINE_PRED_FIELD( m_flFriction, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_iTeamNum, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_hOwnerEntity, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
 
-//	DEFINE_FIELD( C_BaseEntity, m_nSimulationTick, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_nSimulationTick, FIELD_INTEGER ),
 
-	DEFINE_PRED_FIELD( C_BaseEntity, m_hNetworkMoveParent, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
-//	DEFINE_PRED_FIELD( C_BaseEntity, m_pMoveParent, FIELD_EHANDLE ),
-//	DEFINE_PRED_FIELD( C_BaseEntity, m_pMoveChild, FIELD_EHANDLE ),
-//	DEFINE_PRED_FIELD( C_BaseEntity, m_pMovePeer, FIELD_EHANDLE ),
-//	DEFINE_PRED_FIELD( C_BaseEntity, m_pMovePrevPeer, FIELD_EHANDLE ),
+	DEFINE_PRED_FIELD( m_hNetworkMoveParent, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
+//	DEFINE_PRED_FIELD( m_pMoveParent, FIELD_EHANDLE ),
+//	DEFINE_PRED_FIELD( m_pMoveChild, FIELD_EHANDLE ),
+//	DEFINE_PRED_FIELD( m_pMovePeer, FIELD_EHANDLE ),
+//	DEFINE_PRED_FIELD( m_pMovePrevPeer, FIELD_EHANDLE ),
 
-	DEFINE_PRED_FIELD_TOL( C_BaseEntity, m_vecNetworkOrigin, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 0.125f ),
-	DEFINE_PRED_FIELD( C_BaseEntity, m_angNetworkAngles, FIELD_VECTOR, FTYPEDESC_INSENDTABLE | FTYPEDESC_NOERRORCHECK ),
-	DEFINE_FIELD( C_BaseEntity, m_vecAbsOrigin, FIELD_VECTOR ),
-	DEFINE_FIELD( C_BaseEntity, m_angAbsRotation, FIELD_VECTOR ),
-	DEFINE_FIELD( C_BaseEntity, m_vecOrigin, FIELD_VECTOR ),
-	DEFINE_FIELD( C_BaseEntity, m_angRotation, FIELD_VECTOR ),
+	DEFINE_PRED_FIELD_TOL( m_vecNetworkOrigin, FIELD_VECTOR, FTYPEDESC_INSENDTABLE, 0.125f ),
+	DEFINE_PRED_FIELD( m_angNetworkAngles, FIELD_VECTOR, FTYPEDESC_INSENDTABLE | FTYPEDESC_NOERRORCHECK ),
+	DEFINE_FIELD( m_vecAbsOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_angAbsRotation, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_angRotation, FIELD_VECTOR ),
 
-//	DEFINE_FIELD( C_BaseEntity, m_hGroundEntity, FIELD_EHANDLE ),
-	DEFINE_FIELD( C_BaseEntity, m_nWaterLevel, FIELD_INTEGER ),
-	DEFINE_FIELD( C_BaseEntity, m_nWaterType, FIELD_INTEGER ),
-	DEFINE_FIELD( C_BaseEntity, m_vecAngVelocity, FIELD_VECTOR ),
-//	DEFINE_FIELD( C_BaseEntity, m_vecAbsAngVelocity, FIELD_VECTOR ),
+//	DEFINE_FIELD( m_hGroundEntity, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_nWaterLevel, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nWaterType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecAngVelocity, FIELD_VECTOR ),
+//	DEFINE_FIELD( m_vecAbsAngVelocity, FIELD_VECTOR ),
 
 
-//	DEFINE_FIELD( C_BaseEntity, model, FIELD_INTEGER ), // writing pointer literally
-//	DEFINE_FIELD( C_BaseEntity, index, FIELD_INTEGER ),
-//	DEFINE_FIELD( C_BaseEntity, m_ClientHandle, FIELD_SHORT ),
-//	DEFINE_FIELD( C_BaseEntity, m_Partition, FIELD_SHORT ),
-//	DEFINE_FIELD( C_BaseEntity, m_hRender, FIELD_SHORT ),
-	DEFINE_FIELD( C_BaseEntity, m_bPredictedEntity, FIELD_BOOLEAN ),
-	DEFINE_FIELD( C_BaseEntity, m_bDormant, FIELD_BOOLEAN ),
-//	DEFINE_FIELD( C_BaseEntity, current_position, FIELD_INTEGER ),
-//	DEFINE_FIELD( C_BaseEntity, m_flLastMessageTime, FIELD_FLOAT ),
-	DEFINE_FIELD( C_BaseEntity, m_vecBaseVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( C_BaseEntity, m_iEFlags, FIELD_INTEGER ),
-	DEFINE_FIELD( C_BaseEntity, m_flGravity, FIELD_FLOAT ),
-//	DEFINE_FIELD( C_BaseEntity, m_ModelInstance, FIELD_SHORT ),
-	DEFINE_FIELD( C_BaseEntity, m_flProxyRandomValue, FIELD_FLOAT ),
-	DEFINE_FIELD( C_BaseEntity, m_vecAbsMins, FIELD_VECTOR ),
-	DEFINE_FIELD( C_BaseEntity, m_vecAbsMaxs, FIELD_VECTOR ),
+//	DEFINE_FIELD( model, FIELD_INTEGER ), // writing pointer literally
+//	DEFINE_FIELD( index, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_ClientHandle, FIELD_SHORT ),
+//	DEFINE_FIELD( m_Partition, FIELD_SHORT ),
+//	DEFINE_FIELD( m_hRender, FIELD_SHORT ),
+	DEFINE_FIELD( m_bPredictedEntity, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bDormant, FIELD_BOOLEAN ),
+//	DEFINE_FIELD( current_position, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_flLastMessageTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecBaseVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_iEFlags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flGravity, FIELD_FLOAT ),
+//	DEFINE_FIELD( m_ModelInstance, FIELD_SHORT ),
+	DEFINE_FIELD( m_flProxyRandomValue, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecAbsMins, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecAbsMaxs, FIELD_VECTOR ),
 
-//	DEFINE_FIELD( C_BaseEntity, m_PredictableID, FIELD_INTEGER ),
-//	DEFINE_FIELD( C_BaseEntity, m_pPredictionContext, FIELD_POINTER ),
+//	DEFINE_FIELD( m_PredictableID, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_pPredictionContext, FIELD_POINTER ),
 
 	// Stuff specific to rendering and therefore not to be copied back and forth
-	// DEFINE_PRED_FIELD( C_BaseEntity, m_clrRender, color32, FTYPEDESC_INSENDTABLE  ),
-	// DEFINE_FIELD( C_BaseEntity, m_bReadyToDraw, FIELD_BOOLEAN ),
-	// DEFINE_FIELD( C_BaseEntity, anim, CLatchedAnim ),
-	// DEFINE_FIELD( C_BaseEntity, mouth, CMouthInfo ),
-	// DEFINE_FIELD( C_BaseEntity, GetAbsOrigin(), FIELD_VECTOR ),
-	// DEFINE_FIELD( C_BaseEntity, GetAbsAngles(), FIELD_VECTOR ),
-	// DEFINE_FIELD( C_BaseEntity, m_nNumAttachments, FIELD_SHORT ),
-	// DEFINE_FIELD( C_BaseEntity, m_pAttachmentAngles, FIELD_VECTOR ),
-	// DEFINE_FIELD( C_BaseEntity, m_pAttachmentOrigin, FIELD_VECTOR ),
-	// DEFINE_FIELD( C_BaseEntity, m_listentry, CSerialEntity ),
-	// DEFINE_FIELD( C_BaseEntity, m_ShadowHandle, ClientShadowHandle_t ),
-	// DEFINE_FIELD( C_BaseEntity, m_hThink, ClientThinkHandle_t ),
+	// DEFINE_PRED_FIELD( m_clrRender, color32, FTYPEDESC_INSENDTABLE  ),
+	// DEFINE_FIELD( m_bReadyToDraw, FIELD_BOOLEAN ),
+	// DEFINE_FIELD( anim, CLatchedAnim ),
+	// DEFINE_FIELD( mouth, CMouthInfo ),
+	// DEFINE_FIELD( GetAbsOrigin(), FIELD_VECTOR ),
+	// DEFINE_FIELD( GetAbsAngles(), FIELD_VECTOR ),
+	// DEFINE_FIELD( m_nNumAttachments, FIELD_SHORT ),
+	// DEFINE_FIELD( m_pAttachmentAngles, FIELD_VECTOR ),
+	// DEFINE_FIELD( m_pAttachmentOrigin, FIELD_VECTOR ),
+	// DEFINE_FIELD( m_listentry, CSerialEntity ),
+	// DEFINE_FIELD( m_ShadowHandle, ClientShadowHandle_t ),
+	// DEFINE_FIELD( m_hThink, ClientThinkHandle_t ),
 	// Definitely private and not copied around
-	// DEFINE_FIELD( C_BaseEntity, m_bPredictable, FIELD_BOOLEAN ),
-	// DEFINE_FIELD( C_BaseEntity, m_CollisionGroup, FIELD_INTEGER ),
-	// DEFINE_FIELD( C_BaseEntity, m_DataChangeEventRef, FIELD_INTEGER ),
-	// DEFINE_FIELD( C_BaseEntity, m_bPredictionEligible, FIELD_BOOLEAN ),
+	// DEFINE_FIELD( m_bPredictable, FIELD_BOOLEAN ),
+	// DEFINE_FIELD( m_CollisionGroup, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_DataChangeEventRef, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_bPredictionEligible, FIELD_BOOLEAN ),
 
 END_PREDICTION_DATA()
 
@@ -3599,8 +3599,6 @@ const char *C_BaseEntity::GetClassname( void )
 		const char *mapname =  GetClassMap().Lookup( GetPredDescMap()->dataClassName );
 		if ( mapname && mapname[ 0 ] ) 
 		{
-			int Q_snprintf( char *pDest, int maxLen, const char *pFormat, ... );
-
 			Q_snprintf( outstr, sizeof( outstr ), "%s", mapname );
 			gotname = true;
 		}

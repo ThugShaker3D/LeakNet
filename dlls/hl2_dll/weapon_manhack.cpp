@@ -51,7 +51,7 @@ PRECACHE_WEAPON_REGISTER(weapon_manhack);
 //---------------------------------------------------------
 BEGIN_DATADESC( CWeapon_Manhack )
 
-	DEFINE_FIELD( CWeapon_Manhack, m_flBladeYaw,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_flBladeYaw,			FIELD_FLOAT ),
 
 END_DATADESC()
 

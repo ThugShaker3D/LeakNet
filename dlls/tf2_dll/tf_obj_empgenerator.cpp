@@ -14,7 +14,7 @@
 
 BEGIN_DATADESC( CObjectEMPGenerator )
 
-	DEFINE_THINKFUNC( CObjectEMPGenerator, EMPThink ),
+	DEFINE_THINKFUNC( EMPThink ),
 
 END_DATADESC()
 

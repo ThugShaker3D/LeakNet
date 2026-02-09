@@ -7,11 +7,6 @@ BEGIN_SRC( GAMEUI_SOURCE_FILES "Source Files" )
 		#{
 			"${SRCDIR}/common/GameUI/ObjectList.cpp"
 			"${SRCDIR}/common/GameUI/Random.cpp"
-			"${SRCDIR}/public/checksum_md5.cpp"
-			"${SRCDIR}/public/convar.cpp"
-			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
-			"${SRCDIR}/public/utlsymbol.cpp"
 			# SanyaSho: these files are only used with MasterServerVersionCheck code enabled
 			#"${SRCDIR}/Tracker/common/msgbuffer.cpp"
 			#"${SRCDIR}/Tracker/common/netapi.cpp"
@@ -132,7 +127,7 @@ BEGIN_SRC( GAMEUI_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/BaseUI/IBaseUI.h"
 			#"${SRCDIR}/public/BaseUI/IGameConsole.h"
 			"${SRCDIR}/public/cl_dll/IGameClientExports.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/Tracker/common/TrackerMessageFlags.h"
 			"${SRCDIR}/vgui2/src/Memorybitmap.h"
 

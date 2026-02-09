@@ -15,6 +15,9 @@
 #include "protected_things.h"
 #include "commonmacros.h"
 
+#include "annotations.h"
+
+#include "basetypes.h"
 
 // For backward compatibilty only...
 #include "tier0/platform.h"

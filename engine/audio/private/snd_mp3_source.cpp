@@ -5,7 +5,7 @@
 #include "soundservice.h"
 #include "snd_io.h"
 #include "../../cache.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "tier0/dbg.h"
 #include "snd_wave_mixer.h"
 #include "snd_wave_data.h"

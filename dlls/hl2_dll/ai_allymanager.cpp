@@ -47,34 +47,34 @@ public:
 LINK_ENTITY_TO_CLASS( ai_ally_manager, CAI_AllyManager );
 
 BEGIN_DATADESC( CAI_AllyManager )
-	DEFINE_KEYFIELD( CAI_AllyManager, m_iMaxAllies,	FIELD_INTEGER, "maxallies" ),
-	DEFINE_KEYFIELD( CAI_AllyManager, m_iMaxMedics,	FIELD_INTEGER, "maxmedics" ),
-	DEFINE_FIELD( CAI_AllyManager, m_iAlliesLast,	FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_AllyManager, m_iMedicsLast, 	FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_iMaxAllies,	FIELD_INTEGER, "maxallies" ),
+	DEFINE_KEYFIELD( m_iMaxMedics,	FIELD_INTEGER, "maxmedics" ),
+	DEFINE_FIELD( m_iAlliesLast,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_iMedicsLast, 	FIELD_INTEGER ),
 
-	DEFINE_THINKFUNC( CAI_AllyManager, WatchCounts ),
+	DEFINE_THINKFUNC( WatchCounts ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAI_AllyManager, FIELD_INTEGER, "SetMaxAllies", InputSetMaxAllies ),
-	DEFINE_INPUTFUNC( CAI_AllyManager, FIELD_INTEGER, "SetMaxMedics", InputSetMaxMedics ),
-	DEFINE_INPUTFUNC( CAI_AllyManager, FIELD_VOID, "Replenish", InputReplenish ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetMaxAllies", InputSetMaxAllies ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetMaxMedics", InputSetMaxMedics ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Replenish", InputReplenish ),
 
 	// Outputs
-	DEFINE_OUTPUT( CAI_AllyManager, m_SpawnAlly[ 0 ], "SpawnAlly0" ),
-	DEFINE_OUTPUT( CAI_AllyManager, m_SpawnAlly[ 1 ], "SpawnAlly1" ),
-	DEFINE_OUTPUT( CAI_AllyManager, m_SpawnAlly[ 2 ], "SpawnAlly2" ),
-	DEFINE_OUTPUT( CAI_AllyManager, m_SpawnAlly[ 3 ], "SpawnAlly3" ),
-	DEFINE_OUTPUT( CAI_AllyManager, m_SpawnAlly[ 4 ], "SpawnAlly4" ),
-	DEFINE_OUTPUT( CAI_AllyManager, m_SpawnAlly[ 5 ], "SpawnAlly5" ),
-	DEFINE_OUTPUT( CAI_AllyManager, m_SpawnAlly[ 6 ], "SpawnAlly6" ),
-	DEFINE_OUTPUT( CAI_AllyManager, m_SpawnAlly[ 7 ], "SpawnAlly7" ),
-	DEFINE_OUTPUT( CAI_AllyManager, m_SpawnAlly[ 8 ], "SpawnAlly8" ),
-	DEFINE_OUTPUT( CAI_AllyManager, m_SpawnAlly[ 9 ], "SpawnAlly9" ),
+	DEFINE_OUTPUT( m_SpawnAlly[ 0 ], "SpawnAlly0" ),
+	DEFINE_OUTPUT( m_SpawnAlly[ 1 ], "SpawnAlly1" ),
+	DEFINE_OUTPUT( m_SpawnAlly[ 2 ], "SpawnAlly2" ),
+	DEFINE_OUTPUT( m_SpawnAlly[ 3 ], "SpawnAlly3" ),
+	DEFINE_OUTPUT( m_SpawnAlly[ 4 ], "SpawnAlly4" ),
+	DEFINE_OUTPUT( m_SpawnAlly[ 5 ], "SpawnAlly5" ),
+	DEFINE_OUTPUT( m_SpawnAlly[ 6 ], "SpawnAlly6" ),
+	DEFINE_OUTPUT( m_SpawnAlly[ 7 ], "SpawnAlly7" ),
+	DEFINE_OUTPUT( m_SpawnAlly[ 8 ], "SpawnAlly8" ),
+	DEFINE_OUTPUT( m_SpawnAlly[ 9 ], "SpawnAlly9" ),
 
-	DEFINE_OUTPUT( CAI_AllyManager, m_SpawnMedicAlly, "SpawnMedicAlly" ),
+	DEFINE_OUTPUT( m_SpawnMedicAlly, "SpawnMedicAlly" ),
 
-	DEFINE_OUTPUT( CAI_AllyManager, m_OnZeroAllies, "OnZeroAllies" ),
-	DEFINE_OUTPUT( CAI_AllyManager, m_OnZeroMedicAllies, "OnZeroMedicAllies" ),
+	DEFINE_OUTPUT( m_OnZeroAllies, "OnZeroAllies" ),
+	DEFINE_OUTPUT( m_OnZeroMedicAllies, "OnZeroMedicAllies" ),
 
 END_DATADESC()
 

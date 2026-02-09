@@ -23,8 +23,8 @@
 #include "mempool.h"
 #include "itextureinternal.h"
 #include "tier0/dbg.h"
-#include "vmatrix.h"
-#include "vstdlib/strtools.h"
+#include "mathlib/vmatrix.h"
+#include "tier1/strtools.h"
 #include "texturemanager.h"
 
 #define MATERIALVAR_CHAR_BUF_SIZE 512

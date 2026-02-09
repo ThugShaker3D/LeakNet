@@ -113,48 +113,48 @@ enum ManhackTasks
 
 BEGIN_DATADESC( CNPC_Manhack )
 
-	DEFINE_FIELD( CNPC_Manhack,	m_vForceVelocity,			FIELD_VECTOR),
+	DEFINE_FIELD( m_vForceVelocity,			FIELD_VECTOR),
 
-	DEFINE_FIELD( CNPC_Manhack,	m_vTargetBanking,			FIELD_VECTOR),
-	DEFINE_FIELD( CNPC_Manhack,	m_vForceMoveTarget,			FIELD_POSITION_VECTOR),
-	DEFINE_FIELD( CNPC_Manhack,	m_fForceMoveTime,			FIELD_TIME),
-	DEFINE_FIELD( CNPC_Manhack,	m_vSwarmMoveTarget,			FIELD_POSITION_VECTOR),
-	DEFINE_FIELD( CNPC_Manhack,	m_fSwarmMoveTime,			FIELD_TIME),
-	DEFINE_FIELD( CNPC_Manhack,	m_fEnginePowerScale,		FIELD_FLOAT),
+	DEFINE_FIELD( m_vTargetBanking,			FIELD_VECTOR),
+	DEFINE_FIELD( m_vForceMoveTarget,			FIELD_POSITION_VECTOR),
+	DEFINE_FIELD( m_fForceMoveTime,			FIELD_TIME),
+	DEFINE_FIELD( m_vSwarmMoveTarget,			FIELD_POSITION_VECTOR),
+	DEFINE_FIELD( m_fSwarmMoveTime,			FIELD_TIME),
+	DEFINE_FIELD( m_fEnginePowerScale,		FIELD_FLOAT),
 
-	DEFINE_FIELD( CNPC_Manhack,	m_flNextEngineSoundTime,	FIELD_TIME),
-	DEFINE_FIELD( CNPC_Manhack,	m_flEngineStallTime,		FIELD_TIME),
-	DEFINE_FIELD( CNPC_Manhack, m_flNextBurstTime,			FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Manhack, m_flIgnoreDamageTime,		FIELD_TIME),
-	DEFINE_FIELD( CNPC_Manhack, m_flWaterSuspendTime,		FIELD_TIME),
-	DEFINE_FIELD( CNPC_Manhack, m_nLastSpinSound,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_flNextEngineSoundTime,	FIELD_TIME),
+	DEFINE_FIELD( m_flEngineStallTime,		FIELD_TIME),
+	DEFINE_FIELD( m_flNextBurstTime,			FIELD_TIME ),
+	DEFINE_FIELD( m_flIgnoreDamageTime,		FIELD_TIME),
+	DEFINE_FIELD( m_flWaterSuspendTime,		FIELD_TIME),
+	DEFINE_FIELD( m_nLastSpinSound,			FIELD_INTEGER ),
 
 	// Death
-	DEFINE_FIELD( CNPC_Manhack,	m_fSparkTime,				FIELD_TIME),
-	DEFINE_FIELD( CNPC_Manhack,	m_fSmokeTime,				FIELD_TIME),
+	DEFINE_FIELD( m_fSparkTime,				FIELD_TIME),
+	DEFINE_FIELD( m_fSmokeTime,				FIELD_TIME),
 
-	DEFINE_FIELD( CNPC_Manhack, m_bDirtyPitch, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Manhack, m_bWasClubbed,				FIELD_BOOLEAN),
+	DEFINE_FIELD( m_bDirtyPitch, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bWasClubbed,				FIELD_BOOLEAN),
 
-	DEFINE_SOUNDPATCH( CNPC_Manhack,  m_pEngineSound1 ),
-	DEFINE_SOUNDPATCH( CNPC_Manhack,  m_pEngineSound2 ),
-	DEFINE_SOUNDPATCH( CNPC_Manhack,  m_pBladeSound ),
+	DEFINE_SOUNDPATCH( m_pEngineSound1 ),
+	DEFINE_SOUNDPATCH( m_pEngineSound2 ),
+	DEFINE_SOUNDPATCH( m_pBladeSound ),
 
-	DEFINE_FIELD( CNPC_Manhack, m_bBladesActive,			FIELD_BOOLEAN),
-	DEFINE_FIELD( CNPC_Manhack, m_flBladeSpeed,				FIELD_FLOAT),
+	DEFINE_FIELD( m_bBladesActive,			FIELD_BOOLEAN),
+	DEFINE_FIELD( m_flBladeSpeed,				FIELD_FLOAT),
 
-	DEFINE_FIELD( CNPC_Manhack, m_iEyeAttachment, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Manhack, m_pLightGlow, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_Manhack, m_iLightAttachment, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Manhack, m_pEyeGlow, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_iEyeAttachment, FIELD_INTEGER ),
+	DEFINE_FIELD( m_pLightGlow, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_iLightAttachment, FIELD_INTEGER ),
+	DEFINE_FIELD( m_pEyeGlow, FIELD_CLASSPTR ),
 
-	DEFINE_FIELD( CNPC_Manhack, m_iPanel1, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Manhack, m_iPanel2, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Manhack, m_iPanel3, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Manhack, m_iPanel4, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iPanel1, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iPanel2, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iPanel3, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iPanel4, FIELD_INTEGER ),
 
 	// Function Pointers
-	DEFINE_ENTITYFUNC( CNPC_Manhack, CrashTouch ),
+	DEFINE_ENTITYFUNC( CrashTouch ),
 
 END_DATADESC()
 

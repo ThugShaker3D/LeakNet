@@ -278,7 +278,7 @@ IEditorTexture *CTextureSystem::FindActiveTexture(LPCSTR pszName, int *piIndex, 
 				szBuf[i] = '\\';
 		}
 
-		_strlwr(szBuf);
+		Q_strlower(szBuf);
 
 		while (pTex = EnumActiveTextures(&iIndex, g_pGameConfig->GetTextureFormat()))
 		{

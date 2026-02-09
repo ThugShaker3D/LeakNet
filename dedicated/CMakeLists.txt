@@ -5,8 +5,6 @@ BEGIN_SRC( DEDICATED_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 
 			"$<${IS_WINDOWS}:conproc.cpp>"
 			"filesystem.cpp"
@@ -27,13 +25,13 @@ BEGIN_SRC( DEDICATED_HEADER_FILES "Header Files" )
 		#{
 			"${SRCDIR}/public/basetypes.h"
 			"${SRCDIR}/public/commonmacros.h"
-			"${SRCDIR}/public/convar.h"
+			"${SRCDIR}/public/tier1/convar.h"
 			"${SRCDIR}/public/dll_state.h"
 			"${SRCDIR}/public/engine_launcher_api.h"
 			"${SRCDIR}/public/exefuncs.h"
 			"${SRCDIR}/public/filesystem.h"
 			"${SRCDIR}/public/icvar.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/public/tier0/vcrmode.h"
 
 			"conproc.h"
@@ -75,5 +73,8 @@ target_link_libraries(
 	"$<${IS_WINDOWS}:winmm>"
 
 	"$<${IS_LINUX}:tier0>"
+	"$<${IS_LINUX}:tier1>"
 	"$<${IS_LINUX}:vstdlib>"
+
+	mathlib
 )

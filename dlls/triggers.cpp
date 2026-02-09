@@ -51,20 +51,20 @@ ConVar	showtriggers( "showtriggers","0");
 BEGIN_DATADESC( CBaseTrigger )
 
 	// Keyfields
-	DEFINE_KEYFIELD( CBaseTrigger, m_iFilterName,	FIELD_STRING,	"filtername" ),
-	DEFINE_FIELD( CBaseTrigger, m_hFilter,	FIELD_EHANDLE ),
-	DEFINE_KEYFIELD( CBaseTrigger, m_bDisabled,		FIELD_BOOLEAN,	"StartDisabled" ),
-	DEFINE_UTLVECTOR( CBaseTrigger, m_hTouchingEntities, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_iFilterName,	FIELD_STRING,	"filtername" ),
+	DEFINE_FIELD( m_hFilter,	FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_bDisabled,		FIELD_BOOLEAN,	"StartDisabled" ),
+	DEFINE_UTLVECTOR( m_hTouchingEntities, FIELD_EHANDLE ),
 
 	// Inputs	
-	DEFINE_INPUTFUNC( CBaseTrigger, FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CBaseTrigger, FIELD_VOID, "Disable", InputDisable ),
-	DEFINE_INPUTFUNC( CBaseTrigger, FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
 
 	// Outputs
-	DEFINE_OUTPUT( CBaseTrigger, m_OnStartTouch, "OnStartTouch"),
-	DEFINE_OUTPUT( CBaseTrigger, m_OnEndTouch, "OnEndTouch"),
-	DEFINE_OUTPUT( CBaseTrigger, m_OnEndTouchAll, "OnEndTouchAll"),
+	DEFINE_OUTPUT( m_OnStartTouch, "OnStartTouch"),
+	DEFINE_OUTPUT( m_OnEndTouch, "OnEndTouch"),
+	DEFINE_OUTPUT( m_OnEndTouchAll, "OnEndTouchAll"),
 
 END_DATADESC()
 
@@ -341,22 +341,22 @@ public:
 BEGIN_DATADESC( CTriggerHurt )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CTriggerHurt, RadiationThink ),
-	DEFINE_FUNCTION( CTriggerHurt, HurtThink ),
+	DEFINE_FUNCTION( RadiationThink ),
+	DEFINE_FUNCTION( HurtThink ),
 
 	// Fields
-	DEFINE_KEYFIELD( CTriggerHurt, m_flDamage, FIELD_FLOAT, "damage" ),
-	DEFINE_KEYFIELD( CTriggerHurt, m_bitsDamageInflict, FIELD_INTEGER, "damagetype" ),
+	DEFINE_KEYFIELD( m_flDamage, FIELD_FLOAT, "damage" ),
+	DEFINE_KEYFIELD( m_bitsDamageInflict, FIELD_INTEGER, "damagetype" ),
 
-	DEFINE_FIELD( CTriggerHurt, m_flLastDmgTime, FIELD_TIME ),
-	DEFINE_UTLVECTOR( CTriggerHurt, m_hurtEntities, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_flLastDmgTime, FIELD_TIME ),
+	DEFINE_UTLVECTOR( m_hurtEntities, FIELD_EHANDLE ),
 
 	// Inputs
-	DEFINE_INPUT( CTriggerHurt, m_flDamage, FIELD_FLOAT, "SetDamage" ),
+	DEFINE_INPUT( m_flDamage, FIELD_FLOAT, "SetDamage" ),
 
 	// Outputs
-	DEFINE_OUTPUT( CTriggerHurt, m_OnHurt, "OnHurt" ),
-	DEFINE_OUTPUT( CTriggerHurt, m_OnHurtPlayer, "OnHurtPlayer" ),
+	DEFINE_OUTPUT( m_OnHurt, "OnHurt" ),
+	DEFINE_OUTPUT( m_OnHurtPlayer, "OnHurtPlayer" ),
 
 END_DATADESC()
 
@@ -556,11 +556,11 @@ LINK_ENTITY_TO_CLASS( trigger_multiple, CTriggerMultiple );
 BEGIN_DATADESC( CTriggerMultiple )
 
 	// Function Pointers
-	DEFINE_FUNCTION(CTriggerMultiple, MultiTouch),
-	DEFINE_FUNCTION(CTriggerMultiple, MultiWaitOver ),
+	DEFINE_FUNCTION(MultiTouch),
+	DEFINE_FUNCTION(MultiWaitOver),
 
 	// Outputs
-	DEFINE_OUTPUT(CTriggerMultiple, m_OnTrigger, "OnTrigger")
+	DEFINE_OUTPUT(m_OnTrigger, "OnTrigger")
 
 END_DATADESC()
 
@@ -687,13 +687,13 @@ public:
 LINK_ENTITY_TO_CLASS( trigger_look, CTriggerLook );
 BEGIN_DATADESC( CTriggerLook )
 
-	DEFINE_FIELD( CTriggerLook, m_hLookTarget,		FIELD_EHANDLE),
-	DEFINE_FIELD( CTriggerLook, m_flLookTimeTotal,	FIELD_FLOAT),
-	DEFINE_FIELD( CTriggerLook, m_flLookTimeLast,	FIELD_TIME),
+	DEFINE_FIELD( m_hLookTarget,		FIELD_EHANDLE),
+	DEFINE_FIELD( m_flLookTimeTotal,	FIELD_FLOAT),
+	DEFINE_FIELD( m_flLookTimeLast,	FIELD_TIME),
 
 	// Inputs
-	DEFINE_INPUT( CTriggerLook, m_flFieldOfView,		FIELD_FLOAT,	"FieldOfView" ),
-	DEFINE_INPUT( CTriggerLook, m_flLookTime,			FIELD_FLOAT,	"LookTime" ),
+	DEFINE_INPUT( m_flFieldOfView,		FIELD_FLOAT,	"FieldOfView" ),
+	DEFINE_INPUT( m_flLookTime,			FIELD_FLOAT,	"LookTime" ),
 
 END_DATADESC()
 
@@ -891,17 +891,17 @@ LINK_ENTITY_TO_CLASS( trigger_changelevel, CChangeLevel );
 // Global Savedata for changelevel trigger
 BEGIN_DATADESC( CChangeLevel )
 
-	DEFINE_ARRAY( CChangeLevel, m_szMapName, FIELD_CHARACTER, cchMapNameMost ),
-	DEFINE_ARRAY( CChangeLevel, m_szLandmarkName, FIELD_CHARACTER, cchMapNameMost ),
-//	DEFINE_FIELD( CChangeLevel, m_touchTime, FIELD_TIME ),	// don't save
+	DEFINE_ARRAY( m_szMapName, FIELD_CHARACTER, cchMapNameMost ),
+	DEFINE_ARRAY( m_szLandmarkName, FIELD_CHARACTER, cchMapNameMost ),
+//	DEFINE_FIELD( m_touchTime, FIELD_TIME ),	// don't save
 
 	// Function Pointers
-	DEFINE_FUNCTION( CChangeLevel, TouchChangeLevel ),
+	DEFINE_FUNCTION( TouchChangeLevel ),
 
-	DEFINE_INPUTFUNC( CChangeLevel, FIELD_VOID, "ChangeLevel", InputChangeLevel ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ChangeLevel", InputChangeLevel ),
 
 	// Outputs
-	DEFINE_OUTPUT( CChangeLevel, m_OnChangeLevel, "OnChangeLevel"),
+	DEFINE_OUTPUT( m_OnChangeLevel, "OnChangeLevel"),
 
 END_DATADESC()
 
@@ -1142,7 +1142,7 @@ int CChangeLevel::InTransitionVolume( CBaseEntity *pEntity, char *pVolumeName )
 		return TRANSITION_VOLUME_PASSED;
 
 	// If you're following another entity, follow it through the transition (weapons follow the player)
-	pEntity = GetHighestParent( pEntity );
+	pEntity = pEntity->GetRootMoveParent();
 
 	int inVolume = TRANSITION_VOLUME_NOT_FOUND;	// Unless we find a trigger_transition, everything is in the volume
 
@@ -1299,7 +1299,7 @@ public:
 };
 
 BEGIN_DATADESC( CTriggerPush )
-	DEFINE_KEYFIELD( CTriggerPush, m_vecPushDir, FIELD_VECTOR, "pushdir" ),
+	DEFINE_KEYFIELD( m_vecPushDir, FIELD_VECTOR, "pushdir" ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( trigger_push, CTriggerPush );
@@ -1418,7 +1418,7 @@ LINK_ENTITY_TO_CLASS( trigger_teleport, CTriggerTeleport );
 
 BEGIN_DATADESC( CTriggerTeleport )
 
-	DEFINE_KEYFIELD( CTriggerTeleport, m_iLandmark, FIELD_STRING, "landmark" ),
+	DEFINE_KEYFIELD( m_iLandmark, FIELD_STRING, "landmark" ),
 
 END_DATADESC()
 
@@ -1559,7 +1559,7 @@ LINK_ENTITY_TO_CLASS( trigger_gravity, CTriggerGravity );
 BEGIN_DATADESC( CTriggerGravity )
 
 	// Function Pointers
-	DEFINE_FUNCTION(CTriggerGravity, GravityTouch),
+	DEFINE_FUNCTION(GravityTouch),
 
 END_DATADESC()
 
@@ -1600,10 +1600,10 @@ LINK_ENTITY_TO_CLASS( ai_changetarget, CAI_ChangeTarget );
 
 BEGIN_DATADESC( CAI_ChangeTarget )
 
-	DEFINE_KEYFIELD( CAI_ChangeTarget, m_iszNewTarget, FIELD_STRING, "m_iszNewTarget" ),
+	DEFINE_KEYFIELD( m_iszNewTarget, FIELD_STRING, "m_iszNewTarget" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAI_ChangeTarget, FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
 
 END_DATADESC()
 
@@ -1658,13 +1658,13 @@ LINK_ENTITY_TO_CLASS( ai_changehintgroup, CAI_ChangeHintGroup );
 
 BEGIN_DATADESC( CAI_ChangeHintGroup )
 
-	DEFINE_KEYFIELD( CAI_ChangeHintGroup, m_iSearchType, FIELD_INTEGER, "SearchType" ),
-	DEFINE_KEYFIELD( CAI_ChangeHintGroup, m_strSearchName, FIELD_STRING, "SearchName" ),
-	DEFINE_KEYFIELD( CAI_ChangeHintGroup, m_strNewHintGroup, FIELD_STRING, "NewHintGroup" ),
-	DEFINE_KEYFIELD( CAI_ChangeHintGroup, m_flRadius, FIELD_FLOAT, "Radius" ),
-	DEFINE_KEYFIELD( CAI_ChangeHintGroup, m_bHintGroupNavLimiting,	FIELD_BOOLEAN, "hintlimiting" ),
+	DEFINE_KEYFIELD( m_iSearchType, FIELD_INTEGER, "SearchType" ),
+	DEFINE_KEYFIELD( m_strSearchName, FIELD_STRING, "SearchName" ),
+	DEFINE_KEYFIELD( m_strNewHintGroup, FIELD_STRING, "NewHintGroup" ),
+	DEFINE_KEYFIELD( m_flRadius, FIELD_FLOAT, "Radius" ),
+	DEFINE_KEYFIELD( m_bHintGroupNavLimiting,	FIELD_BOOLEAN, "hintlimiting" ),
 
-	DEFINE_INPUTFUNC( CAI_ChangeHintGroup, FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
 
 END_DATADESC()
 
@@ -1769,24 +1769,24 @@ LINK_ENTITY_TO_CLASS( trigger_camera, CTriggerCamera );
 
 BEGIN_DATADESC( CTriggerCamera )
 
-	DEFINE_FIELD( CTriggerCamera, m_hPlayer, FIELD_EHANDLE ),
-	DEFINE_FIELD( CTriggerCamera, m_hTarget, FIELD_EHANDLE ),
-	DEFINE_FIELD( CTriggerCamera, m_pPath, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CTriggerCamera, m_sPath, FIELD_STRING ),
-	DEFINE_FIELD( CTriggerCamera, m_flWait, FIELD_FLOAT ),
-	DEFINE_FIELD( CTriggerCamera, m_flReturnTime, FIELD_TIME ),
-	DEFINE_FIELD( CTriggerCamera, m_flStopTime, FIELD_TIME ),
-	DEFINE_FIELD( CTriggerCamera, m_moveDistance, FIELD_FLOAT ),
-	DEFINE_FIELD( CTriggerCamera, m_targetSpeed, FIELD_FLOAT ),
-	DEFINE_FIELD( CTriggerCamera, m_initialSpeed, FIELD_FLOAT ),
-	DEFINE_FIELD( CTriggerCamera, m_acceleration, FIELD_FLOAT ),
-	DEFINE_FIELD( CTriggerCamera, m_deceleration, FIELD_FLOAT ),
-	DEFINE_FIELD( CTriggerCamera, m_state, FIELD_INTEGER ),
-	DEFINE_FIELD( CTriggerCamera, m_vecMoveDir, FIELD_VECTOR ),
+	DEFINE_FIELD( m_hPlayer, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hTarget, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_pPath, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_sPath, FIELD_STRING ),
+	DEFINE_FIELD( m_flWait, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flReturnTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flStopTime, FIELD_TIME ),
+	DEFINE_FIELD( m_moveDistance, FIELD_FLOAT ),
+	DEFINE_FIELD( m_targetSpeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_initialSpeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_acceleration, FIELD_FLOAT ),
+	DEFINE_FIELD( m_deceleration, FIELD_FLOAT ),
+	DEFINE_FIELD( m_state, FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecMoveDir, FIELD_VECTOR ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CTriggerCamera, FollowTarget ),
-	DEFINE_OUTPUT( CTriggerCamera, m_OnEndFollow, "OnEndFollow" ),
+	DEFINE_FUNCTION( FollowTarget ),
+	DEFINE_OUTPUT( m_OnEndFollow, "OnEndFollow" ),
 
 END_DATADESC()
 
@@ -2168,16 +2168,16 @@ protected:
 BEGIN_DATADESC( CTriggerProximity )
 
 	// Functions
-	DEFINE_FUNCTION(CTriggerProximity, MeasureThink),
+	DEFINE_FUNCTION(MeasureThink),
 
 	// Keys
-	DEFINE_KEYFIELD(CTriggerProximity, m_iszMeasureTarget, FIELD_STRING, "measuretarget"),
-	DEFINE_FIELD( CTriggerProximity, m_hMeasureTarget, FIELD_EHANDLE ),
-	DEFINE_KEYFIELD(CTriggerProximity, m_fRadius, FIELD_FLOAT, "radius"),
-	DEFINE_FIELD( CTriggerProximity, m_nTouchers, FIELD_INTEGER ),
+	DEFINE_KEYFIELD(m_iszMeasureTarget, FIELD_STRING, "measuretarget"),
+	DEFINE_FIELD( m_hMeasureTarget, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD(m_fRadius, FIELD_FLOAT, "radius"),
+	DEFINE_FIELD( m_nTouchers, FIELD_INTEGER ),
 
 	// Outputs
-	DEFINE_OUTPUT(CTriggerProximity, m_NearestEntityDistance, "NearestEntityDistance"),
+	DEFINE_OUTPUT( m_NearestEntityDistance, "NearestEntityDistance"),
 
 END_DATADESC()
 
@@ -2341,7 +2341,7 @@ LINK_ENTITY_TO_CLASS( trigger_fog, CTriggerFog );
 BEGIN_DATADESC( CTriggerFog )
 
 	// Function Pointers
-	DEFINE_FUNCTION(CTriggerFog, FogTouch),
+	DEFINE_FUNCTION(FogTouch),
 
 END_DATADESC()
 
@@ -2430,8 +2430,8 @@ public:
 
 BEGIN_SIMPLE_DATADESC( CPhysicsWind )
 
-	DEFINE_FIELD( CPhysicsWind,	m_nWindYaw,		FIELD_INTEGER ),
-	DEFINE_FIELD( CPhysicsWind,	m_flWindSpeed,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_nWindYaw,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_flWindSpeed,	FIELD_FLOAT ),
 
 END_DATADESC()
 
@@ -2480,25 +2480,25 @@ LINK_ENTITY_TO_CLASS( trigger_wind, CTriggerWind );
 
 BEGIN_DATADESC( CTriggerWind )
 
-	DEFINE_FIELD( CTriggerWind,		m_nSpeedCurrent, FIELD_INTEGER),
-	DEFINE_FIELD( CTriggerWind,		m_nSpeedTarget,	FIELD_INTEGER),
-	DEFINE_FIELD( CTriggerWind,		m_nDirBase,		FIELD_INTEGER),
-	DEFINE_FIELD( CTriggerWind,		m_nDirCurrent,	FIELD_INTEGER),
-	DEFINE_FIELD( CTriggerWind,		m_nDirTarget,	FIELD_INTEGER),
-	DEFINE_FIELD( CTriggerWind,		m_bSwitch,		FIELD_BOOLEAN),
+	DEFINE_FIELD(m_nSpeedCurrent,	FIELD_INTEGER),
+	DEFINE_FIELD(m_nSpeedTarget,	FIELD_INTEGER),
+	DEFINE_FIELD(m_nDirBase,		FIELD_INTEGER),
+	DEFINE_FIELD(m_nDirCurrent,		FIELD_INTEGER),
+	DEFINE_FIELD(m_nDirTarget,		FIELD_INTEGER),
+	DEFINE_FIELD(m_bSwitch,			FIELD_BOOLEAN),
 
-	DEFINE_KEYFIELD( CTriggerWind,	m_nSpeedBase,	FIELD_INTEGER, "Speed"),
-	DEFINE_KEYFIELD( CTriggerWind,	m_nSpeedNoise,	FIELD_INTEGER, "SpeedNoise"),
-	DEFINE_KEYFIELD( CTriggerWind,	m_nDirNoise,	FIELD_INTEGER, "DirectionNoise"),
-	DEFINE_KEYFIELD( CTriggerWind,	m_nHoldBase,	FIELD_INTEGER, "HoldTime"),
-	DEFINE_KEYFIELD( CTriggerWind,	m_nHoldNoise,	FIELD_INTEGER, "HoldNoise"),
+	DEFINE_KEYFIELD(m_nSpeedBase,	FIELD_INTEGER, "Speed"),
+	DEFINE_KEYFIELD(m_nSpeedNoise,	FIELD_INTEGER, "SpeedNoise"),
+	DEFINE_KEYFIELD(m_nDirNoise,	FIELD_INTEGER, "DirectionNoise"),
+	DEFINE_KEYFIELD(m_nHoldBase,	FIELD_INTEGER, "HoldTime"),
+	DEFINE_KEYFIELD(m_nHoldNoise,	FIELD_INTEGER, "HoldNoise"),
 
-	DEFINE_PHYSPTR( CTriggerWind,	m_pWindController ),
-	DEFINE_EMBEDDED( CTriggerWind,	m_WindCallback ),
+	DEFINE_PHYSPTR(m_pWindController),
+	DEFINE_EMBEDDED(m_WindCallback),
 
-	DEFINE_FUNCTION( CTriggerWind, WindThink),
+	DEFINE_FUNCTION(WindThink),
 
-	DEFINE_INPUTFUNC( CTriggerWind, FIELD_VOID, "SetSpeed", InputSetSpeed ),
+	DEFINE_INPUTFUNC(FIELD_VOID, "SetSpeed", InputSetSpeed),
 
 END_DATADESC()
 
@@ -2725,19 +2725,19 @@ LINK_ENTITY_TO_CLASS( trigger_impact, CTriggerImpact );
 
 BEGIN_DATADESC( CTriggerImpact )
 
-	DEFINE_KEYFIELD( CTriggerImpact, m_flMagnitude,	FIELD_FLOAT, "Magnitude"),
-	DEFINE_KEYFIELD( CTriggerImpact, m_flNoise,		FIELD_FLOAT, "Noise"),
-	DEFINE_KEYFIELD( CTriggerImpact, m_flViewkick,	FIELD_FLOAT, "Viewkick"),
+	DEFINE_KEYFIELD( m_flMagnitude,	FIELD_FLOAT, "Magnitude"),
+	DEFINE_KEYFIELD( m_flNoise,		FIELD_FLOAT, "Noise"),
+	DEFINE_KEYFIELD( m_flViewkick,	FIELD_FLOAT, "Viewkick"),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CTriggerImpact, FIELD_VOID,  "Impact", InputImpact ),
-	DEFINE_INPUTFUNC( CTriggerImpact, FIELD_FLOAT, "SetMagnitude", InputSetMagnitude ),
+	DEFINE_INPUTFUNC( FIELD_VOID,  "Impact", InputImpact ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetMagnitude", InputSetMagnitude ),
 
 	// Outputs
-	DEFINE_OUTPUT(CTriggerImpact, m_pOutputForce, "ImpactForce"),
+	DEFINE_OUTPUT(m_pOutputForce, "ImpactForce"),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CTriggerImpact, Disable ),
+	DEFINE_FUNCTION( Disable ),
 
 
 END_DATADESC()
@@ -2933,8 +2933,8 @@ private:
 };
 
 BEGIN_DATADESC( CTriggerWateryDeath )
-	DEFINE_UTLVECTOR( CTriggerWateryDeath, m_flEntityKillTimes, FIELD_TIME ),
-	DEFINE_FIELD( CTriggerWateryDeath, m_flNextPullSound, FIELD_TIME ),
+	DEFINE_UTLVECTOR( m_flEntityKillTimes, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextPullSound, FIELD_TIME ),
 END_DATADESC()
 
 
@@ -3164,7 +3164,7 @@ public:
 LINK_ENTITY_TO_CLASS( func_friction, CFrictionModifier );
 
 BEGIN_DATADESC( CFrictionModifier )
-	DEFINE_FIELD( CFrictionModifier, m_frictionFraction, FIELD_FLOAT ),
+	DEFINE_FIELD( m_frictionFraction, FIELD_FLOAT ),
 END_DATADESC()
 
 // Modify an entity's friction

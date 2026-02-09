@@ -20,6 +20,7 @@
 #include "ai_basenpc.h"
 #include "ai_hull.h"
 #include "engine/IEngineSound.h"
+#include "soundent.h"
 
 
 // For holograms, make them not solid so the player can walk through them
@@ -128,7 +129,7 @@ void CGenericNPC :: HandleAnimEvent( animevent_t *pEvent )
 //=========================================================
 int CGenericNPC :: GetSoundInterests ( void )
 {
-	return	NULL;
+	return	SOUND_NONE;
 }
 
 //=========================================================

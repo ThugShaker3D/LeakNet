@@ -5,10 +5,8 @@ BEGIN_SRC( MAKEVMT_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
-			"${SRCDIR}/public/interface.cpp"
 
 			"${SRCDIR}/utils/common/cmdlib.cpp"
 

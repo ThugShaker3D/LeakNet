@@ -25,11 +25,11 @@ ISaveRestoreOps *GetPhysObjSaveRestoreOps( PhysInterfaceId_t );
 
 //-------------------------------------
 
-#define DEFINE_PHYSPTR(type,name) \
-	{ FIELD_CUSTOM, #name, { offsetof(type,name), 0 }, 1, FTYPEDESC_SAVE, NULL, GetPhysObjSaveRestoreOps( GetPhysIID( &(((type *)0)->name) ) ), NULL }
+#define DEFINE_PHYSPTR(name) \
+	{ FIELD_CUSTOM, #name, { offsetof(classNameTypedef,name), 0 }, 1, FTYPEDESC_SAVE, NULL, GetPhysObjSaveRestoreOps( GetPhysIID( &(((classNameTypedef *)0)->name) ) ), NULL }
 
-#define DEFINE_PHYSPTR_ARRAY(type,name) \
-	{ FIELD_CUSTOM, #name, { offsetof(type,name), 0 }, ARRAYSIZE(((type *)0)->name), FTYPEDESC_SAVE, NULL, GetPhysObjSaveRestoreOps( GetPhysIID( &(((type *)0)->name[0]) ) ), NULL }
+#define DEFINE_PHYSPTR_ARRAY(name) \
+	{ FIELD_CUSTOM, #name, { offsetof(classNameTypedef,name), 0 }, ARRAYSIZE(((classNameTypedef *)0)->name), FTYPEDESC_SAVE, NULL, GetPhysObjSaveRestoreOps( GetPhysIID( &(((classNameTypedef *)0)->name[0]) ) ), NULL }
 
 //-----------------------------------------------------------------------------
 

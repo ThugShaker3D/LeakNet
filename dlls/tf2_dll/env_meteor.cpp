@@ -11,7 +11,7 @@
 #include "env_meteor.h"
 #include "entitylist.h"
 #include "vphysics_interface.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "mapdata_shared.h"
 #include "sharedInterface.h"
 #include "skycamera.h"
@@ -105,23 +105,23 @@ LINK_ENTITY_TO_CLASS( env_meteorspawner, CEnvMeteorSpawner );
 BEGIN_DATADESC( CEnvMeteorSpawner )
 
 	// Key Fields.
-	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_iMeteorType, FIELD_INTEGER, "MeteorType" ),
-	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_bSkybox, FIELD_BOOLEAN, "SpawnInSkybox" ),
-	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_flMinSpawnTime, FIELD_FLOAT, "SpawnIntervalMin" ),
-	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_flMaxSpawnTime, FIELD_FLOAT, "SpawnIntervalMax" ),
-	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_nMinSpawnCount, FIELD_INTEGER, "SpawnCountMin" ),
-	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_nMaxSpawnCount, FIELD_INTEGER, "SpawnCountMax" ),
-	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_flMinSpeed, FIELD_FLOAT, "MeteorSpeedMin" ),
-	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_flMaxSpeed, FIELD_FLOAT, "MeteorSpeedMax" ),
-	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_SpawnerShared.m_flMeteorDamageRadius, FIELD_FLOAT, "MeteorDamageRadius" ),
-	DEFINE_KEYFIELD( CEnvMeteorSpawner, m_fDisabled, FIELD_BOOLEAN,	"StartDisabled" ),
+	DEFINE_KEYFIELD( m_SpawnerShared.m_iMeteorType, FIELD_INTEGER, "MeteorType" ),
+	DEFINE_KEYFIELD( m_SpawnerShared.m_bSkybox, FIELD_BOOLEAN, "SpawnInSkybox" ),
+	DEFINE_KEYFIELD( m_SpawnerShared.m_flMinSpawnTime, FIELD_FLOAT, "SpawnIntervalMin" ),
+	DEFINE_KEYFIELD( m_SpawnerShared.m_flMaxSpawnTime, FIELD_FLOAT, "SpawnIntervalMax" ),
+	DEFINE_KEYFIELD( m_SpawnerShared.m_nMinSpawnCount, FIELD_INTEGER, "SpawnCountMin" ),
+	DEFINE_KEYFIELD( m_SpawnerShared.m_nMaxSpawnCount, FIELD_INTEGER, "SpawnCountMax" ),
+	DEFINE_KEYFIELD( m_SpawnerShared.m_flMinSpeed, FIELD_FLOAT, "MeteorSpeedMin" ),
+	DEFINE_KEYFIELD( m_SpawnerShared.m_flMaxSpeed, FIELD_FLOAT, "MeteorSpeedMax" ),
+	DEFINE_KEYFIELD( m_SpawnerShared.m_flMeteorDamageRadius, FIELD_FLOAT, "MeteorDamageRadius" ),
+	DEFINE_KEYFIELD( m_fDisabled, FIELD_BOOLEAN,	"StartDisabled" ),
 
 	// Function Pointers.
-	DEFINE_FUNCTION( CEnvMeteorSpawner, MeteorSpawnerThink ),
+	DEFINE_FUNCTION( MeteorSpawnerThink ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CEnvMeteorSpawner, FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CEnvMeteorSpawner, FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
 
 END_DATADESC()
 
@@ -337,7 +337,7 @@ LINK_ENTITY_TO_CLASS( env_meteortarget, CEnvMeteorTarget );
 BEGIN_DATADESC( CEnvMeteorTarget )
 
 	// Key Fields.
-	DEFINE_KEYFIELD( CEnvMeteorTarget, m_flRadius, FIELD_FLOAT, "EffectRadius" ),
+	DEFINE_KEYFIELD( m_flRadius, FIELD_FLOAT, "EffectRadius" ),
 
 END_DATADESC()
 
@@ -371,8 +371,8 @@ LINK_ENTITY_TO_CLASS( env_meteor, CEnvMeteor );
 BEGIN_DATADESC( CEnvMeteor )
 
 	// Function Pointers.
-	DEFINE_FUNCTION( CEnvMeteor, MeteorSkyboxThink ),
-	DEFINE_FUNCTION( CEnvMeteor, MeteorWorldThink ),
+	DEFINE_FUNCTION( MeteorSkyboxThink ),
+	DEFINE_FUNCTION( MeteorWorldThink ),
 
 END_DATADESC()
 
@@ -603,8 +603,8 @@ LINK_ENTITY_TO_CLASS( env_shootingstarspawner, CShootingStarSpawner );
 BEGIN_DATADESC( CShootingStarSpawner )
 
 	// keys 
-	DEFINE_KEYFIELD_NOT_SAVED( CShootingStarSpawner, m_flSpawnInterval, FIELD_FLOAT, "SpawnInterval" ),
-	DEFINE_KEYFIELD_NOT_SAVED( CShootingStarSpawner, m_bSkybox, FIELD_BOOLEAN, "SpawnInSkybox" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_flSpawnInterval, FIELD_FLOAT, "SpawnInterval" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_bSkybox, FIELD_BOOLEAN, "SpawnInSkybox" ),
 
 END_DATADESC()
 

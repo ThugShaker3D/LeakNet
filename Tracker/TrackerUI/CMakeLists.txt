@@ -6,7 +6,6 @@ BEGIN_SRC( TRACKERUI_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/common/GameUI/Random.cpp"
-			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/Tracker/common/IceKey.cpp"
 
 			"Buddy.cpp"
@@ -64,7 +63,7 @@ BEGIN_SRC( TRACKERUI_HEADER_FILES "Header Files" )
 			"${SRCDIR}/common/info_key.h"
 			"${SRCDIR}/Tracker/Public/ITrackerUser.h"
 			"${SRCDIR}/public/vstdlib/random.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/Tracker/common/TrackerProtocol.h"
 
 			"Buddy.h"

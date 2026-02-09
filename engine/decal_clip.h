@@ -12,8 +12,8 @@
 #endif
 
 
-#include "vector.h"
-#include "vector2d.h"
+#include "mathlib/vector.h"
+#include "mathlib/vector2d.h"
 #include "materialsystem/imaterialsystem.h"
 #include "materialsystem/imaterial.h"
 #include "decal_private.h"

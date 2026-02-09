@@ -135,7 +135,7 @@ private:
 //---------------------------------------------------------
 BEGIN_DATADESC( CSceneManager )
 
-	DEFINE_UTLVECTOR( CSceneManager, m_ActiveScenes,	FIELD_EHANDLE ),
+	DEFINE_UTLVECTOR( m_ActiveScenes,	FIELD_EHANDLE ),
 
 END_DATADESC()
 
@@ -336,57 +336,57 @@ LINK_ENTITY_TO_CLASS( scripted_scene, CSceneEntity );
 BEGIN_DATADESC( CSceneEntity )
 
 	// Keys
-	DEFINE_KEYFIELD( CSceneEntity, m_iszSceneFile, FIELD_STRING, "SceneFile" ),
+	DEFINE_KEYFIELD( m_iszSceneFile, FIELD_STRING, "SceneFile" ),
 
-	DEFINE_KEYFIELD( CSceneEntity, m_iszTarget1, FIELD_STRING, "target1" ),
-	DEFINE_KEYFIELD( CSceneEntity, m_iszTarget2, FIELD_STRING, "target2" ),
-	DEFINE_KEYFIELD( CSceneEntity, m_iszTarget3, FIELD_STRING, "target3" ),
-	DEFINE_KEYFIELD( CSceneEntity, m_iszTarget4, FIELD_STRING, "target4" ),
+	DEFINE_KEYFIELD( m_iszTarget1, FIELD_STRING, "target1" ),
+	DEFINE_KEYFIELD( m_iszTarget2, FIELD_STRING, "target2" ),
+	DEFINE_KEYFIELD( m_iszTarget3, FIELD_STRING, "target3" ),
+	DEFINE_KEYFIELD( m_iszTarget4, FIELD_STRING, "target4" ),
 
-	DEFINE_FIELD( CSceneEntity, m_hTarget1, FIELD_EHANDLE ),
-	DEFINE_FIELD( CSceneEntity, m_hTarget2, FIELD_EHANDLE ),
-	DEFINE_FIELD( CSceneEntity, m_hTarget3, FIELD_EHANDLE ),
-	DEFINE_FIELD( CSceneEntity, m_hTarget4, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hTarget1, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hTarget2, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hTarget3, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hTarget4, FIELD_EHANDLE ),
 
-	DEFINE_FIELD( CSceneEntity, m_bIsPlayingBack, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CSceneEntity, m_bPaused, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CSceneEntity, m_flCurrentTime, FIELD_FLOAT ),  // relative, not absolute time
-	DEFINE_FIELD( CSceneEntity, m_flFrameTime, FIELD_FLOAT ),  // last frametime
-	DEFINE_FIELD( CSceneEntity, m_bAutomated, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CSceneEntity, m_nAutomatedAction, FIELD_INTEGER ),
-	DEFINE_FIELD( CSceneEntity, m_flAutomationDelay, FIELD_FLOAT ),
-	DEFINE_FIELD( CSceneEntity, m_flAutomationTime, FIELD_FLOAT ),  // relative, not absolute time
+	DEFINE_FIELD( m_bIsPlayingBack, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bPaused, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flCurrentTime, FIELD_FLOAT ),  // relative, not absolute time
+	DEFINE_FIELD( m_flFrameTime, FIELD_FLOAT ),  // last frametime
+	DEFINE_FIELD( m_bAutomated, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nAutomatedAction, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flAutomationDelay, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flAutomationTime, FIELD_FLOAT ),  // relative, not absolute time
 
-	// DEFINE_FIELD( CSceneEntity, m_pScene ) // Special processing used for this
+	// DEFINE_FIELD( m_pScene ) // Special processing used for this
 
 	// These are set up in the constructor
-	// DEFINE_FIELD( CSceneEntity, m_SceneCallback, CChoreoEventCallback ),
-	// DEFINE_FIELD( CSceneEntity, m_pcvSndMixahead, FIELD_XXXXX ),
-	// DEFINE_FIELD( CSceneEntity, m_bRestoring, FIELD_BOOLEAN ),
-	// DEFINE_FIELD( CSceneEntity, m_flRestoreTime, FIELD_FLOAT ),
+	// DEFINE_FIELD( m_SceneCallback, CChoreoEventCallback ),
+	// DEFINE_FIELD( m_pcvSndMixahead, FIELD_XXXXX ),
+	// DEFINE_FIELD( m_bRestoring, FIELD_BOOLEAN ),
+	// DEFINE_FIELD( m_flRestoreTime, FIELD_FLOAT ),
 
-	DEFINE_FIELD( CSceneEntity, m_nInterruptCount, FIELD_INTEGER ),
-	DEFINE_FIELD( CSceneEntity, m_bInterrupted, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CSceneEntity, m_hInterruptScene, FIELD_EHANDLE ),
-	DEFINE_FIELD( CSceneEntity, m_bInterruptSceneFinished, FIELD_BOOLEAN ),
-	DEFINE_UTLVECTOR( CSceneEntity, m_hNotifySceneCompletion, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_nInterruptCount, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bInterrupted, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hInterruptScene, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_bInterruptSceneFinished, FIELD_BOOLEAN ),
+	DEFINE_UTLVECTOR( m_hNotifySceneCompletion, FIELD_EHANDLE ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CSceneEntity, FIELD_VOID, "Start", InputStartPlayback ),
-	DEFINE_INPUTFUNC( CSceneEntity, FIELD_VOID, "Pause", InputPausePlayback ),
-	DEFINE_INPUTFUNC( CSceneEntity, FIELD_VOID, "Resume", InputResumePlayback ),
-	DEFINE_INPUTFUNC( CSceneEntity, FIELD_VOID, "Cancel", InputCancelPlayback ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Start", InputStartPlayback ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Pause", InputPausePlayback ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Resume", InputResumePlayback ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Cancel", InputCancelPlayback ),
 
 //	DEFINE_INPUTFUNC( CSceneEntity, FIELD_VOID, "Reload", ReloadScene ),
 
 	// Outputs
-	DEFINE_OUTPUT( CSceneEntity, m_OnStart, "OnStart"),
-	DEFINE_OUTPUT( CSceneEntity, m_OnCompletion, "OnCompletion"),
-	DEFINE_OUTPUT( CSceneEntity, m_OnCanceled, "OnCanceled"),
-	DEFINE_OUTPUT( CSceneEntity, m_OnTrigger1, "OnTrigger1"),
-	DEFINE_OUTPUT( CSceneEntity, m_OnTrigger2, "OnTrigger2"),
-	DEFINE_OUTPUT( CSceneEntity, m_OnTrigger3, "OnTrigger3"),
-	DEFINE_OUTPUT( CSceneEntity, m_OnTrigger4, "OnTrigger4"),
+	DEFINE_OUTPUT( m_OnStart, "OnStart"),
+	DEFINE_OUTPUT( m_OnCompletion, "OnCompletion"),
+	DEFINE_OUTPUT( m_OnCanceled, "OnCanceled"),
+	DEFINE_OUTPUT( m_OnTrigger1, "OnTrigger1"),
+	DEFINE_OUTPUT( m_OnTrigger2, "OnTrigger2"),
+	DEFINE_OUTPUT( m_OnTrigger3, "OnTrigger3"),
+	DEFINE_OUTPUT( m_OnTrigger4, "OnTrigger4"),
 
 END_DATADESC()
 
@@ -2083,8 +2083,8 @@ LINK_ENTITY_TO_CLASS( instanced_scripted_scene, CInstancedSceneEntity );
 //---------------------------------------------------------
 BEGIN_DATADESC( CInstancedSceneEntity )
 
-	DEFINE_FIELD( CInstancedSceneEntity, m_hOwner,		FIELD_EHANDLE ),
-	DEFINE_FIELD( CInstancedSceneEntity, m_bHadOwner,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hOwner,		FIELD_EHANDLE ),
+	DEFINE_FIELD( m_bHadOwner,	FIELD_BOOLEAN ),
 
 END_DATADESC()
 

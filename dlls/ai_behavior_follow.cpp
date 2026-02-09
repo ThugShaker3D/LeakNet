@@ -158,23 +158,23 @@ CAI_FollowManager g_AIFollowManager;
 //-----------------------------------------------------------------------------
 
 BEGIN_SIMPLE_DATADESC( AI_FollowNavInfo_t )
-	DEFINE_FIELD( AI_FollowNavInfo_t, position, FIELD_VECTOR ),
-	DEFINE_FIELD( AI_FollowNavInfo_t, range, FIELD_FLOAT ),
-	DEFINE_FIELD( AI_FollowNavInfo_t, tolerance, FIELD_FLOAT ),
-	DEFINE_FIELD( AI_FollowNavInfo_t, followPointTolerance, FIELD_FLOAT ),
+	DEFINE_FIELD( position, FIELD_VECTOR ),
+	DEFINE_FIELD( range, FIELD_FLOAT ),
+	DEFINE_FIELD( tolerance, FIELD_FLOAT ),
+	DEFINE_FIELD( followPointTolerance, FIELD_FLOAT ),
 END_DATADESC();
 
 BEGIN_DATADESC( CAI_FollowBehavior )
-	DEFINE_FIELD( CAI_FollowBehavior, m_hFollowTarget, FIELD_EHANDLE ),
-	DEFINE_EMBEDDED( CAI_FollowBehavior, m_FollowNavGoal ),
-	DEFINE_EMBEDDED( CAI_FollowBehavior, m_TargetMonitor ),
-	DEFINE_EMBEDDED( CAI_FollowBehavior, m_ShotRegulator ),
-	DEFINE_EMBEDDED( CAI_FollowBehavior, m_WaitAfterFailedFollow ),
-	DEFINE_FIELD( CAI_FollowBehavior, m_CurrentFollowActivity, FIELD_INTEGER ),
-	DEFINE_EMBEDDED( CAI_FollowBehavior, m_TimeBlockUseWaitPoint ),
-	DEFINE_EMBEDDED( CAI_FollowBehavior, m_TimeCheckForWaitPoint ),
-	DEFINE_FIELD( CAI_FollowBehavior, m_pInterruptWaitPoint, FIELD_CLASSPTR ),
-	DEFINE_EMBEDDED( CAI_FollowBehavior, m_TimeBeforeSpreadFacing )
+	DEFINE_FIELD( m_hFollowTarget, FIELD_EHANDLE ),
+	DEFINE_EMBEDDED( m_FollowNavGoal ),
+	DEFINE_EMBEDDED( m_TargetMonitor ),
+	DEFINE_EMBEDDED( m_ShotRegulator ),
+	DEFINE_EMBEDDED( m_WaitAfterFailedFollow ),
+	DEFINE_FIELD( m_CurrentFollowActivity, FIELD_INTEGER ),
+	DEFINE_EMBEDDED( m_TimeBlockUseWaitPoint ),
+	DEFINE_EMBEDDED( m_TimeCheckForWaitPoint ),
+	DEFINE_FIELD( m_pInterruptWaitPoint, FIELD_CLASSPTR ),
+	DEFINE_EMBEDDED( m_TimeBeforeSpreadFacing )
 	//									m_hFollowManagerInfo	(reset on load)
 END_DATADESC();
 

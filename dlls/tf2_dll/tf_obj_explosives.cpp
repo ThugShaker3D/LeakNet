@@ -41,7 +41,7 @@ public:
 
 BEGIN_DATADESC( CObjectExplosives )
 
-	DEFINE_THINKFUNC( CObjectExplosives, ExplodeThink ),
+	DEFINE_THINKFUNC( ExplodeThink ),
 
 END_DATADESC()
 

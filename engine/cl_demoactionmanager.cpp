@@ -129,8 +129,8 @@ void CDemoActionManager::Shutdown( void )
 void CDemoActionManager::ReloadFromDisk( void )
 {
 	char metafile[ 512 ];
-	COM_StripExtension( m_szCurrentFile, metafile, sizeof( metafile ) );
-	COM_DefaultExtension( metafile, ".vdm", sizeof( metafile ) );
+	Q_StripExtension( m_szCurrentFile, metafile, sizeof( metafile ) );
+	Q_DefaultExtension( metafile, ".vdm", sizeof( metafile ) );
 
 	ClearAll();
 
@@ -210,8 +210,8 @@ void CDemoActionManager::StartPlaying( char const *demfilename )
 	Q_strncpy( m_szCurrentFile, demfilename, sizeof( m_szCurrentFile ) );
 
 	char metafile[ 512 ];
-	COM_StripExtension( demfilename, metafile, sizeof( metafile ) );
-	COM_DefaultExtension( metafile, ".vdm", sizeof( metafile ) );
+	Q_StripExtension( demfilename, metafile, sizeof( metafile ) );
+	Q_DefaultExtension( metafile, ".vdm", sizeof( metafile ) );
 
 	long filetime = g_pFileSystem->GetFileTime( metafile );
 
@@ -337,8 +337,8 @@ void CDemoActionManager::SaveToFile( void )
 		return;
 
 	char metafile[ 512 ];
-	COM_StripExtension( m_szCurrentFile, metafile, sizeof( metafile ) );
-	COM_DefaultExtension( metafile, ".vdm", sizeof( metafile ) );
+	Q_StripExtension( m_szCurrentFile, metafile, sizeof( metafile ) );
+	Q_DefaultExtension( metafile, ".vdm", sizeof( metafile ) );
 
 	// Save data
 	CUtlBuffer buf( 0, 0, true );

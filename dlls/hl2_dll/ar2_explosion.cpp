@@ -22,7 +22,7 @@ LINK_ENTITY_TO_CLASS(ar2explosion, AR2Explosion);
 //---------------------------------------------------------
 BEGIN_DATADESC( AR2Explosion )
 
-	DEFINE_AUTO_ARRAY( AR2Explosion, m_szMaterialName, FIELD_CHARACTER ),
+	DEFINE_AUTO_ARRAY( m_szMaterialName, FIELD_CHARACTER ),
 
 END_DATADESC()
 
@@ -71,8 +71,8 @@ private:
 
 
 BEGIN_DATADESC( CEnvAR2Explosion )
-	DEFINE_INPUTFUNC(CEnvAR2Explosion, FIELD_VOID, "Explode", InputExplode),
-	DEFINE_KEYFIELD(CEnvAR2Explosion, m_iszMaterialName, FIELD_STRING, "material"),
+	DEFINE_INPUTFUNC(FIELD_VOID, "Explode", InputExplode),
+	DEFINE_KEYFIELD(m_iszMaterialName, FIELD_STRING, "material"),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( env_ar2explosion, CEnvAR2Explosion );

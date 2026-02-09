@@ -18,23 +18,23 @@
 
 BEGIN_DATADESC( CPlayer_Control )
 
-	DEFINE_FIELD( CPlayer_Control, m_bActive, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPlayer_Control,	m_nSaveFOV,					FIELD_INTEGER ),
-	DEFINE_FIELD( CPlayer_Control,	m_vSaveOrigin,				FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CPlayer_Control,	m_vSaveAngles,				FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayer_Control,	m_nSaveMoveType,			FIELD_INTEGER ),
-	DEFINE_FIELD( CPlayer_Control,	m_nSaveMoveCollide,			FIELD_INTEGER ),
-	DEFINE_FIELD( CPlayer_Control,	m_vSaveViewOffset,			FIELD_VECTOR ),
-	DEFINE_FIELD( CPlayer_Control,	m_pSaveWeapon,				FIELD_CLASSPTR ),
-	DEFINE_FIELD( CPlayer_Control,	m_nPClipTraceDir,			FIELD_INTEGER),
-	DEFINE_FIELD( CPlayer_Control,	m_flCurrMinClipDist,		FIELD_FLOAT),
-	DEFINE_FIELD( CPlayer_Control,	m_flLastMinClipDist,		FIELD_FLOAT),
+	DEFINE_FIELD( m_bActive, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nSaveFOV,					FIELD_INTEGER ),
+	DEFINE_FIELD( m_vSaveOrigin,				FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vSaveAngles,				FIELD_VECTOR ),
+	DEFINE_FIELD( m_nSaveMoveType,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_nSaveMoveCollide,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_vSaveViewOffset,			FIELD_VECTOR ),
+	DEFINE_FIELD( m_pSaveWeapon,				FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_nPClipTraceDir,			FIELD_INTEGER),
+	DEFINE_FIELD( m_flCurrMinClipDist,		FIELD_FLOAT),
+	DEFINE_FIELD( m_flLastMinClipDist,		FIELD_FLOAT),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CPlayer_Control, FIELD_VOID, "Activate", InputActivate ),
-	DEFINE_INPUTFUNC( CPlayer_Control, FIELD_VOID, "Deactivate", InputDeactivate ),
-	DEFINE_INPUTFUNC( CPlayer_Control, FIELD_FLOAT, "SetThrust", InputSetThrust ),
-	DEFINE_INPUTFUNC( CPlayer_Control, FIELD_FLOAT, "SetSideThrust", InputSetSideThrust ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Deactivate", InputDeactivate ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetThrust", InputSetThrust ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetSideThrust", InputSetSideThrust ),
 
 END_DATADESC()
 

@@ -7,7 +7,7 @@
 #include "pacifier.h"
 #include "vmpi.h"
 #include "mpivis.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "ivvisdll.h"
 #include "collisionutils.h"
 #include "vstdlib/icommandline.h"
@@ -943,8 +943,7 @@ int RunVVis( int argc, char **argv )
 	start = I_FloatTime ();
 
 
-	strcpy (source, argv[i]);
-	StripExtension( source );
+	Q_StripExtension( argv[i], source, sizeof( source ) );
 	CmdLib_InitFileSystem( argv[i] );
 
 	// This part is just for VMPI. VMPI's file system needs the basedir in front of all filenames,
@@ -956,7 +955,7 @@ int RunVVis( int argc, char **argv )
 	{
 		// Setup the logfile.
 		char logFile[512];
-		_snprintf( logFile, sizeof(logFile), "%s.log", source );
+		Q_snprintf( logFile, sizeof(logFile), "%s.log", source );
 		SetSpewFunctionLogFile( logFile );
 	}
 
@@ -965,7 +964,7 @@ int RunVVis( int argc, char **argv )
 	{
 		SetLowPriority();
 	}
-	
+
 	ThreadSetDefault ();
 
 	char	targetPath[1024];
@@ -988,7 +987,7 @@ int RunVVis( int argc, char **argv )
 	}
 
 	sprintf ( portalfile, "%s%s", inbase, argv[i] );
-	StripExtension (portalfile);
+	Q_StripExtension (portalfile,portalfile,sizeof(portalfile));
 	strcat (portalfile, ".prt");
 	
 	Msg ("reading %s\n", portalfile);

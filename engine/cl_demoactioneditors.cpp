@@ -1067,7 +1067,7 @@ void CBaseActionPlaySoundStartDialog::OnFileSelected( char const *fullpath )
 	char relativepath[ 512 ];
 	g_pFileSystem->FullPathToRelativePath( fullpath, relativepath );
 
-	COM_FixSlashes( relativepath );
+	V_FixSlashes( relativepath );
 
 	char *soundname = relativepath;
 	if ( !Q_strnicmp( relativepath, "sound\\", strlen( "sound\\" ) ) )
@@ -1095,7 +1095,7 @@ void CBaseActionPlaySoundStartDialog::OnCommand( char const *command )
 		{
 			char startPath[ MAX_PATH ];
 			Q_strncpy( startPath, com_gamedir, sizeof( startPath ) );
-			COM_FixSlashes( startPath );
+			V_FixSlashes( startPath );
 			m_hFileOpenDialog->SetStartDirectory( va( "%s/sound", startPath ) );
 			m_hFileOpenDialog->DoModal( false );
 		}

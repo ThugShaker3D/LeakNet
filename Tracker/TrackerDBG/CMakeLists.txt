@@ -5,8 +5,6 @@ BEGIN_SRC( TRACKERDBG_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.cpp"
-
 			"TrackerDBG.cpp"
 		#}
 	)
@@ -17,7 +15,7 @@ BEGIN_SRC( TRACKERDBG_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 
 			"${SRCDIR}/Tracker/common/DebugConsole_Interface.h"
 		#}

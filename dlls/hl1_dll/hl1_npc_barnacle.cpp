@@ -60,16 +60,16 @@ void CNPC_Barnacle::InitCustomSchedules(void)
 
 BEGIN_DATADESC( CNPC_Barnacle )
 
-	DEFINE_FIELD( CNPC_Barnacle, m_flAltitude, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Barnacle, m_flKillVictimTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Barnacle, m_cGibs, FIELD_INTEGER ),// barnacle loads up on gibs each time it kills something.
-	DEFINE_FIELD( CNPC_Barnacle, m_fTongueExtended, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Barnacle, m_fLiftingPrey, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Barnacle, m_flTongueAdj, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flAltitude, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flKillVictimTime, FIELD_TIME ),
+	DEFINE_FIELD( m_cGibs, FIELD_INTEGER ),// barnacle loads up on gibs each time it kills something.
+	DEFINE_FIELD( m_fTongueExtended, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fLiftingPrey, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flTongueAdj, FIELD_FLOAT ),
 
 	// Function pointers
-	DEFINE_THINKFUNC( CNPC_Barnacle, BarnacleThink ),
-	DEFINE_THINKFUNC( CNPC_Barnacle, WaitTillDead ),
+	DEFINE_THINKFUNC( BarnacleThink ),
+	DEFINE_THINKFUNC( WaitTillDead ),
 END_DATADESC()
 
 

@@ -5,7 +5,7 @@
 #include "KeyValues.h"
 #include "bsplib.h"
 #include "materialpatch.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 // case insensitive
 static CUtlSymbolTable s_SymbolTable( 0, 32, true );

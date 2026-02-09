@@ -347,7 +347,7 @@ void CTextureWindow::SetNameFilter(LPCTSTR pszFilter)
 
 	// set filter
 	strcpy(m_szFilter, pszFilter);
-	_strupr(m_szFilter);
+	V_strupr(m_szFilter);
 
 	// delimit the filter
 	m_nFilters = 0;
@@ -386,7 +386,7 @@ void CTextureWindow::SetKeywords(LPCTSTR pszKeywords)
 
 	// set keyword filter
 	strcpy(m_szKeywords, pszKeywords);
-	_strupr(m_szKeywords);
+	V_strupr(m_szKeywords);
 
 	// delimit the filter
 	m_nKeywords = 0;

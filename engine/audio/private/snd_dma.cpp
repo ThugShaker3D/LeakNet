@@ -2646,7 +2646,7 @@ void S_Play( const char *pszName, bool flush = false )
 	
 	Q_strcpy(szName, pszName);
 	if (!Q_strrchr(pszName, '.'))
-		Q_strcat(szName, ".wav");
+		Q_strncat(szName, ".wav", sizeof(szName), COPY_ALL_CHARACTERS);
 
 	pSfx = S_FindName(szName, &inCache);
 	
@@ -2683,7 +2683,7 @@ void S_PlayVol(void)
 		if (!Q_strrchr(Cmd_Argv(i), '.'))
 		{
 			Q_strcpy(name, Cmd_Argv(i));
-			Q_strcat(name, ".wav");
+			Q_strncat(name, ".wav", sizeof(name), COPY_ALL_CHARACTERS);
 		}
 		else
 			Q_strcpy(name, Cmd_Argv(i));
@@ -2710,7 +2710,7 @@ void S_PlayDelay()
 	Q_strcpy(szName, Cmd_Argv(2));
 	if (!Q_strrchr(Cmd_Argv(2), '.'))
 	{
-		Q_strcat(szName, ".wav");
+		Q_strncat(szName, ".wav", sizeof(szName), COPY_ALL_CHARACTERS);
 	}
 
 	pSfx = S_FindName(szName, NULL );
@@ -2926,7 +2926,7 @@ void S_Say (void)
 		// build a fake sentence name, then play the sentence text
 
 		Q_strcpy(sound, "xxtestxx ");
-		Q_strcat(sound, Cmd_Argv(1));
+		Q_strncat(sound, Cmd_Argv(1), sizeof(sound), COPY_ALL_CHARACTERS);
 
 		int addIndex = g_Sentences.AddToTail();
 		sentence_t *pSentence = &g_Sentences[addIndex];

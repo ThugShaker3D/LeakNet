@@ -41,13 +41,13 @@ LINK_ENTITY_TO_CLASS(shadow_control, CShadowControl);
 
 BEGIN_DATADESC( CShadowControl )
 
-	DEFINE_KEYFIELD( CShadowControl, m_flShadowMaxDist, FIELD_FLOAT, "distance" ),
+	DEFINE_KEYFIELD( m_flShadowMaxDist, FIELD_FLOAT, "distance" ),
 
 	// Inputs
-	DEFINE_INPUT( CShadowControl,	m_shadowColor,		FIELD_COLOR32, "color" ),
-	DEFINE_INPUT( CShadowControl,	m_shadowDirection,	FIELD_VECTOR, "direction" ),
-	DEFINE_INPUT( CShadowControl,	m_flShadowMaxDist,	FIELD_FLOAT, "SetDistance" ),
-	DEFINE_INPUTFUNC( CShadowControl, FIELD_STRING, "SetAngles", InputSetAngles ),
+	DEFINE_INPUT( m_shadowColor,		FIELD_COLOR32, "color" ),
+	DEFINE_INPUT( m_shadowDirection,	FIELD_VECTOR, "direction" ),
+	DEFINE_INPUT( m_flShadowMaxDist,	FIELD_FLOAT, "SetDistance" ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SetAngles", InputSetAngles ),
 
 END_DATADESC()
 

@@ -717,15 +717,15 @@ bool CEntityMapData::SetValue( const char *keyName, char *NewValue )
 			if ( NewValue[0] != '\"' )
 			{
 				Q_strcpy( prevData+1, "\"" );		// +1 for the whitespace
-				Q_strcat( prevData, NewValue );
-				Q_strcat( prevData, "\"" );
-				Q_strcat( prevData, postData );
+				Q_strncat( prevData, NewValue, sizeof( prevData ), COPY_ALL_CHARACTERS );
+				Q_strncat( prevData, "\"", sizeof( prevData ), COPY_ALL_CHARACTERS );
+				Q_strncat( prevData, postData, sizeof( prevData ), COPY_ALL_CHARACTERS );
 				iPadding += 2;
 			}
 			else
 			{
 				Q_strcpy( prevData+1, NewValue );	// +1 for the whitespace
-				Q_strcat( prevData, postData );
+				Q_strncat( prevData, postData, sizeof( prevData ), COPY_ALL_CHARACTERS );
 			}
 
 			m_pCurrentKey += iPadding;

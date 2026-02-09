@@ -126,8 +126,8 @@ physfollower_t *CBoneFollowerManager::GetBoneFollower( int iFollowerIndex )
 //---------------------------------------------------------
 BEGIN_DATADESC( CBoneFollower )
 
-	DEFINE_FIELD( CBoneFollower, m_modelIndex,	FIELD_INTEGER ),
-	DEFINE_FIELD( CBoneFollower, m_solidIndex,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_modelIndex,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_solidIndex,	FIELD_INTEGER ),
 
 END_DATADESC()
 

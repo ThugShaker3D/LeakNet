@@ -20,20 +20,20 @@
 
 BEGIN_DATADESC( CWeapon_SLAM )
 
-	DEFINE_FIELD( CWeapon_SLAM, m_tSlamState, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeapon_SLAM, m_bDetonatorArmed, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeapon_SLAM, m_bNeedDetonatorDraw, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeapon_SLAM, m_bNeedDetonatorHolster, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeapon_SLAM, m_bNeedReload, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeapon_SLAM, m_bClearReload, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeapon_SLAM, m_bThrowSatchel, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeapon_SLAM, m_bAttachSatchel, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeapon_SLAM, m_bAttachTripmine, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeapon_SLAM, m_flWallSwitchTime, FIELD_TIME ),
+	DEFINE_FIELD( m_tSlamState, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bDetonatorArmed, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bNeedDetonatorDraw, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bNeedDetonatorHolster, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bNeedReload, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bClearReload, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bThrowSatchel, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bAttachSatchel, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bAttachTripmine, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flWallSwitchTime, FIELD_TIME ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CWeapon_SLAM, SLAMThink ),
-//	DEFINE_FUNCTION( CWeapon_SLAM, SlamTouch ),
+	DEFINE_FUNCTION( SLAMThink ),
+//	DEFINE_FUNCTION( SlamTouch ),
 
 END_DATADESC()
 

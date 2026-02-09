@@ -6,9 +6,7 @@ BEGIN_SRC( VTF2TGA_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/tgawriter.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
 
 			"vtf2tga.cpp"
 		#}
@@ -57,4 +55,5 @@ target_link_libraries(
 	vtf2tga PRIVATE
 
 	vtf
+	mathlib
 )

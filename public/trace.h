@@ -20,7 +20,7 @@
 #define TRACE_H
 #pragma once
 
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 
 // Note: These flags need to match the bspfile.h DISPTRI_TAG_* flags.
 #define DISPSURF_FLAG_SURFACE		(1<<0)

@@ -59,18 +59,18 @@ LINK_ENTITY_TO_CLASS( env_bubbles, CBubbling );
 
 BEGIN_DATADESC( CBubbling )
 
-	DEFINE_KEYFIELD( CBubbling, m_flSpeed, FIELD_FLOAT, "current" ),
-	DEFINE_KEYFIELD( CBubbling, m_density, FIELD_INTEGER, "density" ),
-	DEFINE_KEYFIELD( CBubbling, m_frequency, FIELD_INTEGER, "frequency" ),
+	DEFINE_KEYFIELD( m_flSpeed, FIELD_FLOAT, "current" ),
+	DEFINE_KEYFIELD( m_density, FIELD_INTEGER, "density" ),
+	DEFINE_KEYFIELD( m_frequency, FIELD_INTEGER, "frequency" ),
 
-	DEFINE_FIELD( CBubbling, m_state, FIELD_INTEGER ),
+	DEFINE_FIELD( m_state, FIELD_INTEGER ),
 	// Let spawn restore this!
-	//	DEFINE_FIELD( CBubbling, m_bubbleModel, FIELD_INTEGER ),
+	//	DEFINE_FIELD( m_bubbleModel, FIELD_INTEGER ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CBubbling, FizzThink ),
+	DEFINE_FUNCTION( FizzThink ),
 
-	DEFINE_INPUTFUNC( CBubbling, FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
 END_DATADESC()
 
 
@@ -167,12 +167,12 @@ LINK_ENTITY_TO_CLASS( env_tracer, CEnvTracer );
 
 BEGIN_DATADESC( CEnvTracer )
 
-	DEFINE_KEYFIELD( CEnvTracer, m_flDelay, FIELD_FLOAT, "delay" ),
+	DEFINE_KEYFIELD( m_flDelay, FIELD_FLOAT, "delay" ),
 
-	DEFINE_FIELD( CEnvTracer, m_vecEnd, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vecEnd, FIELD_POSITION_VECTOR ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CEnvTracer, TracerThink ),
+	DEFINE_FUNCTION( TracerThink ),
 
 END_DATADESC()
 
@@ -267,25 +267,25 @@ public:
 
 BEGIN_DATADESC( CGibShooter )
 
-	DEFINE_KEYFIELD( CGibShooter, m_iGibs, FIELD_INTEGER, "m_iGibs" ),
-	DEFINE_KEYFIELD( CGibShooter, m_flGibVelocity, FIELD_FLOAT, "m_flVelocity" ),
-	DEFINE_KEYFIELD( CGibShooter, m_flVariance, FIELD_FLOAT, "m_flVariance" ),
-	DEFINE_KEYFIELD( CGibShooter, m_flGibLife, FIELD_FLOAT, "m_flGibLife" ),
-	DEFINE_KEYFIELD( CGibShooter, m_nSimulationType, FIELD_INTEGER, "Simulation" ),
-	DEFINE_KEYFIELD( CGibShooter, m_flDelay, FIELD_FLOAT, "delay" ),
-	DEFINE_KEYFIELD( CGibShooter, m_angGibRotation, FIELD_VECTOR, "gibangles" ),
-	DEFINE_FIELD( CGibShooter, m_bIsSprite, FIELD_BOOLEAN ),
+	DEFINE_KEYFIELD( m_iGibs, FIELD_INTEGER, "m_iGibs" ),
+	DEFINE_KEYFIELD( m_flGibVelocity, FIELD_FLOAT, "m_flVelocity" ),
+	DEFINE_KEYFIELD( m_flVariance, FIELD_FLOAT, "m_flVariance" ),
+	DEFINE_KEYFIELD( m_flGibLife, FIELD_FLOAT, "m_flGibLife" ),
+	DEFINE_KEYFIELD( m_nSimulationType, FIELD_INTEGER, "Simulation" ),
+	DEFINE_KEYFIELD( m_flDelay, FIELD_FLOAT, "delay" ),
+	DEFINE_KEYFIELD( m_angGibRotation, FIELD_VECTOR, "gibangles" ),
+	DEFINE_FIELD( m_bIsSprite, FIELD_BOOLEAN ),
 
-	DEFINE_FIELD( CGibShooter, m_iGibCapacity, FIELD_INTEGER ),
-	DEFINE_FIELD( CGibShooter, m_iGibMaterial, FIELD_INTEGER ),
-	DEFINE_FIELD( CGibShooter, m_iGibModelIndex, FIELD_INTEGER ),
-	DEFINE_FIELD( CGibShooter, m_nMaxGibModelFrame, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iGibCapacity, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iGibMaterial, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iGibModelIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nMaxGibModelFrame, FIELD_INTEGER ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CGibShooter, FIELD_VOID,	"Shoot", InputShoot ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"Shoot", InputShoot ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CGibShooter, ShootThink ),
+	DEFINE_FUNCTION( ShootThink ),
 
 END_DATADESC()
 
@@ -509,8 +509,8 @@ public:
 
 BEGIN_DATADESC( CEnvShooter )
 
-	DEFINE_KEYFIELD( CEnvShooter, m_nSkin, FIELD_INTEGER, "skin" ),
-	DEFINE_KEYFIELD( CEnvShooter, m_flGibScale, FIELD_FLOAT ,"scale" ),
+	DEFINE_KEYFIELD( m_nSkin, FIELD_INTEGER, "skin" ),
+	DEFINE_KEYFIELD( m_flGibScale, FIELD_FLOAT ,"scale" ),
 
 END_DATADESC()
 
@@ -750,11 +750,11 @@ LINK_ENTITY_TO_CLASS( env_blood, CBlood );
 
 BEGIN_DATADESC( CBlood )
 
-	DEFINE_KEYFIELD( CBlood, m_vecSprayDir, FIELD_VECTOR, "spraydir" ),
-	DEFINE_KEYFIELD( CBlood, m_flAmount, FIELD_FLOAT, "amount" ),
-	DEFINE_FIELD( CBlood, m_Color, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_vecSprayDir, FIELD_VECTOR, "spraydir" ),
+	DEFINE_KEYFIELD( m_flAmount, FIELD_FLOAT, "amount" ),
+	DEFINE_FIELD( m_Color, FIELD_INTEGER ),
 
-	DEFINE_INPUTFUNC( CBlood, FIELD_VOID, "EmitBlood", InputEmitBlood ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "EmitBlood", InputEmitBlood ),
 
 END_DATADESC()
 
@@ -1016,10 +1016,10 @@ void CEnvBeverage :: Precache ( void )
 }
 
 BEGIN_DATADESC( CEnvBeverage )
-	DEFINE_FIELD( CEnvBeverage, m_CanInDispenser, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CEnvBeverage, m_nBeverageType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_CanInDispenser, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nBeverageType, FIELD_INTEGER ),
 
-	DEFINE_INPUTFUNC( CEnvBeverage, FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( env_beverage, CEnvBeverage );
@@ -1104,8 +1104,8 @@ public:
 BEGIN_DATADESC( CItemSoda )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CItemSoda, CanThink ),
-	DEFINE_FUNCTION( CItemSoda, CanTouch ),
+	DEFINE_FUNCTION( CanThink ),
+	DEFINE_FUNCTION( CanTouch ),
 
 END_DATADESC()
 
@@ -1227,23 +1227,23 @@ LINK_ENTITY_TO_CLASS( env_wind, CEnvWind );
 
 BEGIN_DATADESC( CEnvWind )
 
-	DEFINE_KEYFIELD( CEnvWind, m_EnvWindShared.m_iMinWind, FIELD_INTEGER, "minwind" ),
-	DEFINE_KEYFIELD( CEnvWind, m_EnvWindShared.m_iMaxWind, FIELD_INTEGER, "maxwind" ),
-	DEFINE_KEYFIELD( CEnvWind, m_EnvWindShared.m_iMinGust, FIELD_INTEGER, "mingust" ),
-	DEFINE_KEYFIELD( CEnvWind, m_EnvWindShared.m_iMaxGust, FIELD_INTEGER, "maxgust" ),
-	DEFINE_KEYFIELD( CEnvWind, m_EnvWindShared.m_flMinGustDelay, FIELD_FLOAT, "mingustdelay" ),
-	DEFINE_KEYFIELD( CEnvWind, m_EnvWindShared.m_flMaxGustDelay, FIELD_FLOAT, "maxgustdelay" ),
-	DEFINE_KEYFIELD( CEnvWind, m_EnvWindShared.m_iGustDirChange, FIELD_INTEGER, "gustdirchange" ),
-//	DEFINE_KEYFIELD( CEnvWind, m_EnvWindShared.m_iszGustSound, FIELD_STRING, "gustsound" ),
+	DEFINE_KEYFIELD( m_EnvWindShared.m_iMinWind, FIELD_INTEGER, "minwind" ),
+	DEFINE_KEYFIELD( m_EnvWindShared.m_iMaxWind, FIELD_INTEGER, "maxwind" ),
+	DEFINE_KEYFIELD( m_EnvWindShared.m_iMinGust, FIELD_INTEGER, "mingust" ),
+	DEFINE_KEYFIELD( m_EnvWindShared.m_iMaxGust, FIELD_INTEGER, "maxgust" ),
+	DEFINE_KEYFIELD( m_EnvWindShared.m_flMinGustDelay, FIELD_FLOAT, "mingustdelay" ),
+	DEFINE_KEYFIELD( m_EnvWindShared.m_flMaxGustDelay, FIELD_FLOAT, "maxgustdelay" ),
+	DEFINE_KEYFIELD( m_EnvWindShared.m_iGustDirChange, FIELD_INTEGER, "gustdirchange" ),
+//	DEFINE_KEYFIELD( m_EnvWindShared.m_iszGustSound, FIELD_STRING, "gustsound" ),
 
 // Just here to quiet down classcheck
-	// DEFINE_FIELD( CEnvWind, m_EnvWindShared, CEnvWindShared ),
+	// DEFINE_FIELD( m_EnvWindShared, CEnvWindShared ),
 
-	DEFINE_FIELD( CEnvWind, m_EnvWindShared.m_iWindDir, FIELD_INTEGER ),
-	DEFINE_FIELD( CEnvWind, m_EnvWindShared.m_flWindSpeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_EnvWindShared.m_iWindDir, FIELD_INTEGER ),
+	DEFINE_FIELD( m_EnvWindShared.m_flWindSpeed, FIELD_FLOAT ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CEnvWind, WindThink ),
+	DEFINE_FUNCTION( WindThink ),
 
 END_DATADESC()
 
@@ -1341,14 +1341,14 @@ LINK_ENTITY_TO_CLASS( env_embers, CEmbers );
 //Data description
 BEGIN_DATADESC( CEmbers )
 
-	DEFINE_KEYFIELD( CEmbers, m_nDensity,	FIELD_INTEGER, "density" ),
-	DEFINE_KEYFIELD( CEmbers, m_nLifetime,	FIELD_INTEGER, "lifetime" ),
-	DEFINE_KEYFIELD( CEmbers, m_nSpeed,		FIELD_INTEGER, "speed" ),
+	DEFINE_KEYFIELD( m_nDensity,	FIELD_INTEGER, "density" ),
+	DEFINE_KEYFIELD( m_nLifetime,	FIELD_INTEGER, "lifetime" ),
+	DEFINE_KEYFIELD( m_nSpeed,		FIELD_INTEGER, "speed" ),
 
-	DEFINE_FIELD( CEmbers, m_bEmit,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bEmit,	FIELD_BOOLEAN ),
 
 	//Function pointers
-	DEFINE_FUNCTION( CEmbers, EmberUse ),
+	DEFINE_FUNCTION( EmberUse ),
 
 END_DATADESC()
 
@@ -1449,13 +1449,13 @@ LINK_ENTITY_TO_CLASS( env_physwire, CPhysicsWire );
 
 BEGIN_DATADESC( CPhysicsWire )
 
-	DEFINE_KEYFIELD( CPhysicsWire, m_nDensity,	FIELD_INTEGER, "Density" ),
-//	DEFINE_KEYFIELD( CPhysicsWire, m_frequency, FIELD_INTEGER, "frequency" ),
+	DEFINE_KEYFIELD( m_nDensity,	FIELD_INTEGER, "Density" ),
+//	DEFINE_KEYFIELD( m_frequency, FIELD_INTEGER, "frequency" ),
 
-//	DEFINE_FIELD( CPhysicsWire, m_flFoo, FIELD_FLOAT ),
+//	DEFINE_FIELD( m_flFoo, FIELD_FLOAT ),
 
 	// Function Pointers
-//	DEFINE_FUNCTION( CPhysicsWire, WireThink ),
+//	DEFINE_FUNCTION( WireThink ),
 
 END_DATADESC()
 
@@ -1550,9 +1550,9 @@ public:
 
 BEGIN_DATADESC( CEnvMuzzleFlash )
 
-	DEFINE_KEYFIELD( CEnvMuzzleFlash, m_flScale, FIELD_FLOAT, "scale" ),
+	DEFINE_KEYFIELD( m_flScale, FIELD_FLOAT, "scale" ),
 
-	DEFINE_INPUTFUNC( CEnvMuzzleFlash, FIELD_VOID, "Fire", InputFire ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Fire", InputFire ),
 
 END_DATADESC()
 
@@ -1588,9 +1588,9 @@ protected:
 };
 
 BEGIN_DATADESC( CEnvSplash )
-	DEFINE_KEYFIELD( CEnvSplash,	m_flScale, FIELD_FLOAT, "scale" ),
+	DEFINE_KEYFIELD( m_flScale, FIELD_FLOAT, "scale" ),
 
-	DEFINE_INPUTFUNC( CEnvSplash, FIELD_VOID, "Splash", InputSplash ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Splash", InputSplash ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( env_splash, CEnvSplash );

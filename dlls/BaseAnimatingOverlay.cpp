@@ -10,31 +10,31 @@
 
 BEGIN_SIMPLE_DATADESC( CAnimationLayer )
 
-	DEFINE_FIELD( CAnimationLayer, m_fFlags, FIELD_INTEGER ),
-	DEFINE_FIELD( CAnimationLayer, m_bSequenceFinished, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAnimationLayer, m_bLooping, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAnimationLayer, m_nSequence, FIELD_INTEGER ),
-	DEFINE_FIELD( CAnimationLayer, m_flCycle, FIELD_FLOAT ),
-	DEFINE_FIELD( CAnimationLayer, m_flPlaybackRate, FIELD_FLOAT),
-	DEFINE_FIELD( CAnimationLayer, m_flWeight, FIELD_FLOAT),
-	DEFINE_FIELD( CAnimationLayer, m_flBlendIn, FIELD_FLOAT ),
-	DEFINE_FIELD( CAnimationLayer, m_flBlendOut, FIELD_FLOAT ),
-	DEFINE_FIELD( CAnimationLayer, m_flKillRate, FIELD_FLOAT ),
-	DEFINE_FIELD( CAnimationLayer, m_flKillDelay, FIELD_FLOAT ),
-	DEFINE_FIELD( CAnimationLayer, m_nActivity, FIELD_INTEGER ),
-	DEFINE_FIELD( CAnimationLayer, m_nPriority, FIELD_INTEGER ),
-	DEFINE_FIELD( CAnimationLayer, m_nOrder, FIELD_INTEGER ),
-	DEFINE_FIELD( CAnimationLayer, m_flLastEventCheck, FIELD_FLOAT ),
+	DEFINE_FIELD( m_fFlags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bSequenceFinished, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bLooping, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nSequence, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flCycle, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flPlaybackRate, FIELD_FLOAT),
+	DEFINE_FIELD( m_flWeight, FIELD_FLOAT),
+	DEFINE_FIELD( m_flBlendIn, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flBlendOut, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flKillRate, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flKillDelay, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nActivity, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nPriority, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nOrder, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flLastEventCheck, FIELD_FLOAT ),
 
 END_DATADESC()
 
 
 BEGIN_DATADESC( CBaseAnimatingOverlay )
 
-	DEFINE_EMBEDDED_AUTO_ARRAY( CBaseAnimatingOverlay, m_AnimOverlay ),
+	DEFINE_EMBEDDED_AUTO_ARRAY( m_AnimOverlay ),
 
-	// DEFINE_FIELD( CBaseAnimatingOverlay, m_nActiveLayers, FIELD_INTEGER ),
-	// DEFINE_FIELD( CBaseAnimatingOverlay, m_nActiveBaseLayers, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_nActiveLayers, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_nActiveBaseLayers, FIELD_INTEGER ),
 
 END_DATADESC()
 
@@ -43,26 +43,26 @@ END_DATADESC()
 BEGIN_PREDICTION_DATA( CBaseAnimatingOverlay )
 
 /*
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[0].m_fFlags, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[0].m_nSequence, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[0].m_flCycle, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[0].m_flPlaybackRate, FIELD_FLOAT),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[0].m_flWeight, FIELD_FLOAT),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[1].m_fFlags, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[1].m_nSequence, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[1].m_flCycle, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[1].m_flPlaybackRate, FIELD_FLOAT),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[1].m_flWeight, FIELD_FLOAT),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[2].m_fFlags, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[2].m_nSequence, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[2].m_flCycle, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[2].m_flPlaybackRate, FIELD_FLOAT),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[2].m_flWeight, FIELD_FLOAT),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[3].m_fFlags, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[3].m_nSequence, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[3].m_flCycle, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[3].m_flPlaybackRate, FIELD_FLOAT),
-	DEFINE_FIELD( CBaseAnimatingOverlay, m_AnimOverlay[3].m_flWeight, FIELD_FLOAT),
+	DEFINE_FIELD( m_AnimOverlay[0].m_fFlags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_AnimOverlay[0].m_nSequence, FIELD_INTEGER ),
+	DEFINE_FIELD( m_AnimOverlay[0].m_flCycle, FIELD_FLOAT ),
+	DEFINE_FIELD( m_AnimOverlay[0].m_flPlaybackRate, FIELD_FLOAT),
+	DEFINE_FIELD( m_AnimOverlay[0].m_flWeight, FIELD_FLOAT),
+	DEFINE_FIELD( m_AnimOverlay[1].m_fFlags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_AnimOverlay[1].m_nSequence, FIELD_INTEGER ),
+	DEFINE_FIELD( m_AnimOverlay[1].m_flCycle, FIELD_FLOAT ),
+	DEFINE_FIELD( m_AnimOverlay[1].m_flPlaybackRate, FIELD_FLOAT),
+	DEFINE_FIELD( m_AnimOverlay[1].m_flWeight, FIELD_FLOAT),
+	DEFINE_FIELD( m_AnimOverlay[2].m_fFlags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_AnimOverlay[2].m_nSequence, FIELD_INTEGER ),
+	DEFINE_FIELD( m_AnimOverlay[2].m_flCycle, FIELD_FLOAT ),
+	DEFINE_FIELD( m_AnimOverlay[2].m_flPlaybackRate, FIELD_FLOAT),
+	DEFINE_FIELD( m_AnimOverlay[2].m_flWeight, FIELD_FLOAT),
+	DEFINE_FIELD( m_AnimOverlay[3].m_fFlags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_AnimOverlay[3].m_nSequence, FIELD_INTEGER ),
+	DEFINE_FIELD( m_AnimOverlay[3].m_flCycle, FIELD_FLOAT ),
+	DEFINE_FIELD( m_AnimOverlay[3].m_flPlaybackRate, FIELD_FLOAT),
+	DEFINE_FIELD( m_AnimOverlay[3].m_flWeight, FIELD_FLOAT),
 */
 
 END_PREDICTION_DATA()

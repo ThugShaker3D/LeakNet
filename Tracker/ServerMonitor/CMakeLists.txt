@@ -5,7 +5,6 @@ BEGIN_SRC( DEDICATED_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/Tracker/TrackerNET/NetAddress.cpp"
 
 			"Main.cpp"
@@ -23,7 +22,7 @@ BEGIN_SRC( DEDICATED_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/Tracker/TrackerNET/NetAddress.h"
 
 			"MainDialog.h"

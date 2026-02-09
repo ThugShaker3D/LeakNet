@@ -5,14 +5,8 @@ BEGIN_SRC( VBSPINFO_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/characterset.cpp"
-			"${SRCDIR}/public/checksum_crc.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
-			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
-			"${SRCDIR}/public/utlsymbol.cpp"
 
 			"${SRCDIR}/utils/common/bsplib.cpp"
 			"${SRCDIR}/utils/common/cmdlib.cpp"
@@ -28,8 +22,8 @@ BEGIN_SRC( VBSPINFO_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/characterset.h"
-			"${SRCDIR}/public/checksum_crc.h"
+			"${SRCDIR}/public/tier1/characterset.h"
+			"${SRCDIR}/public/tier1/checksum_crc.h"
 			"${SRCDIR}/public/filesystem_helpers.h"
 		#}
 	)
@@ -53,4 +47,10 @@ target_include_directories(
 	vbspinfo PRIVATE
 
 	"${SRCDIR}/utils/common"
+)
+
+target_link_libraries(
+	vbspinfo PRIVATE
+
+	mathlib
 )

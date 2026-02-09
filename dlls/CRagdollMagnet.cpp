@@ -11,13 +11,13 @@
 
 LINK_ENTITY_TO_CLASS( phys_ragdollmagnet, CRagdollMagnet );
 BEGIN_DATADESC( CRagdollMagnet )
-	DEFINE_KEYFIELD( CRagdollMagnet, m_radius,		FIELD_FLOAT, "radius" ),
-	DEFINE_KEYFIELD( CRagdollMagnet, m_force,		FIELD_FLOAT, "force" ),
-	DEFINE_KEYFIELD( CRagdollMagnet, m_axis,		FIELD_VECTOR, "axis" ),
-	DEFINE_KEYFIELD( CRagdollMagnet, m_bDisabled,	FIELD_BOOLEAN,	"StartDisabled" ),
+	DEFINE_KEYFIELD( m_radius,		FIELD_FLOAT, "radius" ),
+	DEFINE_KEYFIELD( m_force,		FIELD_FLOAT, "force" ),
+	DEFINE_KEYFIELD( m_axis,		FIELD_VECTOR, "axis" ),
+	DEFINE_KEYFIELD( m_bDisabled,	FIELD_BOOLEAN,	"StartDisabled" ),
 
-	DEFINE_INPUTFUNC( CRagdollMagnet, FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CRagdollMagnet, FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
 
 END_DATADESC()
 

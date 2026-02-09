@@ -29,9 +29,9 @@ ConVar	weapon_limpetmine_grenade_radius( "weapon_limpetmine_grenade_radius","0",
 // Global Savedata for friction modifier
 BEGIN_DATADESC( CLimpetMine )
 	// Function Pointers
-	DEFINE_FUNCTION( CLimpetMine, LiveThink ),
-	DEFINE_FUNCTION( CLimpetMine, StickyTouch ),
-	DEFINE_FUNCTION( CLimpetMine, LimpetThink ),
+	DEFINE_FUNCTION( LiveThink ),
+	DEFINE_FUNCTION( StickyTouch ),
+	DEFINE_FUNCTION( LimpetThink ),
 END_DATADESC()
 
 

@@ -14,8 +14,8 @@
 #include "studio.h"
 #include "measure_section.h"
 #include "materialsystem/imaterialsystemhardwareconfig.h"
-#include "vector.h"
-#include "mathlib.h"
+#include "mathlib/vector.h"
+#include "mathlib/mathlib.h"
 #include <float.h>
 #include "cstudiorender.h"
 

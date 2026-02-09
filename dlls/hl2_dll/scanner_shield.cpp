@@ -16,12 +16,12 @@ LINK_ENTITY_TO_CLASS(scanner_shield, CScannerShield);
 
 BEGIN_DATADESC( CScannerShield )
 
-	DEFINE_ARRAY( CScannerShield, m_pCageBeam, FIELD_CLASSPTR, NUM_CAGE_BEAMS ),
+	DEFINE_ARRAY( m_pCageBeam, FIELD_CLASSPTR, NUM_CAGE_BEAMS ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CScannerShield, FadeIn ),
-	DEFINE_FUNCTION( CScannerShield, FadeOut ),
-	DEFINE_FUNCTION( CScannerShield, Spark ),
+	DEFINE_FUNCTION( FadeIn ),
+	DEFINE_FUNCTION( FadeOut ),
+	DEFINE_FUNCTION( Spark ),
 
 END_DATADESC()
 

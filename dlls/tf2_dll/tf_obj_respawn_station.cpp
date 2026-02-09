@@ -18,7 +18,7 @@ END_SEND_TABLE();
 BEGIN_DATADESC( CObjectRespawnStation )
 
 	// keys 
-	DEFINE_KEYFIELD_NOT_SAVED( CObjectRespawnStation, m_bIsInitialSpawnPoint,	FIELD_BOOLEAN, "InitialSpawn" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_bIsInitialSpawnPoint,	FIELD_BOOLEAN, "InitialSpawn" ),
 
 END_DATADESC()
 

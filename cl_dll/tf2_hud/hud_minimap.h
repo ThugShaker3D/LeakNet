@@ -17,7 +17,7 @@
 #pragma once
 #endif
 
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "cdll_client_int.h"
 #include "hudelement.h"
 #include "utllinkedlist.h"

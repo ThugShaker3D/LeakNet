@@ -159,12 +159,12 @@ IMPLEMENT_CUSTOM_AI( npc_houndeye, CNPC_Houndeye );
 
 BEGIN_DATADESC( CNPC_Houndeye )
 
-	DEFINE_FIELD( CNPC_Houndeye, m_fAsleep,					FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Houndeye, m_fDontBlink,				FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Houndeye, m_flNextSecondaryAttack,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Houndeye, m_bLoopClockwise,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Houndeye, m_pEnergyWave,				FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_Houndeye, m_flEndEnergyWaveTime,		FIELD_TIME ),	
+	DEFINE_FIELD( m_fAsleep,					FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fDontBlink,				FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flNextSecondaryAttack,	FIELD_TIME ),
+	DEFINE_FIELD( m_bLoopClockwise,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_pEnergyWave,				FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_flEndEnergyWaveTime,		FIELD_TIME ),	
 
 END_DATADESC()
 

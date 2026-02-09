@@ -55,18 +55,18 @@ public:
 
 BEGIN_DATADESC( CRecharge )
 
-	DEFINE_FIELD( CRecharge, m_flNextCharge, FIELD_TIME ),
-	DEFINE_FIELD( CRecharge, m_iReactivate, FIELD_INTEGER),
-	DEFINE_FIELD( CRecharge, m_iJuice, FIELD_INTEGER),
-	DEFINE_FIELD( CRecharge, m_iOn, FIELD_INTEGER),
-	DEFINE_FIELD( CRecharge, m_flSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CRecharge, m_nState, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flNextCharge, FIELD_TIME ),
+	DEFINE_FIELD( m_iReactivate, FIELD_INTEGER),
+	DEFINE_FIELD( m_iJuice, FIELD_INTEGER),
+	DEFINE_FIELD( m_iOn, FIELD_INTEGER),
+	DEFINE_FIELD( m_flSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_nState, FIELD_INTEGER ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CRecharge, Off ),
-	DEFINE_FUNCTION( CRecharge, Recharge ),
+	DEFINE_FUNCTION( Off ),
+	DEFINE_FUNCTION( Recharge ),
 
-	DEFINE_OUTPUT(CRecharge, m_OutRemainingCharge, "OutRemainingCharge"),
+	DEFINE_OUTPUT(m_OutRemainingCharge, "OutRemainingCharge"),
 
 END_DATADESC()
 

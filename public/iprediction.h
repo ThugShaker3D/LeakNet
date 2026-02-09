@@ -23,7 +23,7 @@
 
 
 #include "interface.h"
-#include "vector.h" // Solely to get at define for QAngle
+#include "mathlib/vector.h" // Solely to get at define for QAngle
 
 
 class IMoveHelper;

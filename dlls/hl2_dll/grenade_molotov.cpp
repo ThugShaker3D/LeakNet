@@ -36,11 +36,11 @@ ConVar    sk_molotov_radius			( "sk_molotov_radius","0");
 
 BEGIN_DATADESC( CGrenade_Molotov )
 
-	DEFINE_FIELD( CGrenade_Molotov, m_pFireTrail, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pFireTrail, FIELD_CLASSPTR ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CGrenade_Molotov, MolotovTouch ),
-	DEFINE_FUNCTION( CGrenade_Molotov, MolotovThink ),
+	DEFINE_FUNCTION( MolotovTouch ),
+	DEFINE_FUNCTION( MolotovThink ),
 
 END_DATADESC()
 

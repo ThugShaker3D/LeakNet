@@ -330,7 +330,7 @@ bool CObjectPowerPack::IsWithinPowerRange( CBaseObject *pObject )
 	// If this powerpack is built on an attachment, it'll only power objects in the same hierarchy
 	if ( GetParentObject() )
 	{
-		if ( GetHighestParent(this) != GetHighestParent(pObject) )
+		if ( this->GetRootMoveParent() != pObject->GetRootMoveParent() )
 			return false;
 	}
 

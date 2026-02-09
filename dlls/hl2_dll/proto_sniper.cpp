@@ -25,7 +25,7 @@
 #include "smoke_trail.h"
 #include "weapon_rpg.h"
 #include "player.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "vstdlib/random.h"
 #include "engine/IEngineSound.h"
 #include "IEffects.h"
@@ -104,7 +104,7 @@ public:
 //---------------------------------------------------------
 BEGIN_DATADESC( CSniperTarget )
 
-	DEFINE_FIELD( CSniperTarget, m_iszGroupName, FIELD_STRING ),
+	DEFINE_FIELD( m_iszGroupName, FIELD_STRING ),
 
 END_DATADESC()
 
@@ -299,32 +299,32 @@ short sHaloSprite;
 //=========================================================
 BEGIN_DATADESC( CProtoSniper )
 
-	DEFINE_FIELD( CProtoSniper, m_fWeaponLoaded, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CProtoSniper, m_fEnabled, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CProtoSniper, m_fIsPatient, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CProtoSniper, m_flPatience, FIELD_FLOAT ),
-	DEFINE_FIELD( CProtoSniper, m_iMisses, FIELD_INTEGER ),
-	DEFINE_FIELD( CProtoSniper, m_hDecoyObject, FIELD_EHANDLE ),
-	DEFINE_FIELD( CProtoSniper, m_hSweepTarget, FIELD_EHANDLE ),
-	DEFINE_FIELD( CProtoSniper, m_vecDecoyObjectTarget, FIELD_VECTOR ),
-	DEFINE_FIELD( CProtoSniper, m_vecFrustratedTarget, FIELD_VECTOR ),
-	DEFINE_FIELD( CProtoSniper, m_vecPaintStart, FIELD_VECTOR ),
-	DEFINE_FIELD( CProtoSniper, m_flPaintTime, FIELD_TIME ),
-	DEFINE_FIELD( CProtoSniper, m_vecPaintCursor, FIELD_VECTOR ),
-	DEFINE_FIELD( CProtoSniper, m_flFrustration, FIELD_TIME ),
-	DEFINE_FIELD( CProtoSniper, m_flThinkInterval, FIELD_FLOAT ),
-	DEFINE_FIELD( CProtoSniper, m_flDecoyRadius, FIELD_FLOAT ),
-	DEFINE_FIELD( CProtoSniper, m_pBeam, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CProtoSniper, m_fSnapShot, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CProtoSniper, m_iNumGroupTargets, FIELD_INTEGER ),
-	DEFINE_ARRAY( CProtoSniper, m_pGroupTarget, FIELD_CLASSPTR, SNIPER_MAX_GROUP_TARGETS  ),
+	DEFINE_FIELD( m_fWeaponLoaded, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fEnabled, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fIsPatient, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flPatience, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iMisses, FIELD_INTEGER ),
+	DEFINE_FIELD( m_hDecoyObject, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hSweepTarget, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_vecDecoyObjectTarget, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecFrustratedTarget, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecPaintStart, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flPaintTime, FIELD_TIME ),
+	DEFINE_FIELD( m_vecPaintCursor, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flFrustration, FIELD_TIME ),
+	DEFINE_FIELD( m_flThinkInterval, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDecoyRadius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_pBeam, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_fSnapShot, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iNumGroupTargets, FIELD_INTEGER ),
+	DEFINE_ARRAY( m_pGroupTarget, FIELD_CLASSPTR, SNIPER_MAX_GROUP_TARGETS  ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CProtoSniper, FIELD_VOID, "EnableSniper", InputEnableSniper ),
-	DEFINE_INPUTFUNC( CProtoSniper, FIELD_VOID, "DisableSniper", InputDisableSniper ),
-	DEFINE_INPUTFUNC( CProtoSniper, FIELD_INTEGER, "SetDecoyRadius", InputSetDecoyRadius ),
-	DEFINE_INPUTFUNC( CProtoSniper, FIELD_STRING, "SweepTarget", InputSweepTarget ),
-	DEFINE_INPUTFUNC( CProtoSniper, FIELD_STRING, "SweepGroupRandomly", InputSweepGroupRandomly )
+	DEFINE_INPUTFUNC( FIELD_VOID, "EnableSniper", InputEnableSniper ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "DisableSniper", InputDisableSniper ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetDecoyRadius", InputSetDecoyRadius ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SweepTarget", InputSweepTarget ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SweepGroupRandomly", InputSweepGroupRandomly )
 
 END_DATADESC()
 
@@ -334,19 +334,19 @@ END_DATADESC()
 //=========================================================
 BEGIN_DATADESC( CSniperBullet )
 
-	DEFINE_FIELD( CSniperBullet, m_SoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CSniperBullet, m_AmmoType, FIELD_INTEGER ),
-	DEFINE_FIELD( CSniperBullet, m_PenetratedAmmoType, FIELD_INTEGER ),
-	DEFINE_FIELD( CSniperBullet, m_fActive, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CSniperBullet, m_iImpacts, FIELD_INTEGER ),
-	DEFINE_FIELD( CSniperBullet, m_vecOrigin, FIELD_VECTOR ),
-	DEFINE_FIELD( CSniperBullet, m_vecDir, FIELD_VECTOR ),
-	DEFINE_FIELD( CSniperBullet, m_flLastThink, FIELD_TIME ),
+	DEFINE_FIELD( m_SoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_AmmoType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_PenetratedAmmoType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fActive, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iImpacts, FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecDir, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flLastThink, FIELD_TIME ),
 
-	DEFINE_FIELD( CSniperBullet, m_vecStart, FIELD_VECTOR ),
-	DEFINE_FIELD( CSniperBullet, m_vecEnd, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecStart, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecEnd, FIELD_VECTOR ),
 
-	DEFINE_FUNCTION( CSniperBullet, Think ),
+	DEFINE_FUNCTION( Think ),
 
 END_DATADESC()
 

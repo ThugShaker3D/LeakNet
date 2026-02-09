@@ -6,11 +6,7 @@ BEGIN_SRC( STUDIORENDER_SOURCE_FILES "Source Files" )
 		SOURCES
 		#{
 			"${SRCDIR}/public/imageloader.cpp"
-			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
-			"${SRCDIR}/public/vmatrix.cpp"
 
 			"cstudiorender.cpp"
 			"flexrenderdata.cpp"
@@ -35,23 +31,23 @@ BEGIN_SRC( STUDIORENDER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/bspflags.h"
 			"${SRCDIR}/public/clientstats.h"
 			"${SRCDIR}/public/cmodel.h"
-			"${SRCDIR}/public/convar.h"
+			"${SRCDIR}/public/tier1/convar.h"
 			"${SRCDIR}/public/imageloader.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/public/istudiorender.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/measure_section.h"
 			"${SRCDIR}/public/model_types.h"
 			"${SRCDIR}/public/pixelwriter.h"
 			"${SRCDIR}/public/s3_intrf.h"
 			"${SRCDIR}/public/studio.h"
-			"${SRCDIR}/public/utllinkedlist.h"
-			"${SRCDIR}/public/utlmemory.h"
-			"${SRCDIR}/public/utlvector.h"
+			"${SRCDIR}/public/tier1/utllinkedlist.h"
+			"${SRCDIR}/public/tier1/utlmemory.h"
+			"${SRCDIR}/public/tier1/utlvector.h"
 			"${SRCDIR}/public/vcollide.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
-			"${SRCDIR}/public/vector4d.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector4d.h"
 
 			"cstudiorender.h"
 			"flexrenderdata.h"
@@ -75,4 +71,10 @@ target_compile_definitions(
 	IMAGE_LOADER_NO_DXTC
 	STUDIORENDER_EXPORTS
 	PROTECTED_THINGS_ENABLE
+)
+
+target_link_libraries(
+	studiorender PRIVATE
+
+	mathlib
 )

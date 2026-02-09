@@ -17,7 +17,7 @@
 #endif
 
 #include "basetypes.h"
-#include "vplane.h"
+#include "mathlib/vplane.h"
 #include "interface.h"
 #include "materialsystem/imaterialsystem.h"
 //-----------------------------------------------------------------------------

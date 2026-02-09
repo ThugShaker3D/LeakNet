@@ -29,14 +29,14 @@
 #ifndef CLIENT_DLL
 
 	BEGIN_DATADESC_NO_BASE( CCollisionProperty )
-//		DEFINE_FIELD( CCollisionProperty, m_pOuter, FIELD_CLASSPTR ),
-		DEFINE_GLOBAL_KEYFIELD( CCollisionProperty, m_vecMins, FIELD_VECTOR, "mins" ),
-		DEFINE_GLOBAL_KEYFIELD( CCollisionProperty, m_vecMaxs, FIELD_VECTOR, "maxs" ),
-		DEFINE_GLOBAL_KEYFIELD( CCollisionProperty, m_vecSize, FIELD_VECTOR, "size" ),
-//		DEFINE_FIELD( CCollisionProperty, m_vecCenter, FIELD_VECTOR ),
-		DEFINE_KEYFIELD( CCollisionProperty, m_Solid, FIELD_INTEGER, "solid" ),
-		DEFINE_FIELD( CCollisionProperty, m_usSolidFlags, FIELD_SHORT ),
-//		DEFINE_PHYSPTR( CCollisionProperty, m_pPhysicsObject ),
+//		DEFINE_FIELD( m_pOuter, FIELD_CLASSPTR ),
+		DEFINE_GLOBAL_KEYFIELD( m_vecMins, FIELD_VECTOR, "mins" ),
+		DEFINE_GLOBAL_KEYFIELD( m_vecMaxs, FIELD_VECTOR, "maxs" ),
+		DEFINE_GLOBAL_KEYFIELD( m_vecSize, FIELD_VECTOR, "size" ),
+//		DEFINE_FIELD( m_vecCenter, FIELD_VECTOR ),
+		DEFINE_KEYFIELD( m_Solid, FIELD_INTEGER, "solid" ),
+		DEFINE_FIELD( m_usSolidFlags, FIELD_SHORT ),
+//		DEFINE_PHYSPTR( m_pPhysicsObject ),
 	END_DATADESC()
 
 #endif
@@ -47,9 +47,9 @@
 //-----------------------------------------------------------------------------
 BEGIN_PREDICTION_DATA_NO_BASE( CCollisionProperty )
 
-	DEFINE_PRED_FIELD( CCollisionProperty, m_Solid, FIELD_SHORT, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CCollisionProperty, m_vecMins, FIELD_VECTOR, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CCollisionProperty, m_vecMaxs, FIELD_VECTOR, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_Solid, FIELD_SHORT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_vecMins, FIELD_VECTOR, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_vecMaxs, FIELD_VECTOR, FTYPEDESC_INSENDTABLE ),
 
 END_PREDICTION_DATA()
 

@@ -1,6 +1,6 @@
 
 #include "quakedef.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 //char *date = "Sep 30 2003"; // "Oct 24 1996";
 const char *date = __DATE__ ;

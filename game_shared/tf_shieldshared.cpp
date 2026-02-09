@@ -15,7 +15,7 @@
 
 #include "tf_shieldshared.h"
 #include "edict.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "engine/IEngineTrace.h"
 
 #ifdef CLIENT_DLL
@@ -28,18 +28,18 @@
 	  
 BEGIN_PREDICTION_DATA_NO_BASE( CShieldEffect )
 
-	DEFINE_FIELD( CShieldEffect, m_TestPoint, FIELD_INTEGER ),
-	DEFINE_FIELD( CShieldEffect, m_Position, FIELD_VECTOR ),
-	DEFINE_FIELD( CShieldEffect, m_Velocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CShieldEffect, m_CurrentAngles, FIELD_VECTOR ),
-	DEFINE_FIELD( CShieldEffect, m_Theta, FIELD_FLOAT ),
-	DEFINE_FIELD( CShieldEffect, m_Phi, FIELD_FLOAT ),
-	DEFINE_FIELD( CShieldEffect, m_ThetaVelocity, FIELD_FLOAT ),
-	DEFINE_FIELD( CShieldEffect, m_PhiVelocity, FIELD_FLOAT ),
-	DEFINE_FIELD( CShieldEffect, m_vecDesiredOrigin, FIELD_VECTOR ),
-	DEFINE_FIELD( CShieldEffect, m_angDesiredAngles, FIELD_VECTOR ),
-	DEFINE_FIELD( CShieldEffect, m_ShieldTheta, FIELD_FLOAT ),
-	DEFINE_FIELD( CShieldEffect, m_ShieldPhi, FIELD_FLOAT ),
+	DEFINE_FIELD( m_TestPoint, FIELD_INTEGER ),
+	DEFINE_FIELD( m_Position, FIELD_VECTOR ),
+	DEFINE_FIELD( m_Velocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_CurrentAngles, FIELD_VECTOR ),
+	DEFINE_FIELD( m_Theta, FIELD_FLOAT ),
+	DEFINE_FIELD( m_Phi, FIELD_FLOAT ),
+	DEFINE_FIELD( m_ThetaVelocity, FIELD_FLOAT ),
+	DEFINE_FIELD( m_PhiVelocity, FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecDesiredOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_angDesiredAngles, FIELD_VECTOR ),
+	DEFINE_FIELD( m_ShieldTheta, FIELD_FLOAT ),
+	DEFINE_FIELD( m_ShieldPhi, FIELD_FLOAT ),
 
 END_PREDICTION_DATA()
 

@@ -9,8 +9,8 @@
 //=============================================================================
 
 #include "dt_recv.h"
-#include "vector.h"
-#include "vstdlib/strtools.h"
+#include "mathlib/vector.h"
+#include "tier1/strtools.h"
 
 class CArrayRecvProp
 {

@@ -7,7 +7,7 @@
 #include "utllinkedlist.h"
 #include "threadhelpers.h"
 #include "iphelpers.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 
 #define SEND_KEEPALIVE_INTERVAL	3000

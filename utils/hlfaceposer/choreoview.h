@@ -19,7 +19,7 @@
 #include "ichoreoeventcallback.h"
 #include "faceposertoolwindow.h"
 #include "ChoreoEvent.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 
 #define IDC_STOPSCENE		5000
 #define IDC_PLAYSCENE		5001

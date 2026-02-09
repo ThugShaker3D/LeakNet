@@ -639,11 +639,11 @@ class CApacheHVR : public CHL1BaseGrenade
 LINK_ENTITY_TO_CLASS( hvr_rocket, CApacheHVR );
 
 BEGIN_DATADESC( CApacheHVR )
-//	DEFINE_FIELD( CApacheHVR, m_iTrail, FIELD_INTEGER ),	// Dont' save, precache
-	DEFINE_FIELD( CApacheHVR, m_vecForward, FIELD_VECTOR ),
-	DEFINE_FUNCTION( CApacheHVR, IgniteThink ),
-	DEFINE_FUNCTION( CApacheHVR, AccelerateThink ),
-	DEFINE_FUNCTION( CApacheHVR, Detonate ),
+//	DEFINE_FIELD( m_iTrail, FIELD_INTEGER ),	// Dont' save, precache
+	DEFINE_FIELD( m_vecForward, FIELD_VECTOR ),
+	DEFINE_FUNCTION( IgniteThink ),
+	DEFINE_FUNCTION( AccelerateThink ),
+	DEFINE_FUNCTION( Detonate ),
 END_DATADESC()
 
 

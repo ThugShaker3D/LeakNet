@@ -10,7 +10,7 @@
 #pragma once
 #endif
 
-#include "Vector.h"
+#include "mathlib/Vector.h"
 
 
 class CAngleCombo;

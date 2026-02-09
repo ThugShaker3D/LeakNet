@@ -23,12 +23,12 @@ LINK_ENTITY_TO_CLASS( func_brush, CFuncBrush );
 
 BEGIN_DATADESC( CFuncBrush )
 
-	DEFINE_INPUTFUNC( CFuncBrush, FIELD_VOID, "Enable", InputTurnOn ),
-	DEFINE_INPUTFUNC( CFuncBrush, FIELD_VOID, "Disable", InputTurnOff ),
-	DEFINE_INPUTFUNC( CFuncBrush, FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
 
-	DEFINE_KEYFIELD( CFuncBrush, m_iDisabled, FIELD_INTEGER, "StartDisabled" ),
-	DEFINE_KEYFIELD( CFuncBrush, m_iSolidity, FIELD_INTEGER, "Solidity" ),
+	DEFINE_KEYFIELD( m_iDisabled, FIELD_INTEGER, "StartDisabled" ),
+	DEFINE_KEYFIELD( m_iSolidity, FIELD_INTEGER, "Solidity" ),
 
 END_DATADESC()
 
@@ -236,15 +236,15 @@ LINK_ENTITY_TO_CLASS( trigger_brush, CTriggerBrush );
 
 BEGIN_DATADESC( CTriggerBrush )
 
-	DEFINE_KEYFIELD( CTriggerBrush, m_iInputFilter, FIELD_INTEGER, "InputFilter" ),
-	DEFINE_KEYFIELD( CTriggerBrush, m_iDontMessageParent, FIELD_INTEGER, "DontMessageParent" ),
+	DEFINE_KEYFIELD( m_iInputFilter, FIELD_INTEGER, "InputFilter" ),
+	DEFINE_KEYFIELD( m_iDontMessageParent, FIELD_INTEGER, "DontMessageParent" ),
 
-	DEFINE_OUTPUT( CTriggerBrush, m_OnStartTouch, "OnStartTouch" ),
-	DEFINE_OUTPUT( CTriggerBrush, m_OnEndTouch, "OnEndTouch" ),
-	DEFINE_OUTPUT( CTriggerBrush, m_OnUse, "OnUse" ),
+	DEFINE_OUTPUT( m_OnStartTouch, "OnStartTouch" ),
+	DEFINE_OUTPUT( m_OnEndTouch, "OnEndTouch" ),
+	DEFINE_OUTPUT( m_OnUse, "OnUse" ),
 
-	DEFINE_INPUTFUNC( CTriggerBrush, FIELD_VOID, "Disable", InputDisable ),
-	DEFINE_INPUTFUNC( CTriggerBrush, FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
 
 END_DATADESC()
 

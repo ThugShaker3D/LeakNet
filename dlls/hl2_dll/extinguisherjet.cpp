@@ -25,22 +25,22 @@ END_SEND_TABLE()
 BEGIN_DATADESC( CExtinguisherJet )
 
 	//Regular fields
-	DEFINE_FIELD( CExtinguisherJet, m_bEmit,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bEmit,		FIELD_BOOLEAN ),
 	
-	DEFINE_KEYFIELD( CExtinguisherJet, m_bEnabled,	FIELD_BOOLEAN, "enabled" ),
-	DEFINE_KEYFIELD( CExtinguisherJet, m_nLength,	FIELD_INTEGER, "length" ),
-	DEFINE_KEYFIELD( CExtinguisherJet, m_nSize,		FIELD_INTEGER, "size" ),
-	DEFINE_KEYFIELD( CExtinguisherJet, m_nRadius,	FIELD_INTEGER, "radius" ),
-	DEFINE_KEYFIELD( CExtinguisherJet, m_flStrength,FIELD_FLOAT,   "strength" ),
+	DEFINE_KEYFIELD( m_bEnabled,	FIELD_BOOLEAN, "enabled" ),
+	DEFINE_KEYFIELD( m_nLength,	FIELD_INTEGER, "length" ),
+	DEFINE_KEYFIELD( m_nSize,		FIELD_INTEGER, "size" ),
+	DEFINE_KEYFIELD( m_nRadius,	FIELD_INTEGER, "radius" ),
+	DEFINE_KEYFIELD( m_flStrength,FIELD_FLOAT,   "strength" ),
 
-	DEFINE_FIELD( CExtinguisherJet, m_bAutoExtinguish,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( CExtinguisherJet, m_bUseMuzzlePoint,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bAutoExtinguish,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bUseMuzzlePoint,	FIELD_BOOLEAN ),
 
-	DEFINE_INPUTFUNC( CExtinguisherJet, FIELD_VOID, "Enable",	InputEnable ),
-	DEFINE_INPUTFUNC( CExtinguisherJet, FIELD_VOID, "Disable",	InputDisable ),
-	DEFINE_INPUTFUNC( CExtinguisherJet, FIELD_VOID, "Toggle",	InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable",	InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable",	InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle",	InputToggle ),
 
-	DEFINE_FUNCTION( CExtinguisherJet, ExtinguishThink ),
+	DEFINE_FUNCTION( ExtinguishThink ),
 
 END_DATADESC()
 

@@ -50,7 +50,7 @@ private:
 
 
 BEGIN_DATADESC( CWeaponFrag )
-	DEFINE_FIELD( CWeaponFrag, m_bRedraw, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bRedraw, FIELD_BOOLEAN ),
 END_DATADESC()
 
 /*

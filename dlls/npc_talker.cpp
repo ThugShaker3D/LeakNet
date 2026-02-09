@@ -29,31 +29,35 @@
 // NOTE: m_voicePitch & m_szGrp should be fixed up by precache each save/restore
 
 BEGIN_DATADESC( CNPCSimpleTalker )
-	DEFINE_FIELD( CNPCSimpleTalker, m_useTime, FIELD_TIME ),
+	DEFINE_FIELD( m_useTime, FIELD_TIME ),
 	// 							m_FollowBehavior (auto saved by AI)
+
+	// Function Pointers
+	DEFINE_USEFUNC( FollowerUse ), // @TODO(SanyaSho) [01.12.24]
+	// SanyaSho [05.12.24]: After some testing this code seems to work
 END_DATADESC()
 
 BEGIN_DATADESC( CAI_PlayerAlly )
 
-	// @TODO (toml 09-09-02): DEFINE_FIELD( CAI_PlayerAlly, m_bitsSaid, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_PlayerAlly, m_hTalkTarget, FIELD_EHANDLE ),
-	DEFINE_FIELD( CAI_PlayerAlly, m_nSpeak, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_PlayerAlly, m_flLastHealthKitSearch, FIELD_FLOAT ),
+	// @TODO (toml 09-09-02): DEFINE_FIELD( m_bitsSaid, FIELD_INTEGER ),
+	DEFINE_FIELD( m_hTalkTarget, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_nSpeak, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flLastHealthKitSearch, FIELD_FLOAT ),
 
 	// Recalc'ed in Precache()
-	//	DEFINE_FIELD( CAI_PlayerAlly, m_voicePitch, FIELD_INTEGER ),
-	//	DEFINE_FIELD( CAI_PlayerAlly, m_szGrp, FIELD_??? ),
-	DEFINE_FIELD( CAI_PlayerAlly, m_iszUse, FIELD_STRING ),
-	DEFINE_FIELD( CAI_PlayerAlly, m_iszUnUse, FIELD_STRING ),
-	//DEFINE_FIELD( CAI_PlayerAlly, m_flLastSaidSmelled, FIELD_TIME ),
-	// @TODO (toml 09-09-02): DEFINE_FIELD( CAI_PlayerAlly, m_flStopTalkTime, FIELD_TIME ),
-	// @TODO (toml 09-09-02): DEFINE_FIELD( CAI_PlayerAlly, m_hTalkTarget, FIELD_EHANDLE ),
-	// @TODO (toml 09-09-02): DEFINE_FIELD( CAI_PlayerAlly, m_hMonologTalkTarget, FIELD_EHANDLE ),
-	// @TODO (toml 09-09-02): DEFINE_FIELD( CAI_PlayerAlly, m_iMonologIndex, FIELD_INTEGER ),
-	// @TODO (toml 09-09-02): DEFINE_FIELD( CAI_PlayerAlly, m_fMonologSuspended, FIELD_BOOLEAN ),
+	//	DEFINE_FIELD( m_voicePitch, FIELD_INTEGER ),
+	//	DEFINE_FIELD( m_szGrp, FIELD_??? ),
+	DEFINE_FIELD( m_iszUse, FIELD_STRING ),
+	DEFINE_FIELD( m_iszUnUse, FIELD_STRING ),
+	//DEFINE_FIELD( m_flLastSaidSmelled, FIELD_TIME ),
+	// @TODO (toml 09-09-02): DEFINE_FIELD( m_flStopTalkTime, FIELD_TIME ),
+	// @TODO (toml 09-09-02): DEFINE_FIELD( m_hTalkTarget, FIELD_EHANDLE ),
+	// @TODO (toml 09-09-02): DEFINE_FIELD( m_hMonologTalkTarget, FIELD_EHANDLE ),
+	// @TODO (toml 09-09-02): DEFINE_FIELD( m_iMonologIndex, FIELD_INTEGER ),
+	// @TODO (toml 09-09-02): DEFINE_FIELD( m_fMonologSuspended, FIELD_BOOLEAN ),
 
 	// Function Pointers
-	DEFINE_USEFUNC( CNPCSimpleTalker, FollowerUse ),
+	//DEFINE_USEFUNC( CNPCSimpleTalker, FollowerUse ), // @TODO(SanyaSho) [01.12.24]
 
 END_DATADESC()
 

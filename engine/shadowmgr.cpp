@@ -15,7 +15,7 @@
 #include "utllinkedlist.h"
 #include "utlvector.h"
 #include "interface.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "bsptreedata.h"
 #include "tier0/dbg.h"
 #include "materialsystem/imaterial.h"

@@ -29,14 +29,14 @@
 
 BEGIN_DATADESC( CWeaponMolotov )
 
-	DEFINE_FIELD( CWeaponMolotov, m_nNumAmmoTypes, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponMolotov, m_bNeedDraw, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponMolotov, m_iThrowBits, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponMolotov, m_fNextThrowCheck, FIELD_TIME ),
-	DEFINE_FIELD( CWeaponMolotov, m_vecTossVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_nNumAmmoTypes, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bNeedDraw, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iThrowBits, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fNextThrowCheck, FIELD_TIME ),
+	DEFINE_FIELD( m_vecTossVelocity, FIELD_VECTOR ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CWeaponMolotov, MolotovTouch ),
+	DEFINE_FUNCTION( MolotovTouch ),
 
 END_DATADESC()
 

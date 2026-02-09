@@ -106,9 +106,9 @@ IMPLEMENT_CUSTOM_AI( npc_rollerdozer, CNPC_RollerDozer );
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_RollerDozer )
 
-	DEFINE_FIELD( CNPC_RollerDozer, m_flTimeDebrisSearch,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_RollerDozer, m_hDebris,				FIELD_EHANDLE ),
-	DEFINE_FIELD( CNPC_RollerDozer, m_vecCleanupPoint,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_flTimeDebrisSearch,	FIELD_TIME ),
+	DEFINE_FIELD( m_hDebris,				FIELD_EHANDLE ),
+	DEFINE_FIELD( m_vecCleanupPoint,		FIELD_VECTOR ),
 
 END_DATADESC()
 

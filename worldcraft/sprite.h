@@ -20,7 +20,7 @@
 #define SPRITE_H
 #pragma once
 
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 
 class CTexture;
 class CMaterial;

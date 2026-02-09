@@ -78,17 +78,17 @@ ConVar	sk_bullseye_health( "sk_bullseye_health","0");
 
 BEGIN_DATADESC( CNPC_Bullseye )
 
-	DEFINE_FIELD( CNPC_Bullseye, m_hPainPartner, FIELD_EHANDLE ),
-	// DEFINE_FIELD( CNPC_Bullseye, m_bPerfectAccuracy, FIELD_BOOLEAN ),	// Don't save
+	DEFINE_FIELD( m_hPainPartner, FIELD_EHANDLE ),
+	// DEFINE_FIELD( m_bPerfectAccuracy, FIELD_BOOLEAN ),	// Don't save
 
 	// Function Pointers
-	DEFINE_THINKFUNC( CNPC_Bullseye, BullseyeThink ),
+	DEFINE_THINKFUNC( BullseyeThink ),
 
-	DEFINE_INPUTFUNC( CNPC_Bullseye, FIELD_VOID, "InputTargeted", InputTargeted ),
-	DEFINE_INPUTFUNC( CNPC_Bullseye, FIELD_VOID, "InputReleased", InputReleased ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "InputTargeted", InputTargeted ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "InputReleased", InputReleased ),
 	// Outputs
-	DEFINE_OUTPUT( CNPC_Bullseye, m_OnTargeted, "OnTargeted"),
-	DEFINE_OUTPUT( CNPC_Bullseye, m_OnReleased, "OnReleased"),
+	DEFINE_OUTPUT( m_OnTargeted, "OnTargeted"),
+	DEFINE_OUTPUT( m_OnReleased, "OnReleased"),
 
 END_DATADESC()
 

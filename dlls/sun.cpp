@@ -56,17 +56,17 @@ LINK_ENTITY_TO_CLASS( env_sun, CSun );
 
 BEGIN_DATADESC( CSun )
 
-	DEFINE_FIELD( CSun,	m_vDirection,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_vDirection,		FIELD_VECTOR ),
 	
-	DEFINE_KEYFIELD( CSun, m_nLayers,		FIELD_INTEGER,	"NumLayers" ),
-	DEFINE_KEYFIELD( CSun, m_HorzSize,		FIELD_INTEGER,	"HorzSize" ),
-	DEFINE_KEYFIELD( CSun, m_VertSize,		FIELD_INTEGER,	"VertSize" ),
+	DEFINE_KEYFIELD( m_nLayers,		FIELD_INTEGER,	"NumLayers" ),
+	DEFINE_KEYFIELD( m_HorzSize,		FIELD_INTEGER,	"HorzSize" ),
+	DEFINE_KEYFIELD( m_VertSize,		FIELD_INTEGER,	"VertSize" ),
 
-	DEFINE_FIELD( CSun, m_bOn, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bOn, FIELD_INTEGER ),
 
-	DEFINE_INPUTFUNC( CSun, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CSun, FIELD_VOID, "TurnOff", InputTurnOff ),
-	DEFINE_INPUTFUNC( CSun, FIELD_COLOR32, "SetColor", InputSetColor )
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_COLOR32, "SetColor", InputSetColor )
 
 END_DATADESC()
 

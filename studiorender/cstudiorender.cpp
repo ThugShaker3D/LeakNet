@@ -12,10 +12,10 @@
 #include "materialsystem/imaterial.h"
 #include "materialsystem/imaterialvar.h"
 #include "optimize.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "tier0/vprof.h"
 #include "studiostats.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "tier0/memalloc.h"
 
 // memdbgon must be the last include file in a .cpp file!!!

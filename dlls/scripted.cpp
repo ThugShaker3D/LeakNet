@@ -38,49 +38,49 @@
 
 BEGIN_DATADESC( CAI_ScriptedSequence )
 
-	DEFINE_KEYFIELD( CAI_ScriptedSequence, m_iszPreIdle, FIELD_STRING, "m_iszIdle" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSequence, m_iszPlay, FIELD_STRING, "m_iszPlay" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSequence, m_iszPostIdle, FIELD_STRING, "m_iszPostIdle" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSequence, m_iszEntity, FIELD_STRING, "m_iszEntity" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSequence, m_iszNextScript, FIELD_STRING, "m_iszNextScript" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSequence, m_fMoveTo, FIELD_INTEGER, "m_fMoveTo" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSequence, m_flRepeat, FIELD_FLOAT, "m_flRepeat" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSequence, m_flRadius, FIELD_FLOAT, "m_flRadius" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSequence, m_iFinishSchedule, FIELD_INTEGER, "m_iFinishSchedule" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSequence, m_iszCustomMove, FIELD_STRING, "m_iszCustomMove" ),
+	DEFINE_KEYFIELD( m_iszPreIdle, FIELD_STRING, "m_iszIdle" ),
+	DEFINE_KEYFIELD( m_iszPlay, FIELD_STRING, "m_iszPlay" ),
+	DEFINE_KEYFIELD( m_iszPostIdle, FIELD_STRING, "m_iszPostIdle" ),
+	DEFINE_KEYFIELD( m_iszEntity, FIELD_STRING, "m_iszEntity" ),
+	DEFINE_KEYFIELD( m_iszNextScript, FIELD_STRING, "m_iszNextScript" ),
+	DEFINE_KEYFIELD( m_fMoveTo, FIELD_INTEGER, "m_fMoveTo" ),
+	DEFINE_KEYFIELD( m_flRepeat, FIELD_FLOAT, "m_flRepeat" ),
+	DEFINE_KEYFIELD( m_flRadius, FIELD_FLOAT, "m_flRadius" ),
+	DEFINE_KEYFIELD( m_iFinishSchedule, FIELD_INTEGER, "m_iFinishSchedule" ),
+	DEFINE_KEYFIELD( m_iszCustomMove, FIELD_STRING, "m_iszCustomMove" ),
 
-	DEFINE_FIELD( CAI_ScriptedSequence, m_iDelay, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_ScriptedSequence, m_startTime, FIELD_TIME ),
+	DEFINE_FIELD( m_iDelay, FIELD_INTEGER ),
+	DEFINE_FIELD( m_startTime, FIELD_TIME ),
 
-	DEFINE_FIELD( CAI_ScriptedSequence,	m_saved_movetype, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_ScriptedSequence,	m_saved_movecollide, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_ScriptedSequence,	m_saved_solidflags, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_ScriptedSequence, m_saved_effects, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_ScriptedSequence, m_interruptable, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_ScriptedSequence, m_sequenceStarted, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_ScriptedSequence, m_hTargetEnt, FIELD_EHANDLE ),
-	DEFINE_FIELD( CAI_ScriptedSequence, m_hNextCine, FIELD_EHANDLE ),
-	DEFINE_FIELD( CAI_ScriptedSequence, m_hLastFoundEntity, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_saved_movetype, FIELD_INTEGER ),
+	DEFINE_FIELD( m_saved_movecollide, FIELD_INTEGER ),
+	DEFINE_FIELD( m_saved_solidflags, FIELD_INTEGER ),
+	DEFINE_FIELD( m_saved_effects, FIELD_INTEGER ),
+	DEFINE_FIELD( m_interruptable, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_sequenceStarted, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hTargetEnt, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hNextCine, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hLastFoundEntity, FIELD_EHANDLE ),
 
 	// Function Pointers
-	DEFINE_THINKFUNC( CAI_ScriptedSequence, ScriptThink ),
+	DEFINE_THINKFUNC( ScriptThink ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAI_ScriptedSequence, FIELD_VOID, "MoveToPosition", InputMoveToPosition ),
-	DEFINE_INPUTFUNC( CAI_ScriptedSequence, FIELD_VOID, "BeginSequence", InputBeginSequence ),
-	DEFINE_INPUTFUNC( CAI_ScriptedSequence, FIELD_VOID, "CancelSequence", InputCancelSequence ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "MoveToPosition", InputMoveToPosition ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "BeginSequence", InputBeginSequence ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "CancelSequence", InputCancelSequence ),
 
 	// Outputs
-	DEFINE_OUTPUT(CAI_ScriptedSequence, m_OnBeginSequence, "OnBeginSequence"),
-	DEFINE_OUTPUT(CAI_ScriptedSequence, m_OnEndSequence, "OnEndSequence"),
-	DEFINE_OUTPUT(CAI_ScriptedSequence, m_OnScriptEvent[0], "OnScriptEvent01"),
-	DEFINE_OUTPUT(CAI_ScriptedSequence, m_OnScriptEvent[1], "OnScriptEvent02"),
-	DEFINE_OUTPUT(CAI_ScriptedSequence, m_OnScriptEvent[2], "OnScriptEvent03"),
-	DEFINE_OUTPUT(CAI_ScriptedSequence, m_OnScriptEvent[3], "OnScriptEvent04"),
-	DEFINE_OUTPUT(CAI_ScriptedSequence, m_OnScriptEvent[4], "OnScriptEvent05"),
-	DEFINE_OUTPUT(CAI_ScriptedSequence, m_OnScriptEvent[5], "OnScriptEvent06"),
-	DEFINE_OUTPUT(CAI_ScriptedSequence, m_OnScriptEvent[6], "OnScriptEvent07"),
-	DEFINE_OUTPUT(CAI_ScriptedSequence, m_OnScriptEvent[7], "OnScriptEvent08"),
+	DEFINE_OUTPUT(m_OnBeginSequence, "OnBeginSequence"),
+	DEFINE_OUTPUT(m_OnEndSequence, "OnEndSequence"),
+	DEFINE_OUTPUT(m_OnScriptEvent[0], "OnScriptEvent01"),
+	DEFINE_OUTPUT(m_OnScriptEvent[1], "OnScriptEvent02"),
+	DEFINE_OUTPUT(m_OnScriptEvent[2], "OnScriptEvent03"),
+	DEFINE_OUTPUT(m_OnScriptEvent[3], "OnScriptEvent04"),
+	DEFINE_OUTPUT(m_OnScriptEvent[4], "OnScriptEvent05"),
+	DEFINE_OUTPUT(m_OnScriptEvent[5], "OnScriptEvent06"),
+	DEFINE_OUTPUT(m_OnScriptEvent[6], "OnScriptEvent07"),
+	DEFINE_OUTPUT(m_OnScriptEvent[7], "OnScriptEvent08"),
 
 END_DATADESC()
 
@@ -954,19 +954,19 @@ private:
 
 BEGIN_DATADESC( CAI_ScriptedSchedule )
 
-	DEFINE_FIELD( CAI_ScriptedSchedule, m_hLastFoundEntity, FIELD_EHANDLE ),
-	DEFINE_KEYFIELD( CAI_ScriptedSchedule, m_flRadius, FIELD_FLOAT, "m_flRadius" ),
+	DEFINE_FIELD( m_hLastFoundEntity, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_flRadius, FIELD_FLOAT, "m_flRadius" ),
 	
-	DEFINE_KEYFIELD( CAI_ScriptedSchedule, m_iszEntity, FIELD_STRING, "m_iszEntity" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSchedule, m_nSchedule, FIELD_INTEGER, "schedule" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSchedule, m_nForceState, FIELD_INTEGER, "forcestate" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSchedule, m_sGoalEnt, FIELD_STRING, "goalent" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSchedule, m_bGrabAll, FIELD_BOOLEAN, "graball" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSchedule, m_Interruptability, FIELD_INTEGER, "interruptability"),
+	DEFINE_KEYFIELD( m_iszEntity, FIELD_STRING, "m_iszEntity" ),
+	DEFINE_KEYFIELD( m_nSchedule, FIELD_INTEGER, "schedule" ),
+	DEFINE_KEYFIELD( m_nForceState, FIELD_INTEGER, "forcestate" ),
+	DEFINE_KEYFIELD( m_sGoalEnt, FIELD_STRING, "goalent" ),
+	DEFINE_KEYFIELD( m_bGrabAll, FIELD_BOOLEAN, "graball" ),
+	DEFINE_KEYFIELD( m_Interruptability, FIELD_INTEGER, "interruptability"),
 
-	DEFINE_THINKFUNC( CAI_ScriptedSchedule, ScriptThink ),
+	DEFINE_THINKFUNC( ScriptThink ),
 
-	DEFINE_INPUTFUNC( CAI_ScriptedSchedule, FIELD_VOID, "StartSchedule", InputStartSchedule ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "StartSchedule", InputStartSchedule ),
 
 END_DATADESC()
 
@@ -1247,30 +1247,30 @@ private:
 
 BEGIN_DATADESC( CAI_ScriptedSentence )
 
-	DEFINE_KEYFIELD( CAI_ScriptedSentence, m_iszSentence, FIELD_STRING, "sentence" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSentence, m_iszEntity, FIELD_STRING, "entity" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSentence, m_flRadius, FIELD_FLOAT, "radius" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSentence, m_flDelay, FIELD_FLOAT, "delay" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSentence, m_flRepeat, FIELD_FLOAT, "refire" ),
-	DEFINE_KEYFIELD( CAI_ScriptedSentence, m_iszListener, FIELD_STRING, "listener" ),
+	DEFINE_KEYFIELD( m_iszSentence, FIELD_STRING, "sentence" ),
+	DEFINE_KEYFIELD( m_iszEntity, FIELD_STRING, "entity" ),
+	DEFINE_KEYFIELD( m_flRadius, FIELD_FLOAT, "radius" ),
+	DEFINE_KEYFIELD( m_flDelay, FIELD_FLOAT, "delay" ),
+	DEFINE_KEYFIELD( m_flRepeat, FIELD_FLOAT, "refire" ),
+	DEFINE_KEYFIELD( m_iszListener, FIELD_STRING, "listener" ),
 
-	DEFINE_KEYFIELD( CAI_ScriptedSentence, m_TempAttenuation, FIELD_INTEGER, "attenuation" ),
+	DEFINE_KEYFIELD( m_TempAttenuation, FIELD_INTEGER, "attenuation" ),
 
-	DEFINE_FIELD( CAI_ScriptedSentence, m_iSoundLevel, FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_ScriptedSentence, m_flVolume, FIELD_FLOAT ),
-	DEFINE_FIELD( CAI_ScriptedSentence, m_active, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_ScriptedSentence, m_pActivator, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_iSoundLevel, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flVolume, FIELD_FLOAT ),
+	DEFINE_FIELD( m_active, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_pActivator, FIELD_EHANDLE ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CAI_ScriptedSentence, FindThink ),
-	DEFINE_FUNCTION( CAI_ScriptedSentence, DelayThink ),
+	DEFINE_FUNCTION( FindThink ),
+	DEFINE_FUNCTION( DelayThink ),
 
 	// Inputs
-	DEFINE_INPUTFUNC(CAI_ScriptedSentence, FIELD_VOID, "BeginSentence", InputBeginSentence),
+	DEFINE_INPUTFUNC(FIELD_VOID, "BeginSentence", InputBeginSentence),
 
 	// Outputs
-	DEFINE_OUTPUT(CAI_ScriptedSentence,  m_OnBeginSentence, "OnBeginSentence"),
-	DEFINE_OUTPUT(CAI_ScriptedSentence,  m_OnEndSentence, "OnEndSentence"),
+	DEFINE_OUTPUT(m_OnBeginSentence, "OnBeginSentence"),
+	DEFINE_OUTPUT(m_OnEndSentence, "OnEndSentence"),
 
 END_DATADESC()
 

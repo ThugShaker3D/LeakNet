@@ -14,7 +14,7 @@
 #endif
 
 // these stupid set of includes are required to use the cdll_int interface
-#include "vector.h"
+#include "mathlib/vector.h"
 //#include "wrect.h"
 #define IN_BUTTONS_H
 

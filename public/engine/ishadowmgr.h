@@ -19,7 +19,7 @@
 #endif
 
 #include "interface.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 
 
 //-----------------------------------------------------------------------------

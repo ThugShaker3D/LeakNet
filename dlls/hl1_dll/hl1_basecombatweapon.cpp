@@ -10,7 +10,7 @@
 
 BEGIN_DATADESC( CBaseHL1CombatWeapon )
 
-	DEFINE_ENTITYFUNC( CBaseHL1CombatWeapon, FallThink ),
+	DEFINE_ENTITYFUNC( FallThink ),
 
 END_DATADESC()
 

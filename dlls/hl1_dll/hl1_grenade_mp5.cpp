@@ -28,7 +28,7 @@ BEGIN_DATADESC( CGrenadeMP5 )
 //	float				 m_fSpawnTime;
 
 	// Function pointers
-	DEFINE_FUNCTION( CGrenadeMP5, GrenadeMP5Touch ),
+	DEFINE_FUNCTION( GrenadeMP5Touch ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( grenade_mp5, CGrenadeMP5 );

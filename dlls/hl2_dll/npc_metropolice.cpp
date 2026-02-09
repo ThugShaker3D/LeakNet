@@ -122,19 +122,19 @@ LINK_ENTITY_TO_CLASS( npc_metropolice, CNPC_MetroPolice );
 
 BEGIN_DATADESC( CNPC_MetroPolice )
 
-	DEFINE_FIELD( CNPC_MetroPolice, m_iPistolClips, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_MetroPolice, m_fWeaponDrawn, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_MetroPolice, m_fCanPoint, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_MetroPolice, m_LastShootSlot, FIELD_INTEGER ),
-	DEFINE_EMBEDDED( CNPC_MetroPolice, m_TimeYieldShootSlot ),
+	DEFINE_FIELD( m_iPistolClips, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fWeaponDrawn, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fCanPoint, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_LastShootSlot, FIELD_INTEGER ),
+	DEFINE_EMBEDDED( m_TimeYieldShootSlot ),
 
-	DEFINE_FIELD( CNPC_MetroPolice, m_hRappelLine, FIELD_EHANDLE ),
-	DEFINE_FIELD( CNPC_MetroPolice, m_hManhack, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hRappelLine, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hManhack, FIELD_EHANDLE ),
 	//								m_StandoffBehavior (auto saved by AI)
 
-	DEFINE_KEYFIELD( CNPC_MetroPolice, m_iManhacks, FIELD_INTEGER, "manhacks" ),
-	DEFINE_INPUTFUNC( CNPC_MetroPolice, FIELD_VOID, "BeginRappel", InputBeginRappel ),
-	DEFINE_OUTPUT( CNPC_MetroPolice, m_OnRappelTouchdown, "OnRappelTouchdown" ),
+	DEFINE_KEYFIELD( m_iManhacks, FIELD_INTEGER, "manhacks" ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "BeginRappel", InputBeginRappel ),
+	DEFINE_OUTPUT( m_OnRappelTouchdown, "OnRappelTouchdown" ),
 
 END_DATADESC()
 

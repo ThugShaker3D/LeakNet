@@ -3,7 +3,7 @@
 
 #include "stdafx.h"
 #include <direct.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vstdlib/icommandline.h"
 
 
@@ -49,21 +49,6 @@ void MakeFullPath( const char *pIn, char *pOut, int outLen )
 }
 
 
-void StripFilename( char *pFilename )
-{
-	char *pLastSlash = 0;
-	while ( *pFilename )
-	{
-		if ( *pFilename == '/' || *pFilename == '\\' )
-			pLastSlash = pFilename;
-
-		++pFilename;
-	}
-	if ( pLastSlash )
-		*pLastSlash = 0;
-}
-
-
 int main(int argc, char* argv[])
 {
 	char dllName[512];
@@ -73,7 +58,7 @@ int main(int argc, char* argv[])
 
 	char fullPath[512], redirectFilename[512];
 	MakeFullPath( argv[0], fullPath, sizeof( fullPath ) );
-	StripFilename( fullPath );
+	V_StripFilename( fullPath );
 	Q_snprintf( redirectFilename, sizeof( redirectFilename ), "%s\\%s", fullPath, "vrad.redirect" );
 
 	// First, look for vrad.redirect and load the dll specified in there if possible.

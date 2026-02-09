@@ -44,15 +44,15 @@ END_SEND_TABLE()
 
 BEGIN_DATADESC( CFuncOccluder )
 
-	DEFINE_KEYFIELD( CFuncOccluder, m_bActive, FIELD_BOOLEAN, "StartActive" ),
+	DEFINE_KEYFIELD( m_bActive, FIELD_BOOLEAN, "StartActive" ),
 
 	// NOTE: This keyfield is computed + inserted by VBSP
-	DEFINE_KEYFIELD( CFuncOccluder, m_nOccluderIndex, FIELD_INTEGER, "occludernumber" ),
+	DEFINE_KEYFIELD( m_nOccluderIndex, FIELD_INTEGER, "occludernumber" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CFuncOccluder, FIELD_VOID, "Deactivate",  InputDeactivate ),
-	DEFINE_INPUTFUNC( CFuncOccluder, FIELD_VOID, "Activate", InputActivate ),
-	DEFINE_INPUTFUNC( CFuncOccluder, FIELD_VOID, "Toggle",  InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Deactivate",  InputDeactivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle",  InputToggle ),
 
 END_DATADESC()
 

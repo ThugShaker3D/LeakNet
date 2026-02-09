@@ -36,14 +36,14 @@ LINK_ENTITY_TO_CLASS( monster_snark, CSnark);
 // Save/Restore
 //---------------------------------------------------------
 BEGIN_DATADESC( CSnark )
-	DEFINE_FIELD( CSnark, m_flDie, FIELD_TIME ),
-	DEFINE_FIELD( CSnark, m_vecTarget, FIELD_VECTOR ),
-	DEFINE_FIELD( CSnark, m_flNextHunt, FIELD_TIME ),
-	DEFINE_FIELD( CSnark, m_flNextHit, FIELD_TIME ),
-	DEFINE_FIELD( CSnark, m_posPrev, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CSnark, m_hOwner, FIELD_EHANDLE ),
-	DEFINE_ENTITYFUNC( CSnark, SuperBounceTouch ),
-	DEFINE_THINKFUNC( CSnark, HuntThink ),
+	DEFINE_FIELD( m_flDie, FIELD_TIME ),
+	DEFINE_FIELD( m_vecTarget, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flNextHunt, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextHit, FIELD_TIME ),
+	DEFINE_FIELD( m_posPrev, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_hOwner, FIELD_EHANDLE ),
+	DEFINE_ENTITYFUNC( SuperBounceTouch ),
+	DEFINE_THINKFUNC( HuntThink ),
 END_DATADESC()
 
 

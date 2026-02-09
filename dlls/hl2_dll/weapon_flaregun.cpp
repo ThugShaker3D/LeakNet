@@ -21,26 +21,26 @@ LINK_ENTITY_TO_CLASS( env_flare, CFlare );
 
 BEGIN_DATADESC( CFlare )
 
-	DEFINE_FIELD( CFlare, m_pOwner,			FIELD_CLASSPTR ),
-	DEFINE_FIELD( CFlare, m_nBounces,		FIELD_INTEGER ),
-	DEFINE_FIELD( CFlare, m_flTimeBurnOut,	FIELD_TIME ),
-	DEFINE_KEYFIELD( CFlare, m_flScale,		FIELD_FLOAT, "scale" ),
-	DEFINE_KEYFIELD( CFlare, m_flDuration,	FIELD_FLOAT, "duration" ),
-	DEFINE_FIELD( CFlare, m_flNextDamage,	FIELD_TIME ),
-	DEFINE_SOUNDPATCH( CFlare, m_pBurnSound ),
-	DEFINE_FIELD( CFlare, m_bFading,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CFlare, m_bLight,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CFlare, m_bSmoke,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_pOwner,			FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_nBounces,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_flTimeBurnOut,	FIELD_TIME ),
+	DEFINE_KEYFIELD( m_flScale,		FIELD_FLOAT, "scale" ),
+	DEFINE_KEYFIELD( m_flDuration,	FIELD_FLOAT, "duration" ),
+	DEFINE_FIELD( m_flNextDamage,	FIELD_TIME ),
+	DEFINE_SOUNDPATCH( m_pBurnSound ),
+	DEFINE_FIELD( m_bFading,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bLight,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bSmoke,			FIELD_BOOLEAN ),
 
 	//Input functions
-	DEFINE_INPUTFUNC( CFlare, FIELD_FLOAT, "Start", InputStart ),
-	DEFINE_INPUTFUNC( CFlare, FIELD_FLOAT, "Die", InputDie ),
-	DEFINE_INPUTFUNC( CFlare, FIELD_VOID, "Launch", InputLaunch),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Start", InputStart ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Die", InputDie ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Launch", InputLaunch),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CFlare, FlareTouch ),
-	DEFINE_FUNCTION( CFlare, FlareBurnTouch ),
-	DEFINE_FUNCTION( CFlare, FlareThink ),
+	DEFINE_FUNCTION( FlareTouch ),
+	DEFINE_FUNCTION( FlareBurnTouch ),
+	DEFINE_FUNCTION( FlareThink ),
 
 END_DATADESC()
 

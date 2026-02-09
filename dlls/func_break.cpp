@@ -95,33 +95,33 @@ const char *CBreakable::pSpawnObjects[] =
 LINK_ENTITY_TO_CLASS( func_breakable, CBreakable );
 BEGIN_DATADESC( CBreakable )
 
-	DEFINE_FIELD( CBreakable, m_Material, FIELD_INTEGER ),
-	DEFINE_FIELD( CBreakable, m_Explosion, FIELD_INTEGER ),
-	DEFINE_FIELD( CBreakable, m_hBreaker, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_Material, FIELD_INTEGER ),
+	DEFINE_FIELD( m_Explosion, FIELD_INTEGER ),
+	DEFINE_FIELD( m_hBreaker, FIELD_EHANDLE ),
 
 	// Don't need to save/restore these because we precache after restore
-	//DEFINE_FIELD( CBreakable, m_idShard, FIELD_INTEGER ),
-	DEFINE_FIELD( CBreakable, m_angle, FIELD_FLOAT ),
-	DEFINE_FIELD( CBreakable, m_iszGibModel, FIELD_STRING ),
-	DEFINE_FIELD( CBreakable, m_iszSpawnObject, FIELD_STRING ),
-	DEFINE_FIELD( CBreakable, m_ExplosionMagnitude, FIELD_INTEGER ),
-	DEFINE_KEYFIELD( CBreakable, m_flPressureDelay, FIELD_FLOAT, "PressureDelay" ),
-	DEFINE_KEYFIELD( CBreakable, m_iMinHealthDmg, FIELD_INTEGER, "minhealthdmg" ),
-	DEFINE_FIELD( CBreakable, m_bTookPhysicsDamage, FIELD_BOOLEAN ),
-	DEFINE_INPUT( CBreakable, m_impactEnergyScale, FIELD_FLOAT, "physdamagescale" ),
+	//DEFINE_FIELD( m_idShard, FIELD_INTEGER ),
+	DEFINE_FIELD( m_angle, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iszGibModel, FIELD_STRING ),
+	DEFINE_FIELD( m_iszSpawnObject, FIELD_STRING ),
+	DEFINE_FIELD( m_ExplosionMagnitude, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_flPressureDelay, FIELD_FLOAT, "PressureDelay" ),
+	DEFINE_KEYFIELD( m_iMinHealthDmg, FIELD_INTEGER, "minhealthdmg" ),
+	DEFINE_FIELD( m_bTookPhysicsDamage, FIELD_BOOLEAN ),
+	DEFINE_INPUT( m_impactEnergyScale, FIELD_FLOAT, "physdamagescale" ),
 
-	DEFINE_INPUTFUNC( CBreakable, FIELD_VOID, "Break", InputBreak ),
-	DEFINE_INPUTFUNC( CBreakable, FIELD_INTEGER, "SetHealth", InputSetHealth ),
-	DEFINE_INPUTFUNC( CBreakable, FIELD_INTEGER, "AddHealth", InputAddHealth ),
-	DEFINE_INPUTFUNC( CBreakable, FIELD_INTEGER, "RemoveHealth", InputRemoveHealth ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Break", InputBreak ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetHealth", InputSetHealth ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "AddHealth", InputAddHealth ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "RemoveHealth", InputRemoveHealth ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CBreakable, BreakTouch ),
-	DEFINE_FUNCTION( CBreakable, Die ),
+	DEFINE_FUNCTION( BreakTouch ),
+	DEFINE_FUNCTION( Die ),
 
 	// Outputs
-	DEFINE_OUTPUT(CBreakable, m_OnBreak, "OnBreak"),
-	DEFINE_OUTPUT(CBreakable, m_OnHealthChanged, "OnHealthChanged"),
+	DEFINE_OUTPUT(m_OnBreak, "OnBreak"),
+	DEFINE_OUTPUT(m_OnHealthChanged, "OnHealthChanged"),
 
 END_DATADESC()
 

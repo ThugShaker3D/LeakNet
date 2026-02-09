@@ -16,7 +16,7 @@
 #include "hk_mopp/ivp_compact_mopp.hxx"
 
 #include "convert.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "cmodel.h"
 #include "utlvector.h"
 #include "physics_trace.h"

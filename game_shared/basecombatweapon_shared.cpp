@@ -1536,12 +1536,12 @@ public:
 BEGIN_DATADESC( CGameWeaponManager )
 
 //fields	
-	DEFINE_KEYFIELD( CGameWeaponManager, m_iszWeaponName, FIELD_STRING, "weaponname" ),
-	DEFINE_KEYFIELD( CGameWeaponManager, m_iMaxPieces, FIELD_INTEGER, "maxpieces" ),
+	DEFINE_KEYFIELD( m_iszWeaponName, FIELD_STRING, "weaponname" ),
+	DEFINE_KEYFIELD( m_iMaxPieces, FIELD_INTEGER, "maxpieces" ),
 // funcs
-	DEFINE_FUNCTION( CGameWeaponManager, Think ),
+	DEFINE_FUNCTION( Think ),
 // inputs
-	DEFINE_INPUTFUNC( CGameWeaponManager, FIELD_INTEGER, "SetMaxPieces", InputSetMaxPieces ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetMaxPieces", InputSetMaxPieces ),
 
 END_DATADESC()
 
@@ -1674,46 +1674,46 @@ void CGameWeaponManager::InputSetMaxPieces( inputdata_t &inputdata )
 
 BEGIN_PREDICTION_DATA( CBaseCombatWeapon )
 
-	DEFINE_PRED_FIELD( CBaseCombatWeapon, m_nNextThinkTick, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_nNextThinkTick, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
 	// Networked
-	DEFINE_PRED_FIELD( CBaseCombatWeapon, m_hOwner, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
-	// DEFINE_FIELD( CBaseCombatWeapon, m_hWeaponFileInfo, FIELD_SHORT ),
-	DEFINE_PRED_FIELD( CBaseCombatWeapon, m_iState, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),			 
-	DEFINE_PRED_FIELD( CBaseCombatWeapon, m_iViewModelIndex, FIELD_INTEGER, FTYPEDESC_INSENDTABLE | FTYPEDESC_MODELINDEX ),
-	DEFINE_PRED_FIELD( CBaseCombatWeapon, m_iWorldModelIndex, FIELD_INTEGER, FTYPEDESC_INSENDTABLE | FTYPEDESC_MODELINDEX ),
-	DEFINE_PRED_FIELD_TOL( CBaseCombatWeapon, m_flNextPrimaryAttack, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),	
-	DEFINE_PRED_FIELD_TOL( CBaseCombatWeapon, m_flNextSecondaryAttack, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),
-	DEFINE_PRED_FIELD_TOL( CBaseCombatWeapon, m_flTimeWeaponIdle, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),
+	DEFINE_PRED_FIELD( m_hOwner, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
+	// DEFINE_FIELD( m_hWeaponFileInfo, FIELD_SHORT ),
+	DEFINE_PRED_FIELD( m_iState, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),			 
+	DEFINE_PRED_FIELD( m_iViewModelIndex, FIELD_INTEGER, FTYPEDESC_INSENDTABLE | FTYPEDESC_MODELINDEX ),
+	DEFINE_PRED_FIELD( m_iWorldModelIndex, FIELD_INTEGER, FTYPEDESC_INSENDTABLE | FTYPEDESC_MODELINDEX ),
+	DEFINE_PRED_FIELD_TOL( m_flNextPrimaryAttack, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),	
+	DEFINE_PRED_FIELD_TOL( m_flNextSecondaryAttack, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),
+	DEFINE_PRED_FIELD_TOL( m_flTimeWeaponIdle, FIELD_FLOAT, FTYPEDESC_INSENDTABLE, TD_MSECTOLERANCE ),
 
-	DEFINE_PRED_FIELD( CBaseCombatWeapon, m_iPrimaryAmmoType, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CBaseCombatWeapon, m_iSecondaryAmmoType, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CBaseCombatWeapon, m_iClip1, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),			
-	DEFINE_PRED_FIELD( CBaseCombatWeapon, m_iClip2, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),			
+	DEFINE_PRED_FIELD( m_iPrimaryAmmoType, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_iSecondaryAmmoType, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_iClip1, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),			
+	DEFINE_PRED_FIELD( m_iClip2, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),			
 
-	DEFINE_PRED_FIELD( CBaseCombatWeapon, m_nViewModelIndex, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_nViewModelIndex, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
 
 	// Not networked
 
-	DEFINE_FIELD( CBaseCombatWeapon, m_bInReload, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_bFireOnEmpty, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_flNextEmptySoundTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_Activity, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_fFireDuration, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_iszName, FIELD_INTEGER ),		
-	DEFINE_FIELD( CBaseCombatWeapon, m_bFiresUnderwater, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_fMinRange1, FIELD_FLOAT ),		
-	DEFINE_FIELD( CBaseCombatWeapon, m_fMinRange2, FIELD_FLOAT ),		
-	DEFINE_FIELD( CBaseCombatWeapon, m_fMaxRange1, FIELD_FLOAT ),		
-	DEFINE_FIELD( CBaseCombatWeapon, m_fMaxRange2, FIELD_FLOAT ),		
-	DEFINE_FIELD( CBaseCombatWeapon, m_bReloadsSingly, FIELD_BOOLEAN ),	
-	DEFINE_FIELD( CBaseCombatWeapon, m_bRemoveable, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bInReload, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bFireOnEmpty, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flNextEmptySoundTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_Activity, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fFireDuration, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iszName, FIELD_INTEGER ),		
+	DEFINE_FIELD( m_bFiresUnderwater, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fMinRange1, FIELD_FLOAT ),		
+	DEFINE_FIELD( m_fMinRange2, FIELD_FLOAT ),		
+	DEFINE_FIELD( m_fMaxRange1, FIELD_FLOAT ),		
+	DEFINE_FIELD( m_fMaxRange2, FIELD_FLOAT ),		
+	DEFINE_FIELD( m_bReloadsSingly, FIELD_BOOLEAN ),	
+	DEFINE_FIELD( m_bRemoveable, FIELD_BOOLEAN ),
 
 #if defined( CLIENT_DLL )
-	DEFINE_FIELD( CBaseCombatWeapon, m_iOldState, FIELD_INTEGER ),
-	// DEFINE_FIELD( CBaseCombatWeapon, m_bJustRestored, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iOldState, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_bJustRestored, FIELD_BOOLEAN ),
 #endif
-	// DEFINE_FIELD( CBaseCombatWeapon, m_OnPlayerPickup, COutputEvent ),
-	// DEFINE_FIELD( CBaseCombatWeapon, m_pConstraint, FIELD_INTEGER ),
+	// DEFINE_FIELD( m_OnPlayerPickup, COutputEvent ),
+	// DEFINE_FIELD( m_pConstraint, FIELD_INTEGER ),
 
 END_PREDICTION_DATA()
 
@@ -1726,59 +1726,59 @@ IMPLEMENT_NETWORKCLASS_ALIASED( BaseCombatWeapon, DT_BaseCombatWeapon )
 //-----------------------------------------------------------------------------// 
 BEGIN_DATADESC( CBaseCombatWeapon )
 
-	DEFINE_FIELD( CBaseCombatWeapon, m_flNextPrimaryAttack, FIELD_TIME ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_flNextSecondaryAttack, FIELD_TIME ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_flTimeWeaponIdle, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextPrimaryAttack, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextSecondaryAttack, FIELD_TIME ),
+	DEFINE_FIELD( m_flTimeWeaponIdle, FIELD_TIME ),
 
-	DEFINE_FIELD( CBaseCombatWeapon, m_bInReload, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_bFireOnEmpty, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_hOwner, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_bInReload, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bFireOnEmpty, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hOwner, FIELD_EHANDLE ),
 
-	DEFINE_FIELD( CBaseCombatWeapon, m_iState, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_iszName, FIELD_STRING ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_iPrimaryAmmoType, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_iSecondaryAmmoType, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_iClip1, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_iClip2, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_bFiresUnderwater, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_fMinRange1, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_fMinRange2, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_fMaxRange1, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_fMaxRange2, FIELD_FLOAT ),
+	DEFINE_FIELD( m_iState, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iszName, FIELD_STRING ),
+	DEFINE_FIELD( m_iPrimaryAmmoType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iSecondaryAmmoType, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iClip1, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iClip2, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bFiresUnderwater, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fMinRange1, FIELD_FLOAT ),
+	DEFINE_FIELD( m_fMinRange2, FIELD_FLOAT ),
+	DEFINE_FIELD( m_fMaxRange1, FIELD_FLOAT ),
+	DEFINE_FIELD( m_fMaxRange2, FIELD_FLOAT ),
 
-	DEFINE_FIELD( CBaseCombatWeapon, m_nViewModelIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nViewModelIndex, FIELD_INTEGER ),
 
 // don't save these, init to 0 and regenerate
-//	DEFINE_FIELD( CBaseCombatWeapon, m_flNextEmptySoundTime, FIELD_TIME ),
-//	DEFINE_FIELD( CBaseCombatWeapon, m_Activity, FIELD_INTEGER ),
- 	DEFINE_FIELD( CBaseCombatWeapon, m_nIdealSequence, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_IdealActivity, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_flNextEmptySoundTime, FIELD_TIME ),
+//	DEFINE_FIELD( m_Activity, FIELD_INTEGER ),
+ 	DEFINE_FIELD( m_nIdealSequence, FIELD_INTEGER ),
+	DEFINE_FIELD( m_IdealActivity, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CBaseCombatWeapon, m_fFireDuration, FIELD_FLOAT ),
+	DEFINE_FIELD( m_fFireDuration, FIELD_FLOAT ),
 
-	DEFINE_FIELD( CBaseCombatWeapon, m_bReloadsSingly, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseCombatWeapon, m_iSubType, FIELD_INTEGER ),
- 	DEFINE_FIELD( CBaseCombatWeapon, m_bRemoveable, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bReloadsSingly, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iSubType, FIELD_INTEGER ),
+ 	DEFINE_FIELD( m_bRemoveable, FIELD_BOOLEAN ),
 
-	//	DEFINE_FIELD( CBaseCombatWeapon, m_iViewModelIndex, FIELD_INTEGER ),
-	//	DEFINE_FIELD( CBaseCombatWeapon, m_iWorldModelIndex, FIELD_INTEGER ),
-	//  DEFINE_FIELD( CBaseCombatWeapon, m_hWeaponFileInfo, ???? ),
-	//	DEFINE_FIELD( CBaseCombatWeapon, m_pConstraint, FIELD_INTEGER ),
+	//	DEFINE_FIELD( m_iViewModelIndex, FIELD_INTEGER ),
+	//	DEFINE_FIELD( m_iWorldModelIndex, FIELD_INTEGER ),
+	//  DEFINE_FIELD( m_hWeaponFileInfo, ???? ),
+	//	DEFINE_FIELD( m_pConstraint, FIELD_INTEGER ),
 
 	// Just to quiet classcheck.. this field exists only on the client
-//	DEFINE_FIELD( CBaseCombatWeapon, m_iOldState, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_iOldState, FIELD_INTEGER ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CBaseCombatWeapon, DefaultTouch ),
-	DEFINE_FUNCTION( CBaseCombatWeapon, FallThink ),
-	DEFINE_FUNCTION( CBaseCombatWeapon, Materialize ),
-	DEFINE_FUNCTION( CBaseCombatWeapon, AttemptToMaterialize ),
-	DEFINE_FUNCTION( CBaseCombatWeapon, DestroyItem ),
-	DEFINE_FUNCTION( CBaseCombatWeapon, SetPickupTouch ),
+	DEFINE_FUNCTION( DefaultTouch ),
+	DEFINE_FUNCTION( FallThink ),
+	DEFINE_FUNCTION( Materialize ),
+	DEFINE_FUNCTION( AttemptToMaterialize ),
+	DEFINE_FUNCTION( DestroyItem ),
+	DEFINE_FUNCTION( SetPickupTouch ),
 
 	// Outputs
-	DEFINE_OUTPUT( CBaseCombatWeapon, m_OnPlayerPickup, "OnPlayerPickup"),
-	DEFINE_OUTPUT( CBaseCombatWeapon, m_OnNPCPickup, "OnNPCPickup"),
+	DEFINE_OUTPUT( m_OnPlayerPickup, "OnPlayerPickup"),
+	DEFINE_OUTPUT( m_OnNPCPickup, "OnNPCPickup"),
 
 END_DATADESC()
 

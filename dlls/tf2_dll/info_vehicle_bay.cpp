@@ -124,12 +124,12 @@ void CInfoVehicleBay::RemoveAllObjects( void )
 //===================================================================================================================
 BEGIN_DATADESC( CVGuiScreenVehicleBay )
 	// outputs
-	DEFINE_OUTPUT( CVGuiScreenVehicleBay, m_OnStartedBuild, "OnStartedBuild" ),
-	DEFINE_OUTPUT( CVGuiScreenVehicleBay, m_OnFinishedBuild, "OnFinishedBuild" ),
-	DEFINE_OUTPUT( CVGuiScreenVehicleBay, m_OnReadyToBuildAgain, "OnReadyToBuildAgain" ),
+	DEFINE_OUTPUT( m_OnStartedBuild, "OnStartedBuild" ),
+	DEFINE_OUTPUT( m_OnFinishedBuild, "OnFinishedBuild" ),
+	DEFINE_OUTPUT( m_OnReadyToBuildAgain, "OnReadyToBuildAgain" ),
 
 	// functions
-	DEFINE_FUNCTION( CVGuiScreenVehicleBay, BayThink ),
+	DEFINE_FUNCTION( BayThink ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( vgui_screen_vehicle_bay, CVGuiScreenVehicleBay );

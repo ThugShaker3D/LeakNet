@@ -73,14 +73,14 @@ LINK_ENTITY_TO_CLASS(ai_network,CAI_NetworkManager);
 
 BEGIN_DATADESC( CAI_NetworkManager )
 
-	DEFINE_FIELD( CAI_NetworkManager,	m_bNeedGraphRebuild, FIELD_BOOLEAN ),
-	//									m_pEditOps
-	//									m_pNetwork
-	DEFINE_FIELD( CAI_NetworkManager,	m_fInitalized, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bNeedGraphRebuild, FIELD_BOOLEAN ),
+	//			  m_pEditOps
+	//			  m_pNetwork
+	DEFINE_FIELD( m_fInitalized, FIELD_BOOLEAN ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CAI_NetworkManager, DelayedInit ),
-	DEFINE_FUNCTION( CAI_NetworkManager, RebuildThink ),
+	DEFINE_FUNCTION( DelayedInit ),
+	DEFINE_FUNCTION( RebuildThink ),
 
 END_DATADESC()
 
@@ -1298,7 +1298,7 @@ void CAI_NetworkEditTools::DrawEditInfoOverlay(void)
 		Q_snprintf(nodeTypeTxt,sizeof(nodeTypeTxt),"  %s (l)", m_bLinkEditMode ? "Links":"Nodes");
 		Q_snprintf(editTypeTxt,sizeof(editTypeTxt),"  %s (m)", m_bAirEditMode  ? "Air":"Ground");
 		Q_snprintf(outTxt2,sizeof(outTxt2),"Editing:\n%s\n%s", editTypeTxt,nodeTypeTxt);
-		strncat(outTxt,outTxt2,sizeof(outTxt));
+		Q_strncat(outTxt,outTxt2,sizeof(outTxt),COPY_ALL_CHARACTERS);
 
 		// Print in red if network needs rebuilding
 		if (m_debugNetOverlays & bits_debugNeedRebuild)

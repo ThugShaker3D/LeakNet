@@ -29,7 +29,7 @@ public:
 BEGIN_DATADESC( CTrigger3DSkyboxToWorld )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CTrigger3DSkyboxToWorld, ImpactTouch ),
+	DEFINE_FUNCTION( ImpactTouch ),
 
 END_DATADESC()
 

@@ -95,9 +95,9 @@ private:
 
 				if ( minmaxcount > 0 )
 				{
-					Q_strcat( sz, " and " );
+					Q_strncat( sz, " and ", sizeof( sz ), COPY_ALL_CHARACTERS );
 				}
-				Q_strcat( sz, sz2 );
+				Q_strncat( sz, sz2, sizeof( sz ), COPY_ALL_CHARACTERS );
 				minmaxcount++;
 			}
 

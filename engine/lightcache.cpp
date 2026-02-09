@@ -43,7 +43,7 @@ void RecomputeStaticLighting();
 
 #define NUMVERTEXNORMALS	162
 static Vector	s_raddir[NUMVERTEXNORMALS] = {
-#include "anorms.h"
+#include "mathlib/anorms.h"
 };
 static Vector s_radcolor[NUMVERTEXNORMALS];
 

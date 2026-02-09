@@ -17,7 +17,7 @@
 //
 // $NoKeywords: $
 //=============================================================================
-#include "vector.h"
+#include "mathlib/vector.h"
 
 class IMaterial;
 class IMaterialVar;

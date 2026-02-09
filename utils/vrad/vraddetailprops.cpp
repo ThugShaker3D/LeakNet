@@ -28,7 +28,7 @@
 #define NUMVERTEXNORMALS	162
 static Vector	s_raddir[NUMVERTEXNORMALS] = 
 {
-#include "anorms.h"
+#include "mathlib/anorms.h"
 };
 
 void Vec3toColorRGBExp32( Vector& v, colorRGBExp32 *c );

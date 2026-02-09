@@ -13,11 +13,11 @@
 
 #include "collisionutils.h"
 #include "cmodel.h"
-#include "mathlib.h"
-#include "vector.h"
+#include "mathlib/mathlib.h"
+#include "mathlib/vector.h"
 #include "tier0/dbg.h"
 #include <float.h>
-#include "vector4d.h"
+#include "mathlib/vector4d.h"
 
 #define UNINIT		-99999.0
 
@@ -820,7 +820,7 @@ float IntersectAABoxSweptTriangle( const Vector &boxStart, const Vector &boxEnd,
 	for( int i = 0; i < 3; i++ )
 	{
 		if( triNormal[i] > 0.1f && triNormal[i] < 0.9 )
-			_asm int 3;
+			DebuggerBreak();
 	}
 #endif
 

@@ -36,9 +36,9 @@ struct PhysBlockHeader_t
 	DECLARE_SIMPLE_DATADESC();
 };
 BEGIN_SIMPLE_DATADESC( PhysBlockHeader_t )
-	DEFINE_FIELD( PhysBlockHeader_t,	nSaved,	FIELD_INTEGER ),
+	DEFINE_FIELD( nSaved,	FIELD_INTEGER ),
 	// NOTE: We want to save the actual address here for remapping, so use an integer
-	DEFINE_FIELD( PhysBlockHeader_t,	pWorldObject, FIELD_INTEGER ),	
+	DEFINE_FIELD( pWorldObject, FIELD_INTEGER ),	
 END_DATADESC()
 
 
@@ -88,19 +88,19 @@ struct PhysObjectHeader_t
 };
 
 BEGIN_SIMPLE_DATADESC( PhysObjectHeader_t )
-  	DEFINE_FIELD( PhysObjectHeader_t,	type,		FIELD_INTEGER ),
-  	DEFINE_FIELD( PhysObjectHeader_t,	hEntity,	FIELD_EHANDLE ),
-  	DEFINE_FIELD( PhysObjectHeader_t,	fieldName,	FIELD_STRING ),
-  	DEFINE_FIELD( PhysObjectHeader_t,	nObjects,	FIELD_INTEGER ),
-  	DEFINE_FIELD( PhysObjectHeader_t,	modelName,	FIELD_STRING ),
+  	DEFINE_FIELD( type,		FIELD_INTEGER ),
+  	DEFINE_FIELD( hEntity,	FIELD_EHANDLE ),
+  	DEFINE_FIELD( fieldName,	FIELD_STRING ),
+  	DEFINE_FIELD( nObjects,	FIELD_INTEGER ),
+  	DEFINE_FIELD( modelName,	FIELD_STRING ),
 
 	// Silence, Classcheck!
-	// DEFINE_FIELD( PhysObjectHeader_t, bbox, BBox_t ),
-	// DEFINE_FIELD( PhysObjectHeader_t, sphere, Sphere_t ),
+	// DEFINE_FIELD( bbox, BBox_t ),
+	// DEFINE_FIELD( sphere, Sphere_t ),
 
-  	DEFINE_FIELD( PhysObjectHeader_t,	bbox.mins,	FIELD_VECTOR ),
-  	DEFINE_FIELD( PhysObjectHeader_t,	bbox.maxs,	FIELD_VECTOR ),
-  	DEFINE_FIELD( PhysObjectHeader_t,	sphere.radius, FIELD_FLOAT ),
+  	DEFINE_FIELD( bbox.mins,	FIELD_VECTOR ),
+  	DEFINE_FIELD( bbox.maxs,	FIELD_VECTOR ),
+  	DEFINE_FIELD( sphere.radius, FIELD_FLOAT ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------

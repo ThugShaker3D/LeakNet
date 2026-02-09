@@ -28,14 +28,14 @@
 #include "collisionmodel.h"
 #include "cmdlib.h"
 #include "scriplib.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "studio.h"
 #include "studiomdl.h"
 #include "physdll.h"
 #include "phyfile.h"
 #include "utlvector.h"
 #include "vcollide_parse.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 // these functions just wrap atoi/atof and check for NULL
 static float Safe_atof( const char *pString );
@@ -1811,7 +1811,7 @@ int Cmd_CollisionModel( bool separateJoints )
 
 	char dirname[512];
 	strcpy( dirname, basegamedir );
-	StripLastDir( dirname );
+	V_StripLastDir( dirname, sizeof( dirname ) );
 
 	strcat( dirname, "VPHYSICS.DLL" );
 	PhysicsDLLPath( dirname );
@@ -2088,7 +2088,8 @@ void WriteCollisionModel( long checkSum )
 			printf("Collision model volume %.2f in^3\n", volume );
 		}
 
-		SetExtension( filename, filename, ".phy" );
+		Q_SetExtension( filename, ".phy", sizeof( filename ) );
+
 		FILE *fp = fopen( filename, "wb" );
 		if ( fp )
 		{

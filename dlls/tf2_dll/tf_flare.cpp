@@ -16,8 +16,8 @@
 BEGIN_DATADESC( CSignalFlare )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CSignalFlare, FlareTouch ),
-	DEFINE_FUNCTION( CSignalFlare, FlareThink ),
+	DEFINE_FUNCTION( FlareTouch ),
+	DEFINE_FUNCTION( FlareThink ),
 
 END_DATADESC()
 

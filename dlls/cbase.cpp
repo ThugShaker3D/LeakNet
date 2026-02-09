@@ -80,7 +80,7 @@ OUTPUTS:
 #include "entityinput.h"
 #include "entityoutput.h"
 #include "mempool.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 #include "tier0/vprof.h"
 
@@ -91,18 +91,17 @@ OUTPUTS:
 extern ISaveRestoreOps *variantFuncs;	// function pointer set for save/restoring variants
 
 
-typedescription_t CEventAction::m_SaveData[] =
-{
-	DEFINE_FIELD( CEventAction, m_iTarget, FIELD_STRING ),
-	DEFINE_FIELD( CEventAction, m_iTargetInput, FIELD_STRING ),
-	DEFINE_FIELD( CEventAction, m_iParameter, FIELD_STRING ),
-	DEFINE_FIELD( CEventAction, m_flDelay, FIELD_FLOAT ),
-	DEFINE_FIELD( CEventAction, m_nTimesToFire, FIELD_INTEGER ),
-	DEFINE_FIELD( CEventAction, m_iIDStamp, FIELD_INTEGER ),
+BEGIN_SIMPLE_DATADESC( CEventAction )
+	DEFINE_FIELD( m_iTarget, FIELD_STRING ),
+	DEFINE_FIELD( m_iTargetInput, FIELD_STRING ),
+	DEFINE_FIELD( m_iParameter, FIELD_STRING ),
+	DEFINE_FIELD( m_flDelay, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nTimesToFire, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iIDStamp, FIELD_INTEGER ),
 
 	// This is dealt with by the Restore method
-	// DEFINE_FIELD( CEventAction, m_pNext, CEventAction ),
-};
+	// DEFINE_FIELD( m_pNext, CEventAction ),
+END_DATADESC()
 
 
 // ID Stamp used to uniquely identify every output
@@ -353,24 +352,23 @@ void CBaseEntityOutput::ParseEventAction( const char *EventData )
 
 
 // save data description for the event queue
-typedescription_t CBaseEntityOutput::m_SaveData[] = 
-{
-	DEFINE_CUSTOM_FIELD( CBaseEntityOutput, m_Value, variantFuncs ),
+BEGIN_SIMPLE_DATADESC( CBaseEntityOutput )
+	DEFINE_CUSTOM_FIELD( m_Value, variantFuncs ),
 
 	// This is saved manually by CBaseEntityOutput::Save
-	// DEFINE_FIELD( CBaseEntityOutput, m_ActionList, CEventAction ),
-};
+	// DEFINE_FIELD( m_ActionList, CEventAction ),
+END_DATADESC()
 
 
 int CBaseEntityOutput::Save( ISave &save )
 {
 	// save that value out to disk, so we know how many to restore
-	if ( !save.WriteFields( "Value", this, NULL, m_SaveData, ARRAYSIZE(m_SaveData) ) )
+	if ( !save.WriteFields( "Value", this, NULL, m_DataMap.dataDesc, m_DataMap.dataNumFields ) )
 		return 0;
 
 	for ( CEventAction *ev = m_ActionList; ev != NULL; ev = ev->m_pNext )
 	{
-		if ( !save.WriteFields( "EntityOutput", ev, NULL, ev->m_SaveData, ARRAYSIZE(ev->m_SaveData) ) )
+		if ( !save.WriteFields( "EntityOutput", ev, NULL, ev->m_DataMap.dataDesc, ev->m_DataMap.dataNumFields ) )
 			return 0;
 	}
 
@@ -380,7 +378,7 @@ int CBaseEntityOutput::Save( ISave &save )
 int CBaseEntityOutput::Restore( IRestore &restore, int elementCount )
 {
 	// load the number of items saved
-	if ( !restore.ReadFields( "Value", this, NULL, m_SaveData, ARRAYSIZE(m_SaveData) ) )
+	if ( !restore.ReadFields( "Value", this, NULL, m_DataMap.dataDesc, m_DataMap.dataNumFields ) )
 		return 0;
 
 	m_ActionList = NULL;
@@ -390,7 +388,7 @@ int CBaseEntityOutput::Restore( IRestore &restore, int elementCount )
 	{
 		CEventAction *ev = new CEventAction(NULL);
 
-		if ( !restore.ReadFields( "EntityOutput", ev, NULL, ev->m_SaveData, ARRAYSIZE(ev->m_SaveData) ) )
+		if ( !restore.ReadFields( "EntityOutput", ev, NULL, ev->m_DataMap.dataDesc, ev->m_DataMap.dataNumFields ) )
 			return 0;
 
 		// add it to the list
@@ -572,7 +570,7 @@ void CMultiInputVar::inputitem_t::operator delete( void *pMem )
 //
 // Purpose: holds and executes a global prioritized queue of entity actions
 //-----------------------------------------------------------------------------
-DEFINE_FIXEDSIZE_ALLOCATOR( CEventQueue::PrioritizedEvent_t, 128, CMemoryPool::GROW_SLOW );
+DEFINE_FIXEDSIZE_ALLOCATOR( EventQueuePrioritizedEvent_t, 128, CMemoryPool::GROW_SLOW );
 
 CEventQueue g_EventQueue;
 
@@ -597,11 +595,11 @@ void CEventQueue::Init( void )
 void CEventQueue::Clear( void )
 {
 	// delete all the events in the queue
-	PrioritizedEvent_t *pe = m_Events.m_pNext;
+	EventQueuePrioritizedEvent_t *pe = m_Events.m_pNext;
 	
 	while ( pe != NULL )
 	{
-		PrioritizedEvent_t *next = pe->m_pNext;
+		EventQueuePrioritizedEvent_t *next = pe->m_pNext;
 		delete pe;
 		pe = next;
 	}
@@ -616,7 +614,7 @@ void CEventQueue::Clear( void )
 void CEventQueue::AddEvent( const char *target, const char *targetInput, variant_t Value, float fireDelay, CBaseEntity *pActivator, CBaseEntity *pCaller, int outputID )
 {
 	// build the new event
-	PrioritizedEvent_t *newEvent = new PrioritizedEvent_t;
+	EventQueuePrioritizedEvent_t *newEvent = new EventQueuePrioritizedEvent_t;
 	newEvent->m_flFireTime = gpGlobals->curtime + fireDelay;	// priority key in the priority queue
 	newEvent->m_iTarget = MAKE_STRING( target );
 	newEvent->m_pEntTarget = NULL;
@@ -635,7 +633,7 @@ void CEventQueue::AddEvent( const char *target, const char *targetInput, variant
 void CEventQueue::AddEvent( CBaseEntity *target, const char *targetInput, variant_t Value, float fireDelay, CBaseEntity *pActivator, CBaseEntity *pCaller, int outputID )
 {
 	// build the new event
-	PrioritizedEvent_t *newEvent = new PrioritizedEvent_t;
+	EventQueuePrioritizedEvent_t *newEvent = new EventQueuePrioritizedEvent_t;
 	newEvent->m_flFireTime = gpGlobals->curtime + fireDelay;	// primary priority key in the priority queue
 	newEvent->m_iTarget = NULL_STRING;
 	newEvent->m_pEntTarget = target;
@@ -660,10 +658,10 @@ void CEventQueue::AddEvent( CBaseEntity *target, const char *action, float fireD
 // Purpose: private function, adds an event into the list
 // Input  : *newEvent - the (already built) event to add
 //-----------------------------------------------------------------------------
-void CEventQueue::AddEvent( PrioritizedEvent_t *newEvent )
+void CEventQueue::AddEvent( EventQueuePrioritizedEvent_t *newEvent )
 {
 	// loop through the actions looking for a place to insert
-	PrioritizedEvent_t *pe;
+	EventQueuePrioritizedEvent_t *pe;
 	for ( pe = &m_Events; pe->m_pNext != NULL; pe = pe->m_pNext )
 	{
 		if ( pe->m_pNext->m_flFireTime > newEvent->m_flFireTime )
@@ -684,7 +682,7 @@ void CEventQueue::AddEvent( PrioritizedEvent_t *newEvent )
 	}
 }
 
-void CEventQueue::RemoveEvent( PrioritizedEvent_t *pe )
+void CEventQueue::RemoveEvent( EventQueuePrioritizedEvent_t *pe )
 {
 	Assert( pe->m_pPrev );
 	pe->m_pPrev->m_pNext = pe->m_pNext;
@@ -705,7 +703,7 @@ void CEventQueue::ServiceEvents( void )
 		return;
 	}
 
-	PrioritizedEvent_t *pe = m_Events.m_pNext;
+	EventQueuePrioritizedEvent_t *pe = m_Events.m_pNext;
 
 	while ( pe != NULL && pe->m_flFireTime <= gpGlobals->curtime )
 	{
@@ -782,7 +780,7 @@ void CEventQueue::CancelEvents( CBaseEntity *pCaller )
 	if (!pCaller)
 		return;
 
-	PrioritizedEvent_t *pCur = m_Events.m_pNext;
+	EventQueuePrioritizedEvent_t *pCur = m_Events.m_pNext;
 
 	while (pCur != NULL)
 	{
@@ -798,7 +796,7 @@ void CEventQueue::CancelEvents( CBaseEntity *pCaller )
 			}
 		}
 
-		PrioritizedEvent_t *pCurSave = pCur;
+		EventQueuePrioritizedEvent_t *pCurSave = pCur;
 		pCur = pCur->m_pNext;
 
 		if (bDelete)
@@ -820,36 +818,34 @@ void ServiceEventQueue( void )
 
 
 // save data description for the event queue
-typedescription_t CEventQueue::m_SaveData[] = 
-{
+BEGIN_SIMPLE_DATADESC( CEventQueue )
 	// These are saved explicitly in CEventQueue::Save below
-	// DEFINE_FIELD( CEventQueue, m_Events, PrioritizedEvent_t ),
+	// DEFINE_FIELD( CEventQueue, m_Events, EventQueuePrioritizedEvent_t ),
 
-	DEFINE_FIELD( CEventQueue, m_iListCount, FIELD_INTEGER ),	// this value is only used during save/restore
-};
+	DEFINE_FIELD( m_iListCount, FIELD_INTEGER ),	// this value is only used during save/restore
+END_DATADESC()
 
 
 // save data for a single event in the queue
-typedescription_t CEventQueue::PrioritizedEvent_t::m_SaveData[] =
-{
-	DEFINE_FIELD( CEventQueue::PrioritizedEvent_t, m_flFireTime, FIELD_TIME ),
-	DEFINE_FIELD( CEventQueue::PrioritizedEvent_t, m_iTarget, FIELD_STRING ),
-	DEFINE_FIELD( CEventQueue::PrioritizedEvent_t, m_iTargetInput, FIELD_STRING ),
-	DEFINE_FIELD( CEventQueue::PrioritizedEvent_t, m_pActivator, FIELD_EHANDLE ),
-	DEFINE_FIELD( CEventQueue::PrioritizedEvent_t, m_pCaller, FIELD_EHANDLE ),
-	DEFINE_FIELD( CEventQueue::PrioritizedEvent_t, m_pEntTarget, FIELD_EHANDLE ),
-	DEFINE_FIELD( CEventQueue::PrioritizedEvent_t, m_iOutputID, FIELD_INTEGER ),
-	DEFINE_CUSTOM_FIELD( CEventQueue::PrioritizedEvent_t, m_VariantValue, variantFuncs ),
+BEGIN_SIMPLE_DATADESC( EventQueuePrioritizedEvent_t )
+	DEFINE_FIELD( m_flFireTime, FIELD_TIME ),
+	DEFINE_FIELD( m_iTarget, FIELD_STRING ),
+	DEFINE_FIELD( m_iTargetInput, FIELD_STRING ),
+	DEFINE_FIELD( m_pActivator, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_pCaller, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_pEntTarget, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_iOutputID, FIELD_INTEGER ),
+	DEFINE_CUSTOM_FIELD( m_VariantValue, variantFuncs ),
 
-//	DEFINE_FIELD( CEventQueue::PrioritizedEvent_t, m_pNext, FIELD_??? ),
-//	DEFINE_FIELD( CEventQueue::PrioritizedEvent_t, m_pPrev, FIELD_??? ),
-};
+//	DEFINE_FIELD( m_pNext, FIELD_??? ),
+//	DEFINE_FIELD( m_pPrev, FIELD_??? ),
+END_DATADESC()
 
 
 int CEventQueue::Save( ISave &save )
 {
 	// count the number of items in the queue
-	PrioritizedEvent_t *pe;
+	EventQueuePrioritizedEvent_t *pe;
 	m_iListCount = 0;
 	for ( pe = m_Events.m_pNext; pe != NULL; pe = pe->m_pNext )
 	{
@@ -857,13 +853,13 @@ int CEventQueue::Save( ISave &save )
 	}
 
 	// save that value out to disk, so we know how many to restore
-	if ( !save.WriteFields( "EventQueue", this, NULL, m_SaveData, ARRAYSIZE(m_SaveData) ) )
+	if ( !save.WriteFields( "EventQueue", this, NULL, m_DataMap.dataDesc, m_DataMap.dataNumFields ) )
 		return 0;
 	
 	// cycle through all the events, saving them all
 	for ( pe = m_Events.m_pNext; pe != NULL; pe = pe->m_pNext )
 	{
-		if ( !save.WriteFields( "PEvent", pe, NULL, pe->m_SaveData, ARRAYSIZE(pe->m_SaveData) ) )
+		if ( !save.WriteFields( "PEvent", pe, NULL, pe->m_DataMap.dataDesc, pe->m_DataMap.dataNumFields ) )
 			return 0;
 	}
 
@@ -877,15 +873,15 @@ int CEventQueue::Restore( IRestore &restore )
 	Clear();
 
 	// rebuild the event queue by restoring all the queue items
-	PrioritizedEvent_t tmpEvent;
+	EventQueuePrioritizedEvent_t tmpEvent;
 
 	// load the number of items saved
-	if ( !restore.ReadFields( "EventQueue", this, NULL, m_SaveData, ARRAYSIZE(m_SaveData) ) )
+	if ( !restore.ReadFields( "EventQueue", this, NULL, m_DataMap.dataDesc, m_DataMap.dataNumFields ) )
 		return 0;
 	
 	for ( int i = 0; i < m_iListCount; i++ )
 	{
-		if ( !restore.ReadFields( "PEvent", &tmpEvent, NULL, tmpEvent.m_SaveData, ARRAYSIZE(tmpEvent.m_SaveData) ) )
+		if ( !restore.ReadFields( "PEvent", &tmpEvent, NULL, tmpEvent.m_DataMap.dataDesc, tmpEvent.m_DataMap.dataNumFields ) )
 			return 0;
 
 		// add the restored event into the list
@@ -1299,37 +1295,42 @@ const char *variant_t::ToString( void ) const
 	return("No conversion to string");
 }
 
+#define classNameTypedef variant_t // to satisfy DEFINE... macros
 
 typedescription_t variant_t::m_SaveBool[] =
 {
-	DEFINE_FIELD( variant_t, bVal, FIELD_BOOLEAN ),
+	DEFINE_FIELD( bVal, FIELD_BOOLEAN ),
 };
 typedescription_t variant_t::m_SaveInt[] =
 {
-	DEFINE_FIELD( variant_t, iVal, FIELD_INTEGER ),
+	DEFINE_FIELD( iVal, FIELD_INTEGER ),
 };
 typedescription_t variant_t::m_SaveFloat[] =
 {
-	DEFINE_FIELD( variant_t, flVal, FIELD_FLOAT ),
+	DEFINE_FIELD( flVal, FIELD_FLOAT ),
 };
 typedescription_t variant_t::m_SaveEHandle[] =
 {
-	DEFINE_FIELD( variant_t, eVal, FIELD_EHANDLE ),
+	DEFINE_FIELD( eVal, FIELD_EHANDLE ),
 };
 typedescription_t variant_t::m_SaveString[] =
 {
-	DEFINE_FIELD( variant_t, iszVal, FIELD_STRING ),
+	DEFINE_FIELD( iszVal, FIELD_STRING ),
 };
 typedescription_t variant_t::m_SaveColor[] =
 {
-	DEFINE_FIELD( variant_t, rgbaVal, FIELD_COLOR32 ),
+	DEFINE_FIELD( rgbaVal, FIELD_COLOR32 ),
 };
+
+#undef classNameTypedef
 
 //
 // Struct for saving and restoring vector variants, since they are
 // stored as float[3] and we want to take advantage of position vector
 // fixup across level transitions.
 //
+
+#define classNameTypedef variant_savevector_t // to satisfy DEFINE... macros
 struct variant_savevector_t
 {
 	Vector vecSave;
@@ -1339,13 +1340,15 @@ typedescription_t variant_t::m_SaveVector[] =
 	// Just here to shut up ClassCheck
 //	DEFINE_ARRAY( variant_t, vecVal, FIELD_FLOAT, 3 ),
 
-	DEFINE_FIELD( variant_savevector_t, vecSave, FIELD_VECTOR ),
+	DEFINE_FIELD( vecSave, FIELD_VECTOR ),
 };
 typedescription_t variant_t::m_SavePositionVector[] =
 {
-	DEFINE_FIELD( variant_savevector_t, vecSave, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( vecSave, FIELD_POSITION_VECTOR ),
 };
+#undef classNameTypedef
 
+#define classNameTypedef variant_savevmatrix_t // to satisfy DEFINE... macros
 struct variant_savevmatrix_t
 {
 	VMatrix matSave;
@@ -1353,23 +1356,26 @@ struct variant_savevmatrix_t
 typedescription_t variant_t::m_SaveVMatrix[] =
 {
 	// Just here to shut up ClassCheck
-//	DEFINE_ARRAY( variant_t, matVal, FIELD_FLOAT, 16 ),
+//	DEFINE_ARRAY( matVal, FIELD_FLOAT, 16 ),
 
-	DEFINE_FIELD( variant_savevmatrix_t, matSave, FIELD_VMATRIX ),
+	DEFINE_FIELD( matSave, FIELD_VMATRIX ),
 };
 typedescription_t variant_t::m_SaveVMatrixWorldspace[] =
 {
-	DEFINE_FIELD( variant_savevmatrix_t, matSave, FIELD_VMATRIX_WORLDSPACE ),
+	DEFINE_FIELD( matSave, FIELD_VMATRIX_WORLDSPACE ),
 };
+#undef classNameTypedef
 
+#define classNameTypedef variant_savevmatrix3x4_t // to satisfy DEFINE... macros
 struct variant_savevmatrix3x4_t
 {
 	matrix3x4_t matSave;
 };
 typedescription_t variant_t::m_SaveMatrix3x4Worldspace[] =
 {
-	DEFINE_FIELD( variant_savevmatrix3x4_t, matSave, FIELD_MATRIX3X4_WORLDSPACE ),
+	DEFINE_FIELD( matSave, FIELD_MATRIX3X4_WORLDSPACE ),
 };
+#undef classNameTypedef
 
 class CVariantSaveDataOps : public CDefSaveRestoreOps
 {

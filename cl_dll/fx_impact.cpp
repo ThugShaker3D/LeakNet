@@ -283,7 +283,7 @@ void PlayImpactSound( trace_t	&tr )
 	const char *pbulletImpactSoundName = physprops->GetString( pdata->bulletImpact, rand()%pdata->bulletImpactCount );
 
 	CLocalPlayerFilter filter;
-	C_BaseEntity::EmitSound( filter, NULL, pbulletImpactSoundName, &tr.endpos );
+	C_BaseEntity::EmitSound( filter, 0, pbulletImpactSoundName, &tr.endpos );
 }
 
 //-----------------------------------------------------------------------------

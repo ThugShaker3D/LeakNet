@@ -125,13 +125,13 @@ ConVar	sk_headcrab_melee_dmg( "sk_headcrab_melee_dmg","0");
 BEGIN_DATADESC( CBaseHeadcrab )
 
 	// m_nGibCount - don't save
-	DEFINE_FIELD( CBaseHeadcrab, m_bHidden, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseHeadcrab, m_flTimeDrown, FIELD_TIME ),
-	DEFINE_FIELD( CBaseHeadcrab, m_flNextFlinchTime, FIELD_TIME ),
-	DEFINE_FIELD( CBaseHeadcrab, m_vecJumpVel, FIELD_VECTOR ),
+	DEFINE_FIELD( m_bHidden, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flTimeDrown, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextFlinchTime, FIELD_TIME ),
+	DEFINE_FIELD( m_vecJumpVel, FIELD_VECTOR ),
 
 	// Function Pointers
-	DEFINE_ENTITYFUNC( CBaseHeadcrab, LeapTouch ),
+	DEFINE_ENTITYFUNC( LeapTouch ),
 
 END_DATADESC()
 
@@ -1028,10 +1028,10 @@ void CHeadcrab::DeathSound( void )
 //---------------------------------------------------------
 BEGIN_DATADESC( CFastHeadcrab )
 
-	DEFINE_FIELD( CFastHeadcrab, m_iRunMode,			FIELD_INTEGER ),
-	DEFINE_FIELD( CFastHeadcrab, m_flRealGroundSpeed,	FIELD_FLOAT ),
-	DEFINE_FIELD( CFastHeadcrab, m_flSlowRunTime,		FIELD_TIME ),
-	DEFINE_FIELD( CFastHeadcrab, m_flPauseTime,			FIELD_TIME ),
+	DEFINE_FIELD( m_iRunMode,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_flRealGroundSpeed,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_flSlowRunTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_flPauseTime,			FIELD_TIME ),
 
 END_DATADESC()
 
@@ -1489,16 +1489,16 @@ int ACT_BLACKHEADCRAB_RUN_PANIC;
 
 BEGIN_DATADESC( CBlackHeadcrab )
 
-	DEFINE_FIELD( CBlackHeadcrab, m_bPanicState, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBlackHeadcrab, m_flPanicStopTime, FIELD_TIME ),
-	DEFINE_FIELD( CBlackHeadcrab, m_flNextNPCThink, FIELD_TIME ),
+	DEFINE_FIELD( m_bPanicState, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flPanicStopTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextNPCThink, FIELD_TIME ),
 
-	//DEFINE_FIELD( CBlackHeadcrab, m_bCommittedToJump, FIELD_BOOLEAN ),
-	//DEFINE_FIELD( CBlackHeadcrab, m_vecCommittedJumpPos, FIELD_POSITION_VECTOR ),
+	//DEFINE_FIELD( m_bCommittedToJump, FIELD_BOOLEAN ),
+	//DEFINE_FIELD( m_vecCommittedJumpPos, FIELD_POSITION_VECTOR ),
 
-	DEFINE_THINKFUNC( CBlackHeadcrab, ThrowThink ),
+	DEFINE_THINKFUNC( ThrowThink ),
 
-	DEFINE_ENTITYFUNC( CBlackHeadcrab, EjectTouch ),
+	DEFINE_ENTITYFUNC( EjectTouch ),
 
 END_DATADESC()
 

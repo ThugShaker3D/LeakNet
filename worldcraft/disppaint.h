@@ -9,7 +9,7 @@
 #define DISPPAINT_H
 #pragma once
 
-#include "Vector.h"
+#include "mathlib/Vector.h"
 #include "UtlVector.h"
 #include "DispManager.h"
 

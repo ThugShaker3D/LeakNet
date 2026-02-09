@@ -3089,7 +3089,7 @@ void TextEntry::OnSetText(const wchar_t *text)
 void TextEntry::OnSetState(int state)
 {
 	char buf[64];
-	Q_sprintf_safe(buf, "%d", state);
+	V_sprintf_safe(buf, "%d", state);
 	SetText(buf);
 }
 
@@ -3126,7 +3126,7 @@ void TextEntry::GetSettings( KeyValues *outResourceData )
 const char *TextEntry::GetDescription()
 {
 	static char buf[1024];
-	Q_sprintf_safe(buf, "%s, bool textHidden, bool editable, bool NumericInputOnly", BaseClass::GetDescription());
+	V_sprintf_safe(buf, "%s, bool textHidden, bool editable, bool NumericInputOnly", BaseClass::GetDescription());
 	return buf;
 }
 

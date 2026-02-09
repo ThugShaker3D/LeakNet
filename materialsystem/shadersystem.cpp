@@ -22,9 +22,9 @@
 #include "IHardwareConfigInternal.h"
 #include "utlstack.h"
 #include "utlbuffer.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "imaterialinternal.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vstdlib/icommandline.h"
 
 // NOTE: This must be the last file included!

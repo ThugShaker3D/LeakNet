@@ -63,7 +63,7 @@ add_object(
 	TARGET tier0
 	SHARED
 	INSTALL_DEST "${GAMEDIR}/bin"
-	EXCLUDE_LIB tier0 vstdlib
+	EXCLUDE_LIB tier0 tier1 vstdlib
 	EXCLUDE_SOURCE "${SRCDIR}/public/tier0/memoverride.cpp"
 	SOURCES ${TIER0_SOURCE_FILES} ${TIER0_HEADER_FILES}
 )

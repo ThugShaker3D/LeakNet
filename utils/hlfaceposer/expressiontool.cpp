@@ -17,7 +17,7 @@
 #include "FlexPanel.h"
 #include "mxExpressionTray.h"
 #include "ExpressionProperties.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "faceposer_models.h"
 #include "UtlBuffer.h"
 #include "FileSystem.h"
@@ -3601,8 +3601,8 @@ void ExpressionTool::OnExportFlexAnimation( void )
 
 	filesystem->FullPathToRelativePath( fullpath, fafilename );
 
-	StripExtension( fafilename );
-	DefaultExtension( fafilename, ".vfa" );
+	Q_StripExtension( fafilename, fafilename, sizeof( fafilename ) );
+	Q_DefaultExtension( fafilename, ".vfa", sizeof( fafilename ) );
 
 	Con_Printf( "Exporting events to %s\n", fafilename );
 

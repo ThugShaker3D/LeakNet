@@ -5,7 +5,7 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "util_shared.h"
 #include "model_types.h"
 

@@ -37,11 +37,11 @@ int main( int argc, char **argv )
 	{
 		char bspName[1024];
 		strcpy( bspName, argv[2] );
-		DefaultExtension (bspName, ".bsp");
+		Q_DefaultExtension (bspName, ".bsp", sizeof(bspName));
 
 		char zipName[1024];
 		strcpy( zipName, argv[3] );
-		DefaultExtension (zipName, ".zip");
+		Q_DefaultExtension (zipName, ".zip", sizeof(zipName));
 
 		ExtractZipFileFromBSP( bspName, zipName );
 	}
@@ -49,7 +49,7 @@ int main( int argc, char **argv )
 	{
 		char bspName[1024];
 		strcpy( bspName, argv[2] );
-		DefaultExtension (bspName, ".bsp");
+		Q_DefaultExtension (bspName, ".bsp", sizeof(bspName));
 		LoadBSPFile (bspName);		
 		PrintBSPPackDirectory();
 	}
@@ -57,7 +57,7 @@ int main( int argc, char **argv )
 	{
 		char bspName[1024];
 		strcpy( bspName, argv[2] );
-		DefaultExtension (bspName, ".bsp");
+		Q_DefaultExtension (bspName, ".bsp", sizeof(bspName));
 
 		char relativeName[1024];
 		strcpy( relativeName, argv[3] );
@@ -67,7 +67,7 @@ int main( int argc, char **argv )
 
 		char newbspName[1024];
 		strcpy( newbspName, argv[5] );
-		DefaultExtension (newbspName, ".bsp");
+		Q_DefaultExtension (newbspName, ".bsp", sizeof(newbspName));
 
 		// read it in, add pack file, write it back out
 		LoadBSPFile (bspName);		
@@ -78,14 +78,14 @@ int main( int argc, char **argv )
 	{
 		char bspName[1024];
 		strcpy( bspName, argv[2] );
-		DefaultExtension (bspName, ".bsp");
+		Q_DefaultExtension (bspName, ".bsp", sizeof(bspName));
 
 		char filelistName[1024];
 		strcpy( filelistName, argv[3] );
 
 		char newbspName[1024];
 		strcpy( newbspName, argv[4] );
-		DefaultExtension (newbspName, ".bsp");
+		Q_DefaultExtension (newbspName, ".bsp", sizeof(newbspName));
 
 		// read it in, add pack file, write it back out
 

@@ -290,13 +290,11 @@ void CDemoUIPanel::OnLoad()
 	{
 		char startPath[ MAX_PATH ];
 		Q_strncpy( startPath, com_gamedir, sizeof( startPath ) );
-		COM_FixSlashes( startPath );
+		V_FixSlashes( startPath );
 		m_hFileOpenDialog->SetStartDirectory( startPath );
 		m_hFileOpenDialog->DoModal( false );
 	}
 }
-
-const char *COM_FileExtension (const char *in);
 
 void CDemoUIPanel::OnFileSelected( char const *fullpath )
 {
@@ -306,7 +304,7 @@ void CDemoUIPanel::OnFileSelected( char const *fullpath )
 	char relativepath[ 512 ];
 	g_pFileSystem->FullPathToRelativePath( fullpath, relativepath );
 
-	if ( Q_strcasecmp( COM_FileExtension( relativepath ), "dem" ) )
+	if ( Q_strcasecmp( V_GetFileExtension( relativepath ), "dem" ) )
 	{
 		return;
 	}

@@ -60,10 +60,10 @@ AIMoveResult_t DbgResult( AIMoveResult_t result )
 
 BEGIN_SIMPLE_DATADESC( CAI_Motor )
 	//							m_flMoveInterval	(think transient)
-  	DEFINE_FIELD( CAI_Motor,	m_IdealYaw,		FIELD_FLOAT ),
-  	DEFINE_FIELD( CAI_Motor,	m_YawSpeed,		FIELD_FLOAT ),
-  	DEFINE_FIELD( CAI_Motor,	m_vecVelocity,	FIELD_VECTOR ),
-  	DEFINE_FIELD( CAI_Motor,	m_vecAngularVelocity, FIELD_VECTOR ),
+  	DEFINE_FIELD(				m_IdealYaw,		FIELD_FLOAT ),
+  	DEFINE_FIELD(				m_YawSpeed,		FIELD_FLOAT ),
+  	DEFINE_FIELD(				m_vecVelocity,	FIELD_VECTOR ),
+  	DEFINE_FIELD(				m_vecAngularVelocity, FIELD_VECTOR ),
 	// TODO						m_facingQueue
 	//							m_pMoveProbe
 END_DATADESC()

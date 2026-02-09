@@ -19,21 +19,21 @@
 
 BEGIN_SIMPLE_DATADESC(CAI_Path)
 	//					m_Waypoints	(reconsititute on load)
-	DEFINE_FIELD( CAI_Path, m_goalTolerance,	FIELD_FLOAT ),
-	DEFINE_FIELD( CAI_Path,	m_activity,			FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_Path,	m_target,			FIELD_EHANDLE ),
-	DEFINE_FIELD( CAI_Path,	m_vecTargetOffset,	FIELD_VECTOR ),
-	DEFINE_FIELD( CAI_Path,	m_waypointTolerance, FIELD_FLOAT ),
+	DEFINE_FIELD( m_goalTolerance,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_activity,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_target,			FIELD_EHANDLE ),
+	DEFINE_FIELD( m_vecTargetOffset,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_waypointTolerance, FIELD_FLOAT ),
 	//					m_iLastNodeReached
-	DEFINE_FIELD( CAI_Path,	m_bGoalPosSet,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_Path,	m_goalPos,			FIELD_POSITION_VECTOR),
-	DEFINE_FIELD( CAI_Path,	m_bGoalTypeSet,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_Path,	m_goalType,			FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_Path,	m_goalFlags,		FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_Path,	m_goalDirection,	FIELD_VECTOR ),
-	DEFINE_FIELD( CAI_Path,	m_goalDirectionTarget, FIELD_EHANDLE ),
-	DEFINE_FIELD( CAI_Path,	m_bGoalVelocitySet,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_Path,	m_goalVelocity,	FIELD_VECTOR )
+	DEFINE_FIELD( m_bGoalPosSet,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_goalPos,			FIELD_POSITION_VECTOR),
+	DEFINE_FIELD( m_bGoalTypeSet,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_goalType,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_goalFlags,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_goalDirection,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_goalDirectionTarget, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_bGoalVelocitySet,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_goalVelocity,	FIELD_VECTOR )
 END_DATADESC()
 
 //-----------------------------------------------------------------------------

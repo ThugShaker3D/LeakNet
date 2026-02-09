@@ -82,27 +82,27 @@ LINK_ENTITY_TO_CLASS( phys_spring, CPhysicsSpring );
 
 BEGIN_DATADESC( CPhysicsSpring )
 
-	DEFINE_PHYSPTR( CPhysicsSpring, m_pSpring ),
+	DEFINE_PHYSPTR( m_pSpring ),
 
-	DEFINE_KEYFIELD( CPhysicsSpring, m_tempConstant, FIELD_FLOAT, "constant" ),
-	DEFINE_KEYFIELD( CPhysicsSpring, m_tempLength, FIELD_FLOAT, "length" ),
-	DEFINE_KEYFIELD( CPhysicsSpring, m_tempDamping, FIELD_FLOAT, "damping" ),
-	DEFINE_KEYFIELD( CPhysicsSpring, m_tempRelativeDamping, FIELD_FLOAT, "relativedamping" ),
+	DEFINE_KEYFIELD( m_tempConstant, FIELD_FLOAT, "constant" ),
+	DEFINE_KEYFIELD( m_tempLength, FIELD_FLOAT, "length" ),
+	DEFINE_KEYFIELD( m_tempDamping, FIELD_FLOAT, "damping" ),
+	DEFINE_KEYFIELD( m_tempRelativeDamping, FIELD_FLOAT, "relativedamping" ),
 
-	DEFINE_KEYFIELD( CPhysicsSpring, m_nameAttachStart, FIELD_STRING, "attach1" ),
-	DEFINE_KEYFIELD( CPhysicsSpring, m_nameAttachEnd, FIELD_STRING, "attach2" ),
+	DEFINE_KEYFIELD( m_nameAttachStart, FIELD_STRING, "attach1" ),
+	DEFINE_KEYFIELD( m_nameAttachEnd, FIELD_STRING, "attach2" ),
 
-	DEFINE_FIELD( CPhysicsSpring, m_start, FIELD_POSITION_VECTOR ),
-	DEFINE_KEYFIELD( CPhysicsSpring, m_end, FIELD_POSITION_VECTOR, "springaxis" ),
-	DEFINE_FIELD( CPhysicsSpring, m_isLocal, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_start, FIELD_POSITION_VECTOR ),
+	DEFINE_KEYFIELD( m_end, FIELD_POSITION_VECTOR, "springaxis" ),
+	DEFINE_FIELD( m_isLocal, FIELD_BOOLEAN ),
 
 	// Not necessary to save... it's only there to make sure 
-//	DEFINE_FIELD( CPhysicsSpring, m_teleportTick, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_teleportTick, FIELD_INTEGER ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CPhysicsSpring, FIELD_FLOAT, "SetSpringConstant", InputSetSpringConstant ),
-	DEFINE_INPUTFUNC( CPhysicsSpring, FIELD_FLOAT, "SetSpringLength", InputSetSpringLength ),
-	DEFINE_INPUTFUNC( CPhysicsSpring, FIELD_FLOAT, "SetSpringDamping", InputSetSpringDamping ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetSpringConstant", InputSetSpringConstant ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetSpringLength", InputSetSpringLength ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetSpringDamping", InputSetSpringDamping ),
 
 END_DATADESC()
 
@@ -364,28 +364,28 @@ LINK_ENTITY_TO_CLASS( func_physbox, CPhysBox );
 
 BEGIN_DATADESC( CPhysBox )
 
-	DEFINE_FIELD( CPhysBox, m_hCarryingPlayer, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hCarryingPlayer, FIELD_EHANDLE ),
 
-	DEFINE_KEYFIELD( CPhysBox, m_massScale, FIELD_FLOAT, "massScale" ),
-	DEFINE_KEYFIELD( CPhysBox, m_damageType, FIELD_INTEGER, "Damagetype" ),
-	DEFINE_KEYFIELD( CPhysBox, m_iszOverrideScript, FIELD_STRING, "overridescript" ),
-	DEFINE_KEYFIELD( CPhysBox, m_damageToEnableMotion, FIELD_INTEGER, "damagetoenablemotion" ),
-	DEFINE_KEYFIELD( CPhysBox, m_angPreferredCarryAngles, FIELD_VECTOR, "preferredcarryangles" ),
+	DEFINE_KEYFIELD( m_massScale, FIELD_FLOAT, "massScale" ),
+	DEFINE_KEYFIELD( m_damageType, FIELD_INTEGER, "Damagetype" ),
+	DEFINE_KEYFIELD( m_iszOverrideScript, FIELD_STRING, "overridescript" ),
+	DEFINE_KEYFIELD( m_damageToEnableMotion, FIELD_INTEGER, "damagetoenablemotion" ),
+	DEFINE_KEYFIELD( m_angPreferredCarryAngles, FIELD_VECTOR, "preferredcarryangles" ),
 
-	DEFINE_INPUTFUNC( CPhysBox, FIELD_VOID, "Wake", InputWake ),
-	DEFINE_INPUTFUNC( CPhysBox, FIELD_VOID, "Sleep", InputSleep ),
-	DEFINE_INPUTFUNC( CPhysBox, FIELD_VOID, "EnableMotion", InputEnableMotion ),
-	DEFINE_INPUTFUNC( CPhysBox, FIELD_VOID, "DisableMotion", InputDisableMotion ),
-	DEFINE_INPUTFUNC( CPhysBox, FIELD_VOID, "ForceDrop", InputForceDrop ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Wake", InputWake ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Sleep", InputSleep ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "EnableMotion", InputEnableMotion ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "DisableMotion", InputDisableMotion ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ForceDrop", InputForceDrop ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CPhysBox, BreakTouch ),
+	DEFINE_FUNCTION( BreakTouch ),
 
 	// Outputs
-	DEFINE_OUTPUT( CPhysBox, m_OnDamaged, "OnDamaged" ),
-	DEFINE_OUTPUT( CPhysBox, m_OnAwakened, "OnAwakened" ),
-	DEFINE_OUTPUT( CPhysBox, m_OnPhysGunPickup, "OnPhysGunPickup" ),
-	DEFINE_OUTPUT( CPhysBox, m_OnPhysGunDrop, "OnPhysGunDrop" ),
+	DEFINE_OUTPUT( m_OnDamaged, "OnDamaged" ),
+	DEFINE_OUTPUT( m_OnAwakened, "OnAwakened" ),
+	DEFINE_OUTPUT( m_OnPhysGunPickup, "OnPhysGunPickup" ),
+	DEFINE_OUTPUT( m_OnPhysGunDrop, "OnPhysGunDrop" ),
 
 END_DATADESC()
 
@@ -684,12 +684,12 @@ LINK_ENTITY_TO_CLASS( env_physexplosion, CPhysExplosion );
 
 BEGIN_DATADESC( CPhysExplosion )
 
-	DEFINE_KEYFIELD( CPhysExplosion, m_damage, FIELD_FLOAT, "magnitude" ),
-	DEFINE_KEYFIELD( CPhysExplosion, m_radius, FIELD_FLOAT, "radius" ),
-	DEFINE_KEYFIELD( CPhysExplosion, m_targetEntityName, FIELD_STRING, "targetentityname" ),
+	DEFINE_KEYFIELD( m_damage, FIELD_FLOAT, "magnitude" ),
+	DEFINE_KEYFIELD( m_radius, FIELD_FLOAT, "radius" ),
+	DEFINE_KEYFIELD( m_targetEntityName, FIELD_STRING, "targetentityname" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CPhysExplosion, FIELD_VOID, "Explode", InputExplode ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Explode", InputExplode ),
 
 END_DATADESC()
 
@@ -795,14 +795,14 @@ LINK_ENTITY_TO_CLASS( env_physimpact, CPhysImpact );
 
 BEGIN_DATADESC( CPhysImpact )
 
-	DEFINE_KEYFIELD( CPhysImpact, m_damage,				FIELD_FLOAT,	"magnitude" ),
-	DEFINE_KEYFIELD( CPhysImpact, m_distance,			FIELD_FLOAT,	"distance" ),
-	DEFINE_KEYFIELD( CPhysImpact, m_directionEntityName,FIELD_STRING,	"directionentityname" ),
+	DEFINE_KEYFIELD( m_damage,				FIELD_FLOAT,	"magnitude" ),
+	DEFINE_KEYFIELD( m_distance,			FIELD_FLOAT,	"distance" ),
+	DEFINE_KEYFIELD( m_directionEntityName,FIELD_STRING,	"directionentityname" ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CPhysImpact, PointAtEntity ),
+	DEFINE_FUNCTION( PointAtEntity ),
 
-	DEFINE_INPUTFUNC( CPhysImpact, FIELD_VOID, "Impact", InputImpact ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Impact", InputImpact ),
 
 END_DATADESC()
 
@@ -1016,13 +1016,13 @@ LINK_ENTITY_TO_CLASS( phys_convert, CPhysConvert );
 
 BEGIN_DATADESC( CPhysConvert )
 
-	DEFINE_KEYFIELD( CPhysConvert, m_swapModel, FIELD_STRING, "swapmodel" ),
+	DEFINE_KEYFIELD( m_swapModel, FIELD_STRING, "swapmodel" ),
 	
 	// Inputs
-	DEFINE_INPUTFUNC( CPhysConvert, FIELD_VOID, "ConvertTarget", InputConvertTarget ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ConvertTarget", InputConvertTarget ),
 
 	// Outputs
-	DEFINE_OUTPUT( CPhysConvert, m_OnConvert, "OnConvert"),
+	DEFINE_OUTPUT( m_OnConvert, "OnConvert"),
 
 END_DATADESC()
 
@@ -1105,36 +1105,36 @@ LINK_ENTITY_TO_CLASS( phys_magnet, CPhysMagnet );
 // BUGBUG: This won't work!  Right now you can't save physics pointers inside an embedded type!
 BEGIN_SIMPLE_DATADESC( magnetted_objects_t )
 
-	DEFINE_PHYSPTR( magnetted_objects_t, pConstraint ),
-	DEFINE_FIELD( magnetted_objects_t,	 hEntity,	FIELD_EHANDLE	),
+	DEFINE_PHYSPTR( pConstraint ),
+	DEFINE_FIELD( hEntity,	FIELD_EHANDLE	),
 
 END_DATADESC()
 
 BEGIN_DATADESC( CPhysMagnet )
 	// Outputs
-	DEFINE_OUTPUT( CPhysMagnet, m_OnMagnetAttach, "OnAttach" ),
-	DEFINE_OUTPUT( CPhysMagnet, m_OnMagnetDetach, "OnDetach" ),
+	DEFINE_OUTPUT( m_OnMagnetAttach, "OnAttach" ),
+	DEFINE_OUTPUT( m_OnMagnetDetach, "OnDetach" ),
 
 	// Keys
-	DEFINE_KEYFIELD( CPhysMagnet, m_massScale, FIELD_FLOAT, "massScale" ),
-	DEFINE_KEYFIELD( CPhysMagnet, m_iszOverrideScript, FIELD_STRING, "overridescript" ),
-	DEFINE_KEYFIELD( CPhysMagnet, m_iMaxObjectsAttached, FIELD_INTEGER, "maxobjects" ),
-	DEFINE_KEYFIELD( CPhysMagnet, m_forceLimit, FIELD_FLOAT, "forcelimit" ),
-	DEFINE_KEYFIELD( CPhysMagnet, m_torqueLimit, FIELD_FLOAT, "torquelimit" ),
+	DEFINE_KEYFIELD( m_massScale, FIELD_FLOAT, "massScale" ),
+	DEFINE_KEYFIELD( m_iszOverrideScript, FIELD_STRING, "overridescript" ),
+	DEFINE_KEYFIELD( m_iMaxObjectsAttached, FIELD_INTEGER, "maxobjects" ),
+	DEFINE_KEYFIELD( m_forceLimit, FIELD_FLOAT, "forcelimit" ),
+	DEFINE_KEYFIELD( m_torqueLimit, FIELD_FLOAT, "torquelimit" ),
 
-	DEFINE_UTLVECTOR( CPhysMagnet, m_MagnettedEntities, FIELD_EMBEDDED ),
-	DEFINE_PHYSPTR( CPhysMagnet, m_pConstraintGroup ),
+	DEFINE_UTLVECTOR( m_MagnettedEntities, FIELD_EMBEDDED ),
+	DEFINE_PHYSPTR( m_pConstraintGroup ),
 
-	DEFINE_FIELD( CPhysMagnet, m_bActive, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPhysMagnet, m_bHasHitSomething, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPhysMagnet, m_flTotalMass, FIELD_FLOAT ),
-	DEFINE_FIELD( CPhysMagnet, m_flRadius, FIELD_FLOAT ),
-	DEFINE_FIELD( CPhysMagnet, m_flNextSuckTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bActive, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bHasHitSomething, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flTotalMass, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flRadius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flNextSuckTime, FIELD_FLOAT ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CPhysMagnet, FIELD_VOID, "Toggle", InputToggle ),
-	DEFINE_INPUTFUNC( CPhysMagnet, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CPhysMagnet, FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
 
 END_DATADESC()
 

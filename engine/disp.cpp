@@ -17,7 +17,7 @@
 #include "gl_model_private.h"
 #include "gl_lightmap.h"
 #include "disp.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "gl_rsurf.h"
 #include "gl_matsysiface.h"
 #include "enginestats.h"

@@ -264,9 +264,9 @@ vcollide_t *Mod_VCollide( model_t *pModel )
 	char fileName[256];
 	int fileSize = 0;
 
-	COM_StripExtension( pModel->name, fileName, sizeof( fileName ) );
-	COM_DefaultExtension( fileName, ".PHY", sizeof( fileName ) );
-	
+	Q_StripExtension( pModel->name, fileName, sizeof( fileName ) );
+	Q_DefaultExtension( fileName, ".phy", sizeof( fileName ) );
+
 	// load into tempalloc
 	byte *buf = COM_LoadFile( fileName, 2, &fileSize );
 	if ( !buf )
@@ -282,7 +282,7 @@ vcollide_t *Mod_VCollide( model_t *pModel )
 
 	vcollide_t *pCollide = &pModel->studio.vcollisionData;
 	physcollision->VCollideLoad( pCollide, header.solidCount, (const char *)buf, fileSize );
-	
+
 	return pCollide;
 }
 

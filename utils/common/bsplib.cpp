@@ -12,7 +12,7 @@
 //=============================================================================
 
 #include "cmdlib.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "bsplib.h"
 #include "scriplib.h"
 #include "UtlLinkedList.h"
@@ -390,7 +390,7 @@ void CPakFile::ParseFromBuffer( byte *buffer, int bufferlength )
 		char tmpString[1024];
 		buf.Get( tmpString, fileHeader.fileNameLength );
 		tmpString[fileHeader.fileNameLength] = '\0';
-		_strlwr( tmpString );
+		Q_strlower( tmpString );
 		newfiles[i].m_Name = tmpString;
 		newfiles[i].filepos = fileHeader.relativeOffsetOfLocalHeader;
 		newfiles[i].filelen = fileHeader.compressedSize;
@@ -496,7 +496,7 @@ void CPakFile::AddBufferToPack( const char *relativename, void *data, int length
 	// Lower case only
 	char name[ 512 ];
 	strcpy( name, relativename );
-	_strlwr( name );
+	Q_strlower( name );
 
 	int dstLength = length;
 	if( bTextMode )
@@ -2543,7 +2543,7 @@ void GetPlatformMapPath( const char *pMapPath, char *pPlatformMapPath, int dxlev
 {
 	Q_strncpy( pPlatformMapPath, pMapPath, maxLength );
 
-	StripExtension( pPlatformMapPath );
+	Q_StripExtension( pPlatformMapPath, pPlatformMapPath, maxLength );
 
 	if( dxlevel <= 60 )
 	{

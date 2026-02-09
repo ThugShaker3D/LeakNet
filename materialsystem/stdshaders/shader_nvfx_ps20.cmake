@@ -7,10 +7,7 @@ BEGIN_SRC( SHADER_NVFX_PS20_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/bumpvects.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/vmatrix.cpp"
 
 			"${SHADER_NVFX_PS20_DIR}/BaseVSShader.cpp"
 			"${SHADER_NVFX_PS20_DIR}/hsv.cpp"
@@ -67,4 +64,5 @@ target_link_libraries(
 	shader_nvfx_ps20 PRIVATE
 
 	shaderlib
+	mathlib
 )

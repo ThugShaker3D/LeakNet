@@ -30,7 +30,7 @@
 #include "FileSystem_WC.h"
 #include "StudioModel.h"
 #include "materialsystem/MaterialSystem_Config.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "tier0/dbg.h"
 #include "TextureSystem.h"
 #include "materialproxyfactory_wc.h"

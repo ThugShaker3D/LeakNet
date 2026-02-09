@@ -44,12 +44,12 @@
 #include "player.h"
 #include "sceneentity.h"
 #include "ndebugoverlay.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "bone_setup.h"
 #include "IEffects.h"
 #include "vstdlib/random.h"
 #include "engine/IEngineSound.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "doors.h"
 #include "BasePropDoor.h"
 #include "saverestore_utlvector.h"
@@ -6670,82 +6670,82 @@ CBaseCombatCharacter* CAI_BaseNPC::GetEnemyCombatCharacterPointer()
 BEGIN_DATADESC( CAI_BaseNPC )
 
 	//								m_pSchedule  (reacquired on restore)
-	DEFINE_EMBEDDED( CAI_BaseNPC,	m_ScheduleState ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_failSchedule,				FIELD_INTEGER ),
+	DEFINE_EMBEDDED( m_ScheduleState ),
+	DEFINE_FIELD( m_failSchedule,				FIELD_INTEGER ),
 	//								m_bDoPostRestoreRefindPath (not saved)
-	DEFINE_BITSTRING(CAI_BaseNPC, m_Conditions),
-	DEFINE_BITSTRING(CAI_BaseNPC, m_CustomInterruptConditions),
-	DEFINE_BITSTRING(CAI_BaseNPC, m_InverseIgnoreConditions),
-	DEFINE_FIELD( CAI_BaseNPC,	m_bConditionsGathered,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_NPCState,					FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_IdealNPCState,			FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_flLastStateChangeTime,	FIELD_TIME ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_Efficiency,				FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_Activity,					FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_translatedActivity,		FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_IdealActivity,			FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_nIdealSequence,			FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_IdealTranslatedActivity,	FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_IdealWeaponActivity,		FIELD_INTEGER ),
-	DEFINE_EMBEDDEDBYREF( CAI_BaseNPC,	m_pSenses ),
-  	DEFINE_FIELD( CAI_BaseNPC,	m_hEnemy,					FIELD_EHANDLE ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_hTargetEnt,				FIELD_EHANDLE ),
-	DEFINE_EMBEDDED( CAI_BaseNPC,	m_GiveUpOnDeadEnemyTimer ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_flAcceptableTimeSeenEnemy,	FIELD_TIME ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_bSelectedByPlayer,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_vecCommandGoal,			FIELD_VECTOR ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_hCommandTarget,			FIELD_EHANDLE ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_flSoundWaitTime,			FIELD_TIME ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_afCapability,				FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_flMoveWaitFinished,		FIELD_TIME ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_hOpeningDoor,				FIELD_EHANDLE ),
-	DEFINE_EMBEDDEDBYREF( CAI_BaseNPC,	m_pNavigator ),
-	DEFINE_EMBEDDEDBYREF( CAI_BaseNPC,	m_pLocalNavigator ),
-	DEFINE_EMBEDDEDBYREF( CAI_BaseNPC,	m_pPathfinder ),
-	DEFINE_EMBEDDEDBYREF( CAI_BaseNPC,	m_pMoveProbe ),
-	DEFINE_EMBEDDEDBYREF( CAI_BaseNPC,	m_pMotor ),
-	DEFINE_UTLVECTOR(CAI_BaseNPC, m_UnreachableEnts,		FIELD_EMBEDDED),
-	DEFINE_FIELD( CAI_BaseNPC,	m_vDefaultEyeOffset,		FIELD_VECTOR ),
-  	DEFINE_FIELD( CAI_BaseNPC,	m_flNextEyeLookTime,		FIELD_TIME ),
-    DEFINE_FIELD( CAI_BaseNPC,	m_flEyeIntegRate,			FIELD_FLOAT ),
-    DEFINE_FIELD( CAI_BaseNPC,	m_vEyeLookTarget,			FIELD_POSITION_VECTOR ),
-    DEFINE_FIELD( CAI_BaseNPC,	m_vCurEyeTarget,			FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_hEyeLookTarget,			FIELD_EHANDLE ),
-    DEFINE_FIELD( CAI_BaseNPC,	m_flHeadYaw,				FIELD_FLOAT ),
-    DEFINE_FIELD( CAI_BaseNPC,	m_flHeadPitch,				FIELD_FLOAT ),
-    DEFINE_FIELD( CAI_BaseNPC,	m_scriptState,				FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_hCine,					FIELD_EHANDLE ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_ScriptArrivalActivity,	FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_strScriptArrivalSequence,	FIELD_STRING ),
+	DEFINE_BITSTRING(m_Conditions),
+	DEFINE_BITSTRING(m_CustomInterruptConditions),
+	DEFINE_BITSTRING(m_InverseIgnoreConditions),
+	DEFINE_FIELD( m_bConditionsGathered,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_NPCState,					FIELD_INTEGER ),
+	DEFINE_FIELD( m_IdealNPCState,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_flLastStateChangeTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_Efficiency,				FIELD_INTEGER ),
+	DEFINE_FIELD( m_Activity,					FIELD_INTEGER ),
+	DEFINE_FIELD( m_translatedActivity,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_IdealActivity,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_nIdealSequence,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_IdealTranslatedActivity,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_IdealWeaponActivity,		FIELD_INTEGER ),
+	DEFINE_EMBEDDEDBYREF( m_pSenses ),
+  	DEFINE_FIELD( m_hEnemy,					FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hTargetEnt,				FIELD_EHANDLE ),
+	DEFINE_EMBEDDED( m_GiveUpOnDeadEnemyTimer ),
+	DEFINE_FIELD( m_flAcceptableTimeSeenEnemy,	FIELD_TIME ),
+	DEFINE_FIELD( m_bSelectedByPlayer,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vecCommandGoal,			FIELD_VECTOR ),
+	DEFINE_FIELD( m_hCommandTarget,			FIELD_EHANDLE ),
+	DEFINE_FIELD( m_flSoundWaitTime,			FIELD_TIME ),
+	DEFINE_FIELD( m_afCapability,				FIELD_INTEGER ),
+	DEFINE_FIELD( m_flMoveWaitFinished,		FIELD_TIME ),
+	DEFINE_FIELD( m_hOpeningDoor,				FIELD_EHANDLE ),
+	DEFINE_EMBEDDEDBYREF( m_pNavigator ),
+	DEFINE_EMBEDDEDBYREF( m_pLocalNavigator ),
+	DEFINE_EMBEDDEDBYREF( m_pPathfinder ),
+	DEFINE_EMBEDDEDBYREF( m_pMoveProbe ),
+	DEFINE_EMBEDDEDBYREF( m_pMotor ),
+	DEFINE_UTLVECTOR(m_UnreachableEnts,		FIELD_EMBEDDED),
+	DEFINE_FIELD( m_vDefaultEyeOffset,		FIELD_VECTOR ),
+  	DEFINE_FIELD( m_flNextEyeLookTime,		FIELD_TIME ),
+    DEFINE_FIELD( m_flEyeIntegRate,			FIELD_FLOAT ),
+    DEFINE_FIELD( m_vEyeLookTarget,			FIELD_POSITION_VECTOR ),
+    DEFINE_FIELD( m_vCurEyeTarget,			FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_hEyeLookTarget,			FIELD_EHANDLE ),
+    DEFINE_FIELD( m_flHeadYaw,				FIELD_FLOAT ),
+    DEFINE_FIELD( m_flHeadPitch,				FIELD_FLOAT ),
+    DEFINE_FIELD( m_scriptState,				FIELD_INTEGER ),
+	DEFINE_FIELD( m_hCine,					FIELD_EHANDLE ),
+	DEFINE_FIELD( m_ScriptArrivalActivity,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_strScriptArrivalSequence,	FIELD_STRING ),
 	// TODO						m_pScene,				
 	// 							m_pEnemies					Saved specially in ai_saverestore.cpp
-	DEFINE_FIELD( CAI_BaseNPC,	m_afMemory,					FIELD_INTEGER ),
-  	DEFINE_FIELD( CAI_BaseNPC,	m_hEnemyOccluder,			FIELD_EHANDLE ),
-  	DEFINE_FIELD( CAI_BaseNPC,	m_flSumDamage,				FIELD_FLOAT ),
-  	DEFINE_FIELD( CAI_BaseNPC,	m_flLastDamageTime,			FIELD_TIME ),
-  	DEFINE_FIELD( CAI_BaseNPC,	m_flLastAttackTime,			FIELD_TIME ),
-  	DEFINE_FIELD( CAI_BaseNPC,	m_flNextWeaponSearchTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_afMemory,					FIELD_INTEGER ),
+  	DEFINE_FIELD( m_hEnemyOccluder,			FIELD_EHANDLE ),
+  	DEFINE_FIELD( m_flSumDamage,				FIELD_FLOAT ),
+  	DEFINE_FIELD( m_flLastDamageTime,			FIELD_TIME ),
+  	DEFINE_FIELD( m_flLastAttackTime,			FIELD_TIME ),
+  	DEFINE_FIELD( m_flNextWeaponSearchTime,	FIELD_TIME ),
 	// 							m_pSquad					Saved specially in ai_saverestore.cpp
-	DEFINE_KEYFIELD(CAI_BaseNPC,m_SquadName,				FIELD_STRING, "squadname" ),
-    DEFINE_FIELD( CAI_BaseNPC,	m_iMySquadSlot,				FIELD_INTEGER ),
-	DEFINE_KEYFIELD( CAI_BaseNPC,m_strHintGroup,			FIELD_STRING, "hintgroup" ),
-	DEFINE_KEYFIELD( CAI_BaseNPC,m_bHintGroupNavLimiting,	FIELD_BOOLEAN, "hintlimiting" ),
- 	DEFINE_EMBEDDEDBYREF( CAI_BaseNPC,	m_pTacticalServices ),
- 	DEFINE_FIELD( CAI_BaseNPC,	m_flWaitFinished,			FIELD_TIME ),
-	DEFINE_EMBEDDED( CAI_BaseNPC,	m_MoveAndShootOverlay ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_vecLastPosition,			FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_vSavePosition,			FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_pHintNode,				FIELD_CLASSPTR),
-	DEFINE_FIELD( CAI_BaseNPC,	m_cAmmoLoaded,				FIELD_INTEGER ),
-    DEFINE_FIELD( CAI_BaseNPC,	m_flDistTooFar,				FIELD_FLOAT ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_pGoalEnt,					FIELD_CLASSPTR ),
-	DEFINE_KEYFIELD(CAI_BaseNPC,m_spawnEquipment,			FIELD_STRING, "additionalequipment" ),
-  	DEFINE_FIELD( CAI_BaseNPC,	m_fNoDamageDecal,			FIELD_BOOLEAN ),
-  	DEFINE_FIELD( CAI_BaseNPC,	m_hStoredPathTarget,			FIELD_EHANDLE ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_vecStoredPathGoal,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_nStoredPathType,			FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_fStoredPathFlags,			FIELD_INTEGER ),
-	DEFINE_FIELD( CAI_BaseNPC,	m_bDidDeathCleanup,			FIELD_BOOLEAN ),
+	DEFINE_KEYFIELD(m_SquadName,				FIELD_STRING, "squadname" ),
+    DEFINE_FIELD( m_iMySquadSlot,				FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_strHintGroup,			FIELD_STRING, "hintgroup" ),
+	DEFINE_KEYFIELD( m_bHintGroupNavLimiting,	FIELD_BOOLEAN, "hintlimiting" ),
+ 	DEFINE_EMBEDDEDBYREF( m_pTacticalServices ),
+ 	DEFINE_FIELD( m_flWaitFinished,			FIELD_TIME ),
+	DEFINE_EMBEDDED( m_MoveAndShootOverlay ),
+	DEFINE_FIELD( m_vecLastPosition,			FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vSavePosition,			FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_pHintNode,				FIELD_CLASSPTR),
+	DEFINE_FIELD( m_cAmmoLoaded,				FIELD_INTEGER ),
+    DEFINE_FIELD( m_flDistTooFar,				FIELD_FLOAT ),
+	DEFINE_FIELD( m_pGoalEnt,					FIELD_CLASSPTR ),
+	DEFINE_KEYFIELD(m_spawnEquipment,			FIELD_STRING, "additionalequipment" ),
+  	DEFINE_FIELD( m_fNoDamageDecal,			FIELD_BOOLEAN ),
+  	DEFINE_FIELD( m_hStoredPathTarget,			FIELD_EHANDLE ),
+	DEFINE_FIELD( m_vecStoredPathGoal,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_nStoredPathType,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_fStoredPathFlags,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_bDidDeathCleanup,			FIELD_BOOLEAN ),
 	//							m_fIsUsingSmallHull			TODO -- This needs more consideration than simple save/load
 	// 							m_failText					DEBUG
 	// 							m_interruptText				DEBUG
@@ -6754,37 +6754,37 @@ BEGIN_DATADESC( CAI_BaseNPC )
 	// 							m_nDebugCurIndex			DEBUG
 
 	// Outputs
-	DEFINE_OUTPUT( CAI_BaseNPC, m_OnDamaged,				"OnDamaged" ),
-	DEFINE_OUTPUT( CAI_BaseNPC, m_OnDeath,					"OnDeath" ),
-	DEFINE_OUTPUT( CAI_BaseNPC, m_OnHalfHealth,				"OnHalfHealth" ),
-	DEFINE_OUTPUT( CAI_BaseNPC, m_OnFoundEnemy,				"OnFoundEnemy" ),
-	DEFINE_OUTPUT( CAI_BaseNPC, m_OnLostEnemyLOS,			"OnLostEnemyLOS" ),
-	DEFINE_OUTPUT( CAI_BaseNPC, m_OnLostEnemy,				"OnLostEnemy" ),
-	DEFINE_OUTPUT( CAI_BaseNPC, m_OnFoundPlayer,			"OnFoundPlayer" ),
-	DEFINE_OUTPUT( CAI_BaseNPC, m_OnLostPlayerLOS,			"OnLostPlayerLOS" ),
-	DEFINE_OUTPUT( CAI_BaseNPC, m_OnLostPlayer,				"OnLostPlayer" ),
-	DEFINE_OUTPUT( CAI_BaseNPC, m_OnHearWorld,				"OnHearWorld" ),
-	DEFINE_OUTPUT( CAI_BaseNPC, m_OnHearPlayer,				"OnHearPlayer" ),
-	DEFINE_OUTPUT( CAI_BaseNPC, m_OnHearCombat,				"OnHearCombat" ),
+	DEFINE_OUTPUT( m_OnDamaged,					"OnDamaged" ),
+	DEFINE_OUTPUT( m_OnDeath,					"OnDeath" ),
+	DEFINE_OUTPUT( m_OnHalfHealth,				"OnHalfHealth" ),
+	DEFINE_OUTPUT( m_OnFoundEnemy,				"OnFoundEnemy" ),
+	DEFINE_OUTPUT( m_OnLostEnemyLOS,			"OnLostEnemyLOS" ),
+	DEFINE_OUTPUT( m_OnLostEnemy,				"OnLostEnemy" ),
+	DEFINE_OUTPUT( m_OnFoundPlayer,				"OnFoundPlayer" ),
+	DEFINE_OUTPUT( m_OnLostPlayerLOS,			"OnLostPlayerLOS" ),
+	DEFINE_OUTPUT( m_OnLostPlayer,				"OnLostPlayer" ),
+	DEFINE_OUTPUT( m_OnHearWorld,				"OnHearWorld" ),
+	DEFINE_OUTPUT( m_OnHearPlayer,				"OnHearPlayer" ),
+	DEFINE_OUTPUT( m_OnHearCombat,				"OnHearCombat" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAI_BaseNPC, FIELD_STRING, "SetRelationship", InputSetRelationship ),
-	DEFINE_INPUTFUNC( CAI_BaseNPC, FIELD_INTEGER, "SetHealth", InputSetHealth ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SetRelationship", InputSetRelationship ),
+	DEFINE_INPUTFUNC( FIELD_INTEGER, "SetHealth", InputSetHealth ),
 
 	// Function pointers
-	DEFINE_USEFUNC( CAI_BaseNPC, NPCUse ),
-	DEFINE_THINKFUNC( CAI_BaseNPC, CallNPCThink ),
-	DEFINE_THINKFUNC( CAI_BaseNPC, CorpseFallThink ),
-	DEFINE_THINKFUNC( CAI_BaseNPC, NPCInitThink ),
+	DEFINE_USEFUNC( NPCUse ),
+	DEFINE_THINKFUNC( CallNPCThink ),
+	DEFINE_THINKFUNC( CorpseFallThink ),
+	DEFINE_THINKFUNC( NPCInitThink ),
 
 END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC( AIScheduleState_t )
-	DEFINE_FIELD( AIScheduleState_t,	iCurTask,				FIELD_INTEGER ),
-	DEFINE_FIELD( AIScheduleState_t,	fTaskStatus,			FIELD_INTEGER ),
-	DEFINE_FIELD( AIScheduleState_t,	timeStarted,			FIELD_TIME ),
-	DEFINE_FIELD( AIScheduleState_t,	timeCurTaskStarted,		FIELD_TIME ),
-	DEFINE_FIELD( AIScheduleState_t,	taskFailureCode,		FIELD_INTEGER ),
+	DEFINE_FIELD( iCurTask,				FIELD_INTEGER ),
+	DEFINE_FIELD( fTaskStatus,			FIELD_INTEGER ),
+	DEFINE_FIELD( timeStarted,			FIELD_TIME ),
+	DEFINE_FIELD( timeCurTaskStarted,		FIELD_TIME ),
+	DEFINE_FIELD( taskFailureCode,		FIELD_INTEGER ),
 END_DATADESC()
 
 
@@ -6796,9 +6796,9 @@ END_SEND_TABLE()
 
 BEGIN_SIMPLE_DATADESC( UnreachableEnt_t )
 
-	DEFINE_FIELD( UnreachableEnt_t,		hUnreachableEnt,			FIELD_EHANDLE	),
-	DEFINE_FIELD( UnreachableEnt_t,		fExpireTime,				FIELD_TIME		),
-	DEFINE_FIELD( UnreachableEnt_t,		vLocationWhenUnreachable,	FIELD_POSITION_VECTOR	),
+	DEFINE_FIELD( hUnreachableEnt,			FIELD_EHANDLE	),
+	DEFINE_FIELD( fExpireTime,				FIELD_TIME		),
+	DEFINE_FIELD( vLocationWhenUnreachable,	FIELD_POSITION_VECTOR	),
 
 END_DATADESC()
 
@@ -6858,10 +6858,10 @@ enum AIExtendedSaveHeaderFlags_t
 //-------------------------------------
 
 BEGIN_SIMPLE_DATADESC( AIExtendedSaveHeader_t )
-	DEFINE_FIELD( 		AIExtendedSaveHeader_t,	version,		FIELD_SHORT ),
-	DEFINE_FIELD( 		AIExtendedSaveHeader_t,	flags,			FIELD_INTEGER ),
-	DEFINE_AUTO_ARRAY(	AIExtendedSaveHeader_t,	szSchedule,		FIELD_CHARACTER ),
-	DEFINE_FIELD( 		AIExtendedSaveHeader_t,	scheduleCrc,	FIELD_INTEGER ),
+	DEFINE_FIELD( 		version,		FIELD_SHORT ),
+	DEFINE_FIELD( 		flags,			FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY(	szSchedule,		FIELD_CHARACTER ),
+	DEFINE_FIELD( 		scheduleCrc,	FIELD_INTEGER ),
 END_DATADESC()
 
 //-------------------------------------
@@ -7910,16 +7910,16 @@ public:
 LINK_ENTITY_TO_CLASS( ai_relationship, CAI_Relationship );
 
 BEGIN_DATADESC( CAI_Relationship )
-	DEFINE_KEYFIELD( CAI_Relationship, m_iszSubject, FIELD_STRING, "subject" ),
-	DEFINE_KEYFIELD( CAI_Relationship, m_iszTarget, FIELD_STRING, "target" ),
-	DEFINE_KEYFIELD( CAI_Relationship, m_iDisposition, FIELD_INTEGER, "disposition" ),
-	DEFINE_KEYFIELD( CAI_Relationship, m_iRank, FIELD_INTEGER, "rank" ),
-	DEFINE_FIELD( CAI_Relationship, m_iPreviousDisposition, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_iszSubject, FIELD_STRING, "subject" ),
+	DEFINE_KEYFIELD( m_iszTarget, FIELD_STRING, "target" ),
+	DEFINE_KEYFIELD( m_iDisposition, FIELD_INTEGER, "disposition" ),
+	DEFINE_KEYFIELD( m_iRank, FIELD_INTEGER, "rank" ),
+	DEFINE_FIELD( m_iPreviousDisposition, FIELD_INTEGER ),
 
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAI_Relationship, FIELD_VOID, "ApplyRelationship", InputApplyRelationship ),
-	DEFINE_INPUTFUNC( CAI_Relationship, FIELD_VOID, "RevertRelationship", InputRevertRelationship ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ApplyRelationship", InputApplyRelationship ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "RevertRelationship", InputRevertRelationship ),
 END_DATADESC()
 
 //---------------------------------------------------------

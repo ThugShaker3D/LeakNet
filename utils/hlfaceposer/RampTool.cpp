@@ -17,7 +17,7 @@
 #include "FlexPanel.h"
 #include "mxExpressionTray.h"
 #include "ExpressionProperties.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "faceposer_models.h"
 #include "UtlBuffer.h"
 #include "FileSystem.h"

@@ -79,10 +79,10 @@ private:
 BEGIN_DATADESC( CShieldGrenade )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CShieldGrenade, StickyTouch ),
-	DEFINE_FUNCTION( CShieldGrenade, BeepThink ),
-	DEFINE_FUNCTION( CShieldGrenade, ShieldActiveThink ),
-	DEFINE_FUNCTION( CShieldGrenade, DeathThink ),
+	DEFINE_FUNCTION( StickyTouch ),
+	DEFINE_FUNCTION( BeepThink ),
+	DEFINE_FUNCTION( ShieldActiveThink ),
+	DEFINE_FUNCTION( DeathThink ),
 
 END_DATADESC()
 

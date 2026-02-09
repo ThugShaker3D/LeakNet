@@ -10,10 +10,10 @@
 #pragma once
 
 #ifndef MATHLIB_H
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #endif
 
-#include "bumpvects.h"
+#include "mathlib/bumpvects.h"
 
 #define IDBSPHEADER	(('P'<<24)+('S'<<16)+('B'<<8)+'V')
 		// little-endian "VBSP"

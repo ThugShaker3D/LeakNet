@@ -67,7 +67,7 @@
 #include "bitbuf_errorhandler.h"
 #include "soundflags.h"
 #include "enginestats.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "testscriptmgr.h"
 #include "tmessage.h"
 #include "cl_ents.h"
@@ -426,6 +426,7 @@ void Host_ReadConfiguration( void )
 
 	Key_SetBinding ( K_ESCAPE, "cancelselect" );
 	// Make sure console key is always bound
+	Key_SetBinding( '~', "toggleconsole" );
 	Key_SetBinding( '`', "toggleconsole" );
 	g_bConfigCfgExecuted = true;
 }
@@ -520,7 +521,7 @@ void Host_WriteConfig_f( void )
 
 		char outfile[ MAX_QPATH ];
 		// Strip path and extension from filename
-		COM_FileBase( filename, outfile );
+		Q_FileBase( filename, outfile, sizeof( outfile ) );
 		Host_WriteConfiguration( va( "cfg/%s.cfg", outfile ) );
 	}
 	else
@@ -1252,9 +1253,9 @@ void _Host_RunFrame_Render()
 		// FIXME!!  Cbuf_AddText doesn't accept a const char *?!?!!
 		const char *pSnapshotFilename = demo->GetSnapshotFilename();
 		char *pBuf = ( char * )_alloca( strlen( "snapshot"  ) + strlen( pSnapshotFilename ) + 2 );
-		Q_strcpy( pBuf, "snapshot " );
-		Q_strcat( pBuf, pSnapshotFilename );
-		Q_strcat( pBuf, "\n" );
+		Q_strncpy( pBuf, "snapshot ", sizeof( pBuf ) );
+		Q_strncat( pBuf, pSnapshotFilename, sizeof( pBuf ), COPY_ALL_CHARACTERS );
+		Q_strncat( pBuf, "\n", sizeof( pBuf ), COPY_ALL_CHARACTERS );
 		Cbuf_AddText( pBuf );
 		Cbuf_Execute();
 	}
@@ -1752,29 +1753,29 @@ void Host_InitProcessor( void )
 
 	char szFeatureString[256];
 	Q_strcpy( szFeatureString, pi.m_szProcessorID );
-	Q_strcat( szFeatureString, " " );
+	Q_strncat( szFeatureString, " ", sizeof( szFeatureString ), COPY_ALL_CHARACTERS );
 	
 	if( pi.m_bSSE )
 	{
-		if( MathLib_SSEEnabled() ) Q_strcat(szFeatureString, "SSE " );
-		else					   Q_strcat(szFeatureString, "(SSE) " );
+		if( MathLib_SSEEnabled() ) Q_strncat(szFeatureString, "SSE ", sizeof( szFeatureString ), COPY_ALL_CHARACTERS );
+		else					   Q_strncat(szFeatureString, "(SSE) ", sizeof( szFeatureString ), COPY_ALL_CHARACTERS );
 	}
 	
 	if( pi.m_bSSE2 )
 	{
-		if( MathLib_SSE2Enabled() ) Q_strcat(szFeatureString, "SSE2 " );
-		else					   Q_strcat(szFeatureString, "(SSE2) " );
+		if( MathLib_SSE2Enabled() ) Q_strncat(szFeatureString, "SSE2 ", sizeof( szFeatureString ), COPY_ALL_CHARACTERS );
+		else					   Q_strncat(szFeatureString, "(SSE2) ", sizeof( szFeatureString ), COPY_ALL_CHARACTERS );
 	}
 	
 	if( pi.m_bMMX )
 	{
-		if( MathLib_MMXEnabled() ) Q_strcat(szFeatureString, "MMX " );
-		else					   Q_strcat(szFeatureString, "(MMX) " );
+		if( MathLib_MMXEnabled() ) Q_strncat(szFeatureString, "MMX ", sizeof( szFeatureString ), COPY_ALL_CHARACTERS );
+		else					   Q_strncat(szFeatureString, "(MMX) ", sizeof( szFeatureString ), COPY_ALL_CHARACTERS );
 	}
 
-	if( pi.m_bRDTSC )	Q_strcat(szFeatureString, "RDTSC " );
-	if( pi.m_bCMOV )	Q_strcat(szFeatureString, "CMOV " );
-	if( pi.m_bFCMOV )	Q_strcat(szFeatureString, "FCMOV " );
+	if( pi.m_bRDTSC )	Q_strncat(szFeatureString, "RDTSC ", sizeof( szFeatureString ), COPY_ALL_CHARACTERS );
+	if( pi.m_bCMOV )	Q_strncat(szFeatureString, "CMOV ", sizeof( szFeatureString ), COPY_ALL_CHARACTERS );
+	if( pi.m_bFCMOV )	Q_strncat(szFeatureString, "FCMOV ", sizeof( szFeatureString ), COPY_ALL_CHARACTERS );
 
 	// Remove the trailing space.  There will always be one.
 	szFeatureString[Q_strlen(szFeatureString)-1] = '\0';
@@ -2051,7 +2052,7 @@ static void    StripExtension (char *path)
 {
 	int             length;
 
-	COM_FixSlashes( path );
+	V_FixSlashes( path );
 
 	length = strlen(path)-1;
 	while (length > 0 && path[length] != '.')

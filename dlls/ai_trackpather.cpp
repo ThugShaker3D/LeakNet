@@ -19,35 +19,35 @@ ConVar g_debug_trackpather( "g_debug_trackpather", "0", FCVAR_CHEAT );
 //------------------------------------------------------------------------------
 
 BEGIN_DATADESC( CAI_TrackPather )
-	DEFINE_FIELD( CAI_TrackPather, m_vecDesiredPosition,FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CAI_TrackPather, m_vecGoalOrientation,FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecDesiredPosition,FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vecGoalOrientation,FIELD_VECTOR ),
 
-	DEFINE_FIELD( CAI_TrackPather, m_pCurrentPathTarget, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CAI_TrackPather, m_pDestPathTarget, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CAI_TrackPather, m_pLastPathTarget, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pCurrentPathTarget, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pDestPathTarget, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pLastPathTarget, FIELD_CLASSPTR ),
 	
-	DEFINE_FIELD( CAI_TrackPather, m_strCurrentPathName,	FIELD_STRING ),
-	DEFINE_FIELD( CAI_TrackPather, m_strDestPathName,		FIELD_STRING ),
-	DEFINE_FIELD( CAI_TrackPather, m_strLastPathName,		FIELD_STRING ),
+	DEFINE_FIELD( m_strCurrentPathName,	FIELD_STRING ),
+	DEFINE_FIELD( m_strDestPathName,		FIELD_STRING ),
+	DEFINE_FIELD( m_strLastPathName,		FIELD_STRING ),
 	
-	DEFINE_FIELD( CAI_TrackPather, m_vecLastGoalCheckPosition,	FIELD_VECTOR ),
-	DEFINE_FIELD( CAI_TrackPather, m_flPathUpdateTime,		FIELD_FLOAT ),
-	DEFINE_FIELD( CAI_TrackPather, m_flEnemyPathUpdateTime,	FIELD_FLOAT ),
-	DEFINE_FIELD( CAI_TrackPather, m_flPathLeadBias,		FIELD_FLOAT ),
-	DEFINE_FIELD( CAI_TrackPather, m_bForcedMove,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_TrackPather, m_bPatrolling,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAI_TrackPather, m_bPatrolBreakable,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vecLastGoalCheckPosition,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_flPathUpdateTime,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flEnemyPathUpdateTime,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_flPathLeadBias,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_bForcedMove,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bPatrolling,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bPatrolBreakable,		FIELD_BOOLEAN ),
 
 	// Derived class pathing data
-	DEFINE_FIELD( CAI_TrackPather, m_flPathBaseLead,		FIELD_FLOAT ),
-	DEFINE_FIELD( CAI_TrackPather, m_flTargetDistanceThreshold,	FIELD_FLOAT ),
-	DEFINE_FIELD( CAI_TrackPather, m_flAvoidDistance,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flPathBaseLead,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flTargetDistanceThreshold,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_flAvoidDistance,		FIELD_FLOAT ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAI_TrackPather, FIELD_STRING, "SetTrack", InputSetTrack ),
-	DEFINE_INPUTFUNC( CAI_TrackPather, FIELD_STRING, "FlyToPathTrack", InputFlyToPathTrack ),
-	DEFINE_INPUTFUNC( CAI_TrackPather, FIELD_VOID,	 "StartPatrol", InputStartPatrol ),
-	DEFINE_INPUTFUNC( CAI_TrackPather, FIELD_VOID,	 "StartPatrolBreakable", InputStartPatrolBreakable ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SetTrack", InputSetTrack ),
+	DEFINE_INPUTFUNC( FIELD_STRING, "FlyToPathTrack", InputFlyToPathTrack ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	 "StartPatrol", InputStartPatrol ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	 "StartPatrolBreakable", InputStartPatrolBreakable ),
 END_DATADESC()
 
 

@@ -11,7 +11,7 @@
 #include "gl_lightmap.h"
 #include "gl_texture.h"
 #include "utlvector.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "filesystem.h"
 #include "filesystem_engine.h"
 #include "istudiorender.h"
@@ -2197,7 +2197,7 @@ model_t	*CModelLoader::LoadModel( model_t *mod, REFERENCETYPE *referencetype )
 	}
 
 	// Set the name of the current model we are loading
-	COM_FileBase( mod->name, s_szLoadName );
+	Q_FileBase( mod->name, s_szLoadName, sizeof( s_szLoadName ) );
 
 	// load the file
 	if ( developer.GetInt() > 1 )
@@ -2290,17 +2290,17 @@ static void BuildSpriteLoadName( const char *pName, char *pOut, int outLen )
 			char strTemp[MAX_PATH];
 			Q_strncpy( strTemp, &pName[10], sizeof( strTemp ) );
 
-			COM_StripExtension( strTemp, pOut, outLen );
+			Q_StripExtension( strTemp, pOut, outLen );
 		}
 		else
 		{
-			COM_StripExtension( pName, pOut, outLen );
+			Q_StripExtension( pName, pOut, outLen );
 		}
 	}
 	else
 	{
 		char base[MAX_PATH];
-		COM_FileBase( pName, base );
+		Q_FileBase( pName, base, sizeof( base ) );
 		Q_snprintf( pOut, outLen, "sprites/%s", base );
 	}
 }
@@ -2321,8 +2321,8 @@ int CModelLoader::GetModelFileSize( char const *name )
 	if ( Q_stristr( model->name, ".spr" ) || Q_stristr( model->name, ".vmt" ) )
 	{
 		char spritename[ MAX_PATH ];
-		COM_StripExtension( va( "materials/%s", model->name ), spritename, MAX_PATH );
-		COM_DefaultExtension( spritename, ".vmt", sizeof( spritename ) );
+		Q_StripExtension( va( "materials/%s", model->name ), spritename, MAX_PATH );
+		Q_DefaultExtension( spritename, ".vmt", sizeof( spritename ) );
 
 		size = COM_FileSize( spritename );
 	}
@@ -3049,7 +3049,7 @@ bool Mod_LoadStudioModelVtxFileIntoTempBuffer( model_t *mod, CUtlMemory<unsigned
 	strcpy( tempFileName, "models/" );
 
 	studiohdr_t *pStudioHdr = ( studiohdr_t * )modelloader->GetExtraData( mod );
-	COM_StripExtension( pStudioHdr->name, &tempFileName[nPrefix], sizeof( tempFileName ) - nPrefix );
+	Q_StripExtension( pStudioHdr->name, &tempFileName[nPrefix], sizeof( tempFileName ) - nPrefix );
 	int namelen = strlen( tempFileName );
 
 	// FIXME:
@@ -3409,7 +3409,7 @@ void CModelLoader::Map_LoadDisplacements( model_t *mod, bool bRestoring )
 		return;
 	}
 
-	COM_FileBase( mod->name, s_szLoadName );
+	Q_FileBase( mod->name, s_szLoadName, sizeof( s_szLoadName ) );
 	CMapLoadHelper::Init( mod, s_szLoadName );
 
     DispInfo_LoadDisplacements( mod, bRestoring );

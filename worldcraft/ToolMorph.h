@@ -17,7 +17,7 @@
 #include "Resource.h"
 #include "ScaleVerticesDlg.h"
 #include "ToolInterface.h"
-#include "Vector.h"
+#include "mathlib/Vector.h"
 
 
 class IMesh;

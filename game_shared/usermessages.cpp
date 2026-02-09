@@ -87,7 +87,7 @@ void CUserMessages::Register( const char *name, int size )
 	int idx = m_UserMessages.Find( name );
 	if ( idx != m_UserMessages.InvalidIndex() )
 	{
-		Error( "CUserMessages::Register '%' already registered\n", name );
+		Error( "CUserMessages::Register '%s' already registered\n", name );
 	}
 
 	UserMessage entry;

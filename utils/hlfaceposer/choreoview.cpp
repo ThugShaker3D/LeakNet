@@ -43,7 +43,7 @@
 #include "faceposer_models.h"
 #include "choiceproperties.h"
 #include "MatSysWin.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "GestureTool.h"
 #include "npcevent.h"
 #include "RampTool.h"
@@ -4685,8 +4685,8 @@ void CChoreoView::New( void )
 
 	char workingdir[ 256 ];
 	Q_getwd( workingdir );
-	_strlwr( workingdir );
-	COM_FixSlashes( workingdir );
+	Q_strlower( workingdir );
+	V_FixSlashes( workingdir );
 
 	// Show file io
 	bool inScenesAlready = false;
@@ -4701,9 +4701,8 @@ void CChoreoView::New( void )
 	if ( filename && filename[ 0 ] )
 	{
 		char scenefile[ 512 ];
-		strcpy( scenefile, filename );
-		StripExtension( scenefile );
-		DefaultExtension( scenefile, ".vcd" );
+		Q_StripExtension( filename, scenefile, sizeof( scenefile ) );
+		Q_DefaultExtension( scenefile, ".vcd", sizeof( scenefile ) );
 		
 		m_pScene = new CChoreoScene( this );
 		g_MDLViewer->InitGridSettings();
@@ -4781,8 +4780,8 @@ void CChoreoView::SaveAs( void )
 
 	char workingdir[ 256 ];
 	Q_getwd( workingdir );
-	_strlwr( workingdir );
-	COM_FixSlashes( workingdir );
+	Q_strlower( workingdir );
+	V_FixSlashes( workingdir );
 
 	// Show file io
 	bool inScenesAlready = false;
@@ -4798,9 +4797,8 @@ void CChoreoView::SaveAs( void )
 		return;
 
 	char scenefile[ 512 ];
-	strcpy( scenefile, filename );
-	StripExtension( scenefile );
-	DefaultExtension( scenefile, ".vcd" );
+	Q_StripExtension( filename, scenefile, sizeof( scenefile ) );
+	Q_DefaultExtension( scenefile, ".vcd", sizeof( scenefile ) );
 	
 	// Strip out the game directory
 	//
@@ -7397,8 +7395,8 @@ void CChoreoView::ExportEvents( void )
 {
 	char workingdir[ 256 ];
 	Q_getwd( workingdir );
-	_strlwr( workingdir );
-	COM_FixSlashes( workingdir );
+	Q_strlower( workingdir );
+	V_FixSlashes( workingdir );
 
 	// Show file io
 	bool inScenesAlready = false;
@@ -7418,8 +7416,8 @@ void CChoreoView::ExportEvents( void )
 
 	filesystem->FullPathToRelativePath( fullpath, eventfilename );
 
-	StripExtension( eventfilename );
-	DefaultExtension( eventfilename, ".vce" );
+	Q_StripExtension( eventfilename, eventfilename, sizeof( eventfilename ) );
+	Q_DefaultExtension( eventfilename, ".vce", sizeof( eventfilename ) );
 
 	Con_Printf( "Exporting events to %s\n", eventfilename );
 

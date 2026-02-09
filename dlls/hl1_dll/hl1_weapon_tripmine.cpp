@@ -276,21 +276,21 @@ private:
 LINK_ENTITY_TO_CLASS( monster_tripmine, CTripmineGrenade );
 
 BEGIN_DATADESC( CTripmineGrenade )
-	DEFINE_FIELD( CTripmineGrenade, m_flPowerUp,	FIELD_TIME ),
-	DEFINE_FIELD( CTripmineGrenade, m_vecDir,		FIELD_VECTOR ),
-	DEFINE_FIELD( CTripmineGrenade, m_vecEnd,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CTripmineGrenade, m_flBeamLength, FIELD_FLOAT ),
-	DEFINE_FIELD( CTripmineGrenade, m_hBeam,		FIELD_EHANDLE ),
-	DEFINE_FIELD( CTripmineGrenade, m_hRealOwner,	FIELD_EHANDLE ),
-	DEFINE_FIELD( CTripmineGrenade, m_hStuckOn,		FIELD_EHANDLE ),
-	DEFINE_FIELD( CTripmineGrenade, m_posStuckOn,	FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CTripmineGrenade, m_angStuckOn,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_flPowerUp,	FIELD_TIME ),
+	DEFINE_FIELD( m_vecDir,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecEnd,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_flBeamLength, FIELD_FLOAT ),
+	DEFINE_FIELD( m_hBeam,		FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hRealOwner,	FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hStuckOn,		FIELD_EHANDLE ),
+	DEFINE_FIELD( m_posStuckOn,	FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_angStuckOn,	FIELD_VECTOR ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CTripmineGrenade, WarningThink ),
-	DEFINE_FUNCTION( CTripmineGrenade, PowerupThink ),
-	DEFINE_FUNCTION( CTripmineGrenade, BeamBreakThink ),
-	DEFINE_FUNCTION( CTripmineGrenade, DelayDeathThink ),
+	DEFINE_FUNCTION( WarningThink ),
+	DEFINE_FUNCTION( PowerupThink ),
+	DEFINE_FUNCTION( BeamBreakThink ),
+	DEFINE_FUNCTION( DelayDeathThink ),
 END_DATADESC()
 
 

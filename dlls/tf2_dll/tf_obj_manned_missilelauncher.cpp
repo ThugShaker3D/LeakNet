@@ -34,7 +34,7 @@
 #define MANNED_MISSILELAUNCHER_REFIRE_TIME			1.25
 
 BEGIN_DATADESC( CObjectMannedMissileLauncher )
-	DEFINE_THINKFUNC( CObjectMannedMissileLauncher, MissileRechargeThink ),
+	DEFINE_THINKFUNC( MissileRechargeThink ),
 END_DATADESC()
 
 IMPLEMENT_SERVERCLASS_ST(CObjectMannedMissileLauncher, DT_ObjectMannedMissileLauncher)

@@ -26,7 +26,7 @@
 
 BEGIN_DATADESC( CVehicleTeleportStation )
 
-	DEFINE_THINKFUNC( CVehicleTeleportStation, PostTeleportThink ),
+	DEFINE_THINKFUNC( PostTeleportThink ),
 
 END_DATADESC()
 

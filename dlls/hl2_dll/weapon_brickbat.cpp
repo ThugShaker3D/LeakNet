@@ -65,16 +65,16 @@ IMPLEMENT_ACTTABLE(CWeaponBrickbat);
 
 BEGIN_DATADESC( CWeaponBrickbat )
 
-	DEFINE_FIELD( CWeaponBrickbat, m_bNeedDraw, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponBrickbat, m_bNeedThrow, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponBrickbat, m_iThrowBits, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponBrickbat, m_fNextThrowCheck, FIELD_TIME ),
-	DEFINE_FIELD( CWeaponBrickbat, m_vecTossVelocity, FIELD_VECTOR ),
-	DEFINE_ARRAY( CWeaponBrickbat, m_nAmmoCount, FIELD_INTEGER, NUM_BRICKBAT_AMMO_TYPES ),
-	DEFINE_KEYFIELD( CWeaponBrickbat, m_iCurrentAmmoType, FIELD_INTEGER, "BrickbatType" ),
+	DEFINE_FIELD( m_bNeedDraw, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bNeedThrow, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iThrowBits, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fNextThrowCheck, FIELD_TIME ),
+	DEFINE_FIELD( m_vecTossVelocity, FIELD_VECTOR ),
+	DEFINE_ARRAY( m_nAmmoCount, FIELD_INTEGER, NUM_BRICKBAT_AMMO_TYPES ),
+	DEFINE_KEYFIELD( m_iCurrentAmmoType, FIELD_INTEGER, "BrickbatType" ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CWeaponBrickbat, BrickbatTouch ),
+	DEFINE_FUNCTION( BrickbatTouch ),
 
 END_DATADESC()
 

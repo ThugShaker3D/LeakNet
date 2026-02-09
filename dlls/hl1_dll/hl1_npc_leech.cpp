@@ -111,22 +111,22 @@ private:
 LINK_ENTITY_TO_CLASS( monster_leech, CNPC_Leech );
 
 BEGIN_DATADESC( CNPC_Leech )
-	DEFINE_FIELD( CNPC_Leech, m_flTurning, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Leech, m_fPathBlocked, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Leech, m_flAccelerate, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Leech, m_obstacle, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Leech, m_top, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Leech, m_bottom, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Leech, m_height, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Leech, m_waterTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Leech, m_sideTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Leech, m_zTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Leech, m_stateTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Leech, m_attackSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Leech, m_oldOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flTurning, FIELD_FLOAT ),
+	DEFINE_FIELD( m_fPathBlocked, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flAccelerate, FIELD_FLOAT ),
+	DEFINE_FIELD( m_obstacle, FIELD_FLOAT ),
+	DEFINE_FIELD( m_top, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bottom, FIELD_FLOAT ),
+	DEFINE_FIELD( m_height, FIELD_FLOAT ),
+	DEFINE_FIELD( m_waterTime, FIELD_TIME ),
+	DEFINE_FIELD( m_sideTime, FIELD_TIME ),
+	DEFINE_FIELD( m_zTime, FIELD_TIME ),
+	DEFINE_FIELD( m_stateTime, FIELD_TIME ),
+	DEFINE_FIELD( m_attackSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_oldOrigin, FIELD_VECTOR ),
 
-	DEFINE_THINKFUNC( CNPC_Leech, SwimThink ),
-	DEFINE_THINKFUNC( CNPC_Leech, DeadThink ),
+	DEFINE_THINKFUNC( SwimThink ),
+	DEFINE_THINKFUNC( DeadThink ),
 END_DATADESC()
 
 const char *CNPC_Leech::pAttackSounds[] =

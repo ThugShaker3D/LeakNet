@@ -198,7 +198,7 @@ void CAI_BaseHumanoid::SetMoveSequence( float flGoalDistance )
 	if (GetIdealActivity() == ACT_INVALID)
 	{
 		m_script.RemoveAll();
-		// _asm int 3;
+		// DebuggerBreak();
 	}
 	// Msg( "entry %.1f exit %.1f\n", m_flEntryDist, m_flExitDist );
 }

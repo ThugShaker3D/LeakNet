@@ -85,6 +85,7 @@ add_compile_options(
 list(
 	APPEND ADDITIONAL_LINK_LIBRARIES_DLL
 	tier0
+	tier1
 	vstdlib
 )
 

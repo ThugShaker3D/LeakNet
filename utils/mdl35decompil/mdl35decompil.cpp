@@ -14,17 +14,20 @@
 #include <stddef.h>
 #include <time.h>
 
-//#include "common.h"
+#include "tier0/platform.h"
+
+#include "vstdlib/icommandline.h"
+
+#include "tier1/strtools.h"
+
 #include "bone_setup.h"
 #if STUDIO_VERSION == 37
 #include "engine/ISharedModelLoader.h"
 #endif
 #include "optimize.h"
 #include "vtfconvert.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 
-
-//#include "StudioModel.h"
 #include "IStudioRender.h"
 
 #include "materialsystem/imaterialsystem.h"
@@ -32,240 +35,11 @@
 #include "materialsystem/imaterial.h"
 #include "materialsystem/imaterialvar.h"
 
-//#include "bone_setup.h"
-
-
-// sequence descriptions
-struct mstudioseqdesc_v36_t
-{
-	int					szlabelindex;
-	inline char *const pszLabel( void ) const { return ( ( char * )this ) + szlabelindex; }
-
-	int					szactivitynameindex;
-	inline char *const pszActivityName( void ) const { return ( ( char * )this ) + szactivitynameindex; }
-
-	int					flags;		// looping/non-looping flags
-
-	int					activity;	// initialized at loadtime to game DLL values
-	int					actweight;
-
-	int					numevents;
-	int					eventindex;
-	inline mstudioevent_t *pEvent( int i ) const { return ( mstudioevent_t * )( ( ( byte * )this ) + eventindex ) + i; };
-
-	Vector				bbmin;		// per sequence bounding box
-	Vector				bbmax;
-
-	int					numblends;
-
-	int					anim[MAXSTUDIOBLENDS][MAXSTUDIOBLENDS];	// animation number
-
-	int					movementindex;	// [blend] float array for blended movement
-	int					groupsize[2];
-	int					paramindex[2];	// X, Y, Z, XR, YR, ZR
-	float				paramstart[2];	// local (0..1) starting value
-	float				paramend[2];	// local (0..1) ending value
-	int					paramparent;
-
-	int					seqgroup;		// sequence group for demand loading
-
-	float				fadeintime;		// ideal cross fate in time (0.2 default)
-	float				fadeouttime;	// ideal cross fade out time (0.2 default)
-
-	int					entrynode;		// transition node at entry
-	int					exitnode;		// transition node at exit
-	int					nodeflags;		// transition rules
-
-	float				entryphase;		// used to match entry gait
-	float				exitphase;		// used to match exit gait
-
-	float				lastframe;		// frame that should generation EndOfSequence
-
-	int					nextseq;		// auto advancing sequences
-	int					pose;			// index of delta animation between end and nextseq
-
-	int					numikrules;
-
-	int					numautolayers;	//
-	int					autolayerindex;
-	inline mstudioautolayer_t *pAutolayer( int i ) const { return ( mstudioautolayer_t * )( ( ( byte * )this ) + autolayerindex ) + i; };
-
-	int					weightlistindex;
-	float *pBoneweight( int i ) const { return ( ( float * )( ( ( byte * )this ) + weightlistindex ) + i ); };
-	float				weight( int i ) const { return *( pBoneweight( i ) ); };
-
-	int					posekeyindex;
-	float *pPoseKey( int iParam, int iAnim ) const { return ( float * )( ( ( byte * )this ) + posekeyindex ) + iParam * groupsize[0] + iAnim; }
-	float				poseKey( int iParam, int iAnim ) const { return *( pPoseKey( iParam, iAnim ) ); }
-
-	int					numiklocks;
-	int					iklockindex;
-	inline mstudioiklock_t *pIKLock( int i ) const { return ( mstudioiklock_t * )( ( ( byte * )this ) + iklockindex ) + i; };
-
-	// Key values
-	int					keyvalueindex;
-	int					keyvaluesize;
-	inline const char *KeyValueText( void ) const { return keyvaluesize != 0 ? ( ( char * )this ) + keyvalueindex : NULL; }
-
-	int					unused[3];		// remove/add as appropriate (grow back to 8 ints on version change!)
-};
-
-struct studiohdr_v36_t
-{
-	int					id;
-	int					version;
-
-	long				checksum;		// this has to be the same in the phy and vtx files to load!
-
-	char				name[64];
-	int					length;
-
-
-	Vector				eyeposition;	// ideal eye position
-
-	Vector				illumposition;	// illumination center
-
-	Vector				hull_min;			// ideal movement hull size
-	Vector				hull_max;
-
-	Vector				view_bbmin;			// clipping bounding box
-	Vector				view_bbmax;
-
-	int					flags;
-
-	int					numbones;			// bones
-	int					boneindex;
-	inline mstudiobone_t *pBone( int i ) const { return ( mstudiobone_t * )( ( ( byte * )this ) + boneindex ) + i; };
-
-	int					numbonecontrollers;		// bone controllers
-	int					bonecontrollerindex;
-	inline mstudiobonecontroller_t *pBonecontroller( int i ) const { return ( mstudiobonecontroller_t * )( ( ( byte * )this ) + bonecontrollerindex ) + i; };
-
-	int					numhitboxsets;
-	int					hitboxsetindex;
-
-
-
-	// Look up hitbox set by index
-	mstudiohitboxset_t *pHitboxSet( int i ) const
-	{
-		return ( mstudiohitboxset_t * )( ( ( byte * )this ) + hitboxsetindex ) + i;
-	};
-
-	// Calls through to hitbox to determine size of specified set
-	inline mstudiobbox_t *pHitbox( int i, int set ) const
-	{
-		mstudiohitboxset_t const *s = pHitboxSet( set );
-		if ( !s )
-			return NULL;
-
-		return s->pHitbox( i );
-	};
-
-	// Calls through to set to get hitbox count for set
-	inline int			iHitboxCount( int set ) const
-	{
-		mstudiohitboxset_t const *s = pHitboxSet( set );
-		if ( !s )
-			return 0;
-
-		return s->numhitboxes;
-	};
-
-	/*
-	int					numhitboxes;			// complex bounding boxes
-	int					hitboxindex;
-	inline mstudiobbox_t *pHitbox( int i ) const { return (mstudiobbox_t *)(((byte *)this) + hitboxindex) + i; };
-	*/
-
-	int					numanim;			// animations/poses
-	int					animdescindex;		// animation descriptions
-	inline mstudioanimdesc_t *pAnimdesc( int i ) const { return ( mstudioanimdesc_t * )( ( ( byte * )this ) + animdescindex ) + i; };
-
-	int					numseq;				// sequences
-	int					seqindex;
-	inline mstudioseqdesc_v36_t *pSeqdesc( int i ) const { if ( i < 0 || i >= numseq ) i = 0; return ( mstudioseqdesc_v36_t * )( ( ( byte * )this ) + seqindex ) + i; };
-	int					sequencesindexed;	// initialization flag - have the sequences been indexed?
-
-	int					numseqgroups;		// demand loaded sequences
-	int					seqgroupindex;
-
-	int					numtextures;		// raw textures
-	int					textureindex;
-	inline mstudiotexture_t *pTexture( int i ) const { return ( mstudiotexture_t * )( ( ( byte * )this ) + textureindex ) + i; };
-
-	int					numcdtextures;		// raw textures search paths
-	int					cdtextureindex;
-	inline char *pCdtexture( int i ) const { return ( ( ( char * )this ) + *( ( int * )( ( ( byte * )this ) + cdtextureindex ) + i ) ); };
-
-	int					numskinref;			// replaceable textures tables
-	int					numskinfamilies;
-	int					skinindex;
-	inline short *pSkinref( int i ) const { return ( short * )( ( ( byte * )this ) + skinindex ) + i; };
-
-	int					numbodyparts;
-	int					bodypartindex;
-	inline mstudiobodyparts_t *pBodypart( int i ) const { return ( mstudiobodyparts_t * )( ( ( byte * )this ) + bodypartindex ) + i; };
-
-	int					numattachments;		// queryable attachable points
-	int					attachmentindex;
-	inline mstudioattachment_t *pAttachment( int i ) const { return ( mstudioattachment_t * )( ( ( byte * )this ) + attachmentindex ) + i; };
-
-	int					numtransitions;		// animation node to animation node transition graph
-	int					transitionindex;
-	inline byte *pTransition( int i ) const { return ( byte * )( ( ( byte * )this ) + transitionindex ) + i; };
-
-	int					numflexdesc;
-	int					flexdescindex;
-	inline mstudioflexdesc_t *pFlexdesc( int i ) const { return ( mstudioflexdesc_t * )( ( ( byte * )this ) + flexdescindex ) + i; };
-
-	int					numflexcontrollers;
-	int					flexcontrollerindex;
-	inline mstudioflexcontroller_t *pFlexcontroller( int i ) const { return ( mstudioflexcontroller_t * )( ( ( byte * )this ) + flexcontrollerindex ) + i; };
-
-	int					numflexrules;
-	int					flexruleindex;
-	inline mstudioflexrule_t *pFlexRule( int i ) const { return ( mstudioflexrule_t * )( ( ( byte * )this ) + flexruleindex ) + i; };
-
-	int					numikchains;
-	int					ikchainindex;
-	inline mstudioikchain_t *pIKChain( int i ) const { return ( mstudioikchain_t * )( ( ( byte * )this ) + ikchainindex ) + i; };
-
-	int					nummouths;
-	int					mouthindex;
-	inline mstudiomouth_t *pMouth( int i ) const { return ( mstudiomouth_t * )( ( ( byte * )this ) + mouthindex ) + i; };
-
-	int					numposeparameters;
-	int					poseparamindex;
-	inline mstudioposeparamdesc_t *pPoseParameter( int i ) const { return ( mstudioposeparamdesc_t * )( ( ( byte * )this ) + poseparamindex ) + i; };
-
-	int					surfacepropindex;
-	inline char *const pszSurfaceProp( void ) const { return ( ( char * )this ) + surfacepropindex; }
-
-	// Key values
-	int					keyvalueindex;
-	int					keyvaluesize;
-	inline const char *KeyValueText( void ) const { return keyvaluesize != 0 ? ( ( char * )this ) + keyvalueindex : NULL; }
-
-	int					numikautoplaylocks;
-	int					ikautoplaylockindex;
-	inline mstudioiklock_t *pIKAutoplayLock( int i ) const { return ( mstudioiklock_t * )( ( ( byte * )this ) + ikautoplaylockindex ) + i; };
-
-	float				mass;				// The collision model mass that jay wanted
-	int					contents;
-	int					unused[9];		// remove as appropriate
-};
-
+#include "studio_v36.h"
 
 imglib_t image;
 IBaseFileSystem *filesystem = NULL;
 ISharedModelLoader *sharedmodelloader = NULL;
-
-#if defined( _WIN32 ) || defined( WIN32 )
-#define PATHSEPARATOR(c) ((c) == '\\' || (c) == '/')
-#else	//_WIN32
-#define PATHSEPARATOR(c) ((c) == '/')
-#endif	//_WIN32
 
 char g_modelsrcpath[MAX_PATH];
 
@@ -297,46 +71,6 @@ void LogPrintf( char *fmt, ... )
 	fclose( fp );
 }
 
-
-char const* Sys_FindArg( char const *pArg, char const *pDefault )
-{
-	for( int i=0; i < __argc; i++ )
-	{
-		if( stricmp( __argv[i], pArg ) == 0 )
-			return (i+1) < __argc ? __argv[i+1] : "";
-	}
-
-	return pDefault;
-}
-
-
-int Sys_FindArgInt( char const *pArg, int defaultVal )
-{
-	char const *pVal = Sys_FindArg( pArg, NULL );
-	if( pVal )
-		return atoi( pVal );
-	else
-		return defaultVal;
-}
-
-void COM_FixSlashes( char *pname )
-{
-	while ( *pname ) {
-		if ( *pname == '\\' )
-			*pname = '/';
-		pname++;
-	}
-}
-
-void COM_WinFixSlashes( char *pname )
-{
-	while ( *pname ) {
-		if ( *pname == '/' )
-			*pname = '\\';
-		pname++;
-	}
-}
-
 /*
 ============
 COM_SkipPath
@@ -356,76 +90,11 @@ char *COM_SkipPath (char *pathname)
 	return last;
 }
 
-void    StripFilename (char *path)
-{
-	int             length;
-
-	length = strlen(path)-1;
-	while (length > 0 && !PATHSEPARATOR(path[length]))
-		length--;
-	path[length] = 0;
-}
-
-
-void    StripExtension (char *path)
-{
-	int             length;
-
-	COM_FixSlashes( path );
-
-	length = strlen(path)-1;
-	while (length > 0 && path[length] != '.')
-	{
-		length--;
-		if (path[length] == '/')
-			return;		// no extension
-	}
-	if (length)
-		path[length] = 0;
-}
-
-void AppendSlash( char *pStr, int strSize )
-{
-	int len;
-
-	len = strlen( pStr );
-
-	if ( !PATHSEPARATOR(pStr[len-1]) )
-	{
-		if ( len+1 >= strSize )
-		{
-			LogPrintf( "AppendSlash( %s ): ran out of buffer space", pStr );
-		}
-		
-		pStr[len] = '/';
-		len++;
-		pStr[len] = 0;
-	}
-}
-
 /*
 ====================
 Extract file parts
 ====================
 */
-// FIXME: should include the slash, otherwise
-// backing to an empty path will be wrong when appending a slash
-void ExtractFilePath (char *path, char *dest)
-{
-	char    *src;
-
-	src = path + strlen(path) - 1;
-
-//
-// back up until a \ or the start
-//
-	while (src != path && *(src-1) != '\\' && *(src-1) != '/')
-		src--;
-
-	memcpy (dest, path, src-path);
-	dest[src-path] = 0;
-}
-
 void ExtractFileBase (const char *path, char *dest, int destSize)
 {
 	char *pDestStart = dest;
@@ -450,30 +119,7 @@ void ExtractFileBase (const char *path, char *dest, int destSize)
 	*dest = 0;
 }
 
-void ExtractFileExtension (const char *path, char *dest, int destSize)
-{
-	const char    *src;
-
-	src = path + strlen(path) - 1;
-
-//
-// back up until a . or the start
-//
-	while (src != path && *(src-1) != '.' )
-		src--;
-
-	// check to see if the '.' is part of a pathname
-	if (src == path || *src == '/' || *src == '\\' )
-	{
-		*dest = 0;	// no extension
-		return;
-	}
-
-	strncpy( dest, src, destSize );
-}
-
-
-OptimizedModel::FileHeader_t *LoadVtxHdr(  char *pFilename )
+OptimizedModel::FileHeader_t *LoadVtxHdr( const char *pFilename )
 {
 	int len;
 
@@ -503,7 +149,7 @@ OptimizedModel::FileHeader_t *LoadVtxHdr(  char *pFilename )
 }
 
 //studiohdr_t *LoadSudioHdr( char *pFilename )
-studiohdr_v36_t *LoadSudioHdr(char *pFilename)
+studiohdr_v36_t *LoadSudioHdr( const char *pFilename )
 {
 	int len;
 
@@ -649,7 +295,7 @@ protected:
 };
 
 //bool GenerateQCFile2836( studiohdr_t *pStudioHdr )
-bool GenerateQCFile2836(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr, char *pFilename)
+bool GenerateQCFile2836( studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr, const char *pFilename )
 {
 	char pFullNameExt[MAX_PATH];
 	strncpy( pFullNameExt, pStudioHdr->name, sizeof( pFullNameExt ) );
@@ -679,7 +325,7 @@ bool GenerateQCFile2836(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_
 	fprintf( fp, "\r\n" );
 	fprintf( fp, "QC script generated by Half-Life 2 Beta 28-37 decompiler\r\n" );
 //	fprintf( fp, "2013 by Fire64\r\n" );
-	fprintf(fp, "2013-2016 by Fire64 and VXP\r\n");
+	fprintf( fp, "2013-2016 by Fire64 and VXP\r\n" );
 	fprintf( fp, "\r\n" );
 	fprintf( fp, "Original internal name: %s\r\n", pStudioHdr->name );
 	fprintf( fp, "\r\n" );
@@ -746,7 +392,7 @@ bool GenerateQCFile2836(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_
 				char pModelName[MAX_PATH];
 			//	strncpy( pModelName, pModel->name, sizeof( pModelName ) );
 				strncpy( pModelName, COM_SkipPath( pModel->name ), sizeof( pModelName ) );
-				StripExtension( pModelName );
+				V_StripExtension( pModelName, pModelName, sizeof( pModelName ) );
 
 				fprintf( fp, "$body \"%s\" \"%s_lod0\"\r\n", pBodypart->pszName(), pModelName );
 
@@ -796,7 +442,7 @@ bool GenerateQCFile2836(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_
 				{
 					char pModelName[MAX_PATH];
 					strncpy( pModelName, pModel->name, sizeof( pModelName ) );
-					StripExtension( pModelName );
+					V_StripExtension( pModelName, pModelName, sizeof( pModelName ) );
 
 					fprintf( fp, "\tstudio \"%s_lod0\"\r\n", pModelName );
 				}
@@ -1130,7 +776,7 @@ void TriStripToTriList(
 }
 
 //bool GenerateReferenceSMD3136( studiohdr_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr )
-bool GenerateReferenceSMD3136(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr)
+bool GenerateReferenceSMD3136( studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr )
 {
 	LogPrintf("numtextures: %i\r\n", pStudioHdr->numtextures);
 	for (int i = 0; i < pStudioHdr->numtextures; i++)
@@ -1163,7 +809,7 @@ bool GenerateReferenceSMD3136(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileH
 					char pModelName[MAX_PATH];
 				//	strncpy( pModelName, pStudioModel->name, sizeof( pModelName ) );
 					strncpy( pModelName, COM_SkipPath( pStudioModel->name ), sizeof( pModelName ) );
-					StripExtension( pModelName );
+					V_StripExtension( pModelName, pModelName, sizeof( pModelName ) );
 
 					char pEndRefName[MAX_PATH];
 					sprintf( pEndRefName, "%s\\%s_lod%d.smd", g_modelsrcpath, pModelName, lodID );
@@ -1318,9 +964,9 @@ bool GenerateReferenceSMD3136(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileH
 // Purpose: return a sub frame rotation for a single bone
 //-----------------------------------------------------------------------------
 //void CalcBoneQuaternion3136( const studiohdr_t *pStudioHdr, int frame, float s, 
-void CalcBoneQuaternion3136(const studiohdr_v36_t *pStudioHdr, int frame, float s,
+void CalcBoneQuaternion3136( const studiohdr_v36_t *pStudioHdr, int frame, float s,
 						//const mstudiobone_t *pbone, const mstudioanim_t *panim, Vector &pos )
-						const mstudiobone_t *pbone, const mstudioanim_t *panim, Quaternion &q)
+						const mstudiobone_t *pbone, const mstudioanim_t *panim, Quaternion &q )
 {
 
 	int					j, k;
@@ -1490,7 +1136,7 @@ void CalcBonePosition3136(const studiohdr_v36_t *pStudioHdr, int frame, float s,
 //-----------------------------------------------------------------------------
 //static void CalcRotations3136( const studiohdr_t *pStudioHdr,	Vector *pos, Vector *pos2, 
 //static void CalcRotations3136(const studiohdr_v36_t *pStudioHdr, Vector *pos, Vector *pos2,
-static void CalcRotations3136(const studiohdr_v36_t *pStudioHdr, Vector *pos, Quaternion *q,
+static void CalcRotations3136( const studiohdr_v36_t *pStudioHdr, Vector *pos, Quaternion *q,
 	//const mstudioseqdesc_t *pseqdesc,
 	const mstudioseqdesc_v36_t *pseqdesc,
 	const mstudioanimdesc_t *panimdesc, int setframe )
@@ -1521,7 +1167,7 @@ static void CalcRotations3136(const studiohdr_v36_t *pStudioHdr, Vector *pos, Qu
 }
 
 //bool GenerateAnimationSMD2836( studiohdr_t *pStudioHdr )
-bool GenerateAnimationSMD2836(studiohdr_v36_t *pStudioHdr)
+bool GenerateAnimationSMD2836( studiohdr_v36_t *pStudioHdr )
 {
 	for( int i = 0; i < pStudioHdr->numseq; i++ )
 	{
@@ -1586,7 +1232,7 @@ bool GenerateAnimationSMD2836(studiohdr_v36_t *pStudioHdr)
 
 /*
 //static mstudioanimdesc_t *GetAnimDesc( const studiohdr37_t *pStudioHdr, const int anim )
-static mstudioanimdesc_t *GetAnimDesc(const studiohdr_t *pStudioHdr, const int anim)
+static mstudioanimdesc_t *GetAnimDesc( const studiohdr_t *pStudioHdr, const int anim )
 {
 #ifdef aliengrey_v37
 	int group = (pStudioHdr->pAnimGroup( anim ))->group;
@@ -1644,7 +1290,7 @@ static void v37Convert(const mstudioseqdesc_t *pseqdesc, unsigned short anim[32]
 */
 
 //bool GenerateQCFile37( studiohdr37_t *pStudioHdr )
-bool GenerateQCFile37(studiohdr_t *pStudioHdr)
+bool GenerateQCFile37( studiohdr_t *pStudioHdr )
 {
 	char pFullNameExt[MAX_PATH];
 	strncpy( pFullNameExt, pStudioHdr->name, sizeof( pFullNameExt ) );
@@ -1729,7 +1375,7 @@ bool GenerateQCFile37(studiohdr_t *pStudioHdr)
 				char pModelName[MAX_PATH];
 			//	strncpy( pModelName, pModel->name, sizeof( pModelName ) );
 				strncpy( pModelName, COM_SkipPath( pModel->name ), sizeof( pModelName ) );
-				StripExtension( pModelName );
+				V_StripExtension( pModelName, pModelName, sizeof( pModelName ) );
 
 				fprintf( fp, "$body \"%s\" \"%s_lod0\"\r\n", pBodypart->pszName(), pModelName );
 				fprintf( fp, "\r\n" );
@@ -1752,7 +1398,7 @@ bool GenerateQCFile37(studiohdr_t *pStudioHdr)
 				{
 					char pModelName[MAX_PATH];
 					strncpy( pModelName, pModel->name, sizeof( pModelName ) );
-					StripExtension( pModelName );
+					V_StripExtension( pModelName, pModelName, sizeof( pModelName ) );
 
 					fprintf( fp, "\tstudio \"%s_lod0\"\r\n", pModelName );
 				}
@@ -1942,7 +1588,7 @@ bool GenerateQCFile37(studiohdr_t *pStudioHdr)
 // VXP: Con_ColorPrintf
 
 //bool GenerateReferenceSMD37( studiohdr37_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr )
-bool GenerateReferenceSMD37(studiohdr_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr)
+bool GenerateReferenceSMD37( studiohdr_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr )
 {
 	for( int bodyPartID = 0; bodyPartID < pVtxHdr->numBodyParts; bodyPartID++ )
 	{
@@ -1963,7 +1609,7 @@ bool GenerateReferenceSMD37(studiohdr_t *pStudioHdr, OptimizedModel::FileHeader_
 				{
 					char pModelName[MAX_PATH];
 					strncpy( pModelName, pStudioModel->name, sizeof( pModelName ) );
-					StripExtension( pModelName );
+					V_StripExtension( pModelName, pModelName, sizeof( pModelName ) );
 
 					char pEndRefName[MAX_PATH];
 					sprintf( pEndRefName, "%s\\%s_lod%d.smd", g_modelsrcpath, pModelName, lodID );
@@ -2034,7 +1680,7 @@ bool GenerateReferenceSMD37(studiohdr_t *pStudioHdr, OptimizedModel::FileHeader_
 // Purpose: return a sub frame rotation for a single bone
 //-----------------------------------------------------------------------------
 //void CalcBoneQuaternion37( const studiohdr37_t *pStudioHdr, int frame, float s, 
-void CalcBoneQuaternion37(const studiohdr_t *pStudioHdr, int frame, float s,
+void CalcBoneQuaternion37( const studiohdr_t *pStudioHdr, int frame, float s,
 						const mstudiobone_t *pbone, const mstudioanim_t *panim, Vector &pos )
 {
 
@@ -2182,7 +1828,7 @@ void CalcBonePosition37(const studiohdr_t *pStudioHdr, int frame, float s,
 // Purpose:
 //-----------------------------------------------------------------------------
 //static void CalcRotations37( const studiohdr37_t *pStudioHdr,	Vector *pos, Vector *pos2, 
-static void CalcRotations37(const studiohdr_t *pStudioHdr, Vector *pos, Vector *pos2,
+static void CalcRotations37( const studiohdr_t *pStudioHdr, Vector *pos, Vector *pos2,
 	//const mstudioseqdesc37_t *pseqdesc,
 	const mstudioseqdesc_t *pseqdesc,
 	const mstudioanimdesc_t *panimdesc, int setframe )
@@ -2211,7 +1857,7 @@ static void CalcRotations37(const studiohdr_t *pStudioHdr, Vector *pos, Vector *
 }
 
 //bool GenerateAnimationSMD37( studiohdr37_t *pStudioHdr )
-bool GenerateAnimationSMD37(studiohdr_t *pStudioHdr)
+bool GenerateAnimationSMD37( studiohdr_t *pStudioHdr )
 {
 	for( int i = 0; i < pStudioHdr->numseq; i++ )
 	{
@@ -2307,7 +1953,7 @@ struct mstudiomodel2830_t
 };
 
 //bool GenerateReferenceSMD2830( studiohdr_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr )
-bool GenerateReferenceSMD2830(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr)
+bool GenerateReferenceSMD2830( studiohdr_v36_t *pStudioHdr, OptimizedModel::FileHeader_t *pVtxHdr )
 {
 	for( int bodyPartID = 0; bodyPartID < pVtxHdr->numBodyParts; bodyPartID++ )
 	{
@@ -2328,7 +1974,7 @@ bool GenerateReferenceSMD2830(studiohdr_v36_t *pStudioHdr, OptimizedModel::FileH
 				{
 					char pModelName[MAX_PATH];
 					strncpy( pModelName, pStudioModel->name, sizeof( pModelName ) );
-					StripExtension( pModelName );
+					V_StripExtension( pModelName, pModelName, sizeof( pModelName ) );
 
 					char pEndRefName[MAX_PATH];
 					sprintf( pEndRefName, "%s\\%s_lod%d.smd", g_modelsrcpath, pModelName, lodID );
@@ -2413,7 +2059,7 @@ int GetOrAddPixeltoPallet( rgbdata8b_t pRgbData, RGBQUAD *Palette )
 	return colorid;
 }
 
-bool SaveBMP8( char *pImageName )
+bool SaveBMP8( const char *pImageName )
 {
 	BITMAPFILEHEADER bfh;
 	memset( &bfh, 0, sizeof( BITMAPFILEHEADER ) );
@@ -2495,7 +2141,7 @@ bool SaveBMP8( char *pImageName )
 	return true;
 }
 
-bool SaveBMP24( char *pImageName )
+bool SaveBMP24( const char *pImageName )
 {
 	BITMAPFILEHEADER bfh;
 	memset( &bfh, 0, sizeof( BITMAPFILEHEADER ) );
@@ -2560,7 +2206,7 @@ bool SaveBMP24( char *pImageName )
 }
 
 //bool CopyTextureFiles2836( studiohdr_t *pStudioHdr )
-bool CopyTextureFiles2836(studiohdr_v36_t *pStudioHdr)
+bool CopyTextureFiles2836( studiohdr_v36_t *pStudioHdr )
 {
 	char pAppDir[MAX_PATH];
 	memset( pAppDir, 0, sizeof(pAppDir) );
@@ -2587,7 +2233,7 @@ bool CopyTextureFiles2836(studiohdr_v36_t *pStudioHdr)
 		{
 			char pTextureName[MAX_PATH];
 			sprintf( pTextureName, "%s%s%s.vtf", pMaterialsPath, pStudioHdr->pCdtexture(j), pTexture->pszName() );
-			COM_WinFixSlashes( pTextureName );
+			V_FixSlashes( pTextureName );
 
 			FILE *fp = fopen( pTextureName, "rb" );
 
@@ -2629,7 +2275,7 @@ bool CopyTextureFiles2836(studiohdr_v36_t *pStudioHdr)
 
 
 //bool CopyTextureFiles37( studiohdr37_t *pStudioHdr )
-bool CopyTextureFiles37(studiohdr_t *pStudioHdr)
+bool CopyTextureFiles37( studiohdr_t *pStudioHdr )
 {
 	char pAppDir[MAX_PATH];
 	memset( pAppDir, 0, sizeof(pAppDir) );
@@ -2656,7 +2302,7 @@ bool CopyTextureFiles37(studiohdr_t *pStudioHdr)
 		{
 			char pTextureName[MAX_PATH];
 			sprintf( pTextureName, "%s%s%s.vtf", pMaterialsPath, pStudioHdr->pCdtexture(j), pTexture->pszName() );
-			COM_WinFixSlashes( pTextureName );
+			V_FixSlashes( pTextureName );
 
 			FILE *fp = fopen( pTextureName, "rb" );
 
@@ -2698,64 +2344,74 @@ bool CopyTextureFiles37(studiohdr_t *pStudioHdr)
 
 
 
-
-int main( int argc, char **argv )
+bool InitInterfaces()
 {
-	char const *pArgFilename = Sys_FindArg( "-file", NULL );
-
-	if(!pArgFilename)
-	{
-		LogPrintf( "Use option: -file <model name>\r\n" );
-		return 0;
-	}
-
-	MathLib_Init(2.2f, 2.2f, 0.0f, 2.0f, false, false, false);
-
-
 	CSysModule *filesystemDLL = Sys_LoadModule( "filesystem_stdio" DLL_EXT_STRING );
 	if ( !filesystemDLL )
 	{
-		return 1;
+		return false;
 	}
 	CSysModule *engineDLL = Sys_LoadModule( "engine" DLL_EXT_STRING );
 	if ( !engineDLL )
 	{
-		return 1;
+		return false;
 	}
 
 	CreateInterfaceFn filesystemFactory = Sys_GetFactory( "filesystem_stdio" DLL_EXT_STRING );
 	if ( !filesystemFactory )
 	{
-		return 1;
+		return false;
 	}
 	CreateInterfaceFn engineFactory = Sys_GetFactory( "engine" DLL_EXT_STRING );
 	if ( !engineFactory )
 	{
-		return 1;
+		return false;
 	}
 
 	filesystem = ( IBaseFileSystem * )filesystemFactory( BASEFILESYSTEM_INTERFACE_VERSION, NULL );
 	if ( !filesystem )
 	{
-		return 1;
+		return false;
 	}
 	sharedmodelloader = ( ISharedModelLoader * )engineFactory( ISHAREDMODELLOADER_INTERFACE_VERSION, NULL );
 	if ( !sharedmodelloader )
 	{
-		return 1;
+		return false;
 	}
 	sharedmodelloader->InitFilesystem( filesystem );
 
+	return true;
+}
 
+int main( int argc, char **argv )
+{
+	CommandLine()->CreateCmdLine( argc, argv );
+
+	char const *pArgFilename = CommandLine()->ParmValue( "-file" );
+	if( !pArgFilename )
+	{
+		LogPrintf( "Use option: -file <model name>\r\n" );
+		return 0;
+	}
+
+	MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f, false, false, false );
+
+	if( !InitInterfaces() )
+		return 1;
 
 	char pFilename[MAX_PATH];
 	strncpy( pFilename, pArgFilename, sizeof( pFilename ) );
-
-	StripExtension( pFilename );
+	V_StripExtension( pFilename, pFilename, sizeof( pFilename ) );
 
 //	studiohdr_t *pStudioHdr = LoadSudioHdr( pFilename );
-	studiohdr_v36_t *pStudioHdr = LoadSudioHdr(pFilename);
+	studiohdr_v36_t *pStudioHdr = LoadSudioHdr( pFilename );
 	OptimizedModel::FileHeader_t *pVtxHdr = LoadVtxHdr( pFilename );
+
+	if( !pStudioHdr || !pVtxHdr )
+	{
+		LogPrintf( "Failed to load model: %s\r\n", pFilename );
+		return 0;
+	}
 
 	LogPrintf( "Load model: %s\r\n", pStudioHdr->name );
 
@@ -2780,10 +2436,10 @@ int main( int argc, char **argv )
 	//	GenerateReferenceSMD37((studiohdr37_t *)pStudioHdr, pVtxHdr);
 	//	GenerateAnimationSMD37((studiohdr37_t *)pStudioHdr);
 	//	CopyTextureFiles37((studiohdr37_t *)pStudioHdr);
-		GenerateQCFile37((studiohdr_t *)pStudioHdr);
-		GenerateReferenceSMD37((studiohdr_t *)pStudioHdr, pVtxHdr);
-		GenerateAnimationSMD37((studiohdr_t *)pStudioHdr);
-		CopyTextureFiles37((studiohdr_t *)pStudioHdr);
+		GenerateQCFile37( (studiohdr_t *)pStudioHdr );
+		GenerateReferenceSMD37( (studiohdr_t *)pStudioHdr, pVtxHdr );
+		GenerateAnimationSMD37( (studiohdr_t *)pStudioHdr );
+		CopyTextureFiles37( (studiohdr_t *)pStudioHdr );
 	}
 
 	return 1;

@@ -72,7 +72,7 @@ void CAddEmailDialog::OnOK()
 	}
 
 	char interval[ 256 ];
-	sprintf( interval, "%s %s", m_strMagnitude, m_strUnits );
+	sprintf( interval, "%s %s", m_strMagnitude.GetString(), m_strUnits.GetString());
 
 	GetEmailManager()->AddEmailAddress( m_strAddress, interval );
 

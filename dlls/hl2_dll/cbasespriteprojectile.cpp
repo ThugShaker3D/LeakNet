@@ -22,8 +22,8 @@ LINK_ENTITY_TO_CLASS( baseprojectile, CBaseSpriteProjectile );
 //---------------------------------------------------------
 BEGIN_DATADESC( CBaseSpriteProjectile )
 
-	DEFINE_FIELD( CBaseSpriteProjectile, m_iDmg,		FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseSpriteProjectile, m_iDmgType,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_iDmg,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_iDmgType,	FIELD_INTEGER ),
 
 END_DATADESC()
 

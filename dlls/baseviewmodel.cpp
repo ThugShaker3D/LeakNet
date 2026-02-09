@@ -29,29 +29,29 @@ void SendProxy_SequenceChanged( const void *pStruct, const void *pVarData, DVari
 //-----------------------------------------------------------------------------// 
 BEGIN_DATADESC( CBaseViewModel )
 
-	DEFINE_FIELD( CBaseViewModel, m_hOwner, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hOwner, FIELD_EHANDLE ),
 
 // Client only
-//	DEFINE_FIELD( CBaseViewModel, m_bAnimationRestart, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CBaseViewModel, m_nViewModelIndex, FIELD_INTEGER ),
-	DEFINE_FIELD( CBaseViewModel, m_flTimeWeaponIdle, FIELD_FLOAT ),
-	DEFINE_FIELD( CBaseViewModel, m_nAnimationParity, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_bAnimationRestart, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nViewModelIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flTimeWeaponIdle, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nAnimationParity, FIELD_INTEGER ),
 
 	// Client only
-//	DEFINE_FIELD( CBaseViewModel, m_nOldAnimationParity, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_nOldAnimationParity, FIELD_INTEGER ),
 
-	DEFINE_FIELD( CBaseViewModel, m_vecLastFacing, FIELD_VECTOR ),
-	DEFINE_FIELD( CBaseViewModel, m_hWeapon, FIELD_EHANDLE ),
-	DEFINE_UTLVECTOR( CBaseViewModel, m_hScreens, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_vecLastFacing, FIELD_VECTOR ),
+	DEFINE_FIELD( m_hWeapon, FIELD_EHANDLE ),
+	DEFINE_UTLVECTOR( m_hScreens, FIELD_EHANDLE ),
 
 // Read from weapons file
-//	DEFINE_FIELD( CBaseViewModel, m_sVMName, FIELD_STRING ),
-//	DEFINE_FIELD( CBaseViewModel, m_sAnimationPrefix, FIELD_STRING ),
+//	DEFINE_FIELD( m_sVMName, FIELD_STRING ),
+//	DEFINE_FIELD( m_sAnimationPrefix, FIELD_STRING ),
 
 // ---------------------------------------------------------------------
 
 // Don't save these, init to 0 and regenerate
-//	DEFINE_FIELD( CBaseViewModel, m_Activity, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_Activity, FIELD_INTEGER ),
 
 END_DATADESC()
 

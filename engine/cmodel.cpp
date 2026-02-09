@@ -10,7 +10,7 @@
 #include "quakedef.h"
 #include <string.h>
 #include <stdlib.h>
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "conprint.h"
 #include "common.h"
 #include "sysexternal.h"
@@ -1552,20 +1552,12 @@ void CM_DecompressVis( CCollisionBSPData *pBSPData, int cluster, int visType, by
 	
 	if ( !pBSPData )
 	{
-#ifdef _WIN32
-		__asm int 3
-#elif _LINUX
-		__asm("int $3");
-#endif
+		DebuggerBreak();
 	}
 
 	if ( cluster > pBSPData->numclusters || cluster < 0 )
 	{
-#ifdef _WIN32
-		__asm int 3
-#elif _LINUX
-		__asm("int $3");
-#endif
+		DebuggerBreak();
 		//AssertMsg(0, "Bad vis cluster\n");
 
 		CM_NullVis( pBSPData, out );

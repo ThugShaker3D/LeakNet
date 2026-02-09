@@ -6,7 +6,7 @@
 
 #include "cbase.h"
 #include "player.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "ai_speech.h"
 #include "stringregistry.h"
 #include "gamerules.h"
@@ -47,10 +47,10 @@ public:
 LINK_ENTITY_TO_CLASS( speaker, CSpeaker );
 
 BEGIN_DATADESC( CSpeaker )
-	DEFINE_FIELD( CSpeaker, m_preset, FIELD_INTEGER ),
-	DEFINE_KEYFIELD( CSpeaker, m_iszMessage, FIELD_STRING, "message" ),
-	DEFINE_THINKFUNC( CSpeaker, SpeakerThink ),
-	DEFINE_USEFUNC( CSpeaker, ToggleUse ),
+	DEFINE_FIELD( m_preset, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_iszMessage, FIELD_STRING, "message" ),
+	DEFINE_THINKFUNC( SpeakerThink ),
+	DEFINE_USEFUNC( ToggleUse ),
 END_DATADESC()
 
 //

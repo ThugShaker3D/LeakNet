@@ -12,7 +12,7 @@
 #include "baseviewmodel.h"
 #include "tf_gamerules.h"
 #include "tf_class_infiltrator.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -187,7 +187,7 @@ void CMenuClass::RecalculateMenu( CBaseTFPlayer *pViewer )
 	if ( !pViewer->GetTeam() )
 		return;
 
-	Q_snprintf( m_szMenuString,sizeof(m_szMenuString), "You are on Team %s\n\n\n\n\n\n\nPick your Class: \n\n\n", pViewer->GetTeam()->GetName() );
+	Q_snprintf( m_szMenuString, sizeof(m_szMenuString), "You are on Team %s\n\n\n\n\n\n\nPick your Class: \n\n\n", pViewer->GetTeam()->GetName() );
 
 	int iClassNum = 1;
 
@@ -209,14 +209,14 @@ void CMenuClass::RecalculateMenu( CBaseTFPlayer *pViewer )
 			Q_snprintf( sClass, sizeof(sClass), "->%d. %s    (%d in your team)\n\n", iClassNum, GetTFClassInfo( i )->m_pClassName, iNumber );
 		}
 
-		strncat( m_szMenuString, sClass,sizeof(m_szMenuString) );
+		Q_strncat( m_szMenuString, sClass, sizeof(m_szMenuString) );
 		iClassNum++;
 	}
 
 	// Allow aborting if they have a class
 	if ( pViewer->GetPlayerClass() )
 	{
-		strncat( m_szMenuString, "\n\n->9. Don't change class.\n", sizeof(m_szMenuString) );
+		Q_strncat( m_szMenuString, "\n\n->9. Don't change class.\n", sizeof(m_szMenuString) );
 	}
 }
 

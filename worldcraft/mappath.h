@@ -22,7 +22,7 @@
 #include <fstream>
 #include "Axes2.h"
 #include "KeyValues.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 
 class BoundBox;
 class CMapEntity;

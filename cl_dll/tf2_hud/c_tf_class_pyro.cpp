@@ -16,7 +16,7 @@ END_RECV_TABLE()
 
 BEGIN_PREDICTION_DATA_NO_BASE( C_PlayerClassPyro )
 
-	DEFINE_PRED_TYPEDESCRIPTION( C_PlayerClassPyro, m_ClassData, PlayerClassPyroData_t ),
+	DEFINE_PRED_TYPEDESCRIPTION( m_ClassData, PlayerClassPyroData_t ),
 
 END_PREDICTION_DATA()
 

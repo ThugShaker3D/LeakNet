@@ -78,7 +78,7 @@ LINK_ENTITY_TO_CLASS( monster_ichthyosaur, CNPC_Ichthyosaur );
 
 BEGIN_DATADESC( CNPC_Ichthyosaur )
 	// Function Pointers
-	DEFINE_ENTITYFUNC( CNPC_Ichthyosaur, BiteTouch ),
+	DEFINE_ENTITYFUNC( BiteTouch ),
 END_DATADESC()
 
 

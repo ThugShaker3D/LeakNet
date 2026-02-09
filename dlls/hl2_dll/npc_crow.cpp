@@ -205,14 +205,14 @@ LINK_ENTITY_TO_CLASS( npc_crow, CNPC_Crow );
 
 BEGIN_DATADESC( CNPC_Crow )
 
-	DEFINE_FIELD( CNPC_Crow, m_flGroundIdleMoveTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Crow, m_flHopStartZ, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Crow, m_flEnemyDist, FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Crow, m_nMorale, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Crow, m_bReachedMoveGoal, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flGroundIdleMoveTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flHopStartZ, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flEnemyDist, FIELD_FLOAT ),
+	DEFINE_FIELD( m_nMorale, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bReachedMoveGoal, FIELD_BOOLEAN ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CNPC_Crow, FIELD_VOID, "FlyAway", InputFlyAway ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "FlyAway", InputFlyAway ),
 
 END_DATADESC()
 

@@ -44,16 +44,16 @@ LINK_ENTITY_TO_CLASS( path_corner_crash, CPathCornerCrash );
 
 BEGIN_DATADESC( CPathCorner )
 
-	DEFINE_KEYFIELD( CPathCorner, m_flWait, FIELD_FLOAT, "wait" ),
+	DEFINE_KEYFIELD( m_flWait, FIELD_FLOAT, "wait" ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CPathCorner,	FIELD_STRING, "SetNextPathCorner", InputSetNextPathCorner),
+	DEFINE_INPUTFUNC( FIELD_STRING, "SetNextPathCorner", InputSetNextPathCorner),
 
 	// Internal inputs - not exposed in the FGD
-	DEFINE_INPUTFUNC( CPathCorner, FIELD_VOID, "InPass", InputInPass ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "InPass", InputInPass ),
 
 	// Outputs
-	DEFINE_OUTPUT( CPathCorner, m_OnPass, "OnPass"),
+	DEFINE_OUTPUT( m_OnPass, "OnPass"),
 
 END_DATADESC()
 
@@ -141,25 +141,25 @@ void CPathCorner::DrawDebugGeometryOverlays(void)
 
 BEGIN_DATADESC( CPathTrack )
 
-	DEFINE_FIELD( CPathTrack, m_length, FIELD_FLOAT ),
-	DEFINE_FIELD( CPathTrack, m_pnext, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CPathTrack, m_paltpath, FIELD_CLASSPTR ),
-	DEFINE_FIELD( CPathTrack, m_pprevious, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_length, FIELD_FLOAT ),
+	DEFINE_FIELD( m_pnext, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_paltpath, FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pprevious, FIELD_CLASSPTR ),
 	
-	DEFINE_KEYFIELD( CPathTrack, m_altName, FIELD_STRING, "altpath" ),
+	DEFINE_KEYFIELD( m_altName, FIELD_STRING, "altpath" ),
 	
-	DEFINE_INPUTFUNC( CPathTrack, FIELD_VOID, "InPass", InputPass ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "InPass", InputPass ),
 	
-	DEFINE_INPUTFUNC( CPathTrack, FIELD_VOID, "EnableAlternatePath", InputEnableAlternatePath ),
-	DEFINE_INPUTFUNC( CPathTrack, FIELD_VOID, "DisableAlternatePath", InputDisableAlternatePath ),
-	DEFINE_INPUTFUNC( CPathTrack, FIELD_VOID, "ToggleAlternatePath", InputToggleAlternatePath ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "EnableAlternatePath", InputEnableAlternatePath ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "DisableAlternatePath", InputDisableAlternatePath ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ToggleAlternatePath", InputToggleAlternatePath ),
 
-	DEFINE_INPUTFUNC( CPathTrack, FIELD_VOID, "EnablePath", InputEnablePath ),
-	DEFINE_INPUTFUNC( CPathTrack, FIELD_VOID, "DisablePath", InputDisablePath ),
-	DEFINE_INPUTFUNC( CPathTrack, FIELD_VOID, "TogglePath", InputTogglePath ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "EnablePath", InputEnablePath ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "DisablePath", InputDisablePath ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TogglePath", InputTogglePath ),
 
 	// Outputs
-	DEFINE_OUTPUT(CPathTrack, m_OnPass, "OnPass"),
+	DEFINE_OUTPUT(m_OnPass, "OnPass"),
 
 END_DATADESC()
 

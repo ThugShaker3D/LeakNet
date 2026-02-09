@@ -292,7 +292,7 @@ static char const *Cmd_TranslateFileAssociation( char const *fullcmd, char const
 	char temp[ 512 ];
 	Q_strncpy( temp, param, sizeof( temp ) );
 
-	COM_FixSlashes( temp );
+	V_FixSlashes( temp );
 
 	Q_strlower( temp );
 
@@ -313,7 +313,7 @@ static char const *Cmd_TranslateFileAssociation( char const *fullcmd, char const
 		}
 
 		Q_strncpy( sz, temp, sizeof( sz ) );
-		COM_FileBase( sz, temp );
+		Q_FileBase( sz, temp, sizeof( temp ) );
 
 		Q_snprintf( sz, sizeof( sz ), "+%s %s", info.command_to_issue, temp );
 	
@@ -385,8 +385,8 @@ void Cmd_StuffCmds_f (void)
 			c = text[j];
 			text[j] = 0;
 			
-			Q_strcat (build, text+i);
-			Q_strcat (build, "\n");
+			Q_strncat (build, text+i, s+1, COPY_ALL_CHARACTERS);
+			Q_strncat (build, "\n", s+1, COPY_ALL_CHARACTERS);
 			text[j] = c;
 			i = j - 1;
 		}
@@ -440,7 +440,7 @@ void Cmd_Exec_f (void)
 	Q_snprintf( fileName, sizeof( fileName ), "//%s/cfg/%s", pPathID, s );
 
 	// Ensure it has an extension
-	COM_DefaultExtension( fileName, ".cfg", sizeof( fileName ) );
+	Q_DefaultExtension( fileName, ".cfg", sizeof( fileName ) );
 
 	f = (char *)COM_LoadHunkFile (fileName);
 	if (!f)

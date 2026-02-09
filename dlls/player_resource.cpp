@@ -20,15 +20,15 @@ END_SEND_TABLE()
 
 BEGIN_DATADESC( CPlayerResource )
 
-	// DEFINE_ARRAY( CPlayerResource, m_iPing, FIELD_INTEGER, MAX_PLAYERS+1 ),
-	// DEFINE_ARRAY( CPlayerResource, m_iPacketloss, FIELD_INTEGER, MAX_PLAYERS+1 ),
-	// DEFINE_ARRAY( CPlayerResource, m_iScore, FIELD_INTEGER, MAX_PLAYERS+1 ),
-	// DEFINE_ARRAY( CPlayerResource, m_iDeaths, FIELD_INTEGER, MAX_PLAYERS+1 ),
-	// DEFINE_ARRAY( CPlayerResource, m_bConnected, FIELD_INTEGER, MAX_PLAYERS+1 ),
-	// DEFINE_FIELD( CPlayerResource, m_flNextPingUpdate, FIELD_FLOAT ),
+	// DEFINE_ARRAY( m_iPing, FIELD_INTEGER, MAX_PLAYERS+1 ),
+	// DEFINE_ARRAY( m_iPacketloss, FIELD_INTEGER, MAX_PLAYERS+1 ),
+	// DEFINE_ARRAY( m_iScore, FIELD_INTEGER, MAX_PLAYERS+1 ),
+	// DEFINE_ARRAY( m_iDeaths, FIELD_INTEGER, MAX_PLAYERS+1 ),
+	// DEFINE_ARRAY( m_bConnected, FIELD_INTEGER, MAX_PLAYERS+1 ),
+	// DEFINE_FIELD( m_flNextPingUpdate, FIELD_FLOAT ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CPlayerResource, ResourceThink ),
+	DEFINE_FUNCTION( ResourceThink ),
 
 END_DATADESC()
 

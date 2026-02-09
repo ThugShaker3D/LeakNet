@@ -5,14 +5,10 @@ BEGIN_SRC( PHONEMEEXTRACTOR_IMS_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
-			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			"${SRCDIR}/public/sentence.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
 
 			"${SRCDIR}/utils/common/cmdlib.cpp"
 
@@ -32,26 +28,26 @@ BEGIN_SRC( PHONEMEEXTRACTOR_IMS_HEADER_FILES "Header Files" )
 		#{
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basetypes.h"
-			"${SRCDIR}/public/characterset.h"
+			"${SRCDIR}/public/tier1/characterset.h"
 			"${SRCDIR}/public/commonmacros.h"
 			"${SRCDIR}/public/filesystem.h"
 			"${SRCDIR}/public/filesystem_helpers.h"
 			"${SRCDIR}/public/filesystem_tools.h"
-			"${SRCDIR}/public/interface.h"
-			"${SRCDIR}/public/mathlib.h"
+			"${SRCDIR}/public/tier1/interface.h"
+			"${SRCDIR}/public/mathlib/mathlib.h"
 			"${SRCDIR}/public/protected_things.h"
 			"${SRCDIR}/public/sentence.h"
 			"${SRCDIR}/public/string_t.h"
 			"${SRCDIR}/public/tier0/dbg.h"
 			"${SRCDIR}/public/tier0/fasttimer.h"
 			"${SRCDIR}/public/tier0/platform.h"
-			"${SRCDIR}/public/utlbuffer.h"
-			"${SRCDIR}/public/utllinkedlist.h"
-			"${SRCDIR}/public/utlmemory.h"
-			"${SRCDIR}/public/utlvector.h"
-			"${SRCDIR}/public/vector.h"
-			"${SRCDIR}/public/vector2d.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/utlbuffer.h"
+			"${SRCDIR}/public/tier1/utllinkedlist.h"
+			"${SRCDIR}/public/tier1/utlmemory.h"
+			"${SRCDIR}/public/tier1/utlvector.h"
+			"${SRCDIR}/public/mathlib/vector.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 
 			"${SRCDIR}/utils/common/cmdlib.h"
@@ -97,5 +93,7 @@ target_link_libraries(
 	phonemeextractor_ims PRIVATE
 
 	"${SRCDIR}/utils/sapi51/lib/i386/sapi.lib"
+
+	mathlib
 )
 

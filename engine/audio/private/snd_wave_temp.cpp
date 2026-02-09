@@ -24,8 +24,8 @@ extern IFileSystem *g_pFileSystem;
 void WaveCreateTmpFile( const char *filename, int rate, int bits, int channels )
 {
 	char tmpfilename[256];
-	COM_StripExtension( filename, tmpfilename, sizeof( tmpfilename ) );
-	COM_DefaultExtension( tmpfilename, ".WAV", sizeof( tmpfilename ) );
+	Q_StripExtension( filename, tmpfilename, sizeof( tmpfilename ) );
+	Q_DefaultExtension( tmpfilename, ".WAV", sizeof( tmpfilename ) );
 
 	FileHandle_t file;
 	file = g_pFileSystem->Open( tmpfilename, "wb" );
@@ -64,8 +64,8 @@ void WaveCreateTmpFile( const char *filename, int rate, int bits, int channels )
 void WaveAppendTmpFile( const char *filename, void *buffer, int bufferSize )
 {
 	char tmpfilename[256];
-	COM_StripExtension( filename, tmpfilename, sizeof( tmpfilename ) );
-	COM_DefaultExtension( tmpfilename, ".WAV", sizeof( tmpfilename ) );
+	Q_StripExtension( filename, tmpfilename, sizeof( tmpfilename ) );
+	Q_DefaultExtension( tmpfilename, ".WAV", sizeof( tmpfilename ) );
 
 	FileHandle_t file;
 	file = g_pFileSystem->Open( tmpfilename, "r+b" );
@@ -77,8 +77,8 @@ void WaveAppendTmpFile( const char *filename, void *buffer, int bufferSize )
 void WaveFixupTmpFile( const char *filename )
 {
 	char tmpfilename[256];
-	COM_StripExtension( filename, tmpfilename, sizeof( tmpfilename ) );
-	COM_DefaultExtension( tmpfilename, ".WAV", sizeof( tmpfilename ) );
+	Q_StripExtension( filename, tmpfilename, sizeof( tmpfilename ) );
+	Q_DefaultExtension( tmpfilename, ".WAV", sizeof( tmpfilename ) );
 
 	FileHandle_t file;
 	file = g_pFileSystem->Open( tmpfilename, "r+b" );

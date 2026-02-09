@@ -80,6 +80,6 @@ qboolean SV_RedirectActive( void )
 //-----------------------------------------------------------------------------
 void SV_RedirectAddText( const char *txt )
 {
-	SV_RedirectCheckFlush( strlen( txt ) );
-	Q_strcat ( sv_redirect_buffer, (char *)txt );
+	SV_RedirectCheckFlush( Q_strlen( txt ) );
+	Q_strncat ( sv_redirect_buffer, txt, sizeof( sv_redirect_buffer ), COPY_ALL_CHARACTERS );
 }

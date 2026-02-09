@@ -7,8 +7,8 @@
 #include <stdio.h>
 #include <math.h>
 #include "cmdlib.h"
-#include "mathlib.h"
-#include "vstdlib/strtools.h"
+#include "mathlib/mathlib.h"
+#include "tier1/strtools.h"
 #include "physdll.h"
 #include "phyfile.h"
 #include "vphysics_interface.h"
@@ -510,7 +510,7 @@ void ReadPHYFile(char *name, int nList)
 void ReadPolyFile (char *name)
 {
 	char ext[4];
-	ExtractFileExtension( name, ext, 4 );
+	Q_ExtractFileExtension( name, ext, 4 );
 
 	if ( !Q_stricmp( ext, "phy" ) )
 	{
@@ -1085,8 +1085,7 @@ int WINAPI WinMain (HINSTANCE hInstance, HINSTANCE hPrevInstance
 
 	//	*pStart = '\0';
 
-		StripExtension( szTempCmd );
-		strcat(szTempCmd, ".prt");
+		Q_SetExtension( szTempCmd, ".prt", sizeof( szTempCmd ) );
 
 		ReadPortalFile(szTempCmd);
 	};

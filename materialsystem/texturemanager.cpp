@@ -19,7 +19,7 @@
 #include "materialsystem/materialsystem_config.h"
 #include "texturemanager.h"
 
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "utlvector.h"
 #include "itextureinternal.h"
 #include "vtf/vtf.h"

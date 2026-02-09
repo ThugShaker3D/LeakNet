@@ -65,11 +65,11 @@ PRECACHE_WEAPON_REGISTER( weapon_bugbait );
 
 BEGIN_DATADESC( CWeaponBugBait )
 
-	DEFINE_FIELD( CWeaponBugBait, m_pSporeTrail,	FIELD_CLASSPTR ),
-	DEFINE_FIELD( CWeaponBugBait, m_bRedraw,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponBugBait, m_bEmitSpores,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_pSporeTrail,	FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_bRedraw,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bEmitSpores,	FIELD_BOOLEAN ),
 
-DEFINE_FUNCTION( CWeaponBugBait, BaitTouch ),
+DEFINE_FUNCTION( BaitTouch ),
 
 END_DATADESC()
 

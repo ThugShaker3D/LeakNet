@@ -13,9 +13,9 @@
 #include "vrad.h"
 #include "lightmap.h"
 #include "radial.h"
-#include <bumpvects.h>
+#include <mathlib/bumpvects.h>
 #include "UtlRBTree.h"
-#include "VMatrix.h"
+#include "mathlib/VMatrix.h"
 #include "macro_texture.h"
 
 

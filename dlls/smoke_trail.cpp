@@ -27,19 +27,19 @@ LINK_ENTITY_TO_CLASS(env_smoketrail, SmokeTrail);
 
 BEGIN_DATADESC( SmokeTrail )
 
-	DEFINE_FIELD( SmokeTrail, m_StartColor, FIELD_VECTOR ),
-	DEFINE_FIELD( SmokeTrail, m_EndColor, FIELD_VECTOR ),
-	DEFINE_FIELD( SmokeTrail, m_Opacity, FIELD_FLOAT ),
-	DEFINE_FIELD( SmokeTrail, m_SpawnRate, FIELD_FLOAT ),
-	DEFINE_FIELD( SmokeTrail, m_ParticleLifetime, FIELD_FLOAT ),
-	DEFINE_FIELD( SmokeTrail, m_StopEmitTime, FIELD_TIME ),
-	DEFINE_FIELD( SmokeTrail, m_MinSpeed, FIELD_FLOAT ),
-	DEFINE_FIELD( SmokeTrail, m_MaxSpeed, FIELD_FLOAT ),
-	DEFINE_FIELD( SmokeTrail, m_StartSize, FIELD_FLOAT ),
-	DEFINE_FIELD( SmokeTrail, m_EndSize, FIELD_FLOAT ),
-	DEFINE_FIELD( SmokeTrail, m_SpawnRadius, FIELD_FLOAT ),
-	DEFINE_FIELD( SmokeTrail, m_bEmit, FIELD_BOOLEAN ),
-	DEFINE_FIELD( SmokeTrail, m_nAttachment, FIELD_INTEGER ),
+	DEFINE_FIELD( m_StartColor, FIELD_VECTOR ),
+	DEFINE_FIELD( m_EndColor, FIELD_VECTOR ),
+	DEFINE_FIELD( m_Opacity, FIELD_FLOAT ),
+	DEFINE_FIELD( m_SpawnRate, FIELD_FLOAT ),
+	DEFINE_FIELD( m_ParticleLifetime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_StopEmitTime, FIELD_TIME ),
+	DEFINE_FIELD( m_MinSpeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_MaxSpeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_StartSize, FIELD_FLOAT ),
+	DEFINE_FIELD( m_EndSize, FIELD_FLOAT ),
+	DEFINE_FIELD( m_SpawnRadius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bEmit, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nAttachment, FIELD_INTEGER ),
 
 END_DATADESC()
 
@@ -137,20 +137,20 @@ LINK_ENTITY_TO_CLASS( env_rockettrail, RocketTrail );
 
 BEGIN_DATADESC( RocketTrail )
 
-	DEFINE_FIELD( RocketTrail, m_StartColor, FIELD_VECTOR ),
-	DEFINE_FIELD( RocketTrail, m_EndColor, FIELD_VECTOR ),
-	DEFINE_FIELD( RocketTrail, m_Opacity, FIELD_FLOAT ),
-	DEFINE_FIELD( RocketTrail, m_SpawnRate, FIELD_FLOAT ),
-	DEFINE_FIELD( RocketTrail, m_ParticleLifetime, FIELD_FLOAT ),
-	DEFINE_FIELD( RocketTrail, m_StopEmitTime, FIELD_TIME ),
-	DEFINE_FIELD( RocketTrail, m_MinSpeed, FIELD_FLOAT ),
-	DEFINE_FIELD( RocketTrail, m_MaxSpeed, FIELD_FLOAT ),
-	DEFINE_FIELD( RocketTrail, m_StartSize, FIELD_FLOAT ),
-	DEFINE_FIELD( RocketTrail, m_EndSize, FIELD_FLOAT ),
-	DEFINE_FIELD( RocketTrail, m_SpawnRadius, FIELD_FLOAT ),
-	DEFINE_FIELD( RocketTrail, m_bEmit, FIELD_BOOLEAN ),
-	DEFINE_FIELD( RocketTrail, m_nAttachment, FIELD_INTEGER ),
-	DEFINE_FIELD( RocketTrail, m_bDamaged, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_StartColor, FIELD_VECTOR ),
+	DEFINE_FIELD( m_EndColor, FIELD_VECTOR ),
+	DEFINE_FIELD( m_Opacity, FIELD_FLOAT ),
+	DEFINE_FIELD( m_SpawnRate, FIELD_FLOAT ),
+	DEFINE_FIELD( m_ParticleLifetime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_StopEmitTime, FIELD_TIME ),
+	DEFINE_FIELD( m_MinSpeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_MaxSpeed, FIELD_FLOAT ),
+	DEFINE_FIELD( m_StartSize, FIELD_FLOAT ),
+	DEFINE_FIELD( m_EndSize, FIELD_FLOAT ),
+	DEFINE_FIELD( m_SpawnRadius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bEmit, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_nAttachment, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bDamaged, FIELD_BOOLEAN ),
 
 END_DATADESC()
 
@@ -242,13 +242,13 @@ LINK_ENTITY_TO_CLASS(env_sporetrail, SporeTrail);
 
 BEGIN_DATADESC( SporeTrail )
 
-	DEFINE_FIELD( SporeTrail, m_vecEndColor, FIELD_VECTOR ),
-	DEFINE_FIELD( SporeTrail, m_flSpawnRate, FIELD_FLOAT ),
-	DEFINE_FIELD( SporeTrail, m_flParticleLifetime, FIELD_FLOAT ),
-	DEFINE_FIELD( SporeTrail, m_flStartSize, FIELD_FLOAT ),
-	DEFINE_FIELD( SporeTrail, m_flEndSize, FIELD_FLOAT ),
-	DEFINE_FIELD( SporeTrail, m_flSpawnRadius, FIELD_FLOAT ),
-	DEFINE_FIELD( SporeTrail, m_bEmit, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vecEndColor, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flSpawnRate, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flParticleLifetime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flStartSize, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flEndSize, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flSpawnRadius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bEmit, FIELD_BOOLEAN ),
 
 END_DATADESC()
 
@@ -306,12 +306,12 @@ LINK_ENTITY_TO_CLASS( env_sporeexplosion, SporeExplosion );
 
 BEGIN_DATADESC( SporeExplosion )
 
-	DEFINE_FIELD( SporeExplosion, m_flSpawnRate, FIELD_FLOAT ),
-	DEFINE_FIELD( SporeExplosion, m_flParticleLifetime, FIELD_FLOAT ),
-	DEFINE_FIELD( SporeExplosion, m_flStartSize, FIELD_FLOAT ),
-	DEFINE_FIELD( SporeExplosion, m_flEndSize, FIELD_FLOAT ),
-	DEFINE_FIELD( SporeExplosion, m_flSpawnRadius, FIELD_FLOAT ),
-	DEFINE_FIELD( SporeExplosion, m_bEmit, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flSpawnRate, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flParticleLifetime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flStartSize, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flEndSize, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flSpawnRadius, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bEmit, FIELD_BOOLEAN ),
 
 END_DATADESC()
 

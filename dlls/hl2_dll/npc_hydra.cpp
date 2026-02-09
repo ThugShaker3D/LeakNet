@@ -129,28 +129,28 @@ END_SEND_TABLE()
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_Hydra )
 
-	DEFINE_AUTO_ARRAY( CNPC_Hydra,	m_vecChain,				FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CNPC_Hydra,		m_activeChain,			FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Hydra,		m_bHasStuckSegments,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Hydra,		m_flCurrentLength,		FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Hydra,		m_vecHeadGoal,			FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CNPC_Hydra,		m_flHeadGoalInfluence,	FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Hydra,		m_vecHeadDir,			FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_Hydra,		m_flRelaxedLength,		FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Hydra,		m_vecOutward,			FIELD_VECTOR ),
-	DEFINE_UTLVECTOR( CNPC_Hydra,	m_body,					FIELD_EMBEDDED ), 
-	DEFINE_FIELD( CNPC_Hydra,		m_idealLength,			FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Hydra,		m_idealSegmentLength,	FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Hydra,		m_bExtendSoundActive,	FIELD_BOOLEAN ),
-	DEFINE_SOUNDPATCH( CNPC_Hydra,  m_pExtendTentacleSound ),
-	DEFINE_FIELD( CNPC_Hydra,		m_seed,					FIELD_FLOAT ),
-	DEFINE_FIELD( CNPC_Hydra,		m_vecTarget,			FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CNPC_Hydra,		m_vecTargetDir,			FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_Hydra,		m_flLastAdjustmentTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Hydra,		m_flTaskStartTime,		FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Hydra,		m_flTaskEndTime,		FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Hydra,		m_flLengthTime,			FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Hydra,		m_bStabbedEntity,		FIELD_BOOLEAN ),
+	DEFINE_AUTO_ARRAY( m_vecChain,				FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_activeChain,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_bHasStuckSegments,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flCurrentLength,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecHeadGoal,			FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_flHeadGoalInfluence,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecHeadDir,			FIELD_VECTOR ),
+	DEFINE_FIELD( m_flRelaxedLength,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecOutward,			FIELD_VECTOR ),
+	DEFINE_UTLVECTOR( m_body,					FIELD_EMBEDDED ), 
+	DEFINE_FIELD( m_idealLength,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_idealSegmentLength,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_bExtendSoundActive,	FIELD_BOOLEAN ),
+	DEFINE_SOUNDPATCH( m_pExtendTentacleSound ),
+	DEFINE_FIELD( m_seed,					FIELD_FLOAT ),
+	DEFINE_FIELD( m_vecTarget,			FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_vecTargetDir,			FIELD_VECTOR ),
+	DEFINE_FIELD( m_flLastAdjustmentTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flTaskStartTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_flTaskEndTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_flLengthTime,			FIELD_TIME ),
+	DEFINE_FIELD( m_bStabbedEntity,		FIELD_BOOLEAN ),
 
 END_DATADESC()
 
@@ -158,14 +158,14 @@ END_DATADESC()
 //-------------------------------------
 
 BEGIN_SIMPLE_DATADESC( HydraBone )
-	DEFINE_FIELD( HydraBone,		vecPos,			FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( HydraBone,		vecDelta,		FIELD_VECTOR ),
-	DEFINE_FIELD( HydraBone,		flIdealLength,	FIELD_FLOAT ),
-	DEFINE_FIELD( HydraBone,		flActualLength,	FIELD_FLOAT ),
-	DEFINE_FIELD( HydraBone,		bStuck,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( HydraBone,		bOnFire,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( HydraBone,		vecGoalPos,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( HydraBone,		flGoalInfluence,FIELD_FLOAT ),
+	DEFINE_FIELD( vecPos,			FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( vecDelta,		FIELD_VECTOR ),
+	DEFINE_FIELD( flIdealLength,	FIELD_FLOAT ),
+	DEFINE_FIELD( flActualLength,	FIELD_FLOAT ),
+	DEFINE_FIELD( bStuck,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( bOnFire,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( vecGoalPos,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( flGoalInfluence,FIELD_FLOAT ),
 END_DATADESC()
 
 //-------------------------------------
@@ -1616,10 +1616,10 @@ public:
 };
 
 BEGIN_DATADESC( CHydraImpale )
-	DEFINE_PHYSPTR( CHydraImpale, m_pConstraint ),
-	DEFINE_FIELD( CHydraImpale,		m_hHydra,			FIELD_EHANDLE ),
+	DEFINE_PHYSPTR( m_pConstraint ),
+	DEFINE_FIELD( m_hHydra,			FIELD_EHANDLE ),
 
-	DEFINE_THINKFUNC( CHydraImpale, ImpaleThink ),
+	DEFINE_THINKFUNC( ImpaleThink ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( hydra_impale, CHydraImpale );

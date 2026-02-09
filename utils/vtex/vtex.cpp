@@ -9,10 +9,10 @@
 #include <stdio.h>
 #include <malloc.h>
 #include <string.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include <sys/stat.h>
 #include "TGALoader.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "conio.h"
 #include <direct.h>
 #include <io.h>
@@ -786,7 +786,7 @@ bool GetOutputDir( const char *inputName, char *outputDir )
 	strcpy( outputDir, gamedir );
 	strcat( outputDir, "materials/" );
 	strcat( outputDir, pTmp );
-	StripFilename( outputDir );
+	Q_StripFilename( outputDir );
 	if( !g_Quiet )
 	{
 		printf( "output directory: %s\n", outputDir );
@@ -796,9 +796,10 @@ bool GetOutputDir( const char *inputName, char *outputDir )
 
 bool IsCube( const char *inputName )
 {
-	char *tgaName = ( char * )stackalloc( strlen( inputName ) + 1 + strlen( "rt.tga" ) );
+	int namelen = strlen( inputName ) + 1 + strlen( "rt.tga" );
+	char *tgaName = ( char * )stackalloc( namelen );
 	strcpy( tgaName, inputName );
-	StripExtension( tgaName );
+	Q_StripExtension( tgaName, tgaName, namelen );
 	strcat( tgaName, "rt.tga" );
 	struct	_stat buf;
 	if( _stat( tgaName, &buf ) != -1 )
@@ -864,8 +865,8 @@ int Find_Files( WIN32_FIND_DATA &wfd, HANDLE &hResult, const char *basedir, cons
 		sprintf( texturename, "%s\\%s", p, fname );
 		
 		// Convert all to lower case
-		_strlwr( texturename );
-		_strlwr( filename );
+		Q_strlower( texturename );
+		Q_strlower( filename );
 	}
 
 	return bMoreFiles;
@@ -877,8 +878,8 @@ bool Process_File( char *pInputBaseName )
 	int endFrame = -1;
 	char outputDir[1024];
 	
-	COM_FixSlashes( pInputBaseName );
-	StripExtension( pInputBaseName );
+	V_FixSlashes( pInputBaseName );
+	Q_StripExtension( pInputBaseName, pInputBaseName, Q_strlen( pInputBaseName ) + 1 );
 	
 	if( !g_Quiet )
 	{
@@ -1052,7 +1053,7 @@ int main( int argc, char **argv )
 
 			_splitpath( pInputBaseName, NULL, NULL, NULL, ext ); //find extension wanted
 
-			ExtractFilePath ( pInputBaseName, basedir);
+			Q_ExtractFilePath ( pInputBaseName, basedir, sizeof( basedir ) );
 			sprintf( search, "%s\\*.*", basedir );
 
 			WIN32_FIND_DATA wfd;

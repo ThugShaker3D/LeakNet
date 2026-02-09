@@ -26,7 +26,7 @@
 
 #include "cmdlib.h"
 #include "scriplib.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "studio.h"
 #include "studiomdl.h"
 #include "collisionmodel.h"
@@ -1499,28 +1499,11 @@ void WriteSeqKeyValues( mstudioseqdesc_t *pseqdesc, CUtlVector< char > *pKeyValu
 	ALIGN4( pData );
 }
 
-void StudioMdl_FixSlashes( char *pname )
-{
-#ifdef _WIN32
-	while ( *pname ) {
-		if ( *pname == '/' )
-			*pname = '\\';
-		pname++;
-	}
-#else 
-	while ( *pname ) {
-		if ( *pname == '\\' )
-			*pname = '/';
-		pname++;
-	}
-#endif
-}
-
 void EnsureFileDirectoryExists( const char *pFilename )
 {
 	char dirName[MAX_PATH];
 	Q_strncpy( dirName, pFilename, sizeof( dirName ) );
-	StudioMdl_FixSlashes( dirName );
+	V_FixSlashes( dirName );
 	char *pLastSlash = strrchr( dirName, CORRECT_PATH_SEPARATOR );
 	if ( pLastSlash )
 	{
@@ -1546,7 +1529,7 @@ void WriteFile (void)
 
 	pStart = (byte *)kalloc( 1, FILEBUFFER );
 
-	StripExtension (outname);
+	Q_StripExtension (outname,outname,sizeof(outname));
 
 	for (i = 1; i < g_numseqgroups; i++)
 	{

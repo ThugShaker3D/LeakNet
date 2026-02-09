@@ -3,7 +3,7 @@
 #include "animation.h"
 
 BEGIN_DATADESC( CActAnimating )
-	DEFINE_FIELD( CActAnimating, m_Activity, FIELD_INTEGER ),
+	DEFINE_FIELD( m_Activity, FIELD_INTEGER ),
 END_DATADESC()
 
 

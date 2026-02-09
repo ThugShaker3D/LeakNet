@@ -20,12 +20,14 @@
 typedef unsigned char byte;
 #pragma warning(disable:4244)
 
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "keyframe.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "rope_shared.h"
 
+#if !defined( ARRAYSIZE )
 #define ARRAYSIZE(p)		(sizeof(p)/sizeof(p[0]))
+#endif
 
 
 //-----------------------------------------------------------------------------
@@ -440,7 +442,7 @@ typedef void (*RotationInterpolatorFunc_t)(float time, Quaternion &outRot);
 
 typedef struct 
 {
-	char *szName;
+	const char *szName;
 	RotationInterpolatorFunc_t pFunc;
 
 	// defines the range of keys this interpolator needs to function
@@ -465,7 +467,7 @@ int Motion_GetNumberOfRotationInterpolators( void )
 	return ARRAYSIZE(g_RotationInterpolators);
 }
 
-bool Motion_GetRotationInterpolatorDetails( int rotInterpNum, char **outName, int *outMinKeyReq, int *outMaxKeyReq )
+bool Motion_GetRotationInterpolatorDetails( int rotInterpNum, const char **outName, int *outMinKeyReq, int *outMaxKeyReq )
 {
 	if ( rotInterpNum < 0 || rotInterpNum >= Motion_GetNumberOfRotationInterpolators() )
 	{

@@ -220,7 +220,7 @@ void CL_CheckClientState( void )
 		GetTestScriptMgr()->CheckPoint( "FinishedMapLoad" );
 
 		char mapname[ MAX_OSPATH ];
-		COM_FileBase( modelloader->GetName( host_state.worldmodel ), mapname );
+		Q_FileBase( modelloader->GetName( host_state.worldmodel ), mapname, sizeof( mapname ) );
 
 		demo->CheckAutoRecord( mapname );
 		demo->StartRendering();
@@ -1082,10 +1082,11 @@ void CL_CheckLogoFile( char *protinfo, int length )
 	CRC32_t crc;
 	CRC_File( &crc, logotexture );
 
-	char crcfilename[ 512 ];
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&crc, sizeof( crc ), hex, sizeof( hex ) );
 
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf",
-		COM_BinPrintf( (byte *)&crc, 4 ) );
+	char crcfilename[ 512 ];
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", hex );
 
 	if ( !g_pFileSystem->FileExists( crcfilename ) )
 	{
@@ -1106,7 +1107,7 @@ void CL_CheckLogoFile( char *protinfo, int length )
 	// FIXME: Validate the .vtf file!!!
 
 	// Send the CRC of the logo file
-	Info_SetValueForKey( protinfo, "logo", COM_BinPrintf( (byte *)&crc, 4 ), length );
+	Info_SetValueForKey( protinfo, "logo", hex, length );
 }
 
 //-----------------------------------------------------------------------------
@@ -1124,7 +1125,10 @@ void CL_CheckSendTableCRC( char *protinfo, int length )
 		return;
 	}
 
-	Info_SetValueForKey( protinfo, "tablecrc", COM_BinPrintf( (byte *)&crc, 4 ), length );
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&crc, sizeof( crc ), hex, sizeof( hex ) );
+
+	Info_SetValueForKey( protinfo, "tablecrc", hex, length );
 }
 
 //-----------------------------------------------------------------------------
@@ -1568,11 +1572,11 @@ void CL_TakeSnapshotAndSwap()
 		{
 			if( world && world->GetModel() )
 			{
-				COM_FileBase( modelloader->GetName( ( model_t *)world->GetModel() ), base );
+				Q_FileBase( modelloader->GetName( ( model_t *)world->GetModel() ), base, sizeof( base ) );
 			}
 			else
 			{
-				strcpy( base, "Snapshot" );
+				Q_strncpy( base, "Snapshot", sizeof( base ) );
 			}
 			while( 1 )
 			{

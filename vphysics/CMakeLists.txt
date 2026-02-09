@@ -5,12 +5,8 @@ BEGIN_SRC( VPHYSICS_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
-			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/utlsymbol.cpp"
 
 			"convert.cpp"
 			"main.cpp"
@@ -109,5 +105,7 @@ target_link_libraries(
 	hk_base
 	ivp_compact_builder
 	ivp_physics
+
+	mathlib
 )
 

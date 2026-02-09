@@ -11,25 +11,25 @@
 //-----------------------------------------------------------------------------
 
 BEGIN_SIMPLE_DATADESC( CBaseSimTimer )
-	DEFINE_FIELD( CBaseSimTimer,	m_next,			FIELD_TIME	),
+	DEFINE_FIELD( m_next,			FIELD_TIME	),
 END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC_( CSimTimer, CBaseSimTimer )
-	DEFINE_FIELD( CSimTimer,		m_interval,		FIELD_FLOAT	),
+	DEFINE_FIELD( m_interval,		FIELD_FLOAT	),
 END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC_( CRandSimTimer, CBaseSimTimer )
-	DEFINE_FIELD( CRandSimTimer,		m_minInterval,		FIELD_FLOAT	),
-	DEFINE_FIELD( CRandSimTimer,		m_maxInterval,		FIELD_FLOAT	),
+	DEFINE_FIELD( m_minInterval,		FIELD_FLOAT	),
+	DEFINE_FIELD( m_maxInterval,		FIELD_FLOAT	),
 END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC_( CRandStopwatchBase, CBaseSimTimer )
-	DEFINE_FIELD( CRandStopwatchBase, m_fIsRunning,	FIELD_BOOLEAN	),
+	DEFINE_FIELD( m_fIsRunning,	FIELD_BOOLEAN	),
 END_DATADESC()
 
 BEGIN_SIMPLE_DATADESC_( CRandStopwatch, CRandStopwatchBase )
-	DEFINE_FIELD( CRandSimTimer,		m_minInterval,		FIELD_FLOAT	),
-	DEFINE_FIELD( CRandSimTimer,		m_maxInterval,		FIELD_FLOAT	),
+	DEFINE_FIELD( m_minInterval,		FIELD_FLOAT	),
+	DEFINE_FIELD( m_maxInterval,		FIELD_FLOAT	),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------

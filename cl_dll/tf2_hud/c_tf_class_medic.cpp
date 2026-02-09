@@ -16,7 +16,7 @@ END_RECV_TABLE()
 
 BEGIN_PREDICTION_DATA_NO_BASE( C_PlayerClassMedic )
 
-	DEFINE_PRED_TYPEDESCRIPTION( C_PlayerClassMedic, m_ClassData, PlayerClassMedicData_t ),
+	DEFINE_PRED_TYPEDESCRIPTION( m_ClassData, PlayerClassMedicData_t ),
 
 END_PREDICTION_DATA()
 

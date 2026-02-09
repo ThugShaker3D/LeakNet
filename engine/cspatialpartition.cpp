@@ -44,7 +44,7 @@
 #include "ispatialpartitioninternal.h"
 #include "utllinkedlist.h"
 #include "utlvector.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "collisionutils.h"
 #include <float.h>
 #include "cmodel_private.h"

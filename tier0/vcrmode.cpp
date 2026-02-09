@@ -44,10 +44,7 @@ static void VCR_RuntimeAssertFn(int bAssert, char const *pStr)
 		char str[256];
 		
 		#ifdef _DEBUG
-			__asm
-			{
-					int 3
-			}
+			DebuggerBreak();
 		#endif
 
 		sprintf(str, "*** VCR ASSERT FAILED: %s ***\n", pStr);

@@ -16,7 +16,7 @@ END_RECV_TABLE()
 
 BEGIN_PREDICTION_DATA_NO_BASE( C_PlayerClassInfiltrator )
 
-	DEFINE_PRED_TYPEDESCRIPTION( C_PlayerClassInfiltrator, m_ClassData, PlayerClassInfiltratorData_t ),
+	DEFINE_PRED_TYPEDESCRIPTION( m_ClassData, PlayerClassInfiltratorData_t ),
 
 END_PREDICTION_DATA()
 

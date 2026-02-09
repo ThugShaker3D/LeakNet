@@ -45,26 +45,6 @@
 #include "utlsymbol.h"
 #include "bspfile.h"
 
-
-
-
-
-#ifdef _WIN32
-#define CORRECT_PATH_SEPARATOR '\\'
-#define INCORRECT_PATH_SEPARATOR '/'
-#elif _LINUX
-#define CORRECT_PATH_SEPARATOR '/'
-#define INCORRECT_PATH_SEPARATOR '\\'
-#endif
-
-#ifdef	_WIN32
-#define PATHSEPARATOR(c) ((c) == '\\' || (c) == '/')
-#elif _LINUX
-#define PATHSEPARATOR(c) ((c) == '/')
-#endif	//_WIN32
-
-
-
 class CBaseFileSystem : public IFileSystem
 {
 public:

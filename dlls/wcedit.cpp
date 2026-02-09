@@ -17,7 +17,7 @@
 //=============================================================================
 
 #include "cbase.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "player.h"
 #include "wcedit.h"
 #include "ai_network.h"

@@ -11,9 +11,9 @@
 #include "vtf/vtf.h"
 #include "utlbuffer.h"
 #include "tier0/dbg.h"
-#include "vector.h"
-#include "mathlib.h"
-#include "vstdlib/strtools.h"
+#include "mathlib/vector.h"
+#include "mathlib/mathlib.h"
+#include "tier1/strtools.h"
 #include "tier0/mem.h"
 
 // FIXME: Reenable once we have a multithreaded tier0 for tools

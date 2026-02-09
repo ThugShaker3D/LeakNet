@@ -106,10 +106,10 @@ PRECACHE_REGISTER(gravity_pellet);
 
 BEGIN_DATADESC( CGravityPellet )
 
-	DEFINE_PHYSPTR( CGravityPellet, m_pConstraint ),
-	DEFINE_FIELD( CGravityPellet,	m_isInert, FIELD_BOOLEAN ),
+	DEFINE_PHYSPTR( m_pConstraint ),
+	DEFINE_FIELD( m_isInert, FIELD_BOOLEAN ),
 	// physics system will fire this input if the constraint breaks due to physics
-	DEFINE_INPUTFUNC( CGravityPellet, FIELD_VOID, "ConstraintBroken", InputOnBreak ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ConstraintBroken", InputOnBreak ),
 
 END_DATADESC()
 
@@ -182,24 +182,24 @@ public:
 
 BEGIN_SIMPLE_DATADESC( CGravControllerPoint )
 
-	DEFINE_FIELD( CGravControllerPoint,	m_localPosition,		FIELD_VECTOR ),
-	DEFINE_FIELD( CGravControllerPoint,	m_targetPosition,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CGravControllerPoint,	m_worldPosition,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CGravControllerPoint,	m_localAlignNormal,		FIELD_VECTOR ),
-	DEFINE_FIELD( CGravControllerPoint,	m_localAlignPosition,	FIELD_VECTOR ),
-	DEFINE_FIELD( CGravControllerPoint,	m_targetAlignNormal,	FIELD_VECTOR ),
-	DEFINE_FIELD( CGravControllerPoint,	m_targetAlignPosition,	FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CGravControllerPoint,	m_align,				FIELD_BOOLEAN ),
-	DEFINE_FIELD( CGravControllerPoint,	m_saveDamping,			FIELD_FLOAT ),
-	DEFINE_FIELD( CGravControllerPoint,	m_maxVel,				FIELD_FLOAT ),
-	DEFINE_FIELD( CGravControllerPoint,	m_maxAcceleration,		FIELD_FLOAT ),
-	DEFINE_FIELD( CGravControllerPoint,	m_maxAngularAcceleration,	FIELD_VECTOR ),
-	DEFINE_FIELD( CGravControllerPoint,	m_attachedEntity,		FIELD_EHANDLE ),
-	DEFINE_FIELD( CGravControllerPoint,	m_targetRotation,		FIELD_VECTOR ),
-	DEFINE_FIELD( CGravControllerPoint,	m_timeToArrive,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_localPosition,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_targetPosition,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_worldPosition,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_localAlignNormal,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_localAlignPosition,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_targetAlignNormal,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_targetAlignPosition,	FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_align,				FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_saveDamping,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_maxVel,				FIELD_FLOAT ),
+	DEFINE_FIELD( m_maxAcceleration,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_maxAngularAcceleration,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_attachedEntity,		FIELD_EHANDLE ),
+	DEFINE_FIELD( m_targetRotation,		FIELD_VECTOR ),
+	DEFINE_FIELD( m_timeToArrive,			FIELD_FLOAT ),
 
 	// Physptrs can't be saved in embedded classes... this is to silence classcheck
-	// DEFINE_PHYSPTR( CGravControllerPoint, m_controller ),
+	// DEFINE_PHYSPTR( m_controller ),
 
 END_DATADESC()
 
@@ -585,33 +585,33 @@ PRECACHE_WEAPON_REGISTER(weapon_physgun);
 //---------------------------------------------------------
 BEGIN_SIMPLE_DATADESC( pelletlist_t )
 
-	DEFINE_FIELD( pelletlist_t, localNormal,				FIELD_VECTOR ),
-	DEFINE_FIELD( pelletlist_t, pellet,						FIELD_EHANDLE ),
-	DEFINE_FIELD( pelletlist_t, parent,						FIELD_EHANDLE ),
+	DEFINE_FIELD( localNormal,				FIELD_VECTOR ),
+	DEFINE_FIELD( pellet,						FIELD_EHANDLE ),
+	DEFINE_FIELD( parent,						FIELD_EHANDLE ),
 
 END_DATADESC()
 
 BEGIN_DATADESC( CWeaponGravityGun )
 
-	DEFINE_FIELD( CWeaponGravityGun, m_active,				FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponGravityGun, m_useDown,				FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponGravityGun, m_hObject,				FIELD_EHANDLE ),
-	DEFINE_FIELD( CWeaponGravityGun, m_distance,			FIELD_FLOAT ),
-	DEFINE_FIELD( CWeaponGravityGun, m_movementLength,		FIELD_FLOAT ),
-	DEFINE_FIELD( CWeaponGravityGun, m_lastYaw,				FIELD_FLOAT ),
-	DEFINE_FIELD( CWeaponGravityGun, m_soundState,			FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponGravityGun, m_viewModelIndex,		FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponGravityGun, m_originalObjectPosition,	FIELD_POSITION_VECTOR ),
-	DEFINE_EMBEDDED( CWeaponGravityGun, m_gravCallback ),
+	DEFINE_FIELD( m_active,				FIELD_INTEGER ),
+	DEFINE_FIELD( m_useDown,				FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hObject,				FIELD_EHANDLE ),
+	DEFINE_FIELD( m_distance,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_movementLength,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_lastYaw,				FIELD_FLOAT ),
+	DEFINE_FIELD( m_soundState,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_viewModelIndex,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_originalObjectPosition,	FIELD_POSITION_VECTOR ),
+	DEFINE_EMBEDDED( m_gravCallback ),
 	// Physptrs can't be saved in embedded classes..
-	DEFINE_PHYSPTR( CWeaponGravityGun, m_gravCallback.m_controller ),
-	DEFINE_EMBEDDED_AUTO_ARRAY( CWeaponGravityGun, m_activePellets ),
-	DEFINE_FIELD( CWeaponGravityGun, m_pelletCount,			FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponGravityGun, m_objectPelletCount,	FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponGravityGun, m_pelletHeld,			FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponGravityGun, m_pelletAttract,		FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponGravityGun, m_glueTime,			FIELD_TIME ),
-	DEFINE_FIELD( CWeaponGravityGun, m_glueTouching,		FIELD_BOOLEAN ),
+	DEFINE_PHYSPTR( m_gravCallback.m_controller ),
+	DEFINE_EMBEDDED_AUTO_ARRAY( m_activePellets ),
+	DEFINE_FIELD( m_pelletCount,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_objectPelletCount,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_pelletHeld,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_pelletAttract,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_glueTime,			FIELD_TIME ),
+	DEFINE_FIELD( m_glueTouching,		FIELD_BOOLEAN ),
 
 END_DATADESC()
 

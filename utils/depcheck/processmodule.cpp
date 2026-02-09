@@ -194,7 +194,7 @@ void CCodeProcessor::ProcessModule( bool forcequiet, int depth, int& maxdepth, i
 
 	// Load the base module
 	sprintf( filename, "%s\\%s", root, module );
-	_strlwr( filename );
+	Q_strlower( filename );
 
 	bool firstheader = true;
 retry:
@@ -433,10 +433,10 @@ char const *stristr( char const *src, char const *search )
 	char buf2[ 512 ];
 
 	strcpy( buf1, src );
-	__strlwr( buf1 );
+	_Q_strlower( buf1 );
 
 	strcpy( buf2, search );
-	__strlwr( buf2 );
+	_Q_strlower( buf2 );
 
 	char *p =  strstr( buf1, buf2 );
 	if ( p )

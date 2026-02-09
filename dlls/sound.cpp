@@ -13,7 +13,7 @@
 
 #include "cbase.h"
 #include "player.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "ai_speech.h"
 #include "stringregistry.h"
 #include "gamerules.h"
@@ -177,32 +177,32 @@ LINK_ENTITY_TO_CLASS( ambient_generic, CAmbientGeneric );
 
 BEGIN_DATADESC( CAmbientGeneric )
 
-	DEFINE_KEYFIELD( CAmbientGeneric, m_iszSound, FIELD_SOUNDNAME, "message" ),
-	DEFINE_KEYFIELD( CAmbientGeneric, m_radius,			FIELD_FLOAT, "radius" ),
-	DEFINE_KEYFIELD( CAmbientGeneric, m_sSourceEntName,	FIELD_STRING, "SourceEntityName" ),
+	DEFINE_KEYFIELD( m_iszSound, FIELD_SOUNDNAME, "message" ),
+	DEFINE_KEYFIELD( m_radius,			FIELD_FLOAT, "radius" ),
+	DEFINE_KEYFIELD( m_sSourceEntName,	FIELD_STRING, "SourceEntityName" ),
 	// recomputed in Activate()
-	// DEFINE_FIELD( CAmbientGeneric, m_hSoundSource, EHANDLE ),
+	// DEFINE_FIELD( m_hSoundSource, EHANDLE ),
 
-	DEFINE_FIELD( CAmbientGeneric, m_fActive, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAmbientGeneric, m_fLooping, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CAmbientGeneric, m_iSoundLevel, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fActive, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fLooping, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iSoundLevel, FIELD_INTEGER ),
 
 	// HACKHACK - This is not really in the spirit of the save/restore design, but save this
 	// out as a binary data block.  If the dynpitchvol_t is changed, old saved games will NOT
 	// load these correctly, so bump the save/restore version if you change the size of the struct
 	// The right way to do this is to split the input parms (read in keyvalue) into members and re-init this
 	// struct in Precache(), but it's unlikely that the struct will change, so it's not worth the time right now.
-	DEFINE_ARRAY( CAmbientGeneric, m_dpv, FIELD_CHARACTER, sizeof(dynpitchvol_t) ),
+	DEFINE_ARRAY( m_dpv, FIELD_CHARACTER, sizeof(dynpitchvol_t) ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CAmbientGeneric, RampThink ),
+	DEFINE_FUNCTION( RampThink ),
 
 	// Inputs
-	DEFINE_INPUTFUNC(CAmbientGeneric, FIELD_VOID, "PlaySound", InputPlaySound ),
-	DEFINE_INPUTFUNC(CAmbientGeneric, FIELD_VOID, "StopSound", InputStopSound ),
-	DEFINE_INPUTFUNC(CAmbientGeneric, FIELD_VOID, "ToggleSound", InputToggleSound ),
-	DEFINE_INPUTFUNC(CAmbientGeneric, FIELD_FLOAT, "Pitch", InputPitch ),
-	DEFINE_INPUTFUNC(CAmbientGeneric, FIELD_FLOAT, "Volume", InputVolume ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "PlaySound", InputPlaySound ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "StopSound", InputStopSound ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ToggleSound", InputToggleSound ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Pitch", InputPitch ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Volume", InputVolume ),
 
 END_DATADESC()
 
@@ -988,19 +988,19 @@ LINK_ENTITY_TO_CLASS( env_soundscape, CEnvSoundscape );
 
 BEGIN_DATADESC( CEnvSoundscape )
 
-	DEFINE_KEYFIELD( CEnvSoundscape, m_flRadius, FIELD_FLOAT, "radius" ),
-	DEFINE_FIELD( CEnvSoundscape, m_flRange, FIELD_FLOAT ),
+	DEFINE_KEYFIELD( m_flRadius, FIELD_FLOAT, "radius" ),
+	DEFINE_FIELD( m_flRange, FIELD_FLOAT ),
 	// don't save, recomputed on load
-	//DEFINE_FIELD( CEnvSoundscape, m_soundscapeIndex, FIELD_INTEGER ),
-	DEFINE_FIELD( CEnvSoundscape, m_soundscapeName, FIELD_STRING ),
+	//DEFINE_FIELD( m_soundscapeIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( m_soundscapeName, FIELD_STRING ),
 
 // Silence, Classcheck!
-//	DEFINE_ARRAY( CEnvSoundscape, m_positionNames, FIELD_STRING, 4 ),
+//	DEFINE_ARRAY( m_positionNames, FIELD_STRING, 4 ),
 
-	DEFINE_KEYFIELD( CEnvSoundscape, m_positionNames[0], FIELD_STRING, "position0" ),
-	DEFINE_KEYFIELD( CEnvSoundscape, m_positionNames[1], FIELD_STRING, "position1" ),
-	DEFINE_KEYFIELD( CEnvSoundscape, m_positionNames[2], FIELD_STRING, "position2" ),
-	DEFINE_KEYFIELD( CEnvSoundscape, m_positionNames[3], FIELD_STRING, "position3" ),
+	DEFINE_KEYFIELD( m_positionNames[0], FIELD_STRING, "position0" ),
+	DEFINE_KEYFIELD( m_positionNames[1], FIELD_STRING, "position1" ),
+	DEFINE_KEYFIELD( m_positionNames[2], FIELD_STRING, "position2" ),
+	DEFINE_KEYFIELD( m_positionNames[3], FIELD_STRING, "position3" ),
 
 END_DATADESC()
 

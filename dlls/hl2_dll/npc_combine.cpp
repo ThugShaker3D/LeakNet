@@ -113,28 +113,28 @@ LINK_ENTITY_TO_CLASS( npc_combine, CNPC_Combine );
 //---------------------------------------------------------
 BEGIN_DATADESC( CNPC_Combine )
 
-	DEFINE_FIELD( CNPC_Combine, m_nKickDamage, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Combine, m_vecTossVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_Combine, m_bStanding, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Combine, m_bCanCrouch, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Combine, m_bFirstEncounter, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Combine, m_iSentence, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Combine, m_voicePitch, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Combine, m_lastGrenadeCondition, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Combine, m_flNextPainSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Combine, m_flNextAlertSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Combine, m_flNextGrenadeCheck, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Combine, m_flNextLostSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Combine, m_flAlertPatrolTime, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Combine, m_nShots, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Combine, m_flShotDelay, FIELD_FLOAT ),
-	DEFINE_KEYFIELD( CNPC_Combine, m_iNumGrenades, FIELD_INTEGER, "NumGrenades" ),
+	DEFINE_FIELD( m_nKickDamage, FIELD_INTEGER ),
+	DEFINE_FIELD( m_vecTossVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_bStanding, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bCanCrouch, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bFirstEncounter, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iSentence, FIELD_INTEGER ),
+	DEFINE_FIELD( m_voicePitch, FIELD_INTEGER ),
+	DEFINE_FIELD( m_lastGrenadeCondition, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flNextPainSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextAlertSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextGrenadeCheck, FIELD_TIME ),
+	DEFINE_FIELD( m_flNextLostSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flAlertPatrolTime, FIELD_TIME ),
+	DEFINE_FIELD( m_nShots, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flShotDelay, FIELD_FLOAT ),
+	DEFINE_KEYFIELD( m_iNumGrenades, FIELD_INTEGER, "NumGrenades" ),
 
 	//							m_AssaultBehavior (auto saved by AI)
 	//							m_StandoffBehavior (auto saved by AI)
 
-	DEFINE_INPUTFUNC( CNPC_Combine,	FIELD_VOID,	"LookOff",	InputLookOff ),
-	DEFINE_INPUTFUNC( CNPC_Combine,	FIELD_VOID,	"LookOn",	InputLookOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"LookOff",	InputLookOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID,	"LookOn",	InputLookOn ),
 
 END_DATADESC()
 

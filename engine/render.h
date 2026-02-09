@@ -15,7 +15,7 @@
 #pragma once
 
 #include "packed_entity.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "interface.h"
 
 // render.h -- public interface to refresh functions

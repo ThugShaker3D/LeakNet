@@ -164,4 +164,4 @@ public:
 };
 
 
-#endif NPC_ROLLER_H
+#endif // NPC_ROLLER_H

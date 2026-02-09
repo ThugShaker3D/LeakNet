@@ -22,7 +22,7 @@
 #include "interface.h"
 
 #include "appframework/IAppSystem.h"
-#include "vector2d.h"  // must be before the namespace line
+#include "mathlib/vector2d.h"  // must be before the namespace line
 
 
 #ifdef CreateFont

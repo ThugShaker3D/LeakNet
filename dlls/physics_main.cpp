@@ -489,7 +489,7 @@ public:
 	{
 		// All elements are part of the same hierarchy, so they all have
 		// the same root, so it doesn't matter which one we grab
-		m_pRootHighestParent = GetHighestParent( m_pPushedEntities->m_rgPusher[0].m_pEntity );
+		m_pRootHighestParent = m_pPushedEntities->m_rgPusher[0].m_pEntity->GetRootMoveParent();
 		++s_nEnumCount;
 	}
 
@@ -545,7 +545,7 @@ private:
 		}
 
 		// We're not pushing stuff we're hierarchically attached to
-		CBaseEntity *pCheckHighestParent = GetHighestParent(pCheck);
+		CBaseEntity *pCheckHighestParent = pCheck->GetRootMoveParent();
 		if (pCheckHighestParent == m_pRootHighestParent)
 			return NULL;
 

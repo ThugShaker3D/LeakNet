@@ -25,12 +25,12 @@ LINK_ENTITY_TO_CLASS(info_node_link_controller, CAI_DynamicLinkController);
 
 BEGIN_DATADESC( CAI_DynamicLinkController )
 
-	DEFINE_KEYFIELD( CAI_DynamicLinkController, m_nLinkState, FIELD_INTEGER, "initialstate" ),
-	DEFINE_KEYFIELD( CAI_DynamicLinkController, m_strAllowUse, FIELD_STRING, "AllowUse" ),
-	DEFINE_UTLVECTOR( CAI_DynamicLinkController, m_ControlledLinks, FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_nLinkState, FIELD_INTEGER, "initialstate" ),
+	DEFINE_KEYFIELD( m_strAllowUse, FIELD_STRING, "AllowUse" ),
+	DEFINE_UTLVECTOR( m_ControlledLinks, FIELD_EHANDLE ),
 
-	DEFINE_INPUTFUNC( CAI_DynamicLinkController, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CAI_DynamicLinkController, FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
 
 END_DATADESC()
 
@@ -117,14 +117,14 @@ LINK_ENTITY_TO_CLASS(info_node_link, CAI_DynamicLink);
 BEGIN_DATADESC( CAI_DynamicLink )
 
 	//								m_pNextDynamicLink
-	DEFINE_KEYFIELD( CAI_DynamicLink, m_nLinkState, FIELD_INTEGER, "initialstate" ),
-	DEFINE_KEYFIELD( CAI_DynamicLink, m_nSrcID,		FIELD_INTEGER, "startnode" ),
-	DEFINE_KEYFIELD( CAI_DynamicLink, m_nDestID,	FIELD_INTEGER, "endnode" ),
-	DEFINE_KEYFIELD( CAI_DynamicLink, m_strAllowUse, FIELD_STRING, "AllowUse" ),
-	DEFINE_FIELD(	 CAI_DynamicLink, m_bFixedUpIds, FIELD_BOOLEAN ),
+	DEFINE_KEYFIELD( m_nLinkState, FIELD_INTEGER, "initialstate" ),
+	DEFINE_KEYFIELD( m_nSrcID,		FIELD_INTEGER, "startnode" ),
+	DEFINE_KEYFIELD( m_nDestID,	FIELD_INTEGER, "endnode" ),
+	DEFINE_KEYFIELD( m_strAllowUse, FIELD_STRING, "AllowUse" ),
+	DEFINE_FIELD(	 m_bFixedUpIds, FIELD_BOOLEAN ),
 
-	DEFINE_INPUTFUNC( CAI_DynamicLink, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CAI_DynamicLink, FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
 
 END_DATADESC()
 

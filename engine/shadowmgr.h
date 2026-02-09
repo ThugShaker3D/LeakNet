@@ -19,7 +19,7 @@
 #endif
 
 #include "engine/ishadowmgr.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 
 //-----------------------------------------------------------------------------
 // Shadow decals are applied to a single surface

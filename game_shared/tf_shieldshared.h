@@ -11,9 +11,9 @@
 #pragma once
 #endif
 
-#include "mathlib.h"
-#include "vector.h"
-#include "vmatrix.h"
+#include "mathlib/mathlib.h"
+#include "mathlib/vector.h"
+#include "mathlib/vmatrix.h"
 #include "utlvector.h"
 #include "sheetsimulator.h"
 #include "predictable_entity.h"

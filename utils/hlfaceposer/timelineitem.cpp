@@ -8,11 +8,11 @@
 #include <stdio.h>
 #include "TimelineItem.h"
 #include "choreowidgetdrawhelper.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "expressions.h"
 #include "StudioModel.h"
 #include "expclass.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "ExpressionTool.h"
 #include "choreoevent.h"
 #include "choreoscene.h"

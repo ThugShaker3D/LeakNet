@@ -252,42 +252,42 @@ private:
 //Datatable
 BEGIN_DATADESC( CNPC_FloorTurret )
 
-	DEFINE_FIELD( CNPC_FloorTurret, m_iAmmoType,	FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_FloorTurret, m_bAutoStart,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_FloorTurret, m_bActive,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_FloorTurret, m_bBlinkState,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_FloorTurret, m_bEnabled,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iAmmoType,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_bAutoStart,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bActive,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bBlinkState,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bEnabled,		FIELD_BOOLEAN ),
 
-	DEFINE_FIELD( CNPC_FloorTurret, m_flShotTime,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_FloorTurret, m_flLastSight,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_FloorTurret, m_flThrashTime,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_FloorTurret, m_flPingTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_flShotTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_flLastSight,	FIELD_TIME ),
+	DEFINE_FIELD( m_flThrashTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_flPingTime,	FIELD_TIME ),
 
-	DEFINE_FIELD( CNPC_FloorTurret, m_vecGoalAngles,FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_FloorTurret, m_iEyeAttachment,	FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_FloorTurret, m_iMuzzleAttachment,	FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_FloorTurret, m_pEyeGlow,		FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_FloorTurret, m_pMotionController,FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_FloorTurret, m_vecEnemyLKP,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecGoalAngles,FIELD_VECTOR ),
+	DEFINE_FIELD( m_iEyeAttachment,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_iMuzzleAttachment,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_pEyeGlow,		FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_pMotionController,FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_vecEnemyLKP,	FIELD_VECTOR ),
 
-	DEFINE_THINKFUNC( CNPC_FloorTurret, Retire ),
-	DEFINE_THINKFUNC( CNPC_FloorTurret, Deploy ),
-	DEFINE_THINKFUNC( CNPC_FloorTurret, ActiveThink ),
-	DEFINE_THINKFUNC( CNPC_FloorTurret, SearchThink ),
-	DEFINE_THINKFUNC( CNPC_FloorTurret, AutoSearchThink ),
-	DEFINE_THINKFUNC( CNPC_FloorTurret, TippedThink ),
-	DEFINE_THINKFUNC( CNPC_FloorTurret, SuppressThink ),
+	DEFINE_THINKFUNC( Retire ),
+	DEFINE_THINKFUNC( Deploy ),
+	DEFINE_THINKFUNC( ActiveThink ),
+	DEFINE_THINKFUNC( SearchThink ),
+	DEFINE_THINKFUNC( AutoSearchThink ),
+	DEFINE_THINKFUNC( TippedThink ),
+	DEFINE_THINKFUNC( SuppressThink ),
 
-	DEFINE_USEFUNC( CNPC_FloorTurret, ToggleUse ),
+	DEFINE_USEFUNC( ToggleUse ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CNPC_FloorTurret, FIELD_VOID, "Toggle", InputToggle ),
-	DEFINE_INPUTFUNC( CNPC_FloorTurret, FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CNPC_FloorTurret, FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
 
-	DEFINE_OUTPUT( CNPC_FloorTurret, m_OnDeploy, "OnDeploy" ),
-	DEFINE_OUTPUT( CNPC_FloorTurret, m_OnRetire, "OnRetire" ),
-	DEFINE_OUTPUT( CNPC_FloorTurret, m_OnTipped, "OnTipped" ),
+	DEFINE_OUTPUT( m_OnDeploy, "OnDeploy" ),
+	DEFINE_OUTPUT( m_OnRetire, "OnRetire" ),
+	DEFINE_OUTPUT( m_OnTipped, "OnTipped" ),
 
 END_DATADESC()
 
@@ -1366,13 +1366,13 @@ LINK_ENTITY_TO_CLASS( floorturret_tipcontroller, CTurretTipController );
 //---------------------------------------------------------
 BEGIN_DATADESC( CTurretTipController )
 
-	DEFINE_FIELD( CTurretTipController, m_bEnabled,			FIELD_BOOLEAN ),
-	DEFINE_FIELD( CTurretTipController, m_flSuspendTime,	FIELD_TIME ),
-	DEFINE_FIELD( CTurretTipController, m_worldGoalAxis,	FIELD_VECTOR ),
-	DEFINE_FIELD( CTurretTipController, m_localTestAxis,	FIELD_VECTOR ),
-	DEFINE_PHYSPTR( CTurretTipController, m_pController ),
-	DEFINE_FIELD( CTurretTipController, m_angularLimit,		FIELD_FLOAT ),
-	DEFINE_FIELD( CTurretTipController, m_pParentTurret,	FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_bEnabled,			FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flSuspendTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_worldGoalAxis,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_localTestAxis,	FIELD_VECTOR ),
+	DEFINE_PHYSPTR( m_pController ),
+	DEFINE_FIELD( m_angularLimit,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_pParentTurret,	FIELD_CLASSPTR ),
 
 END_DATADESC()
 

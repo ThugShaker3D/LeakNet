@@ -82,7 +82,7 @@ BEGIN_DATADESC( CNPC_Headcrab )
 	// m_nGibCount - don't save
 
 	// Function Pointers
-	DEFINE_ENTITYFUNC( CNPC_Headcrab, LeapTouch ),
+	DEFINE_ENTITYFUNC( LeapTouch ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( monster_headcrab, CNPC_Headcrab );

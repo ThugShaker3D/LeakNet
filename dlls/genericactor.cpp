@@ -21,9 +21,10 @@
 #include "ai_basenpc.h"
 #include "ai_hull.h"
 #include "ai_baseactor.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vstdlib/random.h"
 #include "engine/IEngineSound.h"
+#include "soundent.h"
 
 // For holograms, make them not solid so the player can walk through them
 #define	SF_GENERICNPC_NOTSOLID					4 
@@ -89,7 +90,7 @@ void CGenericActor :: HandleAnimEvent( animevent_t *pEvent )
 //=========================================================
 int CGenericActor :: GetSoundInterests ( void )
 {
-	return	NULL;
+	return	SOUND_NONE;
 }
 
 //=========================================================
@@ -194,17 +195,17 @@ public:
 
 BEGIN_DATADESC( CFlextalkActor )
 
-	DEFINE_FIELD( CFlextalkActor, m_flextime, FIELD_TIME ),
-	DEFINE_FIELD( CFlextalkActor, m_flexnum, FIELD_INTEGER ),
-	DEFINE_ARRAY( CFlextalkActor, m_flextarget, FIELD_FLOAT, 64 ),
-	DEFINE_FIELD( CFlextalkActor, m_blinktime, FIELD_TIME ),
-	DEFINE_FIELD( CFlextalkActor, m_looktime, FIELD_TIME ),
-	DEFINE_FIELD( CFlextalkActor, m_lookTarget, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CFlextalkActor, m_speaktime, FIELD_TIME ),
-	DEFINE_FIELD( CFlextalkActor, m_istalking, FIELD_INTEGER ),
-	DEFINE_FIELD( CFlextalkActor, m_phoneme, FIELD_INTEGER ),
-	DEFINE_KEYFIELD( CFlextalkActor, m_iszSentence, FIELD_STRING, "Sentence" ),
-	DEFINE_FIELD( CFlextalkActor, m_sentence, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flextime, FIELD_TIME ),
+	DEFINE_FIELD( m_flexnum, FIELD_INTEGER ),
+	DEFINE_ARRAY( m_flextarget, FIELD_FLOAT, 64 ),
+	DEFINE_FIELD( m_blinktime, FIELD_TIME ),
+	DEFINE_FIELD( m_looktime, FIELD_TIME ),
+	DEFINE_FIELD( m_lookTarget, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_speaktime, FIELD_TIME ),
+	DEFINE_FIELD( m_istalking, FIELD_INTEGER ),
+	DEFINE_FIELD( m_phoneme, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_iszSentence, FIELD_STRING, "Sentence" ),
+	DEFINE_FIELD( m_sentence, FIELD_INTEGER ),
 
 END_DATADESC()
 

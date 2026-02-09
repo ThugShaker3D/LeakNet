@@ -436,7 +436,7 @@ void CBaseDemoAction::SaveToBuffer( int depth, int index, CUtlBuffer& buf )
 {
 	// Store index
 	BufPrintf( depth, buf, "\"%i\"\n", index );
-	BufPrintf( depth, buf, "%{\n" );
+	BufPrintf( depth, buf, "{\n" );
 
 	g_bSaveChained = false;
 

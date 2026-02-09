@@ -25,7 +25,7 @@
 #include "server.h"
 #include "client_class.h"
 #include "icliententitylist.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "icliententity.h"
 #include "overlaytext.h"
 #include "engine/ivdebugoverlay.h"

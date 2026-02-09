@@ -4,7 +4,7 @@
 //
 //=============================================================================
 
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "macro_texture.h"
 #include "bsplib.h"
 #include "cmdlib.h"

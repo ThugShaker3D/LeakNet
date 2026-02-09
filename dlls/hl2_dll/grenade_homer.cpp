@@ -13,7 +13,7 @@
 #include "shake.h"
 #include "smoke_trail.h"
 #include "ar2_explosion.h"
-#include "mathlib.h" 
+#include "mathlib/mathlib.h" 
 #include "game.h"			
 #include "ndebugoverlay.h"
 #include "hl2_shareddefs.h"
@@ -32,33 +32,33 @@ ConVar	  sk_homer_grenade_radius( "sk_homer_grenade_radius","0" );
 
 BEGIN_DATADESC( CGrenadeHomer )
 
-	DEFINE_ARRAY( CGrenadeHomer,	m_hRocketTrail,					FIELD_EHANDLE, 3 ),
-	DEFINE_FIELD( CGrenadeHomer,	m_sFlySound,					FIELD_STRING),
-	DEFINE_FIELD( CGrenadeHomer,	m_flNextFlySoundTime,			FIELD_TIME),
+	DEFINE_ARRAY( m_hRocketTrail,					FIELD_EHANDLE, 3 ),
+	DEFINE_FIELD( m_sFlySound,					FIELD_STRING),
+	DEFINE_FIELD( m_flNextFlySoundTime,			FIELD_TIME),
 
-	DEFINE_FIELD( CGrenadeHomer,	m_flHomingStrength,				FIELD_FLOAT),
-	DEFINE_FIELD( CGrenadeHomer,	m_flHomingDelay,				FIELD_FLOAT),
-	DEFINE_FIELD( CGrenadeHomer,	m_flHomingRampUp,				FIELD_FLOAT),
-	DEFINE_FIELD( CGrenadeHomer,	m_flHomingDuration,				FIELD_FLOAT),
-	DEFINE_FIELD( CGrenadeHomer,	m_flHomingRampDown,				FIELD_FLOAT),
-	DEFINE_FIELD( CGrenadeHomer,	m_flHomingSpeed,				FIELD_FLOAT),
-	DEFINE_FIELD( CGrenadeHomer,	m_flSpinMagnitude,				FIELD_FLOAT),
-	DEFINE_FIELD( CGrenadeHomer,	m_flSpinSpeed,					FIELD_FLOAT),
-	DEFINE_FIELD( CGrenadeHomer,	m_nRocketTrailType,				FIELD_INTEGER),
+	DEFINE_FIELD( m_flHomingStrength,				FIELD_FLOAT),
+	DEFINE_FIELD( m_flHomingDelay,				FIELD_FLOAT),
+	DEFINE_FIELD( m_flHomingRampUp,				FIELD_FLOAT),
+	DEFINE_FIELD( m_flHomingDuration,				FIELD_FLOAT),
+	DEFINE_FIELD( m_flHomingRampDown,				FIELD_FLOAT),
+	DEFINE_FIELD( m_flHomingSpeed,				FIELD_FLOAT),
+	DEFINE_FIELD( m_flSpinMagnitude,				FIELD_FLOAT),
+	DEFINE_FIELD( m_flSpinSpeed,					FIELD_FLOAT),
+	DEFINE_FIELD( m_nRocketTrailType,				FIELD_INTEGER),
 
-//	DEFINE_FIELD( CGrenadeHomer,	m_spriteTexture,				FIELD_INTEGER),
+//	DEFINE_FIELD( m_spriteTexture,				FIELD_INTEGER),
 
-	DEFINE_FIELD( CGrenadeHomer,	m_flHomingLaunchTime,			FIELD_TIME),
-	DEFINE_FIELD( CGrenadeHomer,	m_flHomingStartTime,			FIELD_TIME ),
-	DEFINE_FIELD( CGrenadeHomer,	m_flHomingEndTime,				FIELD_TIME ),
-	DEFINE_FIELD( CGrenadeHomer,	m_flSpinOffset,					FIELD_FLOAT),
+	DEFINE_FIELD( m_flHomingLaunchTime,			FIELD_TIME),
+	DEFINE_FIELD( m_flHomingStartTime,			FIELD_TIME ),
+	DEFINE_FIELD( m_flHomingEndTime,				FIELD_TIME ),
+	DEFINE_FIELD( m_flSpinOffset,					FIELD_FLOAT),
 	
-	DEFINE_FIELD( CGrenadeHomer,	m_hTarget,						FIELD_EHANDLE),
+	DEFINE_FIELD( m_hTarget,						FIELD_EHANDLE),
 
 
 	// Function pointers
-	DEFINE_FUNCTION( CGrenadeHomer, AimThink ),
-	DEFINE_FUNCTION( CGrenadeHomer, GrenadeHomerTouch ),
+	DEFINE_FUNCTION( AimThink ),
+	DEFINE_FUNCTION( GrenadeHomerTouch ),
 
 END_DATADESC()
 

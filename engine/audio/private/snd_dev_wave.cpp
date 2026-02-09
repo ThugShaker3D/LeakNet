@@ -19,7 +19,7 @@
 #include "sound_private.h"
 #include "snd_mix_buf.h"
 #include "snd_channels.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "SoundService.h"
 
 extern qboolean snd_firsttime;

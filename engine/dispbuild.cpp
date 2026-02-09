@@ -18,7 +18,7 @@
 
 #include "quakedef.h"
 #include "gl_model_private.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "zone.h"
 #include "gl_matsysiface.h"
 #include "mempool.h"

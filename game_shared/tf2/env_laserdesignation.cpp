@@ -38,7 +38,7 @@ BEGIN_NETWORK_TABLE( CEnvLaserDesignation, DT_EnvLaserDesignation )
 END_NETWORK_TABLE()
 
 BEGIN_PREDICTION_DATA( CEnvLaserDesignation  )
-	DEFINE_PRED_FIELD( CEnvLaserDesignation, m_bActive, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_bActive, FIELD_BOOLEAN, FTYPEDESC_INSENDTABLE ),
 END_PREDICTION_DATA()
 
 LINK_ENTITY_TO_CLASS( env_laserdesignation, CEnvLaserDesignation );

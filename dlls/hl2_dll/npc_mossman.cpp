@@ -13,7 +13,8 @@
 #include	"npcevent.h"
 #include	"ai_basenpc.h"
 #include	"ai_hull.h"
-#include "ai_baseactor.h"
+#include	"ai_baseactor.h"
+#include	"soundent.h"
 
 //-----------------------------------------------------------------------------
 // NPC's Anim Events Go Here
@@ -67,7 +68,7 @@ void CNPC_Mossman :: HandleAnimEvent( animevent_t *pEvent )
 //-----------------------------------------------------------------------------
 int CNPC_Mossman :: GetSoundInterests ( void )
 {
-	return	NULL;
+	return	SOUND_NONE;
 }
 
 //-----------------------------------------------------------------------------

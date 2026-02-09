@@ -691,7 +691,7 @@ void Button::ApplySettings( KeyValues *inResourceData )
 const char *Button::GetDescription( void )
 {
 	static char buf[1024];
-	Q_sprintf_safe(buf, "%s, string command, int default", BaseClass::GetDescription());
+	V_sprintf_safe(buf, "%s, string command, int default", BaseClass::GetDescription());
 	return buf;
 }
 

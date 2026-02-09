@@ -30,7 +30,7 @@
 #include "orders.h"
 #include "order_repair.h"
 #include "engine/IEngineSound.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "textstatsmgr.h"
 #include "ammodef.h"
 #include "weapon_objectselection.h"
@@ -1048,7 +1048,7 @@ void CPlayerClass::InitVCollision( void )
 	solid_t solid;
 	solid.params = g_PhysDefaultObjectParams;
 	solid.params.mass = 85.0f;
-	solid.params.inertia = VPHYSICS_MAX_INERTIA; // VXP: FIXME: Originally was 1e24f, and then 1e16f - watch GL#211
+	solid.params.inertia = 1e24f;
 	solid.params.enableCollisions = false;
 	//disable drag
 	solid.params.dragCoefficient = 0;

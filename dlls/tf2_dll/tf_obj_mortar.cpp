@@ -28,7 +28,7 @@ END_SEND_TABLE();
 
 BEGIN_DATADESC( CObjectMortar )
 
-	DEFINE_THINKFUNC( CObjectMortar, ReloadingThink ),
+	DEFINE_THINKFUNC( ReloadingThink ),
 
 END_DATADESC()
 

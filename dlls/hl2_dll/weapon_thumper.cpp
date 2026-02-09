@@ -109,8 +109,8 @@ void CPortableThumper::ThumpThink( void )
 
 BEGIN_DATADESC( CPortableThumper )
 
-	DEFINE_FUNCTION( CPortableThumper, ThumpThink ),
-	DEFINE_FUNCTION( CPortableThumper, ThumperUse ),
+	DEFINE_FUNCTION( ThumpThink ),
+	DEFINE_FUNCTION( ThumperUse ),
 
 END_DATADESC()
 

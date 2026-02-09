@@ -13,6 +13,7 @@
 #include	"ai_basenpc.h"
 #include	"ai_hull.h"
 #include "ai_baseactor.h"
+#include "soundent.h"
 
 //-----------------------------------------------------------------------------
 // NPC's Anim Events Go Here
@@ -66,7 +67,7 @@ void CNPC_Breen :: HandleAnimEvent( animevent_t *pEvent )
 //-----------------------------------------------------------------------------
 int CNPC_Breen :: GetSoundInterests ( void )
 {
-	return	NULL;
+	return	SOUND_NONE;
 }
 
 //-----------------------------------------------------------------------------

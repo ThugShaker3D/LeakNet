@@ -7,10 +7,7 @@ BEGIN_SRC( STDSHADER_DX8_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/bumpvects.cpp"
-			"${SRCDIR}/public/mathlib.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/vmatrix.cpp"
 
 			"${STDSHADER_DX8_DIR}/alienscale_dx8.cpp"
 			"${STDSHADER_DX8_DIR}/basetimeslightmapwet.cpp"
@@ -76,4 +73,5 @@ target_link_libraries(
 	stdshader_dx8 PRIVATE
 
 	shaderlib
+	mathlib
 )

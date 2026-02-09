@@ -52,17 +52,17 @@ LINK_ENTITY_TO_CLASS( func_areaportal, CAreaPortal );
 
 BEGIN_DATADESC( CAreaPortal )
 
-	DEFINE_KEYFIELD( CAreaPortal, m_portalNumber, FIELD_INTEGER, "portalnumber" ),
-	DEFINE_FIELD( CAreaPortal, m_state, FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_portalNumber, FIELD_INTEGER, "portalnumber" ),
+	DEFINE_FIELD( m_state, FIELD_INTEGER ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAreaPortal, FIELD_VOID, "Open",  InputOpen ),
-	DEFINE_INPUTFUNC( CAreaPortal, FIELD_VOID, "Close", InputClose ),
-	DEFINE_INPUTFUNC( CAreaPortal, FIELD_VOID, "Toggle",  InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Open",  InputOpen ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Close", InputClose ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle",  InputToggle ),
 
 	// TODO: obsolete! remove	
-	DEFINE_INPUTFUNC( CAreaPortal, FIELD_VOID, "TurnOn",  InputClose ),
-	DEFINE_INPUTFUNC( CAreaPortal, FIELD_VOID, "TurnOff", InputOpen ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn",  InputClose ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputOpen ),
 
 END_DATADESC()
 

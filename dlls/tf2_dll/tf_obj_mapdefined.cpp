@@ -21,7 +21,7 @@ extern ConVar obj_damage_factor;
 
 BEGIN_DATADESC( CObjectMapDefined )
 	// keys 
-	DEFINE_KEYFIELD_NOT_SAVED( CObjectMapDefined, m_iszCustomName , FIELD_STRING, "CustomName" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_iszCustomName , FIELD_STRING, "CustomName" ),
 END_DATADESC()
 
 IMPLEMENT_SERVERCLASS_ST(CObjectMapDefined, DT_ObjectMapDefined)

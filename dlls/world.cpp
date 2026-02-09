@@ -75,13 +75,13 @@ private:
 
 BEGIN_DATADESC( CDecal )
 
-	DEFINE_FIELD( CDecal, m_nTexture, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nTexture, FIELD_INTEGER ),
 
 	// Function pointers
-	DEFINE_FUNCTION( CDecal, StaticDecal ),
-	DEFINE_FUNCTION( CDecal, TriggerDecal ),
+	DEFINE_FUNCTION( StaticDecal ),
+	DEFINE_FUNCTION( TriggerDecal ),
 
-	DEFINE_INPUTFUNC( CDecal, FIELD_VOID, "Activate", InputActivate ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Activate", InputActivate ),
 
 END_DATADESC()
 
@@ -199,14 +199,14 @@ LINK_ENTITY_TO_CLASS( worldspawn, CWorld );
 
 BEGIN_DATADESC( CWorld )
 
-	DEFINE_FIELD( CWorld, m_flWaveHeight, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flWaveHeight, FIELD_FLOAT ),
 
 	// keyvalues are parsed from map, but not saved/loaded
-	DEFINE_KEYFIELD( CWorld, m_iszChapterTitle, FIELD_STRING, "chaptertitle" ),
-	DEFINE_KEYFIELD( CWorld, m_bStartDark,		FIELD_BOOLEAN, "startdark" ),
-	DEFINE_KEYFIELD( CWorld, m_bDisplayTitle,	FIELD_BOOLEAN, "gametitle" ),
-	DEFINE_FIELD( CWorld, m_WorldMins, FIELD_VECTOR ),
-	DEFINE_FIELD( CWorld, m_WorldMaxs, FIELD_VECTOR ),
+	DEFINE_KEYFIELD( m_iszChapterTitle, FIELD_STRING, "chaptertitle" ),
+	DEFINE_KEYFIELD( m_bStartDark,		FIELD_BOOLEAN, "startdark" ),
+	DEFINE_KEYFIELD( m_bDisplayTitle,	FIELD_BOOLEAN, "gametitle" ),
+	DEFINE_FIELD( m_WorldMins, FIELD_VECTOR ),
+	DEFINE_FIELD( m_WorldMaxs, FIELD_VECTOR ),
 
 END_DATADESC()
 

@@ -114,21 +114,21 @@ LINK_ENTITY_TO_CLASS( prop_vehicle_apc, CPropAPC );
 
 BEGIN_DATADESC( CPropAPC )
 
-	DEFINE_FIELD( CPropAPC, m_flCannonTime, FIELD_TIME ),
-	DEFINE_FIELD( CPropAPC, m_flGrenadeTime, FIELD_TIME ),
-	DEFINE_FIELD( CPropAPC, m_flCoverTime, FIELD_TIME ),
-	DEFINE_FIELD( CPropAPC, m_flRegenTime, FIELD_TIME ),
-	DEFINE_FIELD( CPropAPC, m_flDangerSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CPropAPC, m_flHandbrakeTime, FIELD_TIME ),
-	DEFINE_FIELD( CPropAPC, m_bInitialHandbrake, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPropAPC, m_vecGunOrigin, FIELD_VECTOR ),
-	DEFINE_FIELD( CPropAPC, m_vecGunAimForward, FIELD_VECTOR ),
-	DEFINE_FIELD( CPropAPC, m_vecGrenadeTarget, FIELD_VECTOR ),
-	DEFINE_FIELD( CPropAPC, m_bLeftBarrel, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPropAPC, m_bCoverBlown, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CPropAPC, m_APCHealth, FIELD_INTEGER ),
-	DEFINE_FIELD( CPropAPC, m_iCannonBurstLeft, FIELD_INTEGER ),
-	DEFINE_FIELD( CPropAPC, m_iGrenadeSalvoLeft, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flCannonTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flGrenadeTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flCoverTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flRegenTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flDangerSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flHandbrakeTime, FIELD_TIME ),
+	DEFINE_FIELD( m_bInitialHandbrake, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vecGunOrigin, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecGunAimForward, FIELD_VECTOR ),
+	DEFINE_FIELD( m_vecGrenadeTarget, FIELD_VECTOR ),
+	DEFINE_FIELD( m_bLeftBarrel, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bCoverBlown, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_APCHealth, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iCannonBurstLeft, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iGrenadeSalvoLeft, FIELD_INTEGER ),
 
 END_DATADESC()
 

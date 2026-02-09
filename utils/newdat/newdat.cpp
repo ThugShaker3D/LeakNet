@@ -22,6 +22,7 @@
 #include <stdlib.h>
 #include "basetypes.h"
 #include "checksum_md5.h"
+#include "tier1/strtools.h"
 
 void Sys_Error( char *fmt, ... );
 extern void Con_Printf( char *fmt, ... );
@@ -30,25 +31,6 @@ int COM_FOpenFile( const char *filename, FILE **file );
 // So we can link CRC
 int LittleLongFn( int l );
 int (*LittleLong)(int l) = LittleLongFn;
-
-
-void StripExtension( const char *in, char *out )
-{
-	// BUGBUG -- The one in common doesn't work with relative paths, so do this instead.
-	const char *tail = in + strlen( in ) - 1;
-
-	while ( tail > in && *tail != '.' )
-		tail--;
-
-	int len = tail - in;
-	
-	while (len)
-	{
-		*out++ = *in++;
-		len--;
-	}
-	*out = 0;
-}
 
 
 // So we can link CRC
@@ -193,7 +175,7 @@ int main( int argc, char *argv[] )
 
 
 	// Get the filename without the extension
-	StripExtension( argv[1], out );
+	V_StripExtension( argv[1], out, sizeof( out ) );
 	sprintf( datFile, "%s.dat", out );
 
 	// Build the MD5 hash for the .EXE file

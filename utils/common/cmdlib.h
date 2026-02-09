@@ -40,13 +40,6 @@
 #include "filesystem.h"
 
 
-#if defined( _WIN32 ) || defined( WIN32 )
-#define PATHSEPARATOR(c) ((c) == '\\' || (c) == '/')
-#else	//_WIN32
-#define PATHSEPARATOR(c) ((c) == '/')
-#endif	//_WIN32
-
-
 // Tools should use this to fprintf data to files.
 void CmdLib_FPrintf( FileHandle_t hFile, const char *pFormat, ... );
 char* CmdLib_FGets( char *pOut, int outSize, FileHandle_t hFile );
@@ -116,16 +109,9 @@ int		LoadFile (char *filename, void **bufferptr);
 void	SaveFile (char *filename, void *buffer, int count);
 qboolean	FileExists (char *filename);
 
-void 	DefaultExtension (char *path, char *extension);
 void 	DefaultPath (char *path, char *basepath);
-void 	StripFilename (char *path);
-void 	StripExtension (char *path);
 
-bool	StripLastDir( char *dirName );
-
-void 	ExtractFilePath (char *path, char *dest);
 void 	ExtractFileBase ( const char *path, char *dest, int destSize );
-void	ExtractFileExtension ( const char *path, char *dest, int destSize );
 
 int 	ParseNum (char *str);
 
@@ -157,7 +143,6 @@ void CmdLib_Exit( int exitCode );	// Use this to cleanup and call exit().
 void SetSpewFunctionLogFile( char const *pFilename );
 
 char *COM_Parse (char *data);
-void COM_FixSlashes( char *pname );
 
 extern	char		com_token[1024];
 extern	qboolean	com_eof;
@@ -171,7 +156,6 @@ unsigned short CRC_Value(unsigned short crcvalue);
 
 void	CreatePath (char *path);
 void	QCopyFile (char *from, char *to);
-void SetExtension( char *pOut, const char *pFileName, const char *pExt );
 
 extern	qboolean		archive;
 extern	char			archivedir[1024];

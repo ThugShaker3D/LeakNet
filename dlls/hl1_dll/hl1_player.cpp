@@ -32,19 +32,19 @@ PRECACHE_REGISTER(player);
 
 
 BEGIN_DATADESC( CHL1_Player )
-	DEFINE_FIELD( CHL1_Player, m_nControlClass, FIELD_INTEGER ),
-	DEFINE_AUTO_ARRAY( CHL1_Player, m_vecMissPositions, FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CHL1_Player, m_nNumMissPositions, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nControlClass, FIELD_INTEGER ),
+	DEFINE_AUTO_ARRAY( m_vecMissPositions, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_nNumMissPositions, FIELD_INTEGER ),
 
 	// Suit power fields
-	DEFINE_FIELD( CHL1_Player, m_bitsActiveDevices, FIELD_INTEGER ),
-	DEFINE_FIELD( CHL1_Player, m_flSuitPowerLoad, FIELD_FLOAT ),
+	DEFINE_FIELD( m_bitsActiveDevices, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flSuitPowerLoad, FIELD_FLOAT ),
 
-	DEFINE_FIELD( CHL1_Player, m_flIdleTime, FIELD_TIME ),
-	DEFINE_FIELD( CHL1_Player, m_flMoveTime, FIELD_TIME ),
-	DEFINE_FIELD( CHL1_Player, m_flLastDamageTime, FIELD_TIME ),
-	DEFINE_FIELD( CHL1_Player, m_flTargetFindTime, FIELD_TIME ),
-	DEFINE_FIELD( CHL1_Player, m_bHasLongJump, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flIdleTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flMoveTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flLastDamageTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flTargetFindTime, FIELD_TIME ),
+	DEFINE_FIELD( m_bHasLongJump, FIELD_BOOLEAN ),
 END_DATADESC()
 
 

@@ -5,7 +5,6 @@ BEGIN_SRC( LAUNCHER_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/public/registry.cpp"
 			#"${SRCDIR}/public/tier0/memoverride.cpp"
 
@@ -25,18 +24,18 @@ BEGIN_SRC( LAUNCHER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/public/tier0/dbg.h"
 			"${SRCDIR}/public/engine_launcher_api.h"
 			"${SRCDIR}/public/filesystem.h"
-			"${SRCDIR}/public/interface.h"
+			"${SRCDIR}/public/tier1/interface.h"
 			"${SRCDIR}/public/iregistry.h"
 			"${SRCDIR}/public/tier0/fasttimer.h"
 			"${SRCDIR}/public/tier0/platform.h"
 			"${SRCDIR}/public/tier0/vcrmode.h"
 			"${SRCDIR}/public/tier0/vcr_shared.h"
-			"${SRCDIR}/public/vector2d.h"
+			"${SRCDIR}/public/mathlib/vector2d.h"
 			"${SRCDIR}/public/vgui/KeyCode.h"
 			"${SRCDIR}/public/vgui/MouseCode.h"
 			"${SRCDIR}/public/vgui/VGUI.h"
 			"${SRCDIR}/public/vstdlib/icommandline.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 
 			"ifilesystem.h"
@@ -68,8 +67,5 @@ target_link_libraries(
 	"$<${IS_WINDOWS}:wsock32.lib>"
 	"$<${IS_WINDOWS}:odbc32.lib>"
 	"$<${IS_WINDOWS}:odbccp32.lib>"
-
-	#"$<${IS_WINDOWS}:${SRCDIR}/dx8sdk/lib/dinput8.lib>"
-	#"$<${IS_WINDOWS}:${SRCDIR}/dx8sdk/lib/ddraw.lib>"
 )
 

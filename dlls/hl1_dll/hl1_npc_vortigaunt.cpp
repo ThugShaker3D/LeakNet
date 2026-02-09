@@ -43,12 +43,12 @@ ConVar	sk_islave_dmg_zap( "sk_islave_dmg_zap","15");
 LINK_ENTITY_TO_CLASS( monster_alien_slave, CNPC_Vortigaunt );
 
 BEGIN_DATADESC( CNPC_Vortigaunt )
-	DEFINE_FIELD( CNPC_Vortigaunt, m_iBravery, FIELD_INTEGER ),
-	DEFINE_ARRAY( CNPC_Vortigaunt, m_pBeam, FIELD_CLASSPTR, VORTIGAUNT_MAX_BEAMS ),
-	DEFINE_FIELD( CNPC_Vortigaunt, m_iBeams, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Vortigaunt, m_flNextAttack, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_Vortigaunt, m_iVoicePitch, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Vortigaunt, m_hDead, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_iBravery, FIELD_INTEGER ),
+	DEFINE_ARRAY( m_pBeam, FIELD_CLASSPTR, VORTIGAUNT_MAX_BEAMS ),
+	DEFINE_FIELD( m_iBeams, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flNextAttack, FIELD_TIME ),
+	DEFINE_FIELD( m_iVoicePitch, FIELD_INTEGER ),
+	DEFINE_FIELD( m_hDead, FIELD_EHANDLE ),
 END_DATADESC()
 
 enum

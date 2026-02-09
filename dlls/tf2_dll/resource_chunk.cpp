@@ -24,8 +24,8 @@ const char *sProcessedResourceChunkModel = "models/resources/processed_resource_
 BEGIN_DATADESC( CResourceChunk )
 
 	// functions
-	DEFINE_FUNCTION( CResourceChunk, ChunkTouch ),
-	DEFINE_FUNCTION( CResourceChunk, ChunkRemove ),
+	DEFINE_FUNCTION( ChunkTouch ),
+	DEFINE_FUNCTION( ChunkRemove ),
 
 END_DATADESC()
 

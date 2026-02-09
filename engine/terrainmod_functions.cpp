@@ -5,7 +5,7 @@
 //=============================================================================
 
 #include "terrainmod_functions.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "convar.h"
 
 // This cvar is here for now because it is shared by the client and the server.

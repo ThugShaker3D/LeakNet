@@ -26,8 +26,8 @@ ConVar	weapon_mortar_cluster_shells( "weapon_mortar_cluster_shells","0", FCVAR_N
 BEGIN_DATADESC( CMortarRound )
 
 	// Function Pointers
-	DEFINE_FUNCTION( CMortarRound, MissileTouch ),
-	DEFINE_FUNCTION( CMortarRound, FallThink ),
+	DEFINE_FUNCTION( MissileTouch ),
+	DEFINE_FUNCTION( FallThink ),
 
 END_DATADESC()
 

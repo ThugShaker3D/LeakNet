@@ -70,9 +70,9 @@ LINK_ENTITY_TO_CLASS( npc_missiledefense, CNPC_MissileDefense );
 //=========================================================
 BEGIN_DATADESC( CNPC_MissileDefense )
 
-	DEFINE_FIELD( CNPC_MissileDefense, m_iAmmoLoaded,		FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_MissileDefense, m_flReloadedTime,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_MissileDefense, m_vGunAng,			FIELD_VECTOR ),
+	DEFINE_FIELD( m_iAmmoLoaded,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_flReloadedTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_vGunAng,			FIELD_VECTOR ),
 
 END_DATADESC()
 

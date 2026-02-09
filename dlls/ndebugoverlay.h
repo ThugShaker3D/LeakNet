@@ -12,7 +12,7 @@
 #endif
 
 
-#include "vector.h"
+#include "mathlib/vector.h"
 
 // ====================================================================================
 // > An overlay line.  Used only for debugging

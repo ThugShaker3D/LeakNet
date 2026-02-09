@@ -255,7 +255,7 @@ void Slider::ApplySettings(KeyValues *inResourceData)
 const char *Slider::GetDescription()
 {
 	static char buf[1024];
-	Q_sprintf_safe(buf, "%s, string leftText, string rightText", BaseClass::GetDescription());
+	V_sprintf_safe(buf, "%s, string leftText, string rightText", BaseClass::GetDescription());
 	return buf;
 }
 

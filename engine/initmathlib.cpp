@@ -3,7 +3,7 @@
 // Purpose: 
 //
 //=============================================================================
-#include <mathlib.h>
+#include <mathlib/mathlib.h>
 #include "convar.h" // ConVar define
 #include "view.h"
 #include "gl_cvars.h" // mat_overbright

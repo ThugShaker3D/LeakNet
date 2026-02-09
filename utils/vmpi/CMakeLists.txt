@@ -5,7 +5,6 @@ BEGIN_SRC( VMPI_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/bitbuf.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
 
 			"iphelpers.cpp"
@@ -25,7 +24,7 @@ BEGIN_SRC( VMPI_HEADER_FILES "Header Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/bitbuf.h"
+			"${SRCDIR}/public/tier1/bitbuf.h"
 
 			"ichannel.h"
 			"iphelpers.h"

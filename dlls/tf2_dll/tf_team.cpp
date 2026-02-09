@@ -19,7 +19,7 @@
 #include "tf_obj_powerpack.h"
 #include "tf_gamerules.h"
 #include "engine/IEngineSound.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "tf_stats.h"
 #include "tf_obj_buff_station.h"
 

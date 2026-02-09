@@ -9,7 +9,7 @@
 #include "sentence.h"
 #include "hlfaceposer.h"
 #include "iclosecaptionmanager.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 extern double realtime;
 

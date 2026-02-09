@@ -6,7 +6,7 @@
 
 #include "cbase.h"
 #include "doors.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "physics.h"
 #include "ndebugoverlay.h"
 #include "engine/IEngineSound.h"
@@ -37,7 +37,7 @@ LINK_ENTITY_TO_CLASS( func_wall, CFuncWall );
 //---------------------------------------------------------
 BEGIN_DATADESC( CFuncWall )
 
-	DEFINE_FIELD( CFuncWall, m_nState,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_nState,	FIELD_INTEGER ),
 
 END_DATADESC()
 
@@ -106,7 +106,7 @@ public:
 
 BEGIN_DATADESC( CFuncWallToggle )
 
-	DEFINE_INPUTFUNC( CFuncWallToggle, FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
 
 END_DATADESC()
 
@@ -260,11 +260,11 @@ LINK_ENTITY_TO_CLASS( func_conveyor, CFuncConveyor );
 
 BEGIN_DATADESC( CFuncConveyor )
 
-	DEFINE_INPUTFUNC( CFuncConveyor, FIELD_VOID, "ToggleDirection", InputToggleDirection ),
-	DEFINE_INPUTFUNC( CFuncConveyor, FIELD_VOID, "SetSpeed", InputSetSpeed ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ToggleDirection", InputToggleDirection ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetSpeed", InputSetSpeed ),
 
-	DEFINE_KEYFIELD( CFuncConveyor, m_vecMoveDir, FIELD_VECTOR, "movedir" ),
-	DEFINE_FIELD( CFuncConveyor, m_flConveyorSpeed, FIELD_FLOAT ),
+	DEFINE_KEYFIELD( m_vecMoveDir, FIELD_VECTOR, "movedir" ),
+	DEFINE_FIELD( m_flConveyorSpeed, FIELD_FLOAT ),
 
 END_DATADESC()
 
@@ -432,32 +432,32 @@ LINK_ENTITY_TO_CLASS( func_rotating, CFuncRotating );
 
 BEGIN_DATADESC( CFuncRotating )
 
-	DEFINE_FIELD( CFuncRotating, m_vecMoveAng, FIELD_VECTOR ),
-	DEFINE_FIELD( CFuncRotating, m_flFanFriction, FIELD_FLOAT ),
-	DEFINE_FIELD( CFuncRotating, m_flAttenuation, FIELD_FLOAT ),
-	DEFINE_FIELD( CFuncRotating, m_flVolume, FIELD_FLOAT ),
-	DEFINE_FIELD( CFuncRotating, m_flTargetSpeed, FIELD_FLOAT ),
-	DEFINE_KEYFIELD( CFuncRotating, m_flMaxSpeed, FIELD_FLOAT, "maxspeed" ),
-	DEFINE_KEYFIELD( CFuncRotating, m_flBlockDamage, FIELD_FLOAT, "dmg" ),
-	DEFINE_KEYFIELD( CFuncRotating, m_NoiseRunning, FIELD_SOUNDNAME, "message" ),
-	DEFINE_FIELD( CFuncRotating, m_bReversed, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vecMoveAng, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flFanFriction, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flAttenuation, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flVolume, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flTargetSpeed, FIELD_FLOAT ),
+	DEFINE_KEYFIELD( m_flMaxSpeed, FIELD_FLOAT, "maxspeed" ),
+	DEFINE_KEYFIELD( m_flBlockDamage, FIELD_FLOAT, "dmg" ),
+	DEFINE_KEYFIELD( m_NoiseRunning, FIELD_SOUNDNAME, "message" ),
+	DEFINE_FIELD( m_bReversed, FIELD_BOOLEAN ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CFuncRotating, SpinUpMove ),
-	DEFINE_FUNCTION( CFuncRotating, SpinDownMove ),
-	DEFINE_FUNCTION( CFuncRotating, HurtTouch ),
-	DEFINE_FUNCTION( CFuncRotating, RotatingUse ),
-	DEFINE_FUNCTION( CFuncRotating, RotateMove ),
-	DEFINE_FUNCTION( CFuncRotating, ReverseMove ),
+	DEFINE_FUNCTION( SpinUpMove ),
+	DEFINE_FUNCTION( SpinDownMove ),
+	DEFINE_FUNCTION( HurtTouch ),
+	DEFINE_FUNCTION( RotatingUse ),
+	DEFINE_FUNCTION( RotateMove ),
+	DEFINE_FUNCTION( ReverseMove ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CFuncRotating, FIELD_FLOAT, "SetSpeed", InputSetSpeed ),
-	DEFINE_INPUTFUNC( CFuncRotating, FIELD_VOID, "Start", InputStart ),
-	DEFINE_INPUTFUNC( CFuncRotating, FIELD_VOID, "Stop", InputStop ),
-	DEFINE_INPUTFUNC( CFuncRotating, FIELD_VOID, "Toggle", InputToggle ),
-	DEFINE_INPUTFUNC( CFuncRotating, FIELD_VOID, "Reverse", InputReverse ),
-	DEFINE_INPUTFUNC( CFuncRotating, FIELD_VOID, "StartForward", InputStartForward ),
-	DEFINE_INPUTFUNC( CFuncRotating, FIELD_VOID, "StartBackward", InputStartBackward ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "SetSpeed", InputSetSpeed ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Start", InputStart ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Stop", InputStop ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Reverse", InputReverse ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "StartForward", InputStartForward ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "StartBackward", InputStartBackward ),
 
 END_DATADESC()
 
@@ -1113,8 +1113,8 @@ private:
 BEGIN_DATADESC( CFuncVPhysicsClip )
 
 	// Keyfields
-	DEFINE_KEYFIELD( CFuncVPhysicsClip, m_iFilterName,	FIELD_STRING,	"filtername" ),
-	DEFINE_FIELD( CFuncVPhysicsClip, m_hFilter,	FIELD_EHANDLE ),
+	DEFINE_KEYFIELD( m_iFilterName,	FIELD_STRING,	"filtername" ),
+	DEFINE_FIELD( m_hFilter,	FIELD_EHANDLE ),
 
 END_DATADESC()
 

@@ -170,33 +170,33 @@ protected:
 //Datatable
 BEGIN_DATADESC( CNPC_CeilingTurret )
 
-	DEFINE_FIELD( CNPC_CeilingTurret, m_iAmmoType,		FIELD_INTEGER ),
-	DEFINE_KEYFIELD( CNPC_CeilingTurret, m_iMinHealthDmg, FIELD_INTEGER, "minhealthdmg" ),
-	DEFINE_FIELD( CNPC_CeilingTurret, m_bAutoStart,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_CeilingTurret, m_bActive,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_CeilingTurret, m_bBlinkState,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_CeilingTurret, m_bEnabled,		FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_CeilingTurret, m_flShotTime,		FIELD_TIME ),
-	DEFINE_FIELD( CNPC_CeilingTurret, m_flLastSight,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_CeilingTurret, m_flPingTime,		FIELD_TIME ),
-	DEFINE_FIELD( CNPC_CeilingTurret, m_vecGoalAngles,	FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_CeilingTurret, m_pEyeGlow,		FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_iAmmoType,		FIELD_INTEGER ),
+	DEFINE_KEYFIELD( m_iMinHealthDmg, FIELD_INTEGER, "minhealthdmg" ),
+	DEFINE_FIELD( m_bAutoStart,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bActive,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bBlinkState,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_bEnabled,		FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flShotTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_flLastSight,	FIELD_TIME ),
+	DEFINE_FIELD( m_flPingTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_vecGoalAngles,	FIELD_VECTOR ),
+	DEFINE_FIELD( m_pEyeGlow,		FIELD_CLASSPTR ),
 
-	DEFINE_THINKFUNC( CNPC_CeilingTurret, Retire ),
-	DEFINE_THINKFUNC( CNPC_CeilingTurret, Deploy ),
-	DEFINE_THINKFUNC( CNPC_CeilingTurret, ActiveThink ),
-	DEFINE_THINKFUNC( CNPC_CeilingTurret, SearchThink ),
-	DEFINE_THINKFUNC( CNPC_CeilingTurret, AutoSearchThink ),
-	DEFINE_THINKFUNC( CNPC_CeilingTurret, DeathThink ),
+	DEFINE_THINKFUNC( Retire ),
+	DEFINE_THINKFUNC( Deploy ),
+	DEFINE_THINKFUNC( ActiveThink ),
+	DEFINE_THINKFUNC( SearchThink ),
+	DEFINE_THINKFUNC( AutoSearchThink ),
+	DEFINE_THINKFUNC( DeathThink ),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CNPC_CeilingTurret, FIELD_VOID, "Toggle", InputToggle ),
-	DEFINE_INPUTFUNC( CNPC_CeilingTurret, FIELD_VOID, "Enable", InputEnable ),
-	DEFINE_INPUTFUNC( CNPC_CeilingTurret, FIELD_VOID, "Disable", InputDisable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Enable", InputEnable ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Disable", InputDisable ),
 
-	DEFINE_OUTPUT( CNPC_CeilingTurret, m_OnDeploy, "OnDeploy" ),
-	DEFINE_OUTPUT( CNPC_CeilingTurret, m_OnRetire, "OnRetire" ),
-	DEFINE_OUTPUT( CNPC_CeilingTurret, m_OnTipped, "OnTipped" ),
+	DEFINE_OUTPUT( m_OnDeploy, "OnDeploy" ),
+	DEFINE_OUTPUT( m_OnRetire, "OnRetire" ),
+	DEFINE_OUTPUT( m_OnTipped, "OnTipped" ),
 
 END_DATADESC()
 

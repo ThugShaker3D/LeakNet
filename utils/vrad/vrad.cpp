@@ -13,7 +13,7 @@
 #include "vrad.h"
 #include "physdll.h"
 #include "lightmap.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include "vmpi.h"
 #include "macro_texture.h"
 #include "vmpi_tools_shared.h"
@@ -1715,7 +1715,7 @@ void VRAD_LoadBSP( char const *pFilename )
 	}
 
 	strcpy (source, pFilename);
-	StripExtension (source);
+	Q_StripExtension (source,source,sizeof(source));
 	CmdLib_InitFileSystem( source );
 
 	// This part is just for VMPI. VMPI's file system needs the basedir in front of all filenames,
@@ -1741,7 +1741,7 @@ void VRAD_LoadBSP( char const *pFilename )
 
 	char exePath[MAX_PATH];
 	GetModuleFileName( NULL, exePath, MAX_PATH );  // VXP: Looking at .exe directory
-	ExtractFilePath( exePath, exePath );
+	Q_ExtractFilePath( exePath, exePath, sizeof( exePath ) );
 	strcpy( dirs[3], exePath );
 
 	// Set the required global lights filename and try looking in qproject
@@ -1765,8 +1765,10 @@ void VRAD_LoadBSP( char const *pFilename )
 		Msg( "Could not find lights.rad in any of the defined game directories.\n\t(game mod, game base, bin and .exe directory)" );
 	}
 
+	strcpy( level_lights, source );
+
 	// Set the optional level specific lights filename
-	DefaultExtension( strcpy( level_lights, source ), ".rad" );
+	Q_DefaultExtension( level_lights, ".rad", sizeof( level_lights ) );
 	if ( !g_pFileSystem->FileExists( level_lights ) ) 
 		*level_lights = 0;	
 
@@ -1775,8 +1777,8 @@ void VRAD_LoadBSP( char const *pFilename )
 	if ( *level_lights )	ReadLightFile(level_lights);	// Optional & implied
 
 	strcpy(incrementfile, source);
-	DefaultExtension(incrementfile, ".r0");
-	DefaultExtension(source, ".bsp");
+	Q_DefaultExtension(incrementfile, ".r0", sizeof(incrementfile));
+	Q_DefaultExtension(source, ".bsp", sizeof(source));
 
 	GetPlatformMapPath( source, platformPath, g_nDXLevel, MAX_PATH );
 

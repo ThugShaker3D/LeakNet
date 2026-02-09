@@ -6,7 +6,7 @@
 #include "cmdlib.h"
 #include <sys/types.h>
 #include <sys/stat.h>
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 #include <conio.h>
 #include "utlvector.h"
 #include "filesystem_helpers.h"
@@ -426,7 +426,7 @@ void ExpandWildcards (int *argc, char ***argv)
 		if (handle == -1)
 			return;
 
-		ExtractFilePath (path, filebase);
+		Q_ExtractFilePath (path, filebase, sizeof(filebase));
 
 		do
 		{
@@ -492,85 +492,15 @@ char		basegamedir[1024];
 char qproject[1024] = {0};
 
 
-
-
-
-// VXP: FIXME: Changing this to more appropriate engine.dll version
-// breaks the launch of hlmv.exe (and maybe something else too)
-void COM_FixSlashes( char *pname )
-{
-	while ( *pname ) {
-		if ( *pname == '\\' )
-			*pname = '/';
-		pname++;
-	}
-}
-
-
-// strip off the last directory from dirName
-bool StripLastDir( char *dirName )
-{
-	if( dirName[0] == 0 || !Q_stricmp( dirName, "./" ) || !Q_stricmp( dirName, ".\\" ) )
-		return false;
-	
-	int len = Q_strlen( dirName );
-
-	// skip trailing slash
-	if ( dirName[len-1] == '/' )
-		len--;
-
-	while ( len > 0 )
-	{
-		if ( PATHSEPARATOR( dirName[len-1] ) )
-		{
-			dirName[len] = 0;
-			COM_FixSlashes( dirName );
-			return true;
-		}
-		len--;
-	}
-
-	// Allow it to return an empty string and true. This can happen if something like "tf2/" is passed in.
-	// The correct behavior is to strip off the last directory ("tf2") and return true.
-	if( len == 0 )
-	{
-		Q_strcpy( dirName, "./" );
-		return true;
-	}
-
-	return true;
-}
-
-
-void AppendSlash( char *pStr, int strSize )
-{
-	int len;
-
-	len = Q_strlen( pStr );
-
-	if ( !PATHSEPARATOR(pStr[len-1]) )
-	{
-		if ( len+1 >= strSize )
-		{
-			Error( "AppendSlash( %s ): ran out of buffer space", pStr );
-		}
-		
-		pStr[len] = '/';
-		len++;
-		pStr[len] = 0;
-	}
-}
-
-
 // merge dir/file into a full path, adding a / if necessary
 void MakePath( char *dest, int destLen, const char *dirName, const char *fileName )
 {
 	Q_strncpy( dest, dirName, destLen );
 
-	AppendSlash( dest, destLen );
+	V_AppendSlash( dest, destLen );
 
 	Q_strncat( dest, fileName, destLen );
-	COM_FixSlashes( dest );
+	V_FixSlashes( dest );
 }
 
 
@@ -580,7 +510,7 @@ qboolean FindBasePath( char *root )
 	char fileName[1024], dirName[1024];
 
 	strcpy( dirName, root );
-	AppendSlash( dirName, sizeof( dirName ) );
+	V_AppendSlash( dirName, sizeof( dirName ) );
 
 	while ( true ) 
 	{
@@ -591,111 +521,11 @@ qboolean FindBasePath( char *root )
 			strcpy( root, dirName );
 			return true;
 		}
-		if ( !StripLastDir( dirName ) )
+		if ( !V_StripLastDir( dirName, sizeof( dirName ) ) )
 			return false;
 	} 
 }
 
-
-// Returns true if the path specified is an absolute pathname.
-bool IsAbsolutePath( const char *pDir )
-{
-	// Does it have a drive letter like "d:/test.txt"?
-	if ( strstr( pDir, ":" ) )
-	{
-		return true;
-	}
-	else
-	{
-		// If it starts with a slash, it either begins at the root like "/hl2/bin/file.txt"
-		// or it's a UNC path like "//machine/share/file.txt".
-		if ( PATHSEPARATOR( pDir[0] ) )
-		{
-			return true;
-		}
-	}
-	
-	return false;
-}
-
-
-// This removes "./" and "../" from the pathname, sort of "normalizing" the path.
-// pFilename should be a full pathname.
-// Returns false if it tries to ".." past the root directory in the drive (in which case 
-// it is an invalid path).
-bool RemoveDotSlashes( char *pFilename )
-{
-	// Get rid of "./"'s
-	char *pIn = pFilename;
-	char *pOut = pFilename;
-	while ( *pIn )
-	{
-		// The logic on the second line is preventing it from screwing up "../"
-		if ( pIn[0] == '.' && PATHSEPARATOR( pIn[1] ) &&
-			(pIn == pFilename || pIn[-1] != '.') )
-		{
-			pIn += 2;
-		}
-		else
-		{
-			*pOut = *pIn;
-			++pIn;
-			++pOut;
-		}
-	}
-	*pOut = 0;
-
-
-	// Each time we encounter a "..", back up until we've read the previous directory name,
-	// then get rid of it.
-	pIn = pFilename;
-	while ( *pIn )
-	{
-		if ( pIn[0] == '.' && pIn[1] == '.' )
-		{
-			char *pEndOfDots = pIn + 2;
-			char *pStart = pIn - 2;
-
-			// Ok, now scan back for the path separator that starts the preceding directory.
-			while ( 1 )
-			{
-				if ( pStart < pFilename )
-					return false;
-
-				if ( PATHSEPARATOR( *pStart ) )
-					break;
-
-				--pStart;
-			}
-
-			// Now slide the string down to get rid of the previous directory and the ".."
-			memmove( pStart, pEndOfDots, strlen( pEndOfDots ) + 1 );
-
-			// Start over.
-			pIn = pFilename;
-		}
-		else
-		{
-			++pIn;
-		}
-	}
-	
-	return true;
-}
-
-
-static void StripTrailingSlash( char *ppath )
-{
-	int len;
-
-	len = strlen( ppath );
-
-	if ( len > 0 )
-	{
-		if ( (ppath[len-1] == '\\') || (ppath[len-1] == '/'))
-			ppath[len-1] = 0;
-	}
-}
 
 // This will search for "engine.DLL" and "server.DLL" and use the presence of those files
 // to properly set up your working directories.
@@ -722,13 +552,13 @@ qboolean FindGamedir( const char *path )
 		return false;
 
 	// cleanup the path
-	COM_FixSlashes( gamedir );
-	_strlwr( gamedir );
-	AppendSlash( gamedir, sizeof( gamedir ) );
+	V_FixSlashes( gamedir );
+	Q_strlower( gamedir );
+	V_AppendSlash( gamedir, sizeof( gamedir ) );
 
 	// strip off the end
 	strcpy( root, gamedir );
-	if ( !StripLastDir( root ) )
+	if ( !V_StripLastDir( root, sizeof( root ) ) )
 		return false;
 
 	// set base game dir to hl2 or tf2
@@ -754,22 +584,22 @@ qboolean FindGamedir( const char *path )
 	for ( int i=0; i < 4; i++ )
 	{
 		char *pDir = pDirs[i];
-		if ( !IsAbsolutePath( pDir ) )
+		if ( !V_IsAbsolutePath( pDir ) )
 		{
 			char tempDir[1024];
 			Q_strncpy( tempDir, pDir, sizeof( tempDir ) );
 			_getcwd( pDir, 1024 );
-			StripTrailingSlash( pDir );
+			V_StripTrailingSlash( pDir );
 			Q_strncat( pDir, "\\", 1024 );
 			Q_strncat( pDir, tempDir, 1024 );
-			COM_FixSlashes( pDir );
+			V_FixSlashes( pDir );
 
 			char originalName[1024];
 			Q_strncpy( originalName, pDir, sizeof( originalName ) );
 			
 			// "Normalize" the path so VMPI's file system understands it.
-			if ( !RemoveDotSlashes( pDir ) )
-				Error( "RemoveDotSlashes( %s ) error\n", originalName );
+			if ( !V_RemoveDotSlashes( pDir ) )
+				Error( "V_RemoveDotSlashes( %s ) error\n", originalName );
 		}
 	}
 
@@ -815,12 +645,12 @@ void SetQdirFromPath( const char *path )
 	strcpy( qdir, path );
 	
 	// qdir
-	COM_FixSlashes( qdir );
-	_strlwr( qdir );
-	StripFilename( qdir );
+	V_FixSlashes( qdir );
+	Q_strlower( qdir );
+	Q_StripFilename( qdir );
 	if (qdir[0] != '\0')
 	{
-		AppendSlash( qdir, sizeof( qdir ) );
+		V_AppendSlash( qdir, sizeof( qdir ) );
 	}
 
 	// qproject overrides all other checks.
@@ -851,7 +681,7 @@ void SetQdirFromPath( const char *path )
 		{
 			return;
 		}
-	} while ( StripLastDir( temp ) );
+	} while ( V_StripLastDir( temp, sizeof( temp ) ) );
 
 	// use the cwd and hunt down the tree until we find something
 	Q_getwd( temp );
@@ -861,7 +691,7 @@ void SetQdirFromPath( const char *path )
 		{
 			return;
 		}
-	} while ( StripLastDir( temp ) );
+	} while ( V_StripLastDir( temp, sizeof( temp ) ) );
 
 	Error("Can't setup path, set VPROJECT to your game directory (e.g. D:/DEV/TF2) in your environment\n");
 }
@@ -878,14 +708,14 @@ void SetQdirFromPath( const char *path )
 			return basedir;
 		}
 
-		virtual void		COM_FixSlashes( char *pname )
+		virtual void		V_FixSlashes( char *pname )
 		{
-			::COM_FixSlashes( pname );
+			::V_FixSlashes( pname );
 		}
 
-		virtual bool		StripLastDir( char *dirName )
+		virtual bool		StripLastDir( char *dirName, int maxlen )
 		{
-			return ::StripLastDir( dirName );
+			return ::V_StripLastDir( dirName, maxlen );
 		}
 
 		virtual void		MakePath( char *dest, int destLen, const char *dirName, const char *fileName )
@@ -1013,7 +843,7 @@ void Q_getwd (char *out)
 	getwd (out);
 	strcat (out, "/");
 #endif
-	COM_FixSlashes( out );
+	V_FixSlashes( out );
 }
 
 
@@ -1129,7 +959,7 @@ void CmdLib_AddBasePath( const char *pPath )
 	if( g_NumBasePaths < MAX_CMDLIB_BASE_PATHS )
 	{
 		Q_strncpy( g_pBasePaths[g_NumBasePaths], pPath, MAX_PATH );
-		COM_FixSlashes( g_pBasePaths[g_NumBasePaths] );
+		V_FixSlashes( g_pBasePaths[g_NumBasePaths] );
 		g_NumBasePaths++;
 	}
 	else
@@ -1142,7 +972,7 @@ bool CmdLib_HasBasePath( const char *pFileName_, int &pathLength )
 {
 	char *pFileName = ( char * )_alloca( strlen( pFileName_ ) + 1 );
 	strcpy( pFileName, pFileName_ );
-	COM_FixSlashes( pFileName );
+	V_FixSlashes( pFileName );
 	pathLength = 0;
 	int i;
 	for( i = 0; i < g_NumBasePaths; i++ )
@@ -1269,27 +1099,6 @@ void    SaveFile (char *filename, void *buffer, int count)
 }
 
 
-
-void DefaultExtension (char *path, char *extension)
-{
-	char    *src;
-//
-// if path doesnt have a .EXT, append extension
-// (extension should include the .)
-//
-	src = path + strlen(path) - 1;
-
-	while (!PATHSEPARATOR(*src) && src != path)
-	{
-		if (*src == '.')
-			return;                 // it has an extension
-		src--;
-	}
-
-	strcat (path, extension);
-}
-
-
 void DefaultPath (char *path, char *basepath)
 {
 	char    temp[128];
@@ -1302,57 +1111,11 @@ void DefaultPath (char *path, char *basepath)
 }
 
 
-void    StripFilename (char *path)
-{
-	int             length;
-
-	length = strlen(path)-1;
-	while (length > 0 && !PATHSEPARATOR(path[length]))
-		length--;
-	path[length] = 0;
-}
-
-void    StripExtension (char *path)
-{
-	int             length;
-
-	COM_FixSlashes( path );
-
-	length = strlen(path)-1;
-	while (length > 0 && path[length] != '.')
-	{
-		length--;
-		if (path[length] == '/')
-			return;		// no extension
-	}
-	if (length)
-		path[length] = 0;
-}
-
-
 /*
 ====================
 Extract file parts
 ====================
 */
-// FIXME: should include the slash, otherwise
-// backing to an empty path will be wrong when appending a slash
-void ExtractFilePath (char *path, char *dest)
-{
-	char    *src;
-
-	src = path + strlen(path) - 1;
-
-//
-// back up until a \ or the start
-//
-	while (src != path && *(src-1) != '\\' && *(src-1) != '/')
-		src--;
-
-	memcpy (dest, path, src-path);
-	dest[src-path] = 0;
-}
-
 void ExtractFileBase (const char *path, char *dest, int destSize)
 {
 	char *pDestStart = dest;
@@ -1375,28 +1138,6 @@ void ExtractFileBase (const char *path, char *dest, int destSize)
 			break;
 	}
 	*dest = 0;
-}
-
-void ExtractFileExtension (const char *path, char *dest, int destSize)
-{
-	const char    *src;
-
-	src = path + strlen(path) - 1;
-
-//
-// back up until a . or the start
-//
-	while (src != path && *(src-1) != '.' )
-		src--;
-
-	// check to see if the '.' is part of a pathname
-	if (src == path || *src == '/' || *src == '\\' )
-	{
-		*dest = 0;	// no extension
-		return;
-	}
-
-	Q_strncpy( dest, src, destSize );
 }
 
 
@@ -1441,72 +1182,6 @@ int ParseNum (char *str)
 }
 
 
-
-
-//=======================================================
-
-
-// FIXME: byte swap?
-
-// this is a 16 bit, non-reflected CRC using the polynomial 0x1021
-// and the initial and final xor values shown below...  in other words, the
-// CCITT standard CRC used by XMODEM
-
-#define CRC_INIT_VALUE	0xffff
-#define CRC_XOR_VALUE	0x0000
-
-static unsigned short crctable[256] =
-{
-	0x0000,	0x1021,	0x2042,	0x3063,	0x4084,	0x50a5,	0x60c6,	0x70e7,
-	0x8108,	0x9129,	0xa14a,	0xb16b,	0xc18c,	0xd1ad,	0xe1ce,	0xf1ef,
-	0x1231,	0x0210,	0x3273,	0x2252,	0x52b5,	0x4294,	0x72f7,	0x62d6,
-	0x9339,	0x8318,	0xb37b,	0xa35a,	0xd3bd,	0xc39c,	0xf3ff,	0xe3de,
-	0x2462,	0x3443,	0x0420,	0x1401,	0x64e6,	0x74c7,	0x44a4,	0x5485,
-	0xa56a,	0xb54b,	0x8528,	0x9509,	0xe5ee,	0xf5cf,	0xc5ac,	0xd58d,
-	0x3653,	0x2672,	0x1611,	0x0630,	0x76d7,	0x66f6,	0x5695,	0x46b4,
-	0xb75b,	0xa77a,	0x9719,	0x8738,	0xf7df,	0xe7fe,	0xd79d,	0xc7bc,
-	0x48c4,	0x58e5,	0x6886,	0x78a7,	0x0840,	0x1861,	0x2802,	0x3823,
-	0xc9cc,	0xd9ed,	0xe98e,	0xf9af,	0x8948,	0x9969,	0xa90a,	0xb92b,
-	0x5af5,	0x4ad4,	0x7ab7,	0x6a96,	0x1a71,	0x0a50,	0x3a33,	0x2a12,
-	0xdbfd,	0xcbdc,	0xfbbf,	0xeb9e,	0x9b79,	0x8b58,	0xbb3b,	0xab1a,
-	0x6ca6,	0x7c87,	0x4ce4,	0x5cc5,	0x2c22,	0x3c03,	0x0c60,	0x1c41,
-	0xedae,	0xfd8f,	0xcdec,	0xddcd,	0xad2a,	0xbd0b,	0x8d68,	0x9d49,
-	0x7e97,	0x6eb6,	0x5ed5,	0x4ef4,	0x3e13,	0x2e32,	0x1e51,	0x0e70,
-	0xff9f,	0xefbe,	0xdfdd,	0xcffc,	0xbf1b,	0xaf3a,	0x9f59,	0x8f78,
-	0x9188,	0x81a9,	0xb1ca,	0xa1eb,	0xd10c,	0xc12d,	0xf14e,	0xe16f,
-	0x1080,	0x00a1,	0x30c2,	0x20e3,	0x5004,	0x4025,	0x7046,	0x6067,
-	0x83b9,	0x9398,	0xa3fb,	0xb3da,	0xc33d,	0xd31c,	0xe37f,	0xf35e,
-	0x02b1,	0x1290,	0x22f3,	0x32d2,	0x4235,	0x5214,	0x6277,	0x7256,
-	0xb5ea,	0xa5cb,	0x95a8,	0x8589,	0xf56e,	0xe54f,	0xd52c,	0xc50d,
-	0x34e2,	0x24c3,	0x14a0,	0x0481,	0x7466,	0x6447,	0x5424,	0x4405,
-	0xa7db,	0xb7fa,	0x8799,	0x97b8,	0xe75f,	0xf77e,	0xc71d,	0xd73c,
-	0x26d3,	0x36f2,	0x0691,	0x16b0,	0x6657,	0x7676,	0x4615,	0x5634,
-	0xd94c,	0xc96d,	0xf90e,	0xe92f,	0x99c8,	0x89e9,	0xb98a,	0xa9ab,
-	0x5844,	0x4865,	0x7806,	0x6827,	0x18c0,	0x08e1,	0x3882,	0x28a3,
-	0xcb7d,	0xdb5c,	0xeb3f,	0xfb1e,	0x8bf9,	0x9bd8,	0xabbb,	0xbb9a,
-	0x4a75,	0x5a54,	0x6a37,	0x7a16,	0x0af1,	0x1ad0,	0x2ab3,	0x3a92,
-	0xfd2e,	0xed0f,	0xdd6c,	0xcd4d,	0xbdaa,	0xad8b,	0x9de8,	0x8dc9,
-	0x7c26,	0x6c07,	0x5c64,	0x4c45,	0x3ca2,	0x2c83,	0x1ce0,	0x0cc1,
-	0xef1f,	0xff3e,	0xcf5d,	0xdf7c,	0xaf9b,	0xbfba,	0x8fd9,	0x9ff8,
-	0x6e17,	0x7e36,	0x4e55,	0x5e74,	0x2e93,	0x3eb2,	0x0ed1,	0x1ef0
-};
-
-void CRC_Init(unsigned short *crcvalue)
-{
-	*crcvalue = CRC_INIT_VALUE;
-}
-
-void CRC_ProcessByte(unsigned short *crcvalue, byte data)
-{
-	*crcvalue = (*crcvalue << 8) ^ crctable[(*crcvalue >> 8) ^ data];
-}
-
-unsigned short CRC_Value(unsigned short crcvalue)
-{
-	return crcvalue ^ CRC_XOR_VALUE;
-}
-//=============================================================================
-
 /*
 ============
 CreatePath
@@ -1549,31 +1224,3 @@ void QCopyFile (char *from, char *to)
 	SaveFile (to, buffer, length);
 	free (buffer);
 }
-
-//-----------------------------------------------------------------------------
-// Purpose: Writes pFileName with a new extension (pExt) into pOut
-// Input  : *pOut - output buffer
-//			*pFileName - name of file with arbitrary/none extension: e.g. "FILENAME.TMP"
-//			*pExt - extension name including "." e.g. ".OUT"
-// Output: "FILENAME.OUT" written to pOut
-//-----------------------------------------------------------------------------
-void SetExtension( char *pOut, const char *pFileName, const char *pExt )
-{
-	char *pExtCopy;
-
-	if ( pOut != pFileName )
-	{
-		strcpy( pOut, pFileName );
-	}
-	pExtCopy = strstr( pOut, "." );
-	if ( !pExtCopy )
-	{
-		pExtCopy = pOut + strlen(pOut);
-	}
-	pExtCopy[0] = 0;
-	strcpy( pExtCopy, pExt );
-}
-
-
-
-

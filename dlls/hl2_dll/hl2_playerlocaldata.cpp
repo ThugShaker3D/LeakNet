@@ -8,7 +8,7 @@
 #include "cbase.h"
 #include "hl2_playerlocaldata.h"
 #include "hl2_player.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "entitylist.h"
 
 
@@ -17,7 +17,7 @@ BEGIN_SEND_TABLE_NOBASE( CHL2PlayerLocalData, DT_HL2Local )
 END_SEND_TABLE()
 
 BEGIN_SIMPLE_DATADESC( CHL2PlayerLocalData )
-	DEFINE_FIELD( CHL2PlayerLocalData, m_flSuitPower, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flSuitPower, FIELD_FLOAT ),
 END_DATADESC()
 
 

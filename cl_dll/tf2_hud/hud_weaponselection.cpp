@@ -807,7 +807,7 @@ void CHudWeaponSelection::GetSlotInfo( const CWeaponMenuItem *w, C_BaseCombatWea
 		info.weapon = pWeapon;
 	}
 
-	_strupr(info.printname);
+	V_strupr(info.printname);
 }
 
 void CHudWeaponSelection::SetupWeaponMenu( WeaponMenu& menu, C_BaseCombatWeapon *activeItem, bool drawNumbers )

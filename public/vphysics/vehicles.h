@@ -11,6 +11,7 @@
 #pragma once
 #endif
 
+#include "utlvector.h"
 #include "datamap.h"
 
 

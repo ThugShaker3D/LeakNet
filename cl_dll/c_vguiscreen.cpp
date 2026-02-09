@@ -10,7 +10,7 @@
 #include <keyvalues.h>
 #include "panelmetaclassmgr.h"
 #include <vgui_controls/Controls.h>
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "VGuiMatSurface/IMatSystemSurface.h"
 #include "view.h"
 #include "collisionutils.h"

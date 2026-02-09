@@ -1,6 +1,6 @@
 
 #include "cmdlib.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "bsplib.h"
 #include "vstdlib/icommandline.h"
 
@@ -21,7 +21,7 @@ void main (int argc, char **argv)
 	{
 		printf ("---------------------\n");
 		strcpy (source, argv[i]);
-		DefaultExtension (source, ".bsp");
+		Q_DefaultExtension (source, ".bsp", sizeof(source));
 		f = fopen (source, "rb");
 		if (f)
 		{

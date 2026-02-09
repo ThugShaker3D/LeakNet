@@ -123,18 +123,18 @@ public:
 LINK_ENTITY_TO_CLASS( monster_human_assassin, CNPC_HAssassin );
 
 BEGIN_DATADESC( CNPC_HAssassin )
-	DEFINE_FIELD( CNPC_HAssassin, m_flLastShot, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_HAssassin, m_flDiviation, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flLastShot, FIELD_TIME ),
+	DEFINE_FIELD( m_flDiviation, FIELD_FLOAT ),
 
-	DEFINE_FIELD( CNPC_HAssassin, m_flNextJump, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_HAssassin, m_vecJumpVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flNextJump, FIELD_TIME ),
+	DEFINE_FIELD( m_vecJumpVelocity, FIELD_VECTOR ),
 
-	DEFINE_FIELD( CNPC_HAssassin, m_flNextGrenadeCheck, FIELD_TIME ),
-	DEFINE_FIELD( CNPC_HAssassin, m_vecTossVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CNPC_HAssassin, m_fThrowGrenade, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_flNextGrenadeCheck, FIELD_TIME ),
+	DEFINE_FIELD( m_vecTossVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_fThrowGrenade, FIELD_BOOLEAN ),
 
-	DEFINE_FIELD( CNPC_HAssassin, m_iTargetRanderamt, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_HAssassin, m_iFrustration, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iTargetRanderamt, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iFrustration, FIELD_INTEGER ),
 END_DATADESC()
 
 //=========================================================

@@ -12,7 +12,7 @@
 #endif
 
 #include "interface.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 #include "utlbuffer.h"
 
 //-----------------------------------------------------------------------------

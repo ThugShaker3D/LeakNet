@@ -393,21 +393,21 @@ private:
 };
 
 BEGIN_DATADESC( CNPC_BounceBomb )
-	DEFINE_THINKFUNC( CNPC_BounceBomb, ExplodeThink ),
-	DEFINE_THINKFUNC( CNPC_BounceBomb, SearchThink ),
+	DEFINE_THINKFUNC( ExplodeThink ),
+	DEFINE_THINKFUNC( SearchThink ),
 
-	DEFINE_SOUNDPATCH( CNPC_BounceBomb, m_pWarnSound ),
+	DEFINE_SOUNDPATCH( m_pWarnSound ),
 
-	DEFINE_KEYFIELD( CNPC_BounceBomb, m_flWarnRadius,		FIELD_FLOAT, "WarnRadius" ),
-	DEFINE_KEYFIELD( CNPC_BounceBomb, m_flDetonateRadius,	FIELD_FLOAT, "DetonateRadius" ),
-	DEFINE_KEYFIELD( CNPC_BounceBomb, m_flExplosionRadius,	FIELD_FLOAT, "ExplosionRadius" ),
-	DEFINE_KEYFIELD( CNPC_BounceBomb, m_flExplosionDamage,	FIELD_FLOAT, "ExplosionDamage" ),
-	DEFINE_KEYFIELD( CNPC_BounceBomb, m_flExplosionDelay,	FIELD_FLOAT, "ExplosionDelay" ),
-	DEFINE_KEYFIELD( CNPC_BounceBomb, m_iHealth,			FIELD_INTEGER, "Health" ),
+	DEFINE_KEYFIELD( m_flWarnRadius,		FIELD_FLOAT, "WarnRadius" ),
+	DEFINE_KEYFIELD( m_flDetonateRadius,	FIELD_FLOAT, "DetonateRadius" ),
+	DEFINE_KEYFIELD( m_flExplosionRadius,	FIELD_FLOAT, "ExplosionRadius" ),
+	DEFINE_KEYFIELD( m_flExplosionDamage,	FIELD_FLOAT, "ExplosionDamage" ),
+	DEFINE_KEYFIELD( m_flExplosionDelay,	FIELD_FLOAT, "ExplosionDelay" ),
+	DEFINE_KEYFIELD( m_iHealth,			FIELD_INTEGER, "Health" ),
 
-	DEFINE_FIELD( CNPC_BounceBomb, m_bAwake, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_BounceBomb, m_hNearestBCC, FIELD_EHANDLE ),
-	DEFINE_FIELD( CNPC_BounceBomb, m_hSprite, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_bAwake, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_hNearestBCC, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_hSprite, FIELD_EHANDLE ),
 END_DATADESC()
 
 //---------------------------------------------------------

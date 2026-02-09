@@ -256,7 +256,7 @@ void CHudWeaponSelection::Paint()
 					{
 						Q_snprintf(text, sizeof(text), "%s", weaponInfo.szPrintName);
 					}
-					_strupr(text);
+					V_strupr(text);
 					surface()->DrawSetTextColor( col );
 					surface()->DrawSetTextFont( m_hTextFont );
 

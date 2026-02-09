@@ -41,22 +41,22 @@ LINK_ENTITY_TO_CLASS(light_dynamic, CDynamicLight);
 
 BEGIN_DATADESC( CDynamicLight )
 
-	DEFINE_FIELD( CDynamicLight, m_ActualFlags, FIELD_CHARACTER ),
-	DEFINE_FIELD( CDynamicLight, m_Flags, FIELD_CHARACTER ),
-	DEFINE_FIELD( CDynamicLight, m_On, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_ActualFlags, FIELD_CHARACTER ),
+	DEFINE_FIELD( m_Flags, FIELD_CHARACTER ),
+	DEFINE_FIELD( m_On, FIELD_BOOLEAN ),
 
 	// Inputs
-	DEFINE_INPUT( CDynamicLight, m_Radius,		FIELD_FLOAT,	"distance" ),
-	DEFINE_INPUT( CDynamicLight, m_Exponent,	FIELD_INTEGER,	"brightness" ),
-	DEFINE_INPUT( CDynamicLight, m_InnerAngle,	FIELD_FLOAT,	"_inner_cone" ),
-	DEFINE_INPUT( CDynamicLight, m_OuterAngle,	FIELD_FLOAT,	"_cone" ),
-	DEFINE_INPUT( CDynamicLight, m_SpotRadius,	FIELD_FLOAT,	"spotlight_radius" ),
-	DEFINE_INPUT( CDynamicLight, m_LightStyle,	FIELD_CHARACTER,"style" ),
+	DEFINE_INPUT( m_Radius,		FIELD_FLOAT,	"distance" ),
+	DEFINE_INPUT( m_Exponent,	FIELD_INTEGER,	"brightness" ),
+	DEFINE_INPUT( m_InnerAngle,	FIELD_FLOAT,	"_inner_cone" ),
+	DEFINE_INPUT( m_OuterAngle,	FIELD_FLOAT,	"_cone" ),
+	DEFINE_INPUT( m_SpotRadius,	FIELD_FLOAT,	"spotlight_radius" ),
+	DEFINE_INPUT( m_LightStyle,	FIELD_CHARACTER,"style" ),
 	
 	// Input functions
-	DEFINE_INPUTFUNC( CDynamicLight, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CDynamicLight, FIELD_VOID, "TurnOff", InputTurnOff ),
-	DEFINE_INPUTFUNC( CDynamicLight, FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
 
 END_DATADESC()
 

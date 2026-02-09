@@ -38,11 +38,11 @@ IMPLEMENT_SERVERCLASS_ST( CWeaponSatchel, DT_WeaponSatchel )
 END_SEND_TABLE()
 
 BEGIN_DATADESC( CWeaponSatchel )
-	DEFINE_FIELD( CWeaponSatchel, m_iRadioViewIndex, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponSatchel, m_iRadioWorldIndex, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponSatchel, m_iSatchelViewIndex, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponSatchel, m_iSatchelWorldIndex, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponSatchel, m_iChargeReady, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iRadioViewIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iRadioWorldIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iSatchelViewIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iSatchelWorldIndex, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iChargeReady, FIELD_INTEGER ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------
@@ -374,14 +374,14 @@ extern ConVar sk_plr_dmg_satchel;
 
 
 BEGIN_DATADESC( CSatchelCharge )
-	DEFINE_FIELD( CSatchelCharge, m_flNextBounceSoundTime, FIELD_TIME ),
-	DEFINE_FIELD( CSatchelCharge, m_bInAir, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CSatchelCharge, m_vLastPosition, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_flNextBounceSoundTime, FIELD_TIME ),
+	DEFINE_FIELD( m_bInAir, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vLastPosition, FIELD_POSITION_VECTOR ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CSatchelCharge, SatchelTouch ),
-	DEFINE_FUNCTION( CSatchelCharge, SatchelThink ),
-	DEFINE_FUNCTION( CSatchelCharge, SatchelUse ),
+	DEFINE_FUNCTION( SatchelTouch ),
+	DEFINE_FUNCTION( SatchelThink ),
+	DEFINE_FUNCTION( SatchelUse ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( monster_satchel, CSatchelCharge );

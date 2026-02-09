@@ -56,8 +56,8 @@ LINK_ENTITY_TO_CLASS( crossbow_bolt, CCrossbowBolt );
 
 BEGIN_DATADESC( CCrossbowBolt )
 	// Function Pointers
-	DEFINE_FUNCTION( CCrossbowBolt, BubbleThink ),
-	DEFINE_FUNCTION( CCrossbowBolt, BoltTouch ),
+	DEFINE_FUNCTION( BubbleThink ),
+	DEFINE_FUNCTION( BoltTouch ),
 END_DATADESC()
 
 CCrossbowBolt *CCrossbowBolt::BoltCreate( const Vector &vecOrigin, const QAngle &angAngles, CBasePlayer *pentOwner )

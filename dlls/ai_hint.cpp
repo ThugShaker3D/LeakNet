@@ -15,7 +15,7 @@
 #include "ai_networkmanager.h"
 #include "ndebugoverlay.h"
 #include "animation.h"
-#include "vstdlib/strtools.h"
+#include "tier1/strtools.h"
 
 //==================================================
 // CHintCriteria
@@ -145,21 +145,21 @@ LINK_ENTITY_TO_CLASS( ai_hint, CAI_Hint );
 BEGIN_DATADESC( CAI_Hint )
 
 	//							m_pNextHint
-	DEFINE_KEYFIELD( CAI_Hint,	m_iDisabled,		FIELD_INTEGER,	"StartHintDisabled" ),
-	DEFINE_KEYFIELD( CAI_Hint,	m_nHintType,		FIELD_INTEGER,	"HintType" ),
-//	DEFINE_KEYFIELD( CAI_Hint,  m_flRadius,			FIELD_FLOAT,	"Radius"),		// UNDONE
-	DEFINE_KEYFIELD( CAI_Hint,	m_strGroup,			FIELD_STRING,	"Group" ),
+	DEFINE_KEYFIELD( 			m_iDisabled,		FIELD_INTEGER,	"StartHintDisabled" ),
+	DEFINE_KEYFIELD( 			m_nHintType,		FIELD_INTEGER,	"HintType" ),
+//	DEFINE_KEYFIELD(			m_flRadius,			FIELD_FLOAT,	"Radius"),		// UNDONE
+	DEFINE_KEYFIELD( 			m_strGroup,			FIELD_STRING,	"Group" ),
 
-	DEFINE_FIELD(	 CAI_Hint,	m_hHintOwner,		FIELD_EHANDLE),
-	DEFINE_FIELD(	 CAI_Hint,  m_flNextUseTime,	FIELD_TIME),
-	DEFINE_FIELD(	 CAI_Hint,  m_nNodeID,			FIELD_INTEGER),
+	DEFINE_FIELD(	 			m_hHintOwner,		FIELD_EHANDLE),
+	DEFINE_FIELD(				m_flNextUseTime,	FIELD_TIME),
+	DEFINE_FIELD(				m_nNodeID,			FIELD_INTEGER),
 
 	// Inputs
-	DEFINE_INPUTFUNC( CAI_Hint,	FIELD_VOID,		"EnableHint",		InputEnableHint ),
-	DEFINE_INPUTFUNC( CAI_Hint,	FIELD_VOID,		"DisableHint",		InputDisableHint ),
+	DEFINE_INPUTFUNC( FIELD_VOID,		"EnableHint",		InputEnableHint ),
+	DEFINE_INPUTFUNC( FIELD_VOID,		"DisableHint",		InputDisableHint ),
 
 	// Outputs
-	DEFINE_OUTPUT( CAI_Hint,	m_OnNPCArrival,	"OnNPCArrival" ),
+	DEFINE_OUTPUT( 			m_OnNPCArrival,	"OnNPCArrival" ),
 
 END_DATADESC( );
 
@@ -810,7 +810,7 @@ int CAI_Hint::GetFlags( const char *token )
 
 	char *lowercase = (char *)_alloca( len + 1 );
 	Q_strncpy( lowercase, token, len+1 );
-	_strlwr( lowercase );
+	Q_strlower( lowercase );
 
 	if ( strstr( "none", lowercase ) )
 	{

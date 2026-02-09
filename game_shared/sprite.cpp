@@ -23,37 +23,37 @@ LINK_ENTITY_TO_CLASS( env_glow, CSprite ); // For backwards compatibility, remov
 #if !defined( CLIENT_DLL )
 BEGIN_DATADESC( CSprite )
 
-	DEFINE_FIELD( CSprite, m_flLastTime, FIELD_TIME ),
-	DEFINE_FIELD( CSprite, m_flMaxFrame, FIELD_FLOAT ),
-	DEFINE_FIELD( CSprite, m_hAttachedToEntity, FIELD_EHANDLE ),
-	DEFINE_FIELD( CSprite, m_nAttachment, FIELD_INTEGER ),
-	DEFINE_FIELD( CSprite, m_flDieTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flLastTime, FIELD_TIME ),
+	DEFINE_FIELD( m_flMaxFrame, FIELD_FLOAT ),
+	DEFINE_FIELD( m_hAttachedToEntity, FIELD_EHANDLE ),
+	DEFINE_FIELD( m_nAttachment, FIELD_INTEGER ),
+	DEFINE_FIELD( m_flDieTime, FIELD_TIME ),
 
-	DEFINE_FIELD( CSprite, m_nBrightness,		FIELD_INTEGER ),
-	DEFINE_FIELD( CSprite, m_flBrightnessTime,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_nBrightness,		FIELD_INTEGER ),
+	DEFINE_FIELD( m_flBrightnessTime,	FIELD_FLOAT ),
 
-	DEFINE_KEYFIELD( CSprite, m_flSpriteScale, FIELD_FLOAT, "scale" ),
-	DEFINE_KEYFIELD( CSprite, m_flSpriteFramerate, FIELD_FLOAT, "framerate" ),
-	DEFINE_KEYFIELD( CSprite, m_flFrame, FIELD_FLOAT, "frame" ),
+	DEFINE_KEYFIELD( m_flSpriteScale, FIELD_FLOAT, "scale" ),
+	DEFINE_KEYFIELD( m_flSpriteFramerate, FIELD_FLOAT, "framerate" ),
+	DEFINE_KEYFIELD( m_flFrame, FIELD_FLOAT, "frame" ),
 
-	DEFINE_FIELD( CSprite, m_flScaleTime,		FIELD_FLOAT ),
-	DEFINE_FIELD( CSprite, m_flStartScale,		FIELD_FLOAT ),
-	DEFINE_FIELD( CSprite, m_flDestScale,		FIELD_FLOAT ),
-	DEFINE_FIELD( CSprite, m_flScaleTimeStart,	FIELD_TIME ),
-	DEFINE_FIELD( CSprite, m_nStartBrightness,	FIELD_INTEGER ),
-	DEFINE_FIELD( CSprite, m_nDestBrightness,	FIELD_INTEGER ),
-	DEFINE_FIELD( CSprite, m_flBrightnessTimeStart, FIELD_TIME ),
+	DEFINE_FIELD( m_flScaleTime,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flStartScale,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDestScale,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flScaleTimeStart,	FIELD_TIME ),
+	DEFINE_FIELD( m_nStartBrightness,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_nDestBrightness,	FIELD_INTEGER ),
+	DEFINE_FIELD( m_flBrightnessTimeStart, FIELD_TIME ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CSprite, AnimateThink ),
-	DEFINE_FUNCTION( CSprite, ExpandThink ),
-	DEFINE_FUNCTION( CSprite, AnimateUntilDead ),
+	DEFINE_FUNCTION( AnimateThink ),
+	DEFINE_FUNCTION( ExpandThink ),
+	DEFINE_FUNCTION( AnimateUntilDead ),
 
 	// Inputs
-	DEFINE_INPUT( CSprite, m_flSpriteScale, FIELD_FLOAT, "SetScale" ),
-	DEFINE_INPUTFUNC( CSprite, FIELD_VOID, "HideSprite", InputHideSprite ),
-	DEFINE_INPUTFUNC( CSprite, FIELD_VOID, "ShowSprite", InputShowSprite ),
-	DEFINE_INPUTFUNC( CSprite, FIELD_VOID, "ToggleSprite", InputToggleSprite ),
+	DEFINE_INPUT( m_flSpriteScale, FIELD_FLOAT, "SetScale" ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "HideSprite", InputHideSprite ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ShowSprite", InputShowSprite ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ToggleSprite", InputToggleSprite ),
 
 END_DATADESC()
 #endif
@@ -61,25 +61,25 @@ END_DATADESC()
 BEGIN_PREDICTION_DATA( CSprite )
 
 	// Networked
-	DEFINE_PRED_FIELD( CSprite, m_hAttachedToEntity, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CSprite, m_nAttachment, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CSprite, m_flScaleTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CSprite, m_flSpriteScale, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CSprite, m_flSpriteFramerate, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CSprite, m_flFrame, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CSprite, m_flBrightnessTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
-	DEFINE_PRED_FIELD( CSprite, m_nBrightness, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_hAttachedToEntity, FIELD_EHANDLE, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_nAttachment, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flScaleTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flSpriteScale, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flSpriteFramerate, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flFrame, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_flBrightnessTime, FIELD_FLOAT, FTYPEDESC_INSENDTABLE ),
+	DEFINE_PRED_FIELD( m_nBrightness, FIELD_INTEGER, FTYPEDESC_INSENDTABLE ),
 
-	DEFINE_FIELD( CSprite, m_flLastTime, FIELD_FLOAT ),
-	DEFINE_FIELD( CSprite, m_flMaxFrame, FIELD_FLOAT ),
-	DEFINE_FIELD( CSprite, m_flDieTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flLastTime, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flMaxFrame, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDieTime, FIELD_FLOAT ),
 
-//	DEFINE_FIELD( CSprite, m_flStartScale, FIELD_FLOAT ),			//Starting scale
-//	DEFINE_FIELD( CSprite, m_flDestScale, FIELD_FLOAT ),			//Destination scale
-//	DEFINE_FIELD( CSprite, m_flScaleTimeStart, FIELD_FLOAT ),		//Real time for start of scale
-//	DEFINE_FIELD( CSprite, m_nStartBrightness, FIELD_INTEGER ),		//Starting brightness
-//	DEFINE_FIELD( CSprite, m_nDestBrightness, FIELD_INTEGER ),		//Destination brightness
-//	DEFINE_FIELD( CSprite, m_flBrightnessTimeStart, FIELD_FLOAT ),	//Real time for brightness
+//	DEFINE_FIELD( m_flStartScale, FIELD_FLOAT ),			//Starting scale
+//	DEFINE_FIELD( m_flDestScale, FIELD_FLOAT ),			//Destination scale
+//	DEFINE_FIELD( m_flScaleTimeStart, FIELD_FLOAT ),		//Real time for start of scale
+//	DEFINE_FIELD( m_nStartBrightness, FIELD_INTEGER ),		//Starting brightness
+//	DEFINE_FIELD( m_nDestBrightness, FIELD_INTEGER ),		//Destination brightness
+//	DEFINE_FIELD( m_flBrightnessTimeStart, FIELD_FLOAT ),	//Real time for brightness
 
 END_PREDICTION_DATA()
 

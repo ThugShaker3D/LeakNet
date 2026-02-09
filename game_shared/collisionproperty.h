@@ -13,7 +13,7 @@
 
 #include "networkvar.h"
 #include "engine/icollideable.h"
-#include "vector.h"
+#include "mathlib/vector.h"
 
 
 //-----------------------------------------------------------------------------

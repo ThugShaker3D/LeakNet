@@ -16,11 +16,11 @@ END_SEND_TABLE()
 
 BEGIN_DATADESC( CGrenadeRocket )
 
-	DEFINE_FIELD( CGrenadeRocket, m_flDamage, FIELD_FLOAT ),
+	DEFINE_FIELD( m_flDamage, FIELD_FLOAT ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CGrenadeRocket, MissileTouch ),
-	DEFINE_FUNCTION( CGrenadeRocket, FollowThink ),
+	DEFINE_FUNCTION( MissileTouch ),
+	DEFINE_FUNCTION( FollowThink ),
 
 END_DATADESC()
 LINK_ENTITY_TO_CLASS( grenade_rocket, CGrenadeRocket );

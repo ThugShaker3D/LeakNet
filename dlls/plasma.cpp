@@ -22,13 +22,13 @@ END_SEND_TABLE()
 BEGIN_DATADESC( CPlasma )
 
 	//Client-side
-	DEFINE_FIELD( CPlasma, m_flScale,			FIELD_FLOAT ),
-	DEFINE_FIELD( CPlasma, m_flScaleTime,		FIELD_FLOAT ),
-	DEFINE_FIELD( CPlasma, m_nFlags,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_flScale,			FIELD_FLOAT ),
+	DEFINE_FIELD( m_flScaleTime,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_nFlags,			FIELD_INTEGER ),
 
-//	DEFINE_FIELD( CPlasma, m_nPlasmaModelIndex, FIELD_INTEGER ),
-//	DEFINE_FIELD( CPlasma, m_nPlasmaModelIndex2, FIELD_INTEGER ),
-//	DEFINE_FIELD( CPlasma, m_nGlowModelIndex,	FIELD_INTEGER ),
+//	DEFINE_FIELD( m_nPlasmaModelIndex, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_nPlasmaModelIndex2, FIELD_INTEGER ),
+//	DEFINE_FIELD( m_nGlowModelIndex,	FIELD_INTEGER ),
 
 	//Server-side
 

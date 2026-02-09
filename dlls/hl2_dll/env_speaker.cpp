@@ -6,7 +6,7 @@
 
 #include "cbase.h"
 #include "player.h"
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "ai_speech.h"
 #include "stringregistry.h"
 #include "gamerules.h"
@@ -58,17 +58,17 @@ LINK_ENTITY_TO_CLASS( env_speaker, CSpeaker );
 
 BEGIN_DATADESC( CSpeaker )
 
-	DEFINE_KEYFIELD( CSpeaker, m_delayMin, FIELD_FLOAT, "delaymin" ),
-	DEFINE_KEYFIELD( CSpeaker, m_delayMax, FIELD_FLOAT, "delaymax" ),
-	DEFINE_KEYFIELD( CSpeaker, m_iszRuleScriptFile, FIELD_STRING, "rulescript" ),
-	DEFINE_KEYFIELD( CSpeaker, m_iszConcept, FIELD_STRING, "concept" ),
+	DEFINE_KEYFIELD( m_delayMin, FIELD_FLOAT, "delaymin" ),
+	DEFINE_KEYFIELD( m_delayMax, FIELD_FLOAT, "delaymax" ),
+	DEFINE_KEYFIELD( m_iszRuleScriptFile, FIELD_STRING, "rulescript" ),
+	DEFINE_KEYFIELD( m_iszConcept, FIELD_STRING, "concept" ),
 
 	// Function Pointers
-	DEFINE_FUNCTION( CSpeaker, SpeakerThink ),
+	DEFINE_FUNCTION( SpeakerThink ),
 
-	DEFINE_INPUTFUNC( CSpeaker, FIELD_VOID, "TurnOn", InputTurnOn ),
-	DEFINE_INPUTFUNC( CSpeaker, FIELD_VOID, "TurnOff", InputTurnOff ),
-	DEFINE_INPUTFUNC( CSpeaker, FIELD_VOID, "Toggle", InputToggle ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOn", InputTurnOn ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "TurnOff", InputTurnOff ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "Toggle", InputToggle ),
 
 END_DATADESC()
 

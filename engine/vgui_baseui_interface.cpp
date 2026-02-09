@@ -28,7 +28,7 @@
 #include "soundflags.h"
 #include "filesystem_engine.h"
 #include "igame.h"
-#include "dinput.h"
+#include "in_dinput.h"
 #include "con_nprint.h"
 #include "vgui_DebugSystemPanel.h"
 #include "tier0/vprof.h"
@@ -173,7 +173,7 @@ void CBaseUI::Initialize( CreateInterfaceFn *factories, int count )
 	char szDllName[512];
 	Q_snprintf(szDllName, sizeof(szDllName), "gameui" DLL_EXT_STRING );
 	COM_ExpandFilename(szDllName);
-	COM_FixSlashes(szDllName);
+	V_FixSlashes(szDllName);
 
 /*#ifndef _DEBUG
 	// only force a local copy in release builds
@@ -546,7 +546,7 @@ bool CBaseUI::IsInBackgroundLevel()
 int CBaseUI::Key_Event(int down, int keynum, const char *pszCurrentBinding)
 {
 	// let the engine handle the console keys
-	if (keynum == '~' || keynum == '`')
+	if ( toggleconsole_key && toggleconsole_key == keynum )
 		return 0;
 
 	// ESCAPE toggles game ui

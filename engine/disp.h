@@ -24,7 +24,7 @@
 #include <assert.h>
 #include "idispinfo.h"
 #include "bspfile.h"
-#include "vmatrix.h"
+#include "mathlib/vmatrix.h"
 #include "dispnode.h"
 #include "builddisp.h"
 #include "utlvector.h"

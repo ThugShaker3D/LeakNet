@@ -14,7 +14,7 @@
 #include "lightmap.h"
 #include "Radial.h"
 #include "CollisionUtils.h"
-#include <bumpvects.h>
+#include <mathlib/bumpvects.h>
 #include "UtlRBTree.h"
 #include "tier0/fasttimer.h"
 
@@ -1527,7 +1527,7 @@ bool CVRadDispMgr::BuildDispSamples( lightinfo_t *pLightInfo, facelight_t *pFace
 	if ( ( bUMajor && ( height > width ) ) || 
 		 ( !bUMajor && ( width > height ) ) )
 	{
-		_asm int 3;
+		DebuggerBreak();
 		width = pLightInfo->face->m_LightmapTextureSizeInLuxels[1]+1;
 		height = pLightInfo->face->m_LightmapTextureSizeInLuxels[0]+1;
 	}
@@ -1674,7 +1674,7 @@ bool CVRadDispMgr::BuildDispLuxels( lightinfo_t *pLightInfo, facelight_t *pFaceL
 	if ( ( bUMajor && ( height > width ) ) || 
 		 ( !bUMajor && ( width > height ) ) )
 	{
-		_asm int 3;
+		DebuggerBreak();
 		width = pLightInfo->face->m_LightmapTextureSizeInLuxels[1]+1;
 		height = pLightInfo->face->m_LightmapTextureSizeInLuxels[0]+1;
 	}

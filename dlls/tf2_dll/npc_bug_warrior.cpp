@@ -35,7 +35,7 @@ ConVar	npc_bug_warrior_swipe_damage( "npc_bug_warrior_swipe_damage", "20" );
  
 BEGIN_DATADESC( CNPC_Bug_Warrior )
 
-	DEFINE_FIELD( CNPC_Bug_Warrior, m_flIdleDelay,		FIELD_FLOAT ),
+	DEFINE_FIELD( m_flIdleDelay,		FIELD_FLOAT ),
 
 END_DATADESC()
 

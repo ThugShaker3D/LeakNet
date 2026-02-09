@@ -1271,7 +1271,7 @@ void SV_SendServerinfo (client_t *client)
 	if ( ( developer.GetInt() ) || (svs.maxclients > 1 ) )
 	{
 		char basemap[ 512 ];
-		COM_FileBase( sv.modelname, basemap );
+		Q_FileBase( sv.modelname, basemap, sizeof( basemap ) );
 		int curplayers = 0;
 		SV_CountPlayers( &curplayers );
 
@@ -1296,7 +1296,7 @@ void SV_SendServerinfo (client_t *client)
 	msg.WriteByte (playernum);
 
 	// Write the gamedir so the client can load the correct client.dll
-	COM_FileBase( com_gamedir, message );
+	Q_FileBase( com_gamedir, message, sizeof( message ) );
 	msg.WriteString(message );
 
 	// Write the map name so client can crc check it.
@@ -1677,7 +1677,7 @@ int SV_CheckKeyInfo( netadr_t *adr, char *protinfo, unsigned short *port, int *p
 	s = Info_ValueForKey( protinfo, "tablecrc" );
 	if ( Q_strlen( s ) > 0 )
 	{
-		 COM_HexConvert( s, 8, (byte *)&sendtable_crc );
+		Q_hextobinary( s, 8, (byte *)&sendtable_crc, sizeof( sendtable_crc ) );
 	}
 
 	/*
@@ -1710,15 +1710,17 @@ void SV_CheckLogoFile( char *protinfo )
 	}
 	else
 	{
-		COM_HexConvert( s, 8, (byte *)&host_client->logo );
+		Q_hextobinary( s, 8, (byte *)&host_client->logo, sizeof( host_client->logo ) );
 	}
 
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&host_client->logo, sizeof( host_client->logo ), hex, sizeof( hex ) );
+
 	char crcfilename[ 512 ];
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf",
-		COM_BinPrintf( (byte *)&host_client->logo, 4 ) );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", hex );
 
 	// Make sure other clients get told about the logo for this player
-	Info_SetValueForStarKey( host_client->userinfo, "*logo", COM_BinPrintf( (byte *)&host_client->logo, 4 ), sizeof( host_client->userinfo ) );
+	Info_SetValueForStarKey( host_client->userinfo, "*logo", hex, sizeof( host_client->userinfo ) );
 
 	// See if the logo is resident in the server's cache
 	if ( g_pFileSystem->FileExists( crcfilename ) )
@@ -2182,7 +2184,7 @@ void SVC_Info ( qboolean bDetailed )
 
 	buf.WriteString( sv.name);
 
-	COM_FileBase( com_gamedir, gd );
+	Q_FileBase( com_gamedir, gd, sizeof( gd ) );
 
 	buf.WriteString( gd );
 	buf.WriteString( (char *)serverGameDLL->GetGameDescription());
@@ -2307,7 +2309,7 @@ void SVC_InfoString ( void )
 	Info_SetValueForKey( info, "lan", va( "%i", 0 ), MAX_SINFO );
 	Info_SetValueForKey( info, "max", va( "%i", svs.maxclients ), MAX_SINFO );
 
-	COM_FileBase( com_gamedir, gd );
+	Q_FileBase( com_gamedir, gd, sizeof( gd ) );
 
 	Info_SetValueForKey( info, "gamedir", gd, MAX_SINFO );
 	Info_SetValueForKey( info, "description", serverGameDLL->GetGameDescription(), MAX_SINFO );
@@ -2648,9 +2650,11 @@ void SV_SendLogo( CRC32_t& logoCRC )
 {
 	SV_PruneRequestList();
 
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&logoCRC, sizeof( logoCRC ), hex, sizeof( hex ) );
+
 	char crcfilename[ 512 ];
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf",
-		COM_BinPrintf( (byte *)&logoCRC, 4 ) );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", hex );
 
 	// TODO:  Could recheck CRC of disk file here if we're paranoid
 
@@ -2695,9 +2699,11 @@ void SV_SendLogo( CRC32_t& logoCRC )
 //-----------------------------------------------------------------------------
 bool SV_ProcessIncomingLogo( client_t *cl, char *filename )
 {
+	char hex[ 32 ];
+	Q_binarytohex( (byte *)&cl->logo, sizeof( cl->logo ), hex, sizeof( hex ) );
+
 	char crcfilename[ 512 ];
-	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf",
-		COM_BinPrintf( (byte *)&cl->logo, 4 ) );
+	Q_snprintf( crcfilename, sizeof( crcfilename ), "materials/decals/downloads/%s.vtf", hex );
 
 	// It's not a logo file?
 	if ( Q_strcasecmp( filename, crcfilename ) )
@@ -3315,7 +3321,7 @@ void SV_SendRestoreMsg( bf_write *dest )
 
 	msg.WriteByte ( svc_restore);
 	Q_snprintf( name, sizeof( name ), "%s%s.HL2", saverestore->GetSaveDir(), sv.name );
-	COM_FixSlashes( name );
+	V_FixSlashes( name );
 	msg.WriteString( name );
 	msg.WriteByte( currentLevelData.levelInfo.connectionCount );
 	for ( i = 0; i < currentLevelData.levelInfo.connectionCount; i++ )
@@ -4455,7 +4461,7 @@ int SV_SpawnServer( const char *mapname, const char *startspot )
 #if !defined( SWDS )
 		// DLL CRC check.
 		Q_snprintf( szDllName, sizeof( szDllName ), "bin\\client" DLL_EXT_STRING );
-		COM_FixSlashes( szDllName );
+		V_FixSlashes( szDllName );
 
 		if ( !CRC_File( &sv.clientSideDllCRC, szDllName ) )
 		{

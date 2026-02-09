@@ -67,7 +67,7 @@ PRECACHE_WEAPON_REGISTER( weapon_pistol );
 
 BEGIN_DATADESC( CWeaponPistol )
 
-	DEFINE_FIELD( CWeaponPistol, m_flSoonestPrimaryAttack, FIELD_TIME ),
+	DEFINE_FIELD( m_flSoonestPrimaryAttack, FIELD_TIME ),
 
 END_DATADESC()
 

@@ -261,7 +261,7 @@ void COPTTextures::OnAddtexfile2()
 						&&(FindData.cFileName[0] != '.'))
 				{
 					sprintf(szNewPath, "%s\\%s", szPathName, FindData.cFileName);
-					_strlwr(szNewPath);
+					Q_strlower(szNewPath);
 					if (m_TextureFiles.FindStringExact(-1, szNewPath) == CB_ERR)
 						m_TextureFiles.AddString(szNewPath);
 				}
@@ -270,9 +270,9 @@ void COPTTextures::OnAddtexfile2()
 		}
 		else
 		{
-			_strlwr(szPathName);
+			Q_strlower(szPathName);
 			if (m_TextureFiles.FindStringExact(-1, szPathName) == CB_ERR)
-				m_TextureFiles.AddString(_strlwr(szPathName));
+				m_TextureFiles.AddString(Q_strlower(szPathName));
 		}
 		SetModified();
 
@@ -289,24 +289,15 @@ void COPTTextures::OnAddtexfile2()
 //			*pszDirectory - 
 // Output : Returns TRUE on success, FALSE on failure.
 //-----------------------------------------------------------------------------
-BOOL COPTTextures::BrowseForFolder( char *pszTitle, char *pszDirectory )
+BOOL COPTTextures::BrowseForFolder( const char *pszTitle, char *pszDirectory, size_t nOutSize )
 {
-	char szTmp[MAX_PATH];
+	CFolderPickerDialog dlg( NULL, OFN_HIDEREADONLY, this );
+	dlg.m_ofn.lpstrTitle = pszTitle;
 
-	BROWSEINFO bi;
-	memset( &bi, 0, sizeof( bi ) );
-	bi.hwndOwner = m_hWnd;
-	bi.pszDisplayName = szTmp;
-	bi.lpszTitle = pszTitle;
-	bi.ulFlags = BIF_RETURNONLYFSDIRS;
-
-	LPITEMIDLIST idl = SHBrowseForFolder( &bi );
-
-	if( idl == NULL )
+	if(dlg.DoModal() == IDCANCEL)
 		return FALSE;
 
-	SHGetPathFromIDList( idl, pszDirectory );
-	CoTaskMemFree( idl );
+	Q_strncpy( pszDirectory, dlg.GetPathName().GetString(), nOutSize );
 
 	return TRUE;
 }
@@ -375,7 +366,7 @@ void StripOffMaterialDirectory( const char *pszDirectoryName, char *pszName )
 	pszName[0] = '\0';
 
 	// create a lower case version of the string
-	char *pLowerCase = _strlwr( _strdup( pszDirectoryName ) );
+	char *pLowerCase = Q_strlower( V_strdup( pszDirectoryName ) );
 	char *pAtMat = strstr( pLowerCase, "materials" );
 	if( !pAtMat )
 		return;
@@ -399,7 +390,7 @@ void COPTTextures::OnMaterialExcludeAdd( void )
 	// get the directory path to exclude
 	//
 	char szTmp[MAX_PATH];
-	if( !BrowseForFolder( "Select Game Executable Directory", szTmp ) )
+	if( !BrowseForFolder( "Select Game Executable Directory", szTmp, sizeof( szTmp ) ) )
 		return;
 
 	// strip off the material directory

@@ -570,7 +570,7 @@ image_t *LoadTexture( const char *name, int *width, int *height )
 	image_t *image = NULL;
 	char tmp[1024];
 	sprintf( tmp, "..\\materials\\%s.tga", name );
-	COM_FixSlashes( tmp );
+	V_FixSlashes( tmp );
 
 	ImageFormat format;
 	float gamma;

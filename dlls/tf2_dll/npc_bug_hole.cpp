@@ -35,12 +35,12 @@ END_SEND_TABLE();
 
 BEGIN_DATADESC( CMaker_BugHole )
 
-	DEFINE_KEYFIELD( CMaker_BugHole, m_iMaxPool, FIELD_INTEGER, "PoolSize" ),
-	DEFINE_KEYFIELD( CMaker_BugHole, m_flPoolRegenTime, FIELD_FLOAT, "PoolRegen" ),
-	DEFINE_KEYFIELD( CMaker_BugHole, m_flPatrolTime, FIELD_FLOAT, "PatrolTime" ),
-	DEFINE_KEYFIELD( CMaker_BugHole, m_iszPatrolPathName, FIELD_STRING, "PatrolName" ),
-	DEFINE_KEYFIELD( CMaker_BugHole, m_iMaxNumberOfPatrollers, FIELD_INTEGER, "MaxPatrollers" ),
-	DEFINE_KEYFIELD( CMaker_BugHole, m_iMaxNumberOfBuilders, FIELD_INTEGER, "MaxBuilders" ),
+	DEFINE_KEYFIELD( m_iMaxPool, FIELD_INTEGER, "PoolSize" ),
+	DEFINE_KEYFIELD( m_flPoolRegenTime, FIELD_FLOAT, "PoolRegen" ),
+	DEFINE_KEYFIELD( m_flPatrolTime, FIELD_FLOAT, "PatrolTime" ),
+	DEFINE_KEYFIELD( m_iszPatrolPathName, FIELD_STRING, "PatrolName" ),
+	DEFINE_KEYFIELD( m_iMaxNumberOfPatrollers, FIELD_INTEGER, "MaxPatrollers" ),
+	DEFINE_KEYFIELD( m_iMaxNumberOfBuilders, FIELD_INTEGER, "MaxBuilders" ),
 
 END_DATADESC()
 

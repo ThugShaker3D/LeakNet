@@ -23,7 +23,7 @@
 #include <windows.h>
 #include "FileSystem.h"
 #include "materialsystem/MaterialSystem_Config.h"
-#include "Mathlib.h"
+#include "mathlib/Mathlib.h"
 
 IMaterialSystem *g_pMaterialSystem = NULL;
 

@@ -12,7 +12,7 @@
 #endif
 
 #include <fstream>
-#include "Vector.h"
+#include "mathlib/Vector.h"
 
 
 class BoundBox;

@@ -53,10 +53,10 @@ ConVar sk_houndeye_dmg_blast ( "sk_houndeye_dmg_blast", "15" );
 #define		HOUND_AE_CLOSE_EYE		7
 
 BEGIN_DATADESC( CNPC_Houndeye )
-	DEFINE_FIELD( CNPC_Houndeye, m_iSpriteTexture, FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_Houndeye, m_fAsleep, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Houndeye, m_fDontBlink, FIELD_BOOLEAN ),
-	DEFINE_FIELD( CNPC_Houndeye, m_vecPackCenter, FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( m_iSpriteTexture, FIELD_INTEGER ),
+	DEFINE_FIELD( m_fAsleep, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_fDontBlink, FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_vecPackCenter, FIELD_POSITION_VECTOR ),
 END_DATADESC()
 
 LINK_ENTITY_TO_CLASS( monster_houndeye, CNPC_Houndeye );

@@ -14,7 +14,7 @@
 
 typedef unsigned char byte;
 
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include <math.h>
 
 // disable warning C4244: 'argument' : conversion from 'unsigned long' to 'unsigned short', possible loss of data

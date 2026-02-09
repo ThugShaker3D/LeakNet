@@ -127,8 +127,8 @@ PRECACHE_WEAPON_REGISTER(weapon_smg1);
 
 BEGIN_DATADESC( CWeaponSMG1 )
 
-	DEFINE_FIELD( CWeaponSMG1, m_vecTossVelocity, FIELD_VECTOR ),
-	DEFINE_FIELD( CWeaponSMG1, m_flNextGrenadeCheck, FIELD_TIME ),
+	DEFINE_FIELD( m_vecTossVelocity, FIELD_VECTOR ),
+	DEFINE_FIELD( m_flNextGrenadeCheck, FIELD_TIME ),
 
 END_DATADESC()
 

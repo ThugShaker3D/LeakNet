@@ -19,7 +19,7 @@
 #pragma once
 #endif
 
-#include "vector4d.h"
+#include "mathlib/vector4d.h"
 #include "tier0/dbg.h"
 #include "disp_leaflink.h"
 #include "idispinfo.h"

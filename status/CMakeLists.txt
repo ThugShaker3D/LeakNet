@@ -5,14 +5,8 @@ BEGIN_SRC( STATUS_SOURCE_FILES "Source Files" )
 	SRC_GRP(
 		SOURCES
 		#{
-			"${SRCDIR}/public/characterset.cpp"
 			"${SRCDIR}/public/filesystem_helpers.cpp"
 			"${SRCDIR}/public/filesystem_tools.cpp"
-			"${SRCDIR}/public/interface.cpp"
-			"${SRCDIR}/public/keyvalues.cpp"
-			"${SRCDIR}/public/mempool.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
-			"${SRCDIR}/public/utlsymbol.cpp"
 
 			"${SRCDIR}/utils/common/cmdlib.cpp"
 
@@ -54,24 +48,24 @@ BEGIN_SRC( STATUS_HEADER_FILES "Header Files" )
 
 			"${SRCDIR}/public/appframework/IAppSystem.h"
 			"${SRCDIR}/public/basetypes.h"
-			"${SRCDIR}/public/characterset.h"
+			"${SRCDIR}/public/tier1/characterset.h"
 			"${SRCDIR}/public/Color.h"
 			"${SRCDIR}/public/commonmacros.h"
 			"${SRCDIR}/public/filesystem.h"
 			"${SRCDIR}/public/filesystem_helpers.h"
 			"${SRCDIR}/public/filesystem_tools.h"
-			"${SRCDIR}/public/interface.h"
-			"${SRCDIR}/public/keyvalues.h"
-			"${SRCDIR}/public/mempool.h"
+			"${SRCDIR}/public/tier1/interface.h"
+			"${SRCDIR}/public/tier1/keyvalues.h"
+			"${SRCDIR}/public/tier1/mempool.h"
 			"${SRCDIR}/public/protected_things.h"
 			"${SRCDIR}/public/string_t.h"
-			"${SRCDIR}/public/utlbuffer.h"
-			"${SRCDIR}/public/utllinkedlist.h"
-			"${SRCDIR}/public/utlmemory.h"
-			"${SRCDIR}/public/utlrbtree.h"
-			"${SRCDIR}/public/utlsymbol.h"
-			"${SRCDIR}/public/utlvector.h"
-			"${SRCDIR}/public/vstdlib/strtools.h"
+			"${SRCDIR}/public/tier1/utlbuffer.h"
+			"${SRCDIR}/public/tier1/utllinkedlist.h"
+			"${SRCDIR}/public/tier1/utlmemory.h"
+			"${SRCDIR}/public/tier1/utlrbtree.h"
+			"${SRCDIR}/public/tier1/utlsymbol.h"
+			"${SRCDIR}/public/tier1/utlvector.h"
+			"${SRCDIR}/public/tier1/strtools.h"
 			"${SRCDIR}/public/vstdlib/vstdlib.h"
 
 			"${SRCDIR}/utils/common/cmdlib.h"
@@ -118,6 +112,11 @@ target_include_directories(
 	status PRIVATE
 
 	"${SRCDIR}/utils/common"
+)
+
+target_precompile_headers(
+	status
+	PRIVATE "stdafx.h"
 )
 
 target_compile_definitions(

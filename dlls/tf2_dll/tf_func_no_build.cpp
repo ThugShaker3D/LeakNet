@@ -53,12 +53,12 @@ LINK_ENTITY_TO_CLASS( func_no_build, CFuncNoBuild);
 BEGIN_DATADESC( CFuncNoBuild )
 
 	// keys 
-	DEFINE_KEYFIELD_NOT_SAVED( CFuncNoBuild, m_bOnlyPreventTowers, FIELD_BOOLEAN, "OnlyPreventTowers" ),
+	DEFINE_KEYFIELD_NOT_SAVED( m_bOnlyPreventTowers, FIELD_BOOLEAN, "OnlyPreventTowers" ),
 
 	// inputs
-	DEFINE_INPUTFUNC( CFuncNoBuild, FIELD_VOID, "SetActive", InputSetActive ),
-	DEFINE_INPUTFUNC( CFuncNoBuild, FIELD_VOID, "SetInactive", InputSetInactive ),
-	DEFINE_INPUTFUNC( CFuncNoBuild, FIELD_VOID, "ToggleActive", InputToggleActive ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetActive", InputSetActive ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "SetInactive", InputSetInactive ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "ToggleActive", InputToggleActive ),
 
 END_DATADESC()
 

@@ -20,17 +20,17 @@ struct vphysics_save_cphysicsspring_t : public springparams_t
 };
 
 BEGIN_SIMPLE_DATADESC( vphysics_save_cphysicsspring_t )
-	DEFINE_FIELD( vphysics_save_cphysicsspring_t,		constant,		FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_cphysicsspring_t,		naturalLength,		FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_cphysicsspring_t,		damping,		FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_cphysicsspring_t,		relativeDamping,		FIELD_FLOAT ),
-	DEFINE_FIELD( vphysics_save_cphysicsspring_t,		startPosition,		FIELD_POSITION_VECTOR	),
-	DEFINE_FIELD( vphysics_save_cphysicsspring_t,		endPosition,		FIELD_POSITION_VECTOR	),
-	DEFINE_FIELD( vphysics_save_cphysicsspring_t,		useLocalPositions,	FIELD_BOOLEAN	),
-	DEFINE_FIELD( vphysics_save_cphysicsspring_t,		onlyStretch,	FIELD_BOOLEAN	),
+	DEFINE_FIELD(	constant,		FIELD_FLOAT ),
+	DEFINE_FIELD(	naturalLength,		FIELD_FLOAT ),
+	DEFINE_FIELD(	damping,		FIELD_FLOAT ),
+	DEFINE_FIELD(	relativeDamping,		FIELD_FLOAT ),
+	DEFINE_FIELD(	startPosition,		FIELD_POSITION_VECTOR	),
+	DEFINE_FIELD(	endPosition,		FIELD_POSITION_VECTOR	),
+	DEFINE_FIELD(	useLocalPositions,	FIELD_BOOLEAN	),
+	DEFINE_FIELD(	onlyStretch,	FIELD_BOOLEAN	),
 
-	DEFINE_VPHYSPTR( vphysics_save_cphysicsspring_t, pObjStart ),
-	DEFINE_VPHYSPTR( vphysics_save_cphysicsspring_t, pObjEnd ),
+	DEFINE_VPHYSPTR( pObjStart ),
+	DEFINE_VPHYSPTR( pObjEnd ),
 END_DATADESC()
 
 

@@ -8,7 +8,7 @@
 #include "quakedef.h"
 #include "dt.h"
 #include "dt_encode.h"
-#include "coordsize.h"
+#include "mathlib/coordsize.h"
 
 
 extern void DataTable_Warning( const char *pInMessage, ... );

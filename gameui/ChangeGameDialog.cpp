@@ -96,7 +96,7 @@ void CChangeGameDialog::LoadModList()
 						if (_stricmp(modInfo.GetGameDescription(), ModInfo().GetGameDescription()))
 						{
 							// Add the game directory.
-							_strlwr(wfd.cFileName);
+							Q_strlower(wfd.cFileName);
 							KeyValues *itemData = new KeyValues("Mod");
 							itemData->SetString("ModName", modInfo.GetGameDescription());
 							itemData->SetString("ModDir", wfd.cFileName);

@@ -11,7 +11,7 @@
 #pragma once
 #endif
 
-#include "mathlib.h"
+#include "mathlib/mathlib.h"
 #include "interface.h"
 #include "iclientunknown.h"
 

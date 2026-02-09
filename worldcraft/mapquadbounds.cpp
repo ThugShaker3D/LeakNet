@@ -10,7 +10,7 @@
 #include "Box3D.h"
 #include "HelperInfo.h"
 #include "MapQuadBounds.h"
-#include "MathLib.h"
+#include "mathlib/MathLib.h"
 #include "Render3D.h"
 #include "material.h"
 #include "materialsystem/imaterialsystem.h"

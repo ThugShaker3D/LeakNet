@@ -20,14 +20,14 @@ LINK_ENTITY_TO_CLASS(npc_lightstalk, CNPC_LightStalk);
 
 BEGIN_DATADESC( CNPC_LightStalk )
 
-	DEFINE_FIELD( CNPC_LightStalk, m_pGlow,				FIELD_CLASSPTR ),
-	DEFINE_FIELD( CNPC_LightStalk, m_flStartFadeTime,	FIELD_TIME ),
-	DEFINE_FIELD( CNPC_LightStalk, m_nFadeDir,			FIELD_INTEGER ),
-	DEFINE_FIELD( CNPC_LightStalk, m_flHideEndTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_pGlow,				FIELD_CLASSPTR ),
+	DEFINE_FIELD( m_flStartFadeTime,	FIELD_TIME ),
+	DEFINE_FIELD( m_nFadeDir,			FIELD_INTEGER ),
+	DEFINE_FIELD( m_flHideEndTime,		FIELD_TIME ),
 
 	// outputs
-	DEFINE_OUTPUT( CNPC_LightStalk, m_OnRise,  "OnRise" ),
-	DEFINE_OUTPUT( CNPC_LightStalk, m_OnLower, "OnLower" ),
+	DEFINE_OUTPUT( m_OnRise,  "OnRise" ),
+	DEFINE_OUTPUT( m_OnLower, "OnLower" ),
 
 	// Function Pointers
 

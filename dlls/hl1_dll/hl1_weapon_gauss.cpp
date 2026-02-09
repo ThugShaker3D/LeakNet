@@ -70,10 +70,10 @@ IMPLEMENT_SERVERCLASS_ST( CWeaponGauss, DT_WeaponGauss )
 END_SEND_TABLE()
 
 BEGIN_DATADESC( CWeaponGauss )
-	DEFINE_FIELD( CWeaponGauss, m_nAttackState, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponGauss, m_bPrimaryFire,	FIELD_BOOLEAN ),
-	DEFINE_FIELD( CWeaponGauss, m_iBeam, FIELD_INTEGER ),
-	DEFINE_FIELD( CWeaponGauss, m_iGlow, FIELD_INTEGER ),
+	DEFINE_FIELD( m_nAttackState, FIELD_INTEGER ),
+	DEFINE_FIELD( m_bPrimaryFire,	FIELD_BOOLEAN ),
+	DEFINE_FIELD( m_iBeam, FIELD_INTEGER ),
+	DEFINE_FIELD( m_iGlow, FIELD_INTEGER ),
 END_DATADESC()
 
 //-----------------------------------------------------------------------------

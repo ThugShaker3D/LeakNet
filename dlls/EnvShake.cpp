@@ -33,7 +33,7 @@ public:
 };
 
 BEGIN_SIMPLE_DATADESC( CPhysicsShake )
-	DEFINE_FIELD( CPhysicsShake, m_force, FIELD_VECTOR ),
+	DEFINE_FIELD( m_force, FIELD_VECTOR ),
 END_DATADESC()
 
 
@@ -87,21 +87,21 @@ LINK_ENTITY_TO_CLASS( env_shake, CEnvShake );
 
 BEGIN_DATADESC( CEnvShake )
 
-	DEFINE_KEYFIELD( CEnvShake, m_Amplitude,	FIELD_FLOAT, "amplitude" ),
-	DEFINE_KEYFIELD( CEnvShake, m_Frequency,	FIELD_FLOAT, "frequency" ),
-	DEFINE_KEYFIELD( CEnvShake, m_Duration,		FIELD_FLOAT, "duration" ),
-	DEFINE_KEYFIELD( CEnvShake, m_Radius,		FIELD_FLOAT, "radius" ),
-	DEFINE_FIELD( CEnvShake,	m_stopTime,		FIELD_TIME ),
-	DEFINE_FIELD( CEnvShake,	m_nextShake,	FIELD_TIME ),
-	DEFINE_FIELD( CEnvShake,	m_currentAmp,	FIELD_FLOAT ),
-	DEFINE_FIELD( CEnvShake,	m_maxForce,		FIELD_VECTOR ),
-	DEFINE_PHYSPTR( CEnvShake,	m_pShakeController ),
-	DEFINE_EMBEDDED( CEnvShake,	m_shakeCallback ),
+	DEFINE_KEYFIELD( m_Amplitude,	FIELD_FLOAT, "amplitude" ),
+	DEFINE_KEYFIELD( m_Frequency,	FIELD_FLOAT, "frequency" ),
+	DEFINE_KEYFIELD( m_Duration,		FIELD_FLOAT, "duration" ),
+	DEFINE_KEYFIELD( m_Radius,		FIELD_FLOAT, "radius" ),
+	DEFINE_FIELD( m_stopTime,		FIELD_TIME ),
+	DEFINE_FIELD( m_nextShake,	FIELD_TIME ),
+	DEFINE_FIELD( m_currentAmp,	FIELD_FLOAT ),
+	DEFINE_FIELD( m_maxForce,		FIELD_VECTOR ),
+	DEFINE_PHYSPTR( m_pShakeController ),
+	DEFINE_EMBEDDED( m_shakeCallback ),
 
-	DEFINE_INPUTFUNC( CEnvShake, FIELD_VOID, "StartShake", InputStartShake ),
-	DEFINE_INPUTFUNC( CEnvShake, FIELD_VOID, "StopShake", InputStopShake ),
-	DEFINE_INPUTFUNC( CEnvShake, FIELD_FLOAT, "Amplitude", InputAmplitude ),
-	DEFINE_INPUTFUNC( CEnvShake, FIELD_FLOAT, "Frequency", InputFrequency ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "StartShake", InputStartShake ),
+	DEFINE_INPUTFUNC( FIELD_VOID, "StopShake", InputStopShake ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Amplitude", InputAmplitude ),
+	DEFINE_INPUTFUNC( FIELD_FLOAT, "Frequency", InputFrequency ),
 
 END_DATADESC()
 

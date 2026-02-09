@@ -12,7 +12,7 @@
 #endif
 
 #ifndef VECTOR_H
-#include "vector.h"
+#include "mathlib/vector.h"
 #endif
 
 // SINGLE_INHERITANCE restricts the size of CBaseEntity pointers-to-member-functions to 4 bytes
@@ -108,67 +108,67 @@ DECLARE_FIELD_SIZE( FIELD_INTERVAL,		2 * sizeof( float) )  // NOTE:  Must match 
 #define ARRAYSIZE2D(p)		(sizeof(p)/sizeof(p[0][0]))
 #define SIZE_OF_ARRAY(p)	_ARRAYSIZE(p)
 
-#define _FIELD(type,name,fieldtype,count,flags,mapname,tolerance)		{ fieldtype, #name, { offsetof(type, name), 0 }, count, flags, mapname, NULL, NULL, NULL, sizeof( ((type *)0)->name ), NULL, 0, tolerance }
-#define DEFINE_FIELD(type,name,fieldtype)			_FIELD(type, name, fieldtype, 1, FTYPEDESC_SAVE, NULL, 0 )
-#define DEFINE_KEYFIELD(type,name,fieldtype,mapname) _FIELD(type, name, fieldtype, 1, FTYPEDESC_KEY | FTYPEDESC_SAVE, mapname, 0 )
-#define DEFINE_KEYFIELD_NOT_SAVED(type,name,fieldtype,mapname)_FIELD(type, name, fieldtype, 1, FTYPEDESC_KEY, mapname, 0 )
-#define DEFINE_AUTO_ARRAY(type,name,fieldtype)		_FIELD(type, name, fieldtype, SIZE_OF_ARRAY(((type *)0)->name), FTYPEDESC_SAVE, NULL, 0 )
-#define DEFINE_ARRAY(type,name,fieldtype,count)		_FIELD(type, name, fieldtype, count, FTYPEDESC_SAVE, NULL, 0 )
+#define _FIELD(name,fieldtype,count,flags,mapname,tolerance)		{ fieldtype, #name, { offsetof(classNameTypedef, name), 0 }, count, flags, mapname, NULL, NULL, NULL, sizeof( ((classNameTypedef *)0)->name ), NULL, 0, tolerance }
+#define DEFINE_FIELD(name,fieldtype)			_FIELD( name, fieldtype, 1, FTYPEDESC_SAVE, NULL, 0 )
+#define DEFINE_KEYFIELD(name,fieldtype,mapname) _FIELD( name, fieldtype, 1, FTYPEDESC_KEY | FTYPEDESC_SAVE, mapname, 0 )
+#define DEFINE_KEYFIELD_NOT_SAVED(name,fieldtype,mapname)_FIELD( name, fieldtype, 1, FTYPEDESC_KEY, mapname, 0 )
+#define DEFINE_AUTO_ARRAY(name,fieldtype)		_FIELD( name, fieldtype, SIZE_OF_ARRAY(((classNameTypedef *)0)->name), FTYPEDESC_SAVE, NULL, 0 )
+#define DEFINE_ARRAY(name,fieldtype,count)		_FIELD( name, fieldtype, count, FTYPEDESC_SAVE, NULL, 0 )
 #define DEFINE_ENTITY_FIELD(name,fieldtype)			_FIELD(edict_t, name, fieldtype, 1, FTYPEDESC_KEY | FTYPEDESC_SAVE, #name, 0 )
 #define DEFINE_ENTITY_GLOBAL_FIELD(name,fieldtype)	_FIELD(edict_t, name, fieldtype, 1, FTYPEDESC_KEY | FTYPEDESC_SAVE | FTYPEDESC_GLOBAL, #name, 0 )
-#define DEFINE_GLOBAL_FIELD(type,name,fieldtype)	_FIELD(type, name, fieldtype, 1, FTYPEDESC_GLOBAL | FTYPEDESC_SAVE, NULL, 0 )
-#define DEFINE_GLOBAL_KEYFIELD(type,name,fieldtype,mapname)	_FIELD(type, name, fieldtype, 1, FTYPEDESC_GLOBAL | FTYPEDESC_KEY | FTYPEDESC_SAVE, mapname, 0 )
-#define DEFINE_CUSTOM_FIELD(type,name,datafuncs)	{ FIELD_CUSTOM, #name, { offsetof(type,name), 0 }, 1, FTYPEDESC_SAVE, NULL, datafuncs, NULL }
-#define DEFINE_CUSTOM_KEYFIELD(type,name,datafuncs,mapname)	{ FIELD_CUSTOM, #name, { offsetof(type,name), 0 }, 1, FTYPEDESC_SAVE | FTYPEDESC_KEY, mapname, datafuncs, NULL }
-#define DEFINE_AUTO_ARRAY2D(type,name,fieldtype)		_FIELD(type, name, fieldtype, ARRAYSIZE2D(((type *)0)->name), FTYPEDESC_SAVE, NULL, 0 )
+#define DEFINE_GLOBAL_FIELD(name,fieldtype)	_FIELD( name, fieldtype, 1, FTYPEDESC_GLOBAL | FTYPEDESC_SAVE, NULL, 0 )
+#define DEFINE_GLOBAL_KEYFIELD(name,fieldtype,mapname)	_FIELD( name, fieldtype, 1, FTYPEDESC_GLOBAL | FTYPEDESC_KEY | FTYPEDESC_SAVE, mapname, 0 )
+#define DEFINE_CUSTOM_FIELD(name,datafuncs)	{ FIELD_CUSTOM, #name, { offsetof(classNameTypedef, name), 0 }, 1, FTYPEDESC_SAVE, NULL, datafuncs, NULL }
+#define DEFINE_CUSTOM_KEYFIELD(name,datafuncs,mapname)	{ FIELD_CUSTOM, #name, { offsetof(classNameTypedef, name), 0 }, 1, FTYPEDESC_SAVE | FTYPEDESC_KEY, mapname, datafuncs, NULL }
+#define DEFINE_AUTO_ARRAY2D(name,fieldtype)		_FIELD( name, fieldtype, ARRAYSIZE2D(((classNameTypedef *)0)->name), FTYPEDESC_SAVE, NULL, 0 )
 
-#define DEFINE_EMBEDDED( type, name )						\
-	{ FIELD_EMBEDDED, #name, { offsetof(type, name), 0 }, 1, FTYPEDESC_SAVE, NULL, NULL, NULL, &(((type *)0)->name.m_DataMap), sizeof( ((type *)0)->name ), NULL, 0, 0.0f }
+#define DEFINE_EMBEDDED( name )						\
+	{ FIELD_EMBEDDED, #name, { offsetof(classNameTypedef, name), 0 }, 1, FTYPEDESC_SAVE, NULL, NULL, NULL, &(((classNameTypedef *)0)->name.m_DataMap), sizeof( ((classNameTypedef *)0)->name ), NULL, 0, 0.0f }
 
-#define DEFINE_EMBEDDED_OVERRIDE( type, name, overridetype )	\
-	{ FIELD_EMBEDDED, #name, { offsetof(type, name), 0 }, 1, FTYPEDESC_SAVE, NULL, NULL, NULL, &((overridetype *)0)->m_DataMap, sizeof( ((type *)0)->name ), NULL, 0, 0.0f }
+#define DEFINE_EMBEDDED_OVERRIDE( name, overridetype )	\
+	{ FIELD_EMBEDDED, #name, { offsetof(classNameTypedef, name), 0 }, 1, FTYPEDESC_SAVE, NULL, NULL, NULL, &((overridetype *)0)->m_DataMap, sizeof( ((classNameTypedef *)0)->name ), NULL, 0, 0.0f }
 
-#define DEFINE_EMBEDDEDBYREF( type, name )					\
-	{ FIELD_EMBEDDED, #name, { offsetof(type, name), 0 }, 1, FTYPEDESC_SAVE | FTYPEDESC_PTR, NULL, NULL, NULL, &(((type *)0)->name->m_DataMap), sizeof( *(((type *)0)->name) ), NULL, 0, 0.0f }
+#define DEFINE_EMBEDDEDBYREF( name )					\
+	{ FIELD_EMBEDDED, #name, { offsetof(classNameTypedef, name), 0 }, 1, FTYPEDESC_SAVE | FTYPEDESC_PTR, NULL, NULL, NULL, &(((classNameTypedef *)0)->name->m_DataMap), sizeof( *(((classNameTypedef *)0)->name) ), NULL, 0, 0.0f }
 
-#define DEFINE_EMBEDDED_ARRAY( type, name, count )			\
-	{ FIELD_EMBEDDED, #name, { offsetof(type, name), 0 }, count, FTYPEDESC_SAVE, NULL, NULL, NULL, &(((type *)0)->name->m_DataMap), sizeof( ((type *)0)->name[0] ), NULL, 0, 0.0f  }
+#define DEFINE_EMBEDDED_ARRAY( name, count )			\
+	{ FIELD_EMBEDDED, #name, { offsetof(classNameTypedef, name), 0 }, count, FTYPEDESC_SAVE, NULL, NULL, NULL, &(((classNameTypedef *)0)->name->m_DataMap), sizeof( ((classNameTypedef *)0)->name[0] ), NULL, 0, 0.0f  }
 
-#define DEFINE_EMBEDDED_AUTO_ARRAY( type, name )			\
-	{ FIELD_EMBEDDED, #name, { offsetof(type, name), 0 }, SIZE_OF_ARRAY( ((type *)0)->name ), FTYPEDESC_SAVE, NULL, NULL, NULL, &(((type *)0)->name->m_DataMap), sizeof( ((type *)0)->name[0] ), NULL, 0, 0.0f  }
+#define DEFINE_EMBEDDED_AUTO_ARRAY( name )			\
+	{ FIELD_EMBEDDED, #name, { offsetof(classNameTypedef, name), 0 }, SIZE_OF_ARRAY( ((classNameTypedef *)0)->name ), FTYPEDESC_SAVE, NULL, NULL, NULL, &(((classNameTypedef *)0)->name->m_DataMap), sizeof( ((classNameTypedef *)0)->name[0] ), NULL, 0, 0.0f  }
 
-#define DEFINE_PRED_TYPEDESCRIPTION( type, name, fieldtype )						\
-	{ FIELD_EMBEDDED, #name, { offsetof(type, name), 0 }, 1, FTYPEDESC_SAVE, NULL, NULL, NULL, &fieldtype::m_PredMap }
+#define DEFINE_PRED_TYPEDESCRIPTION( name, fieldtype )						\
+	{ FIELD_EMBEDDED, #name, { offsetof(classNameTypedef, name), 0 }, 1, FTYPEDESC_SAVE, NULL, NULL, NULL, &fieldtype::m_PredMap }
 
-#define DEFINE_PRED_TYPEDESCRIPTION_PTR( type, name, fieldtype )						\
-	{ FIELD_EMBEDDED, #name, { offsetof(type, name), 0 }, 1, FTYPEDESC_SAVE | FTYPEDESC_PTR, NULL, NULL, NULL, &fieldtype::m_PredMap }
+#define DEFINE_PRED_TYPEDESCRIPTION_PTR( name, fieldtype )						\
+	{ FIELD_EMBEDDED, #name, { offsetof(classNameTypedef, name), 0 }, 1, FTYPEDESC_SAVE | FTYPEDESC_PTR, NULL, NULL, NULL, &fieldtype::m_PredMap }
 
 // Extensions to datamap.h macros for predicted entities only
-#define DEFINE_PRED_FIELD(type,name,fieldtype,flags)			_FIELD(type, name, fieldtype, 1, flags, NULL, 0.0f )
-#define DEFINE_PRED_ARRAY(type,name,fieldtype,count,flags)		_FIELD(type, name, fieldtype, count, flags, NULL, 0.0f )
-#define DEFINE_FIELD_NAME(type,localname,netname,fieldtype)		_FIELD(type, localname, fieldtype, 1, 0, #netname, 0.0f )
+#define DEFINE_PRED_FIELD(name,fieldtype,flags)			_FIELD( name, fieldtype, 1, flags, NULL, 0.0f )
+#define DEFINE_PRED_ARRAY(name,fieldtype,count,flags)		_FIELD( name, fieldtype, count, flags, NULL, 0.0f )
+#define DEFINE_FIELD_NAME(localname,netname,fieldtype)		_FIELD( localname, fieldtype, 1, 0, #netname, 0.0f )
 // Predictable macros, which include a tolerance for floating point values...
-#define DEFINE_PRED_FIELD_TOL(type,name,fieldtype,flags,tolerance)			_FIELD(type, name, fieldtype, 1, flags, NULL, tolerance )
-#define DEFINE_PRED_ARRAY_TOL(type,name,fieldtype,count,flags,tolerance)		_FIELD(type, name, fieldtype, count, flags, NULL, tolerance)
-#define DEFINE_FIELD_NAME_TOL(type,localname,netname,fieldtype,tolerance)		_FIELD(type, localname, fieldtype, 1, 0, #netname, tolerance )
+#define DEFINE_PRED_FIELD_TOL(name,fieldtype,flags,tolerance)			_FIELD( name, fieldtype, 1, flags, NULL, tolerance )
+#define DEFINE_PRED_ARRAY_TOL(name,fieldtype,count,flags,tolerance)		_FIELD( name, fieldtype, count, flags, NULL, tolerance)
+#define DEFINE_FIELD_NAME_TOL(localname,netname,fieldtype,tolerance)		_FIELD( localname, fieldtype, 1, 0, #netname, tolerance )
 
 
 //#define DEFINE_DATA( type, name, fieldtype, extname, flags ) _FIELD(type, name, fieldtype, 1, flags, extname )
 
 // INPUTS
-#define DEFINE_INPUT( type, name, fieldtype, inputname ) { fieldtype, #name, { offsetof(type, name), 0 }, 1, FTYPEDESC_INPUT | FTYPEDESC_SAVE | FTYPEDESC_KEY,	inputname, NULL, NULL, NULL, sizeof( ((type *)0)->name ) }
-#define DEFINE_INPUTFUNC( type, fieldtype, inputname, inputfunc ) { fieldtype, #inputfunc, { NULL, NULL }, 1, FTYPEDESC_INPUT, inputname, NULL, static_cast <inputfunc_t> (&type::inputfunc) }
+#define DEFINE_INPUT( name, fieldtype, inputname ) { fieldtype, #name, { offsetof(classNameTypedef, name), 0 }, 1, FTYPEDESC_INPUT | FTYPEDESC_SAVE | FTYPEDESC_KEY,	inputname, NULL, NULL, NULL, sizeof( ((classNameTypedef *)0)->name ) }
+#define DEFINE_INPUTFUNC( fieldtype, inputname, inputfunc ) { fieldtype, #inputfunc, { 0, 0 }, 1, FTYPEDESC_INPUT, inputname, NULL, static_cast <inputfunc_t> (&classNameTypedef::inputfunc) }
 
 // OUTPUTS
 // the variable 'name' MUST BE derived from CBaseOutput
 // we know the output type from the variable itself, so it doesn't need to be specified here
 class ISaveRestoreOps;
 extern ISaveRestoreOps *eventFuncs;
-#define DEFINE_OUTPUT( type, name, outputname )	{ FIELD_CUSTOM, #name, { offsetof(type,name), 0 }, 1, FTYPEDESC_OUTPUT | FTYPEDESC_SAVE | FTYPEDESC_KEY, outputname, eventFuncs }
+#define DEFINE_OUTPUT( name, outputname )	{ FIELD_CUSTOM, #name, { offsetof(classNameTypedef, name), 0 }, 1, FTYPEDESC_OUTPUT | FTYPEDESC_SAVE | FTYPEDESC_KEY, outputname, eventFuncs }
 
 // replaces EXPORT table for portability and non-DLL based systems (xbox)
-#define DEFINE_FUNCTION_RAW( type, function, func_type )			{ FIELD_VOID, #type #function, { NULL, NULL }, 1, FTYPEDESC_FUNCTIONTABLE, NULL, NULL, (inputfunc_t)((func_type)(&type::function)) }
-#define DEFINE_FUNCTION( type, function )			DEFINE_FUNCTION_RAW( type, function, inputfunc_t )
+#define DEFINE_FUNCTION_RAW( function, func_type )			{ FIELD_VOID, nameHolder.GenerateName( #function ), { 0, 0 }, 1, FTYPEDESC_FUNCTIONTABLE, NULL, NULL, (inputfunc_t)((func_type)(&classNameTypedef::function)) }
+#define DEFINE_FUNCTION( function )			DEFINE_FUNCTION_RAW( function, inputfunc_t )
 
 #define FTYPEDESC_GLOBAL			0x0001		// This field is masked for global entity save/restore
 #define FTYPEDESC_SAVE				0x0002		// This field is saved to disk
@@ -304,9 +304,10 @@ struct datamap_t
 	template <> datamap_t *DataMapInit<className>( className * ) \
 	{ \
 		typedef className classNameTypedef; \
+		static CDatadescGeneratedNameHolder nameHolder( #className ); \
 		static typedescription_t dataDesc[] = \
 		{ \
-		{ FIELD_VOID,0, {0,0},0,0,0,0,0,0}, /* so you can define "empty" tables */
+		{ FIELD_VOID, 0, { 0, 0 }, 0, 0, 0, 0, 0, 0 }, /* so you can define "empty" tables */
 
 #define END_DATADESC() \
 		}; \
@@ -337,6 +338,40 @@ struct datamap_t
 	BEGIN_DATADESC( derivedClass ) \
 	END_DATADESC()
 
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+class CDatadescGeneratedNameHolder
+{
+public:
+	CDatadescGeneratedNameHolder( const char *pszBase )
+		: m_pszBase(pszBase)
+	{
+		m_nLenBase = strlen( m_pszBase );
+	}
+
+	~CDatadescGeneratedNameHolder()
+	{
+		for ( int i = 0; i < m_Names.Count(); i++ )
+		{
+			delete[] m_Names[i];
+		}
+	}
+
+	const char *GenerateName( const char *pszIdentifier )
+	{
+		char *pBuf = new char[m_nLenBase + strlen(pszIdentifier) + 1];
+		strcpy( pBuf, m_pszBase );
+		strcat( pBuf, pszIdentifier );
+		m_Names.AddToTail( pBuf );
+		return pBuf;
+	}
+
+private:
+	const char *m_pszBase;
+	size_t m_nLenBase;
+	CUtlVector<char *> m_Names;
+};
 //-----------------------------------------------------------------------------
 
 #endif // DATAMAP_H

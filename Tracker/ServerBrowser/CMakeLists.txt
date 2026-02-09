@@ -8,10 +8,7 @@ BEGIN_SRC( SERVERBROWSER_SOURCE_FILES "Source Files" )
 			"${SRCDIR}/common/GameUI/Random.cpp"
 			"${SRCDIR}/common/info_key.cpp"
 
-			"${SRCDIR}/public/interface.cpp"
 			"${SRCDIR}/public/tier0/memoverride.cpp"
-			"${SRCDIR}/public/utlbuffer.cpp"
-			"${SRCDIR}/public/utlsymbol.cpp"
 
 			"${SRCDIR}/Tracker/common/msgbuffer.cpp"
 			"${SRCDIR}/Tracker/common/netapi.cpp"
@@ -48,9 +45,9 @@ BEGIN_SRC( SERVERBROWSER_HEADER_FILES "Header Files" )
 			"${SRCDIR}/common/info_key.h"
 			"${SRCDIR}/common/ServerBrowser/IServerBrowser.h"
 
-			"${SRCDIR}/public/interface.h"
-			"${SRCDIR}/public/utlbuffer.h"
-			"${SRCDIR}/public/utllinkedlist.h"
+			"${SRCDIR}/public/tier1/interface.h"
+			"${SRCDIR}/public/tier1/utlbuffer.h"
+			"${SRCDIR}/public/tier1/utllinkedlist.h"
 
 			"${SRCDIR}/Tracker/common/IGameList.h"
 			"${SRCDIR}/Tracker/common/inetapi.h"
