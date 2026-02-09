@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -62,6 +62,7 @@ enum RenderState_t
 	RENDER_POLYGON_OFFSET_FILL,		// Whether to offset filled polygons (for decals)
 	RENDER_POLYGON_OFFSET_LINE,		// Whether to offset line polygons (for wireframe selections)
 	RENDER_REVERSE_SELECTION,		// Driver issue fix - whether to return the largest (rather than smallest) Z value when picking
+	RENDER_HIDE_NODRAW,
 };
 
 
