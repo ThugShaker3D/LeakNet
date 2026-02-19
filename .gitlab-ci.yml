@@ -16,6 +16,16 @@
 # This specific template is located at:
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
+# UAVXP: Fix for MRs not passing beyond a "Checking pipeline status." in a MR's pipeline bar
+workflow:
+  rules:
+    # Run the pipeline for Merge Requests (including from forks)
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    # Run the pipeline for pushes to your default branch (main/master)
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    # Run for any other branch pushes in the parent repo
+    - if: $CI_COMMIT_BRANCH
+
 stages:          # List of stages for jobs, and their order of execution
   - build
 #  - test
@@ -23,15 +33,23 @@ stages:          # List of stages for jobs, and their order of execution
 
 .windows_job:
   tags:
-    - windows, leaknet
+    - windows
+    - leaknet
   before_script:
-    - echo ${time}
-    - echo "started by ${GITLAB_USER_NAME} / @${GITLAB_USER_LOGIN}"
+    - echo "started by ${GITLAB_USER_NAME} / @${GITLAB_USER_LOGIN} at ${time}"
 
 build-job:       # This job runs in the build stage, which runs first.
   extends:
     - .windows_job
   stage: build
+  rules:
+    # If it's a Merge Request, make the job manual (requires a click to start)
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+      allow_failure: true # Prevents the MR from looking "failed" while waiting
+    # For the main branch or other internal branches, run automatically
+    - if: $CI_COMMIT_BRANCH
+      when: on_success
   script:
     - echo "Compiling the code..."
     - Import-Module "$env:ProgramFiles\Microsoft Visual Studio\2022\Community\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
