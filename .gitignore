@@ -21,8 +21,8 @@ build/
 build_dedicated/
 leaknet-install/
 
-# Compiled git_info.h
-git_info.h
+# Compiled revision.h
+revision.h
 
 # Some stuff from VS2008 (for MySQL++ project of Tracker)
 *.user

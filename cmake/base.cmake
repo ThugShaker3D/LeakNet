@@ -76,8 +76,6 @@ if( NOT IS_64BIT AND CMAKE_SIZEOF_VOID_P EQUAL 8 )
 	message( FATAL_ERROR "Forgot to add -DBUILD_64BIT=ON!" )
 endif()
 
-include( "${SRCDIR}/cmake/parse_git_info.cmake" )
-
 set( GAMES_TO_BUILD "cstrike,hl2,hl1,tf2" CACHE STRING "Games which will be built" )
 set_property( CACHE GAMES_TO_BUILD PROPERTY STRINGS "cstrike" "hl2" "hl1" "tf2" )
 message( STATUS "GAMES_TO_BUILD: ${GAMES_TO_BUILD}" )
@@ -148,3 +146,12 @@ add_compile_definitions(
 	_DLL_EXT=${_DLL_EXT}
 	FRAME_POINTER_OMISSION_DISABLED
 )
+
+add_custom_target(
+	update_revision
+	ALL
+	WORKING_DIRECTORY ${SRCDIR}/public
+	COMMAND ${CMAKE_COMMAND} -DSOURCE_DIR=${SRCDIR} -DINPUT=revision.h.in -DOUTPUT=revision.h -P ${SRCDIR}/cmake/misc/revision.cmake
+	VERBATIM
+)
+set_property( TARGET update_revision PROPERTY FOLDER "Utility" )
