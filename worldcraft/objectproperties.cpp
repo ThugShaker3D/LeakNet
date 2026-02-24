@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright ï¿½ 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -1171,4 +1171,3 @@ void CObjectProperties::RefreshData(void)
 	TempList.AddTail(&m_DstObjects);
 	LoadData(&TempList, false);
 }
-
