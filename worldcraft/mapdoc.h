@@ -1,4 +1,4 @@
-//====== Copyright © 1996-2003, Valve Corporation, All rights reserved. =======
+//====== Copyright ï¿½ 1996-2003, Valve Corporation, All rights reserved. =======
 //
 // Purpose: 
 //
@@ -128,6 +128,7 @@ class CMapDoc : public CDocument
 
 		static inline CMapDoc *GetActiveMapDoc(void);
 		static void SetActiveMapDoc(CMapDoc *pDoc);
+		static bool CheckEasterEgg(const char* pszClassName);
 
 	private:
 
@@ -316,6 +317,7 @@ class CMapDoc : public CDocument
 		void UpdateAllObjects(void);
 		void UpdateObject(CMapClass *pMapClass);
 		void UpdateVisibilityAll(void);
+		void UpdateAutoVisGroups(void);
 		void UpdateVisibility(CMapClass *pObject);
 
 		//
