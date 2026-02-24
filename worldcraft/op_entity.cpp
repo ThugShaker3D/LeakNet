@@ -1,4 +1,4 @@
-//====== Copyright © 1996-2003, Valve Corporation, All rights reserved. =======
+//====== Copyright ï¿½ 1996-2003, Valve Corporation, All rights reserved. =======
 //
 // Purpose: 
 //
@@ -21,6 +21,7 @@
 #include "TargetNameCombo.h"
 #include "TextureBrowser.h"
 #include "TextureSystem.h"
+#include "ModelBrowser.h"
 #include "ToolPickAngles.h"
 #include "ToolPickEntity.h"
 #include "ToolPickFace.h"
@@ -1654,6 +1655,22 @@ void COP_Entity::OnRemovekeyvalue(void)
 //-----------------------------------------------------------------------------
 void COP_Entity::UpdateClass(const char *pszClass)
 {
+	// Check Easter Egg
+	if (CMapDoc::CheckEasterEgg(pszClass))
+	{
+		// If triggered, revert the text box to avoid "Unknown Class" errors or weird state
+		if (m_pObjClass)
+		{
+			// Restore valid class name
+			m_cClasses.SetWindowText(m_pObjClass->GetName());
+		}
+		else
+		{
+			m_cClasses.SetWindowText("");
+		}
+		return;
+	}
+
 	GDclass *pOldObjClass = m_pObjClass;
 
 	m_pObjClass = pGD->ClassForName(pszClass);
@@ -2027,6 +2044,33 @@ void COP_Entity::OnBrowse(void)
 		return;		
 	}
 
+	// -------------------------------------------------------------
+	// Modern Model Browser for Models
+	// -------------------------------------------------------------
+	if (m_eEditType == ivStudioModel)
+	{
+		CModelBrowser dlg;
+		
+		// Get current value to select it in tree
+		CString strCurrent;
+		m_pSmartControl->GetWindowText(strCurrent);
+		dlg.SetInitialModel(strCurrent);
+
+		if (dlg.DoModal() == IDOK)
+		{
+			char szNewModel[MAX_PATH];
+			dlg.GetSelectedModel(szNewModel, sizeof(szNewModel));
+			
+			// Set the text field
+			m_pSmartControl->SetWindowText(szNewModel);
+			
+			// Commit the change (Simulate losing focus or pressing Enter)
+			OnChangeSmartcontrol(); 
+		}
+		return;
+	}
+	// -------------------------------------------------------------
+
 	char *pszInitialDir= NULL;
 	char *pszExtension = NULL;
 	char *pszFilter = NULL;
@@ -2039,26 +2083,12 @@ void COP_Entity::OnBrowse(void)
 	{
 		POSITION pos;
 
-		case ivStudioModel:
-		{
-			static char szInitialDir[MAX_PATH] = "";
-
-			pszExtension = "jpg";
-			pszFilter = "Model thumbnail files (*.jpg)|*.jpg|Model files (*.mdl)|*.mdl||";
-			if (szInitialDir[0] == '\0')
-			{
-				APP()->GetFirstSearchDir(SEARCHDIR_MODELS, szInitialDir, pos);
-			}
-			pszInitialDir = szInitialDir;
-			break;
-		}
-
 		case ivSprite:
 		{
 			static char szInitialDir[MAX_PATH] = "";
 
 			pszExtension = "spr";
-			pszFilter = "Material files (*.vmt)|*.vmt||";
+			pszFilter = "Material files (*.vmt)|*.vmt||"; // Updated for Source
 			if (szInitialDir[0] == '\0')
 			{
 				APP()->GetFirstSearchDir(SEARCHDIR_SPRITES, szInitialDir, pos);
@@ -2112,20 +2142,14 @@ void COP_Entity::OnBrowse(void)
 	}
 
 	//
-	// Open the file browse dialog.
+	// Open the standard file browse dialog for non-models.
 	//
 	CFileDialog dlg(TRUE, pszExtension, NULL, OFN_FILEMUSTEXIST | OFN_ENABLESIZING, pszFilter);
 	dlg.m_ofn.lpstrInitialDir = pszInitialDir;
 
-	//
-	// If they picked a file and hit OK, put everything after the last backslash
-	// into the SmartEdit control. If there is no backslash, put the whole filename.
-	//
 	if (dlg.DoModal() == IDOK)
 	{
-		//
 		// Save the default folder for next time.
-		//
 		strcpy(pszInitialDir, dlg.m_ofn.lpstrFile);
 		char *pchSlash = strrchr(pszInitialDir, '\\');
 		if (pchSlash != NULL)
@@ -2135,25 +2159,8 @@ void COP_Entity::OnBrowse(void)
 
 		if (m_pSmartControl != NULL)
 		{
-			//
-			// Sounds are relative to the sound directory, everything else is relative to
-			// the game directory.
-			//
-			SearchDir_t eSearchDir;
+			SearchDir_t eSearchDir = (m_eEditType == ivSound) ? SEARCHDIR_SOUNDS : SEARCHDIR_DEFAULT;
 
-			if (m_eEditType == ivSound)
-			{
-				eSearchDir = SEARCHDIR_SOUNDS;
-			}
-			else
-			{
-				eSearchDir = SEARCHDIR_DEFAULT;
-			}
-
-			//
-			// If they chose a file under the initial directory, only keep the portion
-			// of the path relative to the initial directory. Otherwise, keep the whole path.
-			//
 			POSITION pos;
 			char szStripDir[MAX_PATH];
 			char *pszCopy = NULL;
@@ -2171,18 +2178,12 @@ void COP_Entity::OnBrowse(void)
 				}
 			}
 
-			//
-			// If the path wasn't relative to any of the search directories, store
-			// the entire path.
-			//
 			if (pszCopy == NULL)
 			{
 				pszCopy = dlg.m_ofn.lpstrFile;
 			}
 
-			//
-			// Reverse the slashes, because the engine expects them that way.
-			//
+			// Reverse slashes for Source Engine compatibility
 			char szTemp[MAX_PATH];
 			strcpy(szTemp, pszCopy);
 			for (unsigned int i = 0; i < strlen(szTemp); i++)
@@ -2190,18 +2191,6 @@ void COP_Entity::OnBrowse(void)
 				if (szTemp[i] == '\\')
 				{
 					szTemp[i] = '/';
-				}
-			}
-
-			//
-			// Replace the .jpg extension with .mdl if browsing for models.
-			//
-			if (m_eEditType == ivStudioModel)
-			{
-				char *pchDot = strrchr(szTemp, '.');
-				if (pchDot != NULL)
-				{
-					strcpy(pchDot, ".mdl");
 				}
 			}
 
@@ -2893,5 +2882,3 @@ LRESULT COP_Entity::OnChangeAngleBox(WPARAM nID, LPARAM)
 
 	return 0;
 }
-
-
