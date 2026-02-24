@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright ï¿½ 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -35,6 +35,9 @@ class CVisGroup
 			
 			m_bVisible = false;
 			m_szName[0] = '\0';
+
+			// Initialize parent pointer to avoid crashes!
+			m_pParent = NULL; 
 		}
 
 		DWORD GetID(void) { return(m_dwID); }
@@ -61,6 +64,10 @@ class CVisGroup
 		void SetVisible(bool bVisible) { m_bVisible = bVisible; }
 		static bool IsShowAllActive(void);
 		static void ShowAllVisGroups(bool bShow);
+		
+		// Hierarchy Support
+		void SetParent( CVisGroup *pParent ) { m_pParent = pParent; }
+	    CVisGroup *GetParent( void ) { return m_pParent; }
 
 		//
 		// Serialization.
@@ -73,6 +80,9 @@ class CVisGroup
 		static ChunkFileResult_t LoadKeyCallback(const char *szKey, const char *szValue, CVisGroup *pGroup);
 
 		static bool g_bShowAll;
+		
+		// Parent pointer
+		CVisGroup *m_pParent;
 
 		char m_szName[128];
 		color32 m_rgbColor;
