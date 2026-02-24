@@ -17,6 +17,8 @@
 #include "MainFrm.h"
 #include "ChildFrm.h"
 #include "MapDoc.h"
+#include "DiscordManager.h"
+#pragma comment(lib, "discord-rpc.lib")
 #include "MapView3D.h"
 #include "MapView2D.h"
 #include "PakDoc.h"
@@ -721,6 +723,10 @@ BOOL CWorldcraft::InitInstance(void)
 
 	g_Textures.LoadAllGraphicsFiles();
 
+	// Start Discord RPC
+	CDiscordManager::SetStartTime();
+	CDiscordManager::Init();
+
 	return TRUE;
 }
 
@@ -730,17 +736,20 @@ BOOL CWorldcraft::InitInstance(void)
 //-----------------------------------------------------------------------------
 int CWorldcraft::ExitInstance()
 {
+	// Stop Discord RPC
+	CDiscordManager::Shutdown();
+
 	//
 	// Delete the tool manager singleton.
 	//
 	CToolManager::Shutdown();
 
-	if ( GetSpewOutputFunc() == WorldcraftDbgOutput ) 
+	if ( GetSpewOutputFunc() == WorldcraftDbgOutput ) // VXP: FIXME: Let's just hope this wouldn't fuck up something
 	{
-		SpewOutputFunc( NULL ); 
+		SpewOutputFunc( NULL ); // VXP: Will prevent MaterialSystem to spew into the void after quitting from BSP lighting preview enabled
 	}
 
-	// Reset timer resolution
+	// Reset timer resolution (from Uncapped FPS fix)
 	timeEndPeriod(1);
 
    return CWinApp::ExitInstance();
@@ -953,8 +962,8 @@ void CWorldcraft::OnFileOpen(void)
 		strcpy(szInitialDir, g_pGameConfig->szMapDir);
 	}
 
-	// Filter changed to VMF only
-	CFileDialog dlg(TRUE, NULL, NULL, OFN_LONGNAMES | OFN_HIDEREADONLY | OFN_NOCHANGEDIR, "Valve Map Files (*.vmf)|*.vmf||");
+	// Restored filters for RMF and MAP
+	CFileDialog dlg(TRUE, NULL, NULL, OFN_LONGNAMES | OFN_HIDEREADONLY | OFN_NOCHANGEDIR, "Valve Map Files (*.vmf)|*.vmf|Worldcraft RMFs (*.rmf)|*.rmf|Worldcraft Maps (*.map)|*.map||");
 	dlg.m_ofn.lpstrInitialDir = szInitialDir;
 	int iRvl = dlg.DoModal();
 
@@ -970,10 +979,15 @@ void CWorldcraft::OnFileOpen(void)
 		strcpy(szInitialDir, str.Left(nSlash));
 	}
 
-	// Ensure extension is VMF
+	// Auto-append extension if missing based on filter index
 	if (str.Find('.') == -1)
 	{
-		str += ".vmf";
+		switch (dlg.m_ofn.nFilterIndex)
+		{
+			case 1: str += ".vmf"; break;
+			case 2: str += ".rmf"; break;
+			case 3: str += ".map"; break;
+		}
 	}
 
 	OpenDocumentFile(str);
@@ -1216,20 +1230,52 @@ int CWorldcraft::Run(void)
 {
 	ASSERT_VALID(this);
 
-	// For tracking the idle time state
 	bool bIdle = true;
 	long lIdleCount = 0;
 
 	MSG msg;
 
-	//
-	// Acquire and dispatch messages until a WM_QUIT message is received.
-	//
+	// Discord Timer Variables
+	static DWORD dwLastDiscordTime = 0;
+
 	for (;;)
 	{
-		// We prioritize message processing, then immediately Render.
-		
-		// Pump messages until the message queue is empty.
+		// ---------------------------------------------------------------------------
+		// Discord RPC Update (Every 2 Seconds)
+		// ---------------------------------------------------------------------------
+		DWORD dwTimeNow = timeGetTime();
+		if (dwTimeNow - dwLastDiscordTime > 2000)
+		{
+			CMapDoc *pDoc = CMapDoc::GetActiveMapDoc();
+			if (pDoc)
+			{
+				CString strFile = pDoc->GetPathName();
+				if (!strFile.IsEmpty())
+				{
+					// Strip the full path to just get "mapname.vmf"
+					int iPos = strFile.ReverseFind('\\');
+					if (iPos != -1)
+						strFile = strFile.Mid(iPos + 1);
+					
+					CDiscordManager::Update("Editing Map", strFile);
+				}
+				else
+				{
+					CDiscordManager::Update("Editing Map", "Untitled.vmf");
+				}
+			}
+			else
+			{
+				CDiscordManager::Update("Idling", "No Map Loaded");
+			}
+			
+			CDiscordManager::RunCallbacks();
+			dwLastDiscordTime = dwTimeNow;
+		}
+		// ---------------------------------------------------------------------------
+
+
+		// Pump messages
 		while (::PeekMessage(&msg, NULL, NULL, NULL, PM_REMOVE))
 		{
 			if (msg.message == WM_QUIT)
@@ -1245,7 +1291,6 @@ int CWorldcraft::Run(void)
 				::DispatchMessage(&msg);
 			}
 
-			// Reset idle state after pumping idle message.
 			if (IsIdleMessage(&msg))
 			{
 				bIdle = true;
@@ -1253,22 +1298,16 @@ int CWorldcraft::Run(void)
 			}
 		}
 
-		//
-		// Render Logic
-		//
+		// Render Logic (Uncapped FPS)
 		if (IsActiveApp())
 		{
-			// If active, Render immediately (Uncapped).
-			// This will consume 100% of one CPU core, but provides max smoothness.
 			RunFrame();
 		}
 		else
 		{
-			// If we are minimized or in the background, Sleep to save CPU.
-			Sleep(10);
+			Sleep(10); // Sleep if minimized
 		}
 
-		// Perform idle processing if needed (MFC internal cleanup etc)
 		if (bIdle && !OnIdle(lIdleCount++))
 		{
 			bIdle = false;
