@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -36,6 +36,7 @@ bool CMapEntity::s_bShowEntityConnections = false;
 
 
 static CMapObjectList FoundEntities;
+static bool s_bEnableDependencyUpdates = true;
 
 
 //-----------------------------------------------------------------------------
@@ -170,7 +171,13 @@ void CMapEntity::AddChild(CMapClass *pChild)
 	}
 }
 
-
+//-----------------------------------------------------------------------------
+// Purpose: New function which should make loading into .vmf files faster.
+//-----------------------------------------------------------------------------
+void CMapEntity::EnableDependencyUpdates(bool bEnable)
+{
+	s_bEnableDependencyUpdates = bEnable;
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: Adds a helper object as a child of this entity.
@@ -1261,21 +1268,21 @@ void CMapEntity::OnAddToWorld(CMapWorld *pWorld)
 {
 	CMapClass::OnAddToWorld(pWorld);
 
-	//
 	// If we are a node class, we must insure that we have a valid unique ID.
-	//
 	if (IsNodeClass())
 	{
 		EnsureUniqueNodeID(pWorld);
 	}
 
-	//
-	// If we have a targetname, relink all the targetname pointers in the world
-	// because someone might be looking for our targetname.
-	//
-	if (GetKeyValue("targetname") != NULL)
+	// Load Time Optimization. 
+	// Skip this heavy O(N^2) operation while loading the file. 
+	// The document will call this ONCE for everyone at the end.
+	if (s_bEnableDependencyUpdates)
 	{
-		UpdateAllDependencies(this);
+		if (GetKeyValue("targetname") != NULL)
+		{
+			UpdateAllDependencies(this);
+		}
 	}
 }
 
@@ -1651,6 +1658,29 @@ CMapClass *CMapEntity::PrepareSelection(SelectMode_t eSelectMode)
 	return this;
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: Draws an orientation arrow for point entities in 2D.
+//-----------------------------------------------------------------------------
+void CMapEntity::DrawAngleHelper(CRender2D *pRender, Vector &vecOrigin, QAngle &vecAngles)
+{
+	// Calculate forward vector
+	Vector vecForward;
+	AngleVectors(vecAngles, &vecForward);
+
+	// Length of the arrow (24 units usually looks good)
+	float flLength = 24.0f;
+
+	CPoint ptCenter, ptEnd;
+	pRender->TransformPoint3D(ptCenter, vecOrigin);
+	pRender->TransformPoint3D(ptEnd, vecOrigin + (vecForward * flLength));
+
+	// Draw the main line (The "Nose")
+	pRender->MoveTo(ptCenter);
+	pRender->LineTo(ptEnd);
+
+	// Optional: Draw a small "arrowhead" (v-shape) at the end if desired
+	// For now, a simple line is standard 2003/2007 behavior for basic direction.
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -1756,18 +1786,32 @@ void CMapEntity::Render2D(CRender2D *pRender)
 		}
 	}
 
-	if ((GetSelectionState() != SELECT_NONE) && (GetKeyValue("angles") != NULL))
+	// Filip: Always draw orientation arrows for things with angles,
+	// even if they are not selected (Just like Hammer 2007+).
+	//
+	const char *pszAngles = GetKeyValue("angles");
+	const char *pszPitch = GetKeyValue("pitch");
+
+	// Only draw if it's a point entity (placeholder)
+	if (IsPlaceholder() && (pszAngles || pszPitch))
 	{
 		Vector vecOrigin;
 		GetOrigin(vecOrigin);
 
 		QAngle vecAngles;
 		GetAngles(vecAngles);
-		Vector vecForward;
-		AngleVectors(vecAngles, &vecForward);
 
-		pRender->SetLineType(CRender2D::LINE_SOLID, CRender2D::LINE_THIN, 255, 255, 0);
-		pRender->DrawLine(vecOrigin, vecOrigin + vecForward * 24);
+		// Use selection color if selected, otherwise standard Yellow/White
+		if (GetSelectionState() != SELECT_NONE)
+		{
+			pRender->SetLineType(CRender2D::LINE_SOLID, CRender2D::LINE_THIN, 255, 0, 0); // Red for selected
+		}
+		else
+		{
+			pRender->SetLineType(CRender2D::LINE_SOLID, CRender2D::LINE_THIN, 255, 255, 0); // Yellow for normal
+		}
+
+		DrawAngleHelper(pRender, vecOrigin, vecAngles);
 	}
 }
 
