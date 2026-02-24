@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2003, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2003, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -50,9 +50,11 @@ class CMapEntity : public CMapClass, public CEditGameClass
 
 		static inline void ShowEntityConnections(bool bShow) { s_bShowEntityConnections = bShow; }
 		static inline bool GetShowEntityConnections(void) { return s_bShowEntityConnections; }
+		static void EnableDependencyUpdates(bool bEnable);
 
 		static void GenerateNewTargetname( const char *startName, char *newName, int newNameBufferSize );
 		void ReplaceTargetname(const char *szOldName, const char *szNewName);
+		void DrawAngleHelper(CRender2D *pRender, Vector &vecOrigin, QAngle &vecAngles);
 
 		inline void SetPlaceholder(BOOL bSet)
 		{
