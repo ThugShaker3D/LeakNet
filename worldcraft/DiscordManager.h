@@ -1,5 +1,5 @@
 #pragma once
-#include "discord_rpc.h" // You need this file from Discord SDK
+#include "discord_rpc.h"
 #include <time.h>
 #include <string.h>
 #include <stdio.h>
@@ -21,7 +21,7 @@ public:
 		
 		presence.state = state;
 		presence.details = details;
-		presence.largeImageKey = "hammer_icon"; // Needs to be uploaded to Discord Dev Portal
+		presence.largeImageKey = "hammer_icon";
 		presence.largeImageText = "Valve Hammer Editor (LeakNet)";
 		presence.startTimestamp = m_startTime;
 		
