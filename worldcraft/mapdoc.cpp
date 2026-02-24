@@ -104,6 +104,52 @@ static char THIS_FILE[] = __FILE__;
 extern BOOL bSaveVisiblesOnly;
 extern CShell g_Shell;
 
+// ---------------------------------------------------------------------------
+// The Secret Credits Dialog Class
+// ---------------------------------------------------------------------------
+class CSecretCreditsDlg : public CDialog
+{
+public:
+	CSecretCreditsDlg(CWnd* pParent = NULL) : CDialog(IDD_SECRET_CREDITS, pParent) {}
+	enum { IDD = IDD_SECRET_CREDITS };
+
+protected:
+	virtual void DoDataExchange(CDataExchange* pDX) { CDialog::DoDataExchange(pDX); }
+	
+	virtual BOOL OnInitDialog()
+	{
+		CDialog::OnInitDialog();
+		
+		CString strCredits;
+		strCredits.Append("HAMMER EDITOR (LEAKNET CUSTOM BUILD)\r\n");
+		strCredits.Append("------------------------------------\r\n\r\n");
+		strCredits.Append("Created & Maintained by:\r\n");
+		strCredits.Append("   FILipKOS (alternatively as FILipKOS_Gacha)\r\n\r\n");
+		strCredits.Append("Original LeakNet Repo:\r\n");
+		strCredits.Append("   VXP\r\n\r\n");
+		strCredits.Append("Contributors & Suggestions:\r\n");
+		strCredits.Append("   soup2.0\r\n");
+		strCredits.Append("   A bread\r\n");
+		strCredits.Append("   The One Epicplayer\r\n");
+		strCredits.Append("   VXP (again :D)\r\n");
+		strCredits.Append("   ...and the rest of the Half-Life Discord Community <3\r\n\r\n");
+		strCredits.Append("------------------------------------\r\n");
+		strCredits.Append("Dedicated to the Source Modding Community.\r\n");
+		strCredits.Append("Keep Modding!\r\n");
+			
+		SetDlgItemText(IDC_CREDITS_TEXT, strCredits);
+
+        // Hide selection so it doesn't look like text is selected by default
+		CEdit *pEdit = (CEdit*)GetDlgItem(IDC_CREDITS_TEXT);
+        if (pEdit) pEdit->SetSel(-1, 0);
+
+		return TRUE;
+	}
+
+	DECLARE_MESSAGE_MAP()
+};
+BEGIN_MESSAGE_MAP(CSecretCreditsDlg, CDialog)
+END_MESSAGE_MAP()
 
 IMPLEMENT_DYNCREATE(CMapDoc, CDocument)
 
@@ -680,6 +726,19 @@ void CMapDoc::CountGUIDs(void)
 	m_pWorld->FaceID_SetNext(nNextFaceID);
 }
 
+//-----------------------------------------------------------------------------
+// Checks string for secret code
+//-----------------------------------------------------------------------------
+bool CMapDoc::CheckEasterEgg(const char* pszClassName)
+{
+	if (pszClassName && !_stricmp(pszClassName, "filipkos"))
+	{
+		CSecretCreditsDlg dlg;
+		dlg.DoModal();
+		return true; // Egg triggered
+	}
+	return false;
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -691,6 +750,13 @@ void CMapDoc::CountGUIDs(void)
 //-----------------------------------------------------------------------------
 CMapEntity *CMapDoc::CreateEntity(const char *pszClassName, float x, float y, float z)
 {
+	// EASTER EGG CHECK
+	if (CheckEasterEgg(pszClassName))
+	{
+		return NULL; // Stop creation
+	}
+
+	// STANDARD CREATION
 	CMapEntity *pEntity = new CMapEntity;
 	if (pEntity != NULL)
 	{
@@ -1305,9 +1371,10 @@ bool CMapDoc::LoadVMF(const char *pszFileName)
 	//
 	if (eResult == ChunkFile_Ok)
 	{
-		//
-		// Set up handlers for the subchunks that we are interested in.
-		//
+		// FKOS: Pause updates to speed up loading by 10x-100x
+		CMapEntity::EnableDependencyUpdates(false);
+
+		// Set up handlers...
 		CChunkHandlerMap Handlers;
 		Handlers.AddHandler("world", (ChunkHandler_t)CMapDoc::LoadWorldCallback, this);
 		Handlers.AddHandler("hidden", (ChunkHandler_t)CMapDoc::LoadHiddenCallback, this);
@@ -1324,10 +1391,6 @@ bool CMapDoc::LoadVMF(const char *pszFileName)
 		SetActiveMapDoc( this );
 		m_bLoading = true;
 
-		//
-		// Read the sub-chunks. We ignore keys in the root of the file, so we don't pass a
-		// key value callback to ReadChunk.
-		//
 		while (eResult == ChunkFile_Ok)
 		{
 			eResult = File.ReadChunk();
@@ -1340,6 +1403,9 @@ bool CMapDoc::LoadVMF(const char *pszFileName)
 
 		File.PopHandlers();
 		m_bLoading = false;
+		
+		// Resume updates
+		CMapEntity::EnableDependencyUpdates(true);
 	}
 
 	if (eResult == ChunkFile_Ok)
@@ -1466,15 +1532,240 @@ ChunkFileResult_t CMapDoc::LoadWorldCallback(CChunkFile *pFile, CMapDoc *pDoc)
 	return(eResult);
 }
 
+// ---------------------------------------------------------------------------
+// Hierarchical Auto-VisGroups (Correct Order)
+// ---------------------------------------------------------------------------
+
+// 1. Enums FIRST
+enum AutoVisParent
+{
+	AVP_NONE = 0,
+	AVP_WORLD_DETAILS,
+	AVP_ENTITIES,
+	AVP_TOOL_BRUSHES,
+	AVP_CUSTOM 
+};
+
+enum AutoVisChild
+{
+	AVC_NONE = 0,
+	// World Details
+	AVC_FUNC_DETAIL,
+	AVC_PROPS,
+	AVC_WATER,
+	AVC_DISPLACEMENTS,
+	
+	// Entities
+	AVC_POINT_ENTITIES,
+	AVC_BRUSH_ENTITIES,
+	AVC_LIGHTS,
+	AVC_NPC, 
+
+	// Tool Brushes
+	AVC_CLIP,
+	AVC_TRIGGER,
+	AVC_SKYBOX,
+	AVC_NODRAW,
+	AVC_HINT,
+	AVC_SKIP,
+	AVC_ORIGIN,
+	AVC_AREAPORTAL,
+	AVC_OCCLUDER,
+	AVC_FOG
+};
+
+// 2. Struct Definitions
+struct AutoGroupDef
+{
+	AutoVisChild childType;
+	AutoVisParent parentType;
+	const char* name;
+};
+
+// 3. Configuration Table
+static const AutoGroupDef g_AutoGroups[] = 
+{
+	{ AVC_FUNC_DETAIL,    AVP_WORLD_DETAILS, "Func Detail" },
+	{ AVC_PROPS,          AVP_WORLD_DETAILS, "Props" },
+	{ AVC_WATER,          AVP_WORLD_DETAILS, "Water" },
+	{ AVC_DISPLACEMENTS,  AVP_WORLD_DETAILS, "Displacements" },
+
+	{ AVC_POINT_ENTITIES, AVP_ENTITIES, "Point Entities" },
+	{ AVC_BRUSH_ENTITIES, AVP_ENTITIES, "Brush Entities" },
+	{ AVC_LIGHTS,         AVP_ENTITIES, "Lights" },
+	{ AVC_NPC,            AVP_ENTITIES, "NPCs" },
+
+	{ AVC_CLIP,           AVP_TOOL_BRUSHES, "Tool Clip" },
+	{ AVC_TRIGGER,        AVP_TOOL_BRUSHES, "Tool Trigger" },
+	{ AVC_SKYBOX,         AVP_TOOL_BRUSHES, "Tool Skybox" },
+	{ AVC_NODRAW,         AVP_TOOL_BRUSHES, "Tool Nodraw" },
+	{ AVC_HINT,           AVP_TOOL_BRUSHES, "Tool Hint" },
+	{ AVC_SKIP,           AVP_TOOL_BRUSHES, "Tool Skip" },
+	{ AVC_ORIGIN,         AVP_TOOL_BRUSHES, "Tool Origin" },
+	{ AVC_AREAPORTAL,     AVP_TOOL_BRUSHES, "Tool Areaportal" },
+	{ AVC_OCCLUDER,       AVP_TOOL_BRUSHES, "Tool Occluder" },
+	{ AVC_FOG,            AVP_TOOL_BRUSHES, "Tool Fog" },
+};
+
+// 4. Helper Function (Uses Enums, so must be below them)
+static AutoVisChild GetAutoVisTypeForObject(CMapClass *pObject)
+{
+	// Check Entities
+	CMapEntity *pEnt = dynamic_cast<CMapEntity*>(pObject);
+	if (pEnt)
+	{
+		const char *pClassName = pEnt->GetClassName();
+		if (!pClassName) return AVC_POINT_ENTITIES;
+
+		if (!_stricmp(pClassName, "func_detail")) return AVC_FUNC_DETAIL;
+		if (!_strnicmp(pClassName, "prop_", 5)) return AVC_PROPS;
+		if (!_strnicmp(pClassName, "light", 5) || !_stricmp(pClassName, "env_sun")) return AVC_LIGHTS;
+		if (!_strnicmp(pClassName, "npc_", 4)) return AVC_NPC;
+
+		if (pEnt->IsPlaceholder()) return AVC_POINT_ENTITIES;
+		else return AVC_BRUSH_ENTITIES;
+	}
+
+	// Check Solids
+	CMapSolid *pSolid = dynamic_cast<CMapSolid*>(pObject);
+	if (pSolid)
+	{
+		if (pSolid->HasDisp()) return AVC_DISPLACEMENTS;
+
+		bool bHasSky = false, bHasClip = false, bHasTrigger = false;
+		bool bHasOrigin = false, bHasSkip = false, bHasHint = false;
+		bool bHasAreaportal = false, bHasOccluder = false, bHasFog = false;
+		bool bHasWater = false;
+		int nNodrawCount = 0;
+		int nFaceCount = pSolid->GetFaceCount();
+
+		for (int i = 0; i < nFaceCount; i++)
+		{
+			CMapFace *pFace = pSolid->GetFace(i);
+			const char *tex = pFace->texture.texture;
+			if (!tex) continue;
+
+			char szTex[260];
+			strncpy(szTex, tex, 260); szTex[259]=0;
+			_strlwr(szTex);
+
+			if (strstr(szTex, "toolsskybox")) bHasSky = true;
+			else if (strstr(szTex, "toolsclip")) bHasClip = true;
+			else if (strstr(szTex, "toolstrigger")) bHasTrigger = true;
+			else if (strstr(szTex, "toolsorigin")) bHasOrigin = true;
+			else if (strstr(szTex, "toolsskip")) bHasSkip = true;
+			else if (strstr(szTex, "toolshint")) bHasHint = true;
+			else if (strstr(szTex, "toolsareaportal")) bHasAreaportal = true;
+			else if (strstr(szTex, "toolsoccluder")) bHasOccluder = true;
+			else if (strstr(szTex, "toolsfog")) bHasFog = true;
+			else if (strstr(szTex, "water") || strstr(szTex, "sludge") || strstr(szTex, "slime")) bHasWater = true;
+			
+			if (strstr(szTex, "toolsnodraw")) nNodrawCount++;
+		}
+
+		if (bHasAreaportal) return AVC_AREAPORTAL;
+		if (bHasOccluder) return AVC_OCCLUDER;
+		if (bHasOrigin) return AVC_ORIGIN;
+		if (bHasSky) return AVC_SKYBOX;
+		if (bHasFog) return AVC_FOG;
+		if (bHasHint) return AVC_HINT;
+		if (bHasSkip) return AVC_SKIP;
+		if (bHasClip) return AVC_CLIP;
+		if (bHasTrigger) return AVC_TRIGGER;
+		if (bHasWater) return AVC_WATER;
+		if (nFaceCount > 0 && nFaceCount == nNodrawCount) return AVC_NODRAW;
+	}
+
+	return AVC_NONE; 
+}
+
+// 5. Main Function (Uses Table and Helper)
+void CMapDoc::UpdateAutoVisGroups(void)
+{
+	// Setup Parent Groups
+	CVisGroup *pParentGroups[5] = { NULL };
+	const char* pParentNames[] = { NULL, "World Details", "Entities", "Tool Brushes", NULL };
+
+	for (int i = 1; i <= 3; i++)
+	{
+		POSITION groupPos = VisGroups_GetHeadPosition();
+		while (groupPos)
+		{
+			CVisGroup *pCheck = VisGroups_GetNext(groupPos);
+			if (!_stricmp(pCheck->GetName(), pParentNames[i]))
+			{
+				pParentGroups[i] = pCheck;
+				break;
+			}
+		}
+		if (!pParentGroups[i])
+		{
+			pParentGroups[i] = VisGroups_AddGroup(pParentNames[i]);
+			pParentGroups[i]->SetVisible(true);
+		}
+	}
+
+	// Setup Child Groups
+	CVisGroup *pChildGroups[30] = { NULL }; 
+
+	for (int i = 0; i < sizeof(g_AutoGroups)/sizeof(g_AutoGroups[0]); i++)
+	{
+		AutoVisChild childType = g_AutoGroups[i].childType;
+		AutoVisParent parentType = g_AutoGroups[i].parentType;
+		const char* name = g_AutoGroups[i].name;
+
+		POSITION groupPos = VisGroups_GetHeadPosition();
+		while (groupPos)
+		{
+			CVisGroup *pCheck = VisGroups_GetNext(groupPos);
+			if (!_stricmp(pCheck->GetName(), name))
+			{
+				pChildGroups[childType] = pCheck;
+				break;
+			}
+		}
+		if (!pChildGroups[childType])
+		{
+			pChildGroups[childType] = VisGroups_AddGroup(name);
+			pChildGroups[childType]->SetVisible(true);
+		}
+		
+		// Link to Parent
+		if (pChildGroups[childType] && pParentGroups[parentType])
+		{
+			if (pChildGroups[childType]->GetParent() == NULL)
+			{
+				pChildGroups[childType]->SetParent(pParentGroups[parentType]);
+			}
+		}
+	}
+
+	// Sort Objects
+	EnumChildrenPos_t pos;
+	CMapClass *pChild = m_pWorld->GetFirstDescendent(pos);
+	while (pChild)
+	{
+		// Only sort items not already in a group
+		if (pChild->GetVisGroup() == NULL && !pChild->IsTemporary())
+		{
+			AutoVisChild type = GetAutoVisTypeForObject(pChild);
+			if (type != AVC_NONE && pChildGroups[type])
+			{
+				pChild->SetVisGroup(pChildGroups[type]);
+			}
+		}
+		pChild = m_pWorld->GetNextDescendent(pos);
+	}
+
+	if (GetMainWnd())
+		GetMainWnd()->GlobalNotify(WM_MAPDOC_CHANGED);
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: Called after loading a map file.
 //-----------------------------------------------------------------------------
 void CMapDoc::Postload(void)
 {
-	//
-	// Report any noncritical loading errors here.
-	//
 	if (CMapSolid::GetBadSolidCount() > 0)
 	{
 		char szError[80];
@@ -1482,20 +1773,22 @@ void CMapDoc::Postload(void)
 		GetMainWnd()->MessageBox(szError, "Warning", MB_ICONINFORMATION);
 	}
 
-	//
-	// Count GUIDs before calling PostLoadWorld because objects that need to generate GUIDs
-	// may do so in PostLoadWorld.
-	//
 	CountGUIDs();
 	m_pWorld->PostloadWorld();
+	
+	// UPGRADE: Now that all entities are in memory, calculate their connections ONCE.
+	// This replaces the millions of redundant checks we skipped during LoadVMF.
+	CMapClass::UpdateAllDependencies(NULL);
+
 	AssignToGroups();
+	
+	// Sort things into Auto-VisGroups
+	UpdateAutoVisGroups();
+
 	UpdateVisibilityAll();
 
-	// Force the 3D View to recognize the Skybox immediately.
-	// The standard load process updates Objects, but not Display Settings (where Skybox lives).
+	// FIX: Force Skybox Update
 	UpdateAllViews(NULL, MAPVIEW_UPDATE_DISPLAY);
-	
-	// Notify the main window so toolbars and properties update correctly
 	GetMainWnd()->GlobalNotify(WM_MAPDOC_CHANGED);
 
 	// update displacement neighbors
@@ -1514,9 +1807,7 @@ void CMapDoc::Postload(void)
 		}
 	}
 
-	//
-	// Do batch search and replace of textures from trans.txt if it exists.
-	//
+	// Batch texture replace
 	char translationFilename[MAX_PATH];
 	_snprintf( translationFilename, MAX_PATH-1, "%s/materials/trans.txt", g_pGameConfig->m_szGameDir );
 	FILE *searchReplaceFP;
@@ -1527,7 +1818,6 @@ void CMapDoc::Postload(void)
 		fclose( searchReplaceFP );
 	}
 }
-
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -1902,10 +2192,44 @@ BOOL CMapDoc::OnOpenDocument(LPCTSTR lpszPathName)
 		return FALSE;
 	}
 
-	// Direct VMF Load
-	if (!LoadVMF(lpszPathName))
+	//
+	// Look for RMF/MAP extension to determine loader type.
+	//
+	BOOL bRMF = FALSE;
+	BOOL bMAP = FALSE;
+
+	// Check for extension at the end of the string
+	size_t len = strlen(lpszPathName);
+	if (len > 4)
 	{
-		return(FALSE);
+		if (!_stricmp(lpszPathName + len - 4, ".rmf")) bRMF = TRUE;
+		else if (!_stricmp(lpszPathName + len - 4, ".map")) bMAP = TRUE;
+	}
+
+	// Call any per-class PreloadWorld functions here.
+	CMapSolid::PreloadWorld();
+
+	if ((bRMF) || (bMAP))
+	{
+		// Binary Loading
+		std::fstream file(lpszPathName, std::ios::in | std::ios::binary);
+		if (!file.is_open())
+		{
+			return(FALSE);
+		}
+
+		if (!Serialize(file, FALSE, bRMF))
+		{
+			return(FALSE);
+		}
+	}
+	else
+	{
+		// Text Loading (VMF)
+		if (!LoadVMF(lpszPathName))
+		{
+			return(FALSE);
+		}
 	}
 
 	SetModifiedFlag(FALSE);
@@ -1956,27 +2280,61 @@ BOOL CMapDoc::OnSaveDocument(LPCTSTR lpszPathName)
 	if( m_pBSPLighting )
 		m_pBSPLighting->Serialize();
 
-	// If a file with the same name exists, back it up.
+	// Backup logic
 	char szFile[MAX_PATH];
 	strcpy(szFile, lpszPathName);
-	szFile[strlen(szFile) - 1] = 'x'; // Change .vmf to .vmx backup
+	// Basic backup logic, replace last char with x (vmf->vmx, rmf->rmx)
+	szFile[strlen(szFile) - 1] = 'x'; 
 
 	if (_access(lpszPathName, 0) != -1)
 	{
 		CopyFile(lpszPathName, szFile, FALSE);
 	}
 
-	// Simplified saving logic. Always VMF.
-	BOOL bSaved = FALSE;
-
-	BeginWaitCursor();
-	// Use internal VMF saver (SaveVMF)
-	if (SaveVMF(lpszPathName, 0))
+	// Determine format from extension
+	BOOL bRMF = FALSE;
+	BOOL bMAP = FALSE;
+	size_t len = strlen(lpszPathName);
+	if (len > 4)
 	{
-		bSaved = TRUE;
+		if (!_stricmp(lpszPathName + len - 4, ".rmf")) bRMF = TRUE;
+		else if (!_stricmp(lpszPathName + len - 4, ".map")) bMAP = TRUE;
+	}
+
+	BOOL bSaved = FALSE;
+	BeginWaitCursor();
+
+	if (bRMF || bMAP)
+	{
+		// Save Binary
+		std::fstream file(lpszPathName, std::ios::out | std::ios::binary);
+		if (!file.is_open())
+		{
+			AfxMessageBox("Unable to write file. Check permissions.");
+			EndWaitCursor();
+			return FALSE;
+		}
+
+		if (Serialize(file, TRUE, bRMF))
+		{
+			bSaved = TRUE;
+		}
+	}
+	else
+	{
+		// Save VMF
+		if (SaveVMF(lpszPathName, 0))
+		{
+			bSaved = TRUE;
+		}
+	}
+
+	EndWaitCursor();
+
+	if (bSaved)
+	{
 		SetModifiedFlag(FALSE);
 	}
-	EndWaitCursor();
 
 	return(bSaved);
 }
@@ -3807,8 +4165,8 @@ void CMapDoc::OnFileSaveAs(void)
 		strcpy(szBaseDir, m_pGame->szMapDir);
 	}
 
-	// Force VMF filter
-	char *pszFilter = "Valve Map Files (*.vmf)|*.vmf||";
+	// Restored filters
+	char *pszFilter = "Valve Map Files (*.vmf)|*.vmf|Worldcraft RMFs (*.rmf)|*.rmf|Game Maps (*.map)|*.map||";
 
 	CFileDialog dlg(FALSE, NULL, str, OFN_LONGNAMES | OFN_NOCHANGEDIR |	OFN_HIDEREADONLY, pszFilter);
 	dlg.m_ofn.lpstrInitialDir = szBaseDir;
@@ -3824,11 +4182,20 @@ void CMapDoc::OnFileSaveAs(void)
 	strcpy(szBaseDir, str);
 	StripFileName(szBaseDir);
 
-	// Always append .vmf
+	// Handle extensions based on dropdown selection
 	if (str.Find('.') == -1)
 	{
-		str += ".vmf";
+		switch (dlg.m_ofn.nFilterIndex)
+		{
+			case 1: str += ".vmf"; break;
+			case 2: str += ".rmf"; break;
+			case 3: str += ".map"; break;
+		}
 	}
+	
+     // VXP: NOTE: >VS2015 fails to SetPathName because of _AfxSHCreateItemFromParsingName in CRecentFileList::Add throws ERROR_FILE_NOT_FOUND
+	 // https://stackoverflow.com/questions/46951257/cdocumentsetpathname-crash-in-vs2015
+     //	SetPathName(str);
 
 	OnSaveDocument(str);
 	SetPathName(str);
@@ -4097,35 +4464,56 @@ void CMapDoc::OnFileRunmap(void)
 
 	CString strFile = GetPathName();
 
-	// Make sure it is saved first
+	// make sure it is saved first
 	if (strFile.IsEmpty())
 	{
 		OnFileSave();
 		strFile = GetPathName();
 		if (strFile.IsEmpty())
-		{
 			return;
-		}
 	}
 	
-	strFile.MakeLower();
-	BOOL bSave = IsModified();
+	// Check if a BSP exists for this file
+	CString strBspFile(strFile);
+	int iPos = strBspFile.ReverseFind('.');
+	if (iPos != -1)
+	{
+		strBspFile = strBspFile.Left(iPos) + ".bsp";
+	}
+	else
+	{
+		strBspFile += ".bsp";
+	}
 
-	// Check if we are running in simple or expert mode
+	// If no BSP exists, default the "Normal" dialog to compile geometry and vis.
+	if (GetFileAttributes(strBspFile) == 0xFFFFFFFF)
+	{
+		// Mapping legacy WC variables to Source tools
+		// m_iCSG  -> VBSP (Geometry)
+		// m_iVis  -> VVIS (Visibility)
+		// m_iLight-> VRAD (Lighting)
+		// m_iQBSP -> Unused (Old GoldSrc split BSP stage, now part of VBSP)
+		
+		dlg.m_iCSG = 1; 
+		dlg.m_iVis = 1;
+		dlg.m_iLight = 1;
+		dlg.m_iQBSP = 0; 
+	}
+
+	// ---------------------------------------------------------
+	// Dialog Loop
+	// ---------------------------------------------------------
 	while (1)
 	{
+		// 0 = Normal Mode, 1 = Expert Mode
 		if (AfxGetApp()->GetProfileInt("Run Map", "Mode", 0) == 0)
 		{
-			// Force defaults for Source Engine if invalid
-			if (dlg.m_iCSG == 0) dlg.m_iCSG = 1; // VBSP
-			if (dlg.m_iQBSP == 0) dlg.m_iQBSP = 1; // VVIS 
-			if (dlg.m_iVis == 0) dlg.m_iVis = 1; // Redundant
-
-			// Run normal dialog
-			if(dlg.DoModal() == IDCANCEL)
+			// Run Normal Dialog
+			if (dlg.DoModal() == IDCANCEL)
 				return;
 			
-			if(dlg.m_bSwitchMode)
+			// Did user click "Expert"?
+			if (dlg.m_bSwitchMode)
 			{
 				dlg.m_bSwitchMode = FALSE;
 				AfxGetApp()->WriteProfileInt("Run Map", "Mode", 1);
@@ -4138,34 +4526,73 @@ void CMapDoc::OnFileRunmap(void)
 		}
 		else
 		{
-			// Run expert dialog
-			if(dlgExpert.DoModal() == IDCANCEL)
+			// Run Expert Dialog
+			if (dlgExpert.DoModal() == IDCANCEL)
 				return;
 			
-			if(dlgExpert.m_bSwitchMode)
+			// Did user click "Normal"?
+			if (dlgExpert.m_bSwitchMode)
 			{
 				AfxGetApp()->WriteProfileInt("Run Map", "Mode", 0);
 				dlgExpert.m_bSwitchMode = FALSE;
 			}
-			else if(dlgExpert.m_pActiveSequence) 
+			else if (dlgExpert.m_pActiveSequence) 
 			{
+				// In expert mode, we execute the script directly.
+				// We handle RMF->VMF conversion inside OnSaveDocument logic later if needed,
+				// or assume the expert user has set up their script correctly.
 				bSaveVisiblesOnly = dlgExpert.m_bVisibleOnly;
-				OnSaveDocument(strFile);
-				RunCommands(dlgExpert.m_pActiveSequence->m_Commands, strFile);
-				return;
+				break; 
 			}
 			else return;
 		}
 	}
 
+	// ---------------------------------------------------------
+	// Pre-Compile File Logic
+	// ---------------------------------------------------------
 	bSaveVisiblesOnly = dlg.m_bSaveVisiblesOnly;
 
-	// Always save before compile
+	// Save the current document
 	OnSaveDocument(strFile);
+
+	// Source Compilers (VBSP) only accept .VMF files.
+	// If the user is editing an RMF, we must export a temporary VMF for the compiler to read.
+	CString strCompileFile = strFile;
+	bool bIsRMF = (strFile.Right(4).CompareNoCase(".rmf") == 0);
+	bool bIsMAP = (strFile.Right(4).CompareNoCase(".map") == 0);
+
+	if (bIsRMF || bIsMAP)
+	{
+		// Swap extension to .vmf
+		iPos = strCompileFile.ReverseFind('.');
+		if (iPos != -1)
+			strCompileFile = strCompileFile.Left(iPos) + ".vmf";
+		else
+			strCompileFile += ".vmf";
+
+		// Force export VMF to disk so VBSP can find it
+		SaveVMF(strCompileFile, 0);
+	}
 
 	bSaveVisiblesOnly = FALSE;
 
-	// Prepare Default Commands
+	// Expert Mode Execution
+	if (AfxGetApp()->GetProfileInt("Run Map", "Mode", 0) == 1)
+	{
+		if (dlgExpert.m_pActiveSequence)
+		{
+			// Execute the Expert Sequence on the (potentially converted) file
+			APP()->Enable3DRender(false);
+			RunCommands(dlgExpert.m_pActiveSequence->m_Commands, strCompileFile);
+			APP()->Enable3DRender(true);
+		}
+		return;
+	}
+
+	// ---------------------------------------------------------
+	// Normal Mode Pipeline Construction
+	// ---------------------------------------------------------
 	CCOMMAND cmd;
 	memset(&cmd, 0, sizeof cmd);
 	cmd.bEnable = TRUE;
@@ -4174,81 +4601,74 @@ void CMapDoc::OnFileRunmap(void)
 
 	CCommandArray cmds;
 
-	// 1. Change Dir
+	// Change Directory (Required for tools to find DLLs)
 	cmd.iSpecialCmd = CCChangeDir;
 	strcpy(cmd.szParms, m_pGame->m_szGameExeDir);
 	strcpy(cmd.szRun, "Change Directory");
 	cmds.Add(cmd);
 	cmd.iSpecialCmd = 0;
 
-	// --------------------------------------------------------------------------------
-	// 2. VBSP (Geometry)
-	// --------------------------------------------------------------------------------
-	bool bVBSPAdded = false;
-	if ((dlg.m_iCSG) && (m_pGame->m_szCSG[0] != '\0'))
+	// VBSP
+	// We use m_szCSG because that's where the options menu stores the first compiler path
+	if (dlg.m_iCSG)
 	{
-		strcpy(cmd.szRun, m_pGame->m_szCSG); 
-		sprintf(cmd.szParms, "%s\"$path\\$file.vmf\"", dlg.m_iCSG == 2 ? "-onlyents " : "");
-		cmds.Add(cmd);
-		bVBSPAdded = true;
-	}
-	// Fallback to "BSP" slot if CSG empty
-	else if ((dlg.m_iCSG) && (m_pGame->szBSP[0] != '\0') && strstr(m_pGame->szBSP, "vbsp"))
-	{
-		strcpy(cmd.szRun, m_pGame->szBSP); 
-		sprintf(cmd.szParms, "%s\"$path\\$file.vmf\"", dlg.m_iCSG == 2 ? "-onlyents " : "");
-		cmds.Add(cmd);
-		bVBSPAdded = true;
+		if (m_pGame->m_szCSG[0] != '\0')
+		{
+			strcpy(cmd.szRun, m_pGame->m_szCSG); 
+			sprintf(cmd.szParms, "%s\"%s\"", dlg.m_iCSG == 2 ? "-onlyents " : "", strCompileFile);
+			cmds.Add(cmd);
+		}
+		else
+		{
+			AfxMessageBox("No Geometry Compiler (CSG/VBSP) specified in Options.\nMap will not compile correctly.");
+		}
 	}
 
-	if (!bVBSPAdded && dlg.m_iCSG)
+	// 3. VVIS
+	// In the options dialog, this is usually stored in szVIS
+	if (dlg.m_iVis)
 	{
-		AfxMessageBox("Error: VBSP (CSG) compiler path missing in Tools->Options.");
-		return;
+		if (m_pGame->szVIS[0] != '\0')
+		{
+			strcpy(cmd.szRun, m_pGame->szVIS);
+			sprintf(cmd.szParms, "%s\"%s\"", dlg.m_iVis == 2 ? "-fast " : "", strCompileFile);
+			cmds.Add(cmd);
+		}
 	}
 
-	// --------------------------------------------------------------------------------
-	// 3. VVIS (Visibility)
-	// --------------------------------------------------------------------------------
-	if ((dlg.m_iQBSP) && (m_pGame->szVIS[0] != '\0'))
+	// VRAD
+	// Enforcing -red2black to prevent debug lighting glitch
+	if (dlg.m_iLight)
 	{
-		strcpy(cmd.szRun, m_pGame->szVIS);
-		sprintf(cmd.szParms, "%s\"$path\\$file\"", dlg.m_iQBSP == 2 ? "-fast " : "");
-		cmds.Add(cmd);
+		if (m_pGame->szLIGHT[0] != '\0')
+		{
+			strcpy(cmd.szRun, m_pGame->szLIGHT);
+			sprintf(cmd.szParms, "%s-red2black \"%s\"", dlg.m_iLight == 2 ? "-extra " : "", strCompileFile);
+			cmds.Add(cmd);
+		}
 	}
 
-	// --------------------------------------------------------------------------------
-	// 4. VRAD (Lighting)
-	// UPGRADE: FORCED -red2black flag
-	// --------------------------------------------------------------------------------
-	if ((dlg.m_iLight) && (m_pGame->szLIGHT[0] != '\0'))
-	{
-		strcpy(cmd.szRun, m_pGame->szLIGHT);
-		
-		// The format includes -red2black. 
-		// If 'Normal' (-extra is empty), it results in: -red2black "$path\$file"
-		// If 'Extra', it results in: -extra -red2black "$path\$file"
-		sprintf(cmd.szParms, "%s-red2black \"$path\\$file\"", dlg.m_iLight == 2 ? "-extra " : "");
-		
-		cmds.Add(cmd);
-	}
-
-	// 5. Run Game
+	// Run Game
 	if (dlg.m_bNoQuake == FALSE)
 	{
 		cmd.bUseProcessWnd = FALSE;
 		cmd.bNoWait = TRUE;
 		strcpy(cmd.szRun, m_pGame->szExecutable);
-		sprintf(cmd.szParms, "%s +map $file", dlg.m_strQuakeParms.GetString());
+		
+		// The game usually expects the map name WITHOUT extension
+		CString strMapName = strCompileFile;
+		iPos = strMapName.ReverseFind('.');
+		if (iPos != -1) strMapName = strMapName.Left(iPos);
+
+		sprintf(cmd.szParms, "%s +map \"%s\"", dlg.m_strQuakeParms.GetString(), strMapName);
 		cmds.Add(cmd);
 	}
 
+	// Execute Batch
 	APP()->Enable3DRender(false);
-	RunCommands(cmds, GetPathName());
+	RunCommands(cmds, strCompileFile);
 	APP()->Enable3DRender(true);
 }
-
-
 
 //-----------------------------------------------------------------------------
 // Purpose: Updates the title of the doc based on the filename and the
