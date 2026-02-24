@@ -1089,13 +1089,25 @@
 #define ID_VIEW_ANIMATIONBAR            0xE80D
 #define ID_VIEW_DISPEDITTOOLBAR         0xE80E
 #define ID_VIEW_SELECTION_MODE_BAR      0xE80F
+#define IDD_MODEL_BROWSER               4199
+#define IDC_MODEL_FILTER                4200
+#define IDC_MODEL_TREE                  4201
+#define IDC_MODEL_LIST                  4202
+#define IDC_MODEL_PREVIEW_SPLITTER      4203
+#define IDC_RENDER_MODE                 4204
+#define IDC_FILTER_TYPE                 4205
+#define IDC_MOD_FILTER                  4206 
+#define IDC_MODEL_PREVIEW               4207
+#define IDC_SKIN                        4208
+#define IDD_SECRET_CREDITS              4210
+#define IDC_CREDITS_TEXT                4211
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_3D_CONTROLS                     1
-#define _APS_NEXT_RESOURCE_VALUE        322
+#define _APS_NEXT_RESOURCE_VALUE        340
 #define _APS_NEXT_COMMAND_VALUE         33173
 #define _APS_NEXT_CONTROL_VALUE         1586
 #define _APS_NEXT_SYMED_VALUE           116
