@@ -382,7 +382,7 @@ void CModelBrowser::Draw3DPreview()
 	CRect rect;
 	m_PreviewBox.GetClientRect(&rect);
 	
-	// FIX: Move SetSize here to ensure FOV is correct every frame. 
+	// Move SetSize here to ensure FOV is correct every frame. 
 	// This might technically cause a repaint cycle if Windows is weird, but without it
 	// the camera shows the map. If it freezes, delete this one line.
 	m_pRender->SetSize(rect.Width(), rect.Height());
