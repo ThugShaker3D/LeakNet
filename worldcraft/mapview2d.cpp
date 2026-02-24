@@ -77,6 +77,8 @@ BEGIN_MESSAGE_MAP(CMapView2D, CMapView)
 	ON_WM_MOUSEMOVE()
 	ON_WM_MOUSEWHEEL()
 	ON_WM_LBUTTONUP()
+	ON_WM_MBUTTONDOWN()
+	ON_WM_MBUTTONUP()
 	ON_WM_HSCROLL()
 	ON_WM_VSCROLL()
 	ON_WM_RBUTTONDOWN()
@@ -1554,30 +1556,34 @@ void CMapView2D::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		}
 
 		case VK_UP:
-		{
-			// scroll up
-			OnVScroll(SB_LINEUP, 0, NULL);
-			break;
-		}
-
 		case VK_DOWN:
-		{
-			// scroll down
-			OnVScroll(SB_LINEDOWN, 0, NULL);
-			break;
-		}
-
 		case VK_LEFT:
-		{
-			// scroll up
-			OnHScroll(SB_LINELEFT, 0, NULL);
-			break;
-		}
-
 		case VK_RIGHT:
 		{
-			// scroll up
-			OnHScroll(SB_LINERIGHT, 0, NULL);
+			// If we have selected objects, Nudge them!
+			if (pDoc->Selection_GetCount() > 0)
+			{
+				// Construct Axis definition locally so we can pass it to Doc
+				Axes2 axes;
+				axes.axHorz = axHorz;
+				axes.axVert = axVert;
+				axes.bInvertHorz = bInvertHorz;
+				axes.bInvertVert = bInvertVert;
+				
+				// Nudge (Pass TRUE for snapping to grid)
+				pDoc->NudgeObjects(axes, nChar, TRUE);
+			}
+			else
+			{
+				// No selection? Scroll the view instead (Classic behavior)
+				switch (nChar)
+				{
+				case VK_UP:    OnVScroll(SB_LINEUP, 0, NULL); break;
+				case VK_DOWN:  OnVScroll(SB_LINEDOWN, 0, NULL); break;
+				case VK_LEFT:  OnHScroll(SB_LINELEFT, 0, NULL); break;
+				case VK_RIGHT: OnHScroll(SB_LINERIGHT, 0, NULL); break;
+				}
+			}
 			break;
 		}
 
@@ -2360,6 +2366,33 @@ void CMapView2D::OnLButtonUp(UINT nFlags, CPoint point)
 	CView::OnLButtonUp(nFlags, point);
 }
 
+//-----------------------------------------------------------------------------
+// J.A.C.K Style Middle Mouse Panning
+//-----------------------------------------------------------------------------
+void CMapView2D::OnMButtonDown(UINT nFlags, CPoint point)
+{
+	// Start panning (Same logic as Space+LeftClick, but dedicated)
+	m_sizeScrolled.cx = m_sizeScrolled.cy = 0;
+	m_MouseDrag = MD_DRAG;
+
+	m_ptLDownClient = point;
+
+	SetCapture();
+	SetTimer(TIMER_MOUSEDRAG, 10, NULL);
+	SetCursor(m_hcurHandClosed);
+}
+
+void CMapView2D::OnMButtonUp(UINT nFlags, CPoint point)
+{
+	// Stop Panning
+	if (m_MouseDrag == MD_DRAG)
+	{
+		m_MouseDrag = MD_NOTHING;
+		ReleaseCapture();
+		KillTimer(TIMER_MOUSEDRAG);
+		SetCursor(AfxGetApp()->LoadStandardCursor(IDC_ARROW));
+	}
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
