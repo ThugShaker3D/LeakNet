@@ -621,14 +621,43 @@ void CMapView3D::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 			break;
 		}
 		
-	// Upgrade: Toggle Hide Nodraw
+	// Toggle Hide Nodraw
 		case VK_F5:
 		{
 			bool bCurrent = m_pRender->IsEnabled(RENDER_HIDE_NODRAW);
 			m_pRender->RenderEnable(RENDER_HIDE_NODRAW, !bCurrent);
-			
-			// Force redraw immediately
 			Invalidate(false);
+			break;
+		}
+
+		// Quick Hide Selection
+		case 'H':
+		{
+			pDoc->OnCmdMsg(ID_VIEW_HIDESELECTEDOBJECTS, CN_COMMAND, NULL, NULL);
+			break;
+		}
+
+		// Unhide All
+		case 'U':
+		{
+			pDoc->OnCmdMsg(ID_VIEW_SHOWHIDDENOBJECTS, CN_COMMAND, NULL, NULL);
+			break;
+		}
+
+		// Quick Deselect
+		case VK_ESCAPE:
+		{
+			// Check if we have an active tool that captures Escape (like Vertex/Face tool)
+			if (g_pToolManager->GetToolID() != TOOL_POINTER)
+			{
+				// Switch back to pointer tool first
+				g_pToolManager->SetTool(TOOL_POINTER);
+			}
+			else
+			{
+				// Otherwise clear selection
+				pDoc->OnCmdMsg(ID_EDIT_CLEARSELECTION, CN_COMMAND, NULL, NULL);
+			}
 			break;
 		}
 
@@ -1326,7 +1355,7 @@ void CMapView3D::GetHitPos(CPoint point, PLANE &plane, Vector &pos)
 //-----------------------------------------------------------------------------
 // Purpose: Casts a ray from the viewpoint through the given plane and determines
 //			the point of intersection of the ray on the plane.
-// UPGRADE: Increased Ray Length from 8192 to 500,000 to match new FarZ.
+//          Increased Ray Length from 8192 to 500,000 to match new FarZ.
 // Input  : point - Point in client screen coordinates.
 //			plane - Plane being 'clicked' on.
 //			pos - Returns the point on the plane that projects to the given point.
@@ -1356,7 +1385,7 @@ void CMapView3D::BuildRay(CPoint point, Vector &start, Vector &end)
 	Ray = ClickPoint - ViewPoint;
 	VectorNormalize( Ray );
 
-	// FIX: Was 8192. Increased to match the new View Distance.
+	// Was 8192. Increased to match the new View Distance.
 	// This ensures you can actually CLICK on things you can SEE in large maps.
 	Ray = Ray * 500000.0f; 
 	
@@ -1602,7 +1631,7 @@ void CMapView3D::ProcessKeys(float fElapsedTime)
 
 //-----------------------------------------------------------------------------
 // Purpose: Handles camera movement logic.
-// FKOS-GACHA UPGRADE: High FPS Fix. Uses "Drift" logic.
+// Filip: High FPS Fix. Uses "Drift" logic.
 // We no longer reset the cursor to center every frame (which eats input at high FPS).
 // We only reset it if it hits the edge of the view.
 //-----------------------------------------------------------------------------
@@ -1755,9 +1784,7 @@ void CMapView3D::ProcessMouse(void)
 //-----------------------------------------------------------------------------
 BOOL CMapView3D::OnMouseWheel(UINT nFlags, short zDelta, CPoint point)
 {
-    //
-	// Pass the message to the active tool.
-    //
+	// Pass to tools first
 	CBaseTool *pTool = g_pToolManager->GetTool();
 	if (pTool != NULL)
 	{
@@ -1767,15 +1794,46 @@ BOOL CMapView3D::OnMouseWheel(UINT nFlags, short zDelta, CPoint point)
 		}
 	}
 
-	m_pCamera->MoveForward(zDelta / 2);
-	
-	//
-	// Render now to avoid an ugly lag between the 2D views and the 3D view
-	// when "center 2D views on camera" is enabled.
-	//
-	Invalidate(false);
+	// CHECK: Is Shift Key held down?
+	if (nFlags & MK_SHIFT)
+	{
+		// --- MODERN MODE: Adjust Speed ---
+		float fSpeedChange = (zDelta > 0) ? 1.25f : 0.8f;
+		
+		Options.view3d.nForwardSpeedMax *= fSpeedChange;
+		
+		// Clamp limits
+		if (Options.view3d.nForwardSpeedMax < 10) Options.view3d.nForwardSpeedMax = 10;
+		if (Options.view3d.nForwardSpeedMax > 30000) Options.view3d.nForwardSpeedMax = 30000;
 
-	UpdateCameraVariables();
+		// Sync local variables
+		m_fForwardSpeedMax = Options.view3d.nForwardSpeedMax;
+		m_fStrafeSpeedMax = Options.view3d.nForwardSpeedMax * 0.75f;
+		m_fVerticalSpeedMax = Options.view3d.nForwardSpeedMax * 0.5f;
+
+		// Recalculate acceleration
+		if (Options.view3d.nTimeToMaxSpeed != 0)
+		{
+			m_fForwardAcceleration = m_fForwardSpeedMax / (Options.view3d.nTimeToMaxSpeed / 1000.0f);
+			m_fStrafeAcceleration = m_fStrafeSpeedMax / (Options.view3d.nTimeToMaxSpeed / 1000.0f);
+			m_fVerticalAcceleration = m_fVerticalSpeedMax / (Options.view3d.nTimeToMaxSpeed / 1000.0f);
+		}
+
+		// Optional: Print speed to status bar so user knows it changed
+		// (Requires access to status bar, skipping for safety in this snippet)
+	}
+	else
+	{
+		// --- CLASSIC MODE: Move Camera ---
+		// Move forward/back based on scroll amount. 
+		// (zDelta / 2) is the classic sensitivity. 
+		// You can remove the "/ 2" if you want it faster.
+		m_pCamera->MoveForward(zDelta / 2);
+		
+		// Force immediate update so it feels responsive
+		Invalidate(false);
+		UpdateCameraVariables();
+	}
 
 	return CView::OnMouseWheel(nFlags, zDelta, point);
 }
@@ -1882,7 +1940,7 @@ void CMapView3D::EnableCrosshair(bool bEnable)
 	{
 		ClipCursor(&Rect);
 		
-		// FIX: Sync the tracking variable immediately when enabling mode.
+		// Sync the tracking variable immediately when enabling mode.
 		// This prevents a view snap on the very first frame.
 		ScreenToClient(&Point);
 		m_ptLastMouseMovement = Point;
