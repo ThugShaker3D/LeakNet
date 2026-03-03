@@ -281,6 +281,7 @@ BEGIN_SRC( WORLDCRAFT_HEADER_FILES "Header Files" )
 			"DispSubdiv.h"
 			"DummyTexture.h"
 			"DynamicDialogWnd.h"
+			"DiscordManager.h"
 			"EditGameClass.h"
 			"EditGameConfigs.h"
 			"EditGroups.h"
