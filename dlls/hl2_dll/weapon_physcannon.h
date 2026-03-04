@@ -22,6 +22,12 @@ class CSprite;
 extern CBasePlayer *WasLaunchedByPlayer( IPhysicsObject *pPhysicsObject, float currentTime, float dt );
 extern void PlayerPickupObject( CBasePlayer *pPlayer, CBaseEntity *pObject );
 
+// derive from this so we can add save/load data to it
+struct game_shadowcontrol_params_t : public hlshadowcontrol_params_t
+{
+	DECLARE_SIMPLE_DATADESC();
+};
+
 class CGrabController : public IMotionEvent
 {
 	DECLARE_SIMPLE_DATADESC();
@@ -42,7 +48,7 @@ public:
 	void SetMaxImpulse( const Vector &linear, const AngularImpulse &angular );
 	
 private:
-	hlshadowcontrol_params_t	m_shadow;
+	game_shadowcontrol_params_t	m_shadow;
 	float			m_timeToArrive;
 	float			m_errorTime;
 	float			m_error;
@@ -131,6 +137,8 @@ protected:
 	CGrabController		m_grabController;
 	QAngle				m_attachedAnglesPlayerSpace;
 	Vector				m_attachedPositionObjectSpace;
+
+	int					m_EffectState;		// Current state of the effects on the gun
 };
 
 #endif // WEAPON_PHYSCANNON_H

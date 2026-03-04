@@ -22,7 +22,7 @@
 // NETWORKING INFO
 
 // This is the packet payload without any header bytes (which are attached for actual sending)
-#define	NET_MAX_PAYLOAD	80000
+#define	NET_MAX_PAYLOAD	288000
 
 // This is the payload plus any header info (excluding UDP header)
 

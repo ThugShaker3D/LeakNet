@@ -62,7 +62,7 @@ float		maxchop = 64;
 float		minchop = 64;
 qboolean	dumppatches;
 bool	    bDumpNormals = false;
-bool		bRed2Black = false;
+bool		bRed2Black = true;
 
 int			TestLine (Vector& start, Vector& stop);
 
@@ -1902,9 +1902,9 @@ int RunVRAD( int argc, char **argv )
 			Msg( "DXLevel = %d\n", g_nDXLevel );
 			++i;
 		}
-		else if( !strcmp( argv[i], "-red2black" ) )
+		else if( !strcmp( argv[i], "-redlightingbug" ) )
 		{
-			bRed2Black = true;
+			bRed2Black = false;
 		}
 		else if( !strcmp( argv[i], "-matpath" ) )
 		{

@@ -2462,7 +2462,20 @@ static inline int ReadHexValue( KeyValues *pVal, const char *pName )
 	}
 
 	char *pTemp;
-	int nVal = strtol( pString, &pTemp, 10 ); // VXP: Previously was 16, but this is stupid, since m_flValue already contains converted value
+
+	// UAVXP: NOTE:
+	// Putting 10 in this strtol makes sense only on tools newer than VC++6.0 ones.
+	// Since strtod from VC++6.0 for some reason cannot parse a string like "0xDE" (it fails to and returns 0 instead of 4318),
+	// parsed hex-values of dxsupport.cfg KeyValues results in a TYPE_STRING value, instead of TYPE_FLOAT
+	// (see KeyValues::RecursiveLoadFromBuffer, ->float fval = (float)strtod( value, &pFEnd );<-).
+	// 
+	// Let's take "VendorID" KeyValues as an example, after initial dxsupport.cfg parse:
+	//	LN1.0 contain TYPE_STRING of "0xDE", so makes sense to strtol/16 this value to get a 4318 as a result of ReadHexValue;
+	//	LN2.0 contain TYPE_FLOAT of 4318.000000, so strtol/10 is valid in that case to get a 4318 as a result of ReadHexValue.
+	// 
+	// Kinda unfortunate series of events, but hey, it works in both branches and makes sense now, why.
+	int nVal = strtol( pString, &pTemp, 10 );
+
 	return (pTemp != pString) ? nVal : -1;
 }
 

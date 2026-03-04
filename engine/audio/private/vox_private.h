@@ -46,7 +46,7 @@ typedef struct voxword_s
 } voxword_t;
 
 #define CVOXWORDMAX		32
-#define CVOXSENTENCEMAX	24
+#define CVOXSENTENCEMAX	35
 
 #define CVOXZEROSCANMAX	255			// scan up to this many samples for next zero crossing
 

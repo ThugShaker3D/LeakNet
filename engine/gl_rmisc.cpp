@@ -428,6 +428,14 @@ void R_BuildCubemapSamples( int numIterations )
 	}
 	
 	building_cubemaps.SetValue( 1 );
+
+	ConVar *r_portalsopenall = (ConVar *)cv->FindVar( "r_portalsopenall" );
+	bool bSavePortalsOpenAll = true;
+	if ( r_portalsopenall )
+	{
+		bSavePortalsOpenAll = r_portalsopenall->GetBool();
+		r_portalsopenall->SetValue( 1 );
+	}
 	
 	int bounce;
 	for( bounce = 0; bounce < numIterations; bounce++ )
@@ -616,22 +624,26 @@ void R_BuildCubemapSamples( int numIterations )
 		}
 
 		char mapPath[1024];
-		Q_snprintf( mapPath, sizeof( mapPath ), "%s/maps/%s.bsp", gameDir, mapName );
-		iBSPPack->LoadBSPFile( mapPath );
+		Q_snprintf( mapPath, sizeof( mapPath ), "maps/%s.bsp", mapName );
+		char localMapPath[1024];
+		g_pFileSystem->GetLocalPath( mapPath, localMapPath );
+		COM_FixSlashes( localMapPath );
+		iBSPPack->LoadBSPFile( localMapPath );
 		
 		// Cram the textures into the bsp.
 		Q_snprintf( matDir, sizeof(matDir), "materials/maps/%s", mapName );
-		for ( i=0 ; i < pWorldModel->brush.m_nCubemapSamples ; i++ )
+		for ( i = 0; i < pWorldModel->brush.m_nCubemapSamples; i++ )
 		{
 			mcubemapsample_t *pSample = &pWorldModel->brush.m_pCubemapSamples[i];
 			char textureName[512];
-			Q_snprintf( textureName, sizeof( textureName ), "%s/c%d_%d_%d.vtf", matDir, ( int )pSample->origin[0], 
-				( int )pSample->origin[1], ( int )pSample->origin[2] );
+			Q_snprintf( textureName, sizeof( textureName ), "%s/c%d_%d_%d.vtf", matDir, (int)pSample->origin[0],
+						(int)pSample->origin[1], (int)pSample->origin[2] );
 			int pathLen = g_pFileSystem->GetLocalPathLen( textureName );
-			if( !pathLen )
+			if ( !pathLen )
 			{
-				Con_Printf( "Error getting pathLength for %s\n", textureName );
-				assert( 0 );
+				AssertMsg( 0, "pathLen for %s is 0", textureName );
+				Warning( "vtex failed to compile cubemap or two or more env_cubemaps are in the same place!\n" );
+				Warning( "\tCannot open %s\n", textureName );
 				continue;
 			}
 			char localPath[1024];
@@ -645,7 +657,7 @@ void R_BuildCubemapSamples( int numIterations )
 
 		Cubemap_CreateDefaultCubemap( mapName, iBSPPack );
 		
-		iBSPPack->WriteBSPFile( mapPath );
+		iBSPPack->WriteBSPFile( localMapPath );
 		iBSPPack->ClearPackFile();
 		FileSystem_UnloadModule( pmodule );
 
@@ -682,6 +694,11 @@ void R_BuildCubemapSamples( int numIterations )
 	if( r_drawtranslucentrenderables )
 	{
 		r_drawtranslucentrenderables->SetValue( bSaveDrawTranslucentRenderables );
+	}
+
+	if ( r_portalsopenall )
+	{
+		r_portalsopenall->SetValue( bSavePortalsOpenAll );
 	}
 
 	building_cubemaps.SetValue( 0 );

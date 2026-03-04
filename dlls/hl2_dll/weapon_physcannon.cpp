@@ -103,19 +103,24 @@ static void TraceCollideAgainstBBox( const CPhysCollide *pCollide, const Vector 
 	}
 }
 
+
+BEGIN_SIMPLE_DATADESC( game_shadowcontrol_params_t )
+
+	DEFINE_FIELD( game_shadowcontrol_params_t, targetPosition,		FIELD_POSITION_VECTOR ),
+	DEFINE_FIELD( game_shadowcontrol_params_t, targetRotation,		FIELD_VECTOR ),
+	DEFINE_FIELD( game_shadowcontrol_params_t, maxSpeed,			FIELD_VECTOR ),
+	DEFINE_FIELD( game_shadowcontrol_params_t, maxAngular,			FIELD_VECTOR ),
+	DEFINE_FIELD( game_shadowcontrol_params_t, dampFactor,			FIELD_FLOAT ),
+	DEFINE_FIELD( game_shadowcontrol_params_t, teleportDistance,	FIELD_FLOAT ),
+
+END_DATADESC()
+
+
 //-----------------------------------------------------------------------------
 
 BEGIN_SIMPLE_DATADESC( CGrabController )
 
-// Silence, classcheck!
-//	DEFINE_EMBEDDED( CGrabController, m_shadow ),
-
-	DEFINE_FIELD( CGrabController, m_shadow.targetPosition,		FIELD_POSITION_VECTOR ),
-	DEFINE_FIELD( CGrabController, m_shadow.targetRotation,		FIELD_VECTOR ),
-	DEFINE_FIELD( CGrabController, m_shadow.maxSpeed,			FIELD_VECTOR ),
-	DEFINE_FIELD( CGrabController, m_shadow.maxAngular,			FIELD_VECTOR ),
-	DEFINE_FIELD( CGrabController, m_shadow.dampFactor,			FIELD_FLOAT ),
-	DEFINE_FIELD( CGrabController, m_shadow.teleportDistance,	FIELD_FLOAT ),
+	DEFINE_EMBEDDED( CGrabController, m_shadow ),
 
 	DEFINE_FIELD( CGrabController, m_timeToArrive,		FIELD_FLOAT ),
 	DEFINE_FIELD( CGrabController, m_errorTime,			FIELD_FLOAT ),
@@ -547,6 +552,7 @@ BEGIN_DATADESC( CWeaponPhysCannon )
 	DEFINE_FIELD( CWeaponPhysCannon, m_flElementDebounce, FIELD_TIME ),
 	DEFINE_FIELD( CWeaponPhysCannon, m_flElementPosition, FIELD_FLOAT ),
 	DEFINE_FIELD( CWeaponPhysCannon, m_flElementDestination, FIELD_FLOAT ),
+	DEFINE_FIELD( CWeaponPhysCannon, m_EffectState, FIELD_INTEGER ),
 
 	DEFINE_FIELD( CWeaponPhysCannon, m_flObjectRadius, FIELD_FLOAT ),
 	DEFINE_AUTO_ARRAY( CWeaponPhysCannon, m_pBeams, FIELD_CLASSPTR ),
@@ -556,8 +562,12 @@ BEGIN_DATADESC( CWeaponPhysCannon )
 	DEFINE_FIELD( CWeaponPhysCannon, m_pBlastSprite, FIELD_CLASSPTR ),
 	DEFINE_SOUNDPATCH( CWeaponPhysCannon, m_sndMotor ),
 
-	// BUGBUG: SAVE THIS PLEASE!
-	//DEFINE_FIELD( CWeaponPhysCannon, m_grabController, FIELD_EMBEDDED ),
+	// UAVXP: Hold grabbed object even after transition or save/load
+	DEFINE_EMBEDDED( CWeaponPhysCannon, m_grabController ),
+
+	// Physptrs can't be inside embedded classes
+	DEFINE_PHYSPTR( CWeaponPhysCannon, m_grabController.m_controller ),
+
 	DEFINE_FIELD( CWeaponPhysCannon, m_attachedAnglesPlayerSpace, FIELD_VECTOR ),
 	DEFINE_FIELD( CWeaponPhysCannon, m_attachedPositionObjectSpace, FIELD_VECTOR ),
 
@@ -590,6 +600,7 @@ CWeaponPhysCannon::CWeaponPhysCannon( void )
 	m_bOpen					= false;
 	m_nChangeState			= ELEMENT_STATE_NONE;
 	m_flCheckSuppressTime	= 0.0f;
+	m_EffectState			= EFFECT_NONE;
 	ClearLaunch();
 }
 
@@ -608,9 +619,11 @@ void CWeaponPhysCannon::Precache( void )
 void CWeaponPhysCannon::OnRestore()
 {
 	BaseClass::OnRestore();
-	if ( m_grabController.m_controller )
+	m_grabController.OnRestore();
+
+	if ( m_EffectState != EFFECT_NONE )
 	{
-		m_grabController.m_controller->SetEventHandler( &m_grabController );
+		DoEffect( m_EffectState, NULL );
 	}
 }
 
@@ -1233,10 +1246,13 @@ void CWeaponPhysCannon::ItemPostFrame()
 
 	//Make the end points flicker as fast as possible
 	//FIXME: Make this a property of the CSprite class!
-	for ( int i = 0; i < 2; i++ )
+	if ( ( m_pEndSprites[0] != NULL ) && ( m_pEndSprites[1] != NULL ) )
 	{
-		m_pEndSprites[i]->SetBrightness( random->RandomInt( 200, 255 ) );
-		m_pEndSprites[i]->SetScale( random->RandomFloat( 0.15, 0.2 ) );
+		for ( int i = 0; i < 2; i++ )
+		{
+			m_pEndSprites[i]->SetBrightness(random->RandomInt(200, 255));
+			m_pEndSprites[i]->SetScale(random->RandomFloat(0.15, 0.2));
+		}
 	}
 }
 
@@ -1570,6 +1586,8 @@ void CWeaponPhysCannon::StartEffects( void )
 void CWeaponPhysCannon::DoEffect( int effectType, Vector *pos )
 {
 	StartEffects();
+
+	m_EffectState = effectType;
 
 	switch( effectType )
 	{

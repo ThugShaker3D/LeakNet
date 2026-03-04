@@ -320,7 +320,7 @@ bool CGameEventManager::SerializeKeyValues( KeyValues* event, bf_write* buf, Gam
 			case 3 : buf->WriteShort( event->GetInt( keyName, 0) ); break;
 			case 4 : buf->WriteByte( event->GetInt( keyName, 0) ); break;
 			case 5 : buf->WriteByte( event->GetInt( keyName, 0) ); break;
-			default: DevMsg(1, "CGameEventManager:: unkown type %i in key '%s'.\n", type, key->GetName() ); break;
+			default: DevMsg(1, "CGameEventManager::SerializeKeyValues: unknown type %i in key '%s'.\n", type, key->GetName() ); break;
 		}
 
 		key = key->GetNextKey();
@@ -373,7 +373,7 @@ KeyValues * CGameEventManager::UnserializeKeyValue(bf_read * buf)
 			case 3 : event->SetInt( keyName, buf->ReadShort() ); break;
 			case 4 : event->SetInt( keyName, buf->ReadByte() ); break;
 			case 5 : event->SetInt( keyName, buf->ReadByte() ); break;
-			default: DevMsg(1, "CGameEventManager:: unkown type %i in key '%s'.\n", type, key->GetName() ); break;
+			default: DevMsg(1, "CGameEventManager::UnserializeKeyValue: unknown type %i in key '%s'.\n", type, key->GetName() ); break;
 
 		}
 
@@ -569,7 +569,7 @@ bool CGameEventManager::RegisterEvent( KeyValues * event)
 		if ( i == MAX_DATA_TYPES )
 		{
 			et->keys->SetInt( keyName, 0 );	// string type
-			DevMsg(1, "CGameEventManager:: unkown type '%s' in key '%s'.\n", type, subkey->GetName() );
+			DevMsg(1, "CGameEventManager::RegisterEvent: unknown type '%s' in key '%s'.\n", type, subkey->GetName() );
 		}
 		
 		subkey = subkey->GetNextKey();
