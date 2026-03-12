@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright ï¿½ 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: Implements a sphere helper for entities that have a radius of effect.
 //			Renders only when the parent entity is selected.
@@ -403,35 +403,52 @@ void CMapSphere::Render2D(CRender2D *pRender)
 //-----------------------------------------------------------------------------
 void CMapSphere::Render3D(CRender3D *pRender)
 {
-	if (Parent->IsSelected() && (m_flRadius != 0))
+	// Check if we or our parent entity are selected.
+	SelectionState_t eParentState = SELECT_NONE;
+	CMapClass *pParent = GetParent();
+	if (pParent)
 	{
-		pRender->RenderWireframeSphere(m_Origin, m_flRadius, 12, 12, 255, 255, 0);
-
-//		MaterialSystemInterface()->PopMatrix();
-
-		//
-		// Render the center handle.
-		//
-//		pRender->SetRenderMode(RENDER_MODE_DEFAULT);
-//		pRender->SetRenderMode(RENDER_MODE_SELECTION_OVERLAY);
-
-//		Vector2D vecScreen;
-//		unsigned char colorHandle[] = { 255, 255, 255, 255 };
-//		IMesh *pMesh = MaterialSystemInterface()->GetDynamicMesh();
-
-//		Vector Point = m_Origin;
-
-//		matrix4_t inv;
-//		memcpy(&inv, &ViewMatrix, 16 * sizeof(float) );
-//		MatrixInvert( inv );
-//		MatrixMultiplyPoint(ViewPos, Point, ViewMatrix);
-//
-//		if (ViewPos[2] < 0)
-//		{
-//			pRender->WorldToScreen(vecScreen, Point);
-//			RenderHandle(pRender, pMesh, vecScreen, colorHandle);
-//		}
+		eParentState = pParent->GetSelectionState();
 	}
+
+	if (GetSelectionState() == SELECT_NONE && eParentState == SELECT_NONE)
+	{
+		return;
+	}
+
+	if (m_flRadius <= 0.0f)
+	{
+		return;
+	}
+
+	Vector vecOrigin;
+	GetOrigin(vecOrigin);
+
+	// Default to a bright Yellow
+	unsigned char r = 255;
+	unsigned char g = 255;
+	unsigned char b = 0;
+
+	// Inherit the color of the parent entity (e.g. green for triggers, blue for certain ents)
+	if (pParent)
+	{
+		color32 parentColor = pParent->GetRenderColor();
+		// Brighten the color up so it pops nicely against dark maps
+		r = min(parentColor.r + 50, 255);
+		g = min(parentColor.g + 50, 255);
+		b = min(parentColor.b + 50, 255);
+	}
+
+	// Force Wireframe mode just in case
+	RenderMode_t oldMode = pRender->GetCurrentRenderMode();
+	pRender->SetRenderMode(RENDER_MODE_WIREFRAME);
+
+	pRender->BeginRenderHitTarget(this);
+	
+	pRender->RenderWireframeSphere(vecOrigin, m_flRadius, 16, 16, r, g, b);
+	
+	pRender->EndRenderHitTarget();
+
+	// Restore render mode
+	pRender->SetRenderMode(oldMode);
 }
-
-
