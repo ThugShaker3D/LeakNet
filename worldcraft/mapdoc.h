@@ -344,8 +344,8 @@ class CMapDoc : public CDocument
 		//
 		// List of VisGroups.
 		//
-		CVisGroup *VisGroups_AddGroup(CVisGroup *pGroup);
 		CVisGroup *VisGroups_AddGroup(LPCTSTR pszName);
+	    CVisGroup *VisGroups_AddGroup(CVisGroup *pGroup);
 		static BOOL VisGroups_CheckForGroupCallback(CMapClass *pObject, CVisGroup *pGroup);
 		int VisGroups_GetCount(void);
 		POSITION VisGroups_GetHeadPosition(void);
