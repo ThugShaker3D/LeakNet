@@ -733,8 +733,11 @@ bool CMapDoc::CheckEasterEgg(const char* pszClassName)
 {
 	if (pszClassName && !_stricmp(pszClassName, "filipkos"))
 	{
-		CSecretCreditsDlg dlg;
+		::ReleaseCapture();
+
+		CSecretCreditsDlg dlg; 
 		dlg.DoModal();
+		
 		return true; // Egg triggered
 	}
 	return false;
@@ -1533,226 +1536,329 @@ ChunkFileResult_t CMapDoc::LoadWorldCallback(CChunkFile *pFile, CMapDoc *pDoc)
 }
 
 // ---------------------------------------------------------------------------
-// Hierarchical Auto-VisGroups (Correct Order)
+// Hierarchical Auto-VisGroups
 // ---------------------------------------------------------------------------
 
-// 1. Enums FIRST
-enum AutoVisParent
-{
-	AVP_NONE = 0,
-	AVP_WORLD_DETAILS,
-	AVP_ENTITIES,
-	AVP_TOOL_BRUSHES,
-	AVP_CUSTOM 
+// Enums
+enum AutoVisParent { 
+	AVP_NONE = 0, 
+	AVP_WORLD_GEO, 
+	AVP_WORLD_DETAIL, 
+	AVP_ENTITIES, 
+	AVP_TOOL_BRUSHES 
 };
 
-enum AutoVisChild
-{
+enum AutoVisChild {
 	AVC_NONE = 0,
-	// World Details
-	AVC_FUNC_DETAIL,
-	AVC_PROPS,
-	AVC_WATER,
-	AVC_DISPLACEMENTS,
+
+	AVC_SKYBOX, AVC_NODRAW, AVC_WATER, AVC_DISPLACEMENTS,
 	
-	// Entities
-	AVC_POINT_ENTITIES,
-	AVC_BRUSH_ENTITIES,
-	AVC_LIGHTS,
-	AVC_NPC, 
-
-	// Tool Brushes
-	AVC_CLIP,
-	AVC_TRIGGER,
-	AVC_SKYBOX,
-	AVC_NODRAW,
-	AVC_HINT,
-	AVC_SKIP,
-	AVC_ORIGIN,
-	AVC_AREAPORTAL,
-	AVC_OCCLUDER,
-	AVC_FOG
+	AVC_FUNC_DETAIL, AVC_PROPS,
+	
+	AVC_POINT_ENTS, AVC_BRUSH_ENTS, AVC_LIGHTS, AVC_NPC,
+	
+	AVC_CLIP, AVC_TRIGGER, AVC_HINT, AVC_SKIP, AVC_ORIGIN, 
+	AVC_AREAPORTAL, AVC_OCCLUDER, AVC_FOG,
+	AVC_BLOCK_LIGHT, AVC_BLOCK_LOS, AVC_INVISIBLE
 };
 
-// 2. Struct Definitions
-struct AutoGroupDef
-{
-	AutoVisChild childType;
-	AutoVisParent parentType;
-	const char* name;
+// Configuration Struct & Table
+struct AutoGroupDef { 
+	AutoVisChild childType; 
+	AutoVisParent parentType; 
+	const char* name; 
 };
 
-// 3. Configuration Table
 static const AutoGroupDef g_AutoGroups[] = 
 {
-	{ AVC_FUNC_DETAIL,    AVP_WORLD_DETAILS, "Func Detail" },
-	{ AVC_PROPS,          AVP_WORLD_DETAILS, "Props" },
-	{ AVC_WATER,          AVP_WORLD_DETAILS, "Water" },
-	{ AVC_DISPLACEMENTS,  AVP_WORLD_DETAILS, "Displacements" },
+	// World Geometry
+	{ AVC_SKYBOX,         AVP_WORLD_GEO,    "Sky" },
+	{ AVC_NODRAW,         AVP_WORLD_GEO,    "Nodraw" },
+	{ AVC_WATER,          AVP_WORLD_GEO,    "Water" },
+	{ AVC_DISPLACEMENTS,  AVP_WORLD_GEO,    "Displacements" },
 
-	{ AVC_POINT_ENTITIES, AVP_ENTITIES, "Point Entities" },
-	{ AVC_BRUSH_ENTITIES, AVP_ENTITIES, "Brush Entities" },
-	{ AVC_LIGHTS,         AVP_ENTITIES, "Lights" },
-	{ AVC_NPC,            AVP_ENTITIES, "NPCs" },
+	// World Detail
+	{ AVC_FUNC_DETAIL,    AVP_WORLD_DETAIL, "Func Detail" },
+	{ AVC_PROPS,          AVP_WORLD_DETAIL, "Props" },
 
-	{ AVC_CLIP,           AVP_TOOL_BRUSHES, "Tool Clip" },
-	{ AVC_TRIGGER,        AVP_TOOL_BRUSHES, "Tool Trigger" },
-	{ AVC_SKYBOX,         AVP_TOOL_BRUSHES, "Tool Skybox" },
-	{ AVC_NODRAW,         AVP_TOOL_BRUSHES, "Tool Nodraw" },
-	{ AVC_HINT,           AVP_TOOL_BRUSHES, "Tool Hint" },
-	{ AVC_SKIP,           AVP_TOOL_BRUSHES, "Tool Skip" },
-	{ AVC_ORIGIN,         AVP_TOOL_BRUSHES, "Tool Origin" },
-	{ AVC_AREAPORTAL,     AVP_TOOL_BRUSHES, "Tool Areaportal" },
-	{ AVC_OCCLUDER,       AVP_TOOL_BRUSHES, "Tool Occluder" },
-	{ AVC_FOG,            AVP_TOOL_BRUSHES, "Tool Fog" },
+	// Entities
+	{ AVC_POINT_ENTS,     AVP_ENTITIES,     "Point Entities" },
+	{ AVC_BRUSH_ENTS,     AVP_ENTITIES,     "Brush Entities" },
+	{ AVC_LIGHTS,         AVP_ENTITIES,     "Lights" },
+	{ AVC_NPC,            AVP_ENTITIES,     "NPCs" },
+
+	// Tool Brushes
+	{ AVC_CLIP,           AVP_TOOL_BRUSHES, "Clip" },
+	{ AVC_TRIGGER,        AVP_TOOL_BRUSHES, "Trigger" },
+	{ AVC_HINT,           AVP_TOOL_BRUSHES, "Hint" },
+	{ AVC_SKIP,           AVP_TOOL_BRUSHES, "Skip" },
+	{ AVC_ORIGIN,         AVP_TOOL_BRUSHES, "Origin" },
+	{ AVC_AREAPORTAL,     AVP_TOOL_BRUSHES, "Areaportal" },
+	{ AVC_OCCLUDER,       AVP_TOOL_BRUSHES, "Occluder" },
+	{ AVC_FOG,            AVP_TOOL_BRUSHES, "Fog" },
+	{ AVC_BLOCK_LIGHT,    AVP_TOOL_BRUSHES, "Block Light" },
+	{ AVC_BLOCK_LOS,      AVP_TOOL_BRUSHES, "Block LOS" },
+	{ AVC_INVISIBLE,      AVP_TOOL_BRUSHES, "Invisible" },
 };
 
-// 4. Helper Function (Uses Enums, so must be below them)
+// Helper Function (Classifier)
 static AutoVisChild GetAutoVisTypeForObject(CMapClass *pObject)
 {
-	// Check Entities
+	// ENTITIES
 	CMapEntity *pEnt = dynamic_cast<CMapEntity*>(pObject);
 	if (pEnt)
 	{
-		const char *pClassName = pEnt->GetClassName();
-		if (!pClassName) return AVC_POINT_ENTITIES;
+		const char *pCls = pEnt->GetClassName();
+		if (!pCls) return AVC_POINT_ENTS;
 
-		if (!_stricmp(pClassName, "func_detail")) return AVC_FUNC_DETAIL;
-		if (!_strnicmp(pClassName, "prop_", 5)) return AVC_PROPS;
-		if (!_strnicmp(pClassName, "light", 5) || !_stricmp(pClassName, "env_sun")) return AVC_LIGHTS;
-		if (!_strnicmp(pClassName, "npc_", 4)) return AVC_NPC;
+		if (!_stricmp(pCls, "func_detail")) return AVC_FUNC_DETAIL;
+		if (!_strnicmp(pCls, "prop_", 5)) return AVC_PROPS;
+		if (!_strnicmp(pCls, "light", 5) || !_stricmp(pCls, "env_sun")) return AVC_LIGHTS;
+		if (!_strnicmp(pCls, "npc_", 4) || !_strnicmp(pCls, "monster_", 8)) return AVC_NPC;
 
-		if (pEnt->IsPlaceholder()) return AVC_POINT_ENTITIES;
-		else return AVC_BRUSH_ENTITIES;
+		if (pEnt->IsPlaceholder()) return AVC_POINT_ENTS;
+		return AVC_BRUSH_ENTS;
 	}
 
-	// Check Solids
+	// SOLIDS
 	CMapSolid *pSolid = dynamic_cast<CMapSolid*>(pObject);
 	if (pSolid)
 	{
 		if (pSolid->HasDisp()) return AVC_DISPLACEMENTS;
 
-		bool bHasSky = false, bHasClip = false, bHasTrigger = false;
-		bool bHasOrigin = false, bHasSkip = false, bHasHint = false;
-		bool bHasAreaportal = false, bHasOccluder = false, bHasFog = false;
-		bool bHasWater = false;
+		bool bSky=0, bClip=0, bTrig=0, bOrigin=0, bSkip=0, bHint=0, 
+			 bArea=0, bOcc=0, bFog=0, bWater=0, 
+			 bBlockLight=0, bBlockLOS=0, bInvisible=0;
 		int nNodrawCount = 0;
-		int nFaceCount = pSolid->GetFaceCount();
+		int nFaces = pSolid->GetFaceCount();
 
-		for (int i = 0; i < nFaceCount; i++)
+		for (int i=0; i<nFaces; i++)
 		{
-			CMapFace *pFace = pSolid->GetFace(i);
-			const char *tex = pFace->texture.texture;
+			const char *tex = pSolid->GetFace(i)->texture.texture;
 			if (!tex) continue;
-
-			char szTex[260];
-			strncpy(szTex, tex, 260); szTex[259]=0;
-			_strlwr(szTex);
-
-			if (strstr(szTex, "toolsskybox")) bHasSky = true;
-			else if (strstr(szTex, "toolsclip")) bHasClip = true;
-			else if (strstr(szTex, "toolstrigger")) bHasTrigger = true;
-			else if (strstr(szTex, "toolsorigin")) bHasOrigin = true;
-			else if (strstr(szTex, "toolsskip")) bHasSkip = true;
-			else if (strstr(szTex, "toolshint")) bHasHint = true;
-			else if (strstr(szTex, "toolsareaportal")) bHasAreaportal = true;
-			else if (strstr(szTex, "toolsoccluder")) bHasOccluder = true;
-			else if (strstr(szTex, "toolsfog")) bHasFog = true;
-			else if (strstr(szTex, "water") || strstr(szTex, "sludge") || strstr(szTex, "slime")) bHasWater = true;
 			
-			if (strstr(szTex, "toolsnodraw")) nNodrawCount++;
+			char sz[260];
+			strncpy(sz, tex, 260); sz[259]=0;
+			_strlwr(sz);
+
+			// Tool Checks
+			if (strstr(sz, "toolsskybox")) bSky=1; 
+			else if (strstr(sz, "toolsclip") || strstr(sz, "playerclip") || strstr(sz, "npcclip")) bClip=1;
+			else if (strstr(sz, "toolstrigger")) bTrig=1;
+			else if (strstr(sz, "toolsorigin")) bOrigin=1;
+			else if (strstr(sz, "toolsskip")) bSkip=1;
+			else if (strstr(sz, "toolshint")) bHint=1;
+			else if (strstr(sz, "toolsareaportal")) bArea=1;
+			else if (strstr(sz, "toolsoccluder")) bOcc=1;
+			else if (strstr(sz, "toolsfog")) bFog=1;
+			
+			else if (strstr(sz, "blocklight")) bBlockLight=1;
+			else if (strstr(sz, "block_los")) bBlockLOS=1;
+			else if (strstr(sz, "toolsinvisible")) bInvisible=1;
+
+			else if (strstr(sz, "water") || strstr(sz, "sludge") || strstr(sz, "slime")) bWater=1;
+
+			if (strstr(sz, "toolsnodraw")) nNodrawCount++;
 		}
 
-		if (bHasAreaportal) return AVC_AREAPORTAL;
-		if (bHasOccluder) return AVC_OCCLUDER;
-		if (bHasOrigin) return AVC_ORIGIN;
-		if (bHasSky) return AVC_SKYBOX;
-		if (bHasFog) return AVC_FOG;
-		if (bHasHint) return AVC_HINT;
-		if (bHasSkip) return AVC_SKIP;
-		if (bHasClip) return AVC_CLIP;
-		if (bHasTrigger) return AVC_TRIGGER;
-		if (bHasWater) return AVC_WATER;
-		if (nFaceCount > 0 && nFaceCount == nNodrawCount) return AVC_NODRAW;
+		// Priority Matrix
+		if (bArea) return AVC_AREAPORTAL;
+		if (bOcc) return AVC_OCCLUDER;
+		if (bOrigin) return AVC_ORIGIN;
+		
+		if (bHint) return AVC_HINT;
+		if (bSkip) return AVC_SKIP;
+
+		if (bBlockLight) return AVC_BLOCK_LIGHT;
+		if (bBlockLOS) return AVC_BLOCK_LOS;
+		if (bInvisible) return AVC_INVISIBLE;
+		if (bClip) return AVC_CLIP;
+		if (bFog) return AVC_FOG;
+
+		if (bSky) return AVC_SKYBOX;
+		if (bTrig) return AVC_TRIGGER;
+		
+		if (bWater) return AVC_WATER;
+		
+		if (nFaces > 0 && nFaces == nNodrawCount) return AVC_NODRAW;
 	}
 
-	return AVC_NONE; 
+	return AVC_NONE;
 }
 
-// 5. Main Function (Uses Table and Helper)
+// Single Object Check
+void CMapDoc::CheckAutoVisGroup(CMapClass *pObject)
+{
+	if (!pObject || pObject->IsTemporary()) return;
+	
+	CVisGroup *pCurrent = pObject->GetVisGroup();
+	if (pCurrent && !pCurrent->IsAuto()) return;
+
+	AutoVisChild type = GetAutoVisTypeForObject(pObject);
+	
+	if (type == AVC_NONE)
+	{
+		if (pCurrent && pCurrent->IsAuto()) 
+		{
+			// Find "World Geometry" parent
+			POSITION pos = VisGroups_GetHeadPosition();
+			while(pos) {
+				CVisGroup* p = VisGroups_GetNext(pos);
+				if (!_stricmp(p->GetName(), "World Geometry")) {
+					pObject->SetVisGroup(p);
+					return;
+				}
+			}
+			pObject->SetVisGroup(NULL);
+		}
+		return;
+	}
+
+	const char* pName = NULL;
+	int nCount = sizeof(g_AutoGroups)/sizeof(g_AutoGroups[0]);
+	for (int i=0; i < nCount; i++) {
+		if (g_AutoGroups[i].childType == type) {
+			pName = g_AutoGroups[i].name;
+			break;
+		}
+	}
+	if (!pName) return;
+
+	CVisGroup *pTargetGroup = NULL;
+	POSITION pos = VisGroups_GetHeadPosition();
+	while(pos) {
+		CVisGroup *pCheck = VisGroups_GetNext(pos);
+		if (!_stricmp(pCheck->GetName(), pName) && pCheck->IsAuto()) {
+			pTargetGroup = pCheck;
+			break;
+		}
+	}
+
+	if (pTargetGroup && pTargetGroup != pCurrent)
+	{
+		pObject->SetVisGroup(pTargetGroup);
+	}
+}
+
+// Main Update
 void CMapDoc::UpdateAutoVisGroups(void)
 {
-	// Setup Parent Groups
-	CVisGroup *pParentGroups[5] = { NULL };
-	const char* pParentNames[] = { NULL, "World Details", "Entities", "Tool Brushes", NULL };
+	// Setup Parents
+	// Indexes: 1=WorldGeo, 2=Detail, 3=Entities, 4=Tools
+	CVisGroup *pParentPtrs[5];
+	memset(pParentPtrs, 0, sizeof(pParentPtrs));
+	
+	const char* pParentNames[] = { NULL, "World Geometry", "World Detail", "Entities", "Tool Brushes" };
 
-	for (int i = 1; i <= 3; i++)
+	// Ensure Parents exist
+	for (int i=1; i<=4; i++)
 	{
-		POSITION groupPos = VisGroups_GetHeadPosition();
-		while (groupPos)
-		{
-			CVisGroup *pCheck = VisGroups_GetNext(groupPos);
-			if (!_stricmp(pCheck->GetName(), pParentNames[i]))
+		const char* name = pParentNames[i];
+		CVisGroup* pFound = NULL;
+
+		// Search
+		POSITION pos = VisGroups_GetHeadPosition();
+		while(pos) {
+			CVisGroup* pCheck = VisGroups_GetNext(pos);
+			if (!_stricmp(pCheck->GetName(), name)) { pFound = pCheck; break; }
+		}
+
+		if (!pFound) {
+			CVisGroup* pNew = VisGroups_AddGroup(name);
+			if (pNew)
 			{
-				pParentGroups[i] = pCheck;
-				break;
+				pNew->SetVisible(true);
+				pNew->SetAuto(true);
+				pFound = pNew;
 			}
 		}
-		if (!pParentGroups[i])
-		{
-			pParentGroups[i] = VisGroups_AddGroup(pParentNames[i]);
-			pParentGroups[i]->SetVisible(true);
-		}
-	}
-
-	// Setup Child Groups
-	CVisGroup *pChildGroups[30] = { NULL }; 
-
-	for (int i = 0; i < sizeof(g_AutoGroups)/sizeof(g_AutoGroups[0]); i++)
-	{
-		AutoVisChild childType = g_AutoGroups[i].childType;
-		AutoVisParent parentType = g_AutoGroups[i].parentType;
-		const char* name = g_AutoGroups[i].name;
-
-		POSITION groupPos = VisGroups_GetHeadPosition();
-		while (groupPos)
-		{
-			CVisGroup *pCheck = VisGroups_GetNext(groupPos);
-			if (!_stricmp(pCheck->GetName(), name))
-			{
-				pChildGroups[childType] = pCheck;
-				break;
-			}
-		}
-		if (!pChildGroups[childType])
-		{
-			pChildGroups[childType] = VisGroups_AddGroup(name);
-			pChildGroups[childType]->SetVisible(true);
+		else { 
+			pFound->SetAuto(true); 
 		}
 		
-		// Link to Parent
-		if (pChildGroups[childType] && pParentGroups[parentType])
-		{
-			if (pChildGroups[childType]->GetParent() == NULL)
-			{
-				pChildGroups[childType]->SetParent(pParentGroups[parentType]);
-			}
-		}
+		pParentPtrs[i] = pFound;
 	}
 
-	// Sort Objects
+	// Scan Object Types First
+	bool bNeedGroup[30];
+	memset(bNeedGroup, 0, sizeof(bNeedGroup));
+	
 	EnumChildrenPos_t pos;
 	CMapClass *pChild = m_pWorld->GetFirstDescendent(pos);
 	while (pChild)
 	{
-		// Only sort items not already in a group
-		if (pChild->GetVisGroup() == NULL && !pChild->IsTemporary())
+		if (pChild->GetVisGroup() == NULL || pChild->GetVisGroup()->IsAuto())
 		{
 			AutoVisChild type = GetAutoVisTypeForObject(pChild);
-			if (type != AVC_NONE && pChildGroups[type])
-			{
-				pChild->SetVisGroup(pChildGroups[type]);
+			if (type != AVC_NONE && type < 30) bNeedGroup[type] = true;
+		}
+		pChild = m_pWorld->GetNextDescendent(pos);
+	}
+
+	// Create Children
+	int nGroupCount = sizeof(g_AutoGroups) / sizeof(g_AutoGroups[0]);
+
+	for (int i = 0; i < nGroupCount; i++)
+	{
+		AutoVisChild childType = g_AutoGroups[i].childType;
+		if (!bNeedGroup[childType]) continue;
+
+		AutoVisParent parentType = g_AutoGroups[i].parentType;
+		const char* name = g_AutoGroups[i].name;
+
+		CVisGroup* pChildGroup = NULL;
+		
+		// Find
+		POSITION pPos = VisGroups_GetHeadPosition();
+		while(pPos) {
+			CVisGroup* pCheck = VisGroups_GetNext(pPos);
+			if (!_stricmp(pCheck->GetName(), name)) { pChildGroup = pCheck; break; }
+		}
+		
+		// Create
+		if (!pChildGroup)
+		{
+			CVisGroup* pNew = VisGroups_AddGroup(name);
+			if (pNew) {
+				pNew->SetVisible(true);
+				pChildGroup = pNew;
 			}
+		}
+		
+		if (pChildGroup)
+		{
+			pChildGroup->SetAuto(true);
+		
+			// Link to Parent if valid
+			if (parentType != AVP_NONE && parentType < 5)
+			{
+				CVisGroup* pParent = pParentPtrs[parentType];
+				if (pParent && pChildGroup->GetParent() == NULL)
+				{
+					pChildGroup->SetParent(pParent);
+				}
+			}
+		}
+	}
+
+	// Assign Objects
+	pChild = m_pWorld->GetFirstDescendent(pos);
+	while (pChild)
+	{
+		CheckAutoVisGroup(pChild);
+		pChild = m_pWorld->GetNextDescendent(pos);
+	}
+	
+	// Loose Brushes = World Geometry
+	pChild = m_pWorld->GetFirstDescendent(pos);
+	CVisGroup* pWorldGeo = pParentPtrs[AVP_WORLD_GEO];
+	
+	while (pChild)
+	{
+		if (pChild->GetVisGroup() == NULL && dynamic_cast<CMapSolid*>(pChild))
+		{
+			if (!pChild->IsTemporary() && pWorldGeo)
+				pChild->SetVisGroup(pWorldGeo);
 		}
 		pChild = m_pWorld->GetNextDescendent(pos);
 	}
