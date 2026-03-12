@@ -653,6 +653,11 @@ void CMapSolid::DoTransform(Box3D *t)
 	{
 		CMapFace &curface = Faces[i];
 
+		// Sanitize Texture Scales before doing math
+		// If scale is 0 or extremely close to it, reset to default to prevent crash
+		if (fabs(curface.texture.scale[0]) < 0.0001f) curface.texture.scale[0] = 0.25f;
+		if (fabs(curface.texture.scale[1]) < 0.0001f) curface.texture.scale[1] = 0.25f;
+
 		//
 		// Offset texture coordinates if we're moving and texture locking.
 		//
@@ -671,8 +676,6 @@ void CMapSolid::DoTransform(Box3D *t)
 
 		//
 		// Transform the face points.
-		// UNDONE: Recreate the face points based on the new plane points instead of this. Do this
-		//		   for all the transformation functions.
 		//
 		for (int j = 0; j < curface.nPoints; j++)
 		{
@@ -687,8 +690,7 @@ void CMapSolid::DoTransform(Box3D *t)
 		if (t->IsRotating())
 		{
 			//
-			// If we are rotating and texture locking, rotate the texture axes and
-			// update the U/V shifts.
+			// If we are rotating and texture locking...
 			//
 			if (Options.IsLockingTextures())
 			{
@@ -696,8 +698,7 @@ void CMapSolid::DoTransform(Box3D *t)
 				Vector SaveOrg = t->stat.rotate_org;
 				ZeroVector(t->stat.rotate_org);
 
-				// Rotate the U/V axes to keep them oriented the same relative
-				// to this face.
+				// Rotate the U/V axes to keep them oriented the same relative to this face.
 				t->TranslatePoint(curface.texture.UAxis.AsVector3D());
 				t->TranslatePoint(curface.texture.VAxis.AsVector3D());
 
@@ -709,13 +710,21 @@ void CMapSolid::DoTransform(Box3D *t)
 				ZeroVector(Shift);
 				t->TranslatePoint(Shift);
 
-				curface.texture.UAxis[3] -= DotProduct(Shift, curface.texture.UAxis.AsVector3D()) / curface.texture.scale[0];
-				curface.texture.VAxis[3] -= DotProduct(Shift, curface.texture.VAxis.AsVector3D()) / curface.texture.scale[1];
+				// Safety checks on division were missing here
+				float uScale = curface.texture.scale[0];
+				float vScale = curface.texture.scale[1];
+				
+				// Calculate Shifts safely
+				float uDot = DotProduct(Shift, curface.texture.UAxis.AsVector3D());
+				float vDot = DotProduct(Shift, curface.texture.VAxis.AsVector3D());
+
+				curface.texture.UAxis[3] -= uDot / uScale;
+				curface.texture.VAxis[3] -= vDot / vScale;
+
 				curface.NormalizeTextureShifts();
 			}
 			//
-			// If we are not texture locking, recalculate the texture axes based on current
-			// texture alignment setting. This prevents the axes from becoming normal to the face.
+			// If not texture locking, reset axes based on alignment settings
 			//
 			else
 			{
