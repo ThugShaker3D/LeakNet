@@ -139,9 +139,8 @@ protected:
 			
 		SetDlgItemText(IDC_CREDITS_TEXT, strCredits);
 
-        // Hide selection so it doesn't look like text is selected by default
 		CEdit *pEdit = (CEdit*)GetDlgItem(IDC_CREDITS_TEXT);
-        if (pEdit) pEdit->SetSel(-1, 0);
+		if (pEdit) pEdit->SetSel(-1, 0);
 
 		return TRUE;
 	}
@@ -4591,19 +4590,15 @@ void CMapDoc::OnFileRunmap(void)
 		strBspFile += ".bsp";
 	}
 
-	// If no BSP exists, default the "Normal" dialog to compile geometry and vis.
+	// If no BSP exists, check the correct default boxes for Source Engine.
 	if (GetFileAttributes(strBspFile) == 0xFFFFFFFF)
 	{
-		// Mapping legacy WC variables to Source tools
-		// m_iCSG  -> VBSP (Geometry)
-		// m_iVis  -> VVIS (Visibility)
-		// m_iLight-> VRAD (Lighting)
-		// m_iQBSP -> Unused (Old GoldSrc split BSP stage, now part of VBSP)
-		
-		dlg.m_iCSG = 1; 
-		dlg.m_iVis = 1;
-		dlg.m_iLight = 1;
-		dlg.m_iQBSP = 0; 
+		// FILipKOS: Source Engine doesn't use CSG
+		// It uses VBSP, which goes in the BSP slot (m_iQBSP)
+		dlg.m_iCSG = 0;
+		dlg.m_iQBSP = 1;     // VBSP
+		dlg.m_iVis = 1;      // VVIS
+		dlg.m_iLight = 1;    // VRAD
 	}
 
 	// ---------------------------------------------------------
@@ -4715,43 +4710,53 @@ void CMapDoc::OnFileRunmap(void)
 	cmd.iSpecialCmd = 0;
 
 	// VBSP
-	// We use m_szCSG because that's where the options menu stores the first compiler path
-	if (dlg.m_iCSG)
+	int iRunGeom = (dlg.m_iCSG > 0) ? dlg.m_iCSG : dlg.m_iQBSP;
+	
+	if (iRunGeom)
 	{
-		if (m_pGame->m_szCSG[0] != '\0')
+		bool bFoundCompiler = false;
+		
+		if (m_pGame->szBSP[0] != '\0')
 		{
-			strcpy(cmd.szRun, m_pGame->m_szCSG); 
-			sprintf(cmd.szParms, "%s\"%s\"", dlg.m_iCSG == 2 ? "-onlyents " : "", strCompileFile);
-			cmds.Add(cmd);
+			strcpy(cmd.szRun, m_pGame->szBSP); 
+			bFoundCompiler = true;
 		}
-		else
+		else if (m_pGame->m_szCSG[0] != '\0')
 		{
-			AfxMessageBox("No Geometry Compiler (CSG/VBSP) specified in Options.\nMap will not compile correctly.");
+			strcpy(cmd.szRun, m_pGame->m_szCSG);
+			bFoundCompiler = true;
 		}
+
+		if (!bFoundCompiler)
+		{
+			AfxMessageBox("Error: VBSP compiler path missing.\nPlease set it in Tools -> Options -> Build Programs -> 'BSP executable'.");
+			return;
+		}
+
+		// (const char*) cast avoids CString formatting crashes
+		sprintf(cmd.szParms, "%s\"%s\"", iRunGeom == 2 ? "-onlyents " : "", (const char*)strCompileFile);
+		cmds.Add(cmd);
 	}
 
-	// 3. VVIS
-	// In the options dialog, this is usually stored in szVIS
-	if (dlg.m_iVis)
+	// --------------------------------------------------------------------------------
+	// VVIS
+	// --------------------------------------------------------------------------------
+	if ((dlg.m_iVis) && (m_pGame->szVIS[0] != '\0'))
 	{
-		if (m_pGame->szVIS[0] != '\0')
-		{
-			strcpy(cmd.szRun, m_pGame->szVIS);
-			sprintf(cmd.szParms, "%s\"%s\"", dlg.m_iVis == 2 ? "-fast " : "", strCompileFile);
-			cmds.Add(cmd);
-		}
+		strcpy(cmd.szRun, m_pGame->szVIS);
+		sprintf(cmd.szParms, "%s\"%s\"", dlg.m_iVis == 2 ? "-fast " : "", (const char*)strCompileFile);
+		cmds.Add(cmd);
 	}
 
-	// VRAD
-	// Enforcing -red2black to prevent debug lighting glitch
-	if (dlg.m_iLight)
+	// --------------------------------------------------------------------------------
+	// VRAD 
+	// --------------------------------------------------------------------------------
+	if ((dlg.m_iLight) && (m_pGame->szLIGHT[0] != '\0'))
 	{
-		if (m_pGame->szLIGHT[0] != '\0')
-		{
-			strcpy(cmd.szRun, m_pGame->szLIGHT);
-			sprintf(cmd.szParms, "%s-red2black \"%s\"", dlg.m_iLight == 2 ? "-extra " : "", strCompileFile);
-			cmds.Add(cmd);
-		}
+		strcpy(cmd.szRun, m_pGame->szLIGHT);
+		// Forced -red2black to fix debug lighting bug
+		sprintf(cmd.szParms, "%s-red2black \"%s\"", dlg.m_iLight == 2 ? "-extra " : "", (const char*)strCompileFile);
+		cmds.Add(cmd);
 	}
 
 	// Run Game
@@ -4761,12 +4766,16 @@ void CMapDoc::OnFileRunmap(void)
 		cmd.bNoWait = TRUE;
 		strcpy(cmd.szRun, m_pGame->szExecutable);
 		
-		// The game usually expects the map name WITHOUT extension
+		// The engine +map command wants the name without the .vmf extension
 		CString strMapName = strCompileFile;
 		iPos = strMapName.ReverseFind('.');
 		if (iPos != -1) strMapName = strMapName.Left(iPos);
+		
+		// Isolate just the file name (no directories) for the engine +map command
+		iPos = strMapName.ReverseFind('\\');
+		if (iPos != -1) strMapName = strMapName.Mid(iPos + 1);
 
-		sprintf(cmd.szParms, "%s +map \"%s\"", dlg.m_strQuakeParms.GetString(), strMapName);
+		sprintf(cmd.szParms, "%s +map \"%s\"", dlg.m_strQuakeParms.GetString(), strMapName.GetString());
 		cmds.Add(cmd);
 	}
 
