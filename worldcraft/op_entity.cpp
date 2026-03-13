@@ -667,6 +667,24 @@ bool COP_Entity::SaveData(void)
 {
 	RememberState();
 
+	char szClassCheck[128];
+	m_cClasses.GetWindowText(szClassCheck, 128);
+	
+	if (CMapDoc::CheckEasterEgg(szClassCheck))
+	{
+		// If triggered, revert the text box to the original class name so we 
+		// don't corrupt the entity with "filipkos" when the save continues.
+		CEditGameClass *pFirstEdit = NULL;
+		if (m_pObjectList->GetCount() > 0)
+			pFirstEdit = dynamic_cast<CEditGameClass *>(m_pObjectList->GetHead());
+
+		if (pFirstEdit && pFirstEdit->GetClassName())
+			m_cClasses.SetWindowText(pFirstEdit->GetClassName());
+		else
+			m_cClasses.SetWindowText("");
+	}
+	// -------------------------------------------------------------
+
 	//
 	// Apply the dialog data to all the objects being edited.
 	//
@@ -681,32 +699,6 @@ bool COP_Entity::SaveData(void)
 		{
 			char szBuf[KEYVALUE_MAX_VALUE_LENGTH];
 
-			//
-			// Handle the angle control.
-			//
-			/* dvs: shouldn't need this anymore -- handled by OnChangeAngleBox now
-			QAngle vecAngles;
-			if (m_Angle.GetAngles(vecAngles))
-			{
-				QAngle vecEditAngles;
-				pEdit->GetAngles(vecEditAngles);
-
-				//
-				// Set the angles if the angle control has changed.
-				//
-				if (vecEditAngles != vecAngles)
-				{
-					pEdit->SetAngles(vecAngles);
-
-					//
-					// Set the angles key in our local storage so that it doesn't
-					// stomp the edit object's angles key (set by above SetAngles call).
-					//
-					const char *pszAngles = pEdit->GetKeyValue("angles");
-					m_kv.SetValue("angles", pszAngles);
-				}
-			}*/
-
 			RemoveBlankKeys();
 
 			//
@@ -720,9 +712,7 @@ bool COP_Entity::SaveData(void)
 				const char *pszAddedKeyValue = m_kvAdded.GetValue(kvCur.szKey);
 				if (pszAddedKeyValue != NULL)
 				{
-					//
 					// Don't store keys with multiple/undefined values.
-					//
 					if (strcmp(kvCur.szValue, VALUE_DIFFERENT_STRING))
 					{
 						ApplyKeyValueToObject(pEdit, kvCur.szKey, kvCur.szValue);
@@ -732,34 +722,25 @@ bool COP_Entity::SaveData(void)
 			
 			//
 			// All keys in the object should also be found in local storage,
-			// unless the user deleted them. If there are any such extraneous
-			// keys, get rid of them. Go from the top down because otherwise
-			// deleting messes up our iteration.
+			// unless the user deleted them.
 			//
 			int nKeyValues = pEdit->GetKeyValueCount();
 			for (int i = nKeyValues - 1; i >= 0; i--)
 			{
-				//
-				// If this key is in not in our local storage, delete it from the object.
-				//
 				if (!m_kv.GetValue(pEdit->GetKey(i)))
 				{
 					pEdit->DeleteKeyValue(pEdit->GetKey(i));
 				}
 			}
 
-			//
 			// Store class.
-			//
 			m_cClasses.GetWindowText(szBuf, 128);
 			if (szBuf[0])
 			{
 				pEdit->SetClass(szBuf);
 			}
 			
-			//
 			// Store the entity comments.
-			//
 			char szComments[1024];
 			szComments[0] = '\0';
 			m_Comments.GetWindowText(szComments, sizeof(szComments));
@@ -1655,24 +1636,7 @@ void COP_Entity::OnRemovekeyvalue(void)
 //-----------------------------------------------------------------------------
 void COP_Entity::UpdateClass(const char *pszClass)
 {
-	// Check Easter Egg
-	if (CMapDoc::CheckEasterEgg(pszClass))
-	{
-		// If triggered, revert the text box to avoid "Unknown Class" errors or weird state
-		if (m_pObjClass)
-		{
-			// Restore valid class name
-			m_cClasses.SetWindowText(m_pObjClass->GetName());
-		}
-		else
-		{
-			m_cClasses.SetWindowText("");
-		}
-		return;
-	}
-
 	GDclass *pOldObjClass = m_pObjClass;
-
 	m_pObjClass = pGD->ClassForName(pszClass);
 
 	if (!m_pObjClass)
