@@ -526,27 +526,27 @@ void Marker3D::OnEscape(void)
 //			point - 
 // Output : Returns true on success, false on failure.
 //-----------------------------------------------------------------------------
-bool Marker3D::OnLMouseDown3D(CMapView3D *pView, UINT nFlags, CPoint point)
+bool Marker3D::OnLMouseDown3D(CMapView3D* pView, UINT nFlags, CPoint point)
 {
 	ULONG ulFace;
-	CMapClass *pObject = pView->NearestObjectAt(point, ulFace);
+	CMapClass* pObject = pView->NearestObjectAt(point, ulFace);
 	if (pObject != NULL)
 	{
-		CMapSolid *pSolid = dynamic_cast <CMapSolid *> (pObject);
+		CMapSolid* pSolid = dynamic_cast <CMapSolid*> (pObject);
 		if (pSolid == NULL)
 		{
 			// Clicked on a point entity - do nothing.
 			return true;
 		}
 
-		CMapDoc *pDoc = pView->GetDocument();
+		CMapDoc* pDoc = pView->GetDocument();
 
 		Vector Start;
 		Vector End;
 		pView->BuildRay(point, Start, End);
 
 		Vector HitPos, HitNormal;
-		CMapFace *pFace = pSolid->GetFace(ulFace);
+		CMapFace* pFace = pSolid->GetFace(ulFace);
 		if (pFace->TraceLine(HitPos, HitNormal, Start, End))
 		{
 			if (GetMainWnd()->m_ObjectBar.IsEntityToolCreatingPrefab())
@@ -557,10 +557,10 @@ bool Marker3D::OnLMouseDown3D(CMapView3D *pView, UINT nFlags, CPoint point)
 				pDoc->Snap(HitPos);
 				GetHistory()->MarkUndoPosition(pDoc->Selection_GetList(), "New Prefab");
 
-				CMapClass *pPrefabObject = GetMainWnd()->m_ObjectBar.BuildPrefabObjectAtPoint(HitPos);
+				CMapClass* pPrefabObject = GetMainWnd()->m_ObjectBar.BuildPrefabObjectAtPoint(HitPos);
 				if (!pPrefabObject) return true;
 
-				CMapWorld *pWorld = pDoc->GetMapWorld();
+				CMapWorld* pWorld = pDoc->GetMapWorld();
 				pDoc->ExpandObjectKeywords(pPrefabObject, pWorld);
 				pDoc->AddObjectToWorld(pPrefabObject);
 				GetHistory()->KeepNew(pPrefabObject);
@@ -585,19 +585,19 @@ bool Marker3D::OnLMouseDown3D(CMapView3D *pView, UINT nFlags, CPoint point)
 				// Entity creation.
 				//
 				GetHistory()->MarkUndoPosition(pDoc->Selection_GetList(), "New Entity");
-				
+
 				const char* pszClass = CObjectBar::GetDefaultEntityClass();
-				
+
 				// pDoc->CreateEntity automatically handles adding it to the world
-				CMapEntity *pEntity = pDoc->CreateEntity(pszClass, HitPos[0], HitPos[1], HitPos[2]);
-				
+				CMapEntity* pEntity = pDoc->CreateEntity(pszClass, HitPos[0], HitPos[1], HitPos[2]);
+
 				if (pEntity != NULL)
 				{
 					// Align the entity on the plane properly
 					pEntity->AlignOnPlane(HitPos, &pFace->plane, (HitNormal[2] > 0.0f) ? CMapEntity::ALIGN_BOTTOM : CMapEntity::ALIGN_TOP);
 					pEntity->CalcBounds(TRUE);
 					pDoc->CheckAutoVisGroup(pEntity); // Sort VisGroup
-					
+
 					pDoc->SetModifiedFlag();
 				}
 				else

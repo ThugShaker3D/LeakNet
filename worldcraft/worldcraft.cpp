@@ -10,7 +10,6 @@
 #include <stdlib.h>
 #include <direct.h>
 #include <mmsystem.h>
-#pragma comment(lib, "winmm.lib")
 #include "BuildNum.h"
 #include "Splash.h"
 #include "Options.h"
@@ -1315,13 +1314,22 @@ int CWorldcraft::Run(void)
 		// Render Logic
 		if (IsActiveApp())
 		{
-			RunFrame();
-
-			Sleep(1); 
+			// Limit to ~250 FPS to prevent the CPU from thermal throttling 
+			// (which causes sudden drops to 30fps after a few seconds of heavy load)
+			DWORD dwTimeNowLoop = timeGetTime();
+			static DWORD dwLastRenderTime = 0;
+			
+			if (dwTimeNowLoop - dwLastRenderTime >= 4) 
+			{
+				RunFrame();
+				dwLastRenderTime = dwTimeNowLoop;
+				
+				Sleep(0); 
+			}
 		}
 		else
 		{
-			Sleep(10); // Sleep if minimized
+			Sleep(10);
 		}
 
 		if (bIdle && !OnIdle(lIdleCount++))

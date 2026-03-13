@@ -2717,10 +2717,8 @@ void CMyEdit::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
 	if (nChar == VK_RETURN) // The 'Enter' key
 	{
-		// Commit the text to the keyvalue
-		m_pParent->OnChangeSmartcontrol(); 
-		
-		return; 
+		m_pParent->SendMessage(WM_COMMAND, MAKEWPARAM(GetDlgCtrlID(), EN_CHANGE), (LPARAM)GetSafeHwnd());
+		return;
 	}
 	else if (nChar == 1) // ctrl+a
 	{
@@ -2743,8 +2741,9 @@ void CMyComboBox::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
 	if (nChar == VK_RETURN) // The 'Enter' key
 	{
-		m_pParent->OnChangeSmartcontrolSel(); 
-		m_pParent->OnChangeSmartcontrol(); 
+		// Safely tell the Parent Window to process combo box changes
+		m_pParent->SendMessage(WM_COMMAND, MAKEWPARAM(GetDlgCtrlID(), CBN_SELCHANGE), (LPARAM)GetSafeHwnd());
+		m_pParent->SendMessage(WM_COMMAND, MAKEWPARAM(GetDlgCtrlID(), CBN_EDITUPDATE), (LPARAM)GetSafeHwnd());
 		return;
 	}
 	else if (nChar == 1) // ctrl+a
@@ -2752,32 +2751,6 @@ void CMyComboBox::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
 		m_pParent->SetNextVar(1);
 	}
 	else if (nChar == 11) // ctrl+q
-	{
-		m_pParent->SetNextVar(-1);
-	}
-	else
-	{
-		CComboBox::OnChar(nChar, nRepCnt, nFlags);
-	}
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: 
-// Input  : nChar - 
-//			nRepCnt - 
-//			nFlags - 
-//-----------------------------------------------------------------------------
-void CMyComboBox::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
-{
-	CComboBox::OnChar(nChar, nRepCnt, nFlags);
-	return;
-
-	if(nChar == 1)	// ctrl+a
-	{
-		m_pParent->SetNextVar(1);
-	}
-	else if(nChar == 11)	// ctrl+q
 	{
 		m_pParent->SetNextVar(-1);
 	}

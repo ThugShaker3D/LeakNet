@@ -13,6 +13,7 @@
 #include "resource.h"
 #include "GroupList.h"
 #include "WorldcraftBar.h"
+#include "afxcmn.h"
 
 
 class CFilterControl : public CWorldcraftBar
@@ -20,38 +21,35 @@ class CFilterControl : public CWorldcraftBar
 public:
 	CFilterControl() : CWorldcraftBar() { bInitialized = FALSE; }
 	BOOL Create(CWnd *pParentWnd);
-
 	void UpdateGroupList();
-
 	virtual void OnUpdateCmdUI(CFrameWnd* pTarget, BOOL bDisableIfNoHndler);
 
 private:
-	//{{AFX_DATA(CFilterControl)
-	enum { IDD = IDD_MAPVIEWBAR };
-	//}}AFX_DATA
+	enum { IDD = IDD_FILTERCONTROL };
 
-	CGroupList m_cGroupBox;
-	CImageList m_cGroupImageList;
 	BOOL bInitialized;
 
 protected:
-	//{{AFX_MSG(CFilterControl)
 	afx_msg void OnEditGroups();
 	afx_msg void OnMarkMembers();
 	afx_msg void UpdateControl(CCmdUI *);
-	afx_msg void UpdateControlGroups(CCmdUI *pCmdUI);
 	afx_msg void OnActivate(UINT nState, CWnd*, BOOL);
 	afx_msg void OnShowWindow(BOOL bShow, UINT nStatus);
 	afx_msg void OnWindowPosChanged(WINDOWPOS *pPos);
-	afx_msg void OnEndlabeleditGrouplist(NMHDR*, LRESULT*);
-	afx_msg void OnBegindragGrouplist(NMHDR*, LRESULT*);
-	afx_msg void OnMousemoveGrouplist(NMHDR*, LRESULT*);
-	afx_msg void OnEnddragGrouplist(NMHDR*, LRESULT*);
-	afx_msg LRESULT OnListToggleState(WPARAM wParam, LPARAM lParam);
 	afx_msg void OnShowAllGroups(void);
-	//}}AFX_MSG
+	
+	afx_msg void OnSize(UINT nType, int cx, int cy);
+	
+	CTabCtrl m_TabCtrl;
+	CTreeCtrl m_TreeCtrl;
 
-	CImageList *m_pDragImageList;
+	// Track the strict root categories
+	HTREEITEM m_hWorldDetail;
+	HTREEITEM m_hEntities;
+	HTREEITEM m_hToolBrushes;
+	
+	afx_msg void OnTvnItemCheck(NMHDR *pNMHDR, LRESULT *pResult);
+	afx_msg void OnTcnSelchange(NMHDR *pNMHDR, LRESULT *pResult);
 
 	DECLARE_MESSAGE_MAP()
 };

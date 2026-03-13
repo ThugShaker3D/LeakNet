@@ -128,7 +128,6 @@ class CMapDoc : public CDocument
 
 		static inline CMapDoc *GetActiveMapDoc(void);
 		static void SetActiveMapDoc(CMapDoc *pDoc);
-		static bool CheckEasterEgg(const char* pszClassName);
 
 	private:
 
@@ -317,7 +316,9 @@ class CMapDoc : public CDocument
 		void UpdateAllObjects(void);
 		void UpdateObject(CMapClass *pMapClass);
 		void UpdateVisibilityAll(void);
+		static bool CheckEasterEgg(const char* pszClassName);
 		void UpdateAutoVisGroups(void);
+		void CheckAutoVisGroup(CMapClass *pObject);
 		void UpdateVisibility(CMapClass *pObject);
 
 		//
