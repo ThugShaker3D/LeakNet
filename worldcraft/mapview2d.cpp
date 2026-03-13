@@ -43,8 +43,8 @@ static char THIS_FILE[] = __FILE__;
 #define _Snap(n) ((((n) / pDoc->GetGridSpacing()) * pDoc->GetGridSpacing()))
 
 
-#define ZOOM_MIN		0.03125
-#define ZOOM_MAX		256.0
+#define ZOOM_MIN		0.001f   // previosuly it was 0.03125
+#define ZOOM_MAX		256.0f
 
 
 static DrawType_t __eNextViewType = VIEW2D_XY;
@@ -534,15 +534,18 @@ void CMapView2D::DrawGrid(CDC *pDC)
 	// This ensures you always have a grid, even when fully zoomed out.
 	//
 	int nVisibleSpacing = nGridSpacing;
-	while ( ((float)nVisibleSpacing * m_fZoom) < 4.0f )
+	if (nVisibleSpacing <= 0) nVisibleSpacing = 64; // Safety
+	
+	while ( ((float)nVisibleSpacing * m_fZoom) < 8.0f )
 	{
+		int nOld = nVisibleSpacing;
 		nVisibleSpacing *= 2;
 		
-		// Safety check to prevent infinite loop or crazy overflow
-		if (nVisibleSpacing > 65536) 
+		// Integer overflow safety catch
+		if (nVisibleSpacing <= 0 || nVisibleSpacing < nOld) 
 		{
-			nVisibleSpacing = 65536;
-			break;
+			nVisibleSpacing = nOld;
+			break; 
 		}
 	}
 
