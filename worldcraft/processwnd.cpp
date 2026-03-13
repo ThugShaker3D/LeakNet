@@ -90,6 +90,10 @@ void CProcessWnd::Clear()
 
 void CProcessWnd::Append(CString str)
 {
+	// Safety catch in case the window was killed during compile
+	if (!::IsWindow(m_hWnd) || !::IsWindow(Edit.m_hWnd))
+		return;
+
     m_EditText += str;
 	if (getOSVersion() >= eWinNT)
 	{
@@ -160,32 +164,89 @@ int CProcessWnd::Execute(LPCTSTR pszCmd, LPCTSTR pszCmdLine)
 					int nLines = 0;
 					BOOL bDone = FALSE;
 					
+					MSG msg;
+					int nSpinnerFrame = 0;
+					DWORD dwLastSpinnerUpdate = GetTickCount();
+					
+					CString strOriginalTitle;
+					if (::IsWindow(m_hWnd))
+						GetWindowText(strOriginalTitle);
+
 					while(1)
 					{
+						// PUMP MESSAGES
+						while (::PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
+						{
+							if (msg.message == WM_QUIT)
+							{
+								::PostQuitMessage(msg.wParam);
+								bDone = TRUE;
+								break;
+							}
+							::TranslateMessage(&msg);
+							::DispatchMessage(&msg);
+						}
+
+						// Check immediately after pumping messages
+						// If the user clicked 'X' during DispatchMessage, the window is now dead
+						if (!::IsWindow(m_hWnd) || !::IsWindow(Edit.m_hWnd))
+						{
+							// Kill the background compiler so it doesn't get stuck in memory
+							TerminateProcess(hProcess, 1); 
+							rval = -1;
+							break;
+						}
+
+						if (bDone)
+							break;
+
+						// PROCESS COMPILER OUTPUT
 						DWORD dwCount = 0;
 						DWORD dwRead = 0;
 						
-						// read from input handle
 						PeekNamedPipe(hChildStdoutRd, NULL, NULL, NULL, &dwCount, NULL);
 						if (dwCount)
 						{
 							dwCount = min (dwCount, BUFFER_SIZE - 1);
 							ReadFile(hChildStdoutRd, buffer, dwCount, &dwRead, NULL);
 						}
+						
 						if(dwRead)
 						{
 							buffer[dwRead] = 0;
 							Append(buffer);
+							
+							// Reset title when text is flowing
+							SetWindowText(strOriginalTitle);
 						}
-						// check process termination
-						else if(WaitForSingleObject(hProcess, 1000) != WAIT_TIMEOUT)
+						else if(WaitForSingleObject(hProcess, 10) != WAIT_TIMEOUT)
 						{
 							if(bDone)
 								break;
-							bDone = TRUE;	// next time we get it
+							bDone = TRUE;	
+						}
+						else
+						{
+							DWORD dwNow = GetTickCount();
+							if (dwNow - dwLastSpinnerUpdate > 150)
+							{
+								dwLastSpinnerUpdate = dwNow;
+								const char* spinner = "|/-\\";
+								
+								CString title;
+								title.Format("%s - Calculating... %c", strOriginalTitle, spinner[nSpinnerFrame % 4]);
+								SetWindowText(title);
+								
+								nSpinnerFrame++;
+							}
 						}
 					}
-					rval = 0;
+					
+					if (::IsWindow(m_hWnd)) 
+					{
+						SetWindowText(strOriginalTitle);
+						rval = 0;
+					}
 				}
 				else
 				{
