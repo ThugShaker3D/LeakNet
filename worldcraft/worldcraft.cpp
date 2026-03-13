@@ -18,7 +18,6 @@
 #include "ChildFrm.h"
 #include "MapDoc.h"
 #include "DiscordManager.h"
-#pragma comment(lib, "discord-rpc.lib")
 #include "MapView3D.h"
 #include "MapView2D.h"
 #include "PakDoc.h"
@@ -705,20 +704,35 @@ BOOL CWorldcraft::InitInstance(void)
 	//
 	Options.Init();
 
-	//
-	// Initialize the texture manager and load all textures.
-	//
-	if (!g_Textures.Initialize(g_pGameConfig->m_szGameDir, m_pMainWnd->m_hWnd))
+	if (g_pGameConfig)
 	{
-		Msg(mwError, "Failed to initialize texture system.");
-	}
-	else
-	{
-		//
-		// Initialize studio model rendering (must happen after g_Textures.Initialize since
-		// g_Textures.Initialize kickstarts the material system and sets up g_MaterialSystemClientFactory)
-		//
-		StudioModel::Initialize();
+		const char *pModDir = g_pGameConfig->m_szModDir;
+		const char *pGameDir = g_pGameConfig->m_szGameDir;
+		
+		// If a Mod Dir is specified, use it. Otherwise, fallback to Base Game
+		const char *pMountDir = (pModDir && pModDir[0]) ? pModDir : pGameDir;
+
+		if (pMountDir && pMountDir[0])
+		{
+			// Inject -game parameter into VFileSystem
+			CommandLine()->AppendParm("-game", pMountDir);
+
+			// Set VPROJECT Environment Variable (MaterialSystem depends on this!)
+			char szEnv[MAX_PATH + 32];
+			sprintf(szEnv, "VPROJECT=%s", pMountDir);
+			_putenv(szEnv);
+		}
+
+		// Initialize the texture manager and load all textures
+		// Start crawling from the Mod Dir so custom WADs and VMTs index first
+		if (!g_Textures.Initialize(pMountDir, m_pMainWnd->m_hWnd))
+		{
+			Msg(mwError, "Failed to initialize texture system.");
+		}
+		else
+		{
+			StudioModel::Initialize();
+		}
 	}
 
 	g_Textures.LoadAllGraphicsFiles();
@@ -1298,10 +1312,12 @@ int CWorldcraft::Run(void)
 			}
 		}
 
-		// Render Logic (Uncapped FPS)
+		// Render Logic
 		if (IsActiveApp())
 		{
 			RunFrame();
+
+			Sleep(1); 
 		}
 		else
 		{
