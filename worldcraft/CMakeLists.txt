@@ -509,3 +509,26 @@ target_link_libraries(
 	"$<$<AND:$<CONFIG:Debug>,${IS_WINDOWS}>:nafxcwd>"
 	"$<$<AND:$<CONFIG:Debug>,${IS_WINDOWS}>:Libcmtd>"
 )
+
+# Discord RPC setup and DLL auto-copy
+
+target_include_directories(worldcraft PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/discord-rpc")
+
+target_link_libraries(worldcraft PRIVATE 
+    winmm
+    "${CMAKE_CURRENT_SOURCE_DIR}/discord-rpc/discord-rpc.lib"
+)
+
+add_custom_command(TARGET worldcraft POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${CMAKE_CURRENT_SOURCE_DIR}/discord-rpc/discord-rpc.dll"
+    "$<TARGET_FILE_DIR:worldcraft>/discord-rpc.dll"
+    COMMENT "Copying discord-rpc.dll to build directory..."
+)
+
+add_custom_command(TARGET worldcraft POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${CMAKE_CURRENT_SOURCE_DIR}/discord-rpc/discord-rpc.dll"
+    "${CMAKE_SOURCE_DIR}/leaknet-install/bin/discord-rpc.dll"
+    COMMENT "Copying discord-rpc.dll to leaknet-install/bin..."
+)
