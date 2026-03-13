@@ -1191,7 +1191,6 @@ void CMapSolid::SetRenderColor(unsigned char uchRed, unsigned char uchGreen, uns
 	}
 }
 
-
 //-----------------------------------------------------------------------------
 // Purpose: 
 // Input  : 
@@ -1856,7 +1855,7 @@ void CMapSolid::Render3D(CRender3D *pRender)
 
 	bool bMaskFaces = pDoc->IsDispSolidDrawMask() && HasDisp();
 	
-	// FILIPKOS-GACHA FIX: Check if we should hide nodraw
+	// FILipKOS: Check if we should hide nodraw
 	bool bHideNodraw = pRender->IsEnabled(RENDER_HIDE_NODRAW);
 
 	int nPasses;
@@ -1885,11 +1884,11 @@ void CMapSolid::Render3D(CRender3D *pRender)
 		{
 			CMapFace* pFace = GetFace(nFace);
 
-			// FIX: Skip rendering if Nodraw is hidden
+			// Skip rendering if Nodraw is hidden
 			if (bHideNodraw)
 			{
 				char szTexName[260];
-				// FIX: Access the raw string name directly
+				// Access the raw string name directly
 				const char* pszFaceTex = pFace->texture.texture;
 
 				if (pszFaceTex)
@@ -1936,7 +1935,6 @@ void CMapSolid::Render3D(CRender3D *pRender)
 	
 	pRender->SetRenderMode(RENDER_MODE_DEFAULT);
 }
-
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
