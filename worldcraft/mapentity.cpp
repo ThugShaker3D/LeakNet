@@ -411,16 +411,9 @@ CMapClass *CMapEntity::CopyFrom(CMapClass *pobj, bool bUpdateDependencies)
 	CMapEntity *pFrom = (CMapEntity*) pobj;
 	
 	flags = pFrom->flags;
-	
 	m_Origin = pFrom->m_Origin;
 
 	CMapClass::CopyFrom(pobj, bUpdateDependencies);
-
-	// Capture state BEFORE copying keys
-	char szOldModel[MAX_PATH];
-	szOldModel[0] = 0;
-	const char *pszOldModel = GetKeyValue("model");
-	if (pszOldModel) strncpy(szOldModel, pszOldModel, MAX_PATH);
 
 	//
 	// Copy our keys. If our targetname changed we must relink all targetname pointers.
@@ -432,11 +425,10 @@ CMapClass *CMapEntity::CopyFrom(CMapClass *pobj, bool bUpdateDependencies)
 		strcpy(szOldTargetName, pszOldTargetName);
 	}
 
-	// This overwrites current keys with the "Undo" state keys
 	CEditGameClass::CopyFrom(pFrom);
-
-	// Check Targetname changes
+	
 	const char *pszNewTargetName = CEditGameClass::GetKeyValue("targetname");
+
 	if ((bUpdateDependencies) && (pszNewTargetName != NULL))
 	{
 		if (_stricmp(szOldTargetName, pszNewTargetName) != 0)
@@ -445,29 +437,16 @@ CMapClass *CMapEntity::CopyFrom(CMapClass *pobj, bool bUpdateDependencies)
 		}
 	}
 
-	// If the "model" key changed, we MUST rebuild helpers (CMapStudioModel) 
-	// so the 3D view shows the correct prop immediately.
-	const char *pszNewModel = GetKeyValue("model");
-	if (pszNewModel)
-	{
-		if (_stricmp(szOldModel, pszNewModel) != 0)
-		{
-			UpdateHelpers(false);
-		}
-	}
-	// Also check sprites/decals which use "texture" key sometimes
-	else 
-	{
-		const char *pszOldTex = GetKeyValue("texture"); // e.g. infodecal
-		if (pszOldTex)
-		{
-			// We can't easily check previous state here without fetching it earlier, 
-			// but model is the main culprit. 
-		}
-	}
-
-	// Force bounds update immediately
-	CalcBounds(TRUE);
+	// FILipKOS: fucking hell, I previously tried to fix a visual bug here by invoking 
+	// UpdateHelpers() whenever an entity was cloned. It turns out Valve's underlying 
+	// AddHelper/RemoveHelpers logic is completely, irredeemably fucked
+	
+	// Because of how History::Keep() generates background clones, updating helpers here 
+	// injected permanent, un-deletable "Ghost" props directly into the CMapWorld tree.
+	// Moving a prop 5 inches caused an instant 500MB memory leak, and hitting Undo 
+	// caused Hammer to suffer a catastrophic stroke 
+	
+	// I'm taking this out
 
 	return(this);
 }
