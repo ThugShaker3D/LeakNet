@@ -1,5 +1,5 @@
 #pragma once
-#include "discord_rpc.h"
+#include "discord-rpc/discord_rpc.h"
 #include <time.h>
 #include <string.h>
 #include <stdio.h>
