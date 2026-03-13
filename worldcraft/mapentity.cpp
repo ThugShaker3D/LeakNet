@@ -1695,23 +1695,15 @@ CMapClass *CMapEntity::PrepareSelection(SelectMode_t eSelectMode)
 //-----------------------------------------------------------------------------
 void CMapEntity::DrawAngleHelper(CRender2D *pRender, Vector &vecOrigin, QAngle &vecAngles)
 {
-	// Calculate forward vector
 	Vector vecForward;
 	AngleVectors(vecAngles, &vecForward);
 
-	// Length of the arrow (24 units usually looks good)
-	float flLength = 24.0f;
-
 	CPoint ptCenter, ptEnd;
 	pRender->TransformPoint3D(ptCenter, vecOrigin);
-	pRender->TransformPoint3D(ptEnd, vecOrigin + (vecForward * flLength));
+	pRender->TransformPoint3D(ptEnd, vecOrigin + (vecForward * 24.0f));
 
-	// Draw the main line (The "Nose")
 	pRender->MoveTo(ptCenter);
 	pRender->LineTo(ptEnd);
-
-	// Optional: Draw a small "arrowhead" (v-shape) at the end if desired
-	// For now, a simple line is standard 2003/2007 behavior for basic direction.
 }
 
 //-----------------------------------------------------------------------------
