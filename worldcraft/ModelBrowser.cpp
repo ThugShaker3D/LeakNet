@@ -119,6 +119,18 @@ void CModelBrowser::OnSize(UINT nType, int cx, int cy)
 	// Logic disabled to prevent calculation crashes.
 }
 
+// Checks if a folder already exists in the tree to prevent duplicates when merging mod and base folders
+static HTREEITEM FindChildFolder(CTreeCtrl& tree, HTREEITEM hParent, const char* name)
+{
+	HTREEITEM hChild = tree.GetChildItem(hParent);
+	while (hChild)
+	{
+		if (!tree.GetItemText(hChild).CompareNoCase(name)) return hChild;
+		hChild = tree.GetNextSiblingItem(hChild);
+	}
+	return NULL;
+}
+
 //-----------------------------------------------------------------------------
 // Tree Logic
 //-----------------------------------------------------------------------------
@@ -127,10 +139,21 @@ void CModelBrowser::RefreshTree()
 	m_TreeFolder.DeleteAllItems();
 	HTREEITEM hRoot = m_TreeFolder.InsertItem("models", TVI_ROOT);
 	
+	char szModDir[MAX_PATH];
+	APP()->GetDirectory(DIR_MOD, szModDir);
+	if (szModDir[0]) 
+	{
+		CString strStartPath = CString(szModDir) + "models";
+		PopulateTree(strStartPath, hRoot);
+	}
+
 	char szGameDir[MAX_PATH];
 	APP()->GetDirectory(DIR_GAME, szGameDir);
-	CString strStartPath = CString(szGameDir) + "models";
-	PopulateTree(strStartPath, hRoot);
+	if (szGameDir[0]) 
+	{
+		CString strStartPath = CString(szGameDir) + "models";
+		PopulateTree(strStartPath, hRoot);
+	}
 
 	m_TreeFolder.Expand(hRoot, TVE_EXPAND);
 }
@@ -144,9 +167,16 @@ void CModelBrowser::PopulateTree(const char *pszRoot, HTREEITEM hParent)
 	{
 		bWorking = finder.FindNextFile();
 		if (finder.IsDots()) continue;
+		
 		if (finder.IsDirectory())
 		{
-			HTREEITEM hItem = m_TreeFolder.InsertItem(finder.GetFileName(), hParent);
+			// Check if we already added this folder (e.g. "props_c17" from the Mod dir)
+			// so we don't list it twice when scanning the Base dir.
+			HTREEITEM hItem = FindChildFolder(m_TreeFolder, hParent, finder.GetFileName());
+			if (!hItem)
+			{
+				hItem = m_TreeFolder.InsertItem(finder.GetFileName(), hParent);
+			}
 			PopulateTree(finder.GetFilePath(), hItem);
 		}
 	}
@@ -176,31 +206,54 @@ void CModelBrowser::OnTreeSelChanged(NMHDR* pNMHDR, LRESULT* pResult)
 void CModelBrowser::RefreshList(const char *pszPath)
 {
 	m_ListModels.DeleteAllItems();
-	char szGameDir[MAX_PATH];
-	APP()->GetDirectory(DIR_GAME, szGameDir);
-	CString strSearch = CString(szGameDir) + pszPath + "\\*.mdl";
+	
 	CString strFilter;
 	m_FilterEdit.GetWindowText(strFilter);
 	strFilter.MakeLower();
 	
-	CFileFind finder;
-	BOOL bWorking = finder.FindFile(strSearch);
 	int nIndex = 0;
-	while (bWorking)
+
+	// Prepare roots (Mod first, then Base Game)
+	char szModDir[MAX_PATH], szGameDir[MAX_PATH];
+	APP()->GetDirectory(DIR_MOD, szModDir);
+	APP()->GetDirectory(DIR_GAME, szGameDir);
+
+	CString roots[2];
+	int nRoots = 0;
+	if (szModDir[0]) roots[nRoots++] = szModDir;
+	if (szGameDir[0]) roots[nRoots++] = szGameDir;
+
+	for (int i = 0; i < nRoots; i++)
 	{
-		bWorking = finder.FindNextFile();
-		if (finder.IsDots() || finder.IsDirectory()) continue;
-		
-		CString strFileName = finder.GetFileName();
-		if (!strFilter.IsEmpty())
+		CString strSearch = roots[i] + pszPath + "\\*.mdl";
+		strSearch.Replace('/', '\\'); // Safety format
+
+		CFileFind finder;
+		BOOL bWorking = finder.FindFile(strSearch);
+		while (bWorking)
 		{
-			CString strTemp = strFileName;
-			strTemp.MakeLower();
-			if (strTemp.Find(strFilter) == -1) continue;
+			bWorking = finder.FindNextFile();
+			if (finder.IsDots() || finder.IsDirectory()) continue;
+			
+			CString strFileName = finder.GetFileName();
+			
+			// Avoid duplicates if a mod overrides a base model
+			LVFINDINFO info;
+			info.flags = LVFI_STRING;
+			info.psz = strFileName;
+			if (m_ListModels.FindItem(&info) != -1) continue; 
+
+			if (!strFilter.IsEmpty())
+			{
+				CString strTemp = strFileName;
+				strTemp.MakeLower();
+				if (strTemp.Find(strFilter) == -1) continue;
+			}
+			
+			m_ListModels.InsertItem(nIndex++, strFileName);
 		}
-		m_ListModels.InsertItem(nIndex++, strFileName);
+		finder.Close();
 	}
-	finder.Close();
 }
 
 void CModelBrowser::OnListSelChanged(NMHDR* pNMHDR, LRESULT* pResult)
@@ -547,7 +600,14 @@ void CModelBrowser::OnRButtonDown(UINT nFlags, CPoint point)
 // Helpers
 void CModelBrowser::OnPaint() { CPaintDC dc(this); Draw3DPreview(); }
 void CModelBrowser::SetInitialModel(const char *pszModelName) { m_strSelectedModel = pszModelName; }
-void CModelBrowser::GetSelectedModel(char *pszName, int nMaxLen) { strncpy(pszName, m_strSelectedModel, nMaxLen); }
+
+void CModelBrowser::GetSelectedModel(char *pszName, int nMaxLen)
+{
+	// this prevents memory corruption if the model path is extremely long
+	strncpy(pszName, m_strSelectedModel, nMaxLen);
+	pszName[nMaxLen - 1] = '\0';
+}
+
 void CModelBrowser::OnListDblClick(NMHDR* pNMHDR, LRESULT* pResult) { OnOK(); *pResult = 0; }
 void CModelBrowser::OnFilterChange() { if (!m_strCurrentFolder.IsEmpty()) RefreshList(m_strCurrentFolder); }
 void CModelBrowser::OnOK() { CDialog::OnOK(); }
