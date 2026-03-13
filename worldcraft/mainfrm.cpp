@@ -473,7 +473,7 @@ BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& cs)
 	if( !CMDIFrameWnd::PreCreateWindow(cs) )
 		return FALSE;
 
-    cs.lpszClass = "VALVEWORLDCRAFT";
+	cs.lpszClass = "VALVEWORLDCRAFT";
 
 	return TRUE;
 }
