@@ -2751,20 +2751,49 @@ void COP_Entity::OnShowPropertySheet(BOOL bShow, UINT nStatus)
 //-----------------------------------------------------------------------------
 void CMyEdit::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
-	CEdit::OnChar(nChar, nRepCnt, nFlags);
-	return;
-
-	if(nChar == 1)	// ctrl+a
+	if (nChar == VK_RETURN) // The 'Enter' key
+	{
+		// Commit the text to the keyvalue
+		m_pParent->OnChangeSmartcontrol(); 
+		
+		return; 
+	}
+	else if (nChar == 1) // ctrl+a
 	{
 		m_pParent->SetNextVar(1);
 	}
-	else if(nChar == 11)	// ctrl+q
+	else if(nChar == 11) // ctrl+q
 	{
 		m_pParent->SetNextVar(-1);
 	}
 	else
 	{
 		CEdit::OnChar(nChar, nRepCnt, nFlags);
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Intercepts keystrokes for the SmartEdit Dropdown menus.
+//-----------------------------------------------------------------------------
+void CMyComboBox::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
+{
+	if (nChar == VK_RETURN) // The 'Enter' key
+	{
+		m_pParent->OnChangeSmartcontrolSel(); 
+		m_pParent->OnChangeSmartcontrol(); 
+		return;
+	}
+	else if (nChar == 1) // ctrl+a
+	{
+		m_pParent->SetNextVar(1);
+	}
+	else if (nChar == 11) // ctrl+q
+	{
+		m_pParent->SetNextVar(-1);
+	}
+	else
+	{
+		CComboBox::OnChar(nChar, nRepCnt, nFlags);
 	}
 }
 
