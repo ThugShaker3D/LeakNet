@@ -1901,7 +1901,6 @@ BEGIN
 
     // The Main Splitter Areas
     // Left: Folder Tree, Middle: Model List, Right: 3D Preview
-    // (Note: In pure MFC, we place placeholders, code resizes them)
     
     // Left Side (Tree View for Folders)
     CONTROL         "",IDC_MODEL_TREE,"SysTreeView32",TVS_HASBUTTONS | TVS_HASLINES | TVS_LINESATROOT | TVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP,7,25,120,300
@@ -1913,8 +1912,8 @@ BEGIN
     CONTROL         "",IDC_MODEL_PREVIEW,"Static",SS_BLACKFRAME | SS_NOTIFY,338,25,135,160
     
     // Preview Info
-    LTEXT           "Model Name:",IDC_STATIC,338,190,45,8
-    EDITTEXT        IDC_SKIN,385,190,88,12,ES_AUTOHSCROLL | ES_READONLY | NOT WS_BORDER
+    LTEXT           "Animation:",IDC_STATIC,338,190,35,8
+    COMBOBOX        IDC_MODEL_SEQUENCE,375,188,98,150,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     
     // Standard Buttons (Bottom Right)
     DEFPUSHBUTTON   "OK",IDOK,368,339,50,14

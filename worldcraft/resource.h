@@ -1099,6 +1099,7 @@
 #define IDC_MOD_FILTER                  4206 
 #define IDC_MODEL_PREVIEW               4207
 #define IDC_SKIN                        4208
+#define IDC_MODEL_SEQUENCE              4209
 #define IDD_SECRET_CREDITS              4210
 #define IDC_CREDITS_TEXT                4211
 #define ID_TOOLS_MERGE_VERTICES         4212

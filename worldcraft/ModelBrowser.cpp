@@ -119,7 +119,7 @@ void CModelBrowser::OnSize(UINT nType, int cx, int cy)
 	// Logic disabled to prevent calculation crashes.
 }
 
-// Checks if a folder already exists in the tree to prevent duplicates when merging mod and base folders
+// Helper - Checks if a folder already exists in the tree to prevent duplicates when merging Mod & Base folders
 static HTREEITEM FindChildFolder(CTreeCtrl& tree, HTREEITEM hParent, const char* name)
 {
 	HTREEITEM hChild = tree.GetChildItem(hParent);
@@ -132,7 +132,7 @@ static HTREEITEM FindChildFolder(CTreeCtrl& tree, HTREEITEM hParent, const char*
 }
 
 //-----------------------------------------------------------------------------
-// Tree Logic
+// Tree Logic // Filip: This should fix an error with Hammer not showing custom contents.
 //-----------------------------------------------------------------------------
 void CModelBrowser::RefreshTree()
 {
@@ -213,7 +213,7 @@ void CModelBrowser::RefreshList(const char *pszPath)
 	
 	int nIndex = 0;
 
-	// Prepare roots (Mod first, then Base Game)
+	// Prepare roots
 	char szModDir[MAX_PATH], szGameDir[MAX_PATH];
 	APP()->GetDirectory(DIR_MOD, szModDir);
 	APP()->GetDirectory(DIR_GAME, szGameDir);
@@ -435,7 +435,7 @@ void CModelBrowser::Draw3DPreview()
 	CRect rect;
 	m_PreviewBox.GetClientRect(&rect);
 	
-	// Move SetSize here to ensure FOV is correct every frame. 
+	// FIX: Move SetSize here to ensure FOV is correct every frame. 
 	// This might technically cause a repaint cycle if Windows is weird, but without it
 	// the camera shows the map. If it freezes, delete this one line.
 	m_pRender->SetSize(rect.Width(), rect.Height());
@@ -603,7 +603,8 @@ void CModelBrowser::SetInitialModel(const char *pszModelName) { m_strSelectedMod
 
 void CModelBrowser::GetSelectedModel(char *pszName, int nMaxLen)
 {
-	// this prevents memory corruption if the model path is extremely long
+	// strncpy does not guarantee null-termination. 
+	// This prevents memory corruption if the model path is extremely long.
 	strncpy(pszName, m_strSelectedModel, nMaxLen);
 	pszName[nMaxLen - 1] = '\0';
 }

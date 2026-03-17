@@ -168,6 +168,7 @@ int CProcessWnd::Execute(LPCTSTR pszCmd, LPCTSTR pszCmdLine)
 					int nSpinnerFrame = 0;
 					DWORD dwLastSpinnerUpdate = GetTickCount();
 					
+					// Store the original title of the dialog
 					CString strOriginalTitle;
 					if (::IsWindow(m_hWnd))
 						GetWindowText(strOriginalTitle);
@@ -187,11 +188,9 @@ int CProcessWnd::Execute(LPCTSTR pszCmd, LPCTSTR pszCmdLine)
 							::DispatchMessage(&msg);
 						}
 
-						// Check immediately after pumping messages
-						// If the user clicked 'X' during DispatchMessage, the window is now dead
+						// Window Dead Check
 						if (!::IsWindow(m_hWnd) || !::IsWindow(Edit.m_hWnd))
 						{
-							// Kill the background compiler so it doesn't get stuck in memory
 							TerminateProcess(hProcess, 1); 
 							rval = -1;
 							break;
@@ -200,6 +199,11 @@ int CProcessWnd::Execute(LPCTSTR pszCmd, LPCTSTR pszCmdLine)
 						if (bDone)
 							break;
 
+						// Check if Process is Dead FIRST (Before Reading)
+						// This prevents the named pipe from hanging when the child suddenly exits.
+						DWORD waitStatus = WaitForSingleObject(hProcess, 10);
+						bool bProcessFinished = (waitStatus == WAIT_OBJECT_0);
+
 						// PROCESS COMPILER OUTPUT
 						DWORD dwCount = 0;
 						DWORD dwRead = 0;
@@ -207,26 +211,24 @@ int CProcessWnd::Execute(LPCTSTR pszCmd, LPCTSTR pszCmdLine)
 						PeekNamedPipe(hChildStdoutRd, NULL, NULL, NULL, &dwCount, NULL);
 						if (dwCount)
 						{
-							dwCount = min (dwCount, BUFFER_SIZE - 1);
+							dwCount = min(dwCount, BUFFER_SIZE - 1);
 							ReadFile(hChildStdoutRd, buffer, dwCount, &dwRead, NULL);
 						}
 						
-						if(dwRead)
+						if (dwRead)
 						{
 							buffer[dwRead] = 0;
 							Append(buffer);
-							
-							// Reset title when text is flowing
 							SetWindowText(strOriginalTitle);
 						}
-						else if(WaitForSingleObject(hProcess, 10) != WAIT_TIMEOUT)
+						else if (bProcessFinished)
 						{
-							if(bDone)
-								break;
-							bDone = TRUE;	
+							// Process finished and pipe is empty. We are completely done.
+							bDone = TRUE;
 						}
-						else
+						else if (waitStatus == WAIT_TIMEOUT)
 						{
+							// Process is alive, pipe is empty. Spin the indicator.
 							DWORD dwNow = GetTickCount();
 							if (dwNow - dwLastSpinnerUpdate > 150)
 							{
