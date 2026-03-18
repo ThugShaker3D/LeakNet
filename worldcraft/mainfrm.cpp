@@ -40,6 +40,7 @@
 #include "Material.h"
 #include "materialsystem/IMaterialSystem.h"
 #include "materialsystem/MaterialSystem_Config.h"
+#include "SoundBrowser.h"
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -138,6 +139,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CMDIFrameWnd)
 	ON_COMMAND(ID_HELP, CMDIFrameWnd::OnHelp)
 	ON_COMMAND(ID_CONTEXT_HELP, CMDIFrameWnd::OnContextHelp)
 	ON_COMMAND(ID_DEFAULT_HELP, CMDIFrameWnd::OnHelpFinder)
+	ON_COMMAND(ID_TOOLS_SOUNDBROWSER, OnToolsSoundBrowser)
 	ON_WM_HELPINFO()
 	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
@@ -1625,4 +1627,10 @@ bool CMainFrame::VerifyBarState(void)
     }
 
     return true;
+}
+
+void CMainFrame::OnToolsSoundBrowser()
+{
+	CSoundBrowser dlg(this);
+	dlg.DoModal();
 }

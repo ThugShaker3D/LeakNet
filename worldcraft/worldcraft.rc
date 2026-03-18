@@ -451,6 +451,7 @@ BEGIN
         MENUITEM SEPARATOR
         MENUITEM "&Prefab Factory...",          ID_TOOLS_PREFABFACTORY
         MENUITEM "C&reate Prefab\tCtrl+R",      ID_TOOLS_CREATEPREFAB
+		MENUITEM "Sound Browser...",            ID_TOOLS_SOUNDBROWSER
         MENUITEM SEPARATOR
         MENUITEM "&Options...",                 ID_TOOLS_OPTIONS
     END
@@ -1912,8 +1913,8 @@ BEGIN
     CONTROL         "",IDC_MODEL_PREVIEW,"Static",SS_BLACKFRAME | SS_NOTIFY,338,25,135,160
     
     // Preview Info
-    LTEXT           "Animation:",IDC_STATIC,338,190,35,8
-    COMBOBOX        IDC_MODEL_SEQUENCE,375,188,98,150,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Model Name:", IDC_STATIC, 338, 190, 45, 8
+    EDITTEXT        IDC_SKIN, 385, 190, 88, 12, ES_AUTOHSCROLL | ES_READONLY | NOT WS_BORDER
     
     // Standard Buttons (Bottom Right)
     DEFPUSHBUTTON   "OK",IDOK,368,339,50,14
@@ -1932,6 +1933,27 @@ BEGIN
     EDITTEXT        IDC_CREDITS_TEXT,7,7,286,165,ES_MULTILINE | ES_AUTOVSCROLL | ES_READONLY | ES_NOHIDESEL | WS_VSCROLL | WS_BORDER
     
     DEFPUSHBUTTON   "Awesome!",IDOK,125,179,50,14
+END
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Sound Browser
+//
+IDD_SOUND_BROWSER DIALOGEX 0, 0, 320, 240
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
+CAPTION "Sound Browser"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LTEXT           "Filter:",IDC_STATIC,7,9,20,8
+    EDITTEXT        IDC_SOUND_FILTER,30,7,283,12,ES_AUTOHSCROLL
+
+    CONTROL         "",IDC_SOUND_LIST,"SysListView32",LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP,7,25,306,185
+
+    PUSHBUTTON      "Play",IDC_SOUND_PLAY,7,219,50,14
+    PUSHBUTTON      "Stop",IDC_SOUND_STOP,61,219,50,14
+
+    DEFPUSHBUTTON   "OK",IDOK,208,219,50,14
+    PUSHBUTTON      "Cancel",IDCANCEL,263,219,50,14
 END
 
 /////////////////////////////////////////////////////////////////////////////

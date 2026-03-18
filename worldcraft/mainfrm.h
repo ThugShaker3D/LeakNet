@@ -131,6 +131,7 @@ protected:
 	afx_msg BOOL OnApplicator(UINT nID);
 	afx_msg void OnUpdateOpaqueMaterials(CCmdUI *pCmdUI);
 	afx_msg void OnOpaqueMaterials();
+	afx_msg void OnToolsSoundBrowser();
 
 public:
 	afx_msg BOOL OnChangeTool(UINT nID);

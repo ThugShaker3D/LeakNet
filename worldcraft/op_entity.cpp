@@ -26,6 +26,7 @@
 #include "ToolPickEntity.h"
 #include "ToolPickFace.h"
 #include "ToolManager.h"
+#include "SoundBrowser.h"
 
 
 extern GameData *pGD;		// current game data
@@ -2033,7 +2034,28 @@ void COP_Entity::OnBrowse(void)
 		}
 		return;
 	}
+	
 	// -------------------------------------------------------------
+	// Sound Browser
+	// -------------------------------------------------------------
+	if (m_eEditType == ivSound)
+	{
+		CSoundBrowser dlg;
+		
+		CString strCurrent;
+		m_pSmartControl->GetWindowText(strCurrent);
+		dlg.SetInitialSound(strCurrent);
+
+		if (dlg.DoModal() == IDOK)
+		{
+			char szNewSound[MAX_PATH];
+			dlg.GetSelectedSound(szNewSound, sizeof(szNewSound));
+			
+			m_pSmartControl->SetWindowText(szNewSound);
+			OnChangeSmartcontrol(); 
+		}
+		return;
+	}
 
 	char *pszInitialDir= NULL;
 	char *pszExtension = NULL;

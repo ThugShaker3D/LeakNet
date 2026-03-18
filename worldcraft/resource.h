@@ -35,7 +35,6 @@
 #define IDD_BRUSHEDITOR                 135
 #define IDB_PAKENTRYTYPES               136
 #define IDD_MAPVIEWBAR                  140
-#define IDD_FILTERCONTROL               140
 #define IDR_BRUSHEDITOR_MENU            144
 #define IDD_TEXTURES                    145
 #define IDD_ENTITY                      146
@@ -1099,12 +1098,18 @@
 #define IDC_MOD_FILTER                  4206 
 #define IDC_MODEL_PREVIEW               4207
 #define IDC_SKIN                        4208
-#define IDC_MODEL_SEQUENCE              4209
 #define IDD_SECRET_CREDITS              4210
 #define IDC_CREDITS_TEXT                4211
 #define ID_TOOLS_MERGE_VERTICES         4212
 #define IDC_VISGROUP_TAB                4220
 #define IDC_VISGROUP_TREE               4221
+#define IDD_SOUND_BROWSER               4230
+#define IDC_SOUND_FILTER                4231
+#define IDC_SOUND_LIST                  4232
+#define IDC_SOUND_PLAY                  4233
+#define IDC_SOUND_STOP                  4234
+#define IDD_FILTERCONTROL               4250
+#define ID_TOOLS_SOUNDBROWSER           33174
 
 // Next default values for new objects
 // 
