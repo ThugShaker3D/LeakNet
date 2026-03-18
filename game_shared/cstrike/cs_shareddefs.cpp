@@ -28,5 +28,3 @@ const CCSClassInfo* GetCSClassInfo( int i )
 	Assert( i >= 0 && i < ARRAYSIZE( g_ClassInfos ) );
 	return &g_ClassInfos[i];
 }
-
-

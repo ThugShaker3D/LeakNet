@@ -52,7 +52,7 @@ public:
 	bool Stab (int fFirst );
 	bool Swing( int fFirst );
 	bool Deploy();
-	void Holster( int skiplocal = 0 );
+	virtual bool Holster( CBaseCombatWeapon *pSwitchingTo = NULL );
 	bool CanDrop();
 
 	void WeaponIdle();
