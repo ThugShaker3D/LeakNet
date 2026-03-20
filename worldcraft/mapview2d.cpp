@@ -1057,6 +1057,7 @@ void CMapView2D::Update(int cmd, CDC *pDC, CRgn *pRgn)
 	}
 	
 	DrawDC.SelectObject(pOldDrawBmp);
+	ToolDC.SelectObject(pOldToolBmp);
 
 	if (m_pwndTitle != NULL)
 	{

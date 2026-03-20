@@ -686,19 +686,46 @@ void CMapEntity::SetOrigin(Vector& o)
 //-----------------------------------------------------------------------------
 void CMapEntity::RemoveHelpers(bool bRemoveSolids)
 {
+	// FILipKOS: The original Valve dev was afraid to delete helpers here because doing it while 
+	// iterating over the 'Children' list corrupts the iterator and crashes the Undo system
+	// Their "solution" was to just abandon the memory, causing massive RAM bloat over time
+
+	// solved this by throwing them in a temporary hit-list first, then purging them safely
+	// honestly... how did they ship GoldSrc like this??
+
+	CMapObjectList GarbageList;
+
+	// Gather all the helpers that need to die without breaking the loop
 	POSITION pos = Children.GetHeadPosition();
 	while (pos != NULL)
 	{
-		POSITION PrevPos = pos;
-
-		CMapClass *pChild = Children.GetNext(pos);
-		if (bRemoveSolids || ((dynamic_cast <CMapSolid *> (pChild)) == NULL))
+		CMapClass* pChild = Children.GetNext(pos);
+		if (bRemoveSolids || ((dynamic_cast <CMapSolid*> (pChild)) == NULL))
 		{
-			Children.RemoveAt(PrevPos);
+			GarbageList.AddTail(pChild);
 		}
+	}
 
-		// LEAKLEAK: need to KeepForDestruction to avoid undo crashes, but how? where?
-		//delete pChild;
+	// Safely assassinate everything in the garbage list
+	CMapDoc* pDoc = CMapDoc::GetActiveMapDoc();
+
+	pos = GarbageList.GetHeadPosition();
+	while (pos != NULL)
+	{
+		CMapClass* pGarbage = GarbageList.GetNext(pos);
+
+		if (pDoc)
+		{
+			// This properly unlinks it from the parent, unlinks it from the world, 
+			// and safely tosses it into the Undo system's destruction queue
+			pDoc->DeleteObject(pGarbage);
+		}
+		else
+		{
+			// Extreme fallback if no document exists (e.g., closing the editor)
+			RemoveChild(pGarbage);
+			delete pGarbage;
+		}
 	}
 }
 

@@ -180,34 +180,9 @@ static void EnsureTrailingBackslash(char *psz)
 //			from the registry.
 //-----------------------------------------------------------------------------
 static const char *s_pszOldAppName = NULL;
-void CWorldcraft::BeginImportWCSettings(void)
-{
-	s_pszOldAppName = m_pszAppName;
-	m_pszAppName = "Worldcraft";
-	SetRegistryKey("LeakNet");
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Tweaks our data members to enable us to import old Valve Hammer Editor
-//			settings from the registry.
-//-----------------------------------------------------------------------------
-void CWorldcraft::BeginImportVHESettings(void)
-{
-	s_pszOldAppName = m_pszAppName;
-	m_pszAppName = "Valve Hammer Editor";
-	SetRegistryKey("LeakNet");
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Restores our tweaked data members to their original state.
-//-----------------------------------------------------------------------------
-void CWorldcraft::EndImportSettings(void)
-{
-	m_pszAppName = s_pszOldAppName;
-	SetRegistryKey("LeakNet");
-}
+void CWorldcraft::BeginImportWCSettings(void) { }
+void CWorldcraft::BeginImportVHESettings(void) { }
+void CWorldcraft::EndImportSettings(void) { }
 
 
 //-----------------------------------------------------------------------------
@@ -604,7 +579,13 @@ BOOL CWorldcraft::InitInstance(void)
 
 	mychdir(m_szAppDir);
 
+	if (m_pszAppName != NULL)
+	{
+		free((void*)m_pszAppName);
+	}
+	m_pszAppName = _strdup("Worldcraft++");
 	SetRegistryKey("LeakNet");
+
 	WriteProfileString("General", "Directory", m_szAppDir);
 
 	//

@@ -375,7 +375,33 @@ bool CToolBlock::OnKeyDown3D(CMapView3D *pView, UINT nChar, UINT nRepCnt, UINT n
 		{
 			if (!IsEmpty())
 			{
-				//CreateMapObject(pView); dvs: support object creation in 3D views
+				CMapDoc *pDoc = pView->GetDocument();
+				if (!pDoc) return true;
+
+				CMapView2D *p2DView = NULL;
+				POSITION pos = pDoc->GetFirstViewPosition();
+				
+				while (pos != NULL)
+				{
+					CView *pV = pDoc->GetNextView(pos);
+					if (pV->IsKindOf(RUNTIME_CLASS(CMapView2D))) 
+					{ 
+						p2DView = (CMapView2D*)pV; 
+						// Break on the first one we find. If we want to be fancy, 
+						// we could look for specifically the TOP (XY) view to default to,
+						// but grabbing the first active one usually aligns perfectly with the 4-way split
+						break; 
+					}
+				}
+
+				if (p2DView)
+				{
+					CreateMapObject(p2DView);
+				}
+				else
+				{
+					AfxMessageBox("Cannot create object: No 2D viewport active.");
+				}
 			}
 
 			return true;

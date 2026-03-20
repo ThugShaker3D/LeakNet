@@ -466,9 +466,9 @@ bool Marker3D::OnMouseMove2D(CMapView2D *pView, UINT nFlags, CPoint point)
 //			nFlags - 
 // Output : Returns true if the message was handled, false otherwise.
 //-----------------------------------------------------------------------------
-bool Marker3D::OnKeyDown3D(CMapView3D *pView, UINT nChar, UINT nRepCnt, UINT nFlags)
+bool Marker3D::OnKeyDown3D(CMapView3D* pView, UINT nChar, UINT nRepCnt, UINT nFlags)
 {
-	CMapDoc *pDoc = pView->GetDocument();
+	CMapDoc* pDoc = pView->GetDocument();
 	if (pDoc == NULL)
 	{
 		return false;
@@ -476,23 +476,33 @@ bool Marker3D::OnKeyDown3D(CMapView3D *pView, UINT nChar, UINT nRepCnt, UINT nFl
 
 	switch (nChar)
 	{
-		case VK_RETURN:
+	case VK_RETURN:
+	{
+		if (!IsEmpty())
 		{
-			//
-			// Create the entity or prefab.
-			//
-			if (!IsEmpty())
+			// Find a 2D view to satisfy the function signature without editing headers
+			CMapView2D* p2DView = NULL;
+			POSITION pos = pDoc->GetFirstViewPosition();
+			while (pos != NULL)
 			{
-				//CreateMapObject(pView); // TODO: support in 3D
+				CView* pV = pDoc->GetNextView(pos);
+				if (pV->IsKindOf(RUNTIME_CLASS(CMapView2D)))
+				{
+					p2DView = (CMapView2D*)pV;
+					break;
+				}
 			}
-			return true;
-		}
 
-		case VK_ESCAPE:
-		{
-			OnEscape();
-			return true;
+			CreateMapObject(p2DView);
 		}
+		return true;
+	}
+
+	case VK_ESCAPE:
+	{
+		OnEscape();
+		return true;
+	}
 	}
 
 	return false;

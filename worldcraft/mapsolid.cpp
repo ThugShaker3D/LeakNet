@@ -1327,7 +1327,7 @@ int CMapSolid::CreateFromPlanes( DWORD dwFlags )
 				//
 				// Check for duplicate plane within some tolerance.
 				//
-				if ((DotProduct(f1, f2) > 0.999) && (fabs(f->dist - pFaceCheck->plane.dist) < 0.01))
+				if ((DotProduct(f1, f2) > 0.99999f) && (fabs(f->dist - pFaceCheck->plane.dist) < 0.001f))
 				{
 					useplane[j] = FALSE;
 					break;
