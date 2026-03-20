@@ -3709,9 +3709,6 @@ static CView *GetActiveMapView()
 
 //-----------------------------------------------------------------------------
 // Purpose: Gets a point on the screen to paste to. 
-// FKOS UPGRADE: Context-Aware Pasting.
-// - 3D View: Pastes in front of the camera (Raycasted or projected).
-// - 2D View: Pastes at the mouse cursor location.
 //-----------------------------------------------------------------------------
 void CMapDoc::GetBestPastePoint(Vector &vecPasteOrigin)
 {
