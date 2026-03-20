@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright ï¿½ 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: Implements the entity/prefab placement tool.
 //
@@ -466,9 +466,9 @@ bool Marker3D::OnMouseMove2D(CMapView2D *pView, UINT nFlags, CPoint point)
 //			nFlags - 
 // Output : Returns true if the message was handled, false otherwise.
 //-----------------------------------------------------------------------------
-bool Marker3D::OnKeyDown3D(CMapView3D *pView, UINT nChar, UINT nRepCnt, UINT nFlags)
+bool Marker3D::OnKeyDown3D(CMapView3D* pView, UINT nChar, UINT nRepCnt, UINT nFlags)
 {
-	CMapDoc *pDoc = pView->GetDocument();
+	CMapDoc* pDoc = pView->GetDocument();
 	if (pDoc == NULL)
 	{
 		return false;
@@ -476,23 +476,33 @@ bool Marker3D::OnKeyDown3D(CMapView3D *pView, UINT nChar, UINT nRepCnt, UINT nFl
 
 	switch (nChar)
 	{
-		case VK_RETURN:
+	case VK_RETURN:
+	{
+		if (!IsEmpty())
 		{
-			//
-			// Create the entity or prefab.
-			//
-			if (!IsEmpty())
+			// Find a 2D view to satisfy the function signature without editing headers
+			CMapView2D* p2DView = NULL;
+			POSITION pos = pDoc->GetFirstViewPosition();
+			while (pos != NULL)
 			{
-				//CreateMapObject(pView); // TODO: support in 3D
+				CView* pV = pDoc->GetNextView(pos);
+				if (pV->IsKindOf(RUNTIME_CLASS(CMapView2D)))
+				{
+					p2DView = (CMapView2D*)pV;
+					break;
+				}
 			}
-			return true;
-		}
 
-		case VK_ESCAPE:
-		{
-			OnEscape();
-			return true;
+			CreateMapObject(p2DView);
 		}
+		return true;
+	}
+
+	case VK_ESCAPE:
+	{
+		OnEscape();
+		return true;
+	}
 	}
 
 	return false;
@@ -526,31 +536,27 @@ void Marker3D::OnEscape(void)
 //			point - 
 // Output : Returns true on success, false on failure.
 //-----------------------------------------------------------------------------
-bool Marker3D::OnLMouseDown3D(CMapView3D *pView, UINT nFlags, CPoint point)
+bool Marker3D::OnLMouseDown3D(CMapView3D* pView, UINT nFlags, CPoint point)
 {
 	ULONG ulFace;
-	CMapClass *pObject = pView->NearestObjectAt(point, ulFace);
+	CMapClass* pObject = pView->NearestObjectAt(point, ulFace);
 	if (pObject != NULL)
 	{
-		CMapSolid *pSolid = dynamic_cast <CMapSolid *> (pObject);
+		CMapSolid* pSolid = dynamic_cast <CMapSolid*> (pObject);
 		if (pSolid == NULL)
 		{
 			// Clicked on a point entity - do nothing.
 			return true;
 		}
 
-		CMapDoc *pDoc = pView->GetDocument();
+		CMapDoc* pDoc = pView->GetDocument();
 
-		//
-		// Build a ray to trace against the face that they clicked on to
-		// find the point of intersection.
-		//			
 		Vector Start;
 		Vector End;
 		pView->BuildRay(point, Start, End);
 
 		Vector HitPos, HitNormal;
-		CMapFace *pFace = pSolid->GetFace(ulFace);
+		CMapFace* pFace = pSolid->GetFace(ulFace);
 		if (pFace->TraceLine(HitPos, HitNormal, Start, End))
 		{
 			if (GetMainWnd()->m_ObjectBar.IsEntityToolCreatingPrefab())
@@ -559,40 +565,28 @@ bool Marker3D::OnLMouseDown3D(CMapView3D *pView, UINT nFlags, CPoint point)
 				// Prefab creation.
 				//
 				pDoc->Snap(HitPos);
-
 				GetHistory()->MarkUndoPosition(pDoc->Selection_GetList(), "New Prefab");
 
-				// Get prefab object
-				CMapClass *pPrefabObject = GetMainWnd()->m_ObjectBar.BuildPrefabObjectAtPoint(HitPos);
+				CMapClass* pPrefabObject = GetMainWnd()->m_ObjectBar.BuildPrefabObjectAtPoint(HitPos);
+				if (!pPrefabObject) return true;
 
-				//
-				// Add prefab to the world.
-				//
-				CMapWorld *pWorld = pDoc->GetMapWorld();
+				CMapWorld* pWorld = pDoc->GetMapWorld();
 				pDoc->ExpandObjectKeywords(pPrefabObject, pWorld);
 				pDoc->AddObjectToWorld(pPrefabObject);
 				GetHistory()->KeepNew(pPrefabObject);
 
-				//
-				// Select the new object.
-				//
 				pDoc->SelectObject(pPrefabObject, CMapDoc::scClear | CMapDoc::scSelect | CMapDoc::scUpdateDisplay);
 
-				//
-				// Update world bounds.
-				//
 				UpdateBox ub;
 				CMapObjectList ObjectList;
 				ObjectList.AddTail(pPrefabObject);
 				ub.Objects = &ObjectList;
 
-				Vector mins;
-				Vector maxs;
+				Vector mins, maxs;
 				pPrefabObject->GetRender2DBox(mins, maxs);
 				ub.Box.SetBounds(mins, maxs);
 
 				pDoc->UpdateAllViews(NULL, MAPVIEW_UPDATE_OBJECTS, &ub);
-				
 				pDoc->SetModifiedFlag();
 			}
 			else if (GetMainWnd()->m_ObjectBar.IsEntityToolCreatingEntity())
@@ -601,39 +595,27 @@ bool Marker3D::OnLMouseDown3D(CMapView3D *pView, UINT nFlags, CPoint point)
 				// Entity creation.
 				//
 				GetHistory()->MarkUndoPosition(pDoc->Selection_GetList(), "New Entity");
-				
-				CMapEntity *pEntity = new CMapEntity;
-				pEntity->SetPlaceholder(TRUE);
-				pEntity->SetOrigin(HitPos);
-				pEntity->SetClass(CObjectBar::GetDefaultEntityClass());
-				
-				//Align the entity on the plane properly
-				//				pEntity->AlignOnPlane(HitPos, &pFace->plane, (pFace->plane.normal[2] > 0.0f) ? CMapEntity::ALIGN_BOTTOM : CMapEntity::ALIGN_TOP);
-				pEntity->AlignOnPlane(HitPos, &pFace->plane, (HitNormal[2] > 0.0f) ? CMapEntity::ALIGN_BOTTOM : CMapEntity::ALIGN_TOP);
-									
-				CMapWorld *pWorld = pDoc->GetMapWorld();
-				pDoc->AddObjectToWorld(pEntity);
-				
-				GetHistory()->KeepNew(pEntity);
 
-				//
-				// Select the new object.
-				//
-				pDoc->SelectObject(pEntity, CMapDoc::scClear | CMapDoc::scSelect | CMapDoc::scUpdateDisplay);
-				
- 				UpdateBox ub;
-				CMapObjectList ObjectList;
-				ObjectList.AddTail(pEntity);
-				ub.Objects = &ObjectList;
+				const char* pszClass = CObjectBar::GetDefaultEntityClass();
 
-				Vector mins;
-				Vector maxs;
-				pEntity->GetRender2DBox(mins, maxs);
-				ub.Box.SetBounds(mins, maxs);
+				// pDoc->CreateEntity automatically handles adding it to the world
+				CMapEntity* pEntity = pDoc->CreateEntity(pszClass, HitPos[0], HitPos[1], HitPos[2]);
 
-				pDoc->UpdateAllViews(NULL, MAPVIEW_UPDATE_OBJECTS, &ub);
-			
-				pDoc->SetModifiedFlag();
+				if (pEntity != NULL)
+				{
+					// Align the entity on the plane properly
+					pEntity->AlignOnPlane(HitPos, &pFace->plane, (HitNormal[2] > 0.0f) ? CMapEntity::ALIGN_BOTTOM : CMapEntity::ALIGN_TOP);
+					pEntity->CalcBounds(TRUE);
+					pDoc->CheckAutoVisGroup(pEntity); // Sort VisGroup
+
+					pDoc->SetModifiedFlag();
+				}
+				else
+				{
+					// Easter Egg triggered or failed, clear UI tool safely
+					SetEmpty();
+					pDoc->ToolUpdateViews(CMapView2D::updEraseTool);
+				}
 			}
 		}
 	}
@@ -730,7 +712,6 @@ void Marker3D::CreateMapObject(CMapView2D *pView)
 
 		m_pDocument->ExpandObjectKeywords(pPrefabObject, pWorld);
 		m_pDocument->AddObjectToWorld(pPrefabObject);
-
 		GetHistory()->KeepNew(pPrefabObject);
 
 		pobj = pPrefabObject;
@@ -742,44 +723,43 @@ void Marker3D::CreateMapObject(CMapView2D *pView)
 	{
 		GetHistory()->MarkUndoPosition(m_pDocument->Selection_GetList(), "New Entity");
 		
-		CMapEntity *pEntity = new CMapEntity;
-		
-		pEntity->SetPlaceholder(TRUE);
-		pEntity->SetOrigin(m_vecPos);
-		pEntity->SetClass(CObjectBar::GetDefaultEntityClass());
+		const char *pszClass = CObjectBar::GetDefaultEntityClass();
+		CMapEntity *pEntity = m_pDocument->CreateEntity(pszClass, m_vecPos[0], m_vecPos[1], m_vecPos[2]);
 
-		m_pDocument->AddObjectToWorld(pEntity);
-		
-		pobj = pEntity;
-		
-		GetHistory()->KeepNew(pEntity);
+		if (pEntity != NULL)
+		{
+			pobj = pEntity; 
+			m_pDocument->CheckAutoVisGroup(pEntity); 
+		}
+		else
+		{
+			SetEmpty();
+			m_pDocument->ToolUpdateViews(CMapView2D::updEraseTool);
+			return; 
+		}
 	}
 
-	m_pDocument->ToolUpdateViews(CMapView2D::updEraseTool);
+	// Make sure an object actually exists before updating views!
+	if (pobj != NULL)
+	{
+		m_pDocument->ToolUpdateViews(CMapView2D::updEraseTool);
 
-	//
-	// Select the new object.
-	//
-	m_pDocument->SelectObject(pobj, CMapDoc::scClear | CMapDoc::scSelect | CMapDoc::scUpdateDisplay);
+		// Select the new object.
+		m_pDocument->SelectObject(pobj, CMapDoc::scClear | CMapDoc::scSelect | CMapDoc::scUpdateDisplay);
 
-	//
-	// Update all the views.
-	//	
-	UpdateBox ub;
-	CMapObjectList ObjectList;
-	ObjectList.AddTail(pobj);
-	ub.Objects = &ObjectList;
+		// Update all the views.	
+		UpdateBox ub;
+		CMapObjectList ObjectList;
+		ObjectList.AddTail(pobj);
+		ub.Objects = &ObjectList;
 
-	Vector mins;
-	Vector maxs;
-	pobj->GetRender2DBox(mins, maxs);
-	ub.Box.SetBounds(mins, maxs);
+		Vector mins, maxs;
+		pobj->GetRender2DBox(mins, maxs);
+		ub.Box.SetBounds(mins, maxs);
 
-	m_pDocument->UpdateAllViews(NULL, MAPVIEW_UPDATE_OBJECTS, &ub);
+		m_pDocument->UpdateAllViews(NULL, MAPVIEW_UPDATE_OBJECTS, &ub);
+	}
 
 	SetEmpty();
-
 	m_pDocument->SetModifiedFlag();
 }
-
-

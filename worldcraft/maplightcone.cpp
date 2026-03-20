@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright ï¿½ 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: Renders a cone for spotlight entities. Only renders when the parent
 //			entity is selected.
@@ -509,53 +509,92 @@ void CMapLightCone::PostloadWorld(CMapWorld *pWorld)
 //-----------------------------------------------------------------------------
 void CMapLightCone::Render3D(CRender3D *pRender)
 {
-	if (Parent->IsSelected())
+	// Only draw if the parent entity is selected
+	if (!Parent || !Parent->IsSelected())
 	{
-		MaterialSystemInterface()->MatrixMode(MATERIAL_VIEW);
-		MaterialSystemInterface()->PushMatrix();
-
-		MaterialSystemInterface()->Translate(m_Origin[0],  m_Origin[1],  m_Origin[2]);
-
-		QAngle Angles;
-		GetAngles(Angles);
-
-		MaterialSystemInterface()->Rotate(Angles[YAW], 0, 0, 1);
-		MaterialSystemInterface()->Rotate(Angles[PITCH], 0, -1, 0);
-		MaterialSystemInterface()->Rotate(Angles[ROLL], 1, 0, 0);
-
-		//
-		// Render the cone faces flatshaded.
-		//
-		pRender->SetRenderMode(RENDER_MODE_TRANSLUCENT_FLAT);
-
-		for (int i = 0; i < m_Faces.Count(); i++)
-		{
-			CMapFace *pFace = m_Faces.Element(i);
-			pFace->Render3D(pRender);
-		}
-
-		//
-		// Render the cone faces in yellow wireframe (on top)
-		//
-		pRender->SetRenderMode(RENDER_MODE_WIREFRAME);
-
-		for (int i = 0; i < m_Faces.Count(); i++)
-		{
-			CMapFace *pFace = m_Faces.Element(i);
-
-			color32 rgbColor = pFace->GetRenderColor();
-			pFace->SetRenderColor(255, 255, 0);
-			pFace->Render3D(pRender);
-			pFace->SetRenderColor(rgbColor);
-		}
-
-		//
-		// Restore the default rendering mode.
-		//
-		pRender->SetRenderMode(RENDER_MODE_DEFAULT);
-
-		MaterialSystemInterface()->PopMatrix();
+		return;
 	}
+
+	if ((m_fQuadraticAttn == 0) && (m_fLinearAttn == 0) && (m_fConstantAttn == 0))
+	{
+		return;
+	}
+
+	float fScaleFactor = m_fQuadraticAttn * 10000.0f + m_fLinearAttn * 100.0f + m_fConstantAttn;
+	if (fScaleFactor <= 0.0f) return;
+
+	float fMaxDist = 0;
+	SolveQuadratic(fMaxDist, 10.0f * fScaleFactor, m_fQuadraticAttn, m_fLinearAttn, m_fConstantAttn);
+
+	// Cap ridiculous distances so we don't draw infinitely
+	if (fMaxDist > 4096.0f) fMaxDist = 4096.0f;
+	if (fMaxDist <= 0.0f) return;
+
+	// Clamp angles to prevent Tan() math from exploding near 90 degrees
+	float clampOuter = m_fOuterConeAngle;
+	if (clampOuter > 89.0f) clampOuter = 89.0f;
+	
+	float clampInner = m_fInnerConeAngle;
+	if (clampInner > 89.0f) clampInner = 89.0f;
+
+	float fOuterRadius = fMaxDist * tan(clampOuter * (3.14159265f / 180.0f));
+	float fInnerRadius = fMaxDist * tan(clampInner * (3.14159265f / 180.0f));
+
+	QAngle Angles;
+	GetAngles(Angles);
+	
+	Angles[PITCH] = -Angles[PITCH];
+
+	Vector vecForward, vecRight, vecUp;
+	AngleVectors(Angles, &vecForward, &vecRight, &vecUp);
+
+	Vector vecTip = m_Origin + (vecForward * fMaxDist);
+
+	// Enter Wireframe mode
+	RenderMode_t oldMode = pRender->GetCurrentRenderMode();
+	pRender->SetRenderMode(RENDER_MODE_WIREFRAME);
+	pRender->BeginRenderHitTarget(this);
+
+	// Draw wireframe cones
+	int nSteps = 16;
+	float flStep = (360.0f / nSteps) * (3.14159265f / 180.0f);
+
+	for (int i = 0; i < nSteps; i++)
+	{
+		float cos1 = cos(i * flStep);
+		float sin1 = sin(i * flStep);
+		float cos2 = cos((i + 1) * flStep);
+		float sin2 = sin((i + 1) * flStep);
+
+		// Outer Cone (Standard Yellow Guide)
+		Vector p1_out = vecTip + (vecRight * cos1 * fOuterRadius) + (vecUp * sin1 * fOuterRadius);
+		Vector p2_out = vecTip + (vecRight * cos2 * fOuterRadius) + (vecUp * sin2 * fOuterRadius);
+		
+		pRender->RenderLine(p1_out, p2_out, 255, 255, 0); // Yellow Ring
+		
+		// Draw 4 connective lines back to the source (North, South, East, West)
+		if (i % 4 == 0)
+		{
+			pRender->RenderLine(m_Origin, p1_out, 255, 255, 0);
+		}
+
+		// Inner Cone (Actual Light Color)
+		if (m_fInnerConeAngle > 0.0f && m_fInnerConeAngle <= m_fOuterConeAngle)
+		{
+			Vector p1_in = vecTip + (vecRight * cos1 * fInnerRadius) + (vecUp * sin1 * fInnerRadius);
+			Vector p2_in = vecTip + (vecRight * cos2 * fInnerRadius) + (vecUp * sin2 * fInnerRadius);
+			
+			pRender->RenderLine(p1_in, p2_in, r, g, b); // Color picked by user
+
+			if (i % 4 == 0)
+			{
+				pRender->RenderLine(m_Origin, p1_in, r, g, b);
+			}
+		}
+	}
+
+	pRender->EndRenderHitTarget();
+	pRender->SetRenderMode(oldMode);
 }
 
 

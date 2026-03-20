@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -43,8 +43,8 @@ static char THIS_FILE[] = __FILE__;
 #define _Snap(n) ((((n) / pDoc->GetGridSpacing()) * pDoc->GetGridSpacing()))
 
 
-#define ZOOM_MIN		0.03125
-#define ZOOM_MAX		256.0
+#define ZOOM_MIN		0.001f   // previosuly it was 0.03125
+#define ZOOM_MAX		256.0f
 
 
 static DrawType_t __eNextViewType = VIEW2D_XY;
@@ -77,6 +77,8 @@ BEGIN_MESSAGE_MAP(CMapView2D, CMapView)
 	ON_WM_MOUSEMOVE()
 	ON_WM_MOUSEWHEEL()
 	ON_WM_LBUTTONUP()
+	ON_WM_MBUTTONDOWN()
+	ON_WM_MBUTTONUP()
 	ON_WM_HSCROLL()
 	ON_WM_VSCROLL()
 	ON_WM_RBUTTONDOWN()
@@ -523,19 +525,31 @@ void CMapView2D::DrawGrid(CDC *pDC)
 		return;
 	}
 
-	//
-	// Check for too small grid.
-	//
 	int nGridSpacing = pDoc->GetGridSpacing();
-	BOOL bNoSmallGrid = FALSE;
-	if ((((float)nGridSpacing * m_fZoom) < 4.0f) && Options.view2d.bHideSmallGrid)
-	{
-		bNoSmallGrid = TRUE;
-	}
 
 	//
-	// No dots if too close together.
+	// Adaptive Grid Spacing
+	// Instead of hiding the grid when it gets too small (vanishing grid bug),
+	// we automatically double the spacing until it's visible (at least 4 pixels).
+	// This ensures you always have a grid, even when fully zoomed out.
 	//
+	int nVisibleSpacing = nGridSpacing;
+	if (nVisibleSpacing <= 0) nVisibleSpacing = 64; // Safety
+	
+	while ( ((float)nVisibleSpacing * m_fZoom) < 8.0f )
+	{
+		int nOld = nVisibleSpacing;
+		nVisibleSpacing *= 2;
+		
+		// Integer overflow safety catch
+		if (nVisibleSpacing <= 0 || nVisibleSpacing < nOld) 
+		{
+			nVisibleSpacing = nOld;
+			break; 
+		}
+	}
+
+	// No dots if too close together (redundant with adaptive spacing, but good safety)
 	BOOL bGridDots = Options.view2d.bGridDots;
 
 	int iWindowWidth  = m_rectClient.Width();
@@ -549,14 +563,13 @@ void CMapView2D::DrawGrid(CDC *pDC)
 	CPoint ptOrg = pDC->GetWindowOrg();
 
 	//
-	// Find the window extents snapped to the nearest grid that is just outside the view,
-	// and clamped to the legal world coordinates.
+	// Find the window extents snapped to the nearest VISIBLE grid that is just outside the view
 	//
-	int x1 = _Snap(ptOrg.x - nGridSpacing);
-	int x2 = x1 + iWindowWidth / m_fZoom + nGridSpacing * 3;
+	int x1 = (ptOrg.x / nVisibleSpacing) * nVisibleSpacing - nVisibleSpacing;
+	int x2 = x1 + iWindowWidth / m_fZoom + nVisibleSpacing * 3;
 
-	int y1 = _Snap(ptOrg.y - nGridSpacing);
-	int y2 = y1 + iWindowHeight / m_fZoom + nGridSpacing * 3;
+	int y1 = (ptOrg.y / nVisibleSpacing) * nVisibleSpacing - nVisibleSpacing;
+	int y2 = y1 + iWindowHeight / m_fZoom + nVisibleSpacing * 3;
 
 	x1  = clamp(x1, g_MIN_MAP_COORD, g_MAX_MAP_COORD);
 	x2  = clamp(x2, g_MIN_MAP_COORD, g_MAX_MAP_COORD);
@@ -576,7 +589,8 @@ void CMapView2D::DrawGrid(CDC *pDC)
 	//
 	BOOL bSel = FALSE;
 
-	for (int y = y1; y <= y2; y += nGridSpacing)
+	// Iterate by nVisibleSpacing, not nGridSpacing
+	for (int y = y1; y <= y2; y += nVisibleSpacing)
 	{
 		//
 		// Don't draw outside the map bounds.
@@ -628,25 +642,17 @@ void CMapView2D::DrawGrid(CDC *pDC)
 		}
 
 		//
-		// Don't draw the base grid if it is too small.
-		//
-		if (!bSel && bNoSmallGrid)
-		{
-			continue;
-		}
-
-		//
 		// Always draw lines for the axes and map boundaries.
 		//
-		if ((!bGridDots) || (bSel) || (y == g_MAX_MAP_COORD) || (y == g_MIN_MAP_COORD))
+		if ((!bGridDots) || (bSel) || (y == g_MAX_MAP_COORD) || (y == g_MIN_MAP_COORD) || !Options.view2d.bHideSmallGrid)
 		{
 			pDC->MoveTo(x1 * m_fZoom, y * m_fZoom);
 			pDC->LineTo(x2 * m_fZoom, y * m_fZoom);
 		}
 
-		if (bGridDots && !bNoSmallGrid)
+		if (bGridDots)
 		{
-			for (int xx = x1; xx <= x2; xx += nGridSpacing)
+			for (int xx = x1; xx <= x2; xx += nVisibleSpacing)
 			{
 				pDC->SetPixel(xx * m_fZoom, y * m_fZoom, m_dwDotColor);
 			}
@@ -664,7 +670,7 @@ void CMapView2D::DrawGrid(CDC *pDC)
 	//
 	bSel = FALSE;
 
-	for (int x = x1; x <= x2; x += nGridSpacing)
+	for (int x = x1; x <= x2; x += nVisibleSpacing)
 	{
 		//
 		// Don't draw outside the map bounds.
@@ -716,25 +722,17 @@ void CMapView2D::DrawGrid(CDC *pDC)
 		}
 
 		//
-		// Don't draw the base grid if it is too small.
-		//
-		if (!bSel && bNoSmallGrid)
-		{
-			continue;
-		}
-
-		//
 		// Always draw lines for the axes and map boundaries.
 		//
-		if ((!bGridDots) || (bSel) || (x == g_MAX_MAP_COORD) || (x == g_MIN_MAP_COORD))
+		if ((!bGridDots) || (bSel) || (x == g_MAX_MAP_COORD) || (x == g_MIN_MAP_COORD) || !Options.view2d.bHideSmallGrid)
 		{
 			pDC->MoveTo(x * m_fZoom, y1 * m_fZoom);
 			pDC->LineTo(x * m_fZoom, y2 * m_fZoom);
 		}
 
-		if (bGridDots && !bNoSmallGrid)
+		if (bGridDots)
 		{
-			for (int yy = y1; yy <= y2; yy += nGridSpacing)
+			for (int yy = y1; yy <= y2; yy += nVisibleSpacing)
 			{
 				pDC->SetPixel(x * m_fZoom, yy * m_fZoom, m_dwDotColor);
 			}
@@ -1059,6 +1057,7 @@ void CMapView2D::Update(int cmd, CDC *pDC, CRgn *pRgn)
 	}
 	
 	DrawDC.SelectObject(pOldDrawBmp);
+	ToolDC.SelectObject(pOldToolBmp);
 
 	if (m_pwndTitle != NULL)
 	{
@@ -1561,30 +1560,34 @@ void CMapView2D::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		}
 
 		case VK_UP:
-		{
-			// scroll up
-			OnVScroll(SB_LINEUP, 0, NULL);
-			break;
-		}
-
 		case VK_DOWN:
-		{
-			// scroll down
-			OnVScroll(SB_LINEDOWN, 0, NULL);
-			break;
-		}
-
 		case VK_LEFT:
-		{
-			// scroll up
-			OnHScroll(SB_LINELEFT, 0, NULL);
-			break;
-		}
-
 		case VK_RIGHT:
 		{
-			// scroll up
-			OnHScroll(SB_LINERIGHT, 0, NULL);
+			// If we have selected objects, Nudge them!
+			if (pDoc->Selection_GetCount() > 0)
+			{
+				// Construct Axis definition locally so we can pass it to Doc
+				Axes2 axes;
+				axes.axHorz = axHorz;
+				axes.axVert = axVert;
+				axes.bInvertHorz = bInvertHorz;
+				axes.bInvertVert = bInvertVert;
+				
+				// Nudge (Pass TRUE for snapping to grid)
+				pDoc->NudgeObjects(axes, nChar, TRUE);
+			}
+			else
+			{
+				// No selection? Scroll the view instead (Classic behavior)
+				switch (nChar)
+				{
+				case VK_UP:    OnVScroll(SB_LINEUP, 0, NULL); break;
+				case VK_DOWN:  OnVScroll(SB_LINEDOWN, 0, NULL); break;
+				case VK_LEFT:  OnHScroll(SB_LINELEFT, 0, NULL); break;
+				case VK_RIGHT: OnHScroll(SB_LINERIGHT, 0, NULL); break;
+				}
+			}
 			break;
 		}
 
@@ -2367,6 +2370,33 @@ void CMapView2D::OnLButtonUp(UINT nFlags, CPoint point)
 	CView::OnLButtonUp(nFlags, point);
 }
 
+//-----------------------------------------------------------------------------
+// J.A.C.K Style Middle Mouse Panning
+//-----------------------------------------------------------------------------
+void CMapView2D::OnMButtonDown(UINT nFlags, CPoint point)
+{
+	// Start panning (Same logic as Space+LeftClick, but dedicated)
+	m_sizeScrolled.cx = m_sizeScrolled.cy = 0;
+	m_MouseDrag = MD_DRAG;
+
+	m_ptLDownClient = point;
+
+	SetCapture();
+	SetTimer(TIMER_MOUSEDRAG, 10, NULL);
+	SetCursor(m_hcurHandClosed);
+}
+
+void CMapView2D::OnMButtonUp(UINT nFlags, CPoint point)
+{
+	// Stop Panning
+	if (m_MouseDrag == MD_DRAG)
+	{
+		m_MouseDrag = MD_NOTHING;
+		ReleaseCapture();
+		KillTimer(TIMER_MOUSEDRAG);
+		SetCursor(AfxGetApp()->LoadStandardCursor(IDC_ARROW));
+	}
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: 

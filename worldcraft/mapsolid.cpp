@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2003, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2003, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -653,6 +653,11 @@ void CMapSolid::DoTransform(Box3D *t)
 	{
 		CMapFace &curface = Faces[i];
 
+		// Sanitize Texture Scales before doing math
+		// If scale is 0 or extremely close to it, reset to default to prevent crash
+		if (fabs(curface.texture.scale[0]) < 0.0001f) curface.texture.scale[0] = 0.25f;
+		if (fabs(curface.texture.scale[1]) < 0.0001f) curface.texture.scale[1] = 0.25f;
+
 		//
 		// Offset texture coordinates if we're moving and texture locking.
 		//
@@ -671,8 +676,6 @@ void CMapSolid::DoTransform(Box3D *t)
 
 		//
 		// Transform the face points.
-		// UNDONE: Recreate the face points based on the new plane points instead of this. Do this
-		//		   for all the transformation functions.
 		//
 		for (int j = 0; j < curface.nPoints; j++)
 		{
@@ -687,8 +690,7 @@ void CMapSolid::DoTransform(Box3D *t)
 		if (t->IsRotating())
 		{
 			//
-			// If we are rotating and texture locking, rotate the texture axes and
-			// update the U/V shifts.
+			// If we are rotating and texture locking...
 			//
 			if (Options.IsLockingTextures())
 			{
@@ -696,8 +698,7 @@ void CMapSolid::DoTransform(Box3D *t)
 				Vector SaveOrg = t->stat.rotate_org;
 				ZeroVector(t->stat.rotate_org);
 
-				// Rotate the U/V axes to keep them oriented the same relative
-				// to this face.
+				// Rotate the U/V axes to keep them oriented the same relative to this face.
 				t->TranslatePoint(curface.texture.UAxis.AsVector3D());
 				t->TranslatePoint(curface.texture.VAxis.AsVector3D());
 
@@ -709,13 +710,21 @@ void CMapSolid::DoTransform(Box3D *t)
 				ZeroVector(Shift);
 				t->TranslatePoint(Shift);
 
-				curface.texture.UAxis[3] -= DotProduct(Shift, curface.texture.UAxis.AsVector3D()) / curface.texture.scale[0];
-				curface.texture.VAxis[3] -= DotProduct(Shift, curface.texture.VAxis.AsVector3D()) / curface.texture.scale[1];
+				// Safety checks on division were missing here
+				float uScale = curface.texture.scale[0];
+				float vScale = curface.texture.scale[1];
+				
+				// Calculate Shifts safely
+				float uDot = DotProduct(Shift, curface.texture.UAxis.AsVector3D());
+				float vDot = DotProduct(Shift, curface.texture.VAxis.AsVector3D());
+
+				curface.texture.UAxis[3] -= uDot / uScale;
+				curface.texture.VAxis[3] -= vDot / vScale;
+
 				curface.NormalizeTextureShifts();
 			}
 			//
-			// If we are not texture locking, recalculate the texture axes based on current
-			// texture alignment setting. This prevents the axes from becoming normal to the face.
+			// If not texture locking, reset axes based on alignment settings
 			//
 			else
 			{
@@ -1177,10 +1186,10 @@ void CMapSolid::SetRenderColor(unsigned char uchRed, unsigned char uchGreen, uns
 	int nFaces = Faces.GetCount();
 	for (int i = 0; i < nFaces; i++)
 	{
+
 		Faces[i].SetRenderColor(uchRed, uchGreen, uchBlue);
 	}
 }
-
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -1318,7 +1327,7 @@ int CMapSolid::CreateFromPlanes( DWORD dwFlags )
 				//
 				// Check for duplicate plane within some tolerance.
 				//
-				if ((DotProduct(f1, f2) > 0.999) && (fabs(f->dist - pFaceCheck->plane.dist) < 0.01))
+				if ((DotProduct(f1, f2) > 0.99999f) && (fabs(f->dist - pFaceCheck->plane.dist) < 0.001f))
 				{
 					useplane[j] = FALSE;
 					break;
@@ -1833,32 +1842,27 @@ bool CMapSolid::ShouldRenderLast()
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: Renders the solid using the default render mode. If the solid is
-//			currently selected, it will be rendered with a yellow wireframe
-//			in a second pass.
-// Input  : pRender - Rendering interface.
+// Purpose: Renders the solid using the default render mode.
+// UPGRADE: Added support for Hiding Nodraw faces.
 //-----------------------------------------------------------------------------
 void CMapSolid::Render3D(CRender3D *pRender)
 {
 	pRender->SetRenderMode(RENDER_MODE_DEFAULT);
 
-	//
-	// determine whether or not this is a displacement solid - i.e. one of the faces
-	// on this solid is displaced
-	//
 	CMapDoc *pDoc = CMapDoc::GetActiveMapDoc();
 	if( !pDoc )
 		return;
 
 	bool bMaskFaces = pDoc->IsDispSolidDrawMask() && HasDisp();
+	
+	// FILipKOS: Check if we should hide nodraw
+	bool bHideNodraw = pRender->IsEnabled(RENDER_HIDE_NODRAW);
 
-	//
-	// Determine whether we need to render in one or two passes. If we are selected,
-	// and rendering in flat or textured mode, we need to render using two passes.
-	//
 	int nPasses;
 	SelectionState_t eSolidSelectionState = GetSelectionState();
 	RenderMode_t eDefaultRenderMode = pRender->GetDefaultRenderMode();
+	
+	// 2 passes for selected objects (Normal + Wireframe)
 	if ((eSolidSelectionState != SELECT_NONE) && (eDefaultRenderMode != RENDER_MODE_WIREFRAME))
 	{
 		nPasses = 2;
@@ -1871,9 +1875,6 @@ void CMapSolid::Render3D(CRender3D *pRender)
 	int iStartPass = 1;
 	for (int nPass = iStartPass; nPass <= nPasses; nPass++)
 	{
-		//
-		// Render the second pass in wireframe.
-		//
 		if (nPass == 2)
 		{
 			pRender->SetRenderMode(RENDER_MODE_WIREFRAME);
@@ -1881,11 +1882,30 @@ void CMapSolid::Render3D(CRender3D *pRender)
 
 		for (int nFace = 0; nFace < GetFaceCount(); nFace++)
 		{
-			CMapFace *pFace = GetFace(nFace);
+			CMapFace* pFace = GetFace(nFace);
 
-			// only render displaced faces on a displaced solid when the displacement
-			// solid render mask is set
-			if( bMaskFaces && !pFace->HasDisp() )
+			// Skip rendering if Nodraw is hidden
+			if (bHideNodraw)
+			{
+				char szTexName[260];
+				// Access the raw string name directly
+				const char* pszFaceTex = pFace->texture.texture;
+
+				if (pszFaceTex)
+				{
+					strncpy(szTexName, pszFaceTex, sizeof(szTexName));
+					szTexName[sizeof(szTexName) - 1] = 0;
+					_strlwr(szTexName);
+
+					if (strstr(szTexName, "nodraw") != NULL)
+					{
+						continue; // Skip
+					}
+				}
+			}
+
+			// only render displaced faces on a displaced solid when the displacement solid render mask is set
+			if (bMaskFaces && !pFace->HasDisp())
 				continue;
 
 			if( pRender->IsInLightingPreview() )
@@ -1913,12 +1933,8 @@ void CMapSolid::Render3D(CRender3D *pRender)
 		}
 	}
 	
-	//
-	// Put the original render mode back.
-	//
 	pRender->SetRenderMode(RENDER_MODE_DEFAULT);
 }
-
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
@@ -2302,4 +2318,3 @@ void CMapSolid::Render2D(CRender2D *pRender)
 	pRender->MoveTo(ptCenter.x + 3, ptCenter.y - 3);
 	pRender->LineTo(ptCenter.x - 4, ptCenter.y + 4);
 }
-

@@ -1,4 +1,4 @@
-//====== Copyright © 1996-2003, Valve Corporation, All rights reserved. =======
+//====== Copyright ï¿½ 1996-2003, Valve Corporation, All rights reserved. =======
 //
 // Purpose: 
 //
@@ -316,6 +316,9 @@ class CMapDoc : public CDocument
 		void UpdateAllObjects(void);
 		void UpdateObject(CMapClass *pMapClass);
 		void UpdateVisibilityAll(void);
+		static bool CheckEasterEgg(const char* pszClassName);
+		void UpdateAutoVisGroups(void);
+		void CheckAutoVisGroup(CMapClass *pObject);
 		void UpdateVisibility(CMapClass *pObject);
 
 		//
@@ -342,8 +345,8 @@ class CMapDoc : public CDocument
 		//
 		// List of VisGroups.
 		//
-		CVisGroup *VisGroups_AddGroup(CVisGroup *pGroup);
 		CVisGroup *VisGroups_AddGroup(LPCTSTR pszName);
+	    CVisGroup *VisGroups_AddGroup(CVisGroup *pGroup);
 		static BOOL VisGroups_CheckForGroupCallback(CMapClass *pObject, CVisGroup *pGroup);
 		int VisGroups_GetCount(void);
 		POSITION VisGroups_GetHeadPosition(void);

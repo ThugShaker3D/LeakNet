@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright ï¿½ 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -174,20 +174,23 @@ void CTextureWindow::SetTypeFilter( int filter, bool enable )
 }
 
 //-----------------------------------------------------------------------------
-// Purpose: 
-// Input  : *pTE - 
-//			bStart - 
-// Output : Returns TRUE on success, FALSE on failure.
+// Purpose: Calculates the position of each texture for display.
+// Fixed Aspect Ratio. Textures are no longer squashed into squares.
 //-----------------------------------------------------------------------------
 BOOL CTextureWindow::EnumTexturePositions(TWENUMPOS *pTE, BOOL bStart)
 {
 	RECT &texrect = pTE->texrect;
 
+	// Calculate fixed grid cell size
+	int nGridCellSize = iDisplaySize; 
+	// Fixed Text/Icon height
+	int nLabelHeight = (8 + iTexNameFontHeight + iTexIconHeight); 
+
 	if (bStart)
 	{
 		pTE->cur_x = iPadding;
 		pTE->cur_y = iPadding;
-		pTE->largest_y = 0;
+		pTE->largest_y = 0; 
 		pTE->iTexIndex = 0;
 
 		if (IsWindow(m_hWnd))
@@ -200,6 +203,7 @@ BOOL CTextureWindow::EnumTexturePositions(TWENUMPOS *pTE, BOOL bStart)
 	
 	bool bFound = false;
 	
+	// --- FIND NEXT VALID TEXTURE ---
 	do
 	{
 		pTE->pTex = g_Textures.EnumActiveTextures(&pTE->iTexIndex, m_eTextureFormat);
@@ -209,29 +213,22 @@ BOOL CTextureWindow::EnumTexturePositions(TWENUMPOS *pTE, BOOL bStart)
 
 		bFound = false;
 
-		// If we are iterating a specific list of textures, make sure it is in the list.
-		// dvs: inefficient, the specific list should control the loop, not act as a filter
 		if ((m_pSpecificList != NULL) && !m_pSpecificList->Find(pTE->pTex))
 			continue;
 
-		// Filter by texture name.
 		char szTemp[MAX_PATH];
 		pTE->pTex->GetShortName(szTemp);
+		
+		// Name filtering is fast (string only), so we always do it.
 		if (MatchKeywords(szTemp, m_Filters, m_nFilters))
 		{
-			//
-			// Filter by keywords.
-			//
-
-			// NOTE: Try not to access the material here when finding the position
-			// because it causes the materials to be cached (slow!!)
 			if (m_nKeywords)
 			{
+				// Keyword checking might trigger a load if keywords aren't cached, 
+				// but usually faster than material load.
 				pTE->pTex->GetKeywords(szTemp);
 				if (MatchKeywords(szTemp, m_Keyword, m_nKeywords))
-				{
 					bFound = true;
-				}
 			}
 			else
 			{
@@ -239,10 +236,10 @@ BOOL CTextureWindow::EnumTexturePositions(TWENUMPOS *pTE, BOOL bStart)
 			}
 		}
 
-		// Filter based on opacity, etc.
-		// NOTE: Try not to access the material here when finding the position
-		// because it causes the materials to be cached (slow!!)
-		if (bFound && ((m_nTypeFilter & TYPEFILTER_ALL) != TYPEFILTER_ALL))
+		// Check if loaded before doing heavy checks
+		bool bIsLoaded = pTE->pTex->IsLoaded();
+
+		if (bIsLoaded && bFound && ((m_nTypeFilter & TYPEFILTER_ALL) != TYPEFILTER_ALL))
 		{
 			IMaterial* pMaterial = pTE->pTex->GetMaterial();
 			if (pMaterial)
@@ -250,36 +247,28 @@ BOOL CTextureWindow::EnumTexturePositions(TWENUMPOS *pTE, BOOL bStart)
 				bFound = false;
 				if ( pMaterial->GetMaterialVarFlag( MATERIAL_VAR_SELFILLUM ) )
 				{
-					if (m_nTypeFilter & TYPEFILTER_SELFILLUM)
-						bFound = true;
+					if (m_nTypeFilter & TYPEFILTER_SELFILLUM) bFound = true;
 				}
 				if ( pMaterial->GetMaterialVarFlag( MATERIAL_VAR_BASEALPHAENVMAPMASK ) )
 				{
-					if (m_nTypeFilter & TYPEFILTER_ENVMASK)
-						bFound = true;
+					if (m_nTypeFilter & TYPEFILTER_ENVMASK) bFound = true;
 				}
-
 				if ( pMaterial->GetMaterialVarFlag( MATERIAL_VAR_TRANSLUCENT ) )
 				{
-					if (m_nTypeFilter & TYPEFILTER_TRANSLUCENT)
-						bFound = true;
+					if (m_nTypeFilter & TYPEFILTER_TRANSLUCENT) bFound = true;
 				}
 				else
 				{
-					if (m_nTypeFilter & TYPEFILTER_OPAQUE)
-						bFound = true;
+					if (m_nTypeFilter & TYPEFILTER_OPAQUE) bFound = true;
 				}
 			}
 		}
 
-		// Blow off zero-size materials, but only if they've been loaded...
-		// Otherwise we have to cache everything which will take forever...
-		if ( bFound && pTE->pTex->IsLoaded() )
+		// If it IS loaded but has invalid dimensions, skip it.
+		if ( bIsLoaded && bFound )
 		{
-			if ((pTE->pTex->GetWidth() == 0) || (pTE->pTex->GetHeight() == 0))
-			{
+			if ((pTE->pTex->GetWidth() <= 0) || (pTE->pTex->GetHeight() <= 0))
 				bFound = false;
-			}
 		}
 			
 	} while ((pTE->pTex != NULL) && (!bFound));
@@ -289,29 +278,59 @@ BOOL CTextureWindow::EnumTexturePositions(TWENUMPOS *pTE, BOOL bStart)
 		return(FALSE);
 	}
 
+	// --------------------------------------------------------
+	// Aspect Ratio Fitting (Safe Mode)
+	// --------------------------------------------------------
+	bool bIsLoaded = pTE->pTex->IsLoaded();
+	float nWidth, nHeight;
+
+	// If not loaded, don't ask for dimensions (might force disk read).
+	// Just pretend it's a square. It will resize correctly when painted (loaded).
+	if (bIsLoaded)
+	{
+		nWidth = (float)pTE->pTex->GetWidth();
+		nHeight = (float)pTE->pTex->GetHeight();
+	}
+	else
+	{
+		nWidth = (float)nGridCellSize;
+		nHeight = (float)nGridCellSize;
+	}
+	
+	// Fallback for bad data
+	if (nWidth <= 0) nWidth = (float)nGridCellSize;
+	if (nHeight <= 0) nHeight = (float)nGridCellSize;
+
+	// Calculate Scaling Factor to fit INSIDE the grid cell
+	float scaleW = (float)nGridCellSize / nWidth;
+	float scaleH = (float)nGridCellSize / nHeight;
+	float scale = (scaleW < scaleH) ? scaleW : scaleH; 
+
+	int nDrawWidth = (int)(nWidth * scale);
+	int nDrawHeight = (int)(nHeight * scale);
+
+	// Center the image within the grid cell
+	int offsetX = (nGridCellSize - nDrawWidth) / 2;
+	int offsetY = (nGridCellSize - nDrawHeight) / 2;
+
 doresize:
-
-	SetRect( &texrect, pTE->cur_x, pTE->cur_y,
-		pTE->cur_x + iDisplaySize,
-		pTE->cur_y + iDisplaySize );
-
-	// if we've got one texture on this row already, and this one goes out of 
-	// the client area, jump to the next row. we want to have at least one texture on 
-	// each row, or we will sit in an infinite loop.
-	if(pTE->cur_x > iPadding && texrect.right > pTE->clientrect.right)
+	if (pTE->cur_x + nGridCellSize > pTE->clientrect.right && pTE->cur_x > iPadding)
 	{
 		pTE->cur_x = iPadding;
-		pTE->cur_y = pTE->largest_y + iPadding;
-		goto doresize;
+		// Advance by fixed Grid Size + Text Height + Padding
+		pTE->cur_y += (nGridCellSize + nLabelHeight + iPadding);
 	}
 
-	texrect.bottom += (8 + iTexNameFontHeight + iTexIconHeight);
+	// Set the HIT/DRAW RECTANGLE
+	SetRect( &texrect, 
+		pTE->cur_x + offsetX, 
+		pTE->cur_y + offsetY,
+		pTE->cur_x + offsetX + nDrawWidth,
+		pTE->cur_y + offsetY + nDrawHeight );
 
-	if(texrect.bottom > pTE->largest_y)
-		pTE->largest_y = texrect.bottom;
+	texrect.bottom += nLabelHeight;
 
-	// update cur_x
-	pTE->cur_x = texrect.right + iPadding;
+	pTE->cur_x += (nGridCellSize + iPadding);
 
 	return TRUE;
 }
@@ -926,5 +945,3 @@ void CTextureWindow::SetTextureFormat(TEXTUREFORMAT eTextureFormat)
 {
 	m_eTextureFormat = eTextureFormat;
 }
-
-

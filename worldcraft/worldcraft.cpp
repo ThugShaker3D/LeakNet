@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: The application object.
 //
@@ -9,12 +9,14 @@
 #include <io.h>
 #include <stdlib.h>
 #include <direct.h>
+#include <mmsystem.h>
 #include "BuildNum.h"
 #include "Splash.h"
 #include "Options.h"
 #include "MainFrm.h"
 #include "ChildFrm.h"
 #include "MapDoc.h"
+#include "DiscordManager.h"
 #include "MapView3D.h"
 #include "MapView2D.h"
 #include "PakDoc.h"
@@ -178,34 +180,9 @@ static void EnsureTrailingBackslash(char *psz)
 //			from the registry.
 //-----------------------------------------------------------------------------
 static const char *s_pszOldAppName = NULL;
-void CWorldcraft::BeginImportWCSettings(void)
-{
-	s_pszOldAppName = m_pszAppName;
-	m_pszAppName = "Worldcraft";
-	SetRegistryKey("LeakNet");
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Tweaks our data members to enable us to import old Valve Hammer Editor
-//			settings from the registry.
-//-----------------------------------------------------------------------------
-void CWorldcraft::BeginImportVHESettings(void)
-{
-	s_pszOldAppName = m_pszAppName;
-	m_pszAppName = "Valve Hammer Editor";
-	SetRegistryKey("LeakNet");
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Restores our tweaked data members to their original state.
-//-----------------------------------------------------------------------------
-void CWorldcraft::EndImportSettings(void)
-{
-	m_pszAppName = s_pszOldAppName;
-	SetRegistryKey("LeakNet");
-}
+void CWorldcraft::BeginImportWCSettings(void) { }
+void CWorldcraft::BeginImportVHESettings(void) { }
+void CWorldcraft::EndImportSettings(void) { }
 
 
 //-----------------------------------------------------------------------------
@@ -530,6 +507,14 @@ static SpewRetval_t WorldcraftDbgOutput( SpewType_t spewType, char const *pMsg )
 //-----------------------------------------------------------------------------
 BOOL CWorldcraft::InitInstance(void)
 {
+	// Enable memory leak detection in Debug builds
+#ifdef _DEBUG
+	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF);
+#endif
+
+	// Increase timer resolution to 1ms for smoother uncapped FPS
+	timeBeginPeriod(1);
+
 	SpewOutputFunc( WorldcraftDbgOutput );
 	MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f, false, false, false );
 	int nSize = sizeof(CMapClass);
@@ -594,7 +579,13 @@ BOOL CWorldcraft::InitInstance(void)
 
 	mychdir(m_szAppDir);
 
+	if (m_pszAppName != NULL)
+	{
+		free((void*)m_pszAppName);
+	}
+	m_pszAppName = _strdup("Worldcraft++");
 	SetRegistryKey("LeakNet");
+
 	WriteProfileString("General", "Directory", m_szAppDir);
 
 	//
@@ -693,23 +684,42 @@ BOOL CWorldcraft::InitInstance(void)
 	//
 	Options.Init();
 
-	//
-	// Initialize the texture manager and load all textures.
-	//
-	if (!g_Textures.Initialize(g_pGameConfig->m_szGameDir, m_pMainWnd->m_hWnd))
+	if (g_pGameConfig)
 	{
-		Msg(mwError, "Failed to initialize texture system.");
-	}
-	else
-	{
-		//
-		// Initialize studio model rendering (must happen after g_Textures.Initialize since
-		// g_Textures.Initialize kickstarts the material system and sets up g_MaterialSystemClientFactory)
-		//
-		StudioModel::Initialize();
+		const char *pModDir = g_pGameConfig->m_szModDir;
+		const char *pGameDir = g_pGameConfig->m_szGameDir;
+		
+		// If a Mod Dir is specified, use it. Otherwise, fallback to Base Game
+		const char *pMountDir = (pModDir && pModDir[0]) ? pModDir : pGameDir;
+
+		if (pMountDir && pMountDir[0])
+		{
+			// Inject -game parameter into VFileSystem
+			CommandLine()->AppendParm("-game", pMountDir);
+
+			// Set VPROJECT Environment Variable (MaterialSystem depends on this!)
+			char szEnv[MAX_PATH + 32];
+			sprintf(szEnv, "VPROJECT=%s", pMountDir);
+			_putenv(szEnv);
+		}
+
+		// Initialize the texture manager and load all textures
+		// Start crawling from the Mod Dir so custom WADs and VMTs index first
+		if (!g_Textures.Initialize(pMountDir, m_pMainWnd->m_hWnd))
+		{
+			Msg(mwError, "Failed to initialize texture system.");
+		}
+		else
+		{
+			StudioModel::Initialize();
+		}
 	}
 
 	g_Textures.LoadAllGraphicsFiles();
+
+	// Start Discord RPC
+	CDiscordManager::SetStartTime();
+	CDiscordManager::Init();
 
 	return TRUE;
 }
@@ -720,6 +730,9 @@ BOOL CWorldcraft::InitInstance(void)
 //-----------------------------------------------------------------------------
 int CWorldcraft::ExitInstance()
 {
+	// Stop Discord RPC
+	CDiscordManager::Shutdown();
+
 	//
 	// Delete the tool manager singleton.
 	//
@@ -729,6 +742,9 @@ int CWorldcraft::ExitInstance()
 	{
 		SpewOutputFunc( NULL ); // VXP: Will prevent MaterialSystem to spew into the void after quitting from BSP lighting preview enabled
 	}
+
+	// Reset timer resolution (from Uncapped FPS fix)
+	timeEndPeriod(1);
 
    return CWinApp::ExitInstance();
 }
@@ -940,7 +956,7 @@ void CWorldcraft::OnFileOpen(void)
 		strcpy(szInitialDir, g_pGameConfig->szMapDir);
 	}
 
-	// TODO: need to prevent (or handle) opening VMF files when using old map file formats
+	// Restored filters for RMF and MAP
 	CFileDialog dlg(TRUE, NULL, NULL, OFN_LONGNAMES | OFN_HIDEREADONLY | OFN_NOCHANGEDIR, "Valve Map Files (*.vmf)|*.vmf|Worldcraft RMFs (*.rmf)|*.rmf|Worldcraft Maps (*.map)|*.map||");
 	dlg.m_ofn.lpstrInitialDir = szInitialDir;
 	int iRvl = dlg.DoModal();
@@ -950,9 +966,6 @@ void CWorldcraft::OnFileOpen(void)
 		return;
 	}
 
-	//
-	// Get the directory they browsed to for next time.
-	//
 	CString str = dlg.GetPathName();
 	int nSlash = str.ReverseFind('\\');
 	if (nSlash != -1)
@@ -960,27 +973,14 @@ void CWorldcraft::OnFileOpen(void)
 		strcpy(szInitialDir, str.Left(nSlash));
 	}
 
+	// Auto-append extension if missing based on filter index
 	if (str.Find('.') == -1)
 	{
 		switch (dlg.m_ofn.nFilterIndex)
 		{
-			case 1:
-			{
-				str += ".vmf";
-				break;
-			}
-
-			case 2:
-			{
-				str += ".rmf";
-				break;
-			}
-
-			case 3:
-			{
-				str += ".map";
-				break;
-			}
+			case 1: str += ".vmf"; break;
+			case 2: str += ".rmf"; break;
+			case 3: str += ".map"; break;
 		}
 	}
 
@@ -1216,7 +1216,7 @@ void CWorldcraft::RunFrame(void)
 
 
 //-----------------------------------------------------------------------------
-// Purpose: Overloaded Run so that we can control the frameratefor realtime
+// Purpose: Overloaded Run so that we can control the framerate for realtime
 //			rendering in the 3D view.
 // Output : As MFC CWinApp::Run.
 //-----------------------------------------------------------------------------
@@ -1224,32 +1224,52 @@ int CWorldcraft::Run(void)
 {
 	ASSERT_VALID(this);
 
-	// For tracking the idle time state
 	bool bIdle = true;
 	long lIdleCount = 0;
 
 	MSG msg;
 
-	//
-	// Acquire and dispatch messages until a WM_QUIT message is received.
-	//
+	// Discord Timer Variables
+	static DWORD dwLastDiscordTime = 0;
+
 	for (;;)
 	{
-		if (!IsActiveApp())
+		// ---------------------------------------------------------------------------
+		// Discord RPC Update (Every 2 Seconds)
+		// ---------------------------------------------------------------------------
+		DWORD dwTimeNow = timeGetTime();
+		if (dwTimeNow - dwLastDiscordTime > 2000)
 		{
-			Sleep(50);
+			CMapDoc *pDoc = CMapDoc::GetActiveMapDoc();
+			if (pDoc)
+			{
+				CString strFile = pDoc->GetPathName();
+				if (!strFile.IsEmpty())
+				{
+					// Strip the full path to just get "mapname.vmf"
+					int iPos = strFile.ReverseFind('\\');
+					if (iPos != -1)
+						strFile = strFile.Mid(iPos + 1);
+					
+					CDiscordManager::Update("Editing Map", strFile);
+				}
+				else
+				{
+					CDiscordManager::Update("Editing Map", "Untitled.vmf");
+				}
+			}
+			else
+			{
+				CDiscordManager::Update("Idling", "No Map Loaded");
+			}
+			
+			CDiscordManager::RunCallbacks();
+			dwLastDiscordTime = dwTimeNow;
 		}
+		// ---------------------------------------------------------------------------
 
-		RunFrame();
 
-		if (bIdle && !OnIdle(lIdleCount++))
-		{
-			bIdle = false;
-		}
-
-		//
-		// Pump messages until the message queue is empty.
-		//
+		// Pump messages
 		while (::PeekMessage(&msg, NULL, NULL, NULL, PM_REMOVE))
 		{
 			if (msg.message == WM_QUIT)
@@ -1265,12 +1285,37 @@ int CWorldcraft::Run(void)
 				::DispatchMessage(&msg);
 			}
 
-			// Reset idle state after pumping idle message.
 			if (IsIdleMessage(&msg))
 			{
 				bIdle = true;
 				lIdleCount = 0;
 			}
+		}
+
+		// Render Logic
+		if (IsActiveApp())
+		{
+			// Limit to ~250 FPS to prevent the CPU from thermal throttling 
+			// (which causes sudden drops to 30fps after a few seconds of heavy load)
+			DWORD dwTimeNowLoop = timeGetTime();
+			static DWORD dwLastRenderTime = 0;
+			
+			if (dwTimeNowLoop - dwLastRenderTime >= 4) 
+			{
+				RunFrame();
+				dwLastRenderTime = dwTimeNowLoop;
+				
+				Sleep(0); 
+			}
+		}
+		else
+		{
+			Sleep(10);
+		}
+
+		if (bIdle && !OnIdle(lIdleCount++))
+		{
+			bIdle = false;
 		}
 	}
 
@@ -1351,4 +1396,3 @@ bool CWorldcraft::CanAllocateVideo() const
 {
 	return !m_SuppressVideoAllocation;
 }
-

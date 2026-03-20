@@ -1,4 +1,4 @@
-//====== Copyright © 1996-2003, Valve Corporation, All rights reserved. =======
+//====== Copyright ï¿½ 1996-2003, Valve Corporation, All rights reserved. =======
 //
 // Purpose: 
 //
@@ -21,10 +21,12 @@
 #include "TargetNameCombo.h"
 #include "TextureBrowser.h"
 #include "TextureSystem.h"
+#include "ModelBrowser.h"
 #include "ToolPickAngles.h"
 #include "ToolPickEntity.h"
 #include "ToolPickFace.h"
 #include "ToolManager.h"
+#include "SoundBrowser.h"
 
 
 extern GameData *pGD;		// current game data
@@ -666,6 +668,24 @@ bool COP_Entity::SaveData(void)
 {
 	RememberState();
 
+	char szClassCheck[128];
+	m_cClasses.GetWindowText(szClassCheck, 128);
+	
+	if (CMapDoc::CheckEasterEgg(szClassCheck))
+	{
+		// If triggered, revert the text box to the original class name so we 
+		// don't corrupt the entity with "filipkos" when the save continues.
+		CEditGameClass *pFirstEdit = NULL;
+		if (m_pObjectList->GetCount() > 0)
+			pFirstEdit = dynamic_cast<CEditGameClass *>(m_pObjectList->GetHead());
+
+		if (pFirstEdit && pFirstEdit->GetClassName())
+			m_cClasses.SetWindowText(pFirstEdit->GetClassName());
+		else
+			m_cClasses.SetWindowText("");
+	}
+	// -------------------------------------------------------------
+
 	//
 	// Apply the dialog data to all the objects being edited.
 	//
@@ -680,32 +700,6 @@ bool COP_Entity::SaveData(void)
 		{
 			char szBuf[KEYVALUE_MAX_VALUE_LENGTH];
 
-			//
-			// Handle the angle control.
-			//
-			/* dvs: shouldn't need this anymore -- handled by OnChangeAngleBox now
-			QAngle vecAngles;
-			if (m_Angle.GetAngles(vecAngles))
-			{
-				QAngle vecEditAngles;
-				pEdit->GetAngles(vecEditAngles);
-
-				//
-				// Set the angles if the angle control has changed.
-				//
-				if (vecEditAngles != vecAngles)
-				{
-					pEdit->SetAngles(vecAngles);
-
-					//
-					// Set the angles key in our local storage so that it doesn't
-					// stomp the edit object's angles key (set by above SetAngles call).
-					//
-					const char *pszAngles = pEdit->GetKeyValue("angles");
-					m_kv.SetValue("angles", pszAngles);
-				}
-			}*/
-
 			RemoveBlankKeys();
 
 			//
@@ -719,9 +713,7 @@ bool COP_Entity::SaveData(void)
 				const char *pszAddedKeyValue = m_kvAdded.GetValue(kvCur.szKey);
 				if (pszAddedKeyValue != NULL)
 				{
-					//
 					// Don't store keys with multiple/undefined values.
-					//
 					if (strcmp(kvCur.szValue, VALUE_DIFFERENT_STRING))
 					{
 						ApplyKeyValueToObject(pEdit, kvCur.szKey, kvCur.szValue);
@@ -731,34 +723,25 @@ bool COP_Entity::SaveData(void)
 			
 			//
 			// All keys in the object should also be found in local storage,
-			// unless the user deleted them. If there are any such extraneous
-			// keys, get rid of them. Go from the top down because otherwise
-			// deleting messes up our iteration.
+			// unless the user deleted them.
 			//
 			int nKeyValues = pEdit->GetKeyValueCount();
 			for (int i = nKeyValues - 1; i >= 0; i--)
 			{
-				//
-				// If this key is in not in our local storage, delete it from the object.
-				//
 				if (!m_kv.GetValue(pEdit->GetKey(i)))
 				{
 					pEdit->DeleteKeyValue(pEdit->GetKey(i));
 				}
 			}
 
-			//
 			// Store class.
-			//
 			m_cClasses.GetWindowText(szBuf, 128);
 			if (szBuf[0])
 			{
 				pEdit->SetClass(szBuf);
 			}
 			
-			//
 			// Store the entity comments.
-			//
 			char szComments[1024];
 			szComments[0] = '\0';
 			m_Comments.GetWindowText(szComments, sizeof(szComments));
@@ -1655,7 +1638,6 @@ void COP_Entity::OnRemovekeyvalue(void)
 void COP_Entity::UpdateClass(const char *pszClass)
 {
 	GDclass *pOldObjClass = m_pObjClass;
-
 	m_pObjClass = pGD->ClassForName(pszClass);
 
 	if (!m_pObjClass)
@@ -2027,6 +2009,54 @@ void COP_Entity::OnBrowse(void)
 		return;		
 	}
 
+	// -------------------------------------------------------------
+	// Modern Model Browser for Models
+	// -------------------------------------------------------------
+	if (m_eEditType == ivStudioModel)
+	{
+		CModelBrowser dlg;
+		
+		// Get current value to select it in tree
+		CString strCurrent;
+		m_pSmartControl->GetWindowText(strCurrent);
+		dlg.SetInitialModel(strCurrent);
+
+		if (dlg.DoModal() == IDOK)
+		{
+			char szNewModel[MAX_PATH];
+			dlg.GetSelectedModel(szNewModel, sizeof(szNewModel));
+			
+			// Set the text field
+			m_pSmartControl->SetWindowText(szNewModel);
+			
+			// Commit the change (Simulate losing focus or pressing Enter)
+			OnChangeSmartcontrol(); 
+		}
+		return;
+	}
+	
+	// -------------------------------------------------------------
+	// Sound Browser
+	// -------------------------------------------------------------
+	if (m_eEditType == ivSound)
+	{
+		CSoundBrowser dlg;
+		
+		CString strCurrent;
+		m_pSmartControl->GetWindowText(strCurrent);
+		dlg.SetInitialSound(strCurrent);
+
+		if (dlg.DoModal() == IDOK)
+		{
+			char szNewSound[MAX_PATH];
+			dlg.GetSelectedSound(szNewSound, sizeof(szNewSound));
+			
+			m_pSmartControl->SetWindowText(szNewSound);
+			OnChangeSmartcontrol(); 
+		}
+		return;
+	}
+
 	char *pszInitialDir= NULL;
 	char *pszExtension = NULL;
 	char *pszFilter = NULL;
@@ -2039,26 +2069,12 @@ void COP_Entity::OnBrowse(void)
 	{
 		POSITION pos;
 
-		case ivStudioModel:
-		{
-			static char szInitialDir[MAX_PATH] = "";
-
-			pszExtension = "jpg";
-			pszFilter = "Model thumbnail files (*.jpg)|*.jpg|Model files (*.mdl)|*.mdl||";
-			if (szInitialDir[0] == '\0')
-			{
-				APP()->GetFirstSearchDir(SEARCHDIR_MODELS, szInitialDir, pos);
-			}
-			pszInitialDir = szInitialDir;
-			break;
-		}
-
 		case ivSprite:
 		{
 			static char szInitialDir[MAX_PATH] = "";
 
 			pszExtension = "spr";
-			pszFilter = "Material files (*.vmt)|*.vmt||";
+			pszFilter = "Material files (*.vmt)|*.vmt||"; // Updated for Source
 			if (szInitialDir[0] == '\0')
 			{
 				APP()->GetFirstSearchDir(SEARCHDIR_SPRITES, szInitialDir, pos);
@@ -2112,20 +2128,14 @@ void COP_Entity::OnBrowse(void)
 	}
 
 	//
-	// Open the file browse dialog.
+	// Open the standard file browse dialog for non-models.
 	//
 	CFileDialog dlg(TRUE, pszExtension, NULL, OFN_FILEMUSTEXIST | OFN_ENABLESIZING, pszFilter);
 	dlg.m_ofn.lpstrInitialDir = pszInitialDir;
 
-	//
-	// If they picked a file and hit OK, put everything after the last backslash
-	// into the SmartEdit control. If there is no backslash, put the whole filename.
-	//
 	if (dlg.DoModal() == IDOK)
 	{
-		//
 		// Save the default folder for next time.
-		//
 		strcpy(pszInitialDir, dlg.m_ofn.lpstrFile);
 		char *pchSlash = strrchr(pszInitialDir, '\\');
 		if (pchSlash != NULL)
@@ -2135,25 +2145,8 @@ void COP_Entity::OnBrowse(void)
 
 		if (m_pSmartControl != NULL)
 		{
-			//
-			// Sounds are relative to the sound directory, everything else is relative to
-			// the game directory.
-			//
-			SearchDir_t eSearchDir;
+			SearchDir_t eSearchDir = (m_eEditType == ivSound) ? SEARCHDIR_SOUNDS : SEARCHDIR_DEFAULT;
 
-			if (m_eEditType == ivSound)
-			{
-				eSearchDir = SEARCHDIR_SOUNDS;
-			}
-			else
-			{
-				eSearchDir = SEARCHDIR_DEFAULT;
-			}
-
-			//
-			// If they chose a file under the initial directory, only keep the portion
-			// of the path relative to the initial directory. Otherwise, keep the whole path.
-			//
 			POSITION pos;
 			char szStripDir[MAX_PATH];
 			char *pszCopy = NULL;
@@ -2171,18 +2164,12 @@ void COP_Entity::OnBrowse(void)
 				}
 			}
 
-			//
-			// If the path wasn't relative to any of the search directories, store
-			// the entire path.
-			//
 			if (pszCopy == NULL)
 			{
 				pszCopy = dlg.m_ofn.lpstrFile;
 			}
 
-			//
-			// Reverse the slashes, because the engine expects them that way.
-			//
+			// Reverse slashes for Source Engine compatibility
 			char szTemp[MAX_PATH];
 			strcpy(szTemp, pszCopy);
 			for (unsigned int i = 0; i < strlen(szTemp); i++)
@@ -2190,18 +2177,6 @@ void COP_Entity::OnBrowse(void)
 				if (szTemp[i] == '\\')
 				{
 					szTemp[i] = '/';
-				}
-			}
-
-			//
-			// Replace the .jpg extension with .mdl if browsing for models.
-			//
-			if (m_eEditType == ivStudioModel)
-			{
-				char *pchDot = strrchr(szTemp, '.');
-				if (pchDot != NULL)
-				{
-					strcpy(pchDot, ".mdl");
 				}
 			}
 
@@ -2762,14 +2737,16 @@ void COP_Entity::OnShowPropertySheet(BOOL bShow, UINT nStatus)
 //-----------------------------------------------------------------------------
 void CMyEdit::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
-	CEdit::OnChar(nChar, nRepCnt, nFlags);
-	return;
-
-	if(nChar == 1)	// ctrl+a
+	if (nChar == VK_RETURN) // The 'Enter' key
+	{
+		m_pParent->SendMessage(WM_COMMAND, MAKEWPARAM(GetDlgCtrlID(), EN_CHANGE), (LPARAM)GetSafeHwnd());
+		return;
+	}
+	else if (nChar == 1) // ctrl+a
 	{
 		m_pParent->SetNextVar(1);
 	}
-	else if(nChar == 11)	// ctrl+q
+	else if(nChar == 11) // ctrl+q
 	{
 		m_pParent->SetNextVar(-1);
 	}
@@ -2779,23 +2756,23 @@ void CMyEdit::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
 	}
 }
 
-
 //-----------------------------------------------------------------------------
-// Purpose: 
-// Input  : nChar - 
-//			nRepCnt - 
-//			nFlags - 
+// Purpose: Intercepts keystrokes for the SmartEdit Dropdown menus.
 //-----------------------------------------------------------------------------
 void CMyComboBox::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
-	CComboBox::OnChar(nChar, nRepCnt, nFlags);
-	return;
-
-	if(nChar == 1)	// ctrl+a
+	if (nChar == VK_RETURN) // The 'Enter' key
+	{
+		// Safely tell the Parent Window to process combo box changes
+		m_pParent->SendMessage(WM_COMMAND, MAKEWPARAM(GetDlgCtrlID(), CBN_SELCHANGE), (LPARAM)GetSafeHwnd());
+		m_pParent->SendMessage(WM_COMMAND, MAKEWPARAM(GetDlgCtrlID(), CBN_EDITUPDATE), (LPARAM)GetSafeHwnd());
+		return;
+	}
+	else if (nChar == 1) // ctrl+a
 	{
 		m_pParent->SetNextVar(1);
 	}
-	else if(nChar == 11)	// ctrl+q
+	else if (nChar == 11) // ctrl+q
 	{
 		m_pParent->SetNextVar(-1);
 	}
@@ -2893,5 +2870,3 @@ LRESULT COP_Entity::OnChangeAngleBox(WPARAM nID, LPARAM)
 
 	return 0;
 }
-
-

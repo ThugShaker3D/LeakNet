@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: Implements the 3D view message handling. This class is responsible
 //			for 3D camera control, activating tools in the 3D view, calling
@@ -588,9 +588,10 @@ void CMapView3D::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		case '1':
 		{
 			float fBack = m_pCamera->GetFarClip();
-			if (fBack >= 2000)
+			// Allow much larger adjustments
+			if (fBack >= 10000)
 			{
-				m_pCamera->SetFarClip(fBack - 1000);
+				m_pCamera->SetFarClip(fBack - 5000); // Faster step
 				Options.view3d.iBackPlane = fBack;
 			}
 			else if (fBack > 500)
@@ -607,15 +608,55 @@ void CMapView3D::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 		case '2':
 		{
 			float fBack = m_pCamera->GetFarClip();
-			if ((fBack <= 9000) && (fBack > 1000))
+			
+			// Increased limit from 10,000 to 500,000 (Infinite View)
+			if (fBack < 500000) 
 			{
-				m_pCamera->SetFarClip(fBack + 1000);
-				Options.view3d.iBackPlane = fBack;
+				float fNewBack = fBack + 5000; // Increase step size for speed
+				if (fNewBack < 5000) fNewBack = 5000;
+				
+				m_pCamera->SetFarClip(fNewBack);
+				Options.view3d.iBackPlane = fNewBack;
 			}
-			else if (fBack < 10000)
+			break;
+		}
+		
+	// Toggle Hide Nodraw
+		case VK_F5:
+		{
+			bool bCurrent = m_pRender->IsEnabled(RENDER_HIDE_NODRAW);
+			m_pRender->RenderEnable(RENDER_HIDE_NODRAW, !bCurrent);
+			Invalidate(false);
+			break;
+		}
+
+		// Quick Hide Selection
+		case 'H':
+		{
+			pDoc->OnCmdMsg(ID_VIEW_HIDESELECTEDOBJECTS, CN_COMMAND, NULL, NULL);
+			break;
+		}
+
+		// Unhide All
+		case 'U':
+		{
+			pDoc->OnCmdMsg(ID_VIEW_SHOWHIDDENOBJECTS, CN_COMMAND, NULL, NULL);
+			break;
+		}
+
+		// Quick Deselect
+		case VK_ESCAPE:
+		{
+			// Check if we have an active tool that captures Escape (like Vertex/Face tool)
+			if (g_pToolManager->GetToolID() != TOOL_POINTER)
 			{
-				m_pCamera->SetFarClip(fBack + 250);
-				Options.view3d.iBackPlane = fBack;
+				// Switch back to pointer tool first
+				g_pToolManager->SetTool(TOOL_POINTER);
+			}
+			else
+			{
+				// Otherwise clear selection
+				pDoc->OnCmdMsg(ID_EDIT_CLEARSELECTION, CN_COMMAND, NULL, NULL);
 			}
 			break;
 		}
@@ -1003,13 +1044,20 @@ void CMapView3D::OnInitialUpdate(void)
 	//
 	// Set up the frustum. We set the vertical FOV to zero because the renderer
 	// only uses the horizontal FOV.
-	//
-	m_pCamera->SetFrustum(CAMERA_HORIZONTAL_FOV, 0, CAMERA_FRONT_PLANE_DISTANCE, Options.view3d.iBackPlane);
+	// 
+	// Force 300,000 unit draw distance on startup. 
+	// The original Options.view3d.iBackPlane likely defaults to 5000.
+	float fInfinity = 300000.0f; 
+	m_pCamera->SetFrustum(CAMERA_HORIZONTAL_FOV, 0, CAMERA_FRONT_PLANE_DISTANCE, fInfinity);
+	
+	// Update the option variable so it doesn't snap back immediately
+	Options.view3d.iBackPlane = fInfinity;
 
 	//
 	// Set the distance at which studio models become bounding boxes.
 	//
-	CMapStudioModel::SetRenderDistance(Options.view3d.nModelDistance);
+	// Force models to render at infinity too.
+	CMapStudioModel::SetRenderDistance(fInfinity); 
 	CMapStudioModel::EnableAnimation(Options.view3d.bAnimateModels);
 
 	//
@@ -1167,8 +1215,15 @@ void CMapView3D::OnUpdate(CView *pSender, LPARAM lHint, CObject *pHint)
 	{
 		InitializeKeyMap();
 
-		m_pCamera->SetFrustum(CAMERA_HORIZONTAL_FOV, 0, CAMERA_FRONT_PLANE_DISTANCE, Options.view3d.iBackPlane);
-		CMapStudioModel::SetRenderDistance(Options.view3d.nModelDistance);
+		// Keep view infinite even if options change
+		// Use the MAX of the option setting OR 300,000
+		float fFarZ = Options.view3d.iBackPlane;
+		if (fFarZ < 300000.0f) fFarZ = 300000.0f;
+
+		m_pCamera->SetFrustum(CAMERA_HORIZONTAL_FOV, 0, CAMERA_FRONT_PLANE_DISTANCE, fFarZ);
+		
+		// Ensure models render far away too
+		CMapStudioModel::SetRenderDistance(fFarZ);
 		CMapStudioModel::EnableAnimation(Options.view3d.bAnimateModels);
 
 		m_pRender->RenderEnable(RENDER_REVERSE_SELECTION, (Options.view3d.bReverseSelection == TRUE));
@@ -1300,6 +1355,7 @@ void CMapView3D::GetHitPos(CPoint point, PLANE &plane, Vector &pos)
 //-----------------------------------------------------------------------------
 // Purpose: Casts a ray from the viewpoint through the given plane and determines
 //			the point of intersection of the ray on the plane.
+//          Increased Ray Length from 8192 to 500,000 to match new FarZ.
 // Input  : point - Point in client screen coordinates.
 //			plane - Plane being 'clicked' on.
 //			pos - Returns the point on the plane that projects to the given point.
@@ -1329,9 +1385,11 @@ void CMapView3D::BuildRay(CPoint point, Vector &start, Vector &end)
 	Ray = ClickPoint - ViewPoint;
 	VectorNormalize( Ray );
 
-	Ray = Ray * 8192;
+	// Was 8192. Increased to match the new View Distance.
+	// This ensures you can actually CLICK on things you can SEE in large maps.
+	Ray = Ray * 500000.0f; 
+	
 	start = ClickPoint;
-
 	end = ClickPoint + Ray;
 }
 
@@ -1572,7 +1630,10 @@ void CMapView3D::ProcessKeys(float fElapsedTime)
 
 
 //-----------------------------------------------------------------------------
-// Purpose: 
+// Purpose: Handles camera movement logic.
+// Filip: High FPS Fix. Uses "Drift" logic.
+// We no longer reset the cursor to center every frame (which eats input at high FPS).
+// We only reset it if it hits the edge of the view.
 //-----------------------------------------------------------------------------
 bool CMapView3D::ControlCamera(void)
 {
@@ -1590,18 +1651,14 @@ bool CMapView3D::ControlCamera(void)
 
 	bool bShift = ((GetAsyncKeyState(VK_SHIFT) & 0x8000) != 0);
 
-	CRect rect;
-	GetClientRect(&rect);
-
-	CPoint WindowCenter = rect.CenterPoint();
-	CSize MouseLookDelta = point - WindowCenter;
+	//
+	// Calculate Delta based on where the mouse was LAST frame.
+	// This creates smooth movement regardless of FPS.
+	//
+	CSize MouseLookDelta = point - m_ptLastMouseMovement;
 
 	//
-	// If strafing, left-right movement moves the camera from side to side.
-	// Up-down movement either moves the camera forward and back if the SHIFT
-	// key is held down, or up and down if the SHIFT key is not held down.
-	// If rotating and strafing simultaneously, the behavior is as if SHIFT is
-	// held down.
+	// If strafing...
 	//
 	if (m_bStrafing)
 	{
@@ -1617,8 +1674,7 @@ bool CMapView3D::ControlCamera(void)
 		MoveRight(MouseLookDelta.cx * 2);
 	}
 	//
-	// If mouse looking, left-right movement controls yaw, and up-down
-	// movement controls pitch.
+	// If mouse looking...
 	//
 	else
 	{
@@ -1646,13 +1702,39 @@ bool CMapView3D::ControlCamera(void)
 		}
 	}
 
-	if (MouseLookDelta.cx || MouseLookDelta.cy)
-	{
-		CWnd::ClientToScreen(&WindowCenter);
-		SetCursorPos(WindowCenter.x, WindowCenter.y);
-	}
+	//
+	// Mouse Drift Logic (High FPS Fix)
+	// Only reset the cursor if it wanders too close to the window edge.
+	//
+	CRect rect;
+	GetClientRect(&rect);
+	
+	// Define a safe zone. If we leave this, we snap back.
+	// 100 pixels border buffer.
+	int nMargin = 100;
+	if (rect.Width() < 300 || rect.Height() < 300) nMargin = 10; // Safety for small windows
 
-	m_ptLastMouseMovement = point;
+	CRect rectSafe = rect;
+	rectSafe.DeflateRect(nMargin, nMargin);
+
+	if (!rectSafe.PtInRect(point))
+	{
+		// We hit the edge! Snap back to center to ensure we don't hit the screen border.
+		CPoint Center = rect.CenterPoint();
+		
+		CPoint ScreenCenter = Center;
+		CWnd::ClientToScreen(&ScreenCenter);
+		SetCursorPos(ScreenCenter.x, ScreenCenter.y);
+
+		// Important: Reset our tracker to the center so next frame calculates delta correctly
+		m_ptLastMouseMovement = Center;
+	}
+	else
+	{
+		// We are safe inside the window. Just record where the mouse is now.
+		// Next frame, we will compare against this new position.
+		m_ptLastMouseMovement = point;
+	}
 
 	return true;
 }
@@ -1702,9 +1784,7 @@ void CMapView3D::ProcessMouse(void)
 //-----------------------------------------------------------------------------
 BOOL CMapView3D::OnMouseWheel(UINT nFlags, short zDelta, CPoint point)
 {
-    //
-	// Pass the message to the active tool.
-    //
+	// Pass to tools first
 	CBaseTool *pTool = g_pToolManager->GetTool();
 	if (pTool != NULL)
 	{
@@ -1714,15 +1794,46 @@ BOOL CMapView3D::OnMouseWheel(UINT nFlags, short zDelta, CPoint point)
 		}
 	}
 
-	m_pCamera->MoveForward(zDelta / 2);
-	
-	//
-	// Render now to avoid an ugly lag between the 2D views and the 3D view
-	// when "center 2D views on camera" is enabled.
-	//
-	Invalidate(false);
+	// CHECK: Is Shift Key held down?
+	if (nFlags & MK_SHIFT)
+	{
+		// --- MODERN MODE: Adjust Speed ---
+		float fSpeedChange = (zDelta > 0) ? 1.25f : 0.8f;
+		
+		Options.view3d.nForwardSpeedMax *= fSpeedChange;
+		
+		// Clamp limits
+		if (Options.view3d.nForwardSpeedMax < 10) Options.view3d.nForwardSpeedMax = 10;
+		if (Options.view3d.nForwardSpeedMax > 30000) Options.view3d.nForwardSpeedMax = 30000;
 
-	UpdateCameraVariables();
+		// Sync local variables
+		m_fForwardSpeedMax = Options.view3d.nForwardSpeedMax;
+		m_fStrafeSpeedMax = Options.view3d.nForwardSpeedMax * 0.75f;
+		m_fVerticalSpeedMax = Options.view3d.nForwardSpeedMax * 0.5f;
+
+		// Recalculate acceleration
+		if (Options.view3d.nTimeToMaxSpeed != 0)
+		{
+			m_fForwardAcceleration = m_fForwardSpeedMax / (Options.view3d.nTimeToMaxSpeed / 1000.0f);
+			m_fStrafeAcceleration = m_fStrafeSpeedMax / (Options.view3d.nTimeToMaxSpeed / 1000.0f);
+			m_fVerticalAcceleration = m_fVerticalSpeedMax / (Options.view3d.nTimeToMaxSpeed / 1000.0f);
+		}
+
+		// Optional: Print speed to status bar so user knows it changed
+		// (Requires access to status bar, skipping for safety in this snippet)
+	}
+	else
+	{
+		// --- CLASSIC MODE: Move Camera ---
+		// Move forward/back based on scroll amount. 
+		// (zDelta / 2) is the classic sensitivity. 
+		// You can remove the "/ 2" if you want it faster.
+		m_pCamera->MoveForward(zDelta / 2);
+		
+		// Force immediate update so it feels responsive
+		Invalidate(false);
+		UpdateCameraVariables();
+	}
 
 	return CView::OnMouseWheel(nFlags, zDelta, point);
 }
@@ -1828,6 +1939,11 @@ void CMapView3D::EnableCrosshair(bool bEnable)
 	if (bEnable)
 	{
 		ClipCursor(&Rect);
+		
+		// Sync the tracking variable immediately when enabling mode.
+		// This prevents a view snap on the very first frame.
+		ScreenToClient(&Point);
+		m_ptLastMouseMovement = Point;
 	}
 	else
 	{
@@ -2014,4 +2130,3 @@ void CMapView3D::Yaw(float flDegrees)
 		m_pCamera->Yaw(flDegrees);
 	}
 }
-

@@ -1,6 +1,6 @@
 //====== Copyright © 1996-2003, Valve Corporation, All rights reserved. =======
 //
-// Purpose: 
+// Purpose: Desert Eagle
 //
 //=============================================================================
 
@@ -13,75 +13,60 @@
 
 #if defined( CLIENT_DLL )
 
-	#define CDEagle C_DEagle
-	#include "c_cs_player.h"
+#define CDEagle C_DEagle
+#include "c_cs_player.h"
 
 #else
 
-	#include "cs_player.h"
+#include "cs_player.h"
 
 #endif
-
-
-
-#define DEAGLE_WEIGHT   7
-#define DEAGLE_MAX_CLIP 7
-
-enum deagle_e {
-	DEAGLE_IDLE1 = 0,
-	DEAGLE_SHOOT1,
-	DEAGLE_SHOOT2,
-	DEAGLE_SHOOT_EMPTY,
-	DEAGLE_RELOAD,	
-	DEAGLE_DRAW,
-};
-
 
 
 class CDEagle : public CWeaponCSBase
 {
 public:
-	DECLARE_CLASS( CDEagle, CWeaponCSBase );
-	DECLARE_NETWORKCLASS(); 
+	DECLARE_CLASS(CDEagle, CWeaponCSBase);
+	DECLARE_NETWORKCLASS();
 	DECLARE_PREDICTABLE();
 
 	CDEagle();
 
-	void Spawn();
+	virtual void Spawn();
+	virtual void Precache(); // Added for stability
 
-	void PrimaryAttack();
-	void DEAGLEFire( float flSpread, float flCycleTime, bool fUseAutoAim );
+	virtual void PrimaryAttack();
+
+	// Refactored to match other fixed weapons
+	void DEAGLEFire(float flSpread, float flCycleTime, bool fUseAutoAim);
+
 	virtual bool Deploy();
-	bool Reload();
-	void WeaponIdle();
-	void MakeBeam ();
-	void BeamUpdate ();
-	virtual bool UseDecrement() {return true;};
+	virtual bool Reload();
+	virtual void WeaponIdle();
 
+	// Note: Beam functions removed as they appear unused/broken in this codebase
+
+	virtual bool UseDecrement() { return true; };
 
 public:
-
 	float m_flAccuracy;
 	float m_flLastFire;
 
-
 private:
-	CDEagle( const CDEagle & );
+	CDEagle(const CDEagle&);
 };
 
 
+IMPLEMENT_NETWORKCLASS_ALIASED(DEagle, DT_WeaponDEagle)
 
-IMPLEMENT_NETWORKCLASS_ALIASED( DEagle, DT_WeaponDEagle )
-
-BEGIN_NETWORK_TABLE( CDEagle, DT_WeaponDEagle )
+BEGIN_NETWORK_TABLE(CDEagle, DT_WeaponDEagle)
 END_NETWORK_TABLE()
 
-BEGIN_PREDICTION_DATA( CDEagle )
+BEGIN_PREDICTION_DATA(CDEagle)
 END_PREDICTION_DATA()
 
-LINK_ENTITY_TO_CLASS( weapon_deagle, CDEagle );
-PRECACHE_WEAPON_REGISTER( weapon_deagle );
-
+LINK_ENTITY_TO_CLASS(weapon_deagle, CDEagle);
+PRECACHE_WEAPON_REGISTER(weapon_deagle);
 
 
 CDEagle::CDEagle()
@@ -89,9 +74,19 @@ CDEagle::CDEagle()
 	m_flLastFire = 0;
 }
 
+void CDEagle::Precache()
+{
+	// FILipKOS: Precache to prevent spawn crashes
+	PrecacheModel("models/v_pist_deagle.mdl");
+	PrecacheModel("models/w_pist_deagle.mdl");
+
+	BaseClass::Precache();
+}
 
 void CDEagle::Spawn()
 {
+	Precache(); // Ensure models are loaded
+
 	BaseClass::Spawn();
 	m_flAccuracy = 0.9;
 }
@@ -100,32 +95,34 @@ void CDEagle::Spawn()
 bool CDEagle::Deploy()
 {
 	m_flAccuracy = 0.9;
-	return BaseClass::Deploy();
+
+	// FILipKOS: Force the Draw animation (deagle_draw)
+	return DefaultDeploy((char*)GetViewModel(), (char*)GetWorldModel(), ACT_VM_DRAW, "weapon_deagle");
 }
 
 
 void CDEagle::PrimaryAttack()
 {
-	CCSPlayer *pPlayer = GetPlayerOwner();
-	
-	if ( !FBitSet( pPlayer->GetFlags(), FL_ONGROUND ) )
-		DEAGLEFire( (1.5) * (1 - m_flAccuracy), 0.3, false );
-	
+	CCSPlayer* pPlayer = GetPlayerOwner();
+
+	// Standard Deagle Accuracy/Spread Logic
+	if (!FBitSet(pPlayer->GetFlags(), FL_ONGROUND))
+		DEAGLEFire((1.5) * (1 - m_flAccuracy), 0.3, false);
+
 	else if (pPlayer->GetAbsVelocity().Length2D() > 0)
-		DEAGLEFire( (0.25) * (1 - m_flAccuracy), 0.3, false );
-	
-	else if ( FBitSet( pPlayer->GetFlags(), FL_DUCKING ) )
-		DEAGLEFire( (0.115) * (1 - m_flAccuracy), 0.3, false );
-	
+		DEAGLEFire((0.25) * (1 - m_flAccuracy), 0.3, false);
+
+	else if (FBitSet(pPlayer->GetFlags(), FL_DUCKING))
+		DEAGLEFire((0.115) * (1 - m_flAccuracy), 0.3, false);
+
 	else
-		DEAGLEFire( (0.13) * (1 - m_flAccuracy), 0.3, false );
+		DEAGLEFire((0.13) * (1 - m_flAccuracy), 0.3, false);
 }
 
 
-void CDEagle::DEAGLEFire( float flSpread, float flCycleTime, bool fUseSemi )
+void CDEagle::DEAGLEFire(float flSpread, float flCycleTime, bool fUseSemi)
 {
-	CCSPlayer *pPlayer = GetPlayerOwner();
-
+	CCSPlayer* pPlayer = GetPlayerOwner();
 
 	flCycleTime -= 0.075;
 	m_iShotsFired++;
@@ -133,14 +130,14 @@ void CDEagle::DEAGLEFire( float flSpread, float flCycleTime, bool fUseSemi )
 	if (m_iShotsFired > 1)
 		return;
 
-	// Mark the time of this shot and determine the accuracy modifier based on the last shot fired...
-	if ( m_flLastFire == 0 )
+	// Accuracy Modifier
+	if (m_flLastFire == 0)
 	{
 		m_flLastFire = gpGlobals->curtime;
 	}
-	else 
+	else
 	{
-		m_flAccuracy -= (0.35)*(0.4 - ( gpGlobals->curtime - m_flLastFire ) );
+		m_flAccuracy -= (0.35) * (0.4 - (gpGlobals->curtime - m_flLastFire));
 
 		if (m_flAccuracy > 0.9)
 			m_flAccuracy = 0.9;
@@ -150,7 +147,7 @@ void CDEagle::DEAGLEFire( float flSpread, float flCycleTime, bool fUseSemi )
 		m_flLastFire = gpGlobals->curtime;
 	}
 
-
+	// Empty Click
 	if (m_iClip1 <= 0)
 	{
 		if (m_bFireOnEmpty)
@@ -158,97 +155,102 @@ void CDEagle::DEAGLEFire( float flSpread, float flCycleTime, bool fUseSemi )
 			PlayEmptySound();
 			m_flNextPrimaryAttack = gpGlobals->curtime + 0.2;
 		}
-
 		return;
 	}
 
 	m_iClip1--;
 
+	// FILipKOS: logic for animations
+	if (m_iClip1 == 0)
+	{
+		// Last bullet fired! 
+		// Use ACT_VM_DRYFIRE which maps to 'shoot_empty'
+		SendWeaponAnim(ACT_VM_DRYFIRE);
+	}
+	else
+	{
+		// Normal shot
+		// Maps to shoot1 or shoot2 randomly
+		SendWeaponAnim(ACT_VM_PRIMARYATTACK);
+	}
+
 	pPlayer->m_fEffects |= EF_MUZZLEFLASH;
-
-	//SetPlayerShieldAnim();
-	
-	// player "shoot" animation
-	//m_pPlayer->SetAnimation( PLAYER_ATTACK1 );
-
-	//pPlayer->m_iWeaponVolume = BIG_EXPLOSION_VOLUME;
-	//pPlayer->m_iWeaponFlash = BRIGHT_GUN_FLASH;
+	pPlayer->SetAnimation(PLAYER_ATTACK1);
 
 	Vector vecSrc = pPlayer->Weapon_ShootPosition();
-	Vector vecDir = pPlayer->FireBullets3( 
-		vecSrc, 
-		pPlayer->EyeAngles() + pPlayer->GetPunchAngle(), 
-		flSpread, 
-		4096, 
-		2, 
-		GetPrimaryAmmoType(), 
-		54, 
-		0.81, 
-		pPlayer );
+	Vector vecDir = pPlayer->FireBullets3(
+		vecSrc,
+		pPlayer->EyeAngles() + pPlayer->GetPunchAngle(),
+		flSpread,
+		4096,
+		2,
+		GetPrimaryAmmoType(),
+		54,
+		0.81,
+		pPlayer);
 
-	WeaponSound( SINGLE );
-
-	/*
-	#if defined( CLIENT_WEAPONS )
-		int flag = FEV_NOTHOST;
-	#else
-		int flag = 0;
-	#endif
-	
-	PLAYBACK_EVENT_FULL( flag, m_pPlayer->edict(), m_usFireDeagle,
-		0.0, (float *)&g_vecZero, (float *)&g_vecZero, 
-		vecDir.x,
-		vecDir.y,
-		m_pPlayer->pev->punchangle.x * 100,
-		m_pPlayer->pev->punchangle.y * 100, 
-		m_iClip1 ? 0 : 1, 0 );
-	*/
+	WeaponSound(SINGLE);
 
 	m_flNextPrimaryAttack = gpGlobals->curtime + flCycleTime;
 
-	if ( !m_iClip1 && pPlayer->GetAmmoCount( GetPrimaryAmmoType() ) <= 0 )
+	if (!m_iClip1 && pPlayer->GetAmmoCount(GetPrimaryAmmoType()) <= 0)
 	{
-		// HEV suit - indicate out of ammo condition
 		pPlayer->SetSuitUpdate("!HEV_AMO0", false, 0);
 	}
 
+	// FILipKOS: Set idle timer far enough so the gunshot anim finishes
 	m_flTimeWeaponIdle = gpGlobals->curtime + 1.8;
 
+	// Recoil
 	QAngle punchAngle = pPlayer->GetPunchAngle();
 	punchAngle.x -= 2;
-	pPlayer->SetPunchAngle( punchAngle );
-
-	//ResetPlayerShieldAnim();
+	pPlayer->SetPunchAngle(punchAngle);
 }
 
 
 bool CDEagle::Reload()
 {
-	CCSPlayer *pPlayer = GetPlayerOwner();
+	CCSPlayer* pPlayer = GetPlayerOwner();
 
-	if ( pPlayer->GetAmmoCount( GetPrimaryAmmoType() ) <= 0 )
+	if (pPlayer->GetAmmoCount(GetPrimaryAmmoType()) <= 0)
 		return false;
 
-	if ( !DefaultReload( 7, DEAGLE_RELOAD, 2.2 ) )
-		return false;
+	float flReloadTime = 2.6f;
 
-	//m_pPlayer->SetAnimation( PLAYER_RELOAD );
-	m_flAccuracy = 0.9;
-	return true;
+	// Call logic
+	bool bReloaded = DefaultReload(7, ACT_VM_RELOAD, flReloadTime);
+
+	if (bReloaded)
+	{
+		// Force Animation
+		SendWeaponAnim(ACT_VM_RELOAD);
+
+		// Lock Idle
+		m_flTimeWeaponIdle = gpGlobals->curtime + flReloadTime;
+
+		// Lock Firing (Prevents shooting mid-reload)
+		m_flNextPrimaryAttack = gpGlobals->curtime + flReloadTime;
+		m_flNextSecondaryAttack = gpGlobals->curtime + flReloadTime;
+		pPlayer->m_flNextAttack = gpGlobals->curtime + flReloadTime;
+
+		// Reset Accuracy
+		m_flAccuracy = 0.9;
+	}
+
+	return bReloaded;
 }
 
 void CDEagle::WeaponIdle()
 {
-	CCSPlayer *pPlayer = GetPlayerOwner();
+	CCSPlayer* pPlayer = GetPlayerOwner();
 
-	pPlayer->GetAutoaimVector( AUTOAIM_10DEGREES );
+	pPlayer->GetAutoaimVector(AUTOAIM_10DEGREES);
 
-	if ( m_flTimeWeaponIdle > gpGlobals->curtime )
+	if (m_flTimeWeaponIdle > gpGlobals->curtime)
 		return;
 
+	// Play the actual Idle animation (idle1)
+	SendWeaponAnim(ACT_VM_IDLE);
+
 	m_flTimeWeaponIdle = gpGlobals->curtime + 20;
-
-	//if ( FBitSet(m_iWeaponState, WPNSTATE_SHIELD_DRAWN) )
-	//	 SendWeaponAnim( SHIELDGUN_DRAWN_IDLE, UseDecrement() ? 1:0 );
 }
-

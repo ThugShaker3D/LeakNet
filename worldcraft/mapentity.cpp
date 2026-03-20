@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -36,6 +36,7 @@ bool CMapEntity::s_bShowEntityConnections = false;
 
 
 static CMapObjectList FoundEntities;
+static bool s_bEnableDependencyUpdates = true;
 
 
 //-----------------------------------------------------------------------------
@@ -170,7 +171,13 @@ void CMapEntity::AddChild(CMapClass *pChild)
 	}
 }
 
-
+//-----------------------------------------------------------------------------
+// Purpose: New function which should make loading into .vmf files faster.
+//-----------------------------------------------------------------------------
+void CMapEntity::EnableDependencyUpdates(bool bEnable)
+{
+	s_bEnableDependencyUpdates = bEnable;
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: Adds a helper object as a child of this entity.
@@ -404,7 +411,6 @@ CMapClass *CMapEntity::CopyFrom(CMapClass *pobj, bool bUpdateDependencies)
 	CMapEntity *pFrom = (CMapEntity*) pobj;
 	
 	flags = pFrom->flags;
-	
 	m_Origin = pFrom->m_Origin;
 
 	CMapClass::CopyFrom(pobj, bUpdateDependencies);
@@ -420,6 +426,7 @@ CMapClass *CMapEntity::CopyFrom(CMapClass *pobj, bool bUpdateDependencies)
 	}
 
 	CEditGameClass::CopyFrom(pFrom);
+	
 	const char *pszNewTargetName = CEditGameClass::GetKeyValue("targetname");
 
 	if ((bUpdateDependencies) && (pszNewTargetName != NULL))
@@ -429,6 +436,17 @@ CMapClass *CMapEntity::CopyFrom(CMapClass *pobj, bool bUpdateDependencies)
 			UpdateAllDependencies(this);
 		}
 	}
+
+	// FILipKOS: fucking hell, I previously tried to fix a visual bug here by invoking 
+	// UpdateHelpers() whenever an entity was cloned. It turns out Valve's underlying 
+	// AddHelper/RemoveHelpers logic is completely, irredeemably fucked
+	
+	// Because of how History::Keep() generates background clones, updating helpers here 
+	// injected permanent, un-deletable "Ghost" props directly into the CMapWorld tree.
+	// Moving a prop 5 inches caused an instant 500MB memory leak, and hitting Undo 
+	// caused Hammer to suffer a catastrophic stroke 
+	
+	// I'm taking this out
 
 	return(this);
 }
@@ -668,19 +686,46 @@ void CMapEntity::SetOrigin(Vector& o)
 //-----------------------------------------------------------------------------
 void CMapEntity::RemoveHelpers(bool bRemoveSolids)
 {
+	// FILipKOS: The original Valve dev was afraid to delete helpers here because doing it while 
+	// iterating over the 'Children' list corrupts the iterator and crashes the Undo system
+	// Their "solution" was to just abandon the memory, causing massive RAM bloat over time
+
+	// solved this by throwing them in a temporary hit-list first, then purging them safely
+	// honestly... how did they ship GoldSrc like this??
+
+	CMapObjectList GarbageList;
+
+	// Gather all the helpers that need to die without breaking the loop
 	POSITION pos = Children.GetHeadPosition();
 	while (pos != NULL)
 	{
-		POSITION PrevPos = pos;
-
-		CMapClass *pChild = Children.GetNext(pos);
-		if (bRemoveSolids || ((dynamic_cast <CMapSolid *> (pChild)) == NULL))
+		CMapClass* pChild = Children.GetNext(pos);
+		if (bRemoveSolids || ((dynamic_cast <CMapSolid*> (pChild)) == NULL))
 		{
-			Children.RemoveAt(PrevPos);
+			GarbageList.AddTail(pChild);
 		}
+	}
 
-		// LEAKLEAK: need to KeepForDestruction to avoid undo crashes, but how? where?
-		//delete pChild;
+	// Safely assassinate everything in the garbage list
+	CMapDoc* pDoc = CMapDoc::GetActiveMapDoc();
+
+	pos = GarbageList.GetHeadPosition();
+	while (pos != NULL)
+	{
+		CMapClass* pGarbage = GarbageList.GetNext(pos);
+
+		if (pDoc)
+		{
+			// This properly unlinks it from the parent, unlinks it from the world, 
+			// and safely tosses it into the Undo system's destruction queue
+			pDoc->DeleteObject(pGarbage);
+		}
+		else
+		{
+			// Extreme fallback if no document exists (e.g., closing the editor)
+			RemoveChild(pGarbage);
+			delete pGarbage;
+		}
 	}
 }
 
@@ -1261,21 +1306,21 @@ void CMapEntity::OnAddToWorld(CMapWorld *pWorld)
 {
 	CMapClass::OnAddToWorld(pWorld);
 
-	//
 	// If we are a node class, we must insure that we have a valid unique ID.
-	//
 	if (IsNodeClass())
 	{
 		EnsureUniqueNodeID(pWorld);
 	}
 
-	//
-	// If we have a targetname, relink all the targetname pointers in the world
-	// because someone might be looking for our targetname.
-	//
-	if (GetKeyValue("targetname") != NULL)
+	// Load Time Optimization. 
+	// Skip this heavy O(N^2) operation while loading the file. 
+	// The document will call this ONCE for everyone at the end.
+	if (s_bEnableDependencyUpdates)
 	{
-		UpdateAllDependencies(this);
+		if (GetKeyValue("targetname") != NULL)
+		{
+			UpdateAllDependencies(this);
+		}
 	}
 }
 
@@ -1651,6 +1696,21 @@ CMapClass *CMapEntity::PrepareSelection(SelectMode_t eSelectMode)
 	return this;
 }
 
+//-----------------------------------------------------------------------------
+// Purpose: Draws an orientation arrow for point entities in 2D.
+//-----------------------------------------------------------------------------
+void CMapEntity::DrawAngleHelper(CRender2D *pRender, Vector &vecOrigin, QAngle &vecAngles)
+{
+	Vector vecForward;
+	AngleVectors(vecAngles, &vecForward);
+
+	CPoint ptCenter, ptEnd;
+	pRender->TransformPoint3D(ptCenter, vecOrigin);
+	pRender->TransformPoint3D(ptEnd, vecOrigin + (vecForward * 24.0f));
+
+	pRender->MoveTo(ptCenter);
+	pRender->LineTo(ptEnd);
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -1756,18 +1816,32 @@ void CMapEntity::Render2D(CRender2D *pRender)
 		}
 	}
 
-	if ((GetSelectionState() != SELECT_NONE) && (GetKeyValue("angles") != NULL))
+	// Filip: Always draw orientation arrows for things with angles,
+	// even if they are not selected (Just like Hammer 2007+).
+	//
+	const char *pszAngles = GetKeyValue("angles");
+	const char *pszPitch = GetKeyValue("pitch");
+
+	// Only draw if it's a point entity (placeholder)
+	if (IsPlaceholder() && (pszAngles || pszPitch))
 	{
 		Vector vecOrigin;
 		GetOrigin(vecOrigin);
 
 		QAngle vecAngles;
 		GetAngles(vecAngles);
-		Vector vecForward;
-		AngleVectors(vecAngles, &vecForward);
 
-		pRender->SetLineType(CRender2D::LINE_SOLID, CRender2D::LINE_THIN, 255, 255, 0);
-		pRender->DrawLine(vecOrigin, vecOrigin + vecForward * 24);
+		// Use selection color if selected, otherwise standard Yellow/White
+		if (GetSelectionState() != SELECT_NONE)
+		{
+			pRender->SetLineType(CRender2D::LINE_SOLID, CRender2D::LINE_THIN, 255, 0, 0); // Red for selected
+		}
+		else
+		{
+			pRender->SetLineType(CRender2D::LINE_SOLID, CRender2D::LINE_THIN, 255, 255, 0); // Yellow for normal
+		}
+
+		DrawAngleHelper(pRender, vecOrigin, vecAngles);
 	}
 }
 

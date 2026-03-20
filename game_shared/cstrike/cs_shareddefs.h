@@ -1,4 +1,4 @@
-//====== Copyright © 1996-2003, Valve Corporation, All rights reserved. =======
+//====== Copyright  1996-2003, Valve Corporation, All rights reserved. =======
 //
 // Purpose: Shared CS definitions.
 //
@@ -41,19 +41,19 @@ enum CSPlayerState
 	// Happily running around in the game.
 	// You can't move though if CSGameRules()->IsFreezePeriod() returns true.
 	// This state can jump to a bunch of other states like STATE_PICKINGCLASS or STATE_DEATH_ANIM.
-	STATE_JOINED=0,
-	
+	STATE_JOINED = 0,
+
 	// This is the state you're in when you first enter the server.
 	// It's switching between intro cameras every few seconds, and there's a level info 
 	// screen up.
 	STATE_SHOWLTEXT,			// Show the level intro screen.
-	
+
 	// During these states, you can either be a new player waiting to join, or
 	// you can be a live player in the game who wants to change teams.
 	// Either way, you can't move while choosing team or class (or while any menu is up).
 	STATE_PICKINGTEAM,			// Choosing team.
 	STATE_PICKINGCLASS,			// Choosing class.
-	
+
 	STATE_DEATH_ANIM,			// Playing death anim, waiting for that to finish.
 	STATE_DEATH_WAIT_FOR_KEY,	// Done playing death anim. Waiting for keypress to go into observer mode.
 	STATE_OBSERVER_MODE,		// Noclipping around, watching players, etc.
@@ -63,7 +63,7 @@ enum CSPlayerState
 
 enum
 {
-	CS_CLASS_NONE=0,
+	CS_CLASS_NONE = 0,
 
 	// Terrorist classes (keep in sync with FIRST_T_CLASS/LAST_T_CLASS).
 	CS_CLASS_PHOENIX_CONNNECTION,
@@ -92,10 +92,10 @@ enum
 class CCSClassInfo
 {
 public:
-	const char		*m_pClassName;
+	const char* m_pClassName;
 };
 
-const CCSClassInfo* GetCSClassInfo( int i );
+const CCSClassInfo* GetCSClassInfo(int i);
 
 
 

@@ -113,6 +113,7 @@ BEGIN_SRC( WORLDCRAFT_SOURCE_FILES "Source Files" )
 			"Material.cpp"
 			"materialdlg.cpp"
 			"materialproxyfactory_wc.cpp"
+			"ModelBrowser.cpp"
 			"MDIClientWnd.cpp"
 			"MessageWnd.cpp"
 			"misc.cpp"
@@ -167,6 +168,7 @@ BEGIN_SRC( WORLDCRAFT_SOURCE_FILES "Source Files" )
 			"StockSolids.cpp"
 			"StrDlg.cpp"
 			"StudioModel.cpp"
+                        "SoundBrowser.cpp"
 			"TargetNameCombo.cpp"
 			"Texture.cpp"
 			"TextureBar.cpp"
@@ -280,6 +282,7 @@ BEGIN_SRC( WORLDCRAFT_HEADER_FILES "Header Files" )
 			"DispSubdiv.h"
 			"DummyTexture.h"
 			"DynamicDialogWnd.h"
+			"DiscordManager.h"
 			"EditGameClass.h"
 			"EditGameConfigs.h"
 			"EditGroups.h"
@@ -353,6 +356,7 @@ BEGIN_SRC( WORLDCRAFT_HEADER_FILES "Header Files" )
 			"Material.h"
 			"materialdlg.h"
 			"materialproxyfactory_wc.h"
+			"ModelBrowser.h"
 			"MDIClientWnd.h"
 			"MessageWnd.h"
 			"ModelFactory.h"
@@ -415,6 +419,7 @@ BEGIN_SRC( WORLDCRAFT_HEADER_FILES "Header Files" )
 			"StockSolids.h"
 			"StrDlg.h"
 			"StudioModel.h"
+                        "SoundBrowser.h"
 			"TargetNameCombo.h"
 			"Texture.h"
 			"TextureBar.h"
@@ -505,4 +510,27 @@ target_link_libraries(
 	"$<$<AND:$<CONFIG:Release>,${IS_WINDOWS}>:Libcmt>"
 	"$<$<AND:$<CONFIG:Debug>,${IS_WINDOWS}>:nafxcwd>"
 	"$<$<AND:$<CONFIG:Debug>,${IS_WINDOWS}>:Libcmtd>"
+)
+
+# Discord RPC setup and DLL auto-copy
+
+target_include_directories(worldcraft PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/discord-rpc")
+
+target_link_libraries(worldcraft PRIVATE 
+    winmm
+    "${CMAKE_CURRENT_SOURCE_DIR}/discord-rpc/discord-rpc.lib"
+)
+
+add_custom_command(TARGET worldcraft POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${CMAKE_CURRENT_SOURCE_DIR}/discord-rpc/discord-rpc.dll"
+    "$<TARGET_FILE_DIR:worldcraft>/discord-rpc.dll"
+    COMMENT "Copying discord-rpc.dll to build directory..."
+)
+
+add_custom_command(TARGET worldcraft POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    "${CMAKE_CURRENT_SOURCE_DIR}/discord-rpc/discord-rpc.dll"
+    "${CMAKE_SOURCE_DIR}/leaknet-install/bin/discord-rpc.dll"
+    COMMENT "Copying discord-rpc.dll to leaknet-install/bin..."
 )

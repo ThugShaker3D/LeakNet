@@ -82,6 +82,7 @@ BEGIN_MESSAGE_MAP(COP_Output, CObjectPage)
 	ON_EN_CHANGE(IDC_EDIT_CONN_DELAY,		OnDelayChange)
 	ON_BN_CLICKED(IDC_EDIT_CONN_FIRE_ONCE,	OnFireOnceChange)
 	ON_WM_DESTROY()
+	ON_NOTIFY(NM_CUSTOMDRAW, IDC_LIST, OnCustomDrawList)
 	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
@@ -2315,6 +2316,52 @@ void COP_Output::StopPicking(void)
 		if (pButton)
 		{
 			pButton->SetCheck(0);
+		}
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: Draw handler to colorize the output list.
+//          Broken outputs (invalid targets/inputs) are highlighted in RED
+//-----------------------------------------------------------------------------
+void COP_Output::OnCustomDrawList(NMHDR* pNMHDR, LRESULT* pResult)
+{
+	NMLVCUSTOMDRAW* pLVCD = reinterpret_cast<NMLVCUSTOMDRAW*>(pNMHDR);
+
+	// By default, just do the standard Windows drawing
+	*pResult = CDRF_DODEFAULT;
+
+	// Before the paint cycle starts, tell Windows we want an item-by-item callback
+	if (pLVCD->nmcd.dwDrawStage == CDDS_PREPAINT)
+	{
+		*pResult = CDRF_NOTIFYITEMDRAW;
+	}
+	// PBefore painting a specific row...
+	else if (pLVCD->nmcd.dwDrawStage == CDDS_ITEMPREPAINT)
+	{
+		CListCtrl* pList = (CListCtrl*)CWnd::FromHandle(pNMHDR->hwndFrom);
+		if (pList)
+		{
+			LVITEM lvi;
+			memset(&lvi, 0, sizeof(LVITEM));
+			lvi.mask = LVIF_IMAGE;
+			lvi.iItem = pLVCD->nmcd.dwItemSpec;
+			lvi.iSubItem = 0;
+
+			if (pList->GetItem(&lvi))
+			{
+				// If it has an error icon, paint the row text RED
+				if (lvi.iImage == ICON_CONN_BAD || lvi.iImage == ICON_CONN_BAD_GREY)
+				{
+					pLVCD->clrText = RGB(220, 0, 0); 
+				}
+				else
+				{
+					// Valid connections remain BLACK
+					pLVCD->clrText = RGB(0, 0, 0); 
+				}
+				*pResult = CDRF_NEWFONT;
+			}
 		}
 	}
 }

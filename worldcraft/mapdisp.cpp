@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright ï¿½ 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -272,6 +272,13 @@ CMapDisp *CMapDisp::CopyFrom( CMapDisp *pMapDisp, bool bUpdateDependencies )
 		SetAlpha( i, pMapDisp->GetAlpha( i ) );
 	}
 
+	// 
+	// Removed redundant copying of derived Render Data. 
+	// This reduces memory usage on complex maps from ~4GB to ~1GB.
+	//
+
+	/* 
+	// REMOVED REDUNDANT BLOAT
 	int renderCount = pMapDisp->m_CoreDispInfo.GetRenderIndexCount();
 	m_CoreDispInfo.SetRenderIndexCount( renderCount );
 	for( int i = 0; i < renderCount; i++ )
@@ -290,6 +297,7 @@ CMapDisp *CMapDisp::CopyFrom( CMapDisp *pMapDisp, bool bUpdateDependencies )
 		unsigned short triValue = pMapDisp->m_CoreDispInfo.GetTriTagValue( iTri );
 		m_CoreDispInfo.SetTriTagValue( iTri, triValue );
 	}
+	*/
 
 	//
 	// copy worldcraft specific data

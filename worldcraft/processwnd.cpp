@@ -90,6 +90,10 @@ void CProcessWnd::Clear()
 
 void CProcessWnd::Append(CString str)
 {
+	// Safety catch in case the window was killed during compile
+	if (!::IsWindow(m_hWnd) || !::IsWindow(Edit.m_hWnd))
+		return;
+
     m_EditText += str;
 	if (getOSVersion() >= eWinNT)
 	{
@@ -160,32 +164,91 @@ int CProcessWnd::Execute(LPCTSTR pszCmd, LPCTSTR pszCmdLine)
 					int nLines = 0;
 					BOOL bDone = FALSE;
 					
+					MSG msg;
+					int nSpinnerFrame = 0;
+					DWORD dwLastSpinnerUpdate = GetTickCount();
+					
+					// Store the original title of the dialog
+					CString strOriginalTitle;
+					if (::IsWindow(m_hWnd))
+						GetWindowText(strOriginalTitle);
+
 					while(1)
 					{
+						// PUMP MESSAGES
+						while (::PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
+						{
+							if (msg.message == WM_QUIT)
+							{
+								::PostQuitMessage(msg.wParam);
+								bDone = TRUE;
+								break;
+							}
+							::TranslateMessage(&msg);
+							::DispatchMessage(&msg);
+						}
+
+						// Window Dead Check
+						if (!::IsWindow(m_hWnd) || !::IsWindow(Edit.m_hWnd))
+						{
+							TerminateProcess(hProcess, 1); 
+							rval = -1;
+							break;
+						}
+
+						if (bDone)
+							break;
+
+						// Check if Process is Dead FIRST (Before Reading)
+						// This prevents the named pipe from hanging when the child suddenly exits.
+						DWORD waitStatus = WaitForSingleObject(hProcess, 10);
+						bool bProcessFinished = (waitStatus == WAIT_OBJECT_0);
+
+						// PROCESS COMPILER OUTPUT
 						DWORD dwCount = 0;
 						DWORD dwRead = 0;
 						
-						// read from input handle
 						PeekNamedPipe(hChildStdoutRd, NULL, NULL, NULL, &dwCount, NULL);
 						if (dwCount)
 						{
-							dwCount = min (dwCount, BUFFER_SIZE - 1);
+							dwCount = min(dwCount, BUFFER_SIZE - 1);
 							ReadFile(hChildStdoutRd, buffer, dwCount, &dwRead, NULL);
 						}
-						if(dwRead)
+						
+						if (dwRead)
 						{
 							buffer[dwRead] = 0;
 							Append(buffer);
+							SetWindowText(strOriginalTitle);
 						}
-						// check process termination
-						else if(WaitForSingleObject(hProcess, 1000) != WAIT_TIMEOUT)
+						else if (bProcessFinished)
 						{
-							if(bDone)
-								break;
-							bDone = TRUE;	// next time we get it
+							// Process finished and pipe is empty. We are completely done.
+							bDone = TRUE;
+						}
+						else if (waitStatus == WAIT_TIMEOUT)
+						{
+							// Process is alive, pipe is empty. Spin the indicator.
+							DWORD dwNow = GetTickCount();
+							if (dwNow - dwLastSpinnerUpdate > 150)
+							{
+								dwLastSpinnerUpdate = dwNow;
+								const char* spinner = "|/-\\";
+								
+								CString title;
+								title.Format("%s - Calculating... %c", strOriginalTitle, spinner[nSpinnerFrame % 4]);
+								SetWindowText(title);
+								
+								nSpinnerFrame++;
+							}
 						}
 					}
-					rval = 0;
+					
+					if (::IsWindow(m_hWnd)) 
+					{
+						SetWindowText(strOriginalTitle);
+						rval = 0;
+					}
 				}
 				else
 				{

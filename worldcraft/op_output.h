@@ -199,6 +199,7 @@ class COP_Output : public CObjectPage
 		afx_msg void OnParamEditUpdate(void);
 		afx_msg void OnDelayChange(void);
 		afx_msg void OnFireOnceChange(void);
+		afx_msg void OnCustomDrawList(NMHDR* pNMHDR, LRESULT* pResult);
 		//}}AFX_MSG
 
 		DECLARE_MESSAGE_MAP()

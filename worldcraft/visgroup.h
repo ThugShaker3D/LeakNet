@@ -1,4 +1,4 @@
-//========= Copyright © 1996-2001, Valve LLC, All rights reserved. ============
+//========= Copyright Â© 1996-2001, Valve LLC, All rights reserved. ============
 //
 // Purpose: 
 //
@@ -9,16 +9,12 @@
 #define VISGROUP_H
 #pragma once
 
-
 #include "basetypes.h"
-
 
 class CChunkFile;
 class CSaveInfo;
 
-
 enum ChunkFileResult_t;
-
 
 class CVisGroup
 {
@@ -27,30 +23,22 @@ class CVisGroup
 		CVisGroup(void)
 		{
 			m_dwID = 0;
-
-			m_rgbColor.r = 0;
-			m_rgbColor.g = 0;
-			m_rgbColor.b = 0;
-			m_rgbColor.a = 0;
-			
+			m_rgbColor.r = 0; m_rgbColor.g = 0; m_rgbColor.b = 0; m_rgbColor.a = 0;
 			m_bVisible = false;
 			m_szName[0] = '\0';
+
+			// Hierarchy and Auto Setup
+			m_pParent = NULL; 
+			m_bIsAuto = false;
 		}
 
 		DWORD GetID(void) { return(m_dwID); }
 		void SetID(DWORD dwID) { m_dwID = dwID; }
-
-		const char *GetName(void)
-		{
-			return(m_szName);
-		}
+		const char *GetName(void) { return(m_szName); }
 
 		void SetName(const char *pszName)
 		{
-			if (pszName != NULL)
-			{
-				lstrcpyn(m_szName, pszName, sizeof(m_szName));
-			}
+			if (pszName != NULL) lstrcpyn(m_szName, pszName, sizeof(m_szName));
 		}
 
 		inline color32 GetColor(void);
@@ -61,10 +49,14 @@ class CVisGroup
 		void SetVisible(bool bVisible) { m_bVisible = bVisible; }
 		static bool IsShowAllActive(void);
 		static void ShowAllVisGroups(bool bShow);
+		
+		// Hierarchy & Auto-Tab Support
+		void SetParent( CVisGroup *pParent ) { m_pParent = pParent; }
+	    CVisGroup *GetParent( void ) { return m_pParent; }
+		bool IsAuto(void) { return m_bIsAuto; }
+		void SetAuto(bool bAuto) { m_bIsAuto = bAuto; }
 
-		//
-		// Serialization.
-		//
+		// Serialization
 		ChunkFileResult_t LoadVMF(CChunkFile *pFile);
 		ChunkFileResult_t SaveVMF(CChunkFile *pFile, CSaveInfo *pSaveInfo);
 
@@ -73,43 +65,19 @@ class CVisGroup
 		static ChunkFileResult_t LoadKeyCallback(const char *szKey, const char *szValue, CVisGroup *pGroup);
 
 		static bool g_bShowAll;
-
+		CVisGroup *m_pParent;
+		bool m_bIsAuto;
 		char m_szName[128];
 		color32 m_rgbColor;
-
 		DWORD m_dwID;
 		bool m_bVisible;
 };
 
-
-//-----------------------------------------------------------------------------
-// Purpose: Returns the render color of this visgroup.
-//-----------------------------------------------------------------------------
-inline color32 CVisGroup::GetColor(void)
-{
-	return m_rgbColor;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Sets the color of this visgroup.
-//-----------------------------------------------------------------------------
-inline void CVisGroup::SetColor(color32 rgbColor)
-{
-	m_rgbColor = rgbColor;
-}
-
-
-//-----------------------------------------------------------------------------
-// Purpose: Sets the color of this visgroup using RGB values.
-//-----------------------------------------------------------------------------
+inline color32 CVisGroup::GetColor(void) { return m_rgbColor; }
+inline void CVisGroup::SetColor(color32 rgbColor) { m_rgbColor = rgbColor; }
 inline void CVisGroup::SetColor(unsigned char red, unsigned char green, unsigned char blue)
 {
-	m_rgbColor.r = red;
-	m_rgbColor.g = green;
-	m_rgbColor.b = blue;
-	m_rgbColor.a = 0;
+	m_rgbColor.r = red; m_rgbColor.g = green; m_rgbColor.b = blue; m_rgbColor.a = 0;
 }
-
 
 #endif // VISGROUP_H
